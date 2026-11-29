@@ -1,8 +1,13 @@
+function restaurantInventarioGRUK() {
+  return typeof contextoEmpresaGRUK !== "undefined" && contextoEmpresaGRUK ? contextoEmpresaGRUK.restaurantId : getRestaurantId();
+}
+function rutaInventarioGRUK(restaurantId) {
+  return restaurantId ? "/api/inventario/" + encodeURIComponent(restaurantId) : "/api/inventario";
+}
 async function guardarInventario() {
   try {
     const restaurantId =
-      localStorage.getItem("adminRestaurantId") ||
-      getRestaurantId();
+      restaurantInventarioGRUK();
 
     const body = {
       restaurantId,
@@ -120,11 +125,10 @@ function registrarFiltrosInventarioGRUK() {
 async function cargarInventario() {
   try {
     const restaurantId =
-      localStorage.getItem("adminRestaurantId") ||
-      getRestaurantId();
+      restaurantInventarioGRUK();
 
     const queryInventario = construirQueryInventarioGRUK();
-    const res = await grukFetch(`/api/inventario/${encodeURIComponent(restaurantId)}?${queryInventario}`);
+    const res = await grukFetch(`${rutaInventarioGRUK(restaurantId)}?${queryInventario}`);
     const data = await res.json();
 
     if (!data.ok) return;
@@ -294,10 +298,9 @@ async function inicializarInventarioGRUK() {
 }
 async function generarPlanInventarioMensualGRUK() {
   const restaurantId =
-    localStorage.getItem("adminRestaurantId") ||
-    getRestaurantId();
+    restaurantInventarioGRUK();
 
-  const res = await grukFetch(`/api/inventario/${restaurantId}`);
+  const res = await grukFetch(rutaInventarioGRUK(restaurantId));
   const data = await res.json();
 
   if (!data.ok) {
@@ -324,7 +327,7 @@ async function generarPlanInventarioMensualGRUK() {
 
   const analisis = productos.map(p => {
     const cantidad = Number(p.cantidad || 0);
-    const dias = Number(p.diasRestantes || 0);
+    const dias = p.diasRestantes == null ? null : Number(p.diasRestantes);
 
     let recomendacion = "Mantener compra normal";
     let prioridad = "🟢 Normal";
@@ -334,17 +337,17 @@ async function generarPlanInventarioMensualGRUK() {
       prioridad = "🔴 Crítico";
       recomendacion = "No comprar más";
       accion = "Retirar o revisar inmediatamente. No debe usarse sin validación.";
-    } else if (p.estado === "proximo" || dias <= 7) {
+    } else if (p.estado === "proximo" || (dias !== null && dias <= 7)) {
       prioridad = "🟠 Alta";
       recomendacion = "Usar primero";
       accion = "Priorizar este producto en ventas, combos o producción antes de comprar más.";
-    } else if (dias <= 20) {
+    } else if (dias !== null && dias <= 20) {
       prioridad = "🟡 Media";
       recomendacion = "Comprar con cuidado";
       accion = "Evitar sobrecompra. Consumir inventario actual antes de reponer.";
     }
 
-    if (eventos.factorDemanda > 1 && p.categoria) {
+    if (restaurantId && eventos.factorDemanda > 1 && p.categoria) {
       const categoria = String(p.categoria).toLowerCase();
 
       if (
@@ -407,10 +410,10 @@ async function generarPlanInventarioMensualGRUK() {
         <tbody>
           ${analisis.map(item => `
             <tr>
-              <td>${item.nombre}</td>
-              <td>${item.categoria || "-"}</td>
-              <td>${item.cantidad} ${item.unidad || ""}</td>
-              <td>${item.diasRestantes} días</td>
+              <td>${escaparInventarioGRUK(item.nombre)}</td>
+              <td>${escaparInventarioGRUK(item.categoria || "-")}</td>
+              <td>${item.cantidad} ${escaparInventarioGRUK(item.unidad || "")}</td>
+              <td>${item.diasRestantes == null ? "No aplica" : item.diasRestantes + " días"}</td>
               <td>${item.prioridad}</td>
               <td>${item.recomendacion}</td>
               <td>${item.accion}</td>
@@ -460,8 +463,7 @@ function detectarEventosInventarioGRUK(fechaMes) {
 }
 async function diagnosticoInventarioGRUK() {
   const restaurantId =
-    localStorage.getItem("adminRestaurantId") ||
-    getRestaurantId();
+    restaurantInventarioGRUK();
 
   const res = await grukFetch(`/api/inventario/${restaurantId}`);
   const data = await res.json();
