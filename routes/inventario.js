@@ -324,7 +324,7 @@ empresaId:req.auth.empresaId,
 anulado:false,
 ...(req.auth.rol !== ROLES_GRUK.DUENO
   ? { sedeId: req.auth.sedeId }
-  : {})
+  : { $or: [{restaurantId: {$type:"string"}}, {restaurantId:null, sedeId:req.auth.sedeId}] })
 },
 {
 anulado:true,
