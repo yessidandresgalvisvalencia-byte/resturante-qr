@@ -1,3 +1,10 @@
+function claveConfiguracionFinancieraGRUK() {
+  if (typeof contextoEmpresaGRUK !== "undefined" && contextoEmpresaGRUK) {
+    if (contextoEmpresaGRUK.restaurantId) return contextoEmpresaGRUK.restaurantId;
+    return "empresa_" + contextoEmpresaGRUK.empresaId + "_sede_" + contextoEmpresaGRUK.sedeId;
+  }
+  return getRestaurantId();
+}
 function recomendarMargenSeguridad() {
   const riesgoInsumos = document.getElementById("riesgoInsumos")?.value || "bajo";
   const riesgoDescuentos = document.getElementById("riesgoDescuentos")?.value || "bajo";
@@ -30,7 +37,7 @@ function recomendarMargenSeguridad() {
 }
 
 function guardarConfiguracionFinanciera() {
-  const restaurantId = getRestaurantId();
+  const restaurantId = claveConfiguracionFinancieraGRUK();
 
   const margenSeguridad =
     Number(document.getElementById("margenSeguridadGeneral")?.value || 0.02);
@@ -58,7 +65,7 @@ function guardarConfiguracionFinanciera() {
 }
 
 function cargarConfiguracionFinanciera() {
-  const restaurantId = getRestaurantId();
+  const restaurantId = claveConfiguracionFinancieraGRUK();
 
   const config =
     JSON.parse(localStorage.getItem(`configFinanciera_${restaurantId}`)) || {
@@ -88,7 +95,7 @@ function inicializarConfiguracionGRUK() {
 }
 function guardarConfiguracionFinanciera() {
 
-const restaurantId = getRestaurantId();
+const restaurantId = claveConfiguracionFinancieraGRUK();
 
 const margenSeguridad =
 Number(
@@ -112,14 +119,14 @@ if (margenSeguridad <= 0.02) {
   nivelMargen = "Protección moderada";
 
   explicacionMargen =
-    "Este margen ayuda a proteger el restaurante frente a pequeños errores, desperdicios normales o descuentos ocasionales.";
+    "Este margen ayuda a proteger la empresa frente a pequeños errores, desperdicios normales o descuentos ocasionales.";
 
 } else if (margenSeguridad <= 0.20) {
 
   nivelMargen = "Protección alta";
 
   explicacionMargen =
-    "Este margen es útil cuando el restaurante tiene variación en insumos, promociones frecuentes o riesgo de desperdicio.";
+    "Este margen es útil cuando la empresa tiene variación en insumos, promociones frecuentes o riesgo de desperdicio.";
 
 } else {
 
@@ -167,8 +174,7 @@ if (estado) {
 }
 function cargarConfiguracionFinanciera() {
 
-const restaurantId =
-getRestaurantId();
+const restaurantId = claveConfiguracionFinancieraGRUK();
 
 const config =
 JSON.parse(
@@ -202,7 +208,7 @@ function recomendarMargenSeguridad() {
   let margenSeguridad = 0.02;
 
   let razones = [
-    "GRUK parte de un piso mínimo obligatorio del 2% para proteger el restaurante ante imprevistos básicos"
+    "GRUK parte de un piso mínimo obligatorio del 2% para proteger la empresa ante imprevistos básicos"
   ];
 
   if (riesgoInsumos === "medio") {
@@ -217,12 +223,12 @@ function recomendarMargenSeguridad() {
 
   if (riesgoDescuentos === "medio") {
     margenSeguridad += 0.03;
-    razones.push("aumenta 3% porque el restaurante aplica descuentos ocasionales");
+    razones.push("aumenta 3% porque la empresa aplica descuentos ocasionales");
   }
 
   if (riesgoDescuentos === "alto") {
     margenSeguridad += 0.06;
-    razones.push("aumenta 6% porque el restaurante usa promociones frecuentes");
+    razones.push("aumenta 6% porque la empresa usa promociones frecuentes");
   }
 
   if (riesgoDesperdicio === "medio") {
@@ -262,7 +268,7 @@ function recomendarMargenSeguridad() {
     ${(margenSeguridad * 100).toFixed(0)}%.
 
     Este valor parte del piso mínimo obligatorio del 2%, diseñado para proteger
-    al restaurante frente a pequeños imprevistos operativos como errores de caja,
+    a la empresa frente a pequeños imprevistos operativos como errores de caja,
     desperdicios menores, devoluciones ocasionales o variaciones normales del negocio.
 
     Debido a que los riesgos detectados son relativamente bajos, no es necesario
@@ -277,7 +283,7 @@ function recomendarMargenSeguridad() {
     ${(margenSeguridad * 100).toFixed(0)}%.
 
     Aunque el sistema mantiene el piso mínimo de protección del 2%,
-    detectó factores que incrementan el riesgo operativo del restaurante.
+    detectó factores que incrementan el riesgo operativo dla empresa.
 
     Entre ellos se encuentran variaciones en los costos de insumos,
     promociones comerciales o riesgos moderados de desperdicio.
@@ -294,7 +300,7 @@ function recomendarMargenSeguridad() {
     ${(margenSeguridad * 100).toFixed(0)}%.
 
     El análisis financiero detectó varios factores de riesgo que pueden
-    afectar directamente la utilidad del restaurante.
+    afectar directamente la utilidad dla empresa.
 
     Entre ellos se encuentran fluctuaciones importantes en los costos,
     descuentos frecuentes y pérdidas potenciales por desperdicio
@@ -311,7 +317,7 @@ function recomendarMargenSeguridad() {
     GRUK recomienda un margen de seguridad del
     ${(margenSeguridad * 100).toFixed(0)}%.
 
-    El restaurante presenta un perfil de riesgo elevado.
+    La empresa presenta un perfil de riesgo elevado.
 
     La combinación de alta variación de costos, promociones frecuentes
     o riesgo significativo de desperdicio puede generar fugas importantes
