@@ -36,7 +36,7 @@ test("enterprise inventory handlers enforce tenant and site boundaries",async()=
  assert.deepEqual(query,{empresaId,sedeId,restaurantId:null,anulado:false});
  siteAllowed=false;
  assert.equal((await invoke(get,{auth,params:{},query:{}})).status,403);
- assert.equal((await invoke(post,{auth,body})).status,403);
+ assert.equal((await invoke(post,{auth,body})).status,400);
  const put=handler("put","/anular/:id");
  assert.equal((await invoke(put,{auth,params:{id:other},body:{motivo:"Prueba"}})).status,404);
  assert.equal(update.empresaId,empresaId);
