@@ -40,10 +40,12 @@ function vibrar() {
   if (navigator.vibrate) navigator.vibrate(100);
 }
 
+let contextoEmpresaGRUK = null;
+let adminReadyGRUK = false;
 const socket = io();
 
 function getRestaurantId() {
-  const restaurantId = localStorage.getItem("adminRestaurantId");
+  const restaurantId = contextoEmpresaGRUK ? contextoEmpresaGRUK.restaurantId : localStorage.getItem("adminRestaurantId");
 
   if (!restaurantId) {
     throw new Error("GRUK: no existe restaurantId para la sesión actual");
@@ -142,6 +144,7 @@ function cargarScriptModuloGRUK(nombreModulo) {
   });
 }
 async function cargarModuloGRUK(nombreModulo) {
+  if (!adminReadyGRUK || (contextoEmpresaGRUK && !GRUKModuleRegistry.enabled(nombreModulo, contextoEmpresaGRUK))) return;
   const contenedor = document.getElementById("contenidoPrincipalGRUK");
 
   if (!contenedor) {
@@ -251,31 +254,31 @@ function refrescarModuloActualGRUK() {
 }
 
 socket.on("pedido:nuevo", (pedido) => {
-  if (pedido.restaurantId === getRestaurantId()) {
+  if (adminReadyGRUK && (contextoEmpresaGRUK ? contextoEmpresaGRUK.restaurantId : localStorage.getItem("adminRestaurantId")) && pedido.restaurantId === getRestaurantId()) {
     refrescarModuloActualGRUK();
   }
 });
 
 socket.on("pedido:actualizado", (pedido) => {
-  if (pedido.restaurantId === getRestaurantId()) {
+  if (adminReadyGRUK && (contextoEmpresaGRUK ? contextoEmpresaGRUK.restaurantId : localStorage.getItem("adminRestaurantId")) && pedido.restaurantId === getRestaurantId()) {
     refrescarModuloActualGRUK();
   }
 });
 
 socket.on("menu:actualizado", (payload) => {
-  if (payload.restaurantId === getRestaurantId()) {
+  if (adminReadyGRUK && (contextoEmpresaGRUK ? contextoEmpresaGRUK.restaurantId : localStorage.getItem("adminRestaurantId")) && payload.restaurantId === getRestaurantId()) {
     refrescarModuloActualGRUK();
   }
 });
 
 socket.on("llamado:nuevo", (llamado) => {
-  if (llamado.restaurantId === getRestaurantId()) {
+  if (adminReadyGRUK && (contextoEmpresaGRUK ? contextoEmpresaGRUK.restaurantId : localStorage.getItem("adminRestaurantId")) && llamado.restaurantId === getRestaurantId()) {
     refrescarModuloActualGRUK();
   }
 });
 
 socket.on("llamado:actualizado", (llamado) => {
-  if (llamado.restaurantId === getRestaurantId()) {
+  if (adminReadyGRUK && (contextoEmpresaGRUK ? contextoEmpresaGRUK.restaurantId : localStorage.getItem("adminRestaurantId")) && llamado.restaurantId === getRestaurantId()) {
     refrescarModuloActualGRUK();
   }
 });
@@ -290,14 +293,31 @@ document.addEventListener("DOMContentLoaded", async () => {
   const grukAuthToken =
     localStorage.getItem("grukAuthToken");
 
+  if (grukAuthToken && sessionStorage.getItem("grukEnterpriseToken")) {
+    try {
+      contextoEmpresaGRUK = await cargarContextoEmpresaGRUK();
+      if (restaurantIdUrl && restaurantIdUrl !== contextoEmpresaGRUK.restaurantId) throw new Error("Contexto incorrecto");
+      document.getElementById("gruk-tenant").textContent = contextoEmpresaGRUK.empresaNombre;
+      for (const button of document.querySelectorAll("#menuAdminGRUK button")) {
+        const action = button.getAttribute("onclick") || "";
+        const match = action.match(/cargarModuloGRUK\('([^']+)'\)/);
+        if (match && !GRUKModuleRegistry.enabled(match[1], contextoEmpresaGRUK)) button.style.display = "none";
+      }
+    } catch (error) {
+      document.getElementById("contenidoPrincipalGRUK").textContent = "No fue posible validar la sesión empresarial. Revisa tu conexión o inicia sesión nuevamente.";
+      return;
+    }
+  }
+
   if (
-    !adminRestaurantId ||
+    (!contextoEmpresaGRUK && !adminRestaurantId) ||
     !grukAuthToken ||
-    (restaurantIdUrl && restaurantIdUrl !== adminRestaurantId)
+    (!contextoEmpresaGRUK && restaurantIdUrl && restaurantIdUrl !== adminRestaurantId)
   ) {
     window.location.href = "/login.html";
     return;
   }
 
+  adminReadyGRUK = true;
   await cargarModuloGRUK("centro-control");
 });
