@@ -116,7 +116,7 @@ router.post(
         restauranteId: datos.restaurantId
       }).select("_id").lean();
       if (!sede) {
-        return res.status(403).json({ ok: false, error: "Sede fuera de empresa o restaurante" });
+        return res.status(datos.restaurantId === null ? 400 : 403).json({ ok: false, error: "Sede fuera de empresa o restaurante" });
       }
     }
 
