@@ -20,14 +20,16 @@ function serviceError(statusCode, message) {
 }
 
 function filtroTenant(auth, extra = {}) {
+  if (!auth?.empresaId || !mongoose.Types.ObjectId.isValid(auth.empresaId)) throw serviceError(401, "Empresa autenticada requerida");
+  if (![ROLES_GRUK.DUENO, ROLES_GRUK.ADMIN_SEDE].includes(auth.rol)) throw serviceError(403, "Rol no autorizado");
   const filtro = {
+    ...extra,
     empresaId: auth.empresaId,
-    deletedAt: null,
-    ...extra
+    deletedAt: null
   };
 
   if (auth.rol === ROLES_GRUK.ADMIN_SEDE) {
-    if (!auth.sedeId) {
+    if (!auth.sedeId || !mongoose.Types.ObjectId.isValid(auth.sedeId)) {
       throw serviceError(403, "ADMIN_SEDE requiere una sede autorizada");
     }
     filtro.sedeId = auth.sedeId;
@@ -131,6 +133,7 @@ async function confirmarItemPlanPago({
     );
   }
 
+  filtroTenant(auth);
   return confirmarItemPagado({
     empresaId:
       auth.empresaId,
