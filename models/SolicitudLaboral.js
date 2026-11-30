@@ -5,7 +5,7 @@ const solicitudLaboralSchema = new mongoose.Schema({
   sedeId: { type: mongoose.Schema.Types.ObjectId, ref: "Sede", default: null, index: true },
   restaurantId: {
     type: String,
-    required: true
+    default: null
   },
   empleadoId: {
     type: mongoose.Schema.Types.ObjectId,
