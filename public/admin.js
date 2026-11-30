@@ -233,7 +233,29 @@ if (nombreModulo === "mensajes" && typeof inicializarMensajesGRUK === "function"
 
     if (contenedor && typeof generarBloqueFinancieroGRUK === "function") {
       if (contextoEmpresaGRUK && !contextoEmpresaGRUK.restaurantId) {
-        contenedor.textContent = "Estado de resultados pendiente de conciliación multisectorial. No se presentan cifras incompletas como resultados definitivos.";
+        contenedor.textContent = "Consultando registros financieros de la sede...";
+        try {
+          const {empresaId, sedeId} = contextoEmpresaGRUK;
+          const response = await grukFetch("/api/finanzas/resumen/" + encodeURIComponent(empresaId) + "?sedeId=" + encodeURIComponent(sedeId), {cache:"no-store"});
+          const data = await response.json();
+          if (!response.ok || !data.ok || !data.resumen) throw new Error("Resumen no disponible");
+          const {ingresos, gastos, numeroVentas, numeroGastos} = data.resumen;
+          if (![ingresos,gastos,numeroVentas,numeroGastos].every(Number.isFinite)) throw new Error("Datos financieros inválidos");
+          contenedor.textContent = "";
+          const heading = document.createElement("h3");
+          heading.textContent = "Registros financieros de la sede — acumulado";
+          contenedor.appendChild(heading);
+          for (const [label,value] of [["Ventas pagadas",formatoCOPFinanzas(ingresos)],["Gastos registrados",formatoCOPFinanzas(gastos)],["Número de ventas",numeroVentas],["Número de gastos",numeroGastos]]) {
+            const p = document.createElement("p");
+            p.textContent = label + ": " + value;
+            contenedor.appendChild(p);
+          }
+          const note = document.createElement("p");
+          note.textContent = "Resumen parcial: no representa utilidad neta ni flujo de caja. Costos y nómina pendientes de conciliación.";
+          contenedor.appendChild(note);
+        } catch (error) {
+          contenedor.textContent = "No se pudo consultar el resumen financiero. No se mostrarán cifras estimadas.";
+        }
       } else {
         const f = await calcularFinanzasGRUK(getRestaurantId());
         contenedor.innerHTML = generarBloqueFinancieroGRUK(f);
