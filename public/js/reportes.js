@@ -1,8 +1,26 @@
 let datosManualDashboard = [];
 
 function getRestaurantIdManual() {
-  const input = document.getElementById("restaurantIdInput");
-  return input ? input.value || "rest1" : getRestaurantId();
+  if (typeof contextoEmpresaGRUK !== "undefined" && contextoEmpresaGRUK && !contextoEmpresaGRUK.restaurantId)
+    return "empresa_" + contextoEmpresaGRUK.empresaId + "_sede_" + contextoEmpresaGRUK.sedeId;
+  return getRestaurantId();
+}
+async function generarReporteEmpresaGRUK(ctx) {
+  const ventana = window.open("", "_blank");
+  if (!ventana) { alert("Permite ventanas emergentes para consultar el reporte."); return; }
+  ventana.opener = null;
+  ventana.document.body.textContent = "Consultando información empresarial...";
+  try {
+    const query = new URLSearchParams({sedeId:ctx.sedeId,precision:"exact",cobertura:"1"});
+    const res = await grukFetch("/api/finanzas/resumen/"+encodeURIComponent(ctx.empresaId)+"?"+query);
+    if (!res.ok) throw new Error("Reporte no disponible");
+    const data = await res.json();
+    if (!/^\d+\.\d{2}$/.test(data.ingresos) || !/^\d+\.\d{2}$/.test(data.gastos)) throw new Error("Importes inválidos");
+    ventana.document.body.replaceChildren();
+    for (const line of ["Reporte ejecutivo empresarial", "Acumulado de registros disponibles de la sede", "Ingresos registrados: COP "+data.ingresos, "Gastos registrados: COP "+data.gastos, "Nómina y utilidad neta pendientes de conciliación. No constituye un estado financiero completo."]) {
+      const p = ventana.document.createElement("p"); p.textContent=line; ventana.document.body.appendChild(p);
+    }
+  } catch { ventana.document.body.textContent="No fue posible obtener información verificada. No se generó un reporte con valores ficticios."; }
 }
 
 function guardarDatosDashboard() {
@@ -94,12 +112,8 @@ function inicializarReportesGRUK() {
   pintarDatosManualDashboard();
 }
 async function generarReporteEjecutivo() {
-  const restaurantId =
-    new URLSearchParams(window.location.search).get("restaurantId") ||
-    localStorage.getItem("adminRestaurantId") ||
-    "rest1";
-
-  console.log("REPORTE restaurantId:", restaurantId);
+  if (typeof contextoEmpresaGRUK !== "undefined" && contextoEmpresaGRUK && !contextoEmpresaGRUK.restaurantId) return generarReporteEmpresaGRUK(contextoEmpresaGRUK);
+  const restaurantId = getRestaurantId();
 
   const periodo =
     document.getElementById("periodoReporte")?.value || "mensual";
