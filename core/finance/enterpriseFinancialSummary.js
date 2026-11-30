@@ -37,4 +37,19 @@ function exactFinancialSummary(ventas, gastos) {
     advertencia: 'Los valores provienen de campos Number existentes; la precision previa al almacenamiento no puede recuperarse.'
   });
 }
-module.exports = { persistedCents, exactFinancialSummary };
+// Separate read-only view: no net profit is asserted without payroll reconciliation.
+function exactCostCoverage(ventas) {
+  const reliable = ventas.filter(v => v.metadata?.costoCongelado === true);
+  const costs = sum(reliable, 'costoTotal');
+  const revenue = sum(reliable, 'total');
+  const gross = revenue - costs;
+  return {
+    ventasTotales: ventas.length,
+    ventasConCosto: reliable.length,
+    costosConfiables: formatCents(costs),
+    utilidadBrutaConfiable: ventas.length > 0 && reliable.length === ventas.length
+      ? (gross < 0n ? '-' : '') + formatCents(gross < 0n ? -gross : gross) : null,
+    nominaConciliada: false
+  };
+}
+module.exports = { persistedCents, exactFinancialSummary, exactCostCoverage };
