@@ -232,8 +232,12 @@ if (nombreModulo === "mensajes" && typeof inicializarMensajesGRUK === "function"
     const contenedor = document.getElementById("resultadoFinanzasGRUK");
 
     if (contenedor && typeof generarBloqueFinancieroGRUK === "function") {
-      const f = await calcularFinanzasGRUK(getRestaurantId());
-      contenedor.innerHTML = generarBloqueFinancieroGRUK(f);
+      if (contextoEmpresaGRUK && !contextoEmpresaGRUK.restaurantId) {
+        contenedor.textContent = "Estado de resultados pendiente de conciliación multisectorial. No se presentan cifras incompletas como resultados definitivos.";
+      } else {
+        const f = await calcularFinanzasGRUK(getRestaurantId());
+        contenedor.innerHTML = generarBloqueFinancieroGRUK(f);
+      }
     }
 
     if (typeof inicializarTesoreriaGRUK === "function") {
