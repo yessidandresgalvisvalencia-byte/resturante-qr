@@ -3,13 +3,20 @@ function formatoCOPFinanzas(valor) {
 }
 
 function getRestaurantIdFinanzas() {
-  return (
-    new URLSearchParams(window.location.search).get("restaurantId") ||
-    localStorage.getItem("adminRestaurantId") ||
-    "rest1"
-  );
+  if (typeof contextoEmpresaGRUK !== "undefined" && contextoEmpresaGRUK) {
+    if (!contextoEmpresaGRUK.restaurantId) throw new Error("Estado de resultados multisectorial pendiente de conciliación");
+    return contextoEmpresaGRUK.restaurantId;
+  }
+  return getRestaurantId();
+}
+function claveFinanzasGRUK() {
+  if (typeof contextoEmpresaGRUK !== "undefined" && contextoEmpresaGRUK && !contextoEmpresaGRUK.restaurantId) {
+    return "empresa_" + contextoEmpresaGRUK.empresaId + "_sede_" + contextoEmpresaGRUK.sedeId;
+  }
+  return getRestaurantIdFinanzas();
 }
 async function getEmpresaIdFinanzas() {
+  if (typeof contextoEmpresaGRUK !== "undefined" && contextoEmpresaGRUK) return contextoEmpresaGRUK.empresaId;
   const restaurantId = getRestaurantIdFinanzas();
 
   if (!restaurantId) {
@@ -1851,7 +1858,7 @@ No reduzca personal ni capacidad logística. El problema no es exceso operativo:
 
   const diferencia = Math.abs(valor - nuevoValor);
 
-  const restaurantId = getRestaurantId();
+  const restaurantId = claveFinanzasGRUK();
   const fechaGasto = new Date().toISOString();
 
   try {
@@ -1864,6 +1871,7 @@ No reduzca personal ni capacidad logística. El problema no es exceso operativo:
       },
       body: JSON.stringify({
         empresaId,
+        ...(typeof contextoEmpresaGRUK !== "undefined" && contextoEmpresaGRUK ? {sedeId:contextoEmpresaGRUK.sedeId} : {}),
         concepto: nombre,
         categoria,
         monto: valor,
