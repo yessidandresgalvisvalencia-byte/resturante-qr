@@ -236,16 +236,16 @@ if (nombreModulo === "mensajes" && typeof inicializarMensajesGRUK === "function"
         contenedor.textContent = "Consultando registros financieros de la sede...";
         try {
           const {empresaId, sedeId} = contextoEmpresaGRUK;
-          const response = await grukFetch("/api/finanzas/resumen/" + encodeURIComponent(empresaId) + "?sedeId=" + encodeURIComponent(sedeId), {cache:"no-store"});
+          const response = await grukFetch("/api/finanzas/resumen/" + encodeURIComponent(empresaId) + "?sedeId=" + encodeURIComponent(sedeId) + "&precision=exact", {cache:"no-store"});
           const data = await response.json();
-          if (!response.ok || !data.ok || !data.resumen) throw new Error("Resumen no disponible");
-          const {ingresos, gastos, numeroVentas, numeroGastos} = data.resumen;
-          if (![ingresos,gastos,numeroVentas,numeroGastos].every(Number.isFinite)) throw new Error("Datos financieros inválidos");
+          if (!response.ok || !data.ok || !data.resumenExacto) throw new Error("Resumen no disponible");
+          const {ingresos, gastos, unidad} = data.resumenExacto;
+          if (unidad !== "COP" || ![ingresos,gastos].every(v => typeof v === "string" && /^\d+\.\d{2}$/.test(v))) throw new Error("Datos financieros inválidos");
           contenedor.textContent = "";
           const heading = document.createElement("h3");
           heading.textContent = "Registros financieros de la sede — acumulado";
           contenedor.appendChild(heading);
-          for (const [label,value] of [["Ventas pagadas",formatoCOPFinanzas(ingresos)],["Gastos registrados",formatoCOPFinanzas(gastos)],["Número de ventas",numeroVentas],["Número de gastos",numeroGastos]]) {
+          for (const [label,value] of [["Ventas pagadas",ingresos + " COP"],["Gastos registrados",gastos + " COP"]]) {
             const p = document.createElement("p");
             p.textContent = label + ": " + value;
             contenedor.appendChild(p);
