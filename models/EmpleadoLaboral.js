@@ -6,7 +6,7 @@ const empleadoLaboralSchema = new mongoose.Schema(
     sedeId: { type: mongoose.Schema.Types.ObjectId, ref: "Sede", default: null, index: true },
     restaurantId: {
       type: String,
-      required: true,
+      default: null,
       index: true
     },
 
@@ -91,9 +91,10 @@ const empleadoLaboralSchema = new mongoose.Schema(
 empleadoLaboralSchema.index({ empresaId: 1, sedeId: 1, activo: 1 });
 empleadoLaboralSchema.index(
   { restaurantId: 1, documento: 1 },
-  { unique: true }
+  { unique: true, partialFilterExpression: { restaurantId: { $type: "string" } } }
 );
 
+empleadoLaboralSchema.index({empresaId:1,sedeId:1,documento:1},{unique:true,partialFilterExpression:{restaurantId:null,empresaId:{$type:"objectId"},sedeId:{$type:"objectId"}},name:"laboral_empresa_sede_documento"});
 module.exports = mongoose.model(
   "EmpleadoLaboral",
   empleadoLaboralSchema
