@@ -562,6 +562,7 @@ function obtenerTokenLaboralGRUK() {
 }
 
 function regenerarTokenLaboralGRUK() {
+  if (!restaurantIdLaboral) { alert("QR laboral multisectorial pendiente de autorización segura."); return; }
   const clave = `tokenLaboral_GRUK_${claveLaboralGRUK}`;
 
   const nuevoToken =
@@ -576,6 +577,7 @@ function regenerarTokenLaboralGRUK() {
 }
 
 function generarQRLaboralGRUK() {
+  if (!restaurantIdLaboral) { alert("QR laboral multisectorial pendiente de autorización segura."); return; }
   const contenedor = document.getElementById("qrLaboralGRUK");
   if (!contenedor) return;
 
@@ -628,6 +630,7 @@ function generarQRLaboralGRUK() {
 }
 
 function copiarLinkLaboralGRUK() {
+  if (!restaurantIdLaboral) { alert("QR laboral multisectorial pendiente de autorización segura."); return; }
   const link =
     localStorage.getItem(`linkLaboral_GRUK_${claveLaboralGRUK}`);
 
@@ -637,6 +640,7 @@ function copiarLinkLaboralGRUK() {
 }
 
 function descargarQRLaboralGRUK() {
+  if (!restaurantIdLaboral) { alert("QR laboral multisectorial pendiente de autorización segura."); return; }
   const qrImg =
     document.querySelector("#qrLaboralCanvas img") ||
     document.querySelector("#qrLaboralCanvas canvas");
@@ -661,6 +665,7 @@ function descargarQRLaboralGRUK() {
 }
 
 function imprimirQRLaboralGRUK() {
+  if (!restaurantIdLaboral) { alert("QR laboral multisectorial pendiente de autorización segura."); return; }
   const contenido = document.getElementById("qrLaboralGRUK").innerHTML;
 
   const ventana = window.open("", "_blank");
