@@ -236,7 +236,7 @@ if (nombreModulo === "mensajes" && typeof inicializarMensajesGRUK === "function"
         contenedor.textContent = "Consultando registros financieros de la sede...";
         try {
           const {empresaId, sedeId} = contextoEmpresaGRUK;
-          const response = await grukFetch("/api/finanzas/resumen/" + encodeURIComponent(empresaId) + "?sedeId=" + encodeURIComponent(sedeId) + "&precision=exact", {cache:"no-store"});
+          const response = await grukFetch("/api/finanzas/resumen/" + encodeURIComponent(empresaId) + "?sedeId=" + encodeURIComponent(sedeId) + "&precision=exact&cobertura=1", {cache:"no-store"});
           const data = await response.json();
           if (!response.ok || !data.ok || !data.resumenExacto) throw new Error("Resumen no disponible");
           const {ingresos, gastos, unidad} = data.resumenExacto;
@@ -250,8 +250,16 @@ if (nombreModulo === "mensajes" && typeof inicializarMensajesGRUK === "function"
             p.textContent = label + ": " + value;
             contenedor.appendChild(p);
           }
+          const cobertura = data.cobertura;
+          if (!cobertura || !Number.isSafeInteger(cobertura.ventasTotales) || !Number.isSafeInteger(cobertura.ventasConCosto) || cobertura.ventasConCosto < 0 || cobertura.ventasConCosto > cobertura.ventasTotales || typeof cobertura.costosConfiables !== "string" || !/^\d+\.\d{2}$/.test(cobertura.costosConfiables)) throw new Error("Cobertura inválida");
+          const gross = cobertura.utilidadBrutaConfiable;
+          for (const [label,value] of [["Ventas con costo verificado",cobertura.ventasConCosto + " / " + cobertura.ventasTotales],["Costos verificados",cobertura.costosConfiables + " COP"],["Utilidad bruta",cobertura.ventasTotales > 0 && cobertura.ventasTotales === cobertura.ventasConCosto && typeof gross === "string" && /^-?\d+\.\d{2}$/.test(gross) ? gross + " COP" : "No determinada"]]) {
+            const p = document.createElement("p");
+            p.textContent = label + ": " + value;
+            contenedor.appendChild(p);
+          }
           const note = document.createElement("p");
-          note.textContent = "Resumen parcial: no representa utilidad neta ni flujo de caja. Costos y nómina pendientes de conciliación.";
+          note.textContent = "Resumen parcial: no representa utilidad neta ni flujo de caja. Nómina pendiente de conciliación.";
           contenedor.appendChild(note);
         } catch (error) {
           contenedor.textContent = "No se pudo consultar el resumen financiero. No se mostrarán cifras estimadas.";
