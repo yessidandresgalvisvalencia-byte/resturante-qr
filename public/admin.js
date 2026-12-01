@@ -165,6 +165,7 @@ async function cargarModuloGRUK(nombreModulo) {
     cargarCSSModuloGRUK(nombreModulo);
 
     const res = await grukFetch(`/modulos/${nombreModulo}.html`);
+    if (!res.ok) throw new Error("Módulo no disponible");
     const html = await res.text();
     
 
@@ -207,7 +208,7 @@ if (nombreModulo === "costos" && typeof inicializarCostosGRUK === "function") {
 }
 
 if (nombreModulo === "deudas" && typeof inicializarDeudasGRUK === "function") {
-  inicializarDeudasGRUK();
+  await inicializarDeudasGRUK();
 }
 if (nombreModulo === "mensajes" && typeof inicializarMensajesGRUK === "function") {
   await inicializarMensajesGRUK();
