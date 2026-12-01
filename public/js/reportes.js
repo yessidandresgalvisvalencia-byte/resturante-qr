@@ -14,7 +14,9 @@ async function generarReporteEmpresaGRUK(ctx) {
     const query = new URLSearchParams({sedeId:ctx.sedeId,precision:"exact",cobertura:"1"});
     const res = await grukFetch("/api/finanzas/resumen/"+encodeURIComponent(ctx.empresaId)+"?"+query);
     if (!res.ok) throw new Error("Reporte no disponible");
-    const data = await res.json();
+    const payload = await res.json();
+    if (!payload.ok || !payload.resumenExacto || payload.resumenExacto.unidad !== "COP") throw new Error("Resumen inválido");
+    const data = payload.resumenExacto;
     if (!/^\d+\.\d{2}$/.test(data.ingresos) || !/^\d+\.\d{2}$/.test(data.gastos)) throw new Error("Importes inválidos");
     ventana.document.body.replaceChildren();
     for (const line of ["Reporte ejecutivo empresarial", "Acumulado de registros disponibles de la sede", "Ingresos registrados: COP "+data.ingresos, "Gastos registrados: COP "+data.gastos, "Nómina y utilidad neta pendientes de conciliación. No constituye un estado financiero completo."]) {
