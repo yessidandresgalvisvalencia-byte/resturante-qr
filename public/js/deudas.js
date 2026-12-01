@@ -6,7 +6,7 @@ function claveDeudasGRUK() {
 function deudaMultisectorGRUK() { return typeof contextoEmpresaGRUK !== "undefined" && contextoEmpresaGRUK && !contextoEmpresaGRUK.restaurantId; }
 function escaparDeudaGRUK(v) { return String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
-async function inicializarDeudaGRUK() {
+async function inicializarDeudasGRUK() {
   cargarDeudasGRUK();
   mostrarDeudasGRUK();
 
