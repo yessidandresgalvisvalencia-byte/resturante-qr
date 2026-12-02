@@ -1,6 +1,6 @@
 "use strict";
 const test=require("node:test"),assert=require("node:assert/strict"),crypto=require("node:crypto"),mongoose=require("mongoose"),N=require("../../modules/finanzas-personales/services/transferenciaDirectaPersonal.service"),T=require("../../modules/finanzas-personales/models/transferenciaDirectaPersonal.model"),C=require("../../modules/finanzas-personales/models/cuentaFinanciera.model"),O=require("../../modules/finanzas-personales/models/outboxPersonal.model"),Ciclo=require("../../modules/finanzas-personales/services/cicloCuentaPersonal.service"),P=require("../../modules/finanzas-personales/services/patrimonioPersonal.service");
-const {u,a,b,fecha,cuenta,cop,solicitud,fixture,cursor,entorno}=require("./helpers/transferenciaDirectaFake");
+const {u,a,b,fecha,cuenta,cop,solicitud,fixture,cursor,entorno,sembrarCapacidad}=require("./helpers/transferenciaDirectaFake");
 test("recibo liga solicitud, ambas fotografías, payload y hash sin cambiar fuentes",()=>{const r=fixture(),antes=cop(r);assert.equal(N.verificar(r),r);assert.deepEqual(r,antes);assert.equal(N.resumen(r).certificaSaldoActual,false);});
 test("contrato estricto rechaza campos ajenos, coerciones y cuentas iguales",()=>{const s=solicitud();for(const x of [{...s,usuarioId:u},{...s,montoMinor:"100"},{...s,montoMinor:0.1},{...s,destinoId:a},{...s,externalId:"otra"}])assert.throws(()=>N.solicitud(u,x),e=>e.statusCode===400);assert.equal(N.solicitud(u,{...s,origenId:a.toUpperCase(),externalId:s.externalId.toUpperCase()}).externalId,s.externalId);});
 test("deltas, dueño, fuente y payload adulterados se rechazan aun recalculando hash",()=>{for(const mutar of [r=>r.posterior.origen.saldoMinor++,r=>r.posterior.destino.saldoMinor++,r=>r.anterior.origen.usuarioId=b,r=>r.posterior.destino._id=a,r=>r.payload.montoMinor++,r=>r.posterior.destino.requiereReconciliacion=false,r=>r.posterior.origen.saldoMinor=0.1]){const r=fixture();mutar(r);r.hashActual=N.hash(r);assert.throws(()=>N.verificar(r));}});
@@ -21,18 +21,6 @@ test("guardia de conciliación incorpora fecha protegida de transferencia direct
 
 // Historial sintético: documentos de menos de 1 MiB cada uno y cadena válida.
 // Los soportes Mixed conservan originales extensos; no se recortan para caber.
-function sembrarCapacidad(f,coleccion,bytesObjetivo){
- const state=f.state(),limite=16*1024*1024;assert.ok(bytesObjetivo<=limite);
- for(let i=0;i<18;i++){
-  const r=fixture();r.secuencia=i+1;r.hashAnterior=state.recibos.at(-1)?.hashActual||N.GENESIS;r.outboxEventId="fp-transfer-"+crypto.createHash("sha256").update(r.externalId).digest("hex");
-  if(coleccion==="recibos")r.anterior.origen.soporteOriginal="á".repeat(450000);
-  r.hashActual=N.hash(r);state.recibos.push(r);
-  state.outboxes.push({usuarioId:u,eventId:r.outboxEventId,eventName:"MOVIMIENTO_PATRIMONIAL",aggregateType:"TRANSFERENCIA_PROPIA",aggregateId:a,payload:cop(r.payload),...(coleccion==="outboxes"?{soporteLegado:"á".repeat(450000)}:{})});
- }
- const medir=()=>state[coleccion].reduce((n,r)=>n+Buffer.byteLength(JSON.stringify(N.canon(r))),0);let restante=bytesObjetivo-medir();assert.ok(restante>0);
- for(let i=0;i<18;i++){const r=state[coleccion][i],cantidad=Math.ceil(restante/(18-i));restante-=cantidad;if(coleccion==="recibos"){r.anterior.origen.soporteOriginal+="x".repeat(cantidad);r.hashAnterior=i?state.recibos[i-1].hashActual:N.GENESIS;r.hashActual=N.hash(r);}else r.soporteLegado+="x".repeat(cantidad);}
- assert.equal(medir(),bytesObjetivo);assert.ok(state[coleccion].every(r=>Buffer.byteLength(JSON.stringify(N.canon(r)))<1024*1024));
-}
 test("límite acumulado de recibos se comprueba antes de confirmar y conserva GET/replay previos",async()=>{await entorno(async f=>{
  sembrarCapacidad(f,"recibos",16*1024*1024-512);const anterior=cop(f.state()),s=solicitud(),previo=anterior.recibos[0];
  assert.equal((await N.consultar(u,previo.externalId)).hash,previo.hashActual);

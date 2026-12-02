@@ -10,6 +10,8 @@ async function probarAdmisionTraspasos(){
  const borrador=await B.create({usuarioId:u,canal:"TEXTO",textoOriginal:"Pasé 100 pesos de efectivo a Nequi",items:[{tipo:"TRANSFERENCIA_PROPIA",montoMinor:100,cuentaOrigen:"EFECTIVO",cuentaDestino:"NEQUI",concepto:"Traspaso",categoria:"Ahorro",fecha,confianza:100,estado:"LISTO"}]}),sol={confirmacion:true,solicitudId:"admision_"+crypto.randomUUID(),versionBorrador:Recibos.versionBorrador(await B.findById(borrador._id).lean())},directa={origenId:String(cs[0]._id),destinoId:String(cs[1]._id),montoMinor:100,externalId:crypto.randomUUID()};
  const previo=process.env.PERSONAL_IDEMPOTENCY_SECRET;process.env.PERSONAL_IDEMPOTENCY_SECRET="admision-aislada-no-produccion";
  try{
+  // El historial999 debe rechazar anulación que dejaría sin cupo su restauración.
+  const S=require(base+"services/cicloTransferenciaDirectaPersonal.service"),antes=await C.find({usuarioId:u}).sort({_id:1}).lean();await assert.rejects(S.aplicar(u,rs[0].externalId,"ANULACION",{confirmacion:true,motivo:"Ensayo de reserva sin cupo futuro",versionTransferencia:rs[0].hashActual},crypto.randomUUID()),e=>e.statusCode===409);assert.equal(await T.countDocuments({usuarioId:u}),999);assert.deepEqual(await C.find({usuarioId:u}).sort({_id:1}).lean(),antes);assert.equal(await Cursor.findById(String(u)).lean(),null);
   const race=await Promise.allSettled([P.transferir(u,directa),A.aprobar(u,borrador._id,null,sol)]);assert.equal(race.filter(r=>r.status==="fulfilled").length,1);assert.equal(race.find(r=>r.status==="rejected").reason.statusCode,409);
   assert.equal(await T.countDocuments({usuarioId:u})+await R.countDocuments({usuarioId:u}),1000);assert.equal((await C.find({usuarioId:u}).lean()).reduce((n,c)=>n+BigInt(c.saldoMinor),0n),3000n);
   assert.deepEqual(await T.collection.find({usuarioId:u,secuencia:{$lte:999}}).sort({secuencia:1}).toArray(),rs);
@@ -18,7 +20,7 @@ async function probarAdmisionTraspasos(){
   if(race[0].status==="fulfilled"){assert.equal((await N.consultar(u,directa.externalId)).confirmado,true);assert.equal((await P.transferir(u,directa)).duplicado,true);await assert.rejects(A.aprobar(u,borrador._id,null,sol),e=>e.statusCode===409);}
   else{assert.equal((await Recibos.consultar(u,sol.solicitudId)).confirmado,true);assert.equal((await A.aprobar(u,borrador._id,null,sol)).recibo.duplicado,true);await assert.rejects(P.transferir(u,directa),e=>e.statusCode===409);}
   assert.deepEqual(await Cursor.findById(String(u)).lean(),control);
-  console.log("FP_ADMISION_TRASPASOS_COMBINADOS_MONGO",JSON.stringify({cuentasDisjuntas:true,carreraDirectaConversacionalUnaVez:true,total1000:true,totalMinor3000:true,originales999Exactos:true,revisionCompartidaAtomica:true,replaySinConsumo:true,guardiaLegible:true,datos:"sinteticos"}));
+  console.log("FP_ADMISION_TRASPASOS_COMBINADOS_MONGO",JSON.stringify({cuentasDisjuntas:true,carreraDirectaConversacionalUnaVez:true,total1000:true,totalMinor3000:true,originales999Exactos:true,revisionCompartidaAtomica:true,reservaRestauracionSinCupoRechazada:true,replaySinConsumo:true,guardiaLegible:true,datos:"sinteticos"}));
  }finally{if(previo===undefined)delete process.env.PERSONAL_IDEMPOTENCY_SECRET;else process.env.PERSONAL_IDEMPOTENCY_SECRET=previo;}
 }
 module.exports={probarAdmisionTraspasos};

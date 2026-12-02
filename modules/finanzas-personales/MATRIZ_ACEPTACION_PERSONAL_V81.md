@@ -1,6 +1,16 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r160 — 2 de diciembre de 2026 (Colombia)
+## Corte vigente r161 — 2 de diciembre de 2026 (Colombia)
+
+Padre9e3993bc/base652126a verificados;389 abierto,407 issue abierto con cuatro comentarios;Actions padre sin ejecuciones. [CICLO_TRANSFERENCIA_DIRECTA_V81.md](CICLO_TRANSFERENCIA_DIRECTA_V81.md) conserva contrato API, aceptación, pruebas/límites y siguiente paso.
+
+Un bloque candidato de API/persistencia/recuperación: anular/restaurar transferencia protegida mediante filas insert-only en misma colección, original intacto, consentimiento/motivo/versiones/clave estable/propietario. Compensaciones exactas atómicas con outbox/recibo, GET de estado y recibo histórico, replay viejo sin efectos, referencias/alternancia verificadas. Reserva un cupo y1MiB de recibo/transporte por anulación vigente; escrituras directas/conversacionales no consumen reserva. Restaurar exige fondos/cuentas válidos; no se garantiza restitución ante fallos externos. Hash legado/política28/backupV34-47 conservados.
+
+Local19nuevos/19,48dirigidos, módulo1689aprobados/9omisiones, ci:personal349/4, backup/roles46/46;0fallos/cancelaciones. Cifrado/BSON de original/ciclos/transporte validado en memoria; no acredita backup independiente operacional. Mongo de carreras/identidad/preservación/reserva preparado, pendiente de ejecución y CI propia. Interfaz del ciclo aún pendiente; no se publica API parcial a Render.
+
+Siguiente: UI con estado/confirmación/motivo y diario de solicitud estable antes de POST; ante respuesta perdida consultar recibo del UUID, sin nueva clave ni mezcla de dueño. Después metas/archivo verificable. CI exacta/13jobs/Mongo110/Chromium33 y marcadores de ciclo, #407/custodio/anclas/auditoría reales, backups/retención/accesos/credenciales/restauración/RPO-RTO, roles/índices/validadores/migración/configuración, seguridad/dispositivos/carga/compatibilidad/informe final siguen pendientes. Sin merge/Render/main/Empresarial/Blushéa/datos reales/costos. Tarea activa; aceptación remota/global pendiente.
+
+## Antecedente r160 — 2 de diciembre de 2026 (Colombia)
 
 Padre daeec9f4/base652126a verificados;389 abierto,407 issue abierto con cuatro comentarios;Actions padre sin ejecuciones. [ADMISION_TRASPASOS_COMBINADOS_V81.md](ADMISION_TRASPASOS_COMBINADOS_V81.md) conserva aceptación, reproducción, pruebas/límites y siguiente paso.
 

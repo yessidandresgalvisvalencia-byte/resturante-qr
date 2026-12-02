@@ -1,4 +1,5 @@
 "use strict";
+const assert=require("node:assert/strict");
 const crypto=require("node:crypto"),mongoose=require("mongoose"),base="../../../modules/finanzas-personales/",N=require(base+"services/transferenciaDirectaPersonal.service"),T=require(base+"models/transferenciaDirectaPersonal.model"),C=require(base+"models/cuentaFinanciera.model"),O=require(base+"models/outboxPersonal.model"),Ciclo=require(base+"services/cicloCuentaPersonal.service"),R=require(base+"models/reciboAprobacionPersonal.model"),Cursor=require(base+"models/CursorCompensacionPersonal");
 const u="a".repeat(24),a="b".repeat(24),b="c".repeat(24),fecha=new Date("2026-12-01T12:00:00Z"),cuenta=(_id,nombre,saldoMinor)=>({_id,usuarioId:u,nombre,saldoMinor,moneda:"COP",activa:true,requiereReconciliacion:false});
 function cop(v){if(v instanceof Date)return new Date(+v);if(v instanceof mongoose.Types.ObjectId)return new mongoose.Types.ObjectId(String(v));if(v===null||typeof v!=="object")return v;if(Array.isArray(v))return v.map(cop);return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,cop(x)]));}
@@ -13,7 +14,7 @@ async function entorno(fn,{admisionReal=false}={}){
  Cursor.findOneAndUpdate=async(f,op,opts)=>{if(!opts.session?.inTransaction())throw Error("SESION_DE_CURSOR_AUSENTE");state.cursor=state.cursor||{_id:f._id,secuencia:0,hashActual:N.GENESIS,revisionCompatibilidad:0};if(state.cursor._id!==f._id||!Number.isSafeInteger(state.cursor.revisionCompatibilidad)||state.cursor.revisionCompatibilidad>=Number.MAX_SAFE_INTEGER)throw Object.assign(Error("Cursor inválido"),{statusCode:409});state.cursor.revisionCompatibilidad++;return cop(state.cursor);};
  R.collection.find=f=>cursor(state.aprobaciones.filter(r=>String(r.usuarioId)===String(f.usuarioId)));R.collection.indexes=async()=>[{key:{usuarioId:1,solicitudId:1},unique:true},{key:{usuarioId:1,borradorId:1,itemIds:1},unique:true}];R.create=async xs=>{state.aprobaciones.push(...cop(xs));return xs;};C.collection.findOne=async f=>cop(state.cuentas.find(c=>c._id===String(f._id)&&c.usuarioId===String(f.usuarioId))||null);
  C.findOne=f=>q(state.cuentas.find(c=>c._id===String(f._id)&&c.usuarioId===String(f.usuarioId))||null);
- C.findOneAndUpdate=async(f,op)=>{escrituras++;const c=state.cuentas.find(c=>c._id===String(f._id)&&c.usuarioId===String(f.usuarioId)&&c.activa&&c.moneda==="COP");if(!c||f.saldoMinor?.$gte!==undefined&&c.saldoMinor<f.saldoMinor.$gte)return null;c.saldoMinor+=op.$inc.saldoMinor;Object.assign(c,op.$set);return cop(c);};
+ C.findOneAndUpdate=async(f,op)=>{escrituras++;const c=state.cuentas.find(c=>c._id===String(f._id)&&c.usuarioId===String(f.usuarioId)&&c.activa&&c.moneda==="COP");if(!c||f.saldoMinor?.$gte!==undefined&&c.saldoMinor<f.saldoMinor.$gte||f.saldoMinor?.$lte!==undefined&&c.saldoMinor>f.saldoMinor.$lte)return null;c.saldoMinor+=op.$inc.saldoMinor;Object.assign(c,op.$set);return cop(c);};
  O.findOne=f=>q(state.outboxes.find(o=>o.eventId===f.eventId&&String(o.usuarioId)===String(f.usuarioId))||null);
  O.create=async xs=>{if(fallo==="outbox")throw Error("OUTBOX_FALLIDO");for(const x of xs)state.outboxes.push({...cop(x),_id:new mongoose.Types.ObjectId(),createdAt:new Date()});return xs;};
  O.collection.find=(f)=>cursor(state.outboxes.filter(o=>String(o.usuarioId)===String(f.usuarioId)&&(f.eventId?f.eventId.$in.includes(o.eventId):o.payload?.registroTransferencia===f["payload.registroTransferencia"])));
@@ -21,4 +22,16 @@ async function entorno(fn,{admisionReal=false}={}){
  T.collection.find=f=>cursor(state.recibos.filter(r=>String(r.usuarioId)===String(f.usuarioId)).sort((a,b)=>a.secuencia-b.secuencia));T.collection.indexes=async()=>[{key:{usuarioId:1,externalId:1},unique:true},{key:{usuarioId:1,secuencia:1},unique:true},{key:{usuarioId:1,outboxEventId:1},unique:true}];T.create=async xs=>{if(fallo==="recibo")throw Error("RECIBO_FALLIDO");state.recibos.push(...cop(xs));return xs;};Ciclo.verificarCuenta=async()=>{};
  try{await fn({state:()=>state,falla:x=>fallo=x,escrituras:()=>escrituras});}finally{Adm.confirmarEnSesion=admitir;R.collection.find=originales.rf;R.collection.indexes=originales.ri;R.create=originales.rc;C.collection.findOne=originales.cf;Cursor.findOneAndUpdate=originales.lock;mongoose.startSession=originales.start;C.findOne=originales.find;C.findOneAndUpdate=originales.update;O.findOne=originales.ofind;O.create=originales.ocreate;O.collection.find=originales.of;O.collection.findOne=originales.ofone;T.collection.find=originales.tf;T.collection.indexes=originales.ti;T.create=originales.tc;Ciclo.verificarCuenta=originales.ciclo;if(originales.secret===undefined)delete process.env.PERSONAL_IDEMPOTENCY_SECRET;else process.env.PERSONAL_IDEMPOTENCY_SECRET=originales.secret;}
 }
-module.exports={u,a,b,fecha,cuenta,cop,solicitud,fixture,cursor,entorno};
+function sembrarCapacidad(f,coleccion,bytesObjetivo){
+ const state=f.state(),limite=16*1024*1024;assert.ok(bytesObjetivo<=limite);
+ for(let i=0;i<18;i++){
+  const r=fixture();r.secuencia=i+1;r.hashAnterior=state.recibos.at(-1)?.hashActual||N.GENESIS;r.outboxEventId="fp-transfer-"+crypto.createHash("sha256").update(r.externalId).digest("hex");
+  if(coleccion==="recibos")r.anterior.origen.soporteOriginal="á".repeat(450000);
+  r.hashActual=N.hash(r);state.recibos.push(r);
+  state.outboxes.push({usuarioId:u,eventId:r.outboxEventId,eventName:"MOVIMIENTO_PATRIMONIAL",aggregateType:"TRANSFERENCIA_PROPIA",aggregateId:a,payload:cop(r.payload),...(coleccion==="outboxes"?{soporteLegado:"á".repeat(450000)}:{})});
+ }
+ const medir=()=>state[coleccion].reduce((n,r)=>n+Buffer.byteLength(JSON.stringify(N.canon(r))),0);let restante=bytesObjetivo-medir();assert.ok(restante>0);
+ for(let i=0;i<18;i++){const r=state[coleccion][i],cantidad=Math.ceil(restante/(18-i));restante-=cantidad;if(coleccion==="recibos"){r.anterior.origen.soporteOriginal+="x".repeat(cantidad);r.hashAnterior=i?state.recibos[i-1].hashActual:N.GENESIS;r.hashActual=N.hash(r);}else r.soporteLegado+="x".repeat(cantidad);}
+ assert.equal(medir(),bytesObjetivo);assert.ok(state[coleccion].every(r=>Buffer.byteLength(JSON.stringify(N.canon(r)))<1024*1024));
+}
+module.exports={u,a,b,fecha,cuenta,cop,solicitud,fixture,cursor,entorno,sembrarCapacidad};
