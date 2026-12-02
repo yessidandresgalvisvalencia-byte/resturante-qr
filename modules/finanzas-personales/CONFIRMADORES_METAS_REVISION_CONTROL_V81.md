@@ -36,3 +36,8 @@ Este bloque queda implementado y publicado pendiente de CI del SHA exacto. Para 
 Verificar HEAD y CI reales al retomar; si no hay ejecución, conservar bloqueo y avanzar en confirmarOrigenCobro/confirmarRevisionOrigen y sus archivos de recibos. Mantener originales, páginas, recuperación y acuses idempotentes. Después revisar escritores de copias y matriz. El servicio gastoInteligentePersonal ya exige saldo conciliado, obligaciones y fecha futura válida con importe del ingreso; este bloque no cambia esas condiciones.
 
 #407 y despliegue siguen pendientes de evidencias reales: custodio independiente/anclajes;backup independiente durable,retención,acceso y credenciales separados;restauración aislada conRPO/RTO;roles/índices/configuración/migración operativos;dispositivos/Safari/carga/revisión independiente e informe final. Sin merge a feature,sin Render,sin main/Empresarial/Blushéa,sin datos reales ni costos nuevos. Tarea activa.
+
+
+## Checkpoint de publicación
+
+Código `63761d5f9876c03eb451aa41acd02bc64625674a`, árbol `994f2314d0d4160fc1bcb05b253983f2bb126577`, padre `c6dbdf2550722bf4c61c07a51859f07550d55ace`. Publicado en integración con expected_sha exacto,force:false;árbol remoto igual a git write-tree. Consulta REST Actions sin filtro de evento tras publicar:total_count0/workflow_runs[]. CI propia pendiente, sin atribuir resultados de ancestros. Cotejar también HEAD documental al retomar. El requisito exacto sigue siendo CI13jobs/110Mongo/33Chromium del SHA vigente, sin cancelar casos ni relajar gates. No hay integración ni Render. Siguiente bloque independiente:origen/revisión específica conservando recibos/páginas y pruebas de fallo;la tarea continúa activa.
