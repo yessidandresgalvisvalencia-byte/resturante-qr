@@ -3074,33 +3074,25 @@ function renderizarTesoreriaGRUK(resumen, proyeccion = null) {
         }).join("")
       : "<li>No hay cuentas configuradas.</li>";
 
+  contenedor.classList.add('gruk-exec-dashboard');
   contenedor.innerHTML = `
-    <p>
-      <strong>Confiabilidad:</strong>
-      ${escaparTesoreriaGRUK(estado)}
-    </p>
+    <div class="gruk-exec-metric"><span>Confiabilidad</span><div>${escaparTesoreriaGRUK(estado)}</div></div>
 
-    <p>
-      <strong>Saldo disponible configurado:</strong>
-      ${saldoTexto}
-    </p>
+    <div class="gruk-exec-metric"><span>Saldo disponible configurado</span><div>${saldoTexto}</div></div>
 
-    <p>
-      <strong>Movimientos sin asignar:</strong>
-      entradas
+    <div class="gruk-exec-metric"><span>Movimientos sin asignar</span><div>entradas
       ${formatoCOPFinanzas(
         noAsignados.entradas?.monto || 0
       )}
       · salidas
       ${formatoCOPFinanzas(
         noAsignados.salidas?.monto || 0
-      )}
-    </p>
+      )}</div></div>
 
     ${resumen?.advertencia
-      ? `<p><strong>Advertencia:</strong> ${escaparTesoreriaGRUK(
+      ? `<div class="gruk-exec-metric"><span>Advertencia</span><div>${escaparTesoreriaGRUK(
           resumen.advertencia
-        )}</p>`
+        )}</div></div>`
       : ""}
 
     <ul>${cuentasHtml}</ul>
@@ -3108,14 +3100,11 @@ function renderizarTesoreriaGRUK(resumen, proyeccion = null) {
     ${proyeccion
       ? `
         <hr>
-        <h4>Proyección de caja</h4>
+        <h4 class="gruk-exec-section">Proyección de caja</h4>
 
-        <p>
-          <strong>Confiabilidad:</strong>
-          ${escaparTesoreriaGRUK(
+        <div class="gruk-exec-metric"><span>Confiabilidad</span><div>${escaparTesoreriaGRUK(
             proyeccion.confiabilidad || "SIN_DATOS"
-          )}
-        </p>
+          )}</div></div>
 
         <p>
           <strong>Obligaciones vencidas:</strong>
@@ -3129,40 +3118,27 @@ function renderizarTesoreriaGRUK(resumen, proyeccion = null) {
           )}
         </p>
 
-        <p>
-          <strong>Cobros esperados hasta 7 días:</strong>
-          ${formatoCOPFinanzas(
+        <div class="gruk-exec-metric"><span>Cobros esperados hasta 7 días</span><div>${formatoCOPFinanzas(
             proyeccion.cobrosEsperados?.proximos7d?.monto || 0
-          )}
-        </p>
+          )}</div></div>
 
-        <p>
-          <strong>Escenario 7 días:</strong>
-          ${escaparTesoreriaGRUK(
+        <div class="gruk-exec-metric"><span>Escenario 7 días</span><div>${escaparTesoreriaGRUK(
             proyeccion.escenario7d?.estado || "SIN_DATOS"
-          )}
-        </p>
+          )}</div></div>
 
-        <p>
-          <strong>Saldo después de obligaciones con caja actual:</strong>
-          ${proyeccion.escenario7d
+        <div class="gruk-exec-metric"><span>Saldo después de obligaciones con caja actual</span><div>${proyeccion.escenario7d
             ?.saldoDespuesDeObligacionesConCajaActual === null
             ? "No verificable"
             : formatoCOPFinanzas(
                 proyeccion.escenario7d
                   ?.saldoDespuesDeObligacionesConCajaActual || 0
-              )}
-        </p>
+              )}</div></div>
 
-        <p>
-          <strong>Días de cobertura sobre salidas históricas 30d:</strong>
-          ${proyeccion.historico30d
-            ?.diasCoberturaSalidasHistoricas ?? "No calculable"}
-        </p>
+        <div class="gruk-exec-metric"><span>Días de cobertura sobre salidas históricas 30d</span><div>${proyeccion.historico30d
+            ?.diasCoberturaSalidasHistoricas ?? "No calculable"}</div></div>
 
         ${proyeccion.proximoVencimiento
-          ? `<p><strong>Próximo vencimiento:</strong>
-              ${escaparTesoreriaGRUK(
+          ? `<div class="gruk-exec-metric"><span>Próximo vencimiento</span><div>${escaparTesoreriaGRUK(
                 proyeccion.proximoVencimiento.descripcion
               )}
               ·
@@ -3174,8 +3150,7 @@ function renderizarTesoreriaGRUK(resumen, proyeccion = null) {
                 new Date(
                   proyeccion.proximoVencimiento.fechaVencimiento
                 ).toLocaleDateString("es-CO")
-              )}
-            </p>`
+              )}</div></div>`
           : ""}
 
         ${Array.isArray(proyeccion.advertencias)
