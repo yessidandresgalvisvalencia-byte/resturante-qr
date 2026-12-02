@@ -3786,3 +3786,13 @@ Primer código2466bcd9e5fe7f756555d7ccd768ac2a6909e62a/árbol7f45bf3b13cc4da45a9
 
 
 PrecisiónIntegridad45993877155 del primer código2466bcd9 terminó success;job140488267539 Mongo110/110 y Chromium33/33,cero fallos/omisiones/cancelaciones,92230.565174ms. FP_INICIO_CIERRE_CONTROL_BROWSER confirma0POST inicial,solicitud original conservada,recarga/reenvío explícito,control previo aHTTP,1POST real/commit único25COP,conflicto tras201 conserva raíz/diarioPENDIENTE,GET propio posterior resuelve solo su clave,2referencias externas intactas,3consultas propias,0HTTPasesoría yoriginales previos intactos. Seguridad success y Gate failure por la comprobación estática descrita;no se etiqueta CI completa verde de ese SHA. Código final con declaración compatible necesita CI propia.
+
+
+### Reanudación r145 — 2 de diciembre de2026
+
+HEAD real6087666848fc936bf76d91e2d3154d26b4f90ee6/árbol5018cc867716a7dbfd1c39d6da4f936c22651800;PR389 abierto/no integrado,base652126a intacta,#407abierto/cuatro comentarios sin cambios. Gate45994552464/Seguridad45994552409 success. PrecisiónIntegridad45994552439 failure:job140490550882 Mongo110/110 aprobado;Chromium33casos/31aprobados/0fallos/2cancelados(contando padre),0omisiones,timeout global120000ms;ARCHIVO_DIARIO_MANUAL_CAPACIDAD cancelado al final. FP_INICIO_CIERRE_CONTROL_BROWSER sí aprobó su flujo completo. Este SHA no tiene CI completa verde.
+
+Corrección de planificación del ensayo:los siete casos finales ya usan usuarios/contextos privados y no modifican variables de entorno compartidas. Se encolan juntos en pruebasFinales y se espera Promise.all antes de cerrar el padre;archivo/capacidad ysocket se registran primero,seguidos de3legados y2constancias. El planificador de node:test conserva máximo2activos. Cuerpos,aserciones,100fuentes reales/101tras continuación,aislamiento,cifrado,copias,JWTexpira3s,cuotas,timeout120000ms y33casos intactos. No se paralelizan los casos previos que eliminan temporalmente claves de entorno. No relaja gates ni elimina pruebas ni cambia producto/datos reales. Sintaxis y diff--check aprobados;requiere CI del nuevo SHA. Siguiente funcional continúa demás confirmadores específicos;release/operación independiente y #407 siguen pendientes,sin merge/Render/main/Empresarial/Blushéa/costos;tarea activa.
+
+
+Validación local al retomar(2dic2026):210/210 dirigidas,incluidas66nuevas y compatibilidad Gate;módulo1328casos/1319aprobados/9omisiones de integración local;ci:personal353/349/4omisiones,cero fallos/cancelaciones. Sintaxis/diff--check aprobados. CI propia del ajuste de cola pendiente;no se presenta ejecución parcial cancelada como aprobada.
