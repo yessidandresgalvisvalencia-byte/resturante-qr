@@ -1,6 +1,16 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r158 — 2 de diciembre de2026 (Colombia)
+## Corte vigente r159 — 2 de diciembre de 2026 (Colombia)
+
+HEAD padre d256c7ea/base652126a verificados;389 abierto,407 issue abierto con cuatro comentarios;Actions padre sin ejecuciones. [RECUPERABILIDAD_ANTES_COMMIT_TRANSFERENCIAS_V81.md](RECUPERABILIDAD_ANTES_COMMIT_TRANSFERENCIAS_V81.md) conserva hallazgo, reproducción contra padre, aceptación, evidencia/límites y siguiente paso.
+
+Un bloque candidato de recuperación antes de commit: transferencia directa vuelve a leer el recibo persistido y todo su transporte en la misma transacción; capacidad acumulada UTF-8/propietario/cadena/hash/defaults se verifican antes de confirmar. Exceso o persistencia/lectura fallida revierte ambos saldos, outbox y recibo sin alterar originales; GET/replay previo sigue accesible. Sin nuevas colecciones ni cambio de política28/backupV34-47. No es aún anulación/restauración de transferencias; ese bloque sigue prioritario, con reserva de capacidad para restaurar sin purga.
+
+Local22/22 dirigidos (cinco nuevos),109/109 core/HOME/conciliación; módulo1662aprobados/9omisiones/0fallos. CI local y exacta publicada se consignan en el informe. Helper Mongo amplía rollback posterior al INSERT, pendiente de ejecución propia; no se atribuye operación real a dobles locales. La lectura adicional completa está acotada y necesita carga/latencia antes de liberar.
+
+Siguiente: ciclo explícito de compensación de transferencias y después metas sin duplicar Disponible Hoy. CI exacta/13jobs/Mongo110/Chromium33, #407/custodio/anclas/auditoría independientes, backups/retención/accesos/credenciales/restauración/RPO-RTO, roles/índices/migración/configuración y dispositivos/carga/compatibilidad/informe final siguen pendientes. Sin merge/Render/main/Empresarial/Blushéa/datos reales/costos. Tarea activa, aceptación remota pendiente.
+
+## Antecedente r158 — 2 de diciembre de2026 (Colombia)
 
 Padre3115133f/base652126a verificados;389 abierto,407 issue abierto con4comentarios;Actions padre0ejecuciones. [TRANSFERENCIA_DIRECTA_RECUPERABLE_V81.md](TRANSFERENCIA_DIRECTA_RECUPERABLE_V81.md) conserva reproducción del doble movimiento del padre, aceptación, pruebas/límites y siguiente paso.
 

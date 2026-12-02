@@ -15,8 +15,15 @@ async function probarTransferenciaDirecta(){
   }
   assert.deepEqual(await foto(f.u),uno);await P.reconciliarCuenta(f.u,{cuentaId:f.s.origenId,saldoMinor:900,fecha:new Date()});await P.reconciliarCuenta(f.u,{cuentaId:f.s.destinoId,saldoMinor:600,fecha:new Date()});assert.equal((await P.snapshot(f.u)).liquidezMinor,1500);
   for(const tipo of ["outbox","recibo"]){const g=await fixture(),antes=await foto(g.u),modelo=tipo==="outbox"?O:T,crear=modelo.create;modelo.create=async()=>{throw Error("DIRECTA_ABORTADA");};try{await assert.rejects(P.transferir(g.u,g.s),/DIRECTA_ABORTADA/);}finally{modelo.create=crear;}assert.deepEqual(await foto(g.u),antes);}
+  // Fallo después del INSERT: el rol real debe revertir cuentas, transporte y
+  // recibo en la misma transacción, conservando todos los originales previos.
+  {const g=await fixture(),antes=await foto(g.u),buscar=T.collection.find;let lecturas=0;
+   T.collection.find=function(...args){if(++lecturas===2)throw Error("LECTURA_POST_INSERT_ABORTADA");return buscar.apply(this,args);};
+   try{await assert.rejects(P.transferir(g.u,g.s),e=>e.statusCode===503);assert.equal(lecturas,2);}finally{T.collection.find=buscar;}
+   assert.deepEqual(await foto(g.u),antes);
+  }
   const g=await fixture(),s2={...g.s,montoMinor:700},distintas=await Promise.allSettled([P.transferir(g.u,s2),P.transferir(g.u,{...s2,externalId:crypto.randomUUID()})]);assert.equal(distintas.filter(r=>r.status==="fulfilled").length,1);assert.equal((await C.findById(g.s.origenId).lean()).saldoMinor,300);assert.equal((await C.findById(g.s.destinoId).lean()).saldoMinor,1200);assert.equal((await foto(g.u)).recibos.length,1);
-  console.log("FP_TRANSFERENCIA_DIRECTA_RECIBO_MONGO",JSON.stringify({rolInsertOnly:true,mismoUUIDUnaVez:true,GETReplaySinClaveActual:true,duenoAjeno404:true,transporteAlteradoBloqueaHomeConciliacion:true,rollbackOutboxRecibo:true,carreraUUIDDistintos:true,totalConservado:true,datos:"sinteticos"}));
+  console.log("FP_TRANSFERENCIA_DIRECTA_RECIBO_MONGO",JSON.stringify({rolInsertOnly:true,mismoUUIDUnaVez:true,GETReplaySinClaveActual:true,duenoAjeno404:true,transporteAlteradoBloqueaHomeConciliacion:true,rollbackOutboxRecibo:true,recuperableAntesCommit:true,rollbackLecturaPostInsert:true,carreraUUIDDistintos:true,totalConservado:true,datos:"sinteticos"}));
  }finally{if(previo===undefined)delete process.env.PERSONAL_IDEMPOTENCY_SECRET;else process.env.PERSONAL_IDEMPOTENCY_SECRET=previo;}
 }
 module.exports={probarTransferenciaDirecta};

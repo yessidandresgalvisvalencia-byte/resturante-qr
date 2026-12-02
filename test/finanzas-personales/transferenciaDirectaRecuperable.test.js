@@ -35,3 +35,39 @@ test("GET real usa JWT, rechaza filtros y redacta fallo interno con no-store",as
 test("POST real no convierte importes/UUID ni elimina campos ajenos para aprobar",()=>{const router=require("../../modules/finanzas-personales/routes"),validar=router.stack.find(x=>x.route?.path==="/transferencias"&&x.route.methods.post).route.stack[0].handle;for(const s of [{...solicitud(),montoMinor:"100"},{...solicitud(),usuarioId:u},{...solicitud(),capturarContexto:"falso"}]){let next=false;const res={codigo:200,status(n){this.codigo=n;return this;},json(){return this;}};validar({body:s},res,()=>next=true);assert.equal(res.codigo,400);assert.equal(next,false);}});
 test("auditoría de transferencia separa dominio y no expone IP, clave o token en recibo",()=>{const A=require("../../modules/finanzas-personales/security/contextoAuditoriaTransferenciaPersonal.service"),Cuenta=require("../../modules/finanzas-personales/security/contextoAuditoriaCuentaPersonal.service"),env={PERSONAL_AUDIT_CONTEXT_KEY:crypto.randomBytes(32).toString("base64"),PERSONAL_AUDIT_CONTEXT_KEY_ID:"directas_test"},req={socket:{remoteAddress:"127.0.0.1"},get:()=>"Mozilla/5.0 (Android) Chrome/120.0"},ctx=A.capturar(req,u,{env,ahora:fecha}),otro=Cuenta.capturar(req,u,{env,ahora:fecha});assert.notEqual(ctx.red.token,otro.red.token);assert.throws(()=>A.validar(otro,u));const r=fixture();r.auditoriaContexto=ctx;r.hashActual=N.hash(r);N.verificar(r);const publico=JSON.stringify(N.resumen(r));for(const secreto of [ctx.red.token,ctx.red.claveId,"127.0.0.1",env.PERSONAL_AUDIT_CONTEXT_KEY])assert.equal(publico.includes(secreto),false);});
 test("guardia de conciliación incorpora fecha protegida de transferencia directa",async()=>{const G=require("../../modules/finanzas-personales/services/verificacionTraspasosCuentaPersonal.service"),R=require("../../modules/finanzas-personales/services/reciboAprobacionPersonal.service"),Recibo=require("../../modules/finanzas-personales/models/reciboAprobacionPersonal.model"),r=fixture(),indices=R.exigirIndices,buscar=Recibo.collection.find,contexto=N.contexto;R.exigirIndices=async()=>{};Recibo.collection.find=()=>cursor([]);N.contexto=async()=>[r];try{const s=await G.verificarEnSesion(u,{session:{inTransaction:()=>true}});assert.equal(s.directas,1);assert.equal(s.ultimoPorCuenta.get(a),r.fecha.toISOString());assert.throws(()=>G.exigirFechaPosterior(s,a,r.fecha),e=>e.statusCode===409);G.exigirFechaPosterior(s,a,new Date(+r.fecha+1));}finally{R.exigirIndices=indices;Recibo.collection.find=buscar;N.contexto=contexto;}});
+
+// Historial sintético: documentos de menos de 1 MiB cada uno y cadena válida.
+// Los soportes Mixed conservan originales extensos; no se recortan para caber.
+function sembrarCapacidad(f,coleccion,bytesObjetivo){
+ const state=f.state(),limite=16*1024*1024;assert.ok(bytesObjetivo<=limite);
+ for(let i=0;i<18;i++){
+  const r=fixture();r.secuencia=i+1;r.hashAnterior=state.recibos.at(-1)?.hashActual||N.GENESIS;r.outboxEventId="fp-transfer-"+crypto.createHash("sha256").update(r.externalId).digest("hex");
+  if(coleccion==="recibos")r.anterior.origen.soporteOriginal="á".repeat(450000);
+  r.hashActual=N.hash(r);state.recibos.push(r);
+  state.outboxes.push({usuarioId:u,eventId:r.outboxEventId,eventName:"MOVIMIENTO_PATRIMONIAL",aggregateType:"TRANSFERENCIA_PROPIA",aggregateId:a,payload:cop(r.payload),...(coleccion==="outboxes"?{soporteLegado:"á".repeat(450000)}:{})});
+ }
+ const medir=()=>state[coleccion].reduce((n,r)=>n+Buffer.byteLength(JSON.stringify(N.canon(r))),0);let restante=bytesObjetivo-medir();assert.ok(restante>0);
+ for(let i=0;i<18;i++){const r=state[coleccion][i],cantidad=Math.ceil(restante/(18-i));restante-=cantidad;if(coleccion==="recibos"){r.anterior.origen.soporteOriginal+="x".repeat(cantidad);r.hashAnterior=i?state.recibos[i-1].hashActual:N.GENESIS;r.hashActual=N.hash(r);}else r.soporteLegado+="x".repeat(cantidad);}
+ assert.equal(medir(),bytesObjetivo);assert.ok(state[coleccion].every(r=>Buffer.byteLength(JSON.stringify(N.canon(r)))<1024*1024));
+}
+test("límite acumulado de recibos se comprueba antes de confirmar y conserva GET/replay previos",async()=>{await entorno(async f=>{
+ sembrarCapacidad(f,"recibos",16*1024*1024-512);const anterior=cop(f.state()),s=solicitud(),previo=anterior.recibos[0];
+ assert.equal((await N.consultar(u,previo.externalId)).hash,previo.hashActual);
+ await assert.rejects(P.transferir(u,s),e=>e.statusCode===409&&/Capacidad/.test(e.message));assert.deepEqual(f.state(),anterior);assert.equal(f.escrituras(),2);
+ assert.equal((await N.consultar(u,previo.externalId)).hash,previo.hashActual);assert.equal((await P.transferir(u,previo.solicitud)).duplicado,true);assert.deepEqual(f.state(),anterior);
+});});
+test("límite acumulado de transporte cuenta UTF-8 y revierte las cuatro escrituras",async()=>{await entorno(async f=>{
+ sembrarCapacidad(f,"outboxes",16*1024*1024-128);const anterior=cop(f.state());
+ await assert.rejects(P.transferir(u,solicitud()),e=>e.statusCode===409);assert.deepEqual(f.state(),anterior);assert.equal(f.escrituras(),2);assert.equal((await N.consultar(u,anterior.recibos[0].externalId)).confirmado,true);
+});});
+test("historial próximo al límite que sí cabe confirma y se recupera sin duplicar efectos",async()=>{await entorno(async f=>{
+ sembrarCapacidad(f,"recibos",16*1024*1024-16384);const s=solicitud(),r=await P.transferir(u,s),antes=cop(f.state());assert.equal(r.recibo.secuencia,19);assert.equal(r.recibo.hash,(await N.consultar(u,s.externalId)).hash);assert.equal((await P.transferir(u,s)).duplicado,true);assert.deepEqual(f.state(),antes);assert.equal(f.escrituras(),2);
+});});
+test("fallo de lectura posterior al INSERT aborta y no expone detalles de conexión",async()=>{await entorno(async f=>{
+ const buscar=T.collection.find;let lecturas=0;T.collection.find=(...args)=>{if(++lecturas===2)throw Error("mongodb://secreto@host");return buscar(...args);};const anterior=cop(f.state());
+ await assert.rejects(P.transferir(u,solicitud()),e=>e.statusCode===503&&!/secreto|mongodb/.test(e.message));assert.equal(lecturas,2);assert.deepEqual(f.state(),anterior);assert.equal(f.escrituras(),2);
+});});
+test("persistencia sin recibo o con hash diferente nunca confirma saldos parciales",async()=>{for(const modo of ["ausente","alterado"])await entorno(async f=>{
+ const crear=T.create;T.create=async(xs,op)=>{if(modo==="ausente")return xs;await crear(xs,op);const r=f.state().recibos[0];r.anterior.origen.nombre="CAMBIADO_EN_PERSISTENCIA";r.hashActual=N.hash(r);};const anterior=cop(f.state());
+ await assert.rejects(P.transferir(u,solicitud()),e=>e.statusCode===409);assert.deepEqual(f.state(),anterior);
+});});
