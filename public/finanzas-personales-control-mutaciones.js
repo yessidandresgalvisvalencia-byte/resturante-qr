@@ -104,16 +104,20 @@
    if(!estable())throw falla("Sesión o registro cambiaron");const raw=JSON.stringify({version:2,usuarioId:s.usuario,recibos:[],archivos:[...c.archivos.map(a=>a.huella),h]});almacenamiento.setItem(c.key,raw);if(almacenamiento.getItem(c.key)!==raw)throw falla("No se verificó el archivo; conserva originales y reintenta");cambio(s);return{yaArchivado:false,recibos:plan.recibos};
   }
   async function confirmarRevisionOrigen(token,r,b,path,key,vigente=()=>true,permitirLegado=false){
-   if(!vigente()||!await reciboRevisionOrigenValido(token,r,b,path,key)||!vigente())return false;
+   r=copiaConfirmacion(r);b=copiaConfirmacion(b);if(!vigente()||!await reciboRevisionOrigenValido(token,r,b,path,key)||!vigente())return false;
    const m=estadoRevisionOrigen(token);if(m.marca?.estado==="INCIERTA")return false;const c=await recibosRevisionOrigen(token,vigente),s=cargar(token),p=s.pendientes.get(key),previa=c.recibos.find(x=>JSON.parse(x.solicitudOriginal).id===key);
    if(s.error||s.activas.has(key)||!p&&!previa)return false;
    const legada=revisionOrigenLegada(p)||!p&&previa&&revisionOrigenLegada(JSON.parse(previa.solicitudOriginal));if(legada&&permitirLegado!==true)return false;
    if(p&&(p.tipo!=="header"||p.huella!==r.huellaSolicitud||!legada&&(!solicitudRevisionOrigenValida(p.solicitud)||JSON.stringify(canon(p.solicitud))!==JSON.stringify(canon({path,body:b})))))return false;
    if(previa&&(p&&!originalRevisionCorresponde(previa.solicitudOriginal,p)||previa.respuestaOriginal!==JSON.stringify(r)))return false;
    const revision=s.revision,pendientesOriginal=almacenamiento.getItem(PREFIJO+s.usuario);if(JSON.stringify(JSON.parse(pendientesOriginal))!==JSON.stringify([...s.pendientes.values()]))return false;
-   const estable=()=>vigente()&&revision===s.revision&&!s.activas.has(key)&&almacenamiento.getItem(PREFIJO+s.usuario)===pendientesOriginal;
+   let reciboOriginal=c.original;const paginasEstables=()=>almacenamiento.getItem(c.key)===reciboOriginal&&c.archivos.every(a=>almacenamiento.getItem(c.key+":archivo:"+a.huella)===a.original);
+   const estable=()=>vigente()&&revision===s.revision&&!s.activas.has(key)&&almacenamiento.getItem(PREFIJO+s.usuario)===pendientesOriginal&&almacenamiento.getItem(m.key)===m.original&&paginasEstables();
    if(!estable()||almacenamiento.getItem(c.key)!==c.original)return false;
-   if(!previa){if(c.pagina.recibos.length>=100)throw falla("Capacidad de recibos alcanzada; archiva explícitamente los cerrados conservando originales");const raw=JSON.stringify({...c.pagina,recibos:[...c.pagina.recibos,{solicitudOriginal:legada?fragmentoLegadoRevision(pendientesOriginal,p):JSON.stringify(p),respuestaOriginal:JSON.stringify(r)}]});almacenamiento.setItem(c.key,raw);if(almacenamiento.getItem(c.key)!==raw)throw falla("El recibo no quedó conservado; la solicitud sigue pendiente");}
+   if(!previa){if(c.pagina.recibos.length>=100)throw falla("Capacidad de recibos alcanzada; archiva explícitamente los cerrados conservando originales");const raw=JSON.stringify({...c.pagina,recibos:[...c.pagina.recibos,{solicitudOriginal:legada?fragmentoLegadoRevision(pendientesOriginal,p):JSON.stringify(p),respuestaOriginal:JSON.stringify(r)}]});almacenamiento.setItem(c.key,raw);if(almacenamiento.getItem(c.key)!==raw)throw falla("El recibo no quedó conservado; la solicitud sigue pendiente");reciboOriginal=raw;}
+   // No liberar el control ni una verificación importada si cambiaron páginas
+   // originales o la marca de recuperación al conservar el recibo.
+   if(!estable())return false;
    if(p){if(!estable()||s.pendientes.get(key)!==p)return false;s.pendientes.delete(key);try{guardar(s);}catch(e){s.pendientes.set(key,p);cambio(s);throw e;}}
    if(m.porVerificar.includes(key)){if(!vigente()||almacenamiento.getItem(m.key)!==m.original)throw falla("Verificación local cambió; conserva el recibo");const raw=JSON.stringify({...m.marca,porVerificar:m.porVerificar.filter(k=>k!==key)});almacenamiento.setItem(m.key,raw);if(almacenamiento.getItem(m.key)!==raw)throw falla("No se conservó la verificación del recibo");}
    if(p||m.porVerificar.includes(key))cambio(s);return true;
