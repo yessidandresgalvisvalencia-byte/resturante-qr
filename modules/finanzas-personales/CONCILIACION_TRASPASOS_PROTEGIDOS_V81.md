@@ -46,3 +46,7 @@ Liberación continúa pendiente por CI exacta, #407/custodio/anclas/revisión in
 3. Diseñar después fondos reservados/aportes/retiros de metas con cuenta propia, evidencia y recuperación, sin duplicar Disponible Hoy. Continuar criterios operacionales independientes con evidencia real autorizada, sin contratar ni aumentar costos.
 
 Sin merge/Render/main/Empresarial/Blushéa, datos reales o reparaciones automáticas. Tarea activa; hay trabajo independiente aunque CI y operación estén pendientes.
+
+## Checkpoint publicado r157
+
+Código `9a7fa54d8631974d06e72f06da95ea1aae19d68e`; árbol local/remoto idéntico `f33d3805ec28a8c5bf137e37a9ea208a60a882bc`; padre `913fc651f9fa9e7ff82574d398177ea38d2dd3df`. Publicado con expected_sha exacto y force=false; lectura posterior confirma HEAD/base652126a/PR abierto sin integrar. Actions REST sin filtro para este SHA devuelve total_count0 tras publicar: **CI propia pendiente**. No se atribuye ejecución Mongo/Chromium nueva ni cierre remoto del bloque. El checkpoint documental descendiente requiere CI propia también. Siguiente: transferencia directa durable/idempotente y protección equivalente de conciliación/caja, según plan anterior. Sin merge ni Render; tarea activa.
