@@ -327,46 +327,30 @@ function validarReplayTransferenciaPersonal(evento,{origenId,destinoId,monto}){
   throw Object.assign(new Error("Referencia de transferencia reutilizada con datos diferentes"),{statusCode:409});
  return {duplicado:true,origenId:p.origenId,destinoId:p.destinoId,montoMinor:monto,requiereReconciliacion:true};
 }
-async function transferir(usuarioId,{origenId,destinoId,montoMinor,externalId}){
- const monto=safe(montoMinor);
- if(!monto)throw Object.assign(new Error("Monto debe ser mayor a cero"),{statusCode:400});
- const origenCanonico=normalizarIdCuentaTransferencia(origenId);
- const destinoCanonico=normalizarIdCuentaTransferencia(destinoId);
- if(origenCanonico===destinoCanonico)throw Object.assign(new Error("Las cuentas deben ser diferentes"),{statusCode:400});
- if(typeof externalId!=="string"||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(externalId))
-  throw Object.assign(new Error("Referencia de transferencia UUIDv4 requerida"),{statusCode:400});
- const secret=process.env.PERSONAL_IDEMPOTENCY_SECRET;
- if(!secret)throw new Error("PERSONAL_IDEMPOTENCY_SECRET requerido");
- const eventId="fp-transfer-"+crypto.createHmac("sha256",secret).update(String(usuarioId)+":"+externalId.toLowerCase()).digest("hex");
- const existente=await Outbox.findOne({usuarioId,eventId});
- if(existente)return validarReplayTransferenciaPersonal(existente,{origenId,destinoId,monto});
+async function transferir(usuarioId,input,opciones={}){
+ const recibos=require("./transferenciaDirectaPersonal.service"),solicitud=recibos.solicitud(usuarioId,input),{origenId,destinoId,montoMinor,externalId}=solicitud;
+ const monto=safe(montoMinor),capturar=require("../security/contextoAuditoriaTransferenciaPersonal.service").resolver(usuarioId,opciones);
  const session=await mongoose.startSession();
- try{
-  return await session.withTransaction(async()=>{
+ try{return await session.withTransaction(async()=>{
+   const historial=await recibos.contexto(usuarioId,session),confirmada=historial.find(r=>r.externalId===externalId);
+   if(confirmada){if(recibos.digest(confirmada.solicitud)!==recibos.digest(solicitud))throw Object.assign(Error("Referencia de transferencia usada con otros datos"),{statusCode:409});return{duplicado:true,origenId,destinoId,montoMinor:monto,requiereReconciliacion:true,recibo:recibos.resumen(confirmada)};}
+   const secret=process.env.PERSONAL_IDEMPOTENCY_SECRET;if(!secret)throw Object.assign(Error("No se pudo verificar la referencia de transferencia; conserva la solicitud"),{statusCode:503});
+   const eventId="fp-transfer-"+crypto.createHmac("sha256",secret).update(String(usuarioId)+":"+externalId).digest("hex");
    const previo=await Outbox.findOne({usuarioId,eventId}).session(session);
-   if(previo)return validarReplayTransferenciaPersonal(previo,{origenId,destinoId,monto});
-   const origen=await Cuenta.findOneAndUpdate({_id:origenId,usuarioId,activa:true,moneda:"COP",saldoMinor:{$gte:monto}},
-    {$inc:{saldoMinor:-monto},$set:{requiereReconciliacion:true}},{new:true,session});
-   if(!origen)throw Object.assign(new Error("Cuenta origen inválida o saldo insuficiente"),{statusCode:409});
-   exigirSaldoCuentaSeguro(origen);
-   const destino=await Cuenta.findOneAndUpdate({_id:destinoId,usuarioId,activa:true,moneda:"COP"},
-    {$inc:{saldoMinor:monto},$set:{requiereReconciliacion:true}},{new:true,session});
-   if(!destino)throw Object.assign(new Error("Cuenta destino inválida"),{statusCode:404});
-   exigirSaldoCuentaSeguro(destino);
-   await Outbox.create([{usuarioId,eventId,eventName:"MOVIMIENTO_PATRIMONIAL",
-    aggregateType:"TRANSFERENCIA_PROPIA",aggregateId:origen._id,
-    payload:{tipo:"TRANSFERENCIA_PROPIA",origenId:String(origen._id),destinoId:String(destino._id),
-     montoMinor:monto,saldoOrigenPosteriorMinor:origen.saldoMinor,
-     saldoDestinoPosteriorMinor:destino.saldoMinor,requiereReconciliacion:true}}],{session});
-   return {origen,destino,montoMinor:monto,duplicado:false,requiereReconciliacion:true};
+   if(previo){if(previo.payload?.registroTransferencia!==undefined)throw Object.assign(Error("Transferencia versionada sin recibo protegido; conserva sus originales"),{statusCode:409});return validarReplayTransferenciaPersonal(previo,{origenId,destinoId,monto});}
+   const anterior={origen:await Cuenta.findOne({_id:origenId,usuarioId,activa:true,moneda:"COP"}).session(session).lean(),destino:await Cuenta.findOne({_id:destinoId,usuarioId,activa:true,moneda:"COP"}).session(session).lean()};
+   if(!anterior.origen||!anterior.destino)throw Object.assign(Error("Cuentas propias activas requeridas para la transferencia"),{statusCode:409});
+   exigirSaldoCuentaSeguro(anterior.origen);exigirSaldoCuentaSeguro(anterior.destino);
+   for(const c of [anterior.origen,anterior.destino])await require("./cicloCuentaPersonal.service").verificarCuenta(usuarioId,c,{session});
+   const origen=await Cuenta.findOneAndUpdate({_id:origenId,usuarioId,activa:true,moneda:"COP",saldoMinor:{$gte:monto}},{$inc:{saldoMinor:-monto},$set:{requiereReconciliacion:true}},{new:true,session});
+   if(!origen)throw Object.assign(Error("Cuenta origen inválida o saldo insuficiente"),{statusCode:409});exigirSaldoCuentaSeguro(origen);
+   const destino=await Cuenta.findOneAndUpdate({_id:destinoId,usuarioId,activa:true,moneda:"COP"},{$inc:{saldoMinor:monto},$set:{requiereReconciliacion:true}},{new:true,session});
+   if(!destino)throw Object.assign(Error("Cuenta destino inválida"),{statusCode:409});exigirSaldoCuentaSeguro(destino);
+   await Outbox.create([{usuarioId,eventId,eventName:"MOVIMIENTO_PATRIMONIAL",aggregateType:"TRANSFERENCIA_PROPIA",aggregateId:origen._id,payload:{tipo:"TRANSFERENCIA_PROPIA",origenId:String(origen._id),destinoId:String(destino._id),montoMinor:monto,saldoOrigenPosteriorMinor:origen.saldoMinor,saldoDestinoPosteriorMinor:destino.saldoMinor,requiereReconciliacion:true,registroTransferencia:recibos.VERSION,externalId}}],{session});
+   const recibo=await recibos.registrar(usuarioId,solicitud,anterior,{origen,destino},eventId,historial,session,capturar);
+   return {origen,destino,montoMinor:monto,duplicado:false,requiereReconciliacion:true,recibo:recibos.resumen(recibo)};
   },{readConcern:{level:"snapshot"},writeConcern:{w:"majority"},readPreference:"primary"});
- }catch(error){
-  if(error?.code===11000||error?.hasErrorLabel?.("TransientTransactionError")){
-   const repetido=await Outbox.findOne({usuarioId,eventId});
-   if(repetido)return validarReplayTransferenciaPersonal(repetido,{origenId,destinoId,monto});
-  }
-  throw error;
- }finally{await session.endSession();}
+ }catch(error){if(error?.code===11000)throw Object.assign(Error("Transferencia concurrente; consulta el recibo propio con la misma referencia"),{statusCode:409});throw error;}finally{await session.endSession();}
 }
 function sumaPatrimonialSegura(valores){
  if(!Array.isArray(valores))throw new TypeError("Valores patrimoniales inválidos");

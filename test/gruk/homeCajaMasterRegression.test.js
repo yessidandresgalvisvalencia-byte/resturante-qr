@@ -336,7 +336,8 @@ test("transferencia propia exige clave idempotente y detecta replay con conflict
  const routes=fs.readFileSync(require.resolve("../../modules/finanzas-personales/routes"),"utf8");
  assert.ok(service.includes('const eventId="fp-transfer-"+crypto.createHmac("sha256",secret)'));
  assert.ok(service.includes("await Outbox.findOne({usuarioId,eventId})"));
- assert.ok(service.includes("const repetido=await Outbox.findOne({usuarioId,eventId})"));
+ assert.ok(service.includes("confirmada=historial.find(r=>r.externalId===externalId)"));
+ assert.ok(service.includes("recibos.digest(confirmada.solicitud)!==recibos.digest(solicitud)"));
  assert.ok(routes.includes('externalId:Joi.string().guid({version:"uuidv4"}).required()'));
 });
 

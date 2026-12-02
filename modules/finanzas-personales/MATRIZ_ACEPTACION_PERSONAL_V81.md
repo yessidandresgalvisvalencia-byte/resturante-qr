@@ -1,6 +1,17 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r157 — 2 de diciembre de2026 (Colombia)
+## Corte vigente r158 — 2 de diciembre de2026 (Colombia)
+
+Padre3115133f/base652126a verificados;389 abierto,407 issue abierto con4comentarios;Actions padre0ejecuciones. [TRANSFERENCIA_DIRECTA_RECUPERABLE_V81.md](TRANSFERENCIA_DIRECTA_RECUPERABLE_V81.md) conserva reproducción del doble movimiento del padre, aceptación, pruebas/límites y siguiente paso.
+
+Transferencia directa nueva: recibo propio insert-only atómico con ambas cuentas/outbox, UUID estable, cadena por usuario y fuentes antes/después. GET/replay sin clave HMAC actual; solicitud conflictiva/transporte ausente-adulterado/recibo ausente bloquean sin duplicar caja. Nuevo contrato no cae a replay legado; legado coincidente no recibe historia inventada. Guardia de conciliación/HOME incorpora fuente protegida directa, con ancla posterior. Política28colecciones/backupV34con47;lectura V33/46 conservada. Colección/índices/permisos nuevos necesitan provisión administrativa y verificación operacional antes de liberar, no ejecutadas en producción.
+
+Local18casos nuevos (17 módulo+1backup),172dirigidos; módulo1657aprobados/9omisiones;ci:personal349/4 en reintento confirmado;compatibilidad11/11;0fallos/cancelaciones definitivos. Fallo transitorio de subproceso de instalación y correcciones iniciales documentados, sin desactivar gates ni cambiar timeout. Helper autorizado nuevo prepara concurrencia,rollback,UPDATE denegado y recuperación;ejecución Mongo propia pendiente.
+
+Siguiente: anulación/restauración explícita de transferencias con eventos compensatorios append-only, consentimiento/propietario/clave estable/transacción/recibo, preservando original y evitando doble reverso. Después reservas/aportes/retiros de metas sin duplicar Disponible Hoy. Cadena propia no acredita custodia externa ni historia imposible de reescribir. CI exacta/13jobs/Mongo110/Chromium33, #407/custodio/anclas/auditoría independientes, backup/retención/accesos/credenciales/restauración/RPO-RTO operativos, roles/índices/migración/configuración, dispositivos/carga/compatibilidad/informe final siguen pendientes. Sin merge ni Render/main/Empresarial/Blushéa/datos reales/costos. Bloque candidato local validado;aceptación remota pendiente. Tarea activa.
+
+
+## Antecedente r157 — 2 de diciembre de2026 (Colombia)
 
 Padre913fc651/base652126a verificados;389 abierto,407 issue abierto con4comentarios;Actions padre0ejecuciones. [CONCILIACION_TRASPASOS_PROTEGIDOS_V81.md](CONCILIACION_TRASPASOS_PROTEGIDOS_V81.md) contiene aceptación/reproducción/alcance/límites y siguiente paso.
 

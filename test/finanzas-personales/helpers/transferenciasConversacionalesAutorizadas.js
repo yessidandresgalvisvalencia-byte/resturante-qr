@@ -103,6 +103,7 @@ async function probarTransferenciasConversacionalesAutorizadas(){
  const concurrente=await fixture(),bc=await draft(concurrente),corte=new Date(),race=await Promise.allSettled([aprobar(concurrente.usuarioId,bc._id),reconciliarCuenta(concurrente.usuarioId,{cuentaId:concurrente.origen._id,saldoMinor:10000,fecha:corte})]);
  assert.equal(race[0].status,"fulfilled");if(race[1].status==="rejected")assert.equal(race[1].reason.statusCode,409);
  assert.equal((await Cuenta.findById(concurrente.origen._id).lean()).saldoMinor,7000);assert.equal((await Cuenta.findById(concurrente.destino._id).lean()).saldoMinor,5000);assert.equal(await Recibo.countDocuments({usuarioId:concurrente.usuarioId}),1);assert.equal(await Outbox.countDocuments({usuarioId:concurrente.usuarioId,aggregateType:"TRANSFERENCIA_PROPIA"}),1);
+ await require("./transferenciaDirectaAutorizada").probarTransferenciaDirecta();
  console.log("FP_TRASPASO_CUENTAS_EXPLICITAS_MONGO",JSON.stringify({direccion:true,cuentasExistentes:true,origenDestinoSinDefault:true,ambiguedadBloqueada:true,ajenoBloqueado:true,rollback:true,replayRecibo:true,consultaPropia:true,concurrencia:true,totalConservado:true,eventoAppendOnly:true,outboxAusenteAlteradoBloquea:true,originalesIntactos:true,anclaProtegida:true,homeBloqueaTransporteAlterado:true,conciliacionPosteriorSinDuplicar:true,carreraConciliacion:true,datos:"sinteticos"}));
 }
 module.exports={probarTransferenciasConversacionalesAutorizadas};
