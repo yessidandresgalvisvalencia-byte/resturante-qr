@@ -36,4 +36,12 @@ async function aplicar(u,id,tipo,body,key,opciones={}){
   const r=await N().registrar(i.u,mov,anterior,{origen,destino},eventId,rs,session,capturar,ciclo);return{duplicado:false,recibo:N().resumen(r)};
  },{readConcern:{level:"snapshot"},writeConcern:{w:"majority"},readPreference:"primary"});}catch(e){if(e.code===11000)throw falla("Cambio concurrente; consulta el recibo con la misma clave");throw e;}finally{await session.endSession();}
 }
-module.exports={VERSION,solicitud,validarBasico,reconstruir,estado,aplicar};
+async function listar(u,antes){
+ if(!mongoose.isObjectIdOrHexString(u)||antes!==undefined&&(typeof antes!=="string"||!/^([1-9][0-9]{0,3})$/.test(antes)||Number(antes)>N().MAX))throw falla("Cursor de transferencias inválido",400);
+ const dueno=String(u).toLowerCase(),session=await mongoose.startSession();try{let salida;await session.withTransaction(async()=>{const rs=await N().contexto(dueno,session),estados=reconstruir(rs),filas=rs.filter(r=>r.ciclo===undefined&&(antes===undefined||r.secuencia<Number(antes))).reverse(),pagina=filas.slice(0,20);salida={usuarioId:dueno,soloLectura:true,transferencias:pagina.map(r=>({externalId:r.externalId,origen:String(r.anterior.origen.nombre||"Cuenta de origen").slice(0,100),destino:String(r.anterior.destino.nombre||"Cuenta de destino").slice(0,100),montoMinor:r.solicitud.montoMinor,anulada:estados.get(r.externalId).anulada})),antesSiguiente:filas.length>20?pagina.at(-1).secuencia:null};},{readConcern:{level:"snapshot"},readPreference:"primary"});return salida;}finally{await session.endSession();}
+}
+async function historial(u,id,antes){
+ const i=identidad(u,id);if(antes!==undefined&&(typeof antes!=="string"||!/^[1-9][0-9]{0,3}$/.test(antes)||Number(antes)>N().MAX))throw falla("Cursor de historial inválido",400);
+ const session=await mongoose.startSession();try{let salida;await session.withTransaction(async()=>{const rs=await N().contexto(i.u,session);if(!reconstruir(rs).has(i.id))throw falla("Transferencia original propia no encontrada",404);const filas=rs.filter(r=>(r.externalId===i.id||r.ciclo?.originalExternalId===i.id)&&(antes===undefined||r.secuencia<Number(antes))).reverse(),pagina=filas.slice(0,20);salida={usuarioId:i.u,externalId:i.id,soloLectura:true,certificaSaldoActual:false,eventos:pagina.map(r=>({externalId:r.externalId,hash:r.hashActual,secuencia:r.secuencia,fecha:r.fecha.toISOString(),tipo:r.ciclo?.tipo||"ORIGINAL",motivo:r.ciclo?.solicitud.motivo||null})),antesSiguiente:filas.length>20?pagina.at(-1).secuencia:null};},{readConcern:{level:"snapshot"},readPreference:"primary"});return salida;}finally{await session.endSession();}
+}
+module.exports={VERSION,solicitud,validarBasico,reconstruir,estado,aplicar,listar,historial};

@@ -1,6 +1,16 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r161 — 2 de diciembre de 2026 (Colombia)
+## Corte vigente r162 — 2 de diciembre de 2026 (Colombia)
+
+Padre808c4176/base652126a verificados;389 abierto,407 issue abierto con cuatro comentarios;Actions padre sin ejecuciones. [INTERFAZ_CICLO_TRANSFERENCIA_V81.md](INTERFAZ_CICLO_TRANSFERENCIA_V81.md) conserva aceptación/contrato/pruebas/límites y siguiente paso.
+
+Un bloque candidato de interfaz/control/lectura: consultar originales/estado/historial protegido del servidor y recibo histórico, confirmar anular/restaurar con motivo. Control guarda body/original/clave antes de POST;201 y errores mantienen pendiente hasta recibo propio más acuse persistido. Respuesta perdida se resuelve por GET del UUID;404 no autoriza reenvío automático y409 no prueba no aplicación. Dueño/sesión/almacenamiento/rango/deltas se validan; solicitudes y acuses no se podan. Asesoría bloqueada ante incertidumbre/corrupción; reserva local de espacio antes de otro efecto. Bundle20261202-ciclo-transferencia-ui-v81.
+
+Local18nuevos/18 con DOM/control/servicios y api real en VM; módulo1707aprobados/9omisiones;ci:personal349/4;cache9/9;0fallos/cancelaciones definitivos. Mongo/Chromium/Safari/dispositivos propios y CI exacta siguen pendientes. Política28/backupBSON V34-47 intactos; nuevo diario de navegador aún sin copia/archivo/importación específica acreditada.
+
+Siguiente imprescindible: cierre consentido con recibo append-only para intentos no aplicados, sin inferir de404/409/estado; copia/archivo/importación verificable del control/acuses y pruebas reales. Después metas/archivo financiero. No se declara flujo global completo: CI exacta/13jobs/Mongo110/Chromium33, #407/custodio/anclas/auditoría reales, backup/retención/accesos/credenciales/restauración/RPO-RTO, roles/índices/validadores/migración/configuración, seguridad/carga/compatibilidad/informe final siguen pendientes. Sin merge/Render/main/Empresarial/Blushéa/datos reales/costos. Tarea activa.
+
+## Antecedente r161 — 2 de diciembre de 2026 (Colombia)
 
 Padre9e3993bc/base652126a verificados;389 abierto,407 issue abierto con cuatro comentarios;Actions padre sin ejecuciones. [CICLO_TRANSFERENCIA_DIRECTA_V81.md](CICLO_TRANSFERENCIA_DIRECTA_V81.md) conserva contrato API, aceptación, pruebas/límites y siguiente paso.
 
