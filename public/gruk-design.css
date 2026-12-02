@@ -188,3 +188,5 @@
 .gruk-workspace .gruk-finance-tabs{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--g-line);padding-bottom:12px}.gruk-workspace .gruk-finance-tabs button[aria-pressed=true]{background:#07514d;border-color:#00d8c2}.gruk-workspace .gruk-finance-reference>[hidden]{display:none!important}
 
 .gruk-workspace .gruk-board-diagnoses{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;align-items:start}.gruk-workspace .gruk-board-diagnosis{padding:14px;border:1px solid #294550;border-radius:9px;background:#10232f;line-height:1.55}.gruk-workspace .gruk-board-diagnosis summary{cursor:pointer;font-size:14px;color:#bdece6}.gruk-workspace .gruk-board-diagnosis p{font-size:14px;overflow-wrap:anywhere}.gruk-workspace #juntaVivaGRUK>h3,.gruk-workspace #juntaVivaGRUK>p,.gruk-workspace #juntaVivaGRUK>ul{grid-column:1/-1}.gruk-workspace #juntaVivaGRUK>hr{grid-column:1/-1;width:100%;opacity:.3}
+
+.gruk-workspace .gruk-board-history{grid-column:1/-1;padding:14px;border:1px solid #294550;border-radius:9px}.gruk-workspace .gruk-board-history h4{margin-top:0}
