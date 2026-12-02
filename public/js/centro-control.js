@@ -6,6 +6,11 @@ function escaparGRUK(valor) {
   }[c]));
 }
 
+// Presentation only: never mutate stored decisions or user-provided records.
+function textoEjecutivoGRUK(valor) {
+  return String(valor ?? "").replace(/\p{Extended_Pictographic}(?:[\uFE0E\uFE0F]|\p{Emoji_Modifier})?(?:\u200D\p{Extended_Pictographic}(?:[\uFE0E\uFE0F]|\p{Emoji_Modifier})?)*|\p{Regional_Indicator}|[0-9#*]\uFE0F?\u20E3/gu, "").trim();
+}
+
 async function inicializarCentroControlGRUK() {
   await cargarDecisionCerebroGRUK();
 }
@@ -264,7 +269,7 @@ async function cargarDecisionCerebroGRUK() {
       ["Evaluación de riesgos", d.riesgo_si_no_se_hace],
       ["Seguimiento en 7 días", d.como_medir_exito_en_7_dias]
     ];
-    const resumen = `<section class="card gruk-intelligence"><p class="gruk-eyebrow">GRUK INTELLIGENCE</p><h2>Decisión ejecutiva</h2><dl class="gruk-decision-list">${seccionesDecision.map(([label,value])=>`<div><dt>${label}</dt><dd>${escaparGRUK(value || "Sin información disponible")}</dd></div>`).join("")}</dl></section>`;
+    const resumen = `<section class="card gruk-intelligence"><p class="gruk-eyebrow">GRUK INTELLIGENCE</p><h2>Decisión ejecutiva</h2><dl class="gruk-decision-list">${seccionesDecision.map(([label,value])=>`<div><dt>${label}</dt><dd>${escaparGRUK(textoEjecutivoGRUK(value) || "Sin información disponible")}</dd></div>`).join("")}</dl></section>`;
 
     const tarjetas = ordenes.map((o) => {
       const acciones = o.estado === "PENDIENTE_APROBACION"
