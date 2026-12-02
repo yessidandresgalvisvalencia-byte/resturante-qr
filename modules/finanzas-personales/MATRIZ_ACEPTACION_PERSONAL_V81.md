@@ -1,6 +1,17 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r154 — 2 de diciembre de 2026 (Colombia)
+## Corte vigente r155 — 2 de diciembre de 2026 (Colombia)
+
+Padre real9d82157d/base652126a verificados;389 abierto;407 es issue abierto,4comentarios. Actions del padre sin ejecuciones. [TRASPASOS_CUENTAS_EXPLICITAS_V81.md](TRASPASOS_CUENTAS_EXPLICITAS_V81.md) contiene alcance, aceptación, reproducción4/4, evidencia y siguiente paso.
+
+Ahorro/traspasos: se corrige inversión por orden del catálogo; faltantes pasan a revisión. La aprobación exige nombres explícitos, texto original coincidente, cuentas existentes propias/activas/COP/únicas, saldos seguros y ciclos verificados; no usa EFECTIVO/AHORRO ni crea destinos por defecto. UI muestra dirección/razón escapadas. Originales antiguos ambiguos/invertidos se conservan y bloquean; recibos confirmados mantienen replay histórico. Local16casos nuevos/102dirigidos aprobados; módulo1608aprobados/9omisiones;ci:personal349/4;compatibilidad11/11;cero fallos/cancelaciones definitivos. Ensayo inicial de importación corregido documentado. Mongo autorizado ampliado pero no ejecutado localmente ni acreditado sin CI propia.
+
+**Límite vigente:** meta declarada y traspaso no acreditan dinero reservado. Falta revisar evento financiero append-only de traspasos vinculado a recibo/caja, además de aportes/retiros de metas; outbox no sustituye ledger inmutable. Próximo bloque: reproducir ausencia/adulteración de traspaso y diseñar persistencia recuperable sin reescribir historia ni duplicar Disponible Hoy.
+
+Liberación pendiente: CI exacta3workflows/13jobs/Mongo110/Chromium33; #407/custodio/anclas/auditoría independientes reales; backup durable/retención/accesos/credenciales/restauración aislada/RPO-RTO operativos; roles/índices/migración/configuración; dispositivos/Safari/carga/compatibilidad/informe final. Sin fusión ni Render/main/Empresarial/Blushéa/datos reales/costos. Un bloque candidato local validado, no cierre global ni aceptación remota. Tarea activa.
+
+
+## Antecedente r154 — 2 de diciembre de 2026 (Colombia)
 
 Este corte complementa el historial inferior; sus cifras antiguas no son CI del HEAD vigente. Padre497a738a, base652126a verificados; PR389 abierto, issue407 abierto. Actions del padre: cero ejecuciones. Sin integración/Render.
 
