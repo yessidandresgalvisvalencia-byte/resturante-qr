@@ -3011,6 +3011,23 @@ function graficoTesoreriaGRUK(titulo, filas) {
   </section>`;
 }
 
+function composicionTesoreriaVisualGRUK(cuentas) {
+  const valores = cuentas.map(c => c.saldo?.saldoDisponible);
+  if (!valores.length || valores.some(v => v == null || v === "" || !Number.isFinite(Number(v)) || Number(v) < 0)) {
+    return '<section class="gruk-composition"><h4>Composición del dinero</h4><p>Distribución circular no disponible para saldos desconocidos o negativos. Consulta el detalle por cuenta.</p></section>';
+  }
+  const total = valores.reduce((s,v) => s + Number(v), 0);
+  if (!Number.isFinite(total) || total <= 0) return '<section class="gruk-composition"><h4>Composición del dinero</h4><p>Sin saldo positivo para distribuir.</p></section>';
+  const colores = ['#00d8c2','#60a5fa','#a78bfa','#fbbf24','#fb7185','#94a3b8'];
+  let acumulado = 0;
+  const segmentos = valores.map((v,i) => {
+    const inicio = acumulado;
+    acumulado += Number(v)/total*100;
+    return colores[i%colores.length] + ' ' + inicio + '% ' + acumulado + '%';
+  });
+  return '<section class="gruk-composition"><h4>Composición del dinero</h4><div class="gruk-composition-body"><div class="gruk-composition-ring" aria-hidden="true" style="background:conic-gradient('+segmentos.join(',')+')"><strong>'+formatoCOPFinanzas(total)+'</strong></div><ul>'+cuentas.map((c,i)=>'<li><span style="color:'+colores[i%colores.length]+'">●</span> '+escaparTesoreriaGRUK(c.nombre || 'Cuenta')+' · '+formatoCOPFinanzas(valores[i])+' · '+(Number(valores[i])/total*100).toLocaleString('es-CO',{maximumFractionDigits:1})+'%</li>').join('')+'</ul></div></section>';
+}
+
 function renderizarTesoreriaGRUK(resumen, proyeccion = null) {
   const contenedor =
     document.getElementById(
@@ -3105,6 +3122,7 @@ function renderizarTesoreriaGRUK(resumen, proyeccion = null) {
         )}</div></div>`
       : ""}
 
+    ${composicionTesoreriaVisualGRUK(cuentas)}
     ${graficoTesoreriaGRUK('Distribución por cuenta', cuentas.map(c => [c.nombre || 'Cuenta', c.saldo?.saldoDisponible]))}
     <ul>${cuentasHtml}</ul>
 

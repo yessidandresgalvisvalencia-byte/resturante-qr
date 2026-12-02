@@ -178,7 +178,7 @@ function renderizarJuntaVivaGRUK(estadoVivo) {
                 : [];
 
             return `
-              <details>
+              <details class="gruk-board-diagnosis">
                 <summary>
                   <strong>EXPERTO GRUK · ${escaparJuntaGRUK(
                     item.departamento
@@ -482,13 +482,22 @@ function renderizarJuntaVivaGRUK(estadoVivo) {
         <p><small>
           Los expertos relevantes reaccionan automáticamente a los movimientos y KPI actuales. Es criterio consultivo; no son órdenes del Cerebro.
         </small></p>
-        ${expertosHTML}
+        <section class="gruk-board-diagnoses">${expertosHTML}</section>
       `
       : ""}
 
     ${historial.length
       ? `
-        <div class="gruk-exec-metric"><span>Últimas lecturas</span><div></div></div>
+        <h4 class="gruk-exec-section">Últimas lecturas</h4>
+        <section class="gruk-board-history"><h4>Flujo confirmado parcial por lectura</h4>
+          ${historial.map(item => {
+            const v = item.flujoConfirmadoParcial;
+            const valido = v != null && v !== "" && Number.isFinite(Number(v));
+            const max = Math.max(1, ...historial.map(x => Number.isFinite(Number(x.flujoConfirmadoParcial)) ? Math.abs(Number(x.flujoConfirmadoParcial)) : 0));
+            return `<div class="gruk-chart-row"><span>${escaparJuntaGRUK(formatoFechaJuntaGRUK(item.createdAt))}</span><strong>${valido ? formatoMonedaJuntaGRUK(v) : "No disponible"}</strong><div class="gruk-chart-track" aria-hidden="true"><span class="${Number(v)<0 ? "gruk-chart-negative" : ""}" style="width:${valido ? Math.abs(Number(v))/max*100 : 0}%"></span></div></div>`;
+          }).join("")}
+          <p>Lecturas registradas, no una serie diaria de caja.</p>
+        </section>
         <ul>
           ${historial.map((item) => `
             <li>
