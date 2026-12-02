@@ -62,8 +62,8 @@ router.post(
     const datos = { ...req.body };
     // Reject orphan inventory and caller-controlled audit/lifecycle state.
     // The model allows legacy null restaurantId, but new writes must not.
-    if (typeof datos.restaurantId !== "string" ||
-        !datos.restaurantId.trim() || datos.restaurantId.length > 128) {
+    if (datos.restaurantId != null && (typeof datos.restaurantId !== "string" ||
+        !datos.restaurantId.trim() || datos.restaurantId.length > 128)) {
       return res.status(400).json({ ok: false, error: "Restaurante requerido" });
     }
     for (const forbidden of ["_id", "anulado", "motivoAnulacion",
@@ -77,12 +77,18 @@ router.post(
     if (datos.empresaId && String(datos.empresaId) !== String(req.auth.empresaId)) {
       return res.status(403).json({ ok: false, error: "Inventario fuera de empresa" });
     }
+    if (datos.restaurantId == null) {
+      if (!mongoose.Types.ObjectId.isValid(req.auth.sedeId) || (datos.sedeId != null && String(datos.sedeId) !== String(req.auth.sedeId))) return res.status(403).json({ok:false,error:"Sede no autorizada"});
+      datos.sedeId = req.auth.sedeId;
+      datos.restaurantId = null;
+    } else {
     const restaurante = await Restaurante.findOne({
       restaurantId: datos.restaurantId,
       empresaId: req.auth.empresaId
     }).select("_id").lean();
     if (!restaurante) {
       return res.status(403).json({ ok: false, error: "Restaurante fuera de empresa" });
+    }
     }
     datos.empresaId = req.auth.empresaId;
 
@@ -110,7 +116,7 @@ router.post(
         restauranteId: datos.restaurantId
       }).select("_id").lean();
       if (!sede) {
-        return res.status(403).json({ ok: false, error: "Sede fuera de empresa o restaurante" });
+        return res.status(datos.restaurantId === null ? 400 : 403).json({ ok: false, error: "Sede fuera de empresa o restaurante" });
       }
     }
 
@@ -153,7 +159,7 @@ router.post(
 });
 
 router.get(
-  "/:restaurantId",
+  ["/", "/:restaurantId"],
   authMiddleware,
   roleCheck(ROLES_GRUK.DUENO, ROLES_GRUK.ADMIN_SEDE),
   async (req, res) => {
@@ -171,6 +177,7 @@ router.get(
         });
       }
 
+      if (req.params.restaurantId) {
       const restaurante = await Restaurante.findOne({
         restaurantId: req.params.restaurantId,
         empresaId: req.auth.empresaId
@@ -183,9 +190,13 @@ router.get(
         });
       }
 
+      } else {
+        if (!mongoose.Types.ObjectId.isValid(req.auth.sedeId) || !await Sede.findOne({_id:req.auth.sedeId,empresaId:req.auth.empresaId,restauranteId:null}).select("_id").lean()) return res.status(403).json({ok:false,error:"Sede empresarial no autorizada"});
+      }
       const query = {
         empresaId: req.auth.empresaId,
-        restaurantId: req.params.restaurantId,
+        restaurantId: req.params.restaurantId || null,
+        ...(!req.params.restaurantId ? {sedeId:req.auth.sedeId} : {}),
         anulado: false
       };
 
@@ -313,7 +324,7 @@ empresaId:req.auth.empresaId,
 anulado:false,
 ...(req.auth.rol !== ROLES_GRUK.DUENO
   ? { sedeId: req.auth.sedeId }
-  : {})
+  : { $or: [{restaurantId: {$type:"string"}}, {restaurantId:null, sedeId:req.auth.sedeId}] })
 },
 {
 anulado:true,

@@ -1,10 +1,16 @@
 let deudasGRUK = [];
+function claveDeudasGRUK() {
+  if (typeof contextoEmpresaGRUK !== "undefined" && contextoEmpresaGRUK) return "deudasGRUK_empresa_"+contextoEmpresaGRUK.empresaId+"_sede_"+contextoEmpresaGRUK.sedeId;
+  return "deudasGRUK_restaurante_"+getRestaurantId();
+}
+function deudaMultisectorGRUK() { return typeof contextoEmpresaGRUK !== "undefined" && contextoEmpresaGRUK && !contextoEmpresaGRUK.restaurantId; }
+function escaparDeudaGRUK(v) { return String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
-async function inicializarDeudaGRUK() {
+async function inicializarDeudasGRUK() {
   cargarDeudasGRUK();
   mostrarDeudasGRUK();
 
-  const finanzas = await calcularFinanzasGRUK(getRestaurantId());
+  const finanzas = deudaMultisectorGRUK() ? {} : await calcularFinanzasGRUK(getRestaurantId());
 
   const presupuesto =
     Number(finanzas.utilidadNeta || finanzas.utilidadOperacional || finanzas.saldoCaja || 0);
@@ -12,7 +18,7 @@ async function inicializarDeudaGRUK() {
   const input = document.getElementById("deudaPresupuestoGRUK");
 
   if (input) {
-    input.value = formatoCOP(presupuesto);
+    input.value = deudaMultisectorGRUK() ? "No conciliado" : formatoCOP(presupuesto);
   }
 }
 
@@ -22,7 +28,7 @@ async function calcularDeudaGRUK() {
   const tasaMensual = Number(document.getElementById("deudaTasa").value) / 100;
   const meses = Number(document.getElementById("deudaMeses").value);
   const pagoMensual = Number(document.getElementById("deudaPago").value);
-  const finanzas = await calcularFinanzasGRUK(getRestaurantId());
+  const finanzas = deudaMultisectorGRUK() ? {} : await calcularFinanzasGRUK(getRestaurantId());
 
 const utilidadMensual =
   Number(finanzas.utilidadNeta || finanzas.utilidadOperacional || finanzas.saldoCaja || 0);
@@ -35,10 +41,10 @@ const utilidadMensual =
   const valorFuturo = valor * Math.pow(1 + tasaMensual, meses);
   const totalPagado = pagoMensual * meses;
   const intereses = totalPagado - valor;
-  const cargaMensual = utilidadMensual > 0 ? (pagoMensual / utilidadMensual) * 100 : 0;
+  const cargaMensual = utilidadMensual > 0 ? (pagoMensual / utilidadMensual) * 100 : null;
 
-  let riesgo = "Saludable";
-  let recomendacion = "La deuda parece manejable para el restaurante.";
+  let riesgo = cargaMensual === null ? "No determinado" : "Saludable";
+  let recomendacion = cargaMensual === null ? "No se puede determinar capacidad de pago sin utilidad conciliada." : "La deuda parece manejable para la empresa.";
 
   if (cargaMensual > 30) {
     riesgo = "Alto";
@@ -80,7 +86,7 @@ function mostrarResultadoDeudaGRUK(d) {
     <div class="card">
       <h2>🧠 Diagnóstico Financiero GRUK</h2>
 
-      <p><strong>${d.nombre}</strong></p>
+      <p><strong>${escaparDeudaGRUK(d.nombre)}</strong></p>
 
       <table>
         <tr><td>Valor solicitado</td><td>${formatoCOP(d.valor)}</td></tr>
@@ -90,15 +96,15 @@ function mostrarResultadoDeudaGRUK(d) {
         <tr><td>Total pagado</td><td>${formatoCOP(d.totalPagado)}</td></tr>
         <tr><td>Intereses aproximados</td><td>${formatoCOP(d.intereses)}</td></tr>
         <tr><td>Valor futuro estimado</td><td>${formatoCOP(d.valorFuturo)}</td></tr>
-        <tr><td>Carga sobre utilidad</td><td>${d.cargaMensual.toFixed(2)}%</td></tr>
-        <tr><td>Nivel de riesgo</td><td><strong>${d.riesgo}</strong></td></tr>
+        <tr><td>Carga sobre utilidad</td><td>${d.cargaMensual == null ? "No determinada" : d.cargaMensual.toFixed(2)+"%"}</td></tr>
+        <tr><td>Nivel de riesgo</td><td><strong>${escaparDeudaGRUK(d.riesgo)}</strong></td></tr>
       </table>
 
       <br>
 
       <p>
         <strong>Recomendación GRUK:</strong><br>
-        ${d.recomendacion}
+        ${escaparDeudaGRUK(d.recomendacion)}
       </p>
     </div>
   `;
@@ -115,11 +121,11 @@ function mostrarDeudasGRUK() {
 
   contenedor.innerHTML = deudasGRUK.map(d => `
     <div class="card">
-      <h3>${d.nombre}</h3>
+      <h3>${escaparDeudaGRUK(d.nombre)}</h3>
       <p><strong>Valor:</strong> ${formatoCOP(d.valor)}</p>
       <p><strong>Pago mensual:</strong> ${formatoCOP(d.pagoMensual)}</p>
       <p><strong>Total pagado:</strong> ${formatoCOP(d.totalPagado)}</p>
-      <p><strong>Riesgo:</strong> ${d.riesgo}</p>
+      <p><strong>Riesgo:</strong> ${escaparDeudaGRUK(d.riesgo)}</p>
 
       <button onclick="eliminarDeudaGRUK(${d.id})">
         Eliminar
@@ -136,9 +142,9 @@ function eliminarDeudaGRUK(id) {
 }
 
 function guardarDeudasGRUK() {
-  localStorage.setItem("deudasGRUK", JSON.stringify(deudasGRUK));
+  localStorage.setItem(claveDeudasGRUK(), JSON.stringify(deudasGRUK));
 }
 
 function cargarDeudasGRUK() {
-  deudasGRUK = JSON.parse(localStorage.getItem("deudasGRUK")) || [];
+  deudasGRUK = JSON.parse(localStorage.getItem(claveDeudasGRUK())) || [];
 }

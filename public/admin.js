@@ -40,10 +40,12 @@ function vibrar() {
   if (navigator.vibrate) navigator.vibrate(100);
 }
 
+let contextoEmpresaGRUK = null;
+let adminReadyGRUK = false;
 const socket = io();
 
 function getRestaurantId() {
-  const restaurantId = localStorage.getItem("adminRestaurantId");
+  const restaurantId = contextoEmpresaGRUK ? contextoEmpresaGRUK.restaurantId : localStorage.getItem("adminRestaurantId");
 
   if (!restaurantId) {
     throw new Error("GRUK: no existe restaurantId para la sesión actual");
@@ -142,6 +144,7 @@ function cargarScriptModuloGRUK(nombreModulo) {
   });
 }
 async function cargarModuloGRUK(nombreModulo) {
+  if (!adminReadyGRUK || (contextoEmpresaGRUK && !GRUKModuleRegistry.enabled(nombreModulo, contextoEmpresaGRUK))) return;
   const contenedor = document.getElementById("contenidoPrincipalGRUK");
 
   if (!contenedor) {
@@ -162,6 +165,7 @@ async function cargarModuloGRUK(nombreModulo) {
     cargarCSSModuloGRUK(nombreModulo);
 
     const res = await grukFetch(`/modulos/${nombreModulo}.html`);
+    if (!res.ok) throw new Error("Módulo no disponible");
     const html = await res.text();
     
 
@@ -204,7 +208,7 @@ if (nombreModulo === "costos" && typeof inicializarCostosGRUK === "function") {
 }
 
 if (nombreModulo === "deudas" && typeof inicializarDeudasGRUK === "function") {
-  inicializarDeudasGRUK();
+  await inicializarDeudasGRUK();
 }
 if (nombreModulo === "mensajes" && typeof inicializarMensajesGRUK === "function") {
   await inicializarMensajesGRUK();
@@ -229,8 +233,42 @@ if (nombreModulo === "mensajes" && typeof inicializarMensajesGRUK === "function"
     const contenedor = document.getElementById("resultadoFinanzasGRUK");
 
     if (contenedor && typeof generarBloqueFinancieroGRUK === "function") {
-      const f = await calcularFinanzasGRUK(getRestaurantId());
-      contenedor.innerHTML = generarBloqueFinancieroGRUK(f);
+      if (contextoEmpresaGRUK && !contextoEmpresaGRUK.restaurantId) {
+        contenedor.textContent = "Consultando registros financieros de la sede...";
+        try {
+          const {empresaId, sedeId} = contextoEmpresaGRUK;
+          const response = await grukFetch("/api/finanzas/resumen/" + encodeURIComponent(empresaId) + "?sedeId=" + encodeURIComponent(sedeId) + "&precision=exact&cobertura=1", {cache:"no-store"});
+          const data = await response.json();
+          if (!response.ok || !data.ok || !data.resumenExacto) throw new Error("Resumen no disponible");
+          const {ingresos, gastos, unidad} = data.resumenExacto;
+          if (unidad !== "COP" || ![ingresos,gastos].every(v => typeof v === "string" && /^\d+\.\d{2}$/.test(v))) throw new Error("Datos financieros inválidos");
+          contenedor.textContent = "";
+          const heading = document.createElement("h3");
+          heading.textContent = "Registros financieros de la sede — acumulado";
+          contenedor.appendChild(heading);
+          for (const [label,value] of [["Ventas pagadas",ingresos + " COP"],["Gastos registrados",gastos + " COP"]]) {
+            const p = document.createElement("p");
+            p.textContent = label + ": " + value;
+            contenedor.appendChild(p);
+          }
+          const cobertura = data.cobertura;
+          if (!cobertura || !Number.isSafeInteger(cobertura.ventasTotales) || !Number.isSafeInteger(cobertura.ventasConCosto) || cobertura.ventasConCosto < 0 || cobertura.ventasConCosto > cobertura.ventasTotales || typeof cobertura.costosConfiables !== "string" || !/^\d+\.\d{2}$/.test(cobertura.costosConfiables)) throw new Error("Cobertura inválida");
+          const gross = cobertura.utilidadBrutaConfiable;
+          for (const [label,value] of [["Ventas con costo verificado",cobertura.ventasConCosto + " / " + cobertura.ventasTotales],["Costos verificados",cobertura.costosConfiables + " COP"],["Utilidad bruta",cobertura.ventasTotales > 0 && cobertura.ventasTotales === cobertura.ventasConCosto && typeof gross === "string" && /^-?\d+\.\d{2}$/.test(gross) ? gross + " COP" : "No determinada"]]) {
+            const p = document.createElement("p");
+            p.textContent = label + ": " + value;
+            contenedor.appendChild(p);
+          }
+          const note = document.createElement("p");
+          note.textContent = "Resumen parcial: no representa utilidad neta ni flujo de caja. Nómina pendiente de conciliación.";
+          contenedor.appendChild(note);
+        } catch (error) {
+          contenedor.textContent = "No se pudo consultar el resumen financiero. No se mostrarán cifras estimadas.";
+        }
+      } else {
+        const f = await calcularFinanzasGRUK(getRestaurantId());
+        contenedor.innerHTML = generarBloqueFinancieroGRUK(f);
+      }
     }
 
     if (typeof inicializarTesoreriaGRUK === "function") {
@@ -251,31 +289,31 @@ function refrescarModuloActualGRUK() {
 }
 
 socket.on("pedido:nuevo", (pedido) => {
-  if (pedido.restaurantId === getRestaurantId()) {
+  if (adminReadyGRUK && (contextoEmpresaGRUK ? contextoEmpresaGRUK.restaurantId : localStorage.getItem("adminRestaurantId")) && pedido.restaurantId === getRestaurantId()) {
     refrescarModuloActualGRUK();
   }
 });
 
 socket.on("pedido:actualizado", (pedido) => {
-  if (pedido.restaurantId === getRestaurantId()) {
+  if (adminReadyGRUK && (contextoEmpresaGRUK ? contextoEmpresaGRUK.restaurantId : localStorage.getItem("adminRestaurantId")) && pedido.restaurantId === getRestaurantId()) {
     refrescarModuloActualGRUK();
   }
 });
 
 socket.on("menu:actualizado", (payload) => {
-  if (payload.restaurantId === getRestaurantId()) {
+  if (adminReadyGRUK && (contextoEmpresaGRUK ? contextoEmpresaGRUK.restaurantId : localStorage.getItem("adminRestaurantId")) && payload.restaurantId === getRestaurantId()) {
     refrescarModuloActualGRUK();
   }
 });
 
 socket.on("llamado:nuevo", (llamado) => {
-  if (llamado.restaurantId === getRestaurantId()) {
+  if (adminReadyGRUK && (contextoEmpresaGRUK ? contextoEmpresaGRUK.restaurantId : localStorage.getItem("adminRestaurantId")) && llamado.restaurantId === getRestaurantId()) {
     refrescarModuloActualGRUK();
   }
 });
 
 socket.on("llamado:actualizado", (llamado) => {
-  if (llamado.restaurantId === getRestaurantId()) {
+  if (adminReadyGRUK && (contextoEmpresaGRUK ? contextoEmpresaGRUK.restaurantId : localStorage.getItem("adminRestaurantId")) && llamado.restaurantId === getRestaurantId()) {
     refrescarModuloActualGRUK();
   }
 });
@@ -290,14 +328,31 @@ document.addEventListener("DOMContentLoaded", async () => {
   const grukAuthToken =
     localStorage.getItem("grukAuthToken");
 
+  if (grukAuthToken && sessionStorage.getItem("grukEnterpriseToken")) {
+    try {
+      contextoEmpresaGRUK = await cargarContextoEmpresaGRUK();
+      if (restaurantIdUrl && restaurantIdUrl !== contextoEmpresaGRUK.restaurantId) throw new Error("Contexto incorrecto");
+      document.getElementById("gruk-tenant").textContent = contextoEmpresaGRUK.empresaNombre;
+      for (const button of document.querySelectorAll("#menuAdminGRUK button")) {
+        const action = button.getAttribute("onclick") || "";
+        const match = action.match(/cargarModuloGRUK\('([^']+)'\)/);
+        if (match && !GRUKModuleRegistry.enabled(match[1], contextoEmpresaGRUK)) button.style.display = "none";
+      }
+    } catch (error) {
+      document.getElementById("contenidoPrincipalGRUK").textContent = "No fue posible validar la sesión empresarial. Revisa tu conexión o inicia sesión nuevamente.";
+      return;
+    }
+  }
+
   if (
-    !adminRestaurantId ||
+    (!contextoEmpresaGRUK && !adminRestaurantId) ||
     !grukAuthToken ||
-    (restaurantIdUrl && restaurantIdUrl !== adminRestaurantId)
+    (!contextoEmpresaGRUK && restaurantIdUrl && restaurantIdUrl !== adminRestaurantId)
   ) {
     window.location.href = "/login.html";
     return;
   }
 
+  adminReadyGRUK = true;
   await cargarModuloGRUK("centro-control");
 });

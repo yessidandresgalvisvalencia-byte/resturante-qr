@@ -169,6 +169,14 @@ async function iniciarAplicacion() {
     }
 
 
+    // Keep legacy uniqueness until both replacement indexes are verified.
+    // Render may overlap old and new instances; do not enable multisector writes
+    // until the migration has completed.
+    const EmpleadoLaboral = require("./models/EmpleadoLaboral");
+    await EmpleadoLaboral.createCollection();
+    await require("./scripts/migrate-laboral-indexes").migrate(EmpleadoLaboral.collection);
+    console.log("[GRUK LABORAL] Índices multisectoriales verificados");
+
     iniciarJobSuscripciones();
     iniciarCajaJob();
     iniciarCerebroJob();

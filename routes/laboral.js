@@ -6,8 +6,15 @@ const SolicitudLaboral = require("../models/SolicitudLaboral");
 const AsistenciaLaboral = require("../models/AsistenciaLaboral");
 const authMiddleware = require("../core/auth/auth.middleware");
 const { ROLES_GRUK, roleCheck } = require("../core/auth/roleCheck.middleware");
-const { resolverContextoLaboral } = require("../core/laboral/tenantLaboral.service");
+const { resolverContextoLaboral, resolverSedeLaboral } = require("../core/laboral/tenantLaboral.service");
 
+// Null restaurant is accepted only for an authenticated, unlinked site.
+async function contextoLaboral(auth, restaurantId) {
+  return restaurantId == null ? resolverSedeLaboral(auth) : resolverContextoLaboral(auth, restaurantId);
+}
+function filtroLaboral(contexto) {
+  return {empresaId:contexto.empresaId,restaurantId:contexto.restaurantId,...(contexto.restaurantId === null ? {sedeId:contexto.sedeId} : {})};
+}
 // CREAR EMPLEADO
 router.post("/empleados", authMiddleware, roleCheck(ROLES_GRUK.DUENO, ROLES_GRUK.ADMIN_SEDE), async (req, res) => {
   try {
@@ -25,7 +32,7 @@ router.post("/empleados", authMiddleware, roleCheck(ROLES_GRUK.DUENO, ROLES_GRUK
       fotoBase
     } = req.body;
 
-    if (!restaurantId || !nombre || !documento || !cargo || !area) {
+    if (!nombre || !documento || !cargo || !area) {
       return res.status(400).json({
         ok: false,
         mensaje: "Faltan datos obligatorios del empleado."
@@ -40,7 +47,7 @@ router.post("/empleados", authMiddleware, roleCheck(ROLES_GRUK.DUENO, ROLES_GRUK
       valorHoraNum = Math.round(salarioNum / 240);
     }
 
-    const contexto = await resolverContextoLaboral(req.auth, restaurantId);
+    const contexto = await contextoLaboral(req.auth, restaurantId);
 
     const empleado = await EmpleadoLaboral.create({
       empresaId: contexto.empresaId,
@@ -82,10 +89,10 @@ router.post("/empleados", authMiddleware, roleCheck(ROLES_GRUK.DUENO, ROLES_GRUK
 });
 
 // LISTAR EMPLEADOS
-router.get("/empleados/:restaurantId", authMiddleware, roleCheck(ROLES_GRUK.DUENO, ROLES_GRUK.ADMIN_SEDE), async (req,res)=>{
+router.get(["/empleados","/empleados/:restaurantId"], authMiddleware, roleCheck(ROLES_GRUK.DUENO, ROLES_GRUK.ADMIN_SEDE), async (req,res)=>{
  try{
-  const contexto=await resolverContextoLaboral(req.auth,req.params.restaurantId);
-  const empleados=await EmpleadoLaboral.find({empresaId:req.auth.empresaId,restaurantId:contexto.restaurantId}).sort({createdAt:-1});
+  const contexto=await contextoLaboral(req.auth,req.params.restaurantId);
+  const empleados=await EmpleadoLaboral.find({...filtroLaboral(contexto)}).sort({createdAt:-1});
   return res.json({ok:true,empleados});
  }catch(error){console.error("Error listando empleados laborales:",error);return res.status(500).json({ok:false,mensaje:"Error interno listando empleados."});}
 });
@@ -93,10 +100,11 @@ router.get("/empleados/:restaurantId", authMiddleware, roleCheck(ROLES_GRUK.DUEN
 // CAMBIAR ESTADO ACTIVO / INACTIVO
 router.put("/empleados/:id/estado", authMiddleware, roleCheck(ROLES_GRUK.DUENO, ROLES_GRUK.ADMIN_SEDE), async (req,res)=>{
  try{
-  const actual=await EmpleadoLaboral.findOne({_id:req.params.id,empresaId:req.auth.empresaId}).select("restaurantId activo").lean();
+  const actual=await EmpleadoLaboral.findOne({_id:req.params.id,empresaId:req.auth.empresaId}).select("restaurantId sedeId activo").lean();
   if(!actual)return res.status(404).json({ok:false,mensaje:"Empleado no encontrado."});
-  const contexto=await resolverContextoLaboral(req.auth,actual.restaurantId);
-  const empleado=await EmpleadoLaboral.findOneAndUpdate({_id:req.params.id,empresaId:req.auth.empresaId,restaurantId:contexto.restaurantId},{$set:{activo:!actual.activo}},{returnDocument:"after"});
+  const contexto=await contextoLaboral(req.auth,actual.restaurantId);
+  if(contexto.restaurantId===null && String(actual.sedeId)!==String(contexto.sedeId))return res.status(403).json({ok:false,mensaje:"Sede no autorizada."});
+  const empleado=await EmpleadoLaboral.findOneAndUpdate({_id:req.params.id,...filtroLaboral(contexto)},{$set:{activo:!actual.activo}},{returnDocument:"after"});
   if(!empleado)return res.status(404).json({ok:false,mensaje:"Empleado no encontrado."});
   return res.json({ok:true,mensaje:"Estado actualizado.",empleado});
  }catch(error){console.error("Error cambiando estado empleado:",error);return res.status(500).json({ok:false,mensaje:"Error interno cambiando estado."});}
@@ -105,10 +113,11 @@ router.put("/empleados/:id/estado", authMiddleware, roleCheck(ROLES_GRUK.DUENO, 
 // ELIMINAR EMPLEADO
 router.delete("/empleados/:id", authMiddleware, roleCheck(ROLES_GRUK.DUENO, ROLES_GRUK.ADMIN_SEDE), async (req,res)=>{
  try{
-  const actual=await EmpleadoLaboral.findOne({_id:req.params.id,empresaId:req.auth.empresaId}).select("restaurantId").lean();
+  const actual=await EmpleadoLaboral.findOne({_id:req.params.id,empresaId:req.auth.empresaId}).select("restaurantId sedeId").lean();
   if(!actual)return res.status(404).json({ok:false,mensaje:"Empleado no encontrado."});
-  const contexto=await resolverContextoLaboral(req.auth,actual.restaurantId);
-  const empleado=await EmpleadoLaboral.findOneAndDelete({_id:req.params.id,empresaId:req.auth.empresaId,restaurantId:contexto.restaurantId});
+  const contexto=await contextoLaboral(req.auth,actual.restaurantId);
+  if(contexto.restaurantId===null && String(actual.sedeId)!==String(contexto.sedeId))return res.status(403).json({ok:false,mensaje:"Sede no autorizada."});
+  const empleado=await EmpleadoLaboral.findOneAndDelete({_id:req.params.id,...filtroLaboral(contexto)});
   if(!empleado)return res.status(404).json({ok:false,mensaje:"Empleado no encontrado."});
   return res.json({ok:true,mensaje:"Empleado eliminado correctamente."});
  }catch(error){console.error("Error eliminando empleado:",error);return res.status(500).json({ok:false,mensaje:"Error interno eliminando empleado."});}
@@ -124,10 +133,9 @@ router.post("/reconocer", authMiddleware, roleCheck(ROLES_GRUK.DUENO, ROLES_GRUK
       });
     }
 
-    const contexto = await resolverContextoLaboral(req.auth, restaurantId);
+    const contexto = await contextoLaboral(req.auth, restaurantId);
     const empleados = await EmpleadoLaboral.find({
-      empresaId: contexto.empresaId,
-      restaurantId: contexto.restaurantId,
+      ...filtroLaboral(contexto),
       activo: true
     }).lean();
 
@@ -152,9 +160,9 @@ router.post("/reconocer", authMiddleware, roleCheck(ROLES_GRUK.DUENO, ROLES_GRUK
 router.post("/solicitudes", authMiddleware, roleCheck(ROLES_GRUK.DUENO, ROLES_GRUK.ADMIN_SEDE, ROLES_GRUK.EMPLEADO), async (req,res)=>{
  try{
   const {restaurantId,empleadoId,empleadoNombre,tipo}=req.body;
-  if(!restaurantId||!empleadoId||!tipo)return res.status(400).json({ok:false,mensaje:"Faltan datos obligatorios de la solicitud."});
-  const contexto=await resolverContextoLaboral(req.auth,restaurantId);
-  const empleado=await EmpleadoLaboral.findOne({_id:empleadoId,empresaId:req.auth.empresaId,restaurantId:contexto.restaurantId,activo:true}).select("_id nombre").lean();
+  if(!empleadoId||!tipo)return res.status(400).json({ok:false,mensaje:"Faltan datos obligatorios de la solicitud."});
+  const contexto=await contextoLaboral(req.auth,restaurantId);
+  const empleado=await EmpleadoLaboral.findOne({_id:empleadoId,...filtroLaboral(contexto),activo:true}).select("_id nombre").lean();
   if(!empleado)return res.status(403).json({ok:false,mensaje:"Empleado fuera del tenant autorizado."});
   const solicitud=await SolicitudLaboral.create({empresaId:req.auth.empresaId,sedeId:contexto.sedeId,restaurantId:contexto.restaurantId,empleadoId,empleadoNombre:empleado.nombre||empleadoNombre,tipo,estado:"pendiente"});
   return res.json({ok:true,mensaje:"Solicitud enviada correctamente.",solicitud});
@@ -162,10 +170,10 @@ router.post("/solicitudes", authMiddleware, roleCheck(ROLES_GRUK.DUENO, ROLES_GR
 });
 
 // LISTAR SOLICITUDES POR RESTAURANTE
-router.get("/solicitudes/:restaurantId", authMiddleware, roleCheck(ROLES_GRUK.DUENO, ROLES_GRUK.ADMIN_SEDE), async (req,res)=>{
+router.get(["/solicitudes","/solicitudes/:restaurantId"], authMiddleware, roleCheck(ROLES_GRUK.DUENO, ROLES_GRUK.ADMIN_SEDE), async (req,res)=>{
  try{
-  const contexto=await resolverContextoLaboral(req.auth,req.params.restaurantId);
-  const solicitudes=await SolicitudLaboral.find({empresaId:req.auth.empresaId,restaurantId:contexto.restaurantId}).sort({createdAt:-1});
+  const contexto=await contextoLaboral(req.auth,req.params.restaurantId);
+  const solicitudes=await SolicitudLaboral.find({...filtroLaboral(contexto)}).sort({createdAt:-1});
   return res.json({ok:true,solicitudes});
  }catch(error){console.error("Error listando solicitudes:",error);return res.status(500).json({ok:false,mensaje:"Error interno listando solicitudes."});}
 });
@@ -175,10 +183,11 @@ router.put("/solicitudes/:id/estado", authMiddleware, roleCheck(ROLES_GRUK.DUENO
  try{
   const {estado,observacion}=req.body;
   if(!["pendiente","aprobada","rechazada"].includes(estado))return res.status(400).json({ok:false,mensaje:"Estado inválido."});
-  const actual=await SolicitudLaboral.findOne({_id:req.params.id,empresaId:req.auth.empresaId}).select("restaurantId").lean();
+  const actual=await SolicitudLaboral.findOne({_id:req.params.id,empresaId:req.auth.empresaId}).select("restaurantId sedeId").lean();
   if(!actual)return res.status(404).json({ok:false,mensaje:"Solicitud no encontrada."});
-  const contexto=await resolverContextoLaboral(req.auth,actual.restaurantId);
-  const solicitud=await SolicitudLaboral.findOneAndUpdate({_id:req.params.id,empresaId:req.auth.empresaId,restaurantId:contexto.restaurantId},{$set:{estado,observacion:observacion||""}},{returnDocument:"after"});
+  const contexto=await contextoLaboral(req.auth,actual.restaurantId);
+  if(contexto.restaurantId===null && String(actual.sedeId)!==String(contexto.sedeId))return res.status(403).json({ok:false,mensaje:"Sede no autorizada."});
+  const solicitud=await SolicitudLaboral.findOneAndUpdate({_id:req.params.id,...filtroLaboral(contexto)},{$set:{estado,observacion:observacion||""}},{returnDocument:"after"});
   if(!solicitud)return res.status(404).json({ok:false,mensaje:"Solicitud no encontrada."});
   return res.json({ok:true,mensaje:"Solicitud actualizada correctamente.",solicitud});
  }catch(error){console.error("Error actualizando solicitud:",error);return res.status(500).json({ok:false,mensaje:"Error interno actualizando solicitud."});}
@@ -196,19 +205,18 @@ router.post("/asistencias/entrada", authMiddleware, roleCheck(ROLES_GRUK.DUENO, 
       gpsEntrada
     } = req.body;
 
-    if (!restaurantId || !empleadoId || !fecha) {
+    if (!empleadoId || !fecha) {
       return res.status(400).json({
         ok: false,
         mensaje: "Faltan datos para marcar entrada."
       });
     }
 
-    const contexto = await resolverContextoLaboral(req.auth, restaurantId);
-    const empleado = await EmpleadoLaboral.findOne({ _id:empleadoId, empresaId:contexto.empresaId, restaurantId:contexto.restaurantId, activo:true }).select("_id").lean();
+    const contexto = await contextoLaboral(req.auth, restaurantId);
+    const empleado = await EmpleadoLaboral.findOne({ _id:empleadoId, ...filtroLaboral(contexto), activo:true }).select("_id").lean();
     if (!empleado) return res.status(403).json({ ok:false, mensaje:"Empleado fuera del tenant autorizado." });
     const existente = await AsistenciaLaboral.findOne({
-      empresaId: contexto.empresaId,
-      restaurantId: contexto.restaurantId,
+      ...filtroLaboral(contexto),
       empleadoId,
       fecha
     });
@@ -272,10 +280,9 @@ router.put("/asistencias/salida", authMiddleware, roleCheck(ROLES_GRUK.DUENO, RO
       gpsSalida
     } = req.body;
 
-    const contexto = await resolverContextoLaboral(req.auth, restaurantId);
+    const contexto = await contextoLaboral(req.auth, restaurantId);
     const asistencia = await AsistenciaLaboral.findOne({
-      empresaId: contexto.empresaId,
-      restaurantId: contexto.restaurantId,
+      ...filtroLaboral(contexto),
       empleadoId,
       fecha
     });
@@ -332,11 +339,10 @@ router.put("/asistencias/salida", authMiddleware, roleCheck(ROLES_GRUK.DUENO, RO
 router.get("/asistencias/:restaurantId/:empleadoId", authMiddleware, roleCheck(ROLES_GRUK.DUENO, ROLES_GRUK.ADMIN_SEDE), async (req, res) => {
   try {
     const { restaurantId, empleadoId } = req.params;
-    const contexto = await resolverContextoLaboral(req.auth, restaurantId);
+    const contexto = await contextoLaboral(req.auth, restaurantId);
 
     const asistencias = await AsistenciaLaboral.find({
-      empresaId: contexto.empresaId,
-      restaurantId: contexto.restaurantId,
+      ...filtroLaboral(contexto),
       empleadoId
     }).sort({ createdAt: -1 });
 
@@ -355,14 +361,13 @@ router.get("/asistencias/:restaurantId/:empleadoId", authMiddleware, roleCheck(R
 });
 
 // LISTAR TODAS LAS ASISTENCIAS DEL RESTAURANTE
-router.get("/asistencias/:restaurantId", authMiddleware, roleCheck(ROLES_GRUK.DUENO, ROLES_GRUK.ADMIN_SEDE), async (req, res) => {
+router.get(["/asistencias","/asistencias/:restaurantId"], authMiddleware, roleCheck(ROLES_GRUK.DUENO, ROLES_GRUK.ADMIN_SEDE), async (req, res) => {
   try {
     const { restaurantId } = req.params;
-    const contexto = await resolverContextoLaboral(req.auth, restaurantId);
+    const contexto = await contextoLaboral(req.auth, restaurantId);
 
     const asistencias = await AsistenciaLaboral.find({
-      empresaId: contexto.empresaId,
-      restaurantId: contexto.restaurantId
+      ...filtroLaboral(contexto)
     }).sort({ createdAt: -1 });
 
     res.json({

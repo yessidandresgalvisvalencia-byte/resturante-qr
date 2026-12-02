@@ -1,9 +1,23 @@
 const paramsLaboral = new URLSearchParams(window.location.search);
 
-const restaurantIdLaboral =
-  paramsLaboral.get("restaurantId") ||
-  paramsLaboral.get("restaurant") ||
-  "rest1";
+let restaurantIdLaboral = null;
+let claveLaboralGRUK = null;
+async function iniciarContextoLaboralGRUK() {
+  const token = localStorage.getItem("grukAuthToken");
+  if (!token) throw new Error("Sesión requerida");
+  if (sessionStorage.getItem("grukEnterpriseToken")) {
+    const ctx = await cargarContextoEmpresaGRUK();
+    restaurantIdLaboral = ctx.restaurantId || null;
+    claveLaboralGRUK = "empresa_" + ctx.empresaId + "_sede_" + ctx.sedeId;
+  } else {
+    restaurantIdLaboral = localStorage.getItem("adminRestaurantId");
+    if (!restaurantIdLaboral) throw new Error("Contexto requerido");
+    claveLaboralGRUK = restaurantIdLaboral;
+  }
+  const requested = paramsLaboral.get("restaurantId") || paramsLaboral.get("restaurant");
+  if (requested && requested !== restaurantIdLaboral) throw new Error("Contexto incorrecto");
+}
+function rutaLaboralGRUK(base) { return base + (restaurantIdLaboral ? "/" + encodeURIComponent(restaurantIdLaboral) : ""); }
 
 function formatoCOPLaboral(valor) {
   return new Intl.NumberFormat("es-CO", {
@@ -30,7 +44,7 @@ function convertirImagenBase64(file) {
 
 async function obtenerEmpleadosGRUK() {
   try {
-    const res = await fetch(`/laboral/empleados/${restaurantIdLaboral}`);
+    const res = await grukFetch(rutaLaboralGRUK("/laboral/empleados"));
     const data = await res.json();
 
     if (!data.ok) {
@@ -78,7 +92,7 @@ async function guardarEmpleadoGRUK() {
   }
 
   try {
-    const res = await fetch("/laboral/empleados", {
+    const res = await grukFetch("/laboral/empleados", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -198,7 +212,7 @@ async function cargarEmpleadosGRUK() {
 
 async function cambiarEstadoEmpleadoGRUK(id) {
   try {
-    const res = await fetch(`/laboral/empleados/${id}/estado`, {
+    const res = await grukFetch(`/laboral/empleados/${id}/estado`, {
       method: "PUT"
     });
 
@@ -221,7 +235,7 @@ async function eliminarEmpleadoGRUK(id) {
   if (!confirm("¿Eliminar este empleado?")) return;
 
   try {
-    const res = await fetch(`/laboral/empleados/${id}`, {
+    const res = await grukFetch(`/laboral/empleados/${id}`, {
       method: "DELETE"
     });
 
@@ -272,13 +286,13 @@ function mostrarSeccionAdminLaboral(seccion, boton = null) {
 
 function obtenerTurnosAdminGRUK() {
   return (
-    JSON.parse(localStorage.getItem(`turnos_GRUK_${restaurantIdLaboral}`)) || []
+    JSON.parse(localStorage.getItem(`turnos_GRUK_${claveLaboralGRUK}`)) || []
   );
 }
 
 function guardarTurnosAdminGRUK(turnos) {
   localStorage.setItem(
-    `turnos_GRUK_${restaurantIdLaboral}`,
+    `turnos_GRUK_${claveLaboralGRUK}`,
     JSON.stringify(turnos)
   );
 }
@@ -366,13 +380,13 @@ function cargarTurnosAdminGRUK() {
 
 function obtenerAsistenciasAdminGRUK() {
   return (
-    JSON.parse(localStorage.getItem(`asistencias_GRUK_${restaurantIdLaboral}`)) || []
+    JSON.parse(localStorage.getItem(`asistencias_GRUK_${claveLaboralGRUK}`)) || []
   );
 }
 
 async function obtenerSolicitudesAdminGRUK() {
   try {
-    const res = await fetch(`/laboral/solicitudes/${restaurantIdLaboral}`);
+    const res = await grukFetch(rutaLaboralGRUK("/laboral/solicitudes"));
     const data = await res.json();
 
     if (!data.ok) return [];
@@ -387,7 +401,7 @@ async function obtenerSolicitudesAdminGRUK() {
 
 function guardarSolicitudesAdminGRUK(solicitudes) {
   localStorage.setItem(
-    `solicitudesExtra_GRUK_${restaurantIdLaboral}`,
+    `solicitudesExtra_GRUK_${claveLaboralGRUK}`,
     JSON.stringify(solicitudes)
   );
 }
@@ -448,7 +462,7 @@ async function cargarSolicitudesAdminGRUK() {
 }
 
 async function actualizarSolicitudAdminGRUK(id, estado) {
-  const res = await fetch(`/laboral/solicitudes/${id}/estado`, {
+  const res = await grukFetch(`/laboral/solicitudes/${id}/estado`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json"
@@ -530,7 +544,7 @@ async function calcularNominaRealAdminGRUK() {
 ========================= */
 
 function obtenerTokenLaboralGRUK() {
-  const clave = `tokenLaboral_GRUK_${restaurantIdLaboral}`;
+  const clave = `tokenLaboral_GRUK_${claveLaboralGRUK}`;
 
   let token = localStorage.getItem(clave);
 
@@ -548,7 +562,8 @@ function obtenerTokenLaboralGRUK() {
 }
 
 function regenerarTokenLaboralGRUK() {
-  const clave = `tokenLaboral_GRUK_${restaurantIdLaboral}`;
+  if (!restaurantIdLaboral) { alert("QR laboral multisectorial pendiente de autorización segura."); return; }
+  const clave = `tokenLaboral_GRUK_${claveLaboralGRUK}`;
 
   const nuevoToken =
     "GRUK-" +
@@ -562,6 +577,7 @@ function regenerarTokenLaboralGRUK() {
 }
 
 function generarQRLaboralGRUK() {
+  if (!restaurantIdLaboral) { alert("QR laboral multisectorial pendiente de autorización segura."); return; }
   const contenedor = document.getElementById("qrLaboralGRUK");
   if (!contenedor) return;
 
@@ -610,12 +626,13 @@ function generarQRLaboralGRUK() {
     correctLevel: QRCode.CorrectLevel.H
   });
 
-  localStorage.setItem(`linkLaboral_GRUK_${restaurantIdLaboral}`, link);
+  localStorage.setItem(`linkLaboral_GRUK_${claveLaboralGRUK}`, link);
 }
 
 function copiarLinkLaboralGRUK() {
+  if (!restaurantIdLaboral) { alert("QR laboral multisectorial pendiente de autorización segura."); return; }
   const link =
-    localStorage.getItem(`linkLaboral_GRUK_${restaurantIdLaboral}`);
+    localStorage.getItem(`linkLaboral_GRUK_${claveLaboralGRUK}`);
 
   navigator.clipboard.writeText(link);
 
@@ -623,6 +640,7 @@ function copiarLinkLaboralGRUK() {
 }
 
 function descargarQRLaboralGRUK() {
+  if (!restaurantIdLaboral) { alert("QR laboral multisectorial pendiente de autorización segura."); return; }
   const qrImg =
     document.querySelector("#qrLaboralCanvas img") ||
     document.querySelector("#qrLaboralCanvas canvas");
@@ -647,6 +665,7 @@ function descargarQRLaboralGRUK() {
 }
 
 function imprimirQRLaboralGRUK() {
+  if (!restaurantIdLaboral) { alert("QR laboral multisectorial pendiente de autorización segura."); return; }
   const contenido = document.getElementById("qrLaboralGRUK").innerHTML;
 
   const ventana = window.open("", "_blank");
@@ -811,4 +830,7 @@ async function cargarPanelesAdminLaboralGRUK() {
   await actualizarDashboardLaboralAdmin();
 }
 
-document.addEventListener("DOMContentLoaded", cargarPanelesAdminLaboralGRUK);
+document.addEventListener("DOMContentLoaded", async () => {
+  try { await iniciarContextoLaboralGRUK(); await cargarPanelesAdminLaboralGRUK(); }
+  catch (error) { document.body.textContent = "No se pudo validar la sesión laboral."; }
+});
