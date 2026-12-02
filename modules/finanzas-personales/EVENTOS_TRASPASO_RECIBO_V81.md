@@ -47,3 +47,7 @@ Siguen pendientes #407/custodio/anclas/revisión independientes reales, backup d
 4. Avanzar en bloques independientes mientras CI/operación sigan pendientes. No declarar certificaciones ni superioridad absoluta.
 
 Sin merge/Render/main/Empresarial/Blushéa, datos reales, migración, costos o servicios nuevos. Tarea activa.
+
+## Checkpoint de publicación r156
+
+Código publicado `278916f711ba796eed231dd24495df0836305852`, árbol local/remoto idéntico `315590b2d76b1403d419b4766c65f0108f11f98b`, padre `c8a5bb8e70e224192fbafe5451fb18a8ce6f1f82`. Actualización de integration con expected_sha exacto/force=false; lectura posterior confirma HEAD y base652126a, PR abierto/sin integrar. Actions REST sin filtro para este SHA devuelve total_count0 tras publicar: CI propia pendiente. No se cuenta Mongo/Chromium nuevo como aprobado ni bloque remoto completo. El descendiente documental exige CI propia también. Próximo paso: diagnóstico/conciliación por cuenta con estas fuentes protegidas, según plan anterior. Sin merge ni Render; tarea activa.
