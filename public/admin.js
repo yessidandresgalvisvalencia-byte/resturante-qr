@@ -170,6 +170,20 @@ async function cargarModuloGRUK(nombreModulo) {
     
 
     contenedor.innerHTML = html;
+    if (nombreModulo === "finanzas") {
+      const root = contenedor.querySelector(".gruk-finance-reference");
+      if (root) {
+        const tabs = [...root.querySelectorAll("[data-finance-tab]")];
+        const sections = [...root.querySelectorAll("[data-finance-group]")];
+        const activate = key => {
+          tabs.forEach(tab => tab.setAttribute("aria-pressed", String(tab.dataset.financeTab === key)));
+          sections.forEach(section => { section.hidden = section.dataset.financeGroup !== key; });
+        };
+        tabs.forEach(tab => tab.addEventListener("click", () => activate(tab.dataset.financeTab)));
+        activate("resumen");
+      }
+    }
+
     await cargarScriptModuloGRUK(nombreModulo);
     await inicializarModuloGRUK(nombreModulo);
 
