@@ -57,7 +57,7 @@ function guardarConfiguracionFinanciera() {
   if (estado) {
     estado.innerHTML = `
       <div class="card">
-        <p>✅ Configuración financiera guardada.</p>
+        <p>Configuración financiera guardada.</p>
         <p>Margen de seguridad: <strong>${(margenSeguridad * 100).toFixed(2)}%</strong></p>
       </div>
     `;
@@ -375,7 +375,7 @@ function pintarEstadoConfiguracionInteligenciaGRUK(
     <div class="card">
       <p>
         <strong>Preparación de Inteligencia:</strong>
-        ${completo ? "✅ COMPLETA" : "⚠️ PENDIENTE"}
+        ${completo ? "COMPLETA" : "PENDIENTE"}
       </p>
       <p>
         ${Number(configuracion?.configurados || 0)}
@@ -608,7 +608,7 @@ async function guardarConfiguracionInteligenciaGRUK() {
     if (estado) {
       estado.innerHTML = `
         <div class="card">
-          <p>⚠️ Completa primero: ${camposVacios
+          <p>Completa primero: ${camposVacios
             .map(escaparConfiguracionGRUK)
             .join(", ")}.</p>
         </div>
@@ -654,14 +654,14 @@ async function guardarConfiguracionInteligenciaGRUK() {
     if (estado) {
       estado.insertAdjacentHTML(
         "beforeend",
-        "<p>✅ Guardado. GRUK está recalculando las neuronas con estas referencias.</p>"
+        "<p>Guardado. GRUK está recalculando las neuronas con estas referencias.</p>"
       );
     }
   } catch (error) {
     if (estado) {
       estado.innerHTML = `
         <div class="card">
-          <p>❌ ${escaparConfiguracionGRUK(
+          <p>${escaparConfiguracionGRUK(
             error.message
           )}</p>
         </div>
@@ -684,7 +684,7 @@ async function inicializarConfiguracionGRUK() {
     if (estado) {
       estado.innerHTML = `
         <div class="card">
-          <p>❌ ${escaparConfiguracionGRUK(
+          <p>${escaparConfiguracionGRUK(
             error.message
           )}</p>
         </div>
@@ -707,7 +707,7 @@ async function autorizarCompletarGRUK(){
   if(listo&&aplicadas.length){const sr=await grukFetch("/api/configuracion-inteligencia",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(valores)}),sd=await sr.json();if(!sr.ok||!sd.ok)throw new Error(sd.error||"No fue posible guardar recomendaciones");await cargarConfiguracionInteligenciaGRUK();}
   const card=r=>'<div class="card"><p><strong>ATTE. '+escaparConfiguracionGRUK(r.departamento)+' GRUK</strong></p><p><strong>'+escaparConfiguracionGRUK(r.que)+'</strong></p><p><strong>Cómo:</strong> '+escaparConfiguracionGRUK(r.como)+'</p><p><strong>Por qué:</strong> '+escaparConfiguracionGRUK(r.por_que)+'</p><p><strong>Para qué:</strong> '+escaparConfiguracionGRUK(r.para_que)+'</p><p><strong>Confianza:</strong> '+Number(r.confianza||0)+'%</p>'+(r.como_medir?'<p><strong>Cómo lo mediremos:</strong> '+escaparConfiguracionGRUK(r.como_medir)+'</p>':'')+'</div>';
   if(out)out.innerHTML=(aplicadas.length?'<h3>Referencias recomendadas por GRUK</h3>'+aplicadas.map(card).join(""):'')+(pendientes.length?'<h3>Lo que GRUK todavía necesita aprender</h3>'+pendientes.map(card).join(""):'')+(!listo&&aplicadas.length?'<p><strong>Importante:</strong> las recomendaciones se muestran, pero no se guardaron todavía porque aún faltan referencias obligatorias. GRUK no rellenará las restantes con cero.</p>':'');
- }catch(e){if(out)out.innerHTML='<p>⚠️ '+escaparConfiguracionGRUK(e.message)+'</p>';}finally{if(boton)boton.disabled=false}
+ }catch(e){if(out)out.innerHTML='<p>'+escaparConfiguracionGRUK(e.message)+'</p>';}finally{if(boton)boton.disabled=false}
 }
 
 async function cargarConfiguracionFiscalGRUK(){
@@ -716,7 +716,7 @@ async function cargarConfiguracionFiscalGRUK(){
  set("fiscalNit",f.nit);set("fiscalDv",f.dv);set("fiscalRazonSocial",f.razonSocial);set("fiscalNombreComercial",f.nombreComercial);set("fiscalResponsabilidad",f.responsabilidadFiscal);set("fiscalDireccion",f.direccion);set("fiscalMunicipio",f.municipioCodigo);set("fiscalTelefono",f.telefono);set("fiscalNumberingRangeId",fe.numberingRangeId);
  const h=document.getElementById("fiscalHabilitada");if(h)h.checked=Boolean(fe.habilitada);pintarEstadoFiscalGRUK(d.estado);
 }
-function pintarEstadoFiscalGRUK(e){const out=document.getElementById("estadoFiscalGRUK");if(!out)return;out.innerHTML='<div class="card"><p><strong>Estado:</strong> '+(e?.completo?"✅ Lista para facturar":"⚠️ Configuración incompleta")+'</p>'+(e?.faltantes?.length?'<p><strong>Falta:</strong> '+e.faltantes.map(escaparConfiguracionGRUK).join(", ")+'</p>':"")+'</div>';}
+function pintarEstadoFiscalGRUK(e){const out=document.getElementById("estadoFiscalGRUK");if(!out)return;out.innerHTML='<div class="card"><p><strong>Estado:</strong> '+(e?.completo?"Lista para facturar":"Configuración incompleta")+'</p>'+(e?.faltantes?.length?'<p><strong>Falta:</strong> '+e.faltantes.map(escaparConfiguracionGRUK).join(", ")+'</p>':"")+'</div>';}
 async function guardarConfiguracionFiscalGRUK(){
  const val=id=>document.getElementById(id)?.value?.trim()||null,body={nit:val("fiscalNit"),dv:val("fiscalDv"),razonSocial:val("fiscalRazonSocial"),nombreComercial:val("fiscalNombreComercial"),responsabilidadFiscal:val("fiscalResponsabilidad"),direccion:val("fiscalDireccion"),municipioCodigo:val("fiscalMunicipio"),telefono:val("fiscalTelefono"),tributo:"01",facturacionElectronica:{habilitada:Boolean(document.getElementById("fiscalHabilitada")?.checked),numberingRangeId:val("fiscalNumberingRangeId")}};
  const res=await grukFetch("/api/facturacion-v2/configuracion-fiscal",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}),d=await res.json();if(!res.ok||!d.ok)throw new Error(d.error||"No fue posible guardar la configuración fiscal");pintarEstadoFiscalGRUK(d.estado);mostrarToast("Configuración fiscal guardada","success");
