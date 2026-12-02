@@ -193,7 +193,7 @@ async function cargarEmpleadosGRUK() {
             <td>${e.area}</td>
             <td>${formatoCOPLaboral(e.salario)}</td>
             <td>${formatoCOPLaboral(e.valorHora)}</td>
-            <td>${e.activo ? "🟢 Activo" : "🔴 Inactivo"}</td>
+            <td>${e.activo ? "Activo" : "Inactivo"}</td>
             <td>
               <button class="btnTabla" onclick="cambiarEstadoEmpleadoGRUK('${e._id}')">
                 Cambiar estado
@@ -594,7 +594,7 @@ function generarQRLaboralGRUK() {
 
       <div id="qrLaboralCanvas" style="display:flex;justify-content:center;margin:25px 0;"></div>
 
-      <p><strong>Estado:</strong> 🟢 Activo</p>
+      <p><strong>Estado:</strong> Activo</p>
       <p><strong>Restaurante ID:</strong> ${restaurantIdLaboral}</p>
 
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
