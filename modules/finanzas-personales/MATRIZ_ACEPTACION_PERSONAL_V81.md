@@ -434,3 +434,16 @@ Corrección de planificación del ensayo:los siete casos finales ya usan usuario
 
 
 Validación local al retomar(2dic2026):210/210 dirigidas,incluidas66nuevas y compatibilidad Gate;módulo1328casos/1319aprobados/9omisiones de integración local;ci:personal353/349/4omisiones,cero fallos/cancelaciones. Sintaxis/diff--check aprobados. CI propia del ajuste de cola pendiente;no se presenta ejecución parcial cancelada como aprobada.
+### Checkpoint r145 — CI pendiente, 2 de diciembre de 2026
+
+Código publicado: `afecf12a37d23e4bbf1107539f398129f2ed7fb0`, árbol `44640ca2106fd06e6b7ade1f5ca76bf4e731d09c`; padre `6087666848fc936bf76d91e2d3154d26b4f90ee6`. Se verificaron PR #389 abierto/no integrado y base `feature/finanzas-personales` en `652126a03f19fbec3c529cad1e84bff11cd3699e`. #407 es issue abierto; sus cuatro comentarios no aportan evidencia operativa nueva.
+
+La consulta del conector no devuelve ejecuciones PR para afecf12 y el estado combinado no contiene estados. La página pública Checks de #389 muestra explícitamente Checks(0), «There are no checks for this commit», para afecf12. Esto no es CI aprobada ni demuestra la causa de la ausencia. El conector disponible no ofrece dispatch; gh no tiene sesión autenticada y el navegador público está sin sesión. No se alteran gates, credenciales, permisos, historial ni estado del PR para forzar eventos.
+
+Corrección de diagnóstico: mergeable=false no demuestra conflictos de contenido. Comparación remota: ahead526/behind0, merge-base igual a la base652126a. Tras fetch de ambos objetos reales, merge-base --is-ancestor termina0 y merge-tree --write-tree devuelve exactamente el árbol44640ca anterior sin conflictos. No hace falta rebase ni merge para resolver ese indicador.
+
+Alcance del ajuste: una cola de siete ensayos aislados, sin cambiar cuerpos ni aserciones, conserva concurrencia2, timeout120000ms y33casos. Validación local:210/210 dirigidas; módulo1328/1319aprobados/9omisiones locales; ci:personal353/349aprobados/4omisiones; cero fallos/cancelaciones. El último V81 ejecutado,45994552439 sobre60876668, tuvo Mongo110/110 pero Chromium31aprobados/2cancelados por timeout; no es aprobación del ajuste afecf12.
+
+Criterio pendiente para cerrar este bloque: obtener las tres ejecuciones personales/gate y sus13jobs del SHA exacto vigente, comprobar Mongo110/110 y Chromium33/33 sin cancelaciones, incluidos FP_INICIO_CIERRE_CONTROL_BROWSER y archivo/capacidad. Revisar primero CI del checkpoint al retomar; no atribuir resultados de ancestros al nuevo SHA. Después reproducir y proteger los demás confirmadores específicos (aprobaciones, creación/conciliación/ciclos) manteniendo originales y recibos. Bloque implementado y publicado, aún NO completo por CI pendiente.
+
+Continúan pendientes las evidencias reales de #407: custodio independiente/anclajes, backup independiente con retención y acceso separados, restauración aislada y métricas RPO/RTO, roles/índices/configuración/migración operativos, dispositivos/Safari/carga y revisión independiente cuando corresponda. Ninguna prueba sintética certifica producción. Sin integración a feature, sin Render, sin cambios en main/Empresarial/Blushéa, sin datos reales ni costos nuevos. Tarea activa; siguiente ejecución recupera este checkpoint y continúa bloques independientes si CI sigue sin ejecución.
