@@ -4,6 +4,7 @@ const Borrador=require("../../../modules/finanzas-personales/models/borradorFina
 const Cuenta=require("../../../modules/finanzas-personales/models/cuentaFinanciera.model");
 const Tx=require("../../../modules/finanzas-personales/models/TransaccionPersonal");
 const Outbox=require("../../../modules/finanzas-personales/models/outboxPersonal.model");
+const Recibo=require("../../../modules/finanzas-personales/models/reciboAprobacionPersonal.model");
 const {aprobar}=require("../../../modules/finanzas-personales/services/aprobacionConversacional.service");
 const {reconciliarCuenta}=require("../../../modules/finanzas-personales/services/patrimonioPersonal.service");
 async function probarTransferenciasConversacionalesAutorizadas(){
@@ -20,7 +21,8 @@ async function probarTransferenciasConversacionalesAutorizadas(){
  const estado=async f=>({cuentas:await Cuenta.find({usuarioId:f.usuarioId}).sort({_id:1}).lean(),
   tx:await Tx.find({usuarioId:f.usuarioId}).sort({_id:1}).lean(),
   outbox:await Outbox.find({usuarioId:f.usuarioId}).sort({_id:1}).lean(),
-  borradores:await Borrador.find({usuarioId:f.usuarioId}).sort({_id:1}).lean()});
+  borradores:await Borrador.find({usuarioId:f.usuarioId}).sort({_id:1}).lean(),
+  recibos:await Recibo.find({usuarioId:f.usuarioId}).sort({_id:1}).lean()});
  const f=await fixture(),b=await draft(f),recibos=require("../../../modules/finanzas-personales/services/reciboAprobacionPersonal.service"),solicitud={confirmacion:true,versionBorrador:recibos.versionBorrador(await Borrador.findById(b._id).lean()),solicitudId:"traspaso_"+require("node:crypto").randomUUID()};
  const primera=await aprobar(f.usuarioId,b._id,null,solicitud);
  assert.equal((await Cuenta.findById(f.origen._id).lean()).saldoMinor,7000);
@@ -35,7 +37,17 @@ async function probarTransferenciasConversacionalesAutorizadas(){
  const antesReplay=await estado(f);
  const repetida=await aprobar(f.usuarioId,b._id,null,solicitud),consultada=await recibos.consultar(f.usuarioId,solicitud.solicitudId);
  assert.equal(repetida.recibo.duplicado,true);assert.equal(repetida.recibo.hash,primera.recibo.hash);assert.equal(consultada.hash,primera.recibo.hash);
+ assert.equal(consultada.traspasos.alcance,"ESTA_APROBACION");assert.equal(consultada.traspasos.certificaSaldoActual,false);assert.deepEqual(consultada.traspasos,primera.recibo.traspasos);
  assert.deepEqual(await estado(f),antesReplay,"Consultar/repetir recibo tras respuesta perdida no duplica caja ni outbox");
+ const Evento=require("../../../modules/finanzas-personales/services/eventoTraspasoConversacionalPersonal.service"),guardado=await Recibo.findOne({usuarioId:f.usuarioId,solicitudId:solicitud.solicitudId}).lean(),mov=guardado.resultado.operaciones[0].eventoFinanciero;
+ assert.equal(guardado.resultado.traspasosVersion,Evento.VERSION);assert.equal(mov.origen.saldoAnteriorMinor,10000);assert.equal(mov.origen.saldoPosteriorMinor,7000);assert.equal(mov.destino.saldoAnteriorMinor,2000);assert.equal(mov.destino.saldoPosteriorMinor,5000);assert.equal(mov.outboxEventId,evento.eventId);Evento.verificarRecibo(guardado);
+ // Solo outbox sintético del fixture: ausencia por referencia/payload alterado fallan cerrado.
+ for(const cambio of [{eventId:require("node:crypto").randomUUID()},{payload:{...evento.payload,montoMinor:3001}}]){
+  await Outbox.collection.updateOne({_id:evento._id,usuarioId:f.usuarioId},{$set:cambio});
+  const alterado=await estado(f);try{await assert.rejects(recibos.consultar(f.usuarioId,solicitud.solicitudId),e=>e.statusCode===409);await assert.rejects(aprobar(f.usuarioId,b._id,null,solicitud),e=>e.statusCode===409);assert.deepEqual(await estado(f),alterado);assert.deepEqual(await Recibo.findById(guardado._id).lean(),guardado);}finally{await Outbox.collection.updateOne({_id:evento._id,usuarioId:f.usuarioId},{$set:{eventId:evento.eventId,payload:evento.payload}});}
+ }
+ assert.deepEqual(await estado(f),antesReplay);
+
  await assert.rejects(aprobar(f.usuarioId,b._id),e=>e.statusCode===404);
  for(const cuentaId of [f.origen._id,f.destino._id]){
   await assert.rejects(reconciliarCuenta(f.usuarioId,{cuentaId,saldoMinor:1,fecha:new Date(+evento.createdAt-1)}),e=>e.statusCode===409);
@@ -47,17 +59,18 @@ async function probarTransferenciasConversacionalesAutorizadas(){
  assert.equal((await Cuenta.findOne({usuarioId:f.usuarioId,nombre:"AHORRO"}).lean()).saldoMinor,2000);
  assert.equal((await Cuenta.findById(f.origen._id).lean()).saldoMinor,5000);
  assert.equal((await estado(f)).cuentas.reduce((n,c)=>n+BigInt(c.saldoMinor),0n),12000n);
- for(const caso of ["insuficiente","overflow","fraccion","moneda","misma","outbox","crear-destino"]){
+ for(const caso of ["insuficiente","overflow","fraccion","moneda","misma","outbox","recibo","crear-destino"]){
   const x=await fixture();
   if(caso==="overflow")await Cuenta.updateOne({_id:x.destino._id},{$set:{saldoMinor:Number.MAX_SAFE_INTEGER}});
   if(caso==="fraccion")await Cuenta.collection.updateOne({_id:x.destino._id},{$set:{saldoMinor:1.5}});
   if(caso==="moneda")await Cuenta.collection.updateOne({_id:x.destino._id},{$set:{moneda:"USD"}});
   const d=await draft(x,caso==="insuficiente"?10001:100,
    "TRANSFERENCIA_PROPIA",caso==="misma"?"EFECTIVO":caso==="crear-destino"?"NUEVA":"NEQUI");
-  const antes=await estado(x),crear=Outbox.create;
+  const antes=await estado(x),crear=Outbox.create,crearRecibo=Recibo.create;
   if(caso==="outbox")Outbox.create=async()=>{throw Error("OUTBOX_TRANSFER_FALLIDO");};
-  try{await assert.rejects(aprobar(x.usuarioId,d._id),e=>caso==="outbox"?e.message==="OUTBOX_TRANSFER_FALLIDO":e.statusCode===409);}
-  finally{Outbox.create=crear;}
+  if(caso==="recibo")Recibo.create=async()=>{throw Error("RECIBO_TRASPASO_FALLIDO");};
+  try{await assert.rejects(aprobar(x.usuarioId,d._id),e=>caso==="outbox"?e.message==="OUTBOX_TRANSFER_FALLIDO":caso==="recibo"?e.message==="RECIBO_TRASPASO_FALLIDO":e.statusCode===409);}
+  finally{Outbox.create=crear;Recibo.create=crearRecibo;}
   assert.deepEqual(await estado(x),antes);
  }
  // Borradores anteriores LISTO pero incompletos también fallan sin tocar originales.
@@ -77,6 +90,6 @@ async function probarTransferenciasConversacionalesAutorizadas(){
  assert.equal(fin.cuentas.reduce((n,c)=>n+BigInt(c.saldoMinor),0n),12000n);
  assert.equal((await Cuenta.findById(carrera.origen._id).lean()).saldoMinor,3000);
  assert.equal(fin.outbox.length,1);
- console.log("FP_TRASPASO_CUENTAS_EXPLICITAS_MONGO",JSON.stringify({direccion:true,cuentasExistentes:true,origenDestinoSinDefault:true,ambiguedadBloqueada:true,ajenoBloqueado:true,rollback:true,replayRecibo:true,consultaPropia:true,concurrencia:true,totalConservado:true,datos:"sinteticos"}));
+ console.log("FP_TRASPASO_CUENTAS_EXPLICITAS_MONGO",JSON.stringify({direccion:true,cuentasExistentes:true,origenDestinoSinDefault:true,ambiguedadBloqueada:true,ajenoBloqueado:true,rollback:true,replayRecibo:true,consultaPropia:true,concurrencia:true,totalConservado:true,eventoAppendOnly:true,outboxAusenteAlteradoBloquea:true,originalesIntactos:true,datos:"sinteticos"}));
 }
 module.exports={probarTransferenciasConversacionalesAutorizadas};

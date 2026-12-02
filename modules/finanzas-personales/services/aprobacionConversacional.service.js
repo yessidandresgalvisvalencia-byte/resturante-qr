@@ -17,21 +17,18 @@ async function aprobarSaldo(usuarioId,x,session){
   fecha:x.fecha,origen:"MANUAL"}],{session});
  return {tipo:x.tipo,id:tx._id};
 }
-async function aprobarTransferencia(usuarioId,x,session,textoOriginal){
+async function aprobarTransferencia(usuarioId,x,session,textoOriginal,hashAnterior){
  const {cuentaOrigen,cuentaDestino}=await require("./cuentasTraspasoConversacionalPersonal.service").resolver(usuarioId,x,session,textoOriginal);
- const origen=cuentaOrigen.nombre,destino=cuentaDestino.nombre;
  const salida=await Cuenta.findOneAndUpdate({_id:cuentaOrigen._id,usuarioId,activa:true,moneda:"COP",
   ...filtroSaldoSeguro(-x.montoMinor)},{$inc:{saldoMinor:-x.montoMinor},$set:{requiereReconciliacion:true}},{new:true,session});
  if(!salida)throw Object.assign(new Error("Saldo de origen insuficiente o fuera de rango."),{statusCode:409});
  const entrada=await Cuenta.findOneAndUpdate({_id:cuentaDestino._id,usuarioId,activa:true,moneda:"COP",
   ...filtroSaldoSeguro(x.montoMinor)},{$inc:{saldoMinor:x.montoMinor},$set:{requiereReconciliacion:true}},{new:true,session});
  if(!entrada)throw Object.assign(new Error("Saldo de destino fuera de rango."),{statusCode:409});
- await Outbox.create([{usuarioId,eventId:crypto.randomUUID(),eventName:"MOVIMIENTO_PATRIMONIAL",
-  aggregateType:"TRANSFERENCIA_PROPIA",aggregateId:cuentaOrigen._id,
-  payload:{tipo:"TRANSFERENCIA_PROPIA",tipoSolicitud:x.tipo,origenId:String(cuentaOrigen._id),destinoId:String(cuentaDestino._id),
-   cuentaOrigen:origen,cuentaDestino:destino,montoMinor:x.montoMinor,saldoOrigenPosteriorMinor:salida.saldoMinor,
-   saldoDestinoPosteriorMinor:entrada.saldoMinor,requiereReconciliacion:true,origen:"CONVERSACIONAL"}}],{session});
- return {tipo:x.tipo,id:cuentaDestino._id,origenId:cuentaOrigen._id,destinoId:cuentaDestino._id};
+ const eventos=require("./eventoTraspasoConversacionalPersonal.service"),eventId=crypto.randomUUID();
+ const eventoFinanciero=eventos.crear({usuarioId,item:x,origen:cuentaOrigen,destino:cuentaDestino,salida,entrada,outboxEventId:eventId,hashAnterior});
+ await Outbox.create([{usuarioId,eventId,eventName:"MOVIMIENTO_PATRIMONIAL",aggregateType:"TRANSFERENCIA_PROPIA",aggregateId:cuentaOrigen._id,payload:eventos.payload(eventoFinanciero)}],{session});
+ return {tipo:x.tipo,id:cuentaDestino._id,origenId:cuentaOrigen._id,destinoId:cuentaDestino._id,eventoFinanciero};
 }
 async function aprobarCobro(usuarioId,x,session){
  const fecha=new Date(x.fecha);
@@ -74,7 +71,7 @@ if(itemId&&!candidatos.length)throw Object.assign(new Error("Movimiento no dispo
 if(!candidatos.length)throw Object.assign(new Error("No hay movimientos listos para aprobar"),{statusCode:409});
 for(const x of candidatos){const raw=original.items.find(i=>String(i._id)===String(x._id));if(!Number.isSafeInteger(raw?.montoMinor)||raw.montoMinor<=0||!(raw.fecha instanceof Date)||!Number.isFinite(+raw.fecha)||+raw.fecha>Date.now())throw Object.assign(new Error("El importe y la fecha originales requieren revisión; no se contabilizan valores coercibles ni futuros"),{statusCode:422});if(raw.estado!=="LISTO"||raw.estadoAprobacion!=="PENDIENTE")throw Object.assign(new Error("El estado original del elemento requiere revisión"),{statusCode:409});}
 const auditoriaContexto=capturar(),creadas=[];for(const x of candidatos){if(!Number.isSafeInteger(x.montoMinor)||x.montoMinor<=0)throw Object.assign(new Error("El importe debe ser un entero positivo exacto."),{statusCode:422});if(x.tipo==="POR_CLASIFICAR"||x.estado!=="LISTO")throw Object.assign(new Error("Un hecho no clasificado o en revisión no puede contabilizarse."),{statusCode:409});if(x.tipo==="TRANSFERENCIA_PROPIA"||x.tipo==="AHORRO_ACTIVO"){
- creadas.push(await aprobarTransferencia(usuarioId,original.items.find(i=>String(i._id)===String(x._id)),session,original.textoOriginal));continue;
+ creadas.push(await aprobarTransferencia(usuarioId,original.items.find(i=>String(i._id)===String(x._id)),session,original.textoOriginal,creadas.filter(o=>o.eventoFinanciero).at(-1)?.eventoFinanciero.hashActual));continue;
 }if(["AJUSTE_SALDO","AJUSTE_SALDO_AHORRO"].includes(x.tipo)){
  creadas.push(await aprobarSaldo(usuarioId,x,session));continue;
 }if(x.tipo==="DEUDA_POR_PAGAR"){const originalItem=original.items.find(i=>String(i._id)===String(x._id));const deuda=validarDeudaConversacional(originalItem);const calendario=calendarioDeudaConversacional(originalItem);const [p]=await Prestamo.create([{usuarioId,direccion:"POR_PAGAR",contraparte:x.contraparte||"Por identificar",concepto:x.concepto,...deuda,...calendario,fechaInicio:x.fecha}],{session});await Outbox.create([{usuarioId,eventId:crypto.randomUUID(),eventName:"MOVIMIENTO_PATRIMONIAL",aggregateId:p._id,payload:{prestamoId:String(p._id),tipo:x.tipo,principalMinor:deuda.principalMinor,saldoMinor:deuda.saldoMinor,cuotaMinor:deuda.cuotaMinor,diaPago:calendario.diaPago,frecuencia:calendario.periodicidad,periodicidadConfirmada:calendario.periodicidadConfirmada,fechaVencimiento:calendario.fechaVencimiento,origen:"CONVERSACIONAL"}}],{session});creadas.push({tipo:x.tipo,id:p._id});continue}if(x.tipo==="CUENTA_POR_COBRAR"){const raw=original.items.find(i=>String(i._id)===String(x._id)),cuentaPorCobrar=require("./cuentaPorCobrarInterpretada.service").validarParaAprobar(raw);const [p]=await Prestamo.create([{usuarioId,direccion:"POR_COBRAR",...cuentaPorCobrar,concepto:x.concepto,principalMinor:x.montoMinor,saldoMinor:x.montoMinor,fechaInicio:x.fecha,fechaVencimiento:x.fechaVencimiento||null}],{session});await Outbox.create([{usuarioId,eventId:crypto.randomUUID(),eventName:"CUENTA_POR_COBRAR_REGISTRADA",aggregateId:p._id,payload:{prestamoId:String(p._id),montoMinor:x.montoMinor,contraparte:p.contraparte,fechaEsperada:x.fechaVencimiento||null,origen:"CONVERSACIONAL"}}],{session});creadas.push({tipo:x.tipo,id:p._id});continue}if(x.tipo==="COBRO_CUENTA_POR_COBRAR"){

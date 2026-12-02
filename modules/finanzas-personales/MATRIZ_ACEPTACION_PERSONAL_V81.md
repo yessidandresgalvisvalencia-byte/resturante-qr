@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r155 — 2 de diciembre de 2026 (Colombia)
+## Corte vigente r156 — 2 de diciembre de2026 (Colombia)
+
+Padre c8a5bb8e/base652126a verificados;389 abierto,407 issue abierto con4comentarios;Actions padre0ejecuciones. [EVENTOS_TRASPASO_RECIBO_V81.md](EVENTOS_TRASPASO_RECIBO_V81.md) conserva aceptación, evidencia, hash legado idéntico y siguiente paso.
+
+Nuevos traspasos conversacionales registran importe/fotos antes-después/cuentas/item/fechas/outbox en evento dentro del recibo append-only existente, encadenado solo dentro de cada aprobación. Inserción/consulta/replay verifican payload y dueño del outbox en snapshot; ausencia/adulteración falla cerrado sin reparación. GET propio entrega copia de eventos, no certifica saldo actual. Legados sin marca conservan hash/contrato sin inventar eventos. Sin nueva colección/rol/índice/esquema/backup/dependencia. Local14casos nuevos/33dirigidos; módulo1622aprobados/9omisiones;ci:personal349/4;compatibilidad11/11;0fallos/cancelaciones definitivos. Helper Mongo amplía evidencia/rollback/concurrencia;ejecución propia pendiente.
+
+Siguiente bloque: integrar evidencia protegida de traspasos nuevos al diagnóstico/conciliación por cuenta antes de liberar anclas/Disponible Hoy; preservar incertidumbre de legados sin backfill. Después, transferencia directa y reservas/aportes/retiros de metas. Cadena local no es ledger global, outbox no sustituye custodia, meta no reserva fondos. CI exacta/13jobs/Mongo110/Chromium33, #407/custodio/anclas/auditoría independientes, backup/retención/accesos/credenciales/restauración/RPO-RTO reales, roles/índices/migración/configuración, dispositivos/carga/compatibilidad/informe final siguen pendientes. Sin merge ni Render/main/Empresarial/Blushéa/datos reales/costos. Bloque candidato local validado;aceptación remota pendiente. Tarea activa.
+
+
+## Antecedente r155 — 2 de diciembre de 2026 (Colombia)
 
 Padre real9d82157d/base652126a verificados;389 abierto;407 es issue abierto,4comentarios. Actions del padre sin ejecuciones. [TRASPASOS_CUENTAS_EXPLICITAS_V81.md](TRASPASOS_CUENTAS_EXPLICITAS_V81.md) contiene alcance, aceptación, reproducción4/4, evidencia y siguiente paso.
 
