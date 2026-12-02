@@ -10,7 +10,7 @@ test("ruta preventiva usa autenticacion personal, validacion cerrada y no escrib
  const endpoint=s.indexOf('router.post("/gastos/evaluar"');
  assert.ok(login>=0&&endpoint>login);
  const route=s.slice(endpoint,endpoint+500);
- assert.match(route,/validate\(evaluarCompraSchema\)/);
+ assert.match(route,/validate\(evaluarCompraSchema,\{convert:false,stripUnknown:false,allowUnknown:false\}\)/);
  assert.match(route,/gastoInteligente\.evaluar\(req\.personalAuth\.userId,req\.validated\)/);
  assert.match(route,/soloLectura:true/);
  assert.doesNotMatch(route,/req\.body\.usuarioId|create\(|insertMany\(|registrarTransaccion/);
