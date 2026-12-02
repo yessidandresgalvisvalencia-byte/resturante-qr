@@ -23,6 +23,7 @@ async function probarTransferenciaDirecta(){
    assert.deepEqual(await foto(g.u),antes);
   }
   const g=await fixture(),s2={...g.s,montoMinor:700},distintas=await Promise.allSettled([P.transferir(g.u,s2),P.transferir(g.u,{...s2,externalId:crypto.randomUUID()})]);assert.equal(distintas.filter(r=>r.status==="fulfilled").length,1);assert.equal((await C.findById(g.s.origenId).lean()).saldoMinor,300);assert.equal((await C.findById(g.s.destinoId).lean()).saldoMinor,1200);assert.equal((await foto(g.u)).recibos.length,1);
+  await require("./admisionTraspasosAutorizada").probarAdmisionTraspasos();
   console.log("FP_TRANSFERENCIA_DIRECTA_RECIBO_MONGO",JSON.stringify({rolInsertOnly:true,mismoUUIDUnaVez:true,GETReplaySinClaveActual:true,duenoAjeno404:true,transporteAlteradoBloqueaHomeConciliacion:true,rollbackOutboxRecibo:true,recuperableAntesCommit:true,rollbackLecturaPostInsert:true,carreraUUIDDistintos:true,totalConservado:true,datos:"sinteticos"}));
  }finally{if(previo===undefined)delete process.env.PERSONAL_IDEMPOTENCY_SECRET;else process.env.PERSONAL_IDEMPOTENCY_SECRET=previo;}
 }

@@ -1,6 +1,16 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r159 — 2 de diciembre de 2026 (Colombia)
+## Corte vigente r160 — 2 de diciembre de 2026 (Colombia)
+
+Padre daeec9f4/base652126a verificados;389 abierto,407 issue abierto con cuatro comentarios;Actions padre sin ejecuciones. [ADMISION_TRASPASOS_COMBINADOS_V81.md](ADMISION_TRASPASOS_COMBINADOS_V81.md) conserva aceptación, reproducción, pruebas/límites y siguiente paso.
+
+Un bloque candidato: admisión de nueva escritura directa y aprobación conversacional comparte revisión transaccional por dueño y verifica capacidad conjunta contra fuentes protegidas antes del commit. Serialización usa cursor existente; no cambia secuencia/hash financieros ni cuenta cupos con metadatos. Total1000 permitido,1001 o aprobación501 se revierte con cuentas/transporte/recibos/cursor; GET/replay previo no consume revisión. Sin poda ni incremento de límites. Política28/backupV34-47 conservados.
+
+Local ocho casos nuevos,36/36 regresión de recibos, módulo1670aprobados/9omisiones, ci:personal349/4;0fallos/cancelaciones. Carrera de rutas con cuentas disjuntas y999 originales preparada en helper autorizado, pendiente de réplica/rol real y CI propia. Revisión compartida añade contención/lecturas; carga y compatibilidad de todas las instancias siguen pendientes.
+
+Siguiente: compensación explícita de transferencias con reserva de capacidad para restaurar y después metas sin duplicar Disponible Hoy/archivo verificable. CI exacta/13jobs/Mongo110/Chromium33 y marcador combinado nuevo, #407/custodio/anclas/auditoría reales, backups/retención/accesos/credenciales/restauración/RPO-RTO, roles/índices/migración/configuración, seguridad/dispositivos/carga/compatibilidad/informe final siguen pendientes. Sin merge/Render/main/Empresarial/Blushéa/datos reales/costos. Tarea activa, aceptación remota pendiente.
+
+## Antecedente r159 — 2 de diciembre de 2026 (Colombia)
 
 HEAD padre d256c7ea/base652126a verificados;389 abierto,407 issue abierto con cuatro comentarios;Actions padre sin ejecuciones. [RECUPERABILIDAD_ANTES_COMMIT_TRANSFERENCIAS_V81.md](RECUPERABILIDAD_ANTES_COMMIT_TRANSFERENCIAS_V81.md) conserva hallazgo, reproducción contra padre, aceptación, evidencia/límites y siguiente paso.
 

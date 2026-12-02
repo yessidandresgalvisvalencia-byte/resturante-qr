@@ -29,6 +29,7 @@ async function registrar(u,s,anterior,posterior,outboxEventId,rs,session,captura
  // aborta débito, crédito, outbox y recibo mediante la transacción del llamador.
  const persistidos=await contexto(u,session),ultimo=persistidos.at(-1);
  if(persistidos.length!==rs.length+1||ultimo?.externalId!==r.externalId||ultimo?.hashActual!==r.hashActual)throw falla("Transferencia persistida no recuperable; operación no confirmada");
+ await require("./admisionTraspasosPersonal.service").confirmarEnSesion(u,session);
  return ultimo;
 }
 async function consultar(u,id){if(!mongoose.isObjectIdOrHexString(u)||typeof id!=="string"||!uuid(id.toLowerCase()))throw falla("Consulta propia de transferencia inválida",400);const session=await mongoose.startSession();try{let r;await session.withTransaction(async()=>{r=(await contexto(u,session)).find(r=>r.externalId===id.toLowerCase());if(!r)throw falla("Sin recibo protegido verificable; no reenvíes ni inventes la transferencia",404);},{readConcern:{level:"snapshot"},readPreference:"primary"});return resumen(r);}finally{await session.endSession();}}

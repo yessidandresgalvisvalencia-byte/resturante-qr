@@ -54,7 +54,9 @@ async function crearEnSesion({usuarioId,borradorId,itemId,solicitudId,original,i
  const r={...(auditoriaContexto!==undefined?{auditoriaContexto}:{}),usuarioId,borradorId,itemId:itemId||null,solicitudId,solicitudHash:solicitudHash(borradorId,itemId,versionBorrador(original)),itemIds,original:canon(original),resultado:canon(resultado),fuentes,fecha:new Date()};r.hashActual=hash(r);verificar(r);traspasos.verificarRecibo(r,{exigirNuevo:true});
  if(Buffer.byteLength(JSON.stringify(canon(r)))>1024*1024)throw falla("Recibo supera capacidad verificable",422);
  await verificarTraspasosEnSesion(r,session);
- await Recibo.create([r],{session});return r;
+ await Recibo.create([r],{session});
+ await require("./admisionTraspasosPersonal.service").confirmarEnSesion(usuarioId,session);
+ return r;
 }
 function resumen(r){return{confirmado:true,versionBorrador:versionBorrador(r.original),solicitudId:r.solicitudId,hash:r.hashActual,borradorId:String(r.borradorId),itemId:r.itemId?String(r.itemId):null,ruta:"/captura/"+r.borradorId+(r.itemId?"/items/"+r.itemId:"")+"/aprobar",metodo:"POST",certificaEstadoActual:false,...(r.resultado?.traspasosVersion===traspasos.VERSION?{traspasos:{version:traspasos.VERSION,alcance:"ESTA_APROBACION",certificaSaldoActual:false,eventos:traspasos.canon(traspasos.verificarRecibo(r))}}:{}),...Aud.enlace(r),contextoAuditoria:Aud.resumen(r.auditoriaContexto)};}
 async function consultar(usuarioId,solicitudId){
