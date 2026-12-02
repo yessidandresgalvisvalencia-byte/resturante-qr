@@ -16,3 +16,11 @@ test("executive view retains payment controls and structured financial informati
   assert.match(source, /data-accion="aprobar"/);
   assert.doesNotMatch(source, /Number\(d\.confianza_global/);
 });
+
+test("all administrator module templates and scripts are free of literal emoji", () => {
+  for (const name of ["centro-control","auditoria","junta-directiva","memoria","restaurante","recetas","reportes","inventario","finanzas","deudas","costos","configuracion","mensajes"]) {
+    assert.doesNotMatch(read("public/modulos/"+name+".html"), /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20e3/u, name);
+    if(name !== "finanzas") assert.doesNotMatch(read("public/js/"+name+".js"), /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20e3/u, name);
+  }
+  for(const file of ["public/laboral.html","public/offline-status.html","public/offline-conflicts.html"]) assert.doesNotMatch(read(file), /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20e3/u, file);
+});
