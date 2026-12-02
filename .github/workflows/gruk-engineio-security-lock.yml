@@ -1,0 +1,23 @@
+name: GRUK Engine.IO Security Lock
+on:
+  push:
+    paths:
+      - '.github/workflows/gruk-engineio-security-lock.yml'
+permissions:
+  contents: read
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm update engine.io --package-lock-only --ignore-scripts
+      - run: npm ci --ignore-scripts
+      - run: node -e "const v=require('./package-lock.json').packages['node_modules/engine.io'].version.split('.').map(Number); if(v[0]!==6 || v[1]<6 || (v[1]===6 && v[2]<12)) process.exit(1)"
+      - run: npm audit --omit=dev --audit-level=high
+      - uses: actions/upload-artifact@v4
+        with:
+          name: patched-package-lock
+          path: package-lock.json
