@@ -178,7 +178,7 @@ function renderizarJuntaVivaGRUK(estadoVivo) {
                 : [];
 
             return `
-              <details>
+              <details class="gruk-board-diagnosis">
                 <summary>
                   <strong>EXPERTO GRUK · ${escaparJuntaGRUK(
                     item.departamento
@@ -482,13 +482,13 @@ function renderizarJuntaVivaGRUK(estadoVivo) {
         <p><small>
           Los expertos relevantes reaccionan automáticamente a los movimientos y KPI actuales. Es criterio consultivo; no son órdenes del Cerebro.
         </small></p>
-        ${expertosHTML}
+        <section class="gruk-board-diagnoses">${expertosHTML}</section>
       `
       : ""}
 
     ${historial.length
       ? `
-        <div class="gruk-exec-metric"><span>Últimas lecturas</span><div></div></div>
+        <h4 class="gruk-exec-section">Últimas lecturas</h4>
         <ul>
           ${historial.map((item) => `
             <li>
