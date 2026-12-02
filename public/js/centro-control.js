@@ -6,6 +6,11 @@ function escaparGRUK(valor) {
   }[c]));
 }
 
+// Presentation only: never mutate stored decisions or user-provided records.
+function textoEjecutivoGRUK(valor) {
+  return String(valor ?? "").replace(/\p{Extended_Pictographic}(?:[\uFE0E\uFE0F]|\p{Emoji_Modifier})?(?:\u200D\p{Extended_Pictographic}(?:[\uFE0E\uFE0F]|\p{Emoji_Modifier})?)*|\p{Regional_Indicator}|[0-9#*]\uFE0F?\u20E3/gu, "").trim();
+}
+
 async function inicializarCentroControlGRUK() {
   await cargarDecisionCerebroGRUK();
 }
@@ -223,21 +228,25 @@ async function cargarDecisionCerebroGRUK() {
       `;
     };
 
+    const etiquetasEstado = { CUBIERTO_CON_CAJA_ACTUAL: "Cubierto con caja actual", COMPLETO: "Información completa", SIN_DATO: "Sin información", SIN_SALDO_VERIFICABLE: "Saldo no verificable" };
+    const estadoVisible = value => etiquetasEstado[value] || "Estado no clasificado";
     const contextoFinanciero = financiero
       ? `
         <div class="card">
           <h3>Contexto financiero de la decisión</h3>
-          <p><strong>Estado 7 días:</strong> ${escaparGRUK(financiero.estado7d || "SIN_DATO")}</p>
-          <p><strong>Confiabilidad:</strong> ${escaparGRUK(financiero.confiabilidad || "SIN_DATO")}</p>
-          <p><strong>Saldo bancario / tesorería:</strong> ${financiero.saldoActual === null || financiero.saldoActual === undefined ? "No verificable" : formatoCOP(financiero.saldoActual)}</p>
-          <p><strong>Caja operativa libre:</strong> ${financiero.saldoOperativo === null || financiero.saldoOperativo === undefined ? "No verificable" : formatoCOP(financiero.saldoOperativo)}</p>
-          <p><strong>Reservas activas:</strong> ${formatoCOP(financiero.reservasActivasTotal || 0)}</p>
-          <p><strong>Ganancia del dueño separada:</strong> ${formatoCOP(financiero.reservaUtilidadDueno || 0)}</p>
-          <p><strong>Obligaciones 7 días:</strong> ${formatoCOP(financiero.obligaciones7d || 0)}</p>
-          <p><strong>Cobros esperados 7 días:</strong> ${formatoCOP(financiero.cobros7d || 0)}</p>
-          <p><strong>Brecha con caja actual:</strong> ${formatoCOP(financiero.faltanteConCajaActual || 0)}</p>
-          <p><strong>Brecha aun cobrando todo:</strong> ${formatoCOP(financiero.faltanteAunCobrandoTodo || 0)}</p>
-          <p><strong>Fecha crítica:</strong> ${financiero.fechaCritica ? escaparGRUK(new Date(financiero.fechaCritica).toLocaleDateString("es-CO")) : "Sin fecha"}</p>
+          <dl class="gruk-financial-grid">
+          <div><dt>Estado 7 días</dt><dd>${escaparGRUK(estadoVisible(financiero.estado7d || "SIN_DATO"))}</dd></div>
+          <div><dt>Confiabilidad</dt><dd>${escaparGRUK(estadoVisible(financiero.confiabilidad || "SIN_DATO"))}</dd></div>
+          <div><dt>Saldo bancario / tesorería</dt><dd>${financiero.saldoActual === null || financiero.saldoActual === undefined ? "No verificable" : formatoCOP(financiero.saldoActual)}</dd></div>
+          <div><dt>Caja operativa libre</dt><dd>${financiero.saldoOperativo === null || financiero.saldoOperativo === undefined ? "No verificable" : formatoCOP(financiero.saldoOperativo)}</dd></div>
+          <div><dt>Reservas activas</dt><dd>${formatoCOP(financiero.reservasActivasTotal || 0)}</dd></div>
+          <div><dt>Ganancia del dueño separada</dt><dd>${formatoCOP(financiero.reservaUtilidadDueno || 0)}</dd></div>
+          <div><dt>Obligaciones 7 días</dt><dd>${formatoCOP(financiero.obligaciones7d || 0)}</dd></div>
+          <div><dt>Cobros esperados 7 días</dt><dd>${formatoCOP(financiero.cobros7d || 0)}</dd></div>
+          <div><dt>Brecha con caja actual</dt><dd>${formatoCOP(financiero.faltanteConCajaActual || 0)}</dd></div>
+          <div><dt>Brecha aun cobrando todo</dt><dd>${formatoCOP(financiero.faltanteAunCobrandoTodo || 0)}</dd></div>
+          <div><dt>Fecha crítica</dt><dd>${financiero.fechaCritica ? escaparGRUK(new Date(financiero.fechaCritica).toLocaleDateString("es-CO")) : "Sin fecha"}</dd></div>
+          </dl>
           ${politicaPagosHTML}
           ${excepcionesPagoHTML}
           ${carteraHTML}
@@ -253,7 +262,14 @@ async function cargarDecisionCerebroGRUK() {
       `
       : "";
 
-    const resumen = `<div class="card gruk-intelligence"><p class="gruk-eyebrow">GRUK INTELLIGENCE</p><h2>Decisión ejecutiva</h2><p><strong>Situación:</strong> ${escaparGRUK(d.decision_general?.situacion)}</p><p><strong>Causa:</strong> ${escaparGRUK(d.decision_general?.causa_raiz)}</p><p><strong>Predicción:</strong> ${escaparGRUK(d.decision_general?.prediccion)}</p><p><strong>Riesgo si no se actúa:</strong> ${escaparGRUK(d.riesgo_si_no_se_hace)}</p><p><strong>Cómo medir éxito en 7 días:</strong> ${escaparGRUK(d.como_medir_exito_en_7_dias)}</p><p><strong>Confianza:</strong> ${Number(d.confianza_global || 0)}%</p></div>`;
+    const seccionesDecision = [
+      ["Diagnóstico", d.decision_general?.situacion],
+      ["Causa principal", d.decision_general?.causa_raiz],
+      ["Perspectiva", d.decision_general?.prediccion],
+      ["Evaluación de riesgos", d.riesgo_si_no_se_hace],
+      ["Seguimiento en 7 días", d.como_medir_exito_en_7_dias]
+    ];
+    const resumen = `<section class="card gruk-intelligence"><p class="gruk-eyebrow">GRUK INTELLIGENCE</p><h2>Decisión ejecutiva</h2><dl class="gruk-decision-list">${seccionesDecision.map(([label,value])=>`<div><dt>${label}</dt><dd>${escaparGRUK(textoEjecutivoGRUK(value) || "Sin información disponible")}</dd></div>`).join("")}</dl></section>`;
 
     const tarjetas = ordenes.map((o) => {
       const acciones = o.estado === "PENDIENTE_APROBACION"

@@ -232,7 +232,7 @@ function calcularRecetaGRUK() {
   if (contenedor) {
     contenedor.innerHTML = `
       <div class="card">
-        <h3>📊 Conformación del costo</h3>
+        <h3>Conformación del costo</h3>
 
         <p><strong>Materia prima:</strong> ${formatoCOPReceta(materiaPrima)} (${porcentajeMateriaPrima.toFixed(2)}%)</p>
         <p><strong>Mano de obra:</strong> ${formatoCOPReceta(manoObra)} (${porcentajeManoObra.toFixed(2)}%)</p>
@@ -342,7 +342,7 @@ async function verRecetaGRUK(id) {
 
   contenedor.innerHTML = `
     <div class="card">
-      <h2>📖 Receta estándar: ${r.nombre}</h2>
+      <h2>Receta estándar: ${r.nombre}</h2>
 
       <p><strong>Código:</strong> ${r.codigo}</p>
       <p><strong>Categoría:</strong> ${r.categoria}</p>
@@ -434,19 +434,19 @@ function generarDiagnosticoRecetaGRUK() {
 
   if (!receta) return;
 
-  let estado = "🟢 Saludable";
+  let estado = "Saludable";
   let recomendacion = "La receta presenta una estructura de costos razonable.";
 
   if (receta.margenBruto < 20) {
-    estado = "🔴 Riesgosa";
+    estado = "Riesgosa";
     recomendacion =
       "El margen es bajo. GRUK recomienda revisar precio de venta, costo de materia prima o porción antes de vender este producto.";
   } else if (receta.margenBruto < 35) {
-    estado = "🟡 Ajustable";
+    estado = "Ajustable";
     recomendacion =
       "La receta puede ser rentable, pero necesita seguimiento. Conviene revisar ingredientes costosos o mejorar el precio.";
   } else if (receta.margenBruto >= 55) {
-    estado = "🟢 Premium";
+    estado = "Premium";
     recomendacion =
       "La receta tiene un margen fuerte. Puede funcionar como producto estratégico para mejorar rentabilidad.";
   }
@@ -455,7 +455,7 @@ function generarDiagnosticoRecetaGRUK() {
 
   contenedor.innerHTML = `
     <div class="card">
-      <h2>🧠 Asesor Empresarial GRUK</h2>
+      <h2>Asesor Empresarial GRUK</h2>
 
       <p><strong>${obtenerSaludoRecetaGRUK()}.</strong></p>
 

@@ -319,7 +319,7 @@ const porcentajeMargenRentabilidad =
 function calcularSemaforoGRUK(utilidadOperacional, rentabilidadReal) {
   if (utilidadOperacional < 0) {
     return {
-      semaforo: "🔴 Rojo — Riesgo financiero crítico",
+      semaforo: "Rojo — Riesgo financiero crítico",
       mensajeSemaforo:
         "GRUK detecta que la carga estructural fija está consumiendo más recursos de los que genera el negocio. Se recomienda revisar nómina, logística, publicidad, precios, desperdicio y productos de baja rentabilidad."
     };
@@ -327,14 +327,14 @@ function calcularSemaforoGRUK(utilidadOperacional, rentabilidadReal) {
 
   if (rentabilidadReal < 10) {
     return {
-      semaforo: "🟡 Amarillo — Rentabilidad baja",
+      semaforo: "Amarillo — Rentabilidad baja",
       mensajeSemaforo:
         "El restaurante genera utilidad, pero el margen es bajo. GRUK recomienda fortalecer productos rentables, controlar gastos y revisar precios."
     };
   }
 
   return {
-    semaforo: "🟢 Verde — Rentabilidad saludable",
+    semaforo: "Verde — Rentabilidad saludable",
     mensajeSemaforo:
       "La operación presenta rentabilidad positiva. GRUK recomienda mantener control de costos, inventario y gastos."
   };
@@ -463,69 +463,69 @@ let lecturaIndiceControl = "";
 
 if (indiceControlCostos >= 8) {
   lecturaIndiceControl =
-    "🟢 Control de costos sólido. El restaurante muestra buena disciplina financiera frente al mes anterior.";
+    "Control de costos sólido. El restaurante muestra buena disciplina financiera frente al mes anterior.";
 } else if (indiceControlCostos >= 5) {
   lecturaIndiceControl =
-    "🟡 Control de costos medio. Hay señales mixtas que deben vigilarse para evitar deterioro financiero.";
+    "Control de costos medio. Hay señales mixtas que deben vigilarse para evitar deterioro financiero.";
 } else {
   lecturaIndiceControl =
-    "🔴 Control de costos débil. GRUK recomienda revisar urgentemente materia prima, nómina, gastos, precios y margen operacional.";
+    "Control de costos débil. GRUK recomienda revisar urgentemente materia prima, nómina, gastos, precios y margen operacional.";
 }
   const diagnostico = [];
 
   if (materiaPrima > 5) {
     diagnostico.push(
-      "⚠️ La materia prima aumentó de forma relevante. GRUK recomienda revisar proveedores, desperdicio, gramajes, porciones y cambios en precios de compra."
+      "La materia prima aumentó de forma relevante. GRUK recomienda revisar proveedores, desperdicio, gramajes, porciones y cambios en precios de compra."
     );
   } else if (materiaPrima < -5) {
     diagnostico.push(
-      "✅ La materia prima disminuyó. Esto puede indicar mejor negociación, menor desperdicio o mayor control en recetas."
+      "La materia prima disminuyó. Esto puede indicar mejor negociación, menor desperdicio o mayor control en recetas."
     );
   } else {
     diagnostico.push(
-      "🟡 La materia prima se mantiene estable frente al mes anterior."
+      "La materia prima se mantiene estable frente al mes anterior."
     );
   }
 
   if (nomina > 5) {
     diagnostico.push(
-      "⚠️ La nómina aumentó. Se recomienda revisar turnos, horas extra, productividad del personal y relación entre ventas y carga laboral."
+      "La nómina aumentó. Se recomienda revisar turnos, horas extra, productividad del personal y relación entre ventas y carga laboral."
     );
   } else if (nomina < -5) {
     diagnostico.push(
-      "✅ La nómina disminuyó. GRUK detecta una mejora potencial en eficiencia laboral, siempre que no afecte la calidad del servicio."
+      "La nómina disminuyó. GRUK detecta una mejora potencial en eficiencia laboral, siempre que no afecte la calidad del servicio."
     );
   } else {
     diagnostico.push(
-      "🟡 La nómina se mantiene dentro de un rango estable."
+      "La nómina se mantiene dentro de un rango estable."
     );
   }
 
   if (utilidad > 10) {
     diagnostico.push(
-      "🟢 La utilidad operacional mejoró de forma importante. Las estrategias comerciales y el control de costos están generando mejor resultado financiero."
+      "La utilidad operacional mejoró de forma importante. Las estrategias comerciales y el control de costos están generando mejor resultado financiero."
     );
   } else if (utilidad < -10) {
     diagnostico.push(
-      "🔴 La utilidad operacional se deterioró. GRUK recomienda revisar costos, gastos, precios, nómina y productos de bajo margen."
+      "La utilidad operacional se deterioró. GRUK recomienda revisar costos, gastos, precios, nómina y productos de bajo margen."
     );
   } else {
     diagnostico.push(
-      "🟡 La utilidad operacional se mantiene relativamente estable."
+      "La utilidad operacional se mantiene relativamente estable."
     );
   }
 
   if (margen > 5) {
     diagnostico.push(
-      "🟢 El margen operacional mejoró. El restaurante está convirtiendo mejor sus ingresos en utilidad."
+      "El margen operacional mejoró. El restaurante está convirtiendo mejor sus ingresos en utilidad."
     );
   } else if (margen < -5) {
     diagnostico.push(
-      "🔴 El margen operacional cayó. Aunque las ventas puedan aumentar, los costos o gastos están consumiendo más rentabilidad."
+      "El margen operacional cayó. Aunque las ventas puedan aumentar, los costos o gastos están consumiendo más rentabilidad."
     );
   } else {
     diagnostico.push(
-      "🟡 El margen operacional no tuvo cambios fuertes frente al periodo anterior."
+      "El margen operacional no tuvo cambios fuertes frente al periodo anterior."
     );
   }
 
@@ -552,17 +552,17 @@ function obtenerSemaforoVariacion(valor, tipo) {
 
   if (tipo === "utilidad") {
 
-    if (valor >= 10) return "🟢 Excelente";
-    if (valor >= 0) return "🟡 Estable";
-    return "🔴 En deterioro";
+    if (valor >= 10) return "Excelente";
+    if (valor >= 0) return "Estable";
+    return "En deterioro";
 
   }
 
   // Materia prima, nómina y margen
 
-  if (valor <= -5) return "🟢 Mejoró";
-  if (valor <= 5) return "🟡 Estable";
-  return "🔴 Empeoró";
+  if (valor <= -5) return "Mejoró";
+  if (valor <= 5) return "Estable";
+  return "Empeoró";
 
 }
 
@@ -577,37 +577,37 @@ function generarCausasAutomaticasGRUK(variaciones) {
 
   if (variaciones.materiaPrima > 10) {
     causas.push(
-      "⚠️ Materia prima aumentó de forma importante. Posibles causas: desperdicio, compra costosa, inflación, mala negociación con proveedores, robo hormiga, porciones mal estandarizadas o errores en recetas."
+      "Materia prima aumentó de forma importante. Posibles causas: desperdicio, compra costosa, inflación, mala negociación con proveedores, robo hormiga, porciones mal estandarizadas o errores en recetas."
     );
   }
 
   if (variaciones.gastosOperativos > 10) {
     causas.push(
-      "⚠️ Los gastos operativos aumentaron. Posibles causas: publicidad sin retorno, gastos innecesarios, servicios más costosos, mantenimiento no planeado o mala clasificación de gastos."
+      "Los gastos operativos aumentaron. Posibles causas: publicidad sin retorno, gastos innecesarios, servicios más costosos, mantenimiento no planeado o mala clasificación de gastos."
     );
   }
 
   if (variaciones.nomina > 10) {
     causas.push(
-      "⚠️ La nómina aumentó. Posibles causas: contratación adicional, horas extra, personal improductivo, mala programación de turnos o bajo volumen de ventas frente al personal contratado."
+      "La nómina aumentó. Posibles causas: contratación adicional, horas extra, personal improductivo, mala programación de turnos o bajo volumen de ventas frente al personal contratado."
     );
   }
 
   if (variaciones.ingresos < -10) {
     causas.push(
-      "📉 Los ingresos disminuyeron. Posibles causas: baja demanda, pérdida de clientes, productos poco atractivos, mala estrategia comercial, precios mal ajustados o caída en pedidos."
+      "Los ingresos disminuyeron. Posibles causas: baja demanda, pérdida de clientes, productos poco atractivos, mala estrategia comercial, precios mal ajustados o caída en pedidos."
     );
   }
 
   if (variaciones.utilidadOperacional < -10) {
     causas.push(
-      "🔴 La utilidad operacional empeoró. Posibles causas: gastos creciendo más rápido que ventas, aumento de costos, nómina pesada, logística costosa o productos con margen insuficiente."
+      "La utilidad operacional empeoró. Posibles causas: gastos creciendo más rápido que ventas, aumento de costos, nómina pesada, logística costosa o productos con margen insuficiente."
     );
   }
 
   if (causas.length === 0) {
     causas.push(
-      "✅ No se detectan variaciones críticas. Los cambios del periodo parecen estar dentro de un rango controlado."
+      "No se detectan variaciones críticas. Los cambios del periodo parecen estar dentro de un rango controlado."
     );
   }
 
@@ -1063,11 +1063,11 @@ f.costoPrimo
 
 ?
 
-"⚠️ Los costos indirectos de servicio superan el costo primo. El restaurante está destinando más recursos a sostener la operación que a producir. Se recomienda revisar logística, publicidad, administración y demás costos fijos."
+"Los costos indirectos de servicio superan el costo primo. El restaurante está destinando más recursos a sostener la operación que a producir. Se recomienda revisar logística, publicidad, administración y demás costos fijos."
 
 :
 
-"✅ El costo primo representa la mayor parte del costo de producción, indicando una estructura de costos más saludable para la operación."
+"El costo primo representa la mayor parte del costo de producción, indicando una estructura de costos más saludable para la operación."
 
 }
 
@@ -1107,10 +1107,10 @@ f.costoPrimo
 <p><strong>Lectura GRUK:</strong><br>
 ${
 f.porcentajeMargenRentabilidad >= 35
-? "🟢 El margen de rentabilidad es saludable."
+? "El margen de rentabilidad es saludable."
 : f.porcentajeMargenRentabilidad >= 20
-? "🟡 El margen es aceptable, pero debe vigilarse."
-: "🔴 El margen de rentabilidad es insuficiente. Se recomienda revisar precios, costos, gastos, nómina y desperdicios."
+? "El margen es aceptable, pero debe vigilarse."
+: "El margen de rentabilidad es insuficiente. Se recomienda revisar precios, costos, gastos, nómina y desperdicios."
 }
 </p>
 
@@ -1150,7 +1150,7 @@ f.porcentajeMargenRentabilidad >= 20
 
 ?
 
-"🟢 El rendimiento sobre el costo total es saludable. Cada peso invertido en la operación está generando una rentabilidad adecuada y el restaurante mantiene una estructura financiera eficiente."
+"El rendimiento sobre el costo total es saludable. Cada peso invertido en la operación está generando una rentabilidad adecuada y el restaurante mantiene una estructura financiera eficiente."
 
 :
 
@@ -1158,11 +1158,11 @@ f.porcentajeMargenRentabilidad >= 0
 
 ?
 
-"🟡 El rendimiento sobre el costo total es positivo, pero todavía existe poco margen para absorber incrementos en costos o gastos. Se recomienda fortalecer la eficiencia operativa."
+"El rendimiento sobre el costo total es positivo, pero todavía existe poco margen para absorber incrementos en costos o gastos. Se recomienda fortalecer la eficiencia operativa."
 
 :
 
-"🔴 El rendimiento sobre el costo total es negativo. Actualmente el restaurante destruye valor económico por cada peso invertido en producir y operar. GRUK recomienda revisar precios, costos, desperdicios, logística, nómina y estructura operativa para recuperar la rentabilidad."
+"El rendimiento sobre el costo total es negativo. Actualmente el restaurante destruye valor económico por cada peso invertido en producir y operar. GRUK recomienda revisar precios, costos, desperdicios, logística, nómina y estructura operativa para recuperar la rentabilidad."
 
 }
 
@@ -1197,31 +1197,31 @@ ${f.variacionesMensuales.mesActual}
 <tr>
 <td>Ingresos</td>
 <td>${f.variacionesMensuales.ingresos.toFixed(2)}%</td>
-<td>${f.variacionesMensuales.ingresos >= 0 ? "📈 Aumentaron los ingresos." : "📉 Disminuyeron los ingresos."}</td>
+<td>${f.variacionesMensuales.ingresos >= 0 ? "Aumentaron los ingresos." : "Disminuyeron los ingresos."}</td>
 </tr>
 
 <tr>
 <td>Materia prima</td>
 <td>${f.variacionesMensuales.materiaPrima.toFixed(2)}%</td>
-<td>${f.variacionesMensuales.materiaPrima > 0 ? "⚠️ Subió el costo de materia prima." : "✅ Bajó o se controló la materia prima."}</td>
+<td>${f.variacionesMensuales.materiaPrima > 0 ? "Subió el costo de materia prima." : "Bajó o se controló la materia prima."}</td>
 </tr>
 
 <tr>
 <td>Gastos operativos</td>
 <td>${f.variacionesMensuales.gastosOperativos.toFixed(2)}%</td>
-<td>${f.variacionesMensuales.gastosOperativos > 0 ? "⚠️ Aumentaron los gastos operativos." : "✅ Se redujeron los gastos operativos."}</td>
+<td>${f.variacionesMensuales.gastosOperativos > 0 ? "Aumentaron los gastos operativos." : "Se redujeron los gastos operativos."}</td>
 </tr>
 
 <tr>
 <td>Nómina</td>
 <td>${f.variacionesMensuales.nomina.toFixed(2)}%</td>
-<td>${f.variacionesMensuales.nomina > 0 ? "⚠️ Aumentó la carga de nómina." : "✅ La nómina se mantuvo o bajó."}</td>
+<td>${f.variacionesMensuales.nomina > 0 ? "Aumentó la carga de nómina." : "La nómina se mantuvo o bajó."}</td>
 </tr>
 
 <tr>
 <td>Utilidad operacional</td>
 <td>${f.variacionesMensuales.utilidadOperacional.toFixed(2)}%</td>
-<td>${f.variacionesMensuales.utilidadOperacional >= 0 ? "📈 Mejoró la utilidad operacional." : "📉 Empeoró la utilidad operacional."}</td>
+<td>${f.variacionesMensuales.utilidadOperacional >= 0 ? "Mejoró la utilidad operacional." : "Empeoró la utilidad operacional."}</td>
 </tr>
 
 </tbody>
@@ -1325,7 +1325,7 @@ ${f.controlCostos.mesActual}
 
 <td>
 
-${f.controlCostos.materiaPrima>=0?"📈":"📉"}
+${f.controlCostos.materiaPrima>=0?"":""}
 
 ${f.controlCostos.materiaPrima.toFixed(2)}%
 
@@ -1345,7 +1345,7 @@ ${f.controlCostos.semaforoMateriaPrima}
 
 <td>
 
-${f.controlCostos.nomina>=0?"📈":"📉"}
+${f.controlCostos.nomina>=0?"":""}
 
 ${f.controlCostos.nomina.toFixed(2)}%
 
@@ -1365,7 +1365,7 @@ ${f.controlCostos.semaforoNomina}
 
 <td>
 
-${f.controlCostos.utilidad>=0?"📈":"📉"}
+${f.controlCostos.utilidad>=0?"":""}
 
 ${f.controlCostos.utilidad.toFixed(2)}%
 
@@ -1385,7 +1385,7 @@ ${f.controlCostos.semaforoUtilidad}
 
 <td>
 
-${f.controlCostos.margen>=0?"📈":"📉"}
+${f.controlCostos.margen>=0?"":""}
 
 ${f.controlCostos.margen.toFixed(2)}%
 
@@ -1515,13 +1515,13 @@ const ventasEquilibrio =
 
   if (utilidadOperacionalSimulada < 0) {
     lectura =
-      "🔴 El escenario simulado genera pérdida operacional. GRUK recomienda revisar precios, gastos, nómina o volumen mínimo de ventas.";
+      "El escenario simulado genera pérdida operacional. GRUK recomienda revisar precios, gastos, nómina o volumen mínimo de ventas.";
   } else if (rentabilidadSimulada < 10) {
     lectura =
-      "🟡 El escenario simulado genera utilidad, pero con rentabilidad baja. Conviene mejorar margen o reducir costos.";
+      "El escenario simulado genera utilidad, pero con rentabilidad baja. Conviene mejorar margen o reducir costos.";
   } else {
     lectura =
-      "🟢 El escenario simulado muestra una operación financieramente saludable.";
+      "El escenario simulado muestra una operación financieramente saludable.";
   }
 
   const contenedor =
@@ -1579,7 +1579,7 @@ function guardarPresupuestoGRUK() {
 
   document.getElementById("resultadoPresupuestoGRUK").innerHTML = `
     <div class="card">
-      <p>✅ Presupuesto guardado.</p>
+      <p>Presupuesto guardado.</p>
       <p>Meta ingresos: <strong>${formatoCOPFinanzas(ventas)}</strong></p>
       <p>Meta utilidad: <strong>${formatoCOPFinanzas(utilidad)}</strong></p>
     </div>
@@ -1633,23 +1633,23 @@ function interpretarPrecioGRUK(r){
 
   if(r.margenActual<20){
 
-    return "🔴 El margen del producto es insuficiente. Se recomienda aumentar el precio o reducir costos.";
+    return "El margen del producto es insuficiente. Se recomienda aumentar el precio o reducir costos.";
 
   }
 
   if(r.margenActual<40){
 
-    return "🟡 El margen es aceptable, aunque existe oportunidad para mejorar la rentabilidad.";
+    return "El margen es aceptable, aunque existe oportunidad para mejorar la rentabilidad.";
 
   }
 
   if(r.margenActual<60){
 
-    return "🟢 El margen es saludable para la operación.";
+    return "El margen es saludable para la operación.";
 
   }
 
-  return "⭐ Producto con margen premium. Conviene proteger su calidad y posicionamiento.";
+  return "Producto con margen premium. Conviene proteger su calidad y posicionamiento.";
 
 }
 async function analizarGasto() {
@@ -1730,7 +1730,7 @@ async function analizarGasto() {
 
     decision = "Generar cuenta de cobro inmediata al restaurante beneficiado.";
 
-    recomendacion = `📊 Orden de Recaudo de GRUK:<br><br>
+    recomendacion = `Orden de Recaudo de GRUK:<br><br>
 Se detectó una fuga de capital de $${valor.toLocaleString("es-CO")} en el rubro logístico.<br><br>
 Pedido relacionado: ${pedidoRelacionado || "Sin ID asociado"}.<br><br>
 GRUK recomienda generar cuenta de cobro inmediata a: ${restauranteBeneficiado || "Restaurante beneficiado"}.<br><br>
@@ -2212,25 +2212,25 @@ let clasificacion = "";
 
 if (margenActual >= 60) {
 
-  clasificacion = "⭐ Producto Premium";
+  clasificacion = "Producto Premium";
 
 }
 
 else if (margenActual >= 40) {
 
-  clasificacion = "🟢 Producto Estrella";
+  clasificacion = "Producto Estrella";
 
 }
 
 else if (margenActual >= 20) {
 
-  clasificacion = "🟡 Producto Rentable";
+  clasificacion = "Producto Rentable";
 
 }
 
 else {
 
-  clasificacion = "🔴 Producto de Bajo Margen";
+  clasificacion = "Producto de Bajo Margen";
 
 }
 
@@ -2301,7 +2301,7 @@ if (recomendaciones.length === 0) {
   let interpretacion = "";
 
   if (precioActual < costoTotal && puedeSerGancho) {
-    semaforo = "🔵 Azul — producto gancho subsidiado";
+    semaforo = "Azul — producto gancho subsidiado";
     decision = "Mantener solo si genera venta cruzada comprobada";
     accion = "No subir automáticamente. Validar si arrastra compras rentables.";
 
@@ -2315,7 +2315,7 @@ if (recomendaciones.length === 0) {
   }
 
   else if (precioActual < costoTotal && (esPostre || esPlatoFuerte)) {
-    semaforo = "🔴 Rojo de emergencia — cuello de botella operativo";
+    semaforo = "Rojo de emergencia — cuello de botella operativo";
     decision = "Suspender subsidio y subir precio de inmediato";
     accion = `Subir mínimo hasta ${formatoCOP(precioMinimo)}.`;
 
@@ -2329,7 +2329,7 @@ if (recomendaciones.length === 0) {
   }
 
   else if (precioActual < costoTotal) {
-    semaforo = "🔴 Rojo de emergencia — pérdida real por unidad";
+    semaforo = "Rojo de emergencia — pérdida real por unidad";
     decision = "Subir precio de forma inmediata";
     accion = `Subir mínimo hasta ${formatoCOP(precioMinimo)}.`;
 
@@ -2341,7 +2341,7 @@ if (recomendaciones.length === 0) {
   }
 
   else if (precioActual < PB) {
-    semaforo = "🟡 Amarillo — precio no blindado";
+    semaforo = "Amarillo — precio no blindado";
     decision = "Subir hacia el Precio Blindado";
     accion = `Ajustar el precio mínimo a ${formatoCOP(PB)}.`;
 
@@ -2356,7 +2356,7 @@ if (recomendaciones.length === 0) {
   }
 
   else if (precioActual >= precioRecomendado && precioActual <= precioPremium) {
-    semaforo = "🟢 Verde — precio estratégicamente sano";
+    semaforo = "Verde — precio estratégicamente sano";
     decision = "Mantener y medir";
     accion = "No subir todavía. Medir aceptación, rotación y recompra.";
 
@@ -2368,7 +2368,7 @@ if (recomendaciones.length === 0) {
   }
 
   else if (precioActual >= precioMinimo && precioActual < precioRecomendado) {
-    semaforo = "🟡 Amarillo — precio conservador";
+    semaforo = "Amarillo — precio conservador";
     decision = "Subir gradualmente";
     accion = `Mover el precio hacia ${formatoCOP(precioRecomendado)}.`;
 
@@ -2378,7 +2378,7 @@ if (recomendaciones.length === 0) {
   }
 
   else {
-    semaforo = "🟣 Morado — precio premium alto";
+    semaforo = "Morado — precio premium alto";
     decision = "Validar percepción de valor";
     accion = "Mantener solo si la demanda sigue estable y el cliente percibe valor superior.";
 
@@ -2520,13 +2520,13 @@ function generarMotorInteligenciaGRUK(contexto = {}) {
   if (!i) {
     return {
       contexto: [
-        "⚠️ Inteligencia Comercial no configurada."
+        "Inteligencia Comercial no configurada."
       ],
       diagnostico: [
         "Configura competencia, ciudad, temporada, marketing y percepción de valor para activar el análisis estratégico."
       ],
-      riesgo: "🟡 Medio",
-      oportunidad: "🟡 Media"
+      riesgo: "Medio",
+      oportunidad: "Media"
     };
   }
 
@@ -2551,10 +2551,10 @@ function generarMotorInteligenciaGRUK(contexto = {}) {
   contextoDetectado.push(
     `Competencia: ${
       i.competencia === "muy_barata"
-        ? "🔴 Muy barata"
+        ? "Muy barata"
         : i.competencia === "similar"
-        ? "🟡 Similar"
-        : "🟢 Más costosa"
+        ? "Similar"
+        : "Más costosa"
     }`
   );
 
@@ -2565,30 +2565,30 @@ function generarMotorInteligenciaGRUK(contexto = {}) {
   contextoDetectado.push(
     `Temporada: ${
       i.temporada === "alta"
-        ? "🟢 Alta"
+        ? "Alta"
         : i.temporada === "normal"
-        ? "🟡 Normal"
-        : "🔴 Baja"
+        ? "Normal"
+        : "Baja"
     }`
   );
 
   contextoDetectado.push(
     `Marketing: ${
       i.marketing === "alto"
-        ? "🟢 Alto"
+        ? "Alto"
         : i.marketing === "medio"
-        ? "🟡 Medio"
-        : "🔴 Bajo"
+        ? "Medio"
+        : "Bajo"
     }`
   );
 
   contextoDetectado.push(
     `Percepción de valor: ${
       i.valor === "alta"
-        ? "🟢 Alta"
+        ? "Alta"
         : i.valor === "media"
-        ? "🟡 Media"
-        : "🔴 Baja"
+        ? "Media"
+        : "Baja"
     }`
   );
 
@@ -2621,119 +2621,119 @@ function generarMotorInteligenciaGRUK(contexto = {}) {
 
   if (i.competencia === "muy_barata" && i.valor === "alta") {
     diagnostico.push(
-      "⭐ La competencia compite agresivamente por precio, pero la percepción de valor es alta. GRUK recomienda no entrar en guerra de precios; la estrategia debe enfocarse en experiencia, presentación, confianza y diferenciación."
+      "La competencia compite agresivamente por precio, pero la percepción de valor es alta. GRUK recomienda no entrar en guerra de precios; la estrategia debe enfocarse en experiencia, presentación, confianza y diferenciación."
     );
   }
 
   if (i.competencia === "muy_barata" && i.valor !== "alta") {
     diagnostico.push(
-      "🔴 La competencia es muy barata y la percepción de valor no es suficientemente fuerte. Antes de subir precios, GRUK recomienda reforzar valor percibido, presentación, empaque, servicio o propuesta diferencial."
+      "La competencia es muy barata y la percepción de valor no es suficientemente fuerte. Antes de subir precios, GRUK recomienda reforzar valor percibido, presentación, empaque, servicio o propuesta diferencial."
     );
   }
 
   if (i.temporada === "alta" && demanda === "alta" && margenActual >= 40) {
     diagnostico.push(
-      "📈 Temporada alta + demanda alta + margen sano: existe una oportunidad real para incrementar precio de forma gradual o impulsar combos premium."
+      "Temporada alta + demanda alta + margen sano: existe una oportunidad real para incrementar precio de forma gradual o impulsar combos premium."
     );
   }
 
   if (i.temporada === "baja" && margenActual >= 40) {
     diagnostico.push(
-      "📉 Temporada baja con margen saludable: se permiten promociones tácticas controladas para apoyar la meta de ventas sin destruir rentabilidad."
+      "Temporada baja con margen saludable: se permiten promociones tácticas controladas para apoyar la meta de ventas sin destruir rentabilidad."
     );
   }
 
   if (i.temporada === "baja" && margenActual < 25) {
     diagnostico.push(
-      "⚠️ Temporada baja con margen débil: no se recomienda competir con descuentos. GRUK recomienda corregir costos, porciones o precio antes de lanzar promociones."
+      "Temporada baja con margen débil: no se recomienda competir con descuentos. GRUK recomienda corregir costos, porciones o precio antes de lanzar promociones."
     );
   }
 
   if (i.marketing === "alto" && i.valor === "alta" && margenActual >= 40) {
     diagnostico.push(
-      "🚀 Marketing alto + valor percibido alto: el producto puede soportar una estrategia de posicionamiento premium o campaña de mayor visibilidad."
+      "Marketing alto + valor percibido alto: el producto puede soportar una estrategia de posicionamiento premium o campaña de mayor visibilidad."
     );
   }
 
   if (precioActual < PB) {
     diagnostico.push(
-      "🛡️ El precio actual está por debajo del Precio Blindado. GRUK recomienda no aplicar descuentos hasta proteger el margen de seguridad."
+      "El precio actual está por debajo del Precio Blindado. GRUK recomienda no aplicar descuentos hasta proteger el margen de seguridad."
     );
   }
 
   if (precioActual > precioPremium && i.valor !== "alta") {
     diagnostico.push(
-      "⚠️ El precio supera el rango premium, pero la percepción de valor no es alta. Se debe reforzar experiencia o ajustar el precio para evitar rechazo del cliente."
+      "El precio supera el rango premium, pero la percepción de valor no es alta. Se debe reforzar experiencia o ajustar el precio para evitar rechazo del cliente."
     );
   }
 
   if (precioActual > precioPremium && i.valor === "alta") {
     diagnostico.push(
-      "🟣 El precio supera el rango premium y la percepción de valor es alta. Puede sostenerse si existe reputación, diferenciación, recompra y experiencia superior."
+      "El precio supera el rango premium y la percepción de valor es alta. Puede sostenerse si existe reputación, diferenciación, recompra y experiencia superior."
     );
   }
 
   if (tipo === "ancla" && margenActual >= 40) {
     diagnostico.push(
-      "⚠️ El producto fue marcado como ancla, pero su margen es alto. GRUK recomienda tratarlo como producto estrella o premium para apoyar la meta de utilidad."
+      "El producto fue marcado como ancla, pero su margen es alto. GRUK recomienda tratarlo como producto estrella o premium para apoyar la meta de utilidad."
     );
   }
 
   if (tipo === "ancla" && margenActual < 20) {
     diagnostico.push(
-      "🧲 Producto ancla con margen bajo: solo debe mantenerse si genera venta cruzada comprobable hacia productos más rentables."
+      "Producto ancla con margen bajo: solo debe mantenerse si genera venta cruzada comprobable hacia productos más rentables."
     );
   }
 
   if (metaVentas > 0 && margenActual >= 40 && demanda === "alta") {
     diagnostico.push(
-      "🎯 La estrategia de incrementar ventas se adapta a la meta mensual: priorizar exposición del producto, combos, venta cruzada y mayor visibilidad comercial."
+      "La estrategia de incrementar ventas se adapta a la meta mensual: priorizar exposición del producto, combos, venta cruzada y mayor visibilidad comercial."
     );
   }
 
   if (metaUtilidad > 0 && margenActual >= 60) {
     diagnostico.push(
-      "💰 La estrategia se alinea con la meta mensual de utilidad: proteger precio, evitar descuentos agresivos y posicionar el producto como premium."
+      "La estrategia se alinea con la meta mensual de utilidad: proteger precio, evitar descuentos agresivos y posicionar el producto como premium."
     );
   }
 
   if (metaVentas > 0 && metaUtilidad > 0 && margenActual < 25) {
     diagnostico.push(
-      "⚠️ Hay tensión entre vender más y proteger utilidad. GRUK recomienda no aumentar volumen con productos de bajo margen; primero debe corregirse el precio o el costo."
+      "Hay tensión entre vender más y proteger utilidad. GRUK recomienda no aumentar volumen con productos de bajo margen; primero debe corregirse el precio o el costo."
     );
   }
 
   if (indiceRentabilidad >= 8) {
     diagnostico.push(
-      "✅ Índice de rentabilidad alto: este producto puede actuar como palanca para cumplir metas comerciales y financieras."
+      "Índice de rentabilidad alto: este producto puede actuar como palanca para cumplir metas comerciales y financieras."
     );
   }
 
   if (indiceRentabilidad <= 4) {
     diagnostico.push(
-      "🔴 Índice de rentabilidad bajo: este producto no debe liderar estrategias de incremento de ventas hasta corregir margen, precio o costos."
+      "Índice de rentabilidad bajo: este producto no debe liderar estrategias de incremento de ventas hasta corregir margen, precio o costos."
     );
   }
 
   if (diagnostico.length === 0) {
     diagnostico.push(
-      "✅ El contexto comercial es estable. GRUK recomienda mantener la estrategia actual y monitorear competencia, demanda, margen y cumplimiento de metas."
+      "El contexto comercial es estable. GRUK recomienda mantener la estrategia actual y monitorear competencia, demanda, margen y cumplimiento de metas."
     );
   }
 
   const riesgo =
     riesgoPuntos >= 6
-      ? "🔴 Alto"
+      ? "Alto"
       : riesgoPuntos >= 3
-      ? "🟡 Medio"
-      : "🟢 Bajo";
+      ? "Medio"
+      : "Bajo";
 
   const oportunidad =
     oportunidadPuntos >= 7
-      ? "🟢 Alta"
+      ? "Alta"
       : oportunidadPuntos >= 4
-      ? "🟡 Media"
-      : "🔴 Baja";
+      ? "Media"
+      : "Baja";
 
   return {
     contexto: contextoDetectado,
@@ -2780,7 +2780,7 @@ function guardarPresupuestoGerencial() {
 
   document.getElementById("estadoPresupuestoGerencial").innerHTML = `
     <div class="card">
-      <p>✅ Presupuesto guardado correctamente.</p>
+      <p>Presupuesto guardado correctamente.</p>
 
       <p>
         <strong>Meta mensual de ventas:</strong>
@@ -3182,7 +3182,7 @@ function renderizarTesoreriaGRUK(resumen, proyeccion = null) {
           ? proyeccion.advertencias
               .map(
                 (item) =>
-                  `<p><small>⚠️ ${escaparTesoreriaGRUK(item)}</small></p>`
+                  `<p><small>${escaparTesoreriaGRUK(item)}</small></p>`
               )
               .join("")
           : ""}
@@ -3287,7 +3287,7 @@ function renderizarObligacionesTesoreriaGRUK(
     </small></p>
 
     ${sinFecha.cantidad
-      ? `<p><small>⚠️ Hay ${Number(
+      ? `<p><small>Hay ${Number(
           sinFecha.cantidad
         )} obligación(es) sin fecha. GRUK no declarará cobertura suficiente hasta completar esos vencimientos.</small></p>`
       : ""}
@@ -3478,7 +3478,7 @@ async function crearObligacionRecurrenteGRUK() {
 
     if (estado) {
       estado.innerHTML =
-        "<p>✅ Obligación recurrente creada. Ya participa en la cobertura de Tesorería.</p>";
+        "<p>Obligación recurrente creada. Ya participa en la cobertura de Tesorería.</p>";
     }
 
     document.getElementById(
@@ -3500,7 +3500,7 @@ async function crearObligacionRecurrenteGRUK() {
   } catch (error) {
     if (estado) {
       estado.innerHTML =
-        `<p>❌ ${escaparTesoreriaGRUK(
+        `<p>${escaparTesoreriaGRUK(
           error.message
         )}</p>`;
     }
@@ -3538,7 +3538,7 @@ async function desactivarObligacionRecurrenteGRUK(
 
     if (estado) {
       estado.innerHTML =
-        "<p>✅ Obligación recurrente desactivada.</p>";
+        "<p>Obligación recurrente desactivada.</p>";
     }
 
     await Promise.all([
@@ -3548,7 +3548,7 @@ async function desactivarObligacionRecurrenteGRUK(
   } catch (error) {
     if (estado) {
       estado.innerHTML =
-        `<p>❌ ${escaparTesoreriaGRUK(
+        `<p>${escaparTesoreriaGRUK(
           error.message
         )}</p>`;
     }
@@ -3828,14 +3828,14 @@ async function guardarPoliticaPagosGRUK() {
 
     if (estado) {
       estado.innerHTML +=
-        "<p>✅ Política guardada. Junta y Cerebro recalcularán la prioridad financiera.</p>";
+        "<p>Política guardada. Junta y Cerebro recalcularán la prioridad financiera.</p>";
     }
 
     await cargarTesoreriaGRUK();
   } catch (error) {
     if (estado) {
       estado.innerHTML =
-        `<p>❌ ${escaparTesoreriaGRUK(
+        `<p>${escaparTesoreriaGRUK(
           error.message
         )}. Solo el DUEÑO puede modificar esta política corporativa.</p>`;
     }
@@ -4185,7 +4185,7 @@ async function crearCuentaTesoreriaGRUK() {
 
     if (estado) {
       estado.innerHTML =
-        "<p>✅ Cuenta creada. Desde esta fecha GRUK trazará sus movimientos.</p>";
+        "<p>Cuenta creada. Desde esta fecha GRUK trazará sus movimientos.</p>";
     }
 
     document.getElementById(
@@ -4213,7 +4213,7 @@ async function crearCuentaTesoreriaGRUK() {
   } catch (error) {
     if (estado) {
       estado.innerHTML =
-        `<p>❌ ${escaparTesoreriaGRUK(
+        `<p>${escaparTesoreriaGRUK(
           error.message
         )}</p>`;
     }
@@ -4297,7 +4297,7 @@ async function transferirTesoreriaGRUK() {
 
     if (estado) {
       estado.innerHTML =
-        "<p>✅ Transferencia interna completada y auditada.</p>";
+        "<p>Transferencia interna completada y auditada.</p>";
     }
 
     document.getElementById(
@@ -4308,7 +4308,7 @@ async function transferirTesoreriaGRUK() {
   } catch (error) {
     if (estado) {
       estado.innerHTML =
-        `<p>❌ ${escaparTesoreriaGRUK(
+        `<p>${escaparTesoreriaGRUK(
           error.message
         )}</p>`;
     }
@@ -4449,8 +4449,8 @@ async function renderizarReservasDuenoGRUK(
             <p>
               <strong>¿Cuándo puedo sacar?</strong>
               ${diagnostico.puedeRetirarHoy
-                ? "✅ HOY"
-                : "⛔ BLOQUEADO"}
+                ? "HOY"
+                : "BLOQUEADO"}
             </p>
             <p>
               ${escaparTesoreriaGRUK(
@@ -4670,7 +4670,7 @@ async function guardarPoliticaDistribucionDuenoGRUK() {
 
     if (estado) {
       estado.innerHTML =
-        "<p>✅ Política del dueño guardada.</p>";
+        "<p>Política del dueño guardada.</p>";
     }
 
     await Promise.all([
@@ -4681,7 +4681,7 @@ async function guardarPoliticaDistribucionDuenoGRUK() {
   } catch (error) {
     if (estado) {
       estado.innerHTML =
-        `<p>❌ ${escaparTesoreriaGRUK(
+        `<p>${escaparTesoreriaGRUK(
           error.message
         )}</p>`;
     }
@@ -4773,7 +4773,7 @@ async function cerrarPeriodoDistribucionDuenoGRUK() {
   } catch (error) {
     if (resultado) {
       resultado.innerHTML =
-        `<p>❌ ${escaparTesoreriaGRUK(
+        `<p>${escaparTesoreriaGRUK(
           error.message
         )}</p>`;
     }
@@ -4846,7 +4846,7 @@ async function registrarRetiroDuenoGRUK(
 
     if (resultado) {
       resultado.innerHTML =
-        `<p>✅ Retiro registrado: <strong>${formatoCOPFinanzas(
+        `<p>Retiro registrado: <strong>${formatoCOPFinanzas(
           data.retiro?.retiro?.monto || monto
         )}</strong>. Saldo pendiente de la reserva: <strong>${formatoCOPFinanzas(
           data.retiro?.reserva?.saldoRestante || 0
@@ -4860,7 +4860,7 @@ async function registrarRetiroDuenoGRUK(
   } catch (error) {
     if (resultado) {
       resultado.innerHTML =
-        `<p>❌ ${escaparTesoreriaGRUK(
+        `<p>${escaparTesoreriaGRUK(
           error.message
         )}</p>`;
     }
@@ -4923,7 +4923,7 @@ async function cargarHistorialRetirosDuenoGRUK() {
         : "<p>No hay retiros registrados.</p>";
   } catch (error) {
     contenedor.innerHTML =
-      `<p>❌ ${escaparTesoreriaGRUK(
+      `<p>${escaparTesoreriaGRUK(
         error.message
       )}</p>`;
   }
@@ -4960,7 +4960,7 @@ async function aprobarReservaDuenoGRUK(
 
     if (resultado) {
       resultado.innerHTML =
-        `<p>✅ Ganancia del dueño separada: <strong>${formatoCOPFinanzas(
+        `<p>Ganancia del dueño separada: <strong>${formatoCOPFinanzas(
           data.reserva?.monto || 0
         )}</strong>. Ya no cuenta como caja operativa libre.</p>`;
     }
@@ -4972,7 +4972,7 @@ async function aprobarReservaDuenoGRUK(
   } catch (error) {
     if (resultado) {
       resultado.innerHTML =
-        `<p>❌ ${escaparTesoreriaGRUK(
+        `<p>${escaparTesoreriaGRUK(
           error.message
         )}</p>`;
     }
@@ -5016,7 +5016,7 @@ async function inicializarTesoreriaGRUK() {
 
     if (contenedor) {
       contenedor.innerHTML =
-        `<p>❌ ${escaparTesoreriaGRUK(
+        `<p>${escaparTesoreriaGRUK(
           error.message
         )}</p>`;
     }

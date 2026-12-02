@@ -64,7 +64,7 @@ async function cargarConfiguracionBaseJuntaGRUK() {
 
     if (cfg.completo) {
       contenedor.innerHTML = `
-        <h3>Preparación de Inteligencia · ✅ COMPLETA</h3>
+        <h3>Preparación de Inteligencia · COMPLETA</h3>
         <p>
           Las cinco referencias empresariales base ya están configuradas.
           La Junta puede distinguir objetivos de resultados reales.
@@ -79,7 +79,7 @@ async function cargarConfiguracionBaseJuntaGRUK() {
         : [];
 
     contenedor.innerHTML = `
-      <h3>Preparación de Inteligencia · ⚠️ ${Number(cfg.configurados || 0)}/${Number(cfg.total || 5)}</h3>
+      <h3>Preparación de Inteligencia · ${Number(cfg.configurados || 0)}/${Number(cfg.total || 5)}</h3>
       <p>
         Esto no significa que existan ${faltantes.length} problemas operativos.
         Es una sola tarea de configuración inicial.

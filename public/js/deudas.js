@@ -84,7 +84,7 @@ function mostrarResultadoDeudaGRUK(d) {
 
   contenedor.innerHTML = `
     <div class="card">
-      <h2>🧠 Diagnóstico Financiero GRUK</h2>
+      <h2>Diagnóstico Financiero GRUK</h2>
 
       <p><strong>${escaparDeudaGRUK(d.nombre)}</strong></p>
 

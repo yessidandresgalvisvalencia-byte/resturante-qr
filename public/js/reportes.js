@@ -454,19 +454,19 @@ let colorFinanciero = "";
 let mensajeFinanciero = "";
 
 if (utilidadNeta < 0) {
-  colorFinanciero = "🔴 Rojo — Riesgo financiero";
+  colorFinanciero = "Rojo — Riesgo financiero";
 
   mensajeFinanciero =
     "GRUK detecta que la operación está consumiendo más recursos de los que genera. Se recomienda revisar gastos, nómina, precios, desperdicio y productos de baja rentabilidad.";
 
 } else if (rentabilidad < 10) {
-  colorFinanciero = "🟡 Amarillo — Rentabilidad baja";
+  colorFinanciero = "Amarillo — Rentabilidad baja";
 
   mensajeFinanciero =
     "El restaurante genera utilidad, pero el margen es bajo. GRUK recomienda fortalecer productos de mayor margen, controlar gastos y revisar precios.";
 
 } else {
-  colorFinanciero = "🟢 Verde — Rentabilidad saludable";
+  colorFinanciero = "Verde — Rentabilidad saludable";
 
   mensajeFinanciero =
     "El restaurante presenta una rentabilidad positiva y saludable. GRUK recomienda mantener control de costos, inventario y gastos para sostener el resultado.";

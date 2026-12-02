@@ -116,3 +116,22 @@
 .gruk-workspace .gruk-system-strip a,.gruk-workspace .gruk-system-strip strong{color:#00d8c2}
 @media(max-width:1200px){.gruk-workspace .gruk-command-layout{grid-template-columns:1fr}.gruk-workspace .gruk-command-layout aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media(max-width:760px){.gruk-workspace .gruk-analytics,.gruk-workspace .gruk-command-layout aside{grid-template-columns:1fr}.gruk-workspace .gruk-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}.gruk-workspace .menuAdminGRUK{padding-top:72px}}
+
+/* Corporate reading hierarchy */
+.gruk-workspace .adminContenidoGRUK{font-size:15px;line-height:1.6}
+.gruk-workspace .adminContenidoGRUK h2{font-size:clamp(19px,2vw,24px);line-height:1.3}
+.gruk-workspace .gruk-decision-list,.gruk-workspace .gruk-financial-grid{margin:16px 0 0;display:grid;gap:12px}
+.gruk-workspace .gruk-decision-list>div{padding:12px 0;border-top:1px solid var(--g-line)}
+.gruk-workspace .gruk-decision-list dt,.gruk-workspace .gruk-financial-grid dt{font-size:13px;font-weight:600;color:#b8ccd8;line-height:1.5}
+.gruk-workspace .gruk-decision-list dd,.gruk-workspace .gruk-financial-grid dd{margin:5px 0 0;color:#f0f6fa;line-height:1.65;font-weight:400;overflow-wrap:anywhere}
+.gruk-workspace .gruk-financial-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-bottom:24px}
+.gruk-workspace .gruk-financial-grid>div{min-width:0;padding:14px 16px;border:1px solid var(--g-line);border-radius:8px;background:#0b1922}
+.gruk-workspace .gruk-financial-grid dd{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.gruk-workspace .gruk-command-layout>*,.gruk-workspace .gruk-command-layout aside>*{min-width:0}
+.gruk-workspace .gruk-command-layout .gruk-intelligence{padding:20px}
+.gruk-workspace .gruk-kpi small{font-size:12px;line-height:1.4}
+.gruk-workspace .gruk-kpi span{font-size:13px}
+.gruk-workspace .gruk-command-layout{grid-template-columns:minmax(0,1fr) minmax(290px,.48fr)}
+.gruk-workspace .gruk-shortcuts{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+@media(max-width:1250px){.gruk-workspace .gruk-command-layout{grid-template-columns:minmax(0,1fr)}.gruk-workspace .gruk-command-layout aside{display:block}}
+@media(max-width:480px){.gruk-workspace .gruk-financial-grid{grid-template-columns:1fr}.gruk-workspace .gruk-kpis{grid-template-columns:1fr}}

@@ -149,13 +149,13 @@ async function cargarInventario() {
 
       resumen.innerHTML = `
         <div class="card">
-          <h3>📦 Resumen de inventario filtrado</h3>
+          <h3>Resumen de inventario filtrado</h3>
           <p>Productos encontrados: <strong>${Number(r.totalProductos || 0)}</strong></p>
           <p>Stock bajo: <strong>${Number(r.stockBajo || 0)}</strong></p>
           <p>Agotados: <strong>${Number(r.agotados || 0)}</strong></p>
           <p>Próximos a vencer: <strong>${Number(r.proximos || 0)}</strong></p>
           <p>Vencidos: <strong>${Number(r.vencidos || 0)}</strong></p>
-          <p>💰 Valor filtrado: <strong>${formatoCOP(Number(r.valorInventario || 0))}</strong></p>
+          <p>Valor filtrado: <strong>${formatoCOP(Number(r.valorInventario || 0))}</strong></p>
         </div>
       `;
     }
@@ -220,12 +220,12 @@ async function cargarInventario() {
                 <td>
                   ${
                     producto.estado === "vigente"
-                      ? "✅ Vigente"
+                      ? "Vigente"
                       : producto.estado === "proximo"
-                        ? "⚠️ Próximo"
+                        ? "Próximo"
                         : producto.estado === "agotado"
-                          ? "⛔ Agotado"
-                          : "❌ Vencido"
+                          ? "Agotado"
+                          : "Vencido"
                   }
                 </td>
                 <td>${producto.diasRestantes === null || producto.diasRestantes === undefined ? "-" : escaparInventarioGRUK(producto.diasRestantes)}</td>
@@ -330,19 +330,19 @@ async function generarPlanInventarioMensualGRUK() {
     const dias = p.diasRestantes == null ? null : Number(p.diasRestantes);
 
     let recomendacion = "Mantener compra normal";
-    let prioridad = "🟢 Normal";
+    let prioridad = "Normal";
     let accion = "Revisar rotación antes de comprar más.";
 
     if (p.estado === "vencido") {
-      prioridad = "🔴 Crítico";
+      prioridad = "Crítico";
       recomendacion = "No comprar más";
       accion = "Retirar o revisar inmediatamente. No debe usarse sin validación.";
     } else if (p.estado === "proximo" || (dias !== null && dias <= 7)) {
-      prioridad = "🟠 Alta";
+      prioridad = "Alta";
       recomendacion = "Usar primero";
       accion = "Priorizar este producto en ventas, combos o producción antes de comprar más.";
     } else if (dias !== null && dias <= 20) {
-      prioridad = "🟡 Media";
+      prioridad = "Media";
       recomendacion = "Comprar con cuidado";
       accion = "Evitar sobrecompra. Consumir inventario actual antes de reponer.";
     }
@@ -362,7 +362,7 @@ async function generarPlanInventarioMensualGRUK() {
     }
 
     if (cantidad <= 0) {
-      prioridad = "🔴 Crítico";
+      prioridad = "Crítico";
       recomendacion = "Reponer";
       accion = "Producto sin existencia. Reponer si es necesario para operación.";
     }
@@ -389,7 +389,7 @@ async function generarPlanInventarioMensualGRUK() {
 
   contenedor.innerHTML = `
     <div class="card">
-      <h3>🧠 Planificador mensual de inventario GRUK</h3>
+      <h3>Planificador mensual de inventario GRUK</h3>
       <p><strong>Mes analizado:</strong> ${mesNombre}</p>
       <p><strong>Contexto detectado:</strong> ${eventos.descripcion}</p>
       <p><strong>Factor de demanda:</strong> ${eventos.factorDemanda}x</p>
@@ -519,7 +519,7 @@ async function diagnosticoInventarioGRUK() {
 
   contenedor.innerHTML = `
     <div class="card">
-      <h2>🧠 Asesor Empresarial GRUK</h2>
+      <h2>Asesor Empresarial GRUK</h2>
 
 <p><strong>${saludo}.</strong></p>
 
@@ -548,28 +548,28 @@ async function diagnosticoInventarioGRUK() {
         <strong>${formatoCOP(capitalRiesgo)}</strong>.
       </p>
 
-      <h3>✅ Usa primero</h3>
+      <h3>Usa primero</h3>
       ${
         usarPrimero.length
           ? `<ul>${usarPrimero.map(p => `<li>${p.nombre} — vence en ${p.diasRestantes} días</li>`).join("")}</ul>`
           : `<p>No hay productos urgentes para usar primero.</p>`
       }
 
-      <h3>✔ Para el próximo mes compra</h3>
+      <h3>Para el próximo mes compra</h3>
       ${
         comprar.length
           ? `<ul>${comprar.map(p => `<li>${p.nombre} — reponer stock (${p.cantidad} ${p.unidad || ""})</li>`).join("")}</ul>`
           : `<p>No hay compras urgentes detectadas.</p>`
       }
 
-      <h3>❌ No compres por ahora</h3>
+      <h3>No compres por ahora</h3>
       ${
         noComprar.length
           ? `<ul>${noComprar.map(p => `<li>${p.nombre} — primero consume o revisa el inventario actual</li>`).join("")}</ul>`
           : `<p>No hay productos bloqueados para compra.</p>`
       }
 
-      <h3>📌 Recomendación GRUK</h3>
+      <h3>Recomendación GRUK</h3>
       <p>
         Prioriza productos próximos a vencer, evita comprar más de los productos con baja salida
         y revisa las compras del próximo mes con base en stock real y vencimientos.
