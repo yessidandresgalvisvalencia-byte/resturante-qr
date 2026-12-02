@@ -46,3 +46,9 @@ REST Actions sin filtro de evento devuelve cero ejecuciones para el padre al rea
 4. Permanecen pendientes reales de #407: custodio/anclas/revisión independientes, backup durable independiente con retención/accesos/credenciales separadas, restauración operacional aislada/RPO-RTO reales, Mongo insert-only/índices/migración/configuración operativos, dispositivos/Safari/carga/seguridad/compatibilidad y verificación final trazable.
 
 Sin merge a feature, sin Render parcial, sin main/Empresarial/Blushéa, datos reales, costos o servicios nuevos. Tarea activa; hay trabajo independiente disponible aunque CI y evidencia operacional estén pendientes.
+
+## Checkpoint publicado r155
+
+Código `cc72101d9c4edfc20cf6246a3fedada47cf31d54`, árbol local/remoto `2af65e7d004c1d8b04070825ae52be70efb25d84`, padre `9d82157d339e5de405fb3c8ff057ad0c96c978b1`. Publicación con expected_sha exacto y force=false. La primera lectura de PR tras mover la referencia aún no reflejaba el commit; se detuvo la secuencia y se cotejaron PR y REST git/ref, ambos confirmaron cc72101d. No se repitió ni forzó la escritura.
+
+Actions REST sin filtro para cc72101d devuelve total_count0 después de publicar: **CI pendiente**. No se atribuye ejecución Mongo/Chromium nueva ni cierre del bloque remoto. Este checkpoint documental descendiente requiere CI propia también. Base intacta; sin merge ni Render. Retomar los pasos anteriores sobre HEAD real y evidencia append-only de traspasos; tarea activa.
