@@ -37,3 +37,8 @@ Bloque implementado/publicado pendiente de CI exacta:tres ejecuciones/13jobs per
 Al retomar:HEAD/CI y este informe+continuidad+matriz. Revisar planes/archivado de ambos registros (argumentos estables,pendientes/marcas/páginas concurrentes y relectura antes de liberar capacidad),luego exportación/copia y matriz. No repetir instaladores/confirmadores ya cubiertos sin evidencia nueva. gastoInteligentePersonal mantiene condiciones estrictas de saldo/obligaciones/fecha futura e importe de ingreso;no se modifica en este bloque.
 
 #407/release requieren evidencia real:custodio independiente/anclajes,backup durable independiente con retención/acceso/credenciales separados,restauración aislada yRPO/RTO,roles/índices/configuración/migración operativos,dispositivos/Safari/carga/revisión independiente e informe final. Sin merge a feature,sin Render,sin main/Empresarial/Blushéa,sin datos reales ni costos nuevos. Tarea activa.
+
+
+## SHA y checkpoint recuperable
+
+Código `b0f023acb427449149860c274b2992f9b23874d9`, árbol `82d34785b26e8494fa18ac018b01b54f85a99a27`, padre `1ecf6dc7962405fd3b879ca9ebe7062f04347e57`. Publicado con expected_sha exacto y force:false;árbol remoto cotejado con git write-tree. RESTActions sin filtro de evento tras publicar:total_count0/workflow_runs[]. CI propia pendiente,causa no demostrada;no atribuir resultados de ancestros. Verificar también HEAD documental al retomar. Requisito exacto:tres ejecuciones/13jobs personales-gate,110Mongo/33Chromium sin cancelaciones para SHA vigente. Capacidades actuales sin dispatch;no se fuerzan eventos mediante estadoPR ni se reducen gates. Siguiente planes/archivado de ambos registros con argumentos fijados y destino concurrente,luego exportación/copia/matriz. Sin integración/Render;tarea activa.
