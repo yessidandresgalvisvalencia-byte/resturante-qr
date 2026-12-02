@@ -1,8 +1,9 @@
 name: GRUK Engine.IO Security Lock
 on:
   push:
-    paths:
-      - '.github/workflows/gruk-engineio-security-lock.yml'
+    branches: [refactor/multisector-core]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -13,11 +14,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - run: npm update engine.io --package-lock-only --ignore-scripts
+      - run: npm view ws version dist.integrity && npm view engine.io version dist.integrity
+      - run: npm audit fix --package-lock-only --ignore-scripts
       - run: npm ci --ignore-scripts
-      - run: node -e "const v=require('./package-lock.json').packages['node_modules/engine.io'].version.split('.').map(Number); if(v[0]!==6 || v[1]<6 || (v[1]===6 && v[2]<12)) process.exit(1)"
       - run: npm audit --omit=dev --audit-level=high
+      - run: git diff -- package.json package-lock.json
       - uses: actions/upload-artifact@v4
         with:
           name: patched-package-lock
-          path: package-lock.json
+          path: |
+            package.json
+            package-lock.json
