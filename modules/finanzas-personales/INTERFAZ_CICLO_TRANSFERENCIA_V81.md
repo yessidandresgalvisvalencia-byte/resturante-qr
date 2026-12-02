@@ -59,3 +59,7 @@ Siguen #407/custodio/anclas/auditoría independientes reales; backup durable ind
 4. Continuar metas/reservas/aportes/retiros y archivo verificable sin duplicar Disponible Hoy; obtener las evidencias independientes/operativas antes de cierre de #407, merge y despliegue final.
 
 Un bloque candidato local no es aceptación global. Tarea activa con pendientes independientes; publicación/SHA/árbol/lease/CI remota se preservan en checkpoint descendiente.
+
+## Checkpoint publicado r162
+
+Código `e8f27cda4f441d18abfbf729925be698752aed89`; árbol local/remoto idéntico `ee4455acd033fd54edecc60dfad12d0ccf9f6fcc`; padre `808c417637b7673d2657db695a5005c92ecd7371`. Publicación fast-forward con expected_sha exacto/force=false; lectura posterior confirma HEAD/base652126a/PR389 abierto sin integrar. Actions REST exacta sin filtro devuelve total_count0: **CI propia pendiente**, sin causa atribuida. El checkpoint documental descendiente también requiere verificación de HEAD/CI propia. No se atribuyen pruebas Mongo/Chromium/dispositivos nuevas ni backup independiente/recuperación operativa. Siguiente: recibo de cierre consentido de intento no aplicado y copia/archivo/importación verificable del nuevo diario/acuses, según el plan anterior. Los rechazos sin evidencia no se descartan. Sin merge ni Render; tarea activa.
