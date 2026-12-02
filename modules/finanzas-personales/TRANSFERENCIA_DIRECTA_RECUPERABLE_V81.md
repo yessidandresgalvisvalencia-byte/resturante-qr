@@ -55,3 +55,7 @@ REST Actions sin filtro del padre devuelve total_count0; causa desconocida. CI v
 Siguen pendientes reales #407/custodio/anclas/auditoría independientes, backup durable independiente/retención/accesos/credenciales/restauración/RPO-RTO operativos, permisos/índices/migración/configuración efectivos, dispositivos/Safari/carga/seguridad/compatibilidad/informe final. El hash no demuestra por sí solo ausencia de un administrador capaz de reescribir todo. No certifica operación bancaria ni un millón de usuarios.
 
 Sin merge/Render/main/Empresarial/Blushéa, datos reales, migraciones productivas, costos o servicios nuevos. Tarea activa con bloques independientes pendientes.
+
+## Checkpoint publicado r158
+
+Código `164a0e4de2bf6e89e1d1d8c3803471cf4a50e3e9`; árbol local/remoto idéntico `d533b8edbbc8aef3899b36bf5d03f50a6971c5bb`; padre `3115133f0093de2fd8e4df80e26650c0553e0e56`. Publicado con expected_sha exacto/force=false; lectura posterior confirma HEAD/base652126a/PR abierto sin integrar. Actions REST sin filtro de evento para este SHA devuelve total_count0 tras publicar: **CI propia pendiente**. El checkpoint documental descendiente requiere CI propia también. No se atribuyen Mongo/Chromium nuevos ni recuperación operativa independiente como aprobados. Colección/3índices/rol de aplicación28/backupV34-47 necesitan evidencia operacional antes de liberar. Siguiente: compensaciones explícitas de transferencia preservando original, según plan anterior. Sin merge ni Render; tarea activa.
