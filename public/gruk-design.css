@@ -152,3 +152,12 @@
 .gruk-workspace .gruk-treasury-form>label{align-self:center;margin:0}
 .gruk-workspace .gruk-treasury-form>input,.gruk-workspace .gruk-treasury-form>select{width:100%;min-width:0;margin:0}
 @media(max-width:650px){.gruk-workspace .gruk-treasury-form{grid-template-columns:1fr}}
+
+.gruk-workspace .gruk-treasury-chart{grid-column:1/-1;min-width:0;padding:20px;border:1px solid var(--g-line);border-radius:12px;background:#0b1922}
+.gruk-workspace .gruk-treasury-chart h4{margin:0 0 18px;font-size:16px}
+.gruk-workspace .gruk-chart-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;margin:14px 0;align-items:center}
+.gruk-workspace .gruk-chart-row>span{overflow-wrap:anywhere;color:#b8ccd8}
+.gruk-workspace .gruk-chart-row>strong{font-variant-numeric:tabular-nums;color:#f0f6fa}
+.gruk-workspace .gruk-chart-track{grid-column:1/-1;height:8px;background:#233845;border-radius:6px;overflow:hidden}
+.gruk-workspace .gruk-chart-track>span{display:block;height:100%;background:#2dd4bf;border-radius:6px}
+.gruk-workspace .gruk-chart-track>.gruk-chart-negative{background:#f87171}
