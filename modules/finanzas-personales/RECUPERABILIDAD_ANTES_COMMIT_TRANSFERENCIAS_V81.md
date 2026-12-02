@@ -45,3 +45,7 @@ Siguen pendientes #407/custodio/anclas/auditoría independientes reales, backup 
 3. Seguir con reservas/aportes/retiros de metas sin duplicar Disponible Hoy y capacidad/archivo verificable de cadenas. Verificar auditoría/backup/operación independientes antes de cualquier liberación.
 
 Tarea activa; el bloqueo de CI no agota los bloques funcionales independientes. Publicación y SHA se consignan en checkpoint descendiente; no se afirma ejecución ininterrumpida.
+
+## Checkpoint publicado r159
+
+Código `f0ddae4abbc0d3b0f6e19ca466ac690bad05db81`; árbol local/remoto idéntico `2957c0356dce1e8068b366307a93d6d45be7c679`; padre `d256c7eae687779fb0ad71d258b7d900f1b628fc`. Publicación fast-forward con expected_sha exacto/force=false. Lectura posterior confirma HEAD del código, base652126a, PR abierto/sin integrar. Actions REST del SHA publicado devuelve total_count0: **CI propia pendiente**, causa desconocida. Este checkpoint documental descendiente requiere verificación de HEAD y CI propia también. No se atribuyen Mongo/Chromium nuevos ni recuperación operacional independiente. Fuentes, aceptación, reproducción y pruebas quedan versionadas en el módulo. Siguiente: admisión frente al límite combinado de traspasos antes de compensaciones explícitas preservando original y capacidad de restauración. Sin merge ni Render; tarea activa.
