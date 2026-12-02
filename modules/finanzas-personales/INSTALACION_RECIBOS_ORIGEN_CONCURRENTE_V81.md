@@ -35,3 +35,8 @@ Bloque implementado/publicado pendiente de CI del SHA exacto:tres ejecuciones/13
 Al retomar:HEAD/CI y este informe+continuidad+matriz. Revisar recuperarRevisionOrigen (paquete/plan,cierres,marca,destinos y originales durante esperas) y después archivado de ambos registros/planes y matriz. No repetir confirmadores cubiertos sin nueva evidencia. gastoInteligentePersonal mantiene requisitos estrictos de saldo/obligaciones/fecha futura e importe del ingreso;no se modifica en este bloque.
 
 #407/release pendientes de evidencia real:custodio independiente/anclajes,backup durable independiente con retención/acceso/credenciales separados,restauración aislada yRPO/RTO,roles/índices/configuración/migración operativos,dispositivos/Safari/carga/revisión independiente e informe final. Sin merge a feature,sin Render,sin main/Empresarial/Blushéa,sin datos reales ni costos nuevos. Tarea activa.
+
+
+## Checkpoint de publicación y CI
+
+Código `4f3ba1e375d316c75bd0fd62b780c412d256338a`, árbol `36f4738763019bd36cbf5793bc11b50efa2bf3b0`, padre `ec3b7d719dc00d0941a58a63f1438012e0b377a1`. Actualización de integración con expected_sha exacto y force:false;árbol remoto igual a git write-tree. RESTActions sin filtro de evento tras publicar:total_count0/workflow_runs[]. CI propia pendiente,causa no demostrada;no atribuir resultados de ancestros. Cotejar también HEAD documental al retomar. Requisito exacto:tres ejecuciones/13jobs personales-gate,110Mongo/33Chromium sin cancelaciones del SHA vigente. Herramientas actuales sin dispatch;no forzar eventos mediante estadoPR ni reducir gates. Siguiente recuperarRevisionOrigen y después archivo/planes de ambos registros con destinos concurrentes y fallos parciales,conservando originales. Sin merge/Render;tarea activa.
