@@ -3001,6 +3001,16 @@ function fechaLocalInputGRUK(fecha = new Date()) {
     .slice(0, 16);
 }
 
+function graficoTesoreriaGRUK(titulo, filas) {
+  const datos = filas.map(([nombre, valor]) => ({
+    nombre, valor: valor == null || valor === "" || !Number.isFinite(Number(valor)) ? null : Number(valor)
+  }));
+  const max = Math.max(1, ...datos.map(d => Math.abs(d.valor ?? 0)));
+  return `<section class="gruk-treasury-chart"><h4>${escaparTesoreriaGRUK(titulo)}</h4>
+    ${datos.length ? datos.map(d => `<div class="gruk-chart-row"><span>${escaparTesoreriaGRUK(d.nombre)}</span><strong>${d.valor === null ? "No disponible" : formatoCOPFinanzas(d.valor)}</strong><div class="gruk-chart-track" aria-hidden="true"><span class="${d.valor < 0 ? "gruk-chart-negative" : ""}" style="width:${Math.abs(d.valor ?? 0)/max*100}%"></span></div></div>`).join("") : "<p>Sin datos registrados.</p>"}
+  </section>`;
+}
+
 function renderizarTesoreriaGRUK(resumen, proyeccion = null) {
   const contenedor =
     document.getElementById(
@@ -3095,12 +3105,14 @@ function renderizarTesoreriaGRUK(resumen, proyeccion = null) {
         )}</div></div>`
       : ""}
 
+    ${graficoTesoreriaGRUK('Distribución por cuenta', cuentas.map(c => [c.nombre || 'Cuenta', c.saldo?.saldoDisponible]))}
     <ul>${cuentasHtml}</ul>
 
     ${proyeccion
       ? `
         <hr>
         <h4 class="gruk-exec-section">Proyección de caja</h4>
+        ${graficoTesoreriaGRUK("Compromisos y cobros registrados", [["Obligaciones vencidas", proyeccion.obligaciones?.vencidas?.monto], ["Obligaciones hasta 7 días", proyeccion.obligaciones?.proximos7d?.monto], ["Cobros esperados hasta 7 días", proyeccion.cobrosEsperados?.proximos7d?.monto]])}
 
         <div class="gruk-exec-metric"><span>Confiabilidad</span><div>${escaparTesoreriaGRUK(
             proyeccion.confiabilidad || "SIN_DATOS"
