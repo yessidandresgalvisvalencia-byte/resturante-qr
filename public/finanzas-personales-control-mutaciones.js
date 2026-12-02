@@ -228,70 +228,71 @@
   function pendientes(token){const s=cargar(token);if(s.error)throw falla("El registro local requiere revisión");return [...s.pendientes.values()].filter(p=>!s.activas.has(p.id)).map(p=>JSON.parse(JSON.stringify(p)));}
   function contextoAprobacionValido(r){if(!r||Object.keys(r).some(k=>!["confirmado","versionBorrador","solicitudId","hash","borradorId","itemId","ruta","metodo","certificaEstadoActual","duplicado","contextoAuditoria","auditoriaCompromiso"].includes(k)))return false;const c=r.contextoAuditoria,h=r.auditoriaCompromiso,keys=(o,ks)=>o&&Object.getPrototypeOf(o)===Object.prototype&&Object.keys(o).sort().join(",")===ks.sort().join(",");if(c===undefined&&h===undefined)return true;if(!c||c.ipExpuesta!==false||c.identidadDispositivoVerificada!==false)return false;if(c.origen==="LEGADO_SIN_CONTEXTO")return h===undefined&&keys(c,["origen","identidadDispositivoVerificada","ipExpuesta"]);if(!/^[a-f0-9]{64}$/.test(h||"")||!keys(c,["origen","capturadoEn","red","dispositivoDeclarado","navegadorDeclarado","identidadDispositivoVerificada","ipExpuesta"])||typeof c.capturadoEn!=="string"||!Number.isFinite(Date.parse(c.capturadoEn))||new Date(c.capturadoEn).toISOString()!==c.capturadoEn||!["MOVIL","ESCRITORIO","DESCONOCIDO","NO_OBSERVADO"].includes(c.dispositivoDeclarado)||!["CHROMIUM","FIREFOX","SAFARI","OTRO","NO_OBSERVADO"].includes(c.navegadorDeclarado))return false;return c.origen==="HTTP_SOCKET"&&c.red==="PEER_SOCKET_NO_CLIENTE_VERIFICADO"||c.origen==="INTERNO_SIN_RED"&&c.red==="NO_OBSERVADA"&&c.dispositivoDeclarado==="NO_OBSERVADO"&&c.navegadorDeclarado==="NO_OBSERVADO";}
   function textoContextoAprobacion(r){if(!contextoAprobacionValido(r))throw Error("Contexto público de aprobación inválido");const c=r.contextoAuditoria;if(!c||c.origen==="LEGADO_SIN_CONTEXTO")return "Sin contexto de conexión conservado de esta aprobación.";if(c.origen==="INTERNO_SIN_RED")return "Aprobación interna observada: "+c.capturadoEn+". Sin red ni dispositivo observados; el recibo no certifica saldo actual.";return "Aprobación observada: "+c.capturadoEn+". Dispositivo declarado "+c.dispositivoDeclarado+" / "+c.navegadorDeclarado+" (no verificado). El recibo no acredita banco ni saldo actual.";}
-  async function confirmarAprobacion(token,recibo){
+  async function confirmarAprobacion(token,recibo,vigente=()=>true){
+   recibo=copiaConfirmacion(recibo);if(!vigente())return false;
    if(!contextoAprobacionValido(recibo)||typeof recibo?.versionBorrador!=="string"||!/^[a-f0-9]{64}$/.test(recibo.versionBorrador)||recibo.confirmado!==true||recibo.certificaEstadoActual!==false||!/^[a-f0-9]{64}$/.test(recibo.hash||"")||recibo.metodo!=="POST"||typeof recibo.solicitudId!=="string"||!/^aprobacion_[A-Za-z0-9_-]+$/.test(recibo.solicitudId)||!/^\/captura\/[a-f0-9]{24}(?:\/items\/[a-f0-9]{24})?\/aprobar$/.test(recibo.ruta||""))return false;
    const s=cargar(token);if(s.error)return false;const p=s.pendientes.get(recibo.solicitudId);if(!p||p.tipo!=="header"||s.activas.has(p.id))return false;
    const d=datos(recibo.ruta,{method:"POST",body:JSON.stringify({confirmacion:true,versionBorrador:recibo.versionBorrador})}),huella=await digerir(d.contenido);if(p.huella!==huella)return false;
-   s.pendientes.delete(p.id);try{guardar(s);}catch(e){s.pendientes.set(p.id,p);cambio(s);throw e;}cambio(s);return true;
+   return resolverControlConfirmado(token,p.id,"header",huella,vigente);
   }
   function reciboPrestamoValido(token,recibo){
    if(recibo?.confirmado!==true||recibo.certificaEstadoActual!==false||!["/prestamos","/creditos"].includes(recibo.ruta)||recibo.metodo!=="POST"||!(recibo.ruta==="/creditos"?/^credito_[A-Za-z0-9_-]{8,80}$/:/^prestamo_[A-Za-z0-9_-]{8,80}$/).test(recibo.solicitudId||"")||!/^[a-f0-9]{24}$/.test(recibo.prestamoId||"")||!/^[a-f0-9]{64}$/.test(recibo.hash||"")||!/^[a-f0-9]{64}$/.test(recibo.solicitudHuella||""))return false;
    const s=cargar(token),p=s.pendientes.get(recibo.solicitudId);return !s.error&&p?.tipo==="header"&&p.huella===recibo.solicitudHuella;
   }
-  function confirmarCreacionPrestamo(token,recibo){
+  function confirmarCreacionPrestamo(token,recibo,vigente=()=>true){if(!vigente())return false;
    if(!reciboPrestamoValido(token,recibo))return false;const s=cargar(token),p=s.pendientes.get(recibo.solicitudId);if(s.activas.has(p.id))return false;
-   s.pendientes.delete(p.id);try{guardar(s);}catch(e){s.pendientes.set(p.id,p);cambio(s);throw e;}cambio(s);return true;
+   return resolverControlConfirmado(token,p.id,"header",p.huella,vigente);
   }
   function reciboCuentaValido(token,r){
    if(r?.confirmado!==true||r.certificaEstadoActual!==false||r.ruta!=="/cuentas"||r.metodo!=="POST"||!/^cuenta_[A-Za-z0-9_-]{8,80}$/.test(r.solicitudId||"")||!/^[a-f0-9]{24}$/.test(r.cuentaId||"")||!/^[a-f0-9]{64}$/.test(r.hash||"")||!/^[a-f0-9]{64}$/.test(r.solicitudHuella||""))return false;
    const s=cargar(token),p=s.pendientes.get(r.solicitudId);return !s.error&&p?.tipo==="header"&&p.huella===r.solicitudHuella;
   }
-  function confirmarCreacionCuenta(token,r){
+  function confirmarCreacionCuenta(token,r,vigente=()=>true){if(!vigente())return false;
    if(!reciboCuentaValido(token,r))return false;const s=cargar(token),p=s.pendientes.get(r.solicitudId);if(s.activas.has(p.id))return false;
-   s.pendientes.delete(p.id);try{guardar(s);}catch(e){s.pendientes.set(p.id,p);cambio(s);throw e;}cambio(s);return true;
+   return resolverControlConfirmado(token,p.id,"header",p.huella,vigente);
   }
   function reciboActivoValido(token,r){
    if(r?.confirmado!==true||r.certificaEstadoActual!==false||r.ruta!=="/activos"||r.metodo!=="POST"||!/^activo_[A-Za-z0-9_-]{8,80}$/.test(r.solicitudId||"")||!/^[a-f0-9]{24}$/.test(r.activoId||"")||!/^[a-f0-9]{64}$/.test(r.hash||"")||!/^[a-f0-9]{64}$/.test(r.solicitudHuella||""))return false;
    const s=cargar(token),p=s.pendientes.get(r.solicitudId);return !s.error&&p?.tipo==="header"&&p.huella===r.solicitudHuella;
   }
-  function confirmarCreacionActivo(token,r){
+  function confirmarCreacionActivo(token,r,vigente=()=>true){if(!vigente())return false;
    if(!reciboActivoValido(token,r))return false;const s=cargar(token),p=s.pendientes.get(r.solicitudId);if(s.activas.has(p.id))return false;
-   s.pendientes.delete(p.id);try{guardar(s);}catch(e){s.pendientes.set(p.id,p);cambio(s);throw e;}cambio(s);return true;
+   return resolverControlConfirmado(token,p.id,"header",p.huella,vigente);
   }
   function reciboInversionValido(token,r){
    if(r?.confirmado!==true||r.certificaEstadoActual!==false||r.ruta!=="/inversiones"||r.metodo!=="POST"||!/^inversion_[A-Za-z0-9_-]{8,80}$/.test(r.solicitudId||"")||!/^[a-f0-9]{24}$/.test(r.inversionId||"")||!/^[a-f0-9]{64}$/.test(r.hash||"")||!/^[a-f0-9]{64}$/.test(r.solicitudHuella||""))return false;
    const s=cargar(token),p=s.pendientes.get(r.solicitudId);return !s.error&&p?.tipo==="header"&&p.huella===r.solicitudHuella;
   }
-  function confirmarCreacionInversion(token,r){
+  function confirmarCreacionInversion(token,r,vigente=()=>true){if(!vigente())return false;
    if(!reciboInversionValido(token,r))return false;const s=cargar(token),p=s.pendientes.get(r.solicitudId);if(s.activas.has(p.id))return false;
-   s.pendientes.delete(p.id);try{guardar(s);}catch(e){s.pendientes.set(p.id,p);cambio(s);throw e;}cambio(s);return true;
+   return resolverControlConfirmado(token,p.id,"header",p.huella,vigente);
   }
   function reciboConciliacionValido(token,r){
    if(r?.confirmado!==true||r.certificaEstadoActual!==false||r.metodo!=="POST"||!/^conciliacion_[A-Za-z0-9_-]{8,80}$/.test(r.solicitudId||"")||!/^[a-f0-9]{24}$/.test(r.cuentaId||"")||r.ruta!=="/cuentas/"+r.cuentaId+"/conciliar"||!/^[a-f0-9]{64}$/.test(r.hash||"")||!/^[a-f0-9]{64}$/.test(r.solicitudHuella||""))return false;
    const s=cargar(token),p=s.pendientes.get(r.solicitudId);return !s.error&&p?.tipo==="header"&&p.huella===r.solicitudHuella;
   }
-  function confirmarConciliacionCuenta(token,r){
+  function confirmarConciliacionCuenta(token,r,vigente=()=>true){if(!vigente())return false;
    if(!reciboConciliacionValido(token,r))return false;const s=cargar(token),p=s.pendientes.get(r.solicitudId);if(s.activas.has(p.id))return false;
-   s.pendientes.delete(p.id);try{guardar(s);}catch(e){s.pendientes.set(p.id,p);cambio(s);throw e;}cambio(s);return true;
+   return resolverControlConfirmado(token,p.id,"header",p.huella,vigente);
   }
   function reciboCicloCuentaValido(token,r){
    const accion=r?.tipo==="RETIRO"?"retirar":r?.tipo==="RESTAURACION"?"restaurar-retiro":null;
    if(!accion||r.confirmado!==true||r.certificaEstadoActual!==false||r.metodo!=="POST"||!/^ciclo_cuenta_[A-Za-z0-9_-]{8,80}$/.test(r.solicitudId||"")||!/^[a-f0-9]{24}$/.test(r.cuentaId||"")||r.ruta!=="/cuentas/"+r.cuentaId+"/"+accion||!/^[a-f0-9]{64}$/.test(r.hash||"")||!/^[a-f0-9]{64}$/.test(r.solicitudHuella||""))return false;
    const s=cargar(token),p=s.pendientes.get(r.solicitudId);return !s.error&&p?.tipo==="header"&&p.huella===r.solicitudHuella;
   }
-  function confirmarCicloCuenta(token,r){if(!reciboCicloCuentaValido(token,r))return false;const s=cargar(token),p=s.pendientes.get(r.solicitudId);if(s.activas.has(p.id))return false;s.pendientes.delete(p.id);try{guardar(s);}catch(e){s.pendientes.set(p.id,p);cambio(s);throw e;}cambio(s);return true;}
+  function confirmarCicloCuenta(token,r,vigente=()=>true){if(!vigente())return false;if(!reciboCicloCuentaValido(token,r))return false;const s=cargar(token),p=s.pendientes.get(r.solicitudId);if(s.activas.has(p.id))return false;return resolverControlConfirmado(token,p.id,"header",p.huella,vigente);}
   function reciboCicloActivoValido(token,r){
    const accion=r?.tipo==="RETIRO"?"retirar":r?.tipo==="RESTAURACION"?"restaurar-retiro":null;
    if(!accion||r.confirmado!==true||r.certificaEstadoActual!==false||r.metodo!=="POST"||!/^ciclo_activo_[A-Za-z0-9_-]{8,80}$/.test(r.solicitudId||"")||!/^[a-f0-9]{24}$/.test(r.activoId||"")||r.ruta!=="/activos/"+r.activoId+"/"+accion||!/^[a-f0-9]{64}$/.test(r.hash||"")||!/^[a-f0-9]{64}$/.test(r.solicitudHuella||""))return false;
    const s=cargar(token),p=s.pendientes.get(r.solicitudId);return !s.error&&p?.tipo==="header"&&p.huella===r.solicitudHuella;
   }
-  function confirmarCicloActivo(token,r){if(!reciboCicloActivoValido(token,r))return false;const s=cargar(token),p=s.pendientes.get(r.solicitudId);if(s.activas.has(p.id))return false;s.pendientes.delete(p.id);try{guardar(s);}catch(e){s.pendientes.set(p.id,p);cambio(s);throw e;}cambio(s);return true;}
+  function confirmarCicloActivo(token,r,vigente=()=>true){if(!vigente())return false;if(!reciboCicloActivoValido(token,r))return false;const s=cargar(token),p=s.pendientes.get(r.solicitudId);if(s.activas.has(p.id))return false;return resolverControlConfirmado(token,p.id,"header",p.huella,vigente);}
   function reciboCicloInversionValido(token,r){
    const accion=r?.tipo==="RETIRO"?"retirar":r?.tipo==="RESTAURACION"?"restaurar-retiro":null;
    if(!accion||r.confirmado!==true||r.certificaEstadoActual!==false||r.metodo!=="POST"||!/^ciclo_inversion_[A-Za-z0-9_-]{8,80}$/.test(r.solicitudId||"")||!/^[a-f0-9]{24}$/.test(r.inversionId||"")||r.ruta!=="/inversiones/"+r.inversionId+"/"+accion||!/^[a-f0-9]{64}$/.test(r.hash||"")||!/^[a-f0-9]{64}$/.test(r.solicitudHuella||""))return false;
    const s=cargar(token),p=s.pendientes.get(r.solicitudId);return !s.error&&p?.tipo==="header"&&p.huella===r.solicitudHuella;
   }
-  function confirmarCicloInversion(token,r){if(!reciboCicloInversionValido(token,r))return false;const s=cargar(token),p=s.pendientes.get(r.solicitudId);if(s.activas.has(p.id))return false;s.pendientes.delete(p.id);try{guardar(s);}catch(e){s.pendientes.set(p.id,p);cambio(s);throw e;}cambio(s);return true;}
+  function confirmarCicloInversion(token,r,vigente=()=>true){if(!vigente())return false;if(!reciboCicloInversionValido(token,r))return false;const s=cargar(token),p=s.pendientes.get(r.solicitudId);if(s.activas.has(p.id))return false;return resolverControlConfirmado(token,p.id,"header",p.huella,vigente);}
   async function reciboCalendarioValido(token,r,path,cuerpo,esRechazo=false){
    if(!r||r.confirmado!==true||r.certificaEstadoActual!==false||r.afectaCaja!==(!esRechazo&&cuerpo?.solicitud?.accion==="REGISTRAR_RECEPCION")||!/^cal_ingreso_[A-Za-z0-9_-]{8,80}$/.test(r.solicitudId||"")||r.solicitudId!==cuerpo?.solicitudId||!/^\/calendario-ingresos(?:\/[a-f0-9]{24}\/eventos)?$/.test(path)||! /^[a-f0-9]{24}$/.test(r.calendarioId||"")||! /^[a-f0-9]{64}$/.test(r.hash||"")||! /^[a-f0-9]{64}$/.test(r.solicitudHuella||"")||r.accion!==cuerpo.solicitud?.accion||!Number.isSafeInteger(cuerpo.solicitud?.versionEsperada)||r.version!==cuerpo.solicitud.versionEsperada+1)return false;
    const usuario=usuarioDeToken(token);if(!usuario)return false;
