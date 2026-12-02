@@ -217,7 +217,7 @@ function pintarCostosGRUK() {
   if (resumen) {
     resumen.innerHTML = `
       <div class="card">
-        <h3>📊 Resumen de costos</h3>
+        <h3>Resumen de costos</h3>
         <p><strong>Total registrado:</strong> ${formatoCOPCostos(total)}</p>
         <p><strong>Centros afectados:</strong> ${porDepartamento.length}</p>
         <p><strong>Registros:</strong> ${costosGRUK.length}</p>
@@ -307,7 +307,7 @@ function analizarServicioPublicoGRUK() {
 
   contenedor.innerHTML = `
     <div class="card">
-      <h3>⚡ Análisis de servicio público</h3>
+      <h3>Análisis de servicio público</h3>
       <p><strong>Servicio:</strong> ${tipo}</p>
       <p><strong>Valor factura:</strong> ${formatoCOPCostos(valor)}</p>
       <p><strong>Consumo:</strong> ${consumo} ${unidad}</p>
@@ -340,7 +340,7 @@ function calcularLavanderiaGRUK() {
 
   contenedor.innerHTML = `
     <div class="card">
-      <h3>🧺 Aplicación de gastos de lavandería</h3>
+      <h3>Aplicación de gastos de lavandería</h3>
 
       <p><strong>Total cargos lavandería:</strong> ${formatoCOPCostos(totalCargos)}</p>
       <p><strong>Total prendas procesadas:</strong> ${totalPrendas}</p>
@@ -379,7 +379,7 @@ function calcularDepreciacionGRUK() {
 
   contenedor.innerHTML = `
     <div class="card">
-      <h3>🏗 Depreciación del activo</h3>
+      <h3>Depreciación del activo</h3>
 
       <p><strong>Activo:</strong> ${activo}</p>
       <p><strong>Departamento:</strong> ${obtenerNombreCentroCostoGRUK(departamento)}</p>
@@ -415,7 +415,7 @@ function calcularAlimentacionEmpleadosGRUK() {
 
   contenedor.innerHTML = `
     <div class="card">
-      <h3>🍽 Alimentación de empleados</h3>
+      <h3>Alimentación de empleados</h3>
 
       <p><strong>Valor total:</strong> ${formatoCOPCostos(valor)}</p>
       <p><strong>Empleados:</strong> ${empleados}</p>
@@ -484,7 +484,7 @@ function diagnosticoCostosGRUK() {
 
   contenedor.innerHTML = `
     <div class="card">
-      <h2>🧠 Asesor Empresarial de Costos GRUK</h2>
+      <h2>Asesor Empresarial de Costos GRUK</h2>
 
       <p><strong>${obtenerSaludoCostosGRUK()}.</strong></p>
 
