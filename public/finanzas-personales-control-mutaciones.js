@@ -70,26 +70,33 @@
    const cierres=p.version==="FP_REVISION_ORIGEN_PORTABLE_V2"?p.cierres:[],vistas=new Set(),filas=[...c.recibos.map(x=>JSON.parse(x.solicitudOriginal)),...pendientes];if(!Array.isArray(cierres)||cierres.length>2200)throw falla("Decisiones de cierre inválidas");for(const a of cierres){const fila=filas.find(x=>x.id===a?.id);if(!camposRecibos(a,"id,original")||!fila||vistas.has(a.id)||a.original!==decisionCierreRevision(u,fila))throw falla("Decisión de cierre no corresponde a su original");vistas.add(a.id);}
    if(!vigente())throw falla("Sesión cambió");return{c,pendientes,cierres,huella:await digerir(JSON.stringify(p))};
   }
-  async function planRecuperacionRevisionOrigen(token,p,vigente=()=>true){const v=await validarCopiaRevisionOrigen(token,p,vigente);if(!vigente())throw falla("Sesión cambió");return{version:1,usuarioId:p.usuarioId,huella:v.huella,recibos:v.c.recibos.length,pendientes:v.pendientes.length,archivos:v.c.archivos.length};}
+  async function planRecuperacionRevisionOrigen(token,p,vigente=()=>true){p=copiaConfirmacion(p);const v=await validarCopiaRevisionOrigen(token,p,vigente);if(!vigente())throw falla("Sesión cambió");return{version:1,usuarioId:p.usuarioId,huella:v.huella,recibos:v.c.recibos.length,pendientes:v.pendientes.length,archivos:v.c.archivos.length};}
   async function recuperarRevisionOrigen(token,p,plan,confirmado=false,vigente=()=>true){
-   if(confirmado!==true||!vigente())throw falla("Recuperación no confirmada");const esperado=await planRecuperacionRevisionOrigen(token,p,vigente);if(JSON.stringify(canon(plan))!==JSON.stringify(canon(esperado)))throw falla("Plan de recuperación obsoleto");
-   const v=await validarCopiaRevisionOrigen(token,p,vigente),s=cargar(token),m=estadoRevisionOrigen(token),key=v.c.key,kc=key+":copia:"+v.huella,original=JSON.stringify(p),anterior=almacenamiento.getItem(kc);
-   if(m.marca&&m.marca.huella!==v.huella||anterior!==null&&anterior!==original||s.activas.size||s.error)throw falla("Hay otra copia u operaciones sin verificar");
+   p=copiaConfirmacion(p);plan=copiaConfirmacion(plan);if(confirmado!==true||!vigente())throw falla("Recuperación no confirmada");
+   const s=cargar(token),m=estadoRevisionOrigen(token),revision=s.revision,key="gruk.fp.recibosRevisionOrigen.v1:"+s.usuario,raiz=almacenamiento.getItem(key),pending=almacenamiento.getItem(PREFIJO+s.usuario);
+   if(s.activas.size||s.error)throw falla("Hay operaciones o control sin verificar");
+   const esperado=await planRecuperacionRevisionOrigen(token,p,vigente);if(!igualRecibos(plan,esperado))throw falla("Plan de recuperación obsoleto");
+   const v=await validarCopiaRevisionOrigen(token,p,vigente),kc=key+":copia:"+v.huella,original=JSON.stringify(p),anterior=almacenamiento.getItem(kc);
+   if(!vigente()||s.revision!==revision||s.activas.size||s.error||almacenamiento.getItem(m.key)!==m.original||almacenamiento.getItem(key)!==raiz||almacenamiento.getItem(PREFIJO+s.usuario)!==pending)throw falla("Destino cambió durante la verificación de copia");
+   if(m.marca&&m.marca.huella!==v.huella||anterior!==null&&anterior!==original)throw falla("Hay otra copia u operaciones sin verificar");
+   const destinos=[...p.archivos.map(a=>({key:key+":archivo:"+a.huella,original:a.original})),...v.cierres.map(a=>({key:claveCierreRevision(s.usuario,a.id),original:a.original}))],esperados=new Map([[m.key,m.original],[key,raiz],[PREFIJO+s.usuario,pending],[kc,anterior]]);
+   for(const a of destinos){const raw=almacenamiento.getItem(a.key);if(raw!==null&&raw!==a.original)throw falla("Original destino contradictorio; no se reemplaza");esperados.set(a.key,raw);}
+   // Toda escritura comprueba también los demás destinos ya observados.
+   const estable=()=>vigente()&&s.revision===revision&&!s.error&&!s.activas.size&&[...esperados].every(([k,raw])=>almacenamiento.getItem(k)===raw);
    if(m.marca?.estado==="INSTALADA"){
-    if(anterior!==original||v.cierres.some(a=>almacenamiento.getItem(claveCierreRevision(s.usuario,a.id))!==a.original))throw falla("Original de instalación ausente");const c=await recibosRevisionOrigen(token,vigente);if(v.c.recibos.some(x=>!c.recibos.some(y=>x.solicitudOriginal===y.solicitudOriginal&&x.respuestaOriginal===y.respuestaOriginal))||v.pendientes.some(a=>{const actual=s.pendientes.get(a.id),r=c.recibos.find(x=>JSON.parse(x.solicitudOriginal).id===a.id);return actual?JSON.stringify(actual)!==JSON.stringify(a):!r||!originalRevisionCorresponde(r.solicitudOriginal,a);}))throw falla("Destino no conserva la copia");if(!vigente()||almacenamiento.getItem(m.key)!==m.original||almacenamiento.getItem(PREFIJO+s.usuario)!==JSON.stringify([...s.pendientes.values()]))throw falla("Destino cambió");return{yaRecuperada:true};
+    if(anterior!==original||destinos.some(a=>esperados.get(a.key)!==a.original))throw falla("Original de instalación ausente");const c=await recibosRevisionOrigen(token,vigente);
+    if(v.c.recibos.some(x=>!c.recibos.some(y=>x.solicitudOriginal===y.solicitudOriginal&&x.respuestaOriginal===y.respuestaOriginal))||v.pendientes.some(a=>{const actual=s.pendientes.get(a.id),r=c.recibos.find(x=>JSON.parse(x.solicitudOriginal).id===a.id);return actual?JSON.stringify(actual)!==JSON.stringify(a):!r||!originalRevisionCorresponde(r.solicitudOriginal,a);}))throw falla("Destino no conserva la copia");
+    if(!estable()||pending!==JSON.stringify([...s.pendientes.values()]))throw falla("Destino cambió");return{yaRecuperada:true};
    }
-   const raiz=almacenamiento.getItem(key),pending=almacenamiento.getItem(PREFIJO+s.usuario),textoPendientes=JSON.stringify(v.pendientes),parcial=m.marca?.estado==="INCIERTA";
+   const textoPendientes=JSON.stringify(v.pendientes),parcial=m.marca?.estado==="INCIERTA";
    if(!parcial&&(raiz!==null||s.pendientes.size||pending!==null&&pending!=="[]")||parcial&&(raiz!==null&&raiz!==p.raiz||pending!==null&&pending!=="[]"&&pending!==textoPendientes))throw falla("Destino ocupado; no se reemplaza otro registro");
-   for(const a of p.archivos){const previo=almacenamiento.getItem(key+":archivo:"+a.huella);if(previo!==null&&previo!==a.original)throw falla("Página destino contradictoria");}
-   for(const a of v.cierres){const raw=almacenamiento.getItem(claveCierreRevision(s.usuario,a.id));if(raw!==null&&raw!==a.original)throw falla("Decisión destino contradictoria");}
-   const revision=s.revision,porVerificar=[...new Set([...v.c.recibos.map(x=>JSON.parse(x.solicitudOriginal).id),...v.pendientes.map(x=>x.id)])],marca={version:1,usuarioId:s.usuario,huella:v.huella,estado:"INCIERTA",porVerificar};
-   const escribir=(k,valor,previo)=>{if(!vigente()||s.revision!==revision||s.activas.size||almacenamiento.getItem(k)!==previo)throw falla("Destino cambió durante instalación");almacenamiento.setItem(k,valor);if(almacenamiento.getItem(k)!==valor)throw falla("Instalación incompleta; conserva archivo y reintenta");};
-   escribir(m.key,JSON.stringify(marca),m.original);invalidar(s.usuario);if(anterior===null)escribir(kc,original,null);
-   for(const a of p.archivos){const k=key+":archivo:"+a.huella,prev=almacenamiento.getItem(k);if(prev===null)escribir(k,a.original,null);}
-   for(const a of v.cierres){const k=claveCierreRevision(s.usuario,a.id);if(almacenamiento.getItem(k)===null)escribir(k,a.original,null);}
-   if(raiz===null)escribir(key,p.raiz,null);if(pending!==textoPendientes)escribir(PREFIJO+s.usuario,textoPendientes,pending);
-   await recibosRevisionOrigen(token,vigente);if(!vigente()||s.revision!==revision||s.activas.size||almacenamiento.getItem(PREFIJO+s.usuario)!==textoPendientes||almacenamiento.getItem(m.key)!==JSON.stringify(marca)||v.cierres.some(a=>almacenamiento.getItem(claveCierreRevision(s.usuario,a.id))!==a.original))throw falla("Instalación no verificada");
-   escribir(m.key,JSON.stringify({...marca,estado:"INSTALADA"}),JSON.stringify(marca));s.pendientes=new Map(v.pendientes.map(a=>[a.id,a]));cambio(s);return{yaRecuperada:false,porVerificar:porVerificar.length};
+   const porVerificar=[...new Set([...v.c.recibos.map(x=>JSON.parse(x.solicitudOriginal).id),...v.pendientes.map(x=>x.id)])],marca={version:1,usuarioId:s.usuario,huella:v.huella,estado:"INCIERTA",porVerificar};
+   const escribir=(k,valor)=>{if(!estable())throw falla("Destino cambió durante instalación");almacenamiento.setItem(k,valor);if(almacenamiento.getItem(k)!==valor)throw falla("Instalación incompleta; conserva archivo y reintenta");esperados.set(k,valor);};
+   escribir(m.key,JSON.stringify(marca));invalidar(s.usuario);if(anterior===null)escribir(kc,original);
+   for(const a of destinos)if(esperados.get(a.key)===null)escribir(a.key,a.original);
+   if(raiz===null)escribir(key,p.raiz);if(pending!==textoPendientes)escribir(PREFIJO+s.usuario,textoPendientes);
+   await recibosRevisionOrigen(token,vigente);if(!estable()||destinos.some(a=>almacenamiento.getItem(a.key)!==a.original))throw falla("Instalación no verificada");
+   escribir(m.key,JSON.stringify({...marca,estado:"INSTALADA"}));if(!estable())throw falla("Destino cambió al finalizar instalación");s.pendientes=new Map(v.pendientes.map(a=>[a.id,a]));cambio(s);return{yaRecuperada:false,porVerificar:porVerificar.length};
   }
   async function planArchivoRevisionOrigen(token,vigente=()=>true){const c=await recibosRevisionOrigen(token,vigente);return{version:1,usuarioId:c.usuario,huella:await digerir(c.original??JSON.stringify(c.pagina)),recibos:c.pagina.recibos.length,archivos:c.archivos.length};}
   async function archivarRevisionOrigen(token,plan,confirmado=false,vigente=()=>true){
