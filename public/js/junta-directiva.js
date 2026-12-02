@@ -267,18 +267,19 @@ function renderizarJuntaVivaGRUK(estadoVivo) {
       ? diagnostico.razones
       : [];
 
+  contenedor.classList.add('gruk-exec-dashboard');
   contenedor.innerHTML = `
     <h2>Junta en vivo · ${escaparJuntaGRUK(
       diagnostico.estado || "NORMAL"
     )}</h2>
 
-    <p><strong>Último movimiento:</strong> ${escaparJuntaGRUK(
+    <div class="gruk-exec-metric"><span>Último movimiento</span><div>${escaparJuntaGRUK(
       evento.descripcion || "Sin movimientos recientes."
-    )}</p>
+    )}</div></div>
 
-    <p><strong>Diagnóstico:</strong> ${escaparJuntaGRUK(
+    <div class="gruk-exec-metric"><span>Diagnóstico</span><div>${escaparJuntaGRUK(
       diagnostico.titular || "Sin diagnóstico."
-    )}</p>
+    )}</div></div>
 
     <div>
       <h3>Tesorería · ${escaparJuntaGRUK(
@@ -286,19 +287,14 @@ function renderizarJuntaVivaGRUK(estadoVivo) {
         "SIN_CONFIGURAR"
       )}</h3>
 
-      <p>
-        <strong>Saldo disponible:</strong>
-        ${tesoreria.saldoDisponible === null ||
+      <div class="gruk-exec-metric"><span>Saldo disponible</span><div>${tesoreria.saldoDisponible === null ||
           tesoreria.saldoDisponible === undefined
           ? "No verificable"
           : formatoMonedaJuntaGRUK(
               tesoreria.saldoDisponible
-            )}
-      </p>
+            )}</div></div>
 
-      <p>
-        <strong>Sin asignar:</strong>
-        entradas
+      <div class="gruk-exec-metric"><span>Sin asignar</span><div>entradas
         ${formatoMonedaJuntaGRUK(
           tesoreria.movimientosSinAsignar
             ?.entradas?.monto || 0
@@ -307,28 +303,24 @@ function renderizarJuntaVivaGRUK(estadoVivo) {
         ${formatoMonedaJuntaGRUK(
           tesoreria.movimientosSinAsignar
             ?.salidas?.monto || 0
-        )}
-      </p>
+        )}</div></div>
 
       ${tesoreria.advertencia
-        ? `<p><strong>Advertencia:</strong> ${escaparJuntaGRUK(
+        ? `<div class="gruk-exec-metric"><span>Advertencia</span><div>${escaparJuntaGRUK(
             tesoreria.advertencia
-          )}</p>`
+          )}</div></div>`
         : ""}
 
       <ul>
         ${cuentasTesoreriaHTML}
       </ul>
 
-      <h4>Obligaciones registradas</h4>
+      <h4 class="gruk-exec-section">Obligaciones registradas</h4>
 
-      <p>
-        <strong>Cobertura 7 días:</strong>
-        ${escaparJuntaGRUK(
+      <div class="gruk-exec-metric"><span>Cobertura 7 días</span><div>${escaparJuntaGRUK(
           obligaciones.cobertura7Dias ||
           "NO_CALCULABLE"
-        )}
-      </p>
+        )}</div></div>
 
       <p>
         <strong>Vencidas:</strong>
@@ -362,25 +354,19 @@ function renderizarJuntaVivaGRUK(estadoVivo) {
         )}
       </p>
 
-      <p>
-        <strong>Saldo después de obligaciones registradas 7d:</strong>
-        ${obligaciones.saldoDespues7Dias === null ||
+      <div class="gruk-exec-metric"><span>Saldo después de obligaciones registradas 7d</span><div>${obligaciones.saldoDespues7Dias === null ||
           obligaciones.saldoDespues7Dias === undefined
           ? "No calculable con confianza"
           : formatoMonedaJuntaGRUK(
               obligaciones.saldoDespues7Dias
-            )}
-      </p>
+            )}</div></div>
 
-      <h4>Proyección 7/30 días</h4>
+      <h4 class="gruk-exec-section">Proyección 7/30 días</h4>
 
-      <p>
-        <strong>Estado 7 días:</strong>
-        ${escaparJuntaGRUK(
+      <div class="gruk-exec-metric"><span>Estado 7 días</span><div>${escaparJuntaGRUK(
           proyeccionTesoreria.estado7d ||
           "SIN_SALDO_VERIFICABLE"
-        )}
-      </p>
+        )}</div></div>
 
       <p>
         <strong>Obligaciones vencidas:</strong>
@@ -411,16 +397,11 @@ function renderizarJuntaVivaGRUK(estadoVivo) {
         )}
       </p>
 
-      <p>
-        <strong>Días de cobertura sobre salidas históricas:</strong>
-        ${proyeccionTesoreria
-          .diasCoberturaSalidasHistoricas ?? "No calculable"}
-      </p>
+      <div class="gruk-exec-metric"><span>Días de cobertura sobre salidas históricas</span><div>${proyeccionTesoreria
+          .diasCoberturaSalidasHistoricas ?? "No calculable"}</div></div>
 
       ${proyeccionTesoreria.proximoVencimiento
-        ? `<p>
-            <strong>Próximo vencimiento:</strong>
-            ${escaparJuntaGRUK(
+        ? `<div class="gruk-exec-metric"><span>Próximo vencimiento</span><div>${escaparJuntaGRUK(
               proyeccionTesoreria.proximoVencimiento.descripcion || ""
             )}
             ·
@@ -435,8 +416,7 @@ function renderizarJuntaVivaGRUK(estadoVivo) {
               formatoFechaJuntaGRUK(
                 proyeccionTesoreria.proximoVencimiento.fechaVencimiento
               )
-            )}
-          </p>`
+            )}</div></div>`
         : ""}
     </div>
 
@@ -445,9 +425,9 @@ function renderizarJuntaVivaGRUK(estadoVivo) {
     )}</p>
 
     ${cambio?.explicacion
-      ? `<p><strong>Cambio desde la lectura anterior:</strong> ${escaparJuntaGRUK(
+      ? `<div class="gruk-exec-metric"><span>Cambio desde la lectura anterior</span><div>${escaparJuntaGRUK(
           cambio.explicacion
-        )}</p>`
+        )}</div></div>`
       : ""}
 
     <p>
@@ -486,18 +466,15 @@ function renderizarJuntaVivaGRUK(estadoVivo) {
 
     ${
       razones.length
-        ? `<p><strong>Señales activas:</strong> ${razones
+        ? `<div class="gruk-exec-metric"><span>Señales activas</span><div>${razones
             .map(escaparJuntaGRUK)
-            .join(" | ")}</p>`
+            .join(" | ")}</div></div>`
         : ""
     }
 
-    <p>
-      <strong>Cerebro:</strong>
-      ${diagnostico.requiereDecisionCerebro
+    <div class="gruk-exec-metric"><span>Cerebro</span><div>${diagnostico.requiereDecisionCerebro
         ? "Hay una señal crítica que requiere decisión."
-        : "Sin nueva decisión crítica requerida por este estado."}
-    </p>
+        : "Sin nueva decisión crítica requerida por este estado."}</div></div>
 
     ${expertosHTML
       ? `
@@ -511,7 +488,7 @@ function renderizarJuntaVivaGRUK(estadoVivo) {
 
     ${historial.length
       ? `
-        <p><strong>Últimas lecturas:</strong></p>
+        <div class="gruk-exec-metric"><span>Últimas lecturas</span><div></div></div>
         <ul>
           ${historial.map((item) => `
             <li>
