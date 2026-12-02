@@ -3197,17 +3197,15 @@ function renderizarObligacionesTesoreriaGRUK(
   const saldoDespues =
     obligaciones.saldoDespues7Dias;
 
+  contenedor.classList.add('gruk-exec-dashboard');
   contenedor.innerHTML = `
     <hr>
-    <h4>Obligaciones registradas</h4>
+    <h4 class="gruk-exec-section">Obligaciones registradas</h4>
 
-    <p>
-      <strong>Cobertura 7 días:</strong>
-      ${escaparTesoreriaGRUK(
+    <div class="gruk-exec-metric"><span>Cobertura 7 días</span><div>${escaparTesoreriaGRUK(
         obligaciones.cobertura7Dias ||
         "NO_CALCULABLE"
-      )}
-    </p>
+      )}</div></div>
 
     <p>
       <strong>Vencidas:</strong>
@@ -3226,12 +3224,9 @@ function renderizarObligacionesTesoreriaGRUK(
       )}
     </p>
 
-    <p>
-      <strong>Total exigible cuantificado hasta 7 días:</strong>
-      ${formatoCOPFinanzas(
+    <div class="gruk-exec-metric"><span>Total exigible cuantificado hasta 7 días</span><div>${formatoCOPFinanzas(
         obligaciones.montoExigible7Dias || 0
-      )}
-    </p>
+      )}</div></div>
 
     <p>
       <strong>Obligaciones sin fecha:</strong>
@@ -3245,15 +3240,12 @@ function renderizarObligacionesTesoreriaGRUK(
       )}
     </p>
 
-    <p>
-      <strong>Saldo después de obligaciones registradas 7d:</strong>
-      ${saldoDespues === null ||
+    <div class="gruk-exec-metric"><span>Saldo después de obligaciones registradas 7d</span><div>${saldoDespues === null ||
         saldoDespues === undefined
         ? "No calculable con confianza"
         : formatoCOPFinanzas(
             saldoDespues
-          )}
-    </p>
+          )}</div></div>
 
     <p><small>
       ${escaparTesoreriaGRUK(
