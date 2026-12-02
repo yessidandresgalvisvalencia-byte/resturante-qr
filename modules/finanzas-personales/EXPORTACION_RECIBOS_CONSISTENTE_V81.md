@@ -35,3 +35,8 @@ Bloque implementado/publicado pendiente de CI exacta:tres ejecuciones/13jobs per
 Retomar con HEAD/CI y este informe+continuidad+matriz. Consolidar la matriz de aceptación cotejando implementación y pruebas reales,marcando diferencias entre validación local,CI y operación;priorizar los flujos de ingresos,deudas,ahorro/conciliación o interfaz que aún carezcan de evidencia completa. No repetir confirmadores/copias cubiertos sin hallazgo nuevo.
 
 #407/release siguen pendientes de evidencia real:custodio independiente/anclajes,backup durable independiente con retención/acceso/credenciales separados,restauración aislada yRPO/RTO,roles/índices/configuración/migración operativos,dispositivos/Safari/carga/revisión independiente e informe final. Sin merge a feature,sin Render,sin main/Empresarial/Blushéa,sin datos reales ni costos nuevos. Tarea activa.
+
+
+## Publicación y checkpoint recuperable
+
+Código `6658dcae33e15a6dfad5df15fd67b873ef6e5d43`, árbol `a72c904c715122ee640fb97bd3f61893db1090e3`, padre `52b178507e1d2c4145e0a4518a1a4cdea18cb0a2`. Actualizado en integración con expected_sha exacto y force:false;árbol remoto cotejado con git write-tree. RESTActions sin filtro de evento tras publicar:total_count0/workflow_runs[]. CI propia pendiente,causa no demostrada;no atribuir resultados de ancestros. Cotejar también HEAD documental al retomar. Requisito exacto:tres ejecuciones/13jobs personales-gate,110Mongo/33Chromium sin cancelaciones para SHA vigente. Herramientas actuales sin dispatch;no forzar eventos mediante estadoPR ni reducir gates. Siguiente consolidación de matriz contra código/pruebas reales,distinguiendo local/CI/operación y priorizando flujos aún incompletos. Sin integración/Render;tarea activa.
