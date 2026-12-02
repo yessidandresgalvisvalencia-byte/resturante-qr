@@ -24,3 +24,14 @@ test("all administrator module templates and scripts are free of literal emoji",
   }
   for(const file of ["public/laboral.html","public/offline-status.html","public/offline-conflicts.html"]) assert.doesNotMatch(read(file), /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20e3/u, file);
 });
+
+test("executive narrative removes emoji without modifying source records or escaping rules", () => {
+  const vm = require("node:vm");
+  const context = vm.createContext({});
+  vm.runInContext(read("public/js/centro-control.js"), context);
+  const input = "Diagnóstico " + String.fromCodePoint(0x1f4ca) + " <dato>";
+  assert.equal(context.textoEjecutivoGRUK(input), "Diagnóstico  <dato>");
+  assert.equal(context.escaparGRUK(context.textoEjecutivoGRUK(input)), "Diagnóstico  &lt;dato&gt;");
+  assert.equal(context.textoEjecutivoGRUK("Saldo $2.000.000"), "Saldo $2.000.000");
+  assert.equal(context.textoEjecutivoGRUK(String.fromCodePoint(0x1f1e8,0x1f1f4)), "");
+});
