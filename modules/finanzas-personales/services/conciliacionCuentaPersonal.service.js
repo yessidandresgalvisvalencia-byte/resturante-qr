@@ -31,9 +31,11 @@ async function reconciliar(u,data,{session:externa,solicitud,capturarContexto}={
  const solicitudId=solicitud?.solicitudId||"interno_"+crypto.randomUUID(),origen=solicitud?"HTTP_USUARIO":"INTERNO",s=solicitud?canon(solicitud.cuerpo):canon(d),huella=solicitud?huellaSolicitud(d.cuentaId,s):digest({metodo:"INTERNO",cuentaId:d.cuentaId,cuerpo:s});await exigirIndices();const capturar=auditoria.resolver(u,{capturarContexto}),session=externa||await mongoose.startSession();let salida;
  try{const ejecutar=async()=>{
   const c=await C.findOne({_id:d.cuentaId,usuarioId:u}).session(session).lean();if(!c)throw falla("Cuenta no encontrada",404);await require("./cicloCuentaPersonal.service").verificarCuenta(u,c,{session});const eventos=await leerEventos(u,d.cuentaId,session),ultimo=verificar(eventos,c);
+  const traspasos=await require("./verificacionTraspasosCuentaPersonal.service").verificarEnSesion(u,{session});
   const replay=await E.findOne({usuarioId:u,solicitudId}).session(session).maxTimeMS(5000).lean();if(replay){if(String(replay.cuentaId)!==d.cuentaId||replay.solicitudHuella!==huella)throw falla("Clave de conciliación usada con otros datos");salida={...replay.posterior,recibo:resumen(replay),duplicado:true};return;}
   if(eventos.length>=MAX)throw falla("Historial de conciliación supera capacidad verificable");if(c.activa!==true||c.moneda!=="COP"||!Number.isSafeInteger(c.saldoMinor)||c.saldoMinor<0)throw falla("Cuenta original requiere revisión",422);
   if(solicitud&&solicitud.cuerpo.versionCuenta!==versionCuenta(c))throw falla("La cuenta cambió desde la revisión; vuelve a consultar antes de conciliar");
+  require("./verificacionTraspasosCuentaPersonal.service").exigirFechaPosterior(traspasos,d.cuentaId,d.fecha);
   const auditoriaContexto=capturar();
   await aplicar(u,d,session);const posterior=await C.findOne({_id:c._id,usuarioId:u}).session(session).lean();if(!posterior)throw falla("Cuenta posterior ausente");
   const e={auditoriaContexto,usuarioId:c.usuarioId,cuentaId:c._id,secuencia:eventos.length+1,solicitudId,solicitudHuella:huella,origen,solicitud:s,datos:canon(d),anterior:foto(c),posterior:foto(posterior),fecha:new Date(),hashAnterior:ultimo?.hashActual||GENESIS};e.hashActual=hash(e);if(Buffer.byteLength(JSON.stringify(canon(e)))>1024*1024)throw falla("Evidencia supera capacidad verificable",422);await E.create([e],{session});
@@ -47,6 +49,6 @@ async function lectura(u,id,key,pagina=1){if(!mongoose.isValidObjectId(u)||id&&!
 async function verificarCuentas(u,cuentas,{session}={}){
  if(!mongoose.isValidObjectId(u)||!Array.isArray(cuentas)||cuentas.length>500)throw falla("Cuentas fuera de capacidad verificable",503);await exigirIndices();
  const eventos=await E.find({usuarioId:u}).sort({cuentaId:1,secuencia:1}).limit(5001).maxTimeMS(5000).session(session).lean();if(eventos.length>5000)throw falla("Historial de cuentas supera capacidad de lectura",503);
- const porCuenta=new Map(cuentas.map(c=>[String(c._id),{cuenta:c,eventos:[]}]));for(const e of eventos){const grupo=porCuenta.get(String(e.cuentaId));if(!grupo)throw falla("Conciliación sin cuenta actual; requiere revisión");grupo.eventos.push(e);}for(const g of porCuenta.values())verificar(g.eventos,g.cuenta);return true;
+ const porCuenta=new Map(cuentas.map(c=>[String(c._id),{cuenta:c,eventos:[]}]));for(const e of eventos){const grupo=porCuenta.get(String(e.cuentaId));if(!grupo)throw falla("Conciliación sin cuenta actual; requiere revisión");grupo.eventos.push(e);}for(const g of porCuenta.values())verificar(g.eventos,g.cuenta);await require("./verificacionTraspasosCuentaPersonal.service").verificarEnSesion(u,{session,cuentas});return true;
 }
 module.exports={verificarCuentas,registrarHttp,reconciliar,listar,consultar:(u,key)=>lectura(u,null,key),historial:(u,id,pagina)=>lectura(u,id,null,pagina),exigirIndices,normalizar,validarHttp,foto,versionCuenta,huellaSolicitud,hash,verificar,resumen};

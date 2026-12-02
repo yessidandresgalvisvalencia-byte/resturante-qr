@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r156 — 2 de diciembre de2026 (Colombia)
+## Corte vigente r157 — 2 de diciembre de2026 (Colombia)
+
+Padre913fc651/base652126a verificados;389 abierto,407 issue abierto con4comentarios;Actions padre0ejecuciones. [CONCILIACION_TRASPASOS_PROTEGIDOS_V81.md](CONCILIACION_TRASPASOS_PROTEGIDOS_V81.md) contiene aceptación/reproducción/alcance/límites y siguiente paso.
+
+Conciliación y verificador de cuentas usado por snapshot patrimonial/HOME comprueban recibos r156 y transporte en snapshot propio acotado. Falta/adulteración/duplicación bloquean; nueva ancla debe ser posterior al registro protegido, no al createdAt mutable. Replay consulta sin reponer caja; ancla vieja marcada conciliada no libera Disponible Hoy. Legados no se reescriben ni reciben eventos inventados. Capacidades500recibos/1000eventos/16MiB, sin poda/subtotales. Local18casos nuevos/37dirigidos; módulo1640aprobados/9omisiones;ci:personal349/4;compatibilidad11/11;0fallos/cancelaciones. Mongo autorizado amplía conservación/fecha/carrera;ejecución propia pendiente.
+
+Siguiente: transferencia directa con evidencia durable/idempotente/recuperable compatible con la protección de caja; después reservas/aportes/retiros de metas sin duplicar Disponible Hoy. Cadena local no es custodia externa ni ledger global; meta no reserva fondos. CI exacta/13jobs/Mongo110/Chromium33, #407/custodio/anclas/auditoría independientes, backup/retención/accesos/credenciales/restauración/RPO-RTO operativos, roles/índices/migración/configuración, dispositivos/carga/compatibilidad/informe final siguen pendientes. Sin merge ni Render/main/Empresarial/Blushéa/datos reales/costos. Bloque candidato local validado;aceptación remota pendiente. Tarea activa.
+
+
+## Antecedente r156 — 2 de diciembre de2026 (Colombia)
 
 Padre c8a5bb8e/base652126a verificados;389 abierto,407 issue abierto con4comentarios;Actions padre0ejecuciones. [EVENTOS_TRASPASO_RECIBO_V81.md](EVENTOS_TRASPASO_RECIBO_V81.md) conserva aceptación, evidencia, hash legado idéntico y siguiente paso.
 

@@ -44,7 +44,7 @@ async function probarTransferenciasConversacionalesAutorizadas(){
  // Solo outbox sintético del fixture: ausencia por referencia/payload alterado fallan cerrado.
  for(const cambio of [{eventId:require("node:crypto").randomUUID()},{payload:{...evento.payload,montoMinor:3001}}]){
   await Outbox.collection.updateOne({_id:evento._id,usuarioId:f.usuarioId},{$set:cambio});
-  const alterado=await estado(f);try{await assert.rejects(recibos.consultar(f.usuarioId,solicitud.solicitudId),e=>e.statusCode===409);await assert.rejects(aprobar(f.usuarioId,b._id,null,solicitud),e=>e.statusCode===409);assert.deepEqual(await estado(f),alterado);assert.deepEqual(await Recibo.findById(guardado._id).lean(),guardado);}finally{await Outbox.collection.updateOne({_id:evento._id,usuarioId:f.usuarioId},{$set:{eventId:evento.eventId,payload:evento.payload}});}
+  const alterado=await estado(f);try{await assert.rejects(recibos.consultar(f.usuarioId,solicitud.solicitudId),e=>e.statusCode===409);await assert.rejects(aprobar(f.usuarioId,b._id,null,solicitud),e=>e.statusCode===409);await assert.rejects(require("../../../modules/finanzas-personales/services/patrimonioPersonal.service").snapshot(f.usuarioId),e=>e.statusCode===409);await assert.rejects(reconciliarCuenta(f.usuarioId,{cuentaId:f.origen._id,saldoMinor:7000,fecha:new Date()}),e=>e.statusCode===409);assert.deepEqual(await estado(f),alterado);assert.deepEqual(await Recibo.findById(guardado._id).lean(),guardado);}finally{await Outbox.collection.updateOne({_id:evento._id,usuarioId:f.usuarioId},{$set:{eventId:evento.eventId,payload:evento.payload}});}
  }
  assert.deepEqual(await estado(f),antesReplay);
 
@@ -52,6 +52,10 @@ async function probarTransferenciasConversacionalesAutorizadas(){
  for(const cuentaId of [f.origen._id,f.destino._id]){
   await assert.rejects(reconciliarCuenta(f.usuarioId,{cuentaId,saldoMinor:1,fecha:new Date(+evento.createdAt-1)}),e=>e.statusCode===409);
  }
+ assert.deepEqual(await estado(f),antesReplay);
+ // La fecha protegida no depende de createdAt mutable del transporte sintético.
+ await Outbox.collection.updateOne({_id:evento._id,usuarioId:f.usuarioId},{$set:{createdAt:new Date(Date.now()-7200000)}});
+ try{await assert.rejects(reconciliarCuenta(f.usuarioId,{cuentaId:f.origen._id,saldoMinor:7000,fecha:new Date(mov.fechaRegistro)}),e=>e.statusCode===409);}finally{await Outbox.collection.updateOne({_id:evento._id,usuarioId:f.usuarioId},{$set:{createdAt:evento.createdAt}});}
  assert.deepEqual(await estado(f),antesReplay);
  // Ahorro explícito a una cuenta propia existente, nunca EFECTIVO/AHORRO inferidos.
  await Cuenta.create({usuarioId:f.usuarioId,nombre:"AHORRO",tipo:"AHORROS",saldoMinor:0});
@@ -90,6 +94,15 @@ async function probarTransferenciasConversacionalesAutorizadas(){
  assert.equal(fin.cuentas.reduce((n,c)=>n+BigInt(c.saldoMinor),0n),12000n);
  assert.equal((await Cuenta.findById(carrera.origen._id).lean()).saldoMinor,3000);
  assert.equal(fin.outbox.length,1);
- console.log("FP_TRASPASO_CUENTAS_EXPLICITAS_MONGO",JSON.stringify({direccion:true,cuentasExistentes:true,origenDestinoSinDefault:true,ambiguedadBloqueada:true,ajenoBloqueado:true,rollback:true,replayRecibo:true,consultaPropia:true,concurrencia:true,totalConservado:true,eventoAppendOnly:true,outboxAusenteAlteradoBloquea:true,originalesIntactos:true,datos:"sinteticos"}));
+ // Conciliación posterior legítima verifica la caja sin volver a sumar el traspaso.
+ const posterior=await fixture(),bp=await draft(posterior);await aprobar(posterior.usuarioId,bp._id);
+ await reconciliarCuenta(posterior.usuarioId,{cuentaId:posterior.origen._id,saldoMinor:7000,fecha:new Date()});
+ await reconciliarCuenta(posterior.usuarioId,{cuentaId:posterior.destino._id,saldoMinor:5000,fecha:new Date()});
+ const pat=await require("../../../modules/finanzas-personales/services/patrimonioPersonal.service").snapshot(posterior.usuarioId);assert.equal(pat.saldoVerificado,true);assert.equal(pat.liquidezMinor,12000);assert.equal(await Recibo.countDocuments({usuarioId:posterior.usuarioId}),1);
+ // Cualquier orden de commit conserva 7000/5000: conciliación previa o rechazo al reintentar.
+ const concurrente=await fixture(),bc=await draft(concurrente),corte=new Date(),race=await Promise.allSettled([aprobar(concurrente.usuarioId,bc._id),reconciliarCuenta(concurrente.usuarioId,{cuentaId:concurrente.origen._id,saldoMinor:10000,fecha:corte})]);
+ assert.equal(race[0].status,"fulfilled");if(race[1].status==="rejected")assert.equal(race[1].reason.statusCode,409);
+ assert.equal((await Cuenta.findById(concurrente.origen._id).lean()).saldoMinor,7000);assert.equal((await Cuenta.findById(concurrente.destino._id).lean()).saldoMinor,5000);assert.equal(await Recibo.countDocuments({usuarioId:concurrente.usuarioId}),1);assert.equal(await Outbox.countDocuments({usuarioId:concurrente.usuarioId,aggregateType:"TRANSFERENCIA_PROPIA"}),1);
+ console.log("FP_TRASPASO_CUENTAS_EXPLICITAS_MONGO",JSON.stringify({direccion:true,cuentasExistentes:true,origenDestinoSinDefault:true,ambiguedadBloqueada:true,ajenoBloqueado:true,rollback:true,replayRecibo:true,consultaPropia:true,concurrencia:true,totalConservado:true,eventoAppendOnly:true,outboxAusenteAlteradoBloquea:true,originalesIntactos:true,anclaProtegida:true,homeBloqueaTransporteAlterado:true,conciliacionPosteriorSinDuplicar:true,carreraConciliacion:true,datos:"sinteticos"}));
 }
 module.exports={probarTransferenciasConversacionalesAutorizadas};
