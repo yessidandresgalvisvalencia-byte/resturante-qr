@@ -3001,6 +3001,16 @@ function fechaLocalInputGRUK(fecha = new Date()) {
     .slice(0, 16);
 }
 
+function graficoTesoreriaGRUK(titulo, filas) {
+  const datos = filas.map(([nombre, valor]) => ({
+    nombre, valor: valor == null || valor === "" || !Number.isFinite(Number(valor)) ? null : Number(valor)
+  }));
+  const max = Math.max(1, ...datos.map(d => Math.abs(d.valor ?? 0)));
+  return `<section class="gruk-treasury-chart"><h4>${escaparTesoreriaGRUK(titulo)}</h4>
+    ${datos.length ? datos.map(d => `<div class="gruk-chart-row"><span>${escaparTesoreriaGRUK(d.nombre)}</span><strong>${d.valor === null ? "No disponible" : formatoCOPFinanzas(d.valor)}</strong><div class="gruk-chart-track" aria-hidden="true"><span class="${d.valor < 0 ? "gruk-chart-negative" : ""}" style="width:${Math.abs(d.valor ?? 0)/max*100}%"></span></div></div>`).join("") : "<p>Sin datos registrados.</p>"}
+  </section>`;
+}
+
 function renderizarTesoreriaGRUK(resumen, proyeccion = null) {
   const contenedor =
     document.getElementById(
@@ -3074,48 +3084,39 @@ function renderizarTesoreriaGRUK(resumen, proyeccion = null) {
         }).join("")
       : "<li>No hay cuentas configuradas.</li>";
 
+  contenedor.classList.add('gruk-exec-dashboard');
   contenedor.innerHTML = `
-    <p>
-      <strong>Confiabilidad:</strong>
-      ${escaparTesoreriaGRUK(estado)}
-    </p>
+    <div class="gruk-exec-metric"><span>Confiabilidad</span><div>${escaparTesoreriaGRUK(estado)}</div></div>
 
-    <p>
-      <strong>Saldo disponible configurado:</strong>
-      ${saldoTexto}
-    </p>
+    <div class="gruk-exec-metric"><span>Saldo disponible configurado</span><div>${saldoTexto}</div></div>
 
-    <p>
-      <strong>Movimientos sin asignar:</strong>
-      entradas
+    <div class="gruk-exec-metric"><span>Movimientos sin asignar</span><div>entradas
       ${formatoCOPFinanzas(
         noAsignados.entradas?.monto || 0
       )}
       · salidas
       ${formatoCOPFinanzas(
         noAsignados.salidas?.monto || 0
-      )}
-    </p>
+      )}</div></div>
 
     ${resumen?.advertencia
-      ? `<p><strong>Advertencia:</strong> ${escaparTesoreriaGRUK(
+      ? `<div class="gruk-exec-metric"><span>Advertencia</span><div>${escaparTesoreriaGRUK(
           resumen.advertencia
-        )}</p>`
+        )}</div></div>`
       : ""}
 
+    ${graficoTesoreriaGRUK('Distribución por cuenta', cuentas.map(c => [c.nombre || 'Cuenta', c.saldo?.saldoDisponible]))}
     <ul>${cuentasHtml}</ul>
 
     ${proyeccion
       ? `
         <hr>
-        <h4>Proyección de caja</h4>
+        <h4 class="gruk-exec-section">Proyección de caja</h4>
+        ${graficoTesoreriaGRUK("Compromisos y cobros registrados", [["Obligaciones vencidas", proyeccion.obligaciones?.vencidas?.monto], ["Obligaciones hasta 7 días", proyeccion.obligaciones?.proximos7d?.monto], ["Cobros esperados hasta 7 días", proyeccion.cobrosEsperados?.proximos7d?.monto]])}
 
-        <p>
-          <strong>Confiabilidad:</strong>
-          ${escaparTesoreriaGRUK(
+        <div class="gruk-exec-metric"><span>Confiabilidad</span><div>${escaparTesoreriaGRUK(
             proyeccion.confiabilidad || "SIN_DATOS"
-          )}
-        </p>
+          )}</div></div>
 
         <p>
           <strong>Obligaciones vencidas:</strong>
@@ -3129,40 +3130,27 @@ function renderizarTesoreriaGRUK(resumen, proyeccion = null) {
           )}
         </p>
 
-        <p>
-          <strong>Cobros esperados hasta 7 días:</strong>
-          ${formatoCOPFinanzas(
+        <div class="gruk-exec-metric"><span>Cobros esperados hasta 7 días</span><div>${formatoCOPFinanzas(
             proyeccion.cobrosEsperados?.proximos7d?.monto || 0
-          )}
-        </p>
+          )}</div></div>
 
-        <p>
-          <strong>Escenario 7 días:</strong>
-          ${escaparTesoreriaGRUK(
+        <div class="gruk-exec-metric"><span>Escenario 7 días</span><div>${escaparTesoreriaGRUK(
             proyeccion.escenario7d?.estado || "SIN_DATOS"
-          )}
-        </p>
+          )}</div></div>
 
-        <p>
-          <strong>Saldo después de obligaciones con caja actual:</strong>
-          ${proyeccion.escenario7d
+        <div class="gruk-exec-metric"><span>Saldo después de obligaciones con caja actual</span><div>${proyeccion.escenario7d
             ?.saldoDespuesDeObligacionesConCajaActual === null
             ? "No verificable"
             : formatoCOPFinanzas(
                 proyeccion.escenario7d
                   ?.saldoDespuesDeObligacionesConCajaActual || 0
-              )}
-        </p>
+              )}</div></div>
 
-        <p>
-          <strong>Días de cobertura sobre salidas históricas 30d:</strong>
-          ${proyeccion.historico30d
-            ?.diasCoberturaSalidasHistoricas ?? "No calculable"}
-        </p>
+        <div class="gruk-exec-metric"><span>Días de cobertura sobre salidas históricas 30d</span><div>${proyeccion.historico30d
+            ?.diasCoberturaSalidasHistoricas ?? "No calculable"}</div></div>
 
         ${proyeccion.proximoVencimiento
-          ? `<p><strong>Próximo vencimiento:</strong>
-              ${escaparTesoreriaGRUK(
+          ? `<div class="gruk-exec-metric"><span>Próximo vencimiento</span><div>${escaparTesoreriaGRUK(
                 proyeccion.proximoVencimiento.descripcion
               )}
               ·
@@ -3174,8 +3162,7 @@ function renderizarTesoreriaGRUK(resumen, proyeccion = null) {
                 new Date(
                   proyeccion.proximoVencimiento.fechaVencimiento
                 ).toLocaleDateString("es-CO")
-              )}
-            </p>`
+              )}</div></div>`
           : ""}
 
         ${Array.isArray(proyeccion.advertencias)
@@ -3222,17 +3209,15 @@ function renderizarObligacionesTesoreriaGRUK(
   const saldoDespues =
     obligaciones.saldoDespues7Dias;
 
+  contenedor.classList.add('gruk-exec-dashboard');
   contenedor.innerHTML = `
     <hr>
-    <h4>Obligaciones registradas</h4>
+    <h4 class="gruk-exec-section">Obligaciones registradas</h4>
 
-    <p>
-      <strong>Cobertura 7 días:</strong>
-      ${escaparTesoreriaGRUK(
+    <div class="gruk-exec-metric"><span>Cobertura 7 días</span><div>${escaparTesoreriaGRUK(
         obligaciones.cobertura7Dias ||
         "NO_CALCULABLE"
-      )}
-    </p>
+      )}</div></div>
 
     <p>
       <strong>Vencidas:</strong>
@@ -3251,12 +3236,9 @@ function renderizarObligacionesTesoreriaGRUK(
       )}
     </p>
 
-    <p>
-      <strong>Total exigible cuantificado hasta 7 días:</strong>
-      ${formatoCOPFinanzas(
+    <div class="gruk-exec-metric"><span>Total exigible cuantificado hasta 7 días</span><div>${formatoCOPFinanzas(
         obligaciones.montoExigible7Dias || 0
-      )}
-    </p>
+      )}</div></div>
 
     <p>
       <strong>Obligaciones sin fecha:</strong>
@@ -3270,15 +3252,12 @@ function renderizarObligacionesTesoreriaGRUK(
       )}
     </p>
 
-    <p>
-      <strong>Saldo después de obligaciones registradas 7d:</strong>
-      ${saldoDespues === null ||
+    <div class="gruk-exec-metric"><span>Saldo después de obligaciones registradas 7d</span><div>${saldoDespues === null ||
         saldoDespues === undefined
         ? "No calculable con confianza"
         : formatoCOPFinanzas(
             saldoDespues
-          )}
-    </p>
+          )}</div></div>
 
     <p><small>
       ${escaparTesoreriaGRUK(

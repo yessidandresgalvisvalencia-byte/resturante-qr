@@ -135,3 +135,29 @@
 .gruk-workspace .gruk-shortcuts{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
 @media(max-width:1250px){.gruk-workspace .gruk-command-layout{grid-template-columns:minmax(0,1fr)}.gruk-workspace .gruk-command-layout aside{display:block}}
 @media(max-width:480px){.gruk-workspace .gruk-financial-grid{grid-template-columns:1fr}.gruk-workspace .gruk-kpis{grid-template-columns:1fr}}
+
+/* Executive treasury layout: preserve existing theme and data. */
+.gruk-workspace .gruk-exec-dashboard,.gruk-workspace .gruk-exec-dashboard>div:not(.gruk-exec-metric){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;align-items:start}
+.gruk-workspace .gruk-exec-dashboard>div:not(.gruk-exec-metric),.gruk-workspace .gruk-exec-dashboard h2,.gruk-workspace .gruk-exec-dashboard h3,.gruk-workspace .gruk-exec-dashboard h4,.gruk-workspace .gruk-exec-dashboard ul,.gruk-workspace .gruk-exec-dashboard hr,.gruk-workspace .gruk-exec-dashboard p{grid-column:1/-1;min-width:0}
+.gruk-workspace .gruk-exec-dashboard .gruk-exec-metric{padding:18px;border:1px solid var(--g-line);border-radius:12px;background:#0b1922;min-width:0;overflow-wrap:anywhere}
+.gruk-workspace .gruk-exec-metric>span{display:block;color:#b8ccd8;font-size:13px;font-weight:500;line-height:1.5;margin-bottom:10px}
+.gruk-workspace .gruk-exec-metric>div{font-size:clamp(16px,2vw,23px);font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums;color:#f0f6fa}
+.gruk-workspace .gruk-exec-dashboard .gruk-exec-section{margin:12px 0 0;padding:16px 0 8px;border-bottom:1px solid var(--g-line);font-size:18px}
+.gruk-workspace .gruk-exec-dashboard p{line-height:1.7;font-weight:400;overflow-wrap:anywhere;margin:0}
+.gruk-workspace .gruk-exec-dashboard ul{padding:12px 24px;border:1px solid var(--g-line);border-radius:10px;line-height:1.8}
+@media(max-width:540px){.gruk-workspace .gruk-exec-dashboard,.gruk-workspace .gruk-exec-dashboard>div:not(.gruk-exec-metric){grid-template-columns:1fr;gap:12px}}
+
+.gruk-workspace .gruk-treasury-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;align-items:start}
+.gruk-workspace .gruk-treasury-form>h3,.gruk-workspace .gruk-treasury-form>p,.gruk-workspace .gruk-treasury-form>div,.gruk-workspace .gruk-treasury-form>button,.gruk-workspace .gruk-treasury-form>hr{grid-column:1/-1}
+.gruk-workspace .gruk-treasury-form>label{align-self:center;margin:0}
+.gruk-workspace .gruk-treasury-form>input,.gruk-workspace .gruk-treasury-form>select{width:100%;min-width:0;margin:0}
+@media(max-width:650px){.gruk-workspace .gruk-treasury-form{grid-template-columns:1fr}}
+
+.gruk-workspace .gruk-treasury-chart{grid-column:1/-1;min-width:0;padding:20px;border:1px solid var(--g-line);border-radius:12px;background:#0b1922}
+.gruk-workspace .gruk-treasury-chart h4{margin:0 0 18px;font-size:16px}
+.gruk-workspace .gruk-chart-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;margin:14px 0;align-items:center}
+.gruk-workspace .gruk-chart-row>span{overflow-wrap:anywhere;color:#b8ccd8}
+.gruk-workspace .gruk-chart-row>strong{font-variant-numeric:tabular-nums;color:#f0f6fa}
+.gruk-workspace .gruk-chart-track{grid-column:1/-1;height:8px;background:#233845;border-radius:6px;overflow:hidden}
+.gruk-workspace .gruk-chart-track>span{display:block;height:100%;background:#2dd4bf;border-radius:6px}
+.gruk-workspace .gruk-chart-track>.gruk-chart-negative{background:#f87171}
