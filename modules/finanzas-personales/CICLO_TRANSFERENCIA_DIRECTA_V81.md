@@ -71,3 +71,7 @@ Siguen bloqueos #407/custodio/anclas/auditoría independientes reales; backup du
 3. Metas: reservas/aportes/retiros sin duplicar Disponible Hoy; archivo/paginación verificable de cadenas sin perder fuentes. Obtener evidencia operativa/independiente real antes de cierre de #407, merge y despliegue final.
 
 Un bloque de API candidato no cierra la aceptación global. Tarea activa con trabajo independiente; SHA, árbol, lease y CI remota se consignan en checkpoint descendiente.
+
+## Checkpoint publicado r161
+
+Código `eab53619f1d29921f3009291a2c73d873094e8f4`; árbol local/remoto idéntico `92290bd9163c5c7c8f09b16ca6322f223bf790c2`; padre `9e3993bc27ae031f050d656051127609a4a25f4a`. Publicación fast-forward con expected_sha exacto/force=false; lectura posterior confirma HEAD/base652126a/PR389 abierto y sin integrar. Actions REST exacta sin filtro devuelve total_count0: **CI propia pendiente**, sin causa atribuida. Este checkpoint documental descendiente requiere CI propia también. No se atribuyen ejecuciones Mongo/Chromium nuevas, interfaz terminada, backup independiente o recuperación operacional. Siguiente: interfaz de ciclo con diario persistido antes de POST y consulta del recibo propio del UUID ante respuesta perdida, según plan anterior. #407/criterios independientes y operativos siguen abiertos. Sin merge ni Render; tarea activa.
