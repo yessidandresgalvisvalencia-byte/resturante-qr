@@ -1,4 +1,4 @@
-<section class="gruk-finance-reference"><header class="gruk-module-heading"><h1>Finanzas</h1><p>Control del dinero, obligaciones y proyecciones del negocio.</p></header><div class="card">
+<section class="gruk-finance-reference"><header class="gruk-module-heading"><h1>Finanzas</h1><p>Control del dinero, obligaciones y proyecciones del negocio.</p></header><nav class="gruk-finance-tabs" aria-label="Secciones financieras"><button type="button" data-finance-tab="resumen" aria-pressed="true">Resumen y cobros</button><button type="button" data-finance-tab="obligaciones" aria-pressed="false">Obligaciones</button><button type="button" data-finance-tab="movimientos" aria-pressed="false">Movimientos</button><button type="button" data-finance-tab="proyecciones" aria-pressed="false">Proyecciones y cierres</button><button type="button" data-finance-tab="configuracion" aria-pressed="false">Configuración</button></nav><div class="card" data-finance-group="resumen">
 <h3>Tesorería: qué hacer con el dinero del negocio</h3>
 <p><strong>En palabras simples:</strong> Tesorería es el control del dinero real que tienes, dónde está, qué debes pagar y cuánto puedes usar sin poner en riesgo el negocio.</p>
 <h4>Empieza por aquí</h4>
@@ -11,7 +11,7 @@
 <p><strong>Objetivo:</strong> que no confundas “hay plata en la cuenta” con “esa plata está libre para gastar”.</p>
 </div>
 
-<div class="card">
+<div class="card" data-finance-group="resumen">
 
 <h3>Paso 1 · Tu dinero real</h3>
 
@@ -28,7 +28,7 @@ Configura las cuentas reales donde vive el dinero. GRUK separa saldo disponible 
 </div>
 
 </div>
-<div class="card gruk-treasury-form">
+<div class="card gruk-treasury-form" data-finance-group="proyecciones">
 <h3>Paso 4 · ¿Cuánto puede retirar el dueño?</h3>
 
 <p>
@@ -93,7 +93,7 @@ GRUK calcula la utilidad del dueño solo sobre un cierre mensual confiable y la 
 </div>
 
 </div>
-<div class="card gruk-treasury-form">
+<div class="card gruk-treasury-form" data-finance-group="obligaciones">
 <h3>Paso 3 · Si el dinero no alcanza para todo, ¿qué pago primero?</h3>
 
 <p>
@@ -151,7 +151,7 @@ El orden visible define la precedencia. La política solo se aplica dentro de la
 <div id="estadoPoliticaPagosGRUK"></div>
 
 </div>
-<div class="card gruk-treasury-form">
+<div class="card gruk-treasury-form" data-finance-group="obligaciones">
 <h3>Excepción temporal: cambiar una prioridad por una razón concreta</h3>
 
 <p>
@@ -167,7 +167,7 @@ Solo el DUEÑO puede crear una excepción. Requiere motivo y fecha de expiració
 </div>
 
 </div>
-<div class="card gruk-treasury-form">
+<div class="card gruk-treasury-form" data-finance-group="obligaciones">
 <h3>Paso 2 · Registra pagos que se repiten</h3>
 
 <label>Nombre</label>
@@ -246,7 +246,7 @@ La obligación recurrente afecta la proyección, no la caja. Solo un pago real c
 <div id="estadoObligacionRecurrenteGRUK"></div>
 
 </div>
-<div class="card gruk-treasury-form">
+<div class="card gruk-treasury-form" data-finance-group="movimientos">
 <h3>Paso 1A · Agrega dónde está tu dinero</h3>
 
 <label>Nombre de la cuenta</label>
@@ -311,7 +311,7 @@ Selecciona solo métodos que tengan un destino inequívoco. Si dos cuentas compa
 <div id="estadoCuentaTesoreriaGRUK"></div>
 
 </div>
-<div class="card gruk-treasury-form">
+<div class="card gruk-treasury-form" data-finance-group="movimientos">
 <h3>Mover dinero entre tus propias cuentas</h3>
 
 <label>Cuenta origen</label>
@@ -343,7 +343,7 @@ Selecciona solo métodos que tengan un destino inequívoco. Si dos cuentas compa
 
 </div>
 
-<div class="card">
+<div class="card" data-finance-group="movimientos">
 
 <h3>Control de Gasto</h3>
 
@@ -447,7 +447,7 @@ Analizar gasto
 
 </div>
 
-<div class="card">
+<div class="card" data-finance-group="configuracion">
 
 <h3>Configuración Financiera GRUK</h3>
 
@@ -490,7 +490,7 @@ Guardar configuración
 
 </div>
 
-<div class="card">
+<div class="card" data-finance-group="configuracion">
 
 <h3>Inteligencia de precios</h3>
 
@@ -525,7 +525,7 @@ Analizar precio
 
 </div>
 
-<div class="card">
+<div class="card" data-finance-group="configuracion">
 
 <h3>Inteligencia Comercial GRUK</h3>
 
@@ -561,7 +561,7 @@ Guardar Inteligencia Comercial
 
 </div>
 
-<div class="card">
+<div class="card" data-finance-group="proyecciones">
 
 <h3>Presupuesto Inteligente GRUK</h3>
 
@@ -577,7 +577,7 @@ Guardar presupuesto
 
 </div>
 
-<div class="card">
+<div class="card" data-finance-group="proyecciones">
 
 <h3>Simulador Financiero GRUK</h3>
 
@@ -602,7 +602,7 @@ Simular escenario
 
 </div>
 
-<div class="card">
+<div class="card" data-finance-group="proyecciones">
 
 <h3>Presupuesto mensual GRUK</h3>
 
@@ -617,7 +617,7 @@ Simular escenario
 
 </div>
 
-<div class="card">
+<div class="card" data-finance-group="proyecciones">
 
 <h3>Cierre mensual GRUK</h3>
 
