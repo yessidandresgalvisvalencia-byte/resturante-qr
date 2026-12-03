@@ -1869,6 +1869,7 @@ No reduzca personal ni capacidad logística. El problema no es exceso operativo:
   const restaurantId = claveFinanzasGRUK();
   const fechaGasto = new Date().toISOString();
 
+  let registrado = false;
   try {
     const empresaId = await getEmpresaIdFinanzas();
 
@@ -1906,6 +1907,7 @@ No reduzca personal ni capacidad logística. El problema no es exceso operativo:
         data.error || "No se pudo registrar el gasto"
       );
     }
+    registrado = true;
     document.getElementById("resultadoControlGasto").innerHTML = `
       <div class="card">
         <h3>${metodo}</h3>
@@ -1963,7 +1965,7 @@ No reduzca personal ni capacidad logística. El problema no es exceso operativo:
     );
   } catch (error) {
     console.error("GRUK: error registrando gasto:", error);
-    alert("No se pudo guardar el gasto. No fue registrado.");
+    alert(registrado ? "El gasto fue registrado en el servidor, pero no se pudo actualizar la vista o la copia local. No lo registres nuevamente." : "No se pudo confirmar el registro del gasto. Verifica el historial antes de reintentar.");
   }
 }
 window.calcularFinanzasGRUK = calcularFinanzasGRUK;
