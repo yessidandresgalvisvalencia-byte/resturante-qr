@@ -31,6 +31,7 @@ function createSocketAuthMiddleware({
         usuarioId: String(payload.sub),
         empresaId: String(payload.empresaId),
         sedeId: payload.sedeId ? String(payload.sedeId) : null,
+        restaurantId: payload.restaurantId ? String(payload.restaurantId) : null,
         rol: String(payload.rol),
         identityType: payload.identityType ? String(payload.identityType) : null,
         tokenVersion: payload.tokenVersion === undefined ? 0 : Number(payload.tokenVersion)
