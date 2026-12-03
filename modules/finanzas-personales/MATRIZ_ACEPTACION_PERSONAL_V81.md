@@ -1,6 +1,17 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r163 — 2 de diciembre de2026 (Colombia)
+## Corte vigente r164 — 2 de diciembre de 2026 (Colombia)
+
+Padre9373f76b/base652126a verificados;389 abierto,407 issue abierto con cuatro comentarios; Actions padre sin ejecuciones. [COPIA_TRANSFERENCIAS_PERSONAL_V81.md](COPIA_TRANSFERENCIAS_PERSONAL_V81.md) contiene criterios, contrato, pruebas, límites y plan recuperable.
+
+Un bloque candidato de conservación/recuperación: copia cifrada AES-GCM real de control, decisiones y recibos literales del ciclo de transferencias; importar solo en otra pestaña vacía o misma instalación incompleta, sin sobrescribir/combinar. Marca INCIERTA antes de fuentes, readback y reintento parcial; todo importado exige GET propio antes de asesoría. 404 no resuelve; cierre explícito importado exige GET tras POST. Recibo antes de resolver control/marca; perder última escritura mantiene bloqueo y permite otro GET. Reimportar misma copia no reabre; sesión/huella/original/capacidad/dueño estrictos. Otros pendientes exigen su propio diario sin filtrado silencioso. No aplicaciones financieras por importar. Sin cambios Mongo ni backupV35/48/política29; bundle20261202-copia-transferencias-v81.
+
+15 pruebas nuevas aprobadas con WebCrypto real, servicios con DB y DOM simulados, fallos en seis prefijos de instalación, recarga/cancelación/alteración y GET de recuperación. Suite final módulo1739aprobados/9omisiones, ci:personal349/4, cache9/9;0fallos/cancelaciones. No acredita navegador real, Mongo operativo ni backup independiente/RPO-RTO.
+
+Siguiente: archivo explícito de recibos/decisiones terminales conservando páginas literales y solicitudes pendientes, consulta/importación compatible, sin purga; pruebas reales de UI/Mongo y CI exacta. Después metas/archivo financiero. CI3workflows/13jobs/Mongo110/Chromium33, #407/custodio/anclas/auditoría reales, backups/retención/accesos/credenciales/restauración/RPO-RTO, roles/índices/validadores/migración/configuración, seguridad/carga/compatibilidad/informe final siguen pendientes. Sin merge/Render/main/Empresarial/Blushéa/datos reales/costos. Tarea activa.
+
+
+## Antecedente r163 — 2 de diciembre de2026 (Colombia)
 
 Padree2fd931a/base652126a verificados;389 abierto,407 issue abierto con cuatro comentarios;Actions padre sin ejecuciones. [CIERRE_SOLICITUD_TRANSFERENCIA_V81.md](CIERRE_SOLICITUD_TRANSFERENCIA_V81.md) conserva aceptación/contrato/pruebas/límites y siguiente paso.
 
