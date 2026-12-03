@@ -29,13 +29,13 @@ function alertarVencimientoProximo({compromisos,fechaIngreso,ahora=new Date()}){
  if(!Array.isArray(compromisos)||!(ahora instanceof Date)||!Number.isFinite(ahora.getTime()))return null;
  const ingreso=fechaVerificable(fechaIngreso);
  if(!ingreso)return null;
- const hoy=diaCivilBogota(ahora),limite=diaCivilBogota(ingreso);
+ const hoy=diaCivilBogota(ahora);
  const proximos=compromisos.filter(c=>{
   if(!c||!Number.isSafeInteger(c.montoMinor)||c.montoMinor<=0||typeof c.concepto!=="string")return false;
   const fecha=fechaVerificable(c.fecha);
   if(!fecha)return false;
   const dia=diaCivilBogota(fecha);
-  return dia>=hoy&&dia<limite&&dia-hoy<=7*86400000;
+  return +fecha>=+ahora&&+fecha<+ingreso&&dia-hoy<=7*86400000;
  }).map(c=>({...c,diasRestantes:Math.round((diaCivilBogota(fechaVerificable(c.fecha))-hoy)/86400000)}))
  .sort((a,b)=>a.diasRestantes-b.diasRestantes||a.concepto.localeCompare(b.concepto));
  const primero=proximos[0];

@@ -3,6 +3,9 @@ const assert=require("node:assert/strict"),mongoose=require("mongoose");
 const Cuenta=require("../../../modules/finanzas-personales/models/cuentaFinanciera.model");
 const Calendario=require("../../../modules/finanzas-personales/models/calendarioFinanciero.model");
 const Tx=require("../../../modules/finanzas-personales/models/TransaccionPersonal");
+const Prestamo=require("../../../modules/finanzas-personales/models/prestamoPersonal.model");
+const Home=require("../../../modules/finanzas-personales/services/homePersonal.service");
+const D=require("../../../modules/finanzas-personales/services/disponibleConversacionalPersonal.service");
 const Outbox=require("../../../modules/finanzas-personales/models/outboxPersonal.model");
 const {reconciliarCuenta}=require("../../../modules/finanzas-personales/services/patrimonioPersonal.service");
 const {evaluar}=require("../../../modules/finanzas-personales/services/gastoInteligentePersonal.service");
@@ -16,7 +19,7 @@ async function probarComprasAutorizadas(db){
  const ingreso=await Calendario.create({usuarioId,tipo:"INGRESO",concepto:"Ingreso de ensayo",montoMinor:2000000,diaMes});
  const estado=async()=>({
   cuentas:await Cuenta.find({usuarioId}).lean(),calendario:await Calendario.find({usuarioId}).lean(),
-  tx:await Tx.find({usuarioId}).lean(),outbox:await Outbox.find({usuarioId}).lean()
+  tx:await Tx.find({usuarioId}).lean(),outbox:await Outbox.find({usuarioId}).lean(),prestamos:await Prestamo.find({usuarioId}).lean()
  });
  const antes=await estado();
  const compra=await evaluar(usuarioId,{montoMinor:100000},{ahora});
@@ -32,6 +35,13 @@ async function probarComprasAutorizadas(db){
  assert.equal((await evaluar(usuarioId,{montoMinor:1000000,obligatorio:true},{ahora})).estado,"REQUIERE_PLAN");
  assert.equal((await evaluar(otro,{montoMinor:1},{ahora})).estado,"FALTAN_DATOS");
  assert.deepEqual(await estado(),antes);
+ // Fuente sintética adicional del mismo dueño: el compromiso ya está descontado.
+ await Prestamo.create({usuarioId,direccion:"POR_PAGAR",contraparte:"Ensayo",concepto:"Compromiso de ensayo",principalMinor:100000,saldoMinor:100000,cuotaMinor:100000,periodicidad:"UNICA",fechaInicio:new Date(+ahora-86400000),fechaVencimiento:new Date(+ahora+86400000)});
+ const protegida=await estado(),panel=await Home.obtener(usuarioId,new Date(+ahora));assert.equal(D.validar(panel,ahora).autorizado,true);assert.equal(panel.asesor.gastosFijosAntesProximoIngresoMinor,100000);assert.equal(panel.asesor.compromisosAntesProximoIngreso.length,1);
+ const conCompromiso=await evaluar(usuarioId,{montoMinor:100000},{ahora});assert.equal(conCompromiso.estado,"CABE");assert.equal(conCompromiso.restanteMinor,700000);assert.equal(conCompromiso.alerta.montoMinor,100000);assert.deepEqual(await estado(),protegida);
+ // Alterar exclusivamente el DTO leído, no los originales ni el total registrado.
+ const obtener=Home.obtener;try{for(const detalle of [[],[{...panel.asesor.compromisosAntesProximoIngreso[0],montoMinor:100001}],[{...panel.asesor.compromisosAntesProximoIngreso[0],fecha:panel.asesor.proximoIngreso.fecha}]]){Home.obtener=async()=>({...panel,asesor:{...panel.asesor,compromisosAntesProximoIngreso:detalle}});const r=await evaluar(usuarioId,{montoMinor:1},{ahora});assert.equal(r.estado,"FALTAN_DATOS");assert.deepEqual(Object.keys(r).sort(),["estado","mensaje"]);}}finally{Home.obtener=obtener;}assert.deepEqual(await estado(),protegida);
+ console.log("FP_COMPRA_DETALLE_COHERENTE: fuente Mongo propia, reserva descontada una vez y DTO incompleto/discordante/fuera de período bloqueado sin escrituras");
  // Calendario mutable de ensayo: un ingreso sin importe no habilita una compra.
  // Corrupción/cambio administrativo exclusivamente en el fixture aislado.
  await db.collection(Calendario.collection.collectionName).updateOne({_id:ingreso._id,usuarioId},{$set:{montoMinor:0}});

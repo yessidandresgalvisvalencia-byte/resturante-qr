@@ -65,7 +65,7 @@ function asesorVerificado(){return{
  aptoParaDisponibleHoy:true,saldoRealConocido:true,saldoConfiabilidad:"VERIFICADO",
  saldoRequiereReconciliacion:false,disponibleHoyMinor:250000,
  proximoIngresoConocido:true,proximoIngreso:{fecha:"2026-10-22",montoMinor:1000000},
- compromisosAntesProximoIngreso:[]
+ compromisosAntesProximoIngreso:[{concepto:"Compromiso de ensayo",montoMinor:20000,fecha:new Date(+ahora)}]
 };}
 async function conHome(obtener,prueba){
  const home=require(homePath),previo=home.obtener;

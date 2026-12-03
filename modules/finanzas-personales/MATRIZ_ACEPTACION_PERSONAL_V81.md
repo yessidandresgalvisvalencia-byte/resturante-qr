@@ -1,6 +1,17 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r170 — 3 de diciembre de 2026 (Colombia)
+## Corte vigente r171 — 3 de diciembre de 2026 (Colombia)
+
+Padrea8f784bb/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin ejecuciones. [DETALLE_COMPROMISOS_COMPRA_V81.md](DETALLE_COMPROMISOS_COMPRA_V81.md) conserva criterios, hallazgo, evidencia, compatibilidad y plan.
+
+Un bloque de coherencia C2: detalle explícito de compromisos con importes enteros positivos/concepto, fechas en[corte,ingreso), suma BigInt exacta al total y máximo15000 filas. Vacío solo acredita cero; ausencia, huecos, exceso/desbordamiento o discordancia bloquean Disponible Hoy/compra/obligaciones/orientación/master sin cupo alternativo. Alerta de compra usa instantes para incluir vencimiento anterior al ingreso en su mismo día; ventana/días siguen calendario Bogotá. No descuenta compromisos otra vez ni implementa reserva financiera nueva.
+
+12nuevas/64dirigidas aprobadas; módulo1820aprobadas/9omisiones;ci:personal349/4;0fallos/cancelaciones. Helper Mongo prepara FP_COMPRA_DETALLE_COHERENTE sin acreditar ejecución real. Fixtures declaran ahora su detalle sintético; contratos/hashes/modelos/política29/backupV35-48 intactos. Coherencia no acredita catálogo completo ni custodia independiente.
+
+Siguiente: CI/Mongo/compatibilidad de DTO; reservas/aportes/liberaciones financieras coordinadas con todos los escritores de caja. #407/custodio/anclas/auditoría, backups/retención/accesos/credenciales/restore aislado/RPO-RTO, roles/índices/validadores/migración/configuración, UI/dispositivos, seguridad/carga/compatibilidad/informe final pendientes. Tarea activa sin merge/Render/main/Empresarial/Blushéa/datos reales/costos.
+
+
+## Antecedente r170 — 3 de diciembre de 2026 (Colombia)
 
 Padre6d76ca66/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin ejecuciones. [SOLICITUD_CAJA_INMUTABLE_V81.md](SOLICITUD_CAJA_INMUTABLE_V81.md) conserva criterios, hallazgo, compatibilidad, evidencia y plan.
 

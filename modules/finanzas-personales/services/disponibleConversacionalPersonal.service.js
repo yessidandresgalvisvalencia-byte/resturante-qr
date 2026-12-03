@@ -1,6 +1,7 @@
 "use strict";
 const mongoose=require("mongoose"),home=require("./homePersonal.service"),{fechaVerificable,diaCivilBogota}=require("./fechaPersonal.service");
 const exacto=v=>Number.isSafeInteger(v)&&v>=0,money=n=>new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0}).format(n);
+const {verificarDetalleCompromisos}=require("./detalleCompromisosVerificablePersonal.service");
 const fallar=(codigo,mensaje,accion)=>({autorizado:false,codigo,mensaje,accion});
 function validar(h,ahora){
  const a=h?.asesor;
@@ -10,6 +11,7 @@ function validar(h,ahora){
  if(["obligacionesSinFecha","gastosRecurrentesHoySinConciliar","vencimientosAtrasados","cuotasSinDefinir"].some(k=>!Array.isArray(a[k])||a[k].length!==0))return fallar("OBLIGACIONES_PENDIENTES","Hay obligaciones o gastos previstos sin conciliar; no calculo otro cupo para reemplazarlos.","Confirma las obligaciones y gastos pendientes.");
  const ingreso=fechaVerificable(a.proximoIngreso?.fecha);
  if(a.proximoIngresoConocido!==true||!exacto(a.proximoIngreso?.montoMinor)||a.proximoIngreso.montoMinor===0||!ingreso||diaCivilBogota(ingreso)<=diaCivilBogota(ahora))return fallar("INGRESO_NO_VERIFICABLE","Falta una fecha futura válida y un importe exacto del próximo ingreso previsto.","Registra fecha e importe del próximo ingreso previsto.");
+ if(!verificarDetalleCompromisos({compromisos:a.compromisosAntesProximoIngreso,totalMinor:a.gastosFijosAntesProximoIngresoMinor,desde:ahora,hasta:ingreso}))return fallar("COMPROMISOS_NO_VERIFICABLES","El detalle de compromisos no coincide con el total o el período de esta consulta.","Revisa las fechas e importes de los compromisos antes de gastar.");
  const corte=fechaVerificable(h.corte),saldo=h.verdadFinanciera?.saldo,decision=h.verdadFinanciera?.disponibleHoy,saldoCorte=fechaVerificable(saldo?.corte),decisionCorte=fechaVerificable(decision?.corte);
  if(h.moneda!=="COP"||!corte||+corte!==+ahora||!saldo||saldo.tipo!=="HECHO"||saldo.confianza!=="VERIFICADO"||saldo.requiereReconciliacion!==false||saldo.fuente!==a.fuenteSaldo||typeof saldo.fuente!=="string"||!saldo.fuente.trim()||!decision||decision.tipo!=="DECISION"||decision.confianza!=="ALTA"||decision.fuente!=="REGLA_DISPONIBLE_HOY"||decision.requiereReconciliacion!==false||!saldoCorte||!decisionCorte||+saldoCorte!==+corte||+decisionCorte!==+corte)return fallar("EVIDENCIA_NO_VERIFICABLE","La evidencia financiera no corresponde a esta consulta verificada.","Actualiza la consulta y revisa la conciliación.");
  try{
