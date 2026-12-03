@@ -6,9 +6,9 @@ const permiso=(collection,actions,db=base)=>({resource:{db,collection},actions})
 const estado=privilegios=>({ok:1,authInfo:{authenticatedUsers:[{user:"identidad_privada",db:"admin"}],authenticatedUserRoles:[{role:"rol_privado",db:"admin"}],authenticatedUserPrivileges:privilegios}});
 const minimos=()=>COLECCIONES.map(c=>permiso(c,["find","insert","listIndexes"]));
 test("cubre veintiocho colecciones de fuentes, compensaciones y evidencias",()=>{
- assert.equal(COLECCIONES.length,28);assert.ok(COLECCIONES.includes("fin_transferencias_directas_personales_v1"));assert.ok(COLECCIONES.includes("fin_metas"));assert.ok(COLECCIONES.includes("fin_recibos_creacion_metas_personales_v1"));assert.ok(COLECCIONES.includes("fin_ciclo_borradores_personales_v1"));assert.ok(COLECCIONES.includes("fin_ciclo_inversiones_personales_v1"));assert.ok(COLECCIONES.includes("fin_ciclo_activos_personales_v1"));assert.ok(COLECCIONES.includes("fin_transacciones_personales"));
+ assert.equal(COLECCIONES.length,29);assert.ok(COLECCIONES.includes("fin_transferencias_directas_personales_v1"));assert.ok(COLECCIONES.includes("fin_cierres_transferencias_personales_v1"));assert.ok(COLECCIONES.includes("fin_metas"));assert.ok(COLECCIONES.includes("fin_recibos_creacion_metas_personales_v1"));assert.ok(COLECCIONES.includes("fin_ciclo_borradores_personales_v1"));assert.ok(COLECCIONES.includes("fin_ciclo_inversiones_personales_v1"));assert.ok(COLECCIONES.includes("fin_ciclo_activos_personales_v1"));assert.ok(COLECCIONES.includes("fin_transacciones_personales"));
  assert.ok(COLECCIONES.includes("fin_eventos_compensatorios_personales_v1"));
- assert.equal(new Set(COLECCIONES).size,28);
+ assert.equal(new Set(COLECCIONES).size,29);
 });
 test("permite inserciones protegidas y mutación de proyecciones en colecciones separadas",()=>{
  const r=evaluar(estado([...minimos(),permiso("fin_outbox_personal",["find","insert","update","remove"]),permiso("fin_cursor_compensaciones_personales_v1",["update","insert","find"])]),base);

@@ -334,6 +334,7 @@ async function transferir(usuarioId,input,opciones={}){
  try{return await session.withTransaction(async()=>{
    const historial=await recibos.contexto(usuarioId,session),confirmada=historial.find(r=>r.externalId===externalId);
    if(confirmada){if(recibos.digest(confirmada.solicitud)!==recibos.digest(solicitud))throw Object.assign(Error("Referencia de transferencia usada con otros datos"),{statusCode:409});return{duplicado:true,origenId,destinoId,montoMinor:monto,requiereReconciliacion:true,recibo:recibos.resumen(confirmada)};}
+   const Cierre=require("./cierreTransferenciaPersonal.service");if((await Cierre.contexto(usuarioId,session,historial)).some(r=>r.externalId===externalId))throw Object.assign(Error("Clave cerrada para otra solicitud; consulta su recibo"),{statusCode:409});
    const secret=process.env.PERSONAL_IDEMPOTENCY_SECRET;if(!secret)throw Object.assign(Error("No se pudo verificar la referencia de transferencia; conserva la solicitud"),{statusCode:503});
    const eventId="fp-transfer-"+crypto.createHmac("sha256",secret).update(String(usuarioId)+":"+externalId).digest("hex");
    const previo=await Outbox.findOne({usuarioId,eventId}).session(session);

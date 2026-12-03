@@ -1,6 +1,16 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r162 — 2 de diciembre de 2026 (Colombia)
+## Corte vigente r163 — 2 de diciembre de2026 (Colombia)
+
+Padree2fd931a/base652126a verificados;389 abierto,407 issue abierto con cuatro comentarios;Actions padre sin ejecuciones. [CIERRE_SOLICITUD_TRANSFERENCIA_V81.md](CIERRE_SOLICITUD_TRANSFERENCIA_V81.md) conserva aceptación/contrato/pruebas/límites y siguiente paso.
+
+Un bloque candidato API/persistencia/UI: cierre explícito por UUID/body propio crea recibo append-only sin caja; si ya se aplicó devuelve recibo financiero y no revierte. Aplicación/cierre comparten serialización y verificación de consistencia; clave cerrada no aplica después. GET propio resuelve evidencia aplicada/no aplicada, no404/409. UI conserva decisión antes de POST/acuse antes de resolver, y ofrece historial del servidor. Original/cuentas/outbox intactos al cerrar sin aplicar. Nuevo modelo/índices protegidos exige provisión efectiva: política29colecciones y backupV35/48; lecturaV34/47 conservada. Bundle20261202-cierre-transferencia-v81.
+
+Local18casos nuevos (17 módulo+1backup);73dirigidos, módulo1724aprobados/9omisiones, ci:personal349/4;0fallos/cancelaciones. Mongo real de carrera/UPDATE denegado/dueño/rollback preparado, no acreditado. No es certificación de permisos reales ni backup independiente operacional.
+
+Siguiente: copia cifrada/archivo/importación verificable de control, decisiones de cierre y acuses, con GET de cada recibo antes de liberar asesoría; pruebas reales Mongo/navegadores/dispositivos. Después metas/archivo financiero. CI exacta/13jobs/Mongo110/Chromium33 y marcador nuevo, #407/custodio/anclas/auditoría reales, backups/retención/accesos/credenciales/restauración/RPO-RTO, roles/índices/validadores/migración/configuración, seguridad/carga/compatibilidad/informe final siguen pendientes. Sin merge/Render/main/Empresarial/Blushéa/datos reales/costos. Tarea activa; aceptación global/remota pendiente.
+
+## Antecedente r162 — 2 de diciembre de 2026 (Colombia)
 
 Padre808c4176/base652126a verificados;389 abierto,407 issue abierto con cuatro comentarios;Actions padre sin ejecuciones. [INTERFAZ_CICLO_TRANSFERENCIA_V81.md](INTERFAZ_CICLO_TRANSFERENCIA_V81.md) conserva aceptación/contrato/pruebas/límites y siguiente paso.
 

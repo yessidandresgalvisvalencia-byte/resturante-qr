@@ -23,8 +23,9 @@ function saldo(c){if(!c||c.activa!==true||c.moneda!=="COP"||!Number.isSafeIntege
 async function aplicar(u,id,tipo,body,key,opciones={}){
  const i=identidad(u,id,key);if(!i.key)throw falla("Clave estable requerida",400);const s=solicitud(tipo,body),capturar=Aud.resolver(i.u,opciones),session=await mongoose.startSession();
  try{return await session.withTransaction(async()=>{
-  const rs=await N().contexto(i.u,session),previo=rs.find(r=>r.externalId===i.key);
+  const rs=await N().contexto(i.u,session),Cierre=require("./cierreTransferenciaPersonal.service"),cierres=await Cierre.contexto(i.u,session,rs),previo=rs.find(r=>r.externalId===i.key);
   if(previo){if(!previo.ciclo||previo.ciclo.originalExternalId!==i.id||previo.ciclo.tipo!==tipo||N().digest(previo.ciclo.solicitud)!==N().digest(s))throw falla("Clave de cambio usada con otros datos");return{duplicado:true,recibo:N().resumen(previo)};}
+  const cerrada=cierres.find(r=>r.externalId===i.key);if(cerrada){if(!Cierre.coincide(cerrada,i.id,tipo,s))throw falla("Clave cerrada con otra solicitud");return{duplicado:true,recibo:Cierre.resumen(cerrada)};}
   const e=reconstruir(rs).get(i.id);if(!e)throw falla("Transferencia original propia no encontrada",404);if(e.version!==s.versionTransferencia||e.anulada!==(tipo==="RESTAURACION")||tipo==="RESTAURACION"&&e.ultimo.hashActual!==s.anulacionHash)throw falla("La transferencia cambió; consulta su estado antes de confirmar");
   const restaurar=tipo==="RESTAURACION",original=e.original.solicitud,mov=N().solicitud(i.u,{origenId:restaurar?original.origenId:original.destinoId,destinoId:restaurar?original.destinoId:original.origenId,montoMinor:original.montoMinor,externalId:i.key}),ciclo={version:VERSION,tipo,originalExternalId:i.id,originalHash:e.original.hashActual,referenciaHash:e.version,solicitud:s};
   const anterior={origen:await C.findOne({_id:mov.origenId,usuarioId:i.u,activa:true,moneda:"COP"}).session(session).lean(),destino:await C.findOne({_id:mov.destinoId,usuarioId:i.u,activa:true,moneda:"COP"}).session(session).lean()};

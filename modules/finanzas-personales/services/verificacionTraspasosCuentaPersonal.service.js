@@ -39,7 +39,7 @@ async function verificarEnSesion(u,{session,cuentas}={}){
   transporte=require("../models/outboxPersonal.model").collection.find({usuarioId,eventId:{$in:[...s.ids]}},{session}).hint({eventId:1}).limit(MAX_EVENTOS+1).batchSize(50).maxTimeMS(5000);
   for await(const o of transporte){if(rows.length>=MAX_EVENTOS)throw falla("Transporte fuera de capacidad verificable");rows.push(o);}validarOutboxes(usuarioId,s,rows);
  }catch(e){if(e.statusCode)throw e;throw falla("No se pudo comprobar transporte de traspasos",503);}finally{await cerrarCursor(transporte);}}
- const directas=await require("./transferenciaDirectaPersonal.service").contexto(usuarioId,session);s.directas=directas.length;s.capacidadDirectas=directas.capacidad;
+ const directas=await require("./transferenciaDirectaPersonal.service").contexto(usuarioId,session);await require("./cierreTransferenciaPersonal.service").contexto(usuarioId,session,directas);s.directas=directas.length;s.capacidadDirectas=directas.capacidad;
  s.reservasRestauracion=[...require("./cicloTransferenciaDirectaPersonal.service").reconstruir(directas).values()].filter(e=>e.anulada).length;
  if(s.eventos.length+directas.length>MAX_EVENTOS)throw falla("Traspasos combinados fuera de capacidad verificable");
  for(const r of directas)for(const id of [r.solicitud.origenId,r.solicitud.destinoId]){const f=r.fecha.toISOString(),previo=s.ultimoPorCuenta.get(id);if(!previo||f>previo)s.ultimoPorCuenta.set(id,f);}
