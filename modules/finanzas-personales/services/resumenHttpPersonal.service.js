@@ -38,7 +38,7 @@ async function resumen(usuarioId,now=new Date()){
  try{await session.withTransaction(async()=>{
   const h=await H.obtenerEnSesion(usuarioId,new Date(+corte),session);
   const historico=await consultarPeriodo({usuarioId,desde:"0001-01-01T00:00:00.000Z",hasta:new Date(+corte+1).toISOString()},{session});
-  const metas=await Meta.find({userId:usuarioId}).limit(501).maxTimeMS(5000).session(session).lean();
+  const metas=await require("./creacionMetaRecuperablePersonal.service").leerFuentes(usuarioId,session);
   const perfil=await Perfil.findOne({userId:usuarioId}).maxTimeMS(5000).session(session).lean();
   const revisionMetas=await require("./creacionMetaRecuperablePersonal.service").contexto(usuarioId,metas,{session});resultado=adaptar(h,historico,revisionMetas.metas.filter(m=>m.estado==="ACTIVA"&&!m.retirada),perfil,corte,usuarioId);
  },{readConcern:{level:"snapshot"},readPreference:"primary"});return resultado;

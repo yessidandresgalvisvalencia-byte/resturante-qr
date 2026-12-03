@@ -1,6 +1,17 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r167 — 2 de diciembre de2026 (Colombia)
+## Corte vigente r168 — 2 de diciembre de2026 (Colombia)
+
+Padrea3a1596a/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin ejecuciones. [LECTURA_BSON_METAS_V81.md](LECTURA_BSON_METAS_V81.md) conserva criterios, evidencia y límites.
+
+Un bloque de conservación de fuentes de metas: lectura BSON raw por dueño/snapshot, batch1,500+1/8MiB por conjunto originales/recibos y plazo de consulta5s. Mide bytes antes de deserializar, valida ObjectId/propietario/tipo, cierra cursor y falla sin prefijos ante límite/error/cierre fallido. Se integra en alta/ciclo/resumen y verifica también fuentes ya cargadas. Alta que cruza capacidad persistida revierte nueva fuente/recibo/cursor sin recortar legado. No cambia caja/contrato3/hashes/modelos/política29/backupV35-48 ni implementa fondos.
+
+10nuevas/35dirigidas aprobadas; suite módulo1783aprobadas/9omisiones,ci:personal349/4;0fallos/cancelaciones. Helper Mongo prepara marcador FP_META_BSON_ACOTADO con legado sintético junto al límite y rollback, no acreditado en Mongo real. El diario de ciclo sigue límite5000 sin presupuesto de bytes nuevo; no se promete plazo total/red ni capacidad ilimitada.
+
+Siguiente: reserva/aporte/liberación financiera con cuenta/evento/recibo y serialización/descuento único; completar capacidad de bytes/tiempo/restauración del ciclo. CI/Mongo/UI reales, #407/custodio/anclas/auditoría, backups/retención/accesos/credenciales/restore aislado/RPO-RTO, roles/índices/validadores/migración/configuración, seguridad/carga/compatibilidad/informe final pendientes. Sin merge/Render/main/Empresarial/Blushéa/datos reales/costos; tarea activa.
+
+
+## Antecedente r167 — 2 de diciembre de2026 (Colombia)
 
 Padref3b38fc4/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin ejecuciones. [RESUMEN_DECLARACIONES_SIN_RESERVAS_V81.md](RESUMEN_DECLARACIONES_SIN_RESERVAS_V81.md) conserva hallazgo, contrato3, trazado, pruebas, compatibilidad y límites.
 
