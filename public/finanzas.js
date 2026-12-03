@@ -2483,7 +2483,8 @@ ${inteligenciaGRUK.recomendaciones.join("<br><br>")}
   `;
 }
 function guardarInteligenciaGRUK() {
-  const restaurantId = getRestaurantId();
+  const restaurantId = claveFinanzasGRUK();
+  if (!restaurantId) { alert("No hay una empresa o sede activa."); return; }
 
   const presupuestoVentas =
     Number(localStorage.getItem(`presupuestoVentas_${restaurantId}`) || 0);
@@ -2502,10 +2503,16 @@ function guardarInteligenciaGRUK() {
     fechaActualizacion: new Date().toISOString()
   };
 
-  localStorage.setItem(
-    `inteligenciaGRUK_${restaurantId}`,
-    JSON.stringify(datos)
-  );
+  if (!datos.ciudad || !datos.competencia || !datos.temporada || !datos.marketing || !datos.valor || ![presupuestoVentas, presupuestoUtilidad].every(Number.isFinite)) {
+    alert("Revisa los datos de Inteligencia Comercial antes de guardar.");
+    return;
+  }
+  try {
+    localStorage.setItem(`inteligenciaGRUK_${restaurantId}`, JSON.stringify(datos));
+  } catch (error) {
+    alert("No se pudo guardar Inteligencia Comercial en este dispositivo.");
+    return;
+  }
 
   alert(
     "Inteligencia Comercial GRUK guardada. Las estrategias se ajustarán a las metas mensuales de ventas y utilidad."
@@ -2515,7 +2522,7 @@ function guardarInteligenciaGRUK() {
 function obtenerInteligenciaGRUK() {
   return (
     JSON.parse(
-      localStorage.getItem(`inteligenciaGRUK_${getRestaurantId()}`)
+      localStorage.getItem(`inteligenciaGRUK_${claveFinanzasGRUK()}`)
     ) || null
   );
 }
