@@ -74,7 +74,7 @@ function proyectarCaja(datos){
 }
 // Consulta de transición, acotada y sin rutas: fallar explícitamente antes de devolver un
 // resultado parcial. Filtros mutables se aplican DESPUÉS de reconstruir el estado vigente.
-async function consultarPeriodo({usuarioId,desde,hasta,tipo,categoria,incluirAnuladas=false},{session:externa,modoCaja=false}={}){
+async function leerPeriodo({usuarioId,desde,hasta,tipo,categoria,incluirAnuladas=false},{session:externa,modoCaja=false}={},referencias=null){
  if(!mongoose.isObjectIdOrHexString(usuarioId))throw new TypeError("Usuario inválido");
  if(typeof desde!=="string"||typeof hasta!=="string")throw new TypeError("Período inválido");
  const inicio=new Date(desde),fin=new Date(hasta);
@@ -93,7 +93,11 @@ async function consultarPeriodo({usuarioId,desde,hasta,tipo,categoria,incluirAnu
    if(fuentes.length>MAX_MOVIMIENTOS||eventos.length>MAX_EVENTOS)
     throw Object.assign(new Error("Consulta compensada excede el límite verificable"),{statusCode:422});
    const cursor=await Cursor.findById(String(usuarioId)).maxTimeMS(5000).session(session).lean();
-   resultado=(modoCaja?proyectarCaja:proyectar)({usuarioId:String(usuarioId),fuentes,eventos,cursor}).filter(f=>
+   const proyeccion=(modoCaja?proyectarCaja:proyectar)({usuarioId:String(usuarioId),fuentes,eventos,cursor});
+   if(referencias){const porHash=new Map(eventos.map(e=>[e.hashActual,e]));
+    if(referencias.some(c=>{const e=porHash.get(c.hash);return !e||e.movimientoId!==c.movimientoId||e.secuencia!==c.secuencia||e.tipo!=="CORRECCION"||e.cambios?.tipo!=="INGRESO"||e.deltaCajaMinor!=="0";}))throw Object.assign(Error("Compensaciones conservadas no verificables"),{statusCode:409});
+   }
+   resultado=proyeccion.filter(f=>
     (incluirAnuladas||f.estado!=="ANULADA")&&(tipo===undefined||f.tipo===tipo)&&
     (categoria===undefined||f.categoria===categoria));
   };
@@ -102,8 +106,17 @@ async function consultarPeriodo({usuarioId,desde,hasta,tipo,categoria,incluirAnu
   return resultado;
  }finally{if(!externa)await session.endSession();}
 }
+// Entrada solo del servidor: captura referencias históricas antes de cualquier await.
+// La evidencia se contrasta con la MISMA cadena completa/cursor/fuentes del snapshot.
+async function verificarReferenciasTrabajo(usuarioId,referencias,{session}={}){
+ if(!Array.isArray(referencias)||referencias.length>5000||referencias.some(c=>!c||!mongoose.isObjectIdOrHexString(c.movimientoId)||typeof c.hash!=="string"||!/^[a-f0-9]{64}$/.test(c.hash)||!Number.isSafeInteger(c.secuencia)||c.secuencia<1))throw Object.assign(Error("Referencias de revisión no verificables"),{statusCode:409});
+ const capturadas=referencias.map(c=>({movimientoId:String(c.movimientoId),hash:c.hash,secuencia:c.secuencia}));
+ if(new Set(capturadas.map(c=>c.movimientoId)).size!==capturadas.length||new Set(capturadas.map(c=>c.hash)).size!==capturadas.length)throw Object.assign(Error("Referencias de revisión no verificables"),{statusCode:409});
+ await leerPeriodo({usuarioId:String(usuarioId),desde:"0001-01-01T00:00:00.000Z",hasta:"9999-12-31T23:59:59.999Z"},{session},capturadas);
+}
+async function consultarPeriodo(parametros,opciones){return leerPeriodo(parametros,opciones);}
 async function consultarCaja(usuarioId,{session}={}){
  return consultarPeriodo({usuarioId,desde:"0001-01-01T00:00:00.000Z",hasta:"9999-12-31T23:59:59.999Z"},
   {session,modoCaja:true});
 }
-module.exports={proyectar,proyectarCaja,consultarPeriodo,consultarCaja};
+module.exports={proyectar,proyectarCaja,consultarPeriodo,consultarCaja,verificarReferenciasTrabajo};

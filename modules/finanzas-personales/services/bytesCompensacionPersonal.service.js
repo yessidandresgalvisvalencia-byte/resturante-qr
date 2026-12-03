@@ -17,7 +17,8 @@ async function leerCadenaBson(modelo,usuarioId,session){
  if(typeof usuarioId!=="string"||!/^[A-Za-z0-9_-]{1,128}$/.test(usuarioId)||!session?.inTransaction?.())throw errorLectura("La lectura propia del historial requiere una transacción activa");
  let cursor,fallo=null,bytes=0;const cadena=[];
  try{
-  cursor=modelo.collection.find({usuarioId},{session,raw:true}).sort({secuencia:1}).hint({usuarioId:1,secuencia:1}).limit(MAX_EVENTOS+1).batchSize(1).maxTimeMS(5000);
+  cursor=modelo.collection.find({usuarioId},{session,raw:true});
+  cursor.sort({secuencia:1}).hint({usuarioId:1,secuencia:1}).limit(MAX_EVENTOS+1).batchSize(1).maxTimeMS(5000);
   for await(const raw of cursor){
    if(!Buffer.isBuffer(raw))throw errorLectura();
    bytes+=raw.length;

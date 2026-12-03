@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r177 — 3 de diciembre de 2026 (Colombia)
+## Corte vigente r178 — 3 de diciembre de 2026 (Colombia)
+
+Padre63a33522/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin runs. [REFERENCIAS_REVISION_CADENA_V81.md](REFERENCIAS_REVISION_CADENA_V81.md) conserva alcance/criterios/evidencia/límites/checkpoint/plan.
+
+Un bloque: referencias de recibo se contrastan dentro de la misma lectura completa raw/snapshot de cadena/cursor/fuentes; elimina find materializado de subconjunto sin quitar integridad actual. Captura referencias antes de await, conserva resultado histórico tras cambio legítimo y salida sin certificar estado actual. Cursor compartido cierra incluso al fallar configuración.12nuevas/36dirigidas OK; módulo1901aprobadas/9omisiones;ci:personal349/4;0fallos/cancelaciones. Helper FP_REVISION_REFERENCIAS_CADENA_RAW preparado, no Mongo real acreditado. Sin límites nuevos ni cambios de hashes/esquema/gates.
+
+Siguiente: CI/Mongo autorizados, lectura del propio recibo/historial y admisión; inventario de históricos/fuentes/campos privados/presupuesto global. Reservas financieras de metas coordinadas con caja pendientes. #407/custodia/auditoría reales, backups/retención/accesos/credenciales/restore aislado/RPO-RTO, roles/índices/validadores/migración/configuración, UI/dispositivos/seguridad/carga/informe final pendientes. Sin merge, Render, main, Empresarial, Blushéa, datos reales ni costos; tarea activa.
+
+
+## Antecedente r177 — 3 de diciembre de 2026 (Colombia)
 
 Padre7af30eb2/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin runs. [HUELLAS_FUENTES_REVISION_BSON_V81.md](HUELLAS_FUENTES_REVISION_BSON_V81.md) conserva alcance/criterios/resultados/límites/plan y checkpoint.
 

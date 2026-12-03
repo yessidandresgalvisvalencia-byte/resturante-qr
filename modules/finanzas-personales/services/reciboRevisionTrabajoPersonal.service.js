@@ -19,9 +19,8 @@ async function buscar(usuarioId,solicitudId,session){return R.findOne({usuarioId
 async function verificarFuentes(r,session){
  verificar(r);const fuentes=await leerHuellasFuentes(r.usuarioId,r.fuentes.map(f=>f.id),session),porId=new Map(fuentes.map(f=>[f.id,f.hash]));
  if(r.fuentes.some(f=>porId.get(f.id)!==f.hash))throw falla("Fuentes originales de la revisión no verificables");
- // Verifica la cadena completa actual; no exige que la clasificación histórica siga vigente.
- if(r.compensaciones.length){const es=await require("../models/EventoCompensatorioPersonal").find({usuarioId:String(r.usuarioId),hashActual:{$in:r.compensaciones.map(c=>c.hash)}}).session(session).maxTimeMS(5000).lean();const porHash=new Map(es.map(e=>[e.hashActual,e]));if(r.compensaciones.some(c=>{const e=porHash.get(c.hash);return !e||e.movimientoId!==c.movimientoId||e.secuencia!==c.secuencia||e.tipo!=="CORRECCION"||e.cambios?.tipo!=="INGRESO"||e.deltaCajaMinor!=="0";}))throw falla("Compensaciones conservadas no verificables");}
- if(r.fuentes.length)try{await require("./consultaCompensadaPersonal.service").consultarPeriodo({usuarioId:r.usuarioId,desde:"0001-01-01T00:00:00.000Z",hasta:"9999-12-31T23:59:59.999Z"},{session});}catch(e){if(typeof e.message==="string"&&e.message.startsWith("INTEGRIDAD_LEDGER:"))throw falla("Cadena de compensaciones no verificable; conserva la solicitud sin confirmar");throw e;}return r;
+ // Contrasta referencias históricas dentro de la verificación completa actual del snapshot.
+ if(r.fuentes.length)try{await require("./consultaCompensadaPersonal.service").verificarReferenciasTrabajo(r.usuarioId,r.compensaciones,{session});}catch(e){if(typeof e.message==="string"&&e.message.startsWith("INTEGRIDAD_LEDGER:"))throw falla("Cadena de compensaciones no verificable; conserva la solicitud sin confirmar");throw e;}return r;
 }
 async function crear({usuarioId,solicitud,huellas,versionObservada,resultado,compensaciones,auditoriaContexto},session){
  if(!session?.inTransaction())throw falla("El recibo requiere la transacción de revisión");

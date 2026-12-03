@@ -28,6 +28,22 @@ async function probarReciboRevision(db){
  await cierreRawFallido(async()=>{const fallo=await http(reciboPath);assert.equal(fallo.status,503);assert.doesNotMatch(JSON.stringify(fallo.body),/CIERRE_FUENTES_REVISION_ENSAYO/);});
  assert.deepEqual(await foto(),despues,"GET con cierre fallido no altera originales ni efectos");
  assert.equal((await http(reciboPath)).body.recibo.hash,r.body.recibo.hash);
+ // FP_REVISION_REFERENCIAS_CADENA_RAW: referencias y cadena en una sola lectura.
+ const cadenaRaw=async(fallarConfiguracion,fn)=>{
+  const findOriginal=F.collection.find,findModelo=F.find;let lecturas=0,cierres=0;
+  F.find=function(filtro,...args){assert.equal(filtro?.hashActual?.$in,undefined,"no materializar subconjunto compensatorio");return findModelo.call(this,filtro,...args);};
+  F.collection.find=function(...args){
+   const cursor=findOriginal.apply(this,args);assert.equal(args[1]?.raw,true);lecturas++;
+   const cerrar=cursor.close;cursor.close=async function(...opciones){cierres++;return cerrar.apply(this,opciones);};
+   if(fallarConfiguracion)cursor.sort=()=>{throw Object.assign(Error("CONFIGURACION_CURSOR_REVISION_ENSAYO"),{statusCode:422});};
+   return cursor;
+  };
+  try{await fn();}finally{F.collection.find=findOriginal;F.find=findModelo;}
+  assert.equal(lecturas,1);assert.ok(cierres>=1);
+ };
+ await cadenaRaw(false,async()=>{const verificado=await http(reciboPath);assert.equal(verificado.status,200);assert.equal(verificado.body.recibo.hash,r.body.recibo.hash);});
+ await cadenaRaw(true,async()=>{const fallo=await http(reciboPath);assert.equal(fallo.status,503);assert.doesNotMatch(JSON.stringify(fallo.body),/CONFIGURACION_CURSOR_REVISION_ENSAYO/);});
+ assert.deepEqual(await foto(),despues,"verificar referencias y fallo de configuración no escriben fuentes/efectos/recibos");
  const replay=await http(path,body,{key});assert.equal(replay.status,200);assert.equal(replay.body.recibo.duplicado,true);assert.equal(replay.body.recibo.hash,r.body.recibo.hash);assert.deepEqual(await foto(),despues);assert.equal((await http(path,{...body,versionSeleccion:"0".repeat(64)},{key})).status,409);assert.deepEqual(await foto(),despues);
  const staleKey="revision_trabajo_"+crypto.randomUUID(),rechazo=await http(path,body,{key:staleKey});assert.equal(rechazo.status,409);assert.equal(rechazo.body.recibo.noAplicada,true);assert.equal(rechazo.body.corregidos,0);assert.equal(rechazo.body.requierenRevisionManual,null);const cerrada=await foto(),getNo=await http(path+"/recibos/"+staleKey);assert.equal(getNo.status,200);assert.equal(getNo.body.recibo.hash,rechazo.body.recibo.hash);assert.equal((await http(path,body,{key:staleKey})).body.recibo.hash,rechazo.body.recibo.hash);assert.deepEqual(await foto(),cerrada);
  // El recibo acredita resultado histórico aunque después haya otra corrección legítima.
