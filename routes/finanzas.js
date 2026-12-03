@@ -229,4 +229,58 @@ router.get(
   }
 });
 
+
+/* Isolated planning snapshots: never posted to the accounting ledger.
+ * Revision comparison prevents silent replacement by another device. */
+const SedePlanificacion = require("../models/sede");
+const dominiosPlanificacion = new Set(["costos","centros-costos","deudas","presupuestos"]);
+const esquemaPlanificacion = new mongoose.Schema({
+  empresaId: {type: mongoose.Schema.Types.ObjectId, required:true},
+  sedeId: {type: mongoose.Schema.Types.ObjectId, required:true},
+  dominio: {type:String, required:true},
+  datos: {type:String, required:true},
+  revision: {type:Number, required:true},
+  actualizadoPor: {type:String, required:true}
+}, {timestamps:true});
+esquemaPlanificacion.index({empresaId:1,sedeId:1,dominio:1},{unique:true});
+const Planificacion = mongoose.models.PlanificacionFinanciera || mongoose.model("PlanificacionFinanciera", esquemaPlanificacion);
+async function alcancePlanificacion(req,res,next) {
+  try {
+    const {sedeId,dominio}=req.params;
+    if (!dominiosPlanificacion.has(dominio) || !/^[a-fA-F0-9]{24}$/.test(sedeId))
+      return res.status(400).json({ok:false,error:"Alcance inválido"});
+    if (req.auth.rol === ROLES_GRUK.ADMIN_SEDE && req.auth.sedeId !== sedeId)
+      return res.status(403).json({ok:false,error:"Sede no autorizada"});
+    if (!await SedePlanificacion.exists({_id:sedeId,empresaId:req.auth.empresaId}))
+      return res.status(403).json({ok:false,error:"Sede no autorizada"});
+    req.planificacionFiltro={empresaId:req.auth.empresaId,sedeId,dominio};
+    next();
+  } catch(error) { next(error); }
+}
+const permisosPlanificacion=[authMiddleware,roleCheck(ROLES_GRUK.DUENO,ROLES_GRUK.ADMIN_SEDE),alcancePlanificacion];
+router.get("/planificacion/:sedeId/:dominio", ...permisosPlanificacion, async(req,res,next)=>{
+  try {
+    const registro=await Planificacion.findOne(req.planificacionFiltro).lean();
+    res.json({ok:true,revision:registro?.revision ?? 0,datos:registro ? JSON.parse(registro.datos) : null});
+  } catch(error) { next(error); }
+});
+router.put("/planificacion/:sedeId/:dominio", ...permisosPlanificacion, async(req,res,next)=>{
+  try {
+    const {revision,datos}=req.body || {};
+    if (!Number.isSafeInteger(revision) || revision<0 || !Array.isArray(datos) || datos.length>5000)
+      return res.status(400).json({ok:false,error:"Datos o revisión inválidos"});
+    const serializado=JSON.stringify(datos);
+    if (Buffer.byteLength(serializado)>500000) return res.status(413).json({ok:false,error:"Registro demasiado grande"});
+    await Planificacion.init();
+    const registro=await Planificacion.findOneAndUpdate({...req.planificacionFiltro,revision},
+      {$set:{datos:serializado,actualizadoPor:req.auth.usuarioId},$inc:{revision:1}},
+      {upsert:revision===0,new:true,runValidators:true});
+    if (!registro) return res.status(409).json({ok:false,error:"Conflicto de revisión"});
+    res.json({ok:true,revision:registro.revision});
+  } catch(error) {
+    if(error.code===11000) return res.status(409).json({ok:false,error:"Conflicto de revisión"});
+    next(error);
+  }
+});
+
 module.exports = router;
