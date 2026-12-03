@@ -66,3 +66,9 @@ Mongo sigue bloqueado según evidencias/MONGO_ARRANQUE_LOCAL_R172.json: arranque
 #407 sigue abierto: custodia/anclas/auditoría independientes reales, permisos DB sin UPDATE/DELETE de historial/fuentes, índices/validadores/separación de credenciales, migración histórica auditable, backups independientes/retención/protección de acceso/restore aislado con RPO-RTO, seguridad/concurrencia/carga, UI/dispositivos, compatibilidad operativa e informe final pendientes. Sin certificaciones/garantías externas inventadas.
 
 Aceptación global pendiente; tarea activa con trabajo independiente. Solo GitHub personal; sin merge a feature/main, Render parcial, Empresarial/Blushéa, datos reales, operaciones destructivas ni costos nuevos. SHA/árbol/CI de publicación quedan en checkpoint descendiente. GitHub publicado no equivale a producción desplegada/verificada.
+
+## Publicación verificable r185
+
+3 de diciembre de 2026, 16:47:19 America/Bogota: código/pruebas/documentación publicados en `690e9dad1fd99bd690c08f90d60980809c98bf33`, padre `27d3decc34672d58e7b75c9e18050c6746966ad6`, árbol `cfca3361e33300596a8cceed1c8988b48fc658e1` idéntico a git write-tree local. Ref de integración fast-forward actualizada con expected_sha/force:false, éxito confirmado. Diez archivos exclusivamente personales; base sin cambios. Actions REST sin filtro de evento del SHA de código devuelve `{"total_count":0,"workflow_runs":[]}`; no CI remota aprobada.
+
+Checkpoint descendiente conserva evidencia/plan/criterios/límites; recuperar su SHA desde HEAD del PR #389/footer r185, sin depender de scratch/chat. Próximo bloque independiente: tarjetaCreditoPersonal comprar/pagar, coordinación del llamador de aprobacionConversacional e inventario completo antes de reservas. CI/Mongo/#407/custodia/roles/backup-restore/compatibilidad/UI pendientes. Sin merge final ni Render.
