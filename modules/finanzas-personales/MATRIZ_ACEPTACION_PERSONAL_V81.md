@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r184 — 3 de diciembre de 2026 (Colombia)
+## Corte vigente r185 — 3 de diciembre de 2026 (Colombia)
+
+Padre27d3decc/base652126a verificados;389 abierto/no fusionado,407 issue abierto/cuatro comentarios;Actions padre sin runs. [METAS_CONTROL_GLOBAL_V81.md](METAS_CONTROL_GLOBAL_V81.md) conserva plan/criterios/evidencias/inventario/límites/checkpoint/siguiente paso.
+
+Un bloque: creación/adopción/corrección/retiro/restauración declarativos de metas usan orden control global→cursorMeta→fuentes/eventos; solicitud copiada antes de await y auditoría antes de escritores. Replay/GET sin escritor; rollback/retry preservan originales/caja y ambas revisiones.14 nuevas/28dirigidas OK; módulo2001aprobadas/9omisiones;ci:personal349/4;0fallos/cancelaciones. Cuatro helpers reales preparados con fotos del cursor global por _id string; Mongo real pendiente. Sin aportes/reservas reales ni cobertura global acreditada.
+
+Siguiente: revisar tarjetaCreditoPersonal comprar/pagar y callers de aprobacionConversacional, inventario total/orden/lectores/compatibilidad; CI/Mongo autorizados/roles/índices/aliases. #407/custodia/auditoría independientes, backup/retención/accesos/credenciales/restore aislado/RPO-RTO, históricos/migración/configuración/UI/dispositivos/seguridad/concurrencia/carga/informe final pendientes. Sin merge, Render, main, Empresarial, Blushéa, datos reales ni costos; tarea activa.
+
+
+## Antecedente r184 — 3 de diciembre de 2026 (Colombia)
 
 Padredd0a18a8/base652126a verificados;389 abierto/no fusionado,407 issue abierto/cuatro comentarios;Actions padre sin runs. [APERTURA_CUENTA_CONTROL_V81.md](APERTURA_CUENTA_CONTROL_V81.md) conserva plan/criterios/evidencias/inventario/límites/checkpoint/siguiente paso.
 
