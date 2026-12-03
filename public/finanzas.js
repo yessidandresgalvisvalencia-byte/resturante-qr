@@ -683,14 +683,19 @@ return resultadoFinanciero;
 }
 
 async function cerrarMesFinanciero() {
+  try {
   const restaurantId =
     getRestaurantIdFinanzas();
 
   const f =
     await calcularFinanzasGRUK(restaurantId);
 
+  if (!restaurantId || ![f.ingresosTotales, f.utilidadOperacional, f.rentabilidadReal, f.costosMateriaPrima, f.gastosOperativosRegistrados, f.gastoNomina].every(Number.isFinite)) {
+    alert("No se puede cerrar: datos financieros incompletos o inválidos."); return;
+  }
   const mesActual =
     new Date().toLocaleString("es-CO", {
+      timeZone: "America/Bogota",
       month: "long",
       year: "numeric"
     });
@@ -743,7 +748,10 @@ console.log("FINANZAS:", f);
     `;
   }
 
-  alert("Mes financiero cerrado correctamente");
+  alert("Cierre guardado en este dispositivo; no constituye un cierre centralizado.");
+  } catch (error) {
+    alert("No se pudo completar el cierre financiero local. Revisa los datos y el almacenamiento.");
+  }
 }
 
 function porcentajeSobreIngresos(valor, ingresos) {
@@ -2085,7 +2093,7 @@ const costoIndirectoGRUK =
   const costoTotal = costoBase + costoTrabajo;
 
   const configFinanciera =
-    JSON.parse(localStorage.getItem(`configFinanciera_${getRestaurantId()}`)) || {
+    JSON.parse(localStorage.getItem(`configFinanciera_${claveFinanzasGRUK()}`)) || {
       margenSeguridad: 0.02
     };
   
