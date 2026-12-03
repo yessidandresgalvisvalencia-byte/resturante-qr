@@ -257,7 +257,7 @@ test("un movimiento con el mismo instante del ancla exige conciliación",()=>{
  assert.equal(saldoCuentasDesdeAnclas([cuenta],[{...ingreso,fecha:new Date(ancla.getTime()+1)}]),105000);
 });
 
-test("montos monetarios no admiten coerción y convierten texto decimal entero exactamente",()=>{
+test("montos monetarios no admiten coerción y convierten texto decimal entero exactamente",async()=>{
  const {safeMontoPatrimonial}=require("../../modules/finanzas-personales/services/patrimonioPersonal.service");
  assert.equal(safeMontoPatrimonial(1000),1000);
  assert.equal(safeMontoPatrimonial("1000"),1000);
@@ -266,9 +266,10 @@ test("montos monetarios no admiten coerción y convierten texto decimal entero e
  for(const monto of [null,false,true,{},[],1.5,NaN,Infinity,-1,"-1","1.5","1e3"," 1000","1000 ","9007199254740992"]){
   assert.throws(()=>safeMontoPatrimonial(monto),e=>e.statusCode===400,String(monto));
  }
- const source=require("node:fs").readFileSync(
-  require.resolve("../../modules/finanzas-personales/services/patrimonioPersonal.service"),"utf8");
- assert.ok(source.includes("data.saldoMinor===undefined?0:data.saldoMinor"));
+ const apertura=require("../../modules/finanzas-personales/services/creacionCuentaRecuperablePersonal.service"),base={confirmacion:true,nombre:"CAJA",tipo:"EFECTIVO",moneda:"COP",saldoMinor:0,saldoVerificado:false,fechaSaldo:"2026-01-01T00:00:00.000Z"};
+ assert.equal(apertura.validarSolicitud(base).saldoMinor,0);
+ for(const saldoMinor of [undefined,null,false,"0",0.5,-1])assert.throws(()=>apertura.validarSolicitud({...base,saldoMinor}),e=>e.statusCode===422);
+ await assert.rejects(require("../../modules/finanzas-personales/services/patrimonioPersonal.service").crearCuenta("a".repeat(24),{}),e=>e.statusCode===409);
 });
 
 test("cuotas de préstamo nulas no se convierten silenciosamente en cero",()=>{

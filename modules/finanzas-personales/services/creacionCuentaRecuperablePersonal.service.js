@@ -1,5 +1,6 @@
 "use strict";
 const mongoose=require("mongoose"),crypto=require("node:crypto"),R=require("../models/reciboCreacionCuentaPersonal.model"),C=require("../models/cuentaFinanciera.model"),O=require("../models/outboxPersonal.model"),T=require("../models/TransaccionPersonal");
+const {copiarSolicitudCaja}=require("./copiaSolicitudCajaPersonal.service"),{serializarEscrituraFuente}=require("./proteccionOriginalCompensadoPersonal.service");
 const auditoria=require("../security/contextoAuditoriaCuentaPersonal.service");
 const {indiceExacto}=require("../security/auditoriaIndicesMongoV81.service");
 const falla=(m,c=409)=>Object.assign(new Error(m),{statusCode:c});
@@ -36,13 +37,15 @@ async function verificarFuentes(r,session){
 function resumen(r){return{confirmado:true,solicitudId:r.solicitudId,solicitudHuella:r.solicitudHuella,cuentaId:String(r.cuentaId),hash:r.hashActual,ruta:"/cuentas",metodo:"POST",certificaEstadoActual:false,contextoAuditoria:auditoria.resumen(r.auditoriaContexto)};}
 const resultado=(r,duplicado)=>({cuenta:r.original,recibo:resumen(r),duplicado});
 async function crear(usuarioId,solicitudId,solicitud,opciones={}){
+ const copia=copiarSolicitudCaja(usuarioId,{solicitudId,solicitud});usuarioId=copia.usuarioId;({solicitudId,solicitud}=copia.input);
  validarIdentidad(usuarioId,solicitudId);const datos=validarSolicitud(solicitud),huella=huellaSolicitud(solicitud),capturar=auditoria.resolver(usuarioId,opciones);await exigirIndices();const session=await mongoose.startSession();let salida;
  try{await session.withTransaction(async()=>{
   const previo=await buscar(usuarioId,solicitudId,session);if(previo){if(previo.solicitudHuella!==huella)throw falla("La clave de cuenta ya identifica otros datos");await verificarFuentes(previo,session);salida=resultado(previo,true);return;}
-  const cuentas=await C.find({usuarioId}).select("nombre").limit(501).maxTimeMS(5000).session(session).lean();if(cuentas.length>500)throw falla("Demasiadas cuentas para verificar nombres; requiere revisión",503);
+  const cuentas=await C.find({usuarioId}).select("nombre").limit(501).maxTimeMS(5000).session(session).lean();if(cuentas.length>=500)throw falla("Demasiadas cuentas para verificar nombres; requiere revisión",503);
   if(cuentas.some(c=>typeof c.nombre!=="string"||normalizarNombre(c.nombre)===datos.nombre))throw falla("Ya existe una cuenta con ese nombre; revisa o recupera la original");
   const huerfano=await T.collection.findOne({usuarioId:oid(usuarioId),cuentaId:null,impactoCaja:{$ne:false}},{session,maxTimeMS:5000});if(huerfano)throw falla("Hay movimientos sin cuenta identificada. Revisa su conciliación antes de crear otra cuenta");
   const auditoriaContexto=capturar();
+  await serializarEscrituraFuente(usuarioId,session);
   const [cuenta]=await C.create([{usuarioId,...datos}],{session});let evento=null;
   if(solicitud.saldoVerificado){const [e]=await O.create([{usuarioId,eventId:crypto.randomUUID(),eventName:"SALDO_CUENTA_RECONCILIADO",aggregateType:"CUENTA_FINANCIERA_PERSONAL",aggregateId:cuenta._id,payload:{cuentaId:String(cuenta._id),saldoMinor:datos.saldoMinor,saldoAnclaEn:solicitud.fechaSaldo,origenSaldo:"USUARIO",motivo:"APERTURA_DECLARADA",solicitudId}}],{session});evento=await O.collection.findOne({_id:e._id,usuarioId:oid(usuarioId)},{session,maxTimeMS:5000});if(!evento)throw falla("Evento de apertura ausente");}
   const original=await C.collection.findOne({_id:cuenta._id,usuarioId:oid(usuarioId)},{session,maxTimeMS:5000});if(!original)throw falla("Cuenta original ausente");
@@ -50,5 +53,5 @@ async function crear(usuarioId,solicitudId,solicitud,opciones={}){
  },{readConcern:{level:"snapshot"},writeConcern:{w:"majority"},readPreference:"primary"});return salida;
  }catch(e){if(e.code===11000)throw falla("Cuenta o solicitud ya registrada; consulta su recibo antes de repetirla");throw e;}finally{await session.endSession();}
 }
-async function consultar(usuarioId,solicitudId){validarIdentidad(usuarioId,solicitudId);await exigirIndices();const session=await mongoose.startSession();let salida;try{await session.withTransaction(async()=>{const r=await buscar(usuarioId,solicitudId,session);if(!r)throw falla("No hay recibo verificable de esa cuenta; continúa sin confirmar",404);await verificarFuentes(r,session);salida=resumen(r);},{readConcern:{level:"snapshot"},readPreference:"primary"});return salida;}finally{await session.endSession();}}
+async function consultar(usuarioId,solicitudId){const copia=copiarSolicitudCaja(usuarioId,{solicitudId});usuarioId=copia.usuarioId;({solicitudId}=copia.input);validarIdentidad(usuarioId,solicitudId);await exigirIndices();const session=await mongoose.startSession();let salida;try{await session.withTransaction(async()=>{const r=await buscar(usuarioId,solicitudId,session);if(!r)throw falla("No hay recibo verificable de esa cuenta; continúa sin confirmar",404);await verificarFuentes(r,session);salida=resumen(r);},{readConcern:{level:"snapshot"},readPreference:"primary"});return salida;}finally{await session.endSession();}}
 module.exports={crear,consultar,exigirIndices,validarIdentidad,validarSolicitud,normalizarNombre,huellaSolicitud,hash,verificar,resumen};

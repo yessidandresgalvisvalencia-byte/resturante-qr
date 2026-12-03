@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r183 — 3 de diciembre de 2026 (Colombia)
+## Corte vigente r184 — 3 de diciembre de 2026 (Colombia)
+
+Padredd0a18a8/base652126a verificados;389 abierto/no fusionado,407 issue abierto/cuatro comentarios;Actions padre sin runs. [APERTURA_CUENTA_CONTROL_V81.md](APERTURA_CUENTA_CONTROL_V81.md) conserva plan/criterios/evidencias/inventario/límites/checkpoint/siguiente paso.
+
+Un bloque: apertura recuperable/saldo inicial toma control compartido antes de INSERT; captura identidad/cuerpo antes de await y GET conserva identidad. Replay/GET sin escritor; rollback/retry no duplican cuenta/Outbox/recibo/control. Entrada heredada sin clave/consentimiento rechaza409; capacidad500 bloquea501.14 nuevas/21dirigidas OK; módulo1987aprobadas/9omisiones;ci:personal349/4;0fallos/cancelaciones finales. Regresión de Home actualizada a validación funcional; gates intactos. Helper FP_APERTURA_CONTROL_COMPARTIDO preparado; Mongo real pendiente. Sin reservas ni cobertura global acreditada.
+
+Siguiente: coordinación de creación/ciclo de metas y orden global, inventario de escritores/consumidores antiguos/capacidad/compatibilidad; CI/Mongo autorizados/roles/índices/aliases. #407/custodia/auditoría independientes, backup/retención/accesos/credenciales/restore aislado/RPO-RTO, históricos/migración/configuración/UI/dispositivos/seguridad/concurrencia/carga/informe final pendientes. Sin merge, Render, main, Empresarial, Blushéa, datos reales ni costos; tarea activa.
+
+
+## Antecedente r183 — 3 de diciembre de 2026 (Colombia)
 
 Padre3779d497/base652126a verificados;389 abierto/no fusionado,407 issue abierto/cuatro comentarios revisados;Actions padre sin runs, workflow V81 activo. [CONCILIACION_CICLO_CONTROL_V81.md](CONCILIACION_CICLO_CONTROL_V81.md) conserva plan/criterios/evidencias/inventario/límites/checkpoint/siguiente paso.
 
