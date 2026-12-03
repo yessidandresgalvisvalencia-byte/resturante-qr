@@ -452,6 +452,7 @@ router.get("/creditos/confirmacion-creacion/:solicitudId",async(req,res)=>{
 });
 router.get("/metas/revision-fuentes",require("./services/revisionFuentesMetaPersonal.handler").crear());
 router.get("/metas/recibos-ciclo/:solicitudId",require("./services/cicloMetaPersonal.handler").crear("RECIBO"));
+router.get("/metas/:id/simulacion-aporte",limiteCalendarioIngreso,require("./services/simulacionAporteMetaPersonal.handler").crear());
 router.get("/metas/:id/historial",require("./services/cicloMetaPersonal.handler").crear("HISTORIAL"));
 router.post("/metas/:id/adoptar-legado",limiteCalendarioIngreso,require("./services/cicloMetaPersonal.handler").crear("ADOPCION"));
 router.post("/metas/:id/corregir",limiteCalendarioIngreso,require("./services/cicloMetaPersonal.handler").crear("CORRECCION"));

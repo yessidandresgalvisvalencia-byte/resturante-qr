@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r179 — 3 de diciembre de 2026 (Colombia)
+## Corte vigente r180 — 3 de diciembre de 2026 (Colombia)
+
+Padre1ef29db9/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin runs. [SIMULACION_APORTE_META_V81.md](SIMULACION_APORTE_META_V81.md) conserva criterios/evidencias/límites/checkpoint/plan.
+
+Un bloque de simulación de aporte: GET propio/versionado y UI, meta/contexto + Home en mismo snapshot/corte, validación completa de Disponible Hoy, resta BigInt sin sumar acumulado declarado. Solo lectura, no autoriza gasto/aporte ni reserva/vincula cuenta/mueve caja. Falta de evidencia conserva importes null; UI rechaza respuestas cruzadas/tardías y solo usa GET, sin solicitud pendiente.16nuevas/32dirigidas OK; módulo1931aprobadas/9omisiones;ci:personal349/4;0fallos/cancelaciones. Helper FP_META_SIMULACION_APORTE preparado, no Mongo real acreditado.
+
+Siguiente: CI/Mongo autorizados, simulación con caja/horizonte y dispositivos reales; aporte/reserva/liberación financieros con cuenta propia, confirmación, ledger/recibos/idempotencia y serialización contra todos los escritores de caja. Históricos/roles/índices/presupuesto global, #407/custodia/auditoría reales, backups/retención/accesos/credenciales/restore aislado/RPO-RTO, migración/configuración/seguridad/carga/informe final pendientes. Sin merge, Render, main, Empresarial, Blushéa, datos reales ni costos; tarea activa.
+
+
+## Antecedente r179 — 3 de diciembre de 2026 (Colombia)
 
 Padre5723a020/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin runs. [RECIBOS_REVISION_LECTURA_BSON_V81.md](RECIBOS_REVISION_LECTURA_BSON_V81.md) conserva criterios/evidencia/límites/checkpoint/plan.
 
