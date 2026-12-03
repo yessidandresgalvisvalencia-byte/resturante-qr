@@ -5,94 +5,6 @@ function claveConfiguracionFinancieraGRUK() {
   }
   return getRestaurantId();
 }
-function recomendarMargenSeguridad() {
-  const riesgoInsumos = document.getElementById("riesgoInsumos")?.value || "bajo";
-  const riesgoDescuentos = document.getElementById("riesgoDescuentos")?.value || "bajo";
-  const riesgoDesperdicio = document.getElementById("riesgoDesperdicio")?.value || "bajo";
-
-  let margen = 0.02;
-
-  if (riesgoInsumos === "medio") margen += 0.01;
-  if (riesgoInsumos === "alto") margen += 0.02;
-
-  if (riesgoDescuentos === "medio") margen += 0.01;
-  if (riesgoDescuentos === "alto") margen += 0.02;
-
-  if (riesgoDesperdicio === "medio") margen += 0.01;
-  if (riesgoDesperdicio === "alto") margen += 0.02;
-
-  margen = Number(margen.toFixed(2));
-
-  const input = document.getElementById("margenSeguridadGeneral");
-  if (input) input.value = margen;
-
-  const estado = document.getElementById("estadoConfiguracionFinanciera");
-  if (estado) {
-    estado.innerHTML = `
-      <div class="card">
-        <p>Margen de seguridad recomendado por GRUK: <strong>${(margen * 100).toFixed(0)}%</strong></p>
-      </div>
-    `;
-  }
-}
-
-function guardarConfiguracionFinanciera() {
-  const restaurantId = claveConfiguracionFinancieraGRUK();
-
-  const margenSeguridad =
-    Number(document.getElementById("margenSeguridadGeneral")?.value || 0.02);
-
-  const config = {
-    margenSeguridad,
-    fechaActualizacion: new Date().toISOString()
-  };
-
-  localStorage.setItem(
-    `configFinanciera_${restaurantId}`,
-    JSON.stringify(config)
-  );
-
-  const estado = document.getElementById("estadoConfiguracionFinanciera");
-
-  if (estado) {
-    estado.innerHTML = `
-      <div class="card">
-        <p>Configuración financiera guardada.</p>
-        <p>Margen de seguridad: <strong>${(margenSeguridad * 100).toFixed(2)}%</strong></p>
-      </div>
-    `;
-  }
-}
-
-function cargarConfiguracionFinanciera() {
-  const restaurantId = claveConfiguracionFinancieraGRUK();
-
-  const config =
-    JSON.parse(localStorage.getItem(`configFinanciera_${restaurantId}`)) || {
-      margenSeguridad: 0.02
-    };
-
-  const input = document.getElementById("margenSeguridadGeneral");
-
-  if (input) {
-    input.value = config.margenSeguridad;
-  }
-
-  const estado = document.getElementById("estadoConfiguracionFinanciera");
-
-  if (estado) {
-    estado.innerHTML = `
-      <div class="card">
-        <p>Configuración actual cargada.</p>
-        <p>Margen de seguridad: <strong>${(Number(config.margenSeguridad || 0.02) * 100).toFixed(2)}%</strong></p>
-      </div>
-    `;
-  }
-}
-
-function inicializarConfiguracionGRUK() {
-  cargarConfiguracionFinanciera();
-}
 function guardarConfiguracionFinanciera() {
 
 const restaurantId = claveConfiguracionFinancieraGRUK();
@@ -103,6 +15,11 @@ document.getElementById(
 "margenSeguridadGeneral"
 ).value || 0.02
 );
+
+if (!Number.isFinite(margenSeguridad) || margenSeguridad < 0.02 || margenSeguridad > 1) {
+  mostrarToast("Ingresa un margen válido entre 2% y 100%.", "error");
+  return;
+}
 
 let nivelMargen = "";
 let explicacionMargen = "";
@@ -142,10 +59,12 @@ localStorage.setItem(
   JSON.stringify({
     margenSeguridad,
     nivelMargen,
-    explicacionMargen
+    explicacionMargen,
+    fechaActualizacion: new Date().toISOString()
   })
 );
 
+void sincronizarConfiguracionFinancieraGRUK();
 const estado =
 document.getElementById(
 "estadoConfiguracionFinanciera"
@@ -674,7 +593,8 @@ async function inicializarConfiguracionGRUK() {
   cargarConfiguracionFinanciera();
 
   try {
-    await cargarConfiguracionInteligenciaGRUK();\n    await cargarConfiguracionFiscalGRUK();
+    await cargarConfiguracionInteligenciaGRUK();
+    await cargarConfiguracionFiscalGRUK();
   } catch (error) {
     const estado =
       document.getElementById(
@@ -722,3 +642,35 @@ async function guardarConfiguracionFiscalGRUK(){
  const res=await grukFetch("/api/facturacion-v2/configuracion-fiscal",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}),d=await res.json();if(!res.ok||!d.ok)throw new Error(d.error||"No fue posible guardar la configuración fiscal");pintarEstadoFiscalGRUK(d.estado);mostrarToast("Configuración fiscal guardada","success");
 }
 window.guardarConfiguracionFiscalGRUK=guardarConfiguracionFiscalGRUK;
+
+let configSyncActivoGRUK=false;
+async function sincronizarConfiguracionFinancieraGRUK(){
+  if(configSyncActivoGRUK || !navigator.onLine || typeof contextoEmpresaGRUK==="undefined" || !contextoEmpresaGRUK?.sedeId)return;
+  const ctx=contextoEmpresaGRUK, clave="configFinanciera_"+claveConfiguracionFinancieraGRUK();
+  const marca=clave+"_sync_"+ctx.empresaId+"_"+ctx.sedeId;
+  const url="/api/finanzas/planificacion/"+encodeURIComponent(ctx.sedeId)+"/configuracion";
+  configSyncActivoGRUK=true;
+  try{
+    const local=localStorage.getItem(clave), meta=JSON.parse(localStorage.getItem(marca)||"null");
+    const res=await grukFetch(url,{cache:"no-store"});
+    if(!res.ok)throw new Error("Consulta no disponible");
+    const remoto=await res.json();
+    if(ctx!==contextoEmpresaGRUK || local!==localStorage.getItem(clave))return;
+    const base=JSON.stringify(local===null?null:[JSON.parse(local)]), servidor=JSON.stringify(remoto.datos);
+    if(base===servidor){localStorage.setItem(marca,JSON.stringify({revision:remoto.revision,base}));return;}
+    if(local===null || meta?.base===base){
+      const d=remoto.datos?.[0];
+      if(!d || !Number.isFinite(d.margenSeguridad) || d.margenSeguridad<0.02 || d.margenSeguridad>1)return;
+      localStorage.setItem(clave,JSON.stringify(d));
+      localStorage.setItem(marca,JSON.stringify({revision:remoto.revision,base:servidor}));
+      cargarConfiguracionFinanciera();return;
+    }
+    if(!(remoto.revision===0 || meta?.revision===remoto.revision)){mostrarToast("Conflicto de configuración: datos locales conservados.","error");return;}
+    const put=await grukFetch(url,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({revision:remoto.revision,datos:JSON.parse(base)})});
+    if(!put.ok)throw new Error("Sincronización no confirmada");
+    const confirmado=await put.json();
+    localStorage.setItem(marca,JSON.stringify({revision:confirmado.revision,base}));
+  }catch(error){console.warn("Configuración pendiente de sincronización",error);}
+  finally{configSyncActivoGRUK=false;}
+}
+window.addEventListener("online",sincronizarConfiguracionFinancieraGRUK);

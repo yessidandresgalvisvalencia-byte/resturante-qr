@@ -240,10 +240,12 @@ if (nombreModulo === "mensajes" && typeof inicializarMensajesGRUK === "function"
   }
 
   if (nombreModulo === "configuracion" && typeof inicializarConfiguracionGRUK === "function") {
-    inicializarConfiguracionGRUK();
+    if (typeof sincronizarConfiguracionFinancieraGRUK === "function") await sincronizarConfiguracionFinancieraGRUK();
+    await inicializarConfiguracionGRUK();
   }
 
   if (nombreModulo === "finanzas" && typeof calcularFinanzasGRUK === "function") {
+    if (typeof sincronizarPresupuestoGRUK === "function") await sincronizarPresupuestoGRUK();
     const contenedor = document.getElementById("resultadoFinanzasGRUK");
 
     if (contenedor && typeof generarBloqueFinancieroGRUK === "function") {

@@ -977,7 +977,7 @@ async function inicializarJuntaDirectivaGRUK() {
       document.getElementById("juntaAbrirGRUK");
 
     if (botonAbrir) {
-      botonAbrir.addEventListener("click", () => {
+      botonAbrir.onclick = () => {
         abrirJuntaDirectivaGRUK().catch((error) => {
           console.error("Junta apertura:", error);
           alert(
@@ -985,14 +985,14 @@ async function inicializarJuntaDirectivaGRUK() {
             "No fue posible abrir la Junta."
           );
         });
-      });
+      };
     }
 
     const botonEnviar =
       document.getElementById("juntaEnviarGRUK");
 
     if (botonEnviar) {
-      botonEnviar.addEventListener("click", () => {
+      botonEnviar.onclick = () => {
         agregarIntervencionJuntaGRUK().catch((error) => {
           console.error("Junta pregunta:", error);
           alert(
@@ -1000,14 +1000,14 @@ async function inicializarJuntaDirectivaGRUK() {
             "No fue posible consultar a los expertos."
           );
         });
-      });
+      };
     }
 
     const botonCerrar =
       document.getElementById("juntaCerrarGRUK");
 
     if (botonCerrar) {
-      botonCerrar.addEventListener("click", () => {
+      botonCerrar.onclick = () => {
         cerrarJuntaDirectivaGRUK().catch((error) => {
           console.error("Junta cierre:", error);
           alert(
@@ -1015,7 +1015,7 @@ async function inicializarJuntaDirectivaGRUK() {
             "No fue posible cerrar la Junta."
           );
         });
-      });
+      };
     }
   } catch (error) {
     console.error("Junta Directiva:", error);

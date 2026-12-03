@@ -1558,8 +1558,7 @@ ${formatoCOPFinanzas(ventasEquilibrio)}.
   `;
 }
 function guardarPresupuestoGRUK() {
-  const restaurantId =
-    getRestaurantIdFinanzas();
+  const restaurantId = claveFinanzasGRUK();
 
   const ventas =
     Number(document.getElementById("presupuestoVentas").value || 0);
@@ -1567,6 +1566,7 @@ function guardarPresupuestoGRUK() {
   const utilidad =
     Number(document.getElementById("presupuestoUtilidad").value || 0);
 
+  if (![ventas,utilidad].every(Number.isFinite) || ventas < 0) { mostrarToast("Metas financieras inválidas.","error"); return; }
   localStorage.setItem(
     `presupuestoVentas_${restaurantId}`,
     ventas
@@ -1584,6 +1584,7 @@ function guardarPresupuestoGRUK() {
       <p>Meta utilidad: <strong>${formatoCOPFinanzas(utilidad)}</strong></p>
     </div>
   `;
+  void sincronizarPresupuestoGRUK();
 }
 function calcularPrecioInteligenteGRUK(producto, finanzas) {
 
@@ -2745,14 +2746,15 @@ function generarMotorInteligenciaGRUK(contexto = {}) {
 
 window.calcularPrecioInteligente = calcularPrecioInteligente;
 function guardarPresupuestoGerencial() {
-  const restaurantId = getRestaurantId();
+  const restaurantId = claveFinanzasGRUK();
 
   const presupuestoVentas =
-    Number(document.getElementById("presupuestoVentas").value || 0);
+    Number(document.getElementById("presupuestoVentasGerencial").value || 0);
 
   const presupuestoUtilidad =
-    Number(document.getElementById("presupuestoUtilidad").value || 0);
+    Number(document.getElementById("presupuestoUtilidadGerencial").value || 0);
 
+  if (![presupuestoVentas,presupuestoUtilidad].every(Number.isFinite) || presupuestoVentas < 0) { mostrarToast("Metas financieras inválidas.","error"); return; }
   localStorage.setItem(
     `presupuestoVentas_${restaurantId}`,
     presupuestoVentas
@@ -2799,6 +2801,7 @@ function guardarPresupuestoGerencial() {
       </p>
     </div>
   `;
+  void sincronizarPresupuestoGRUK();
 }
 async function cerrarMesFinanciero() {
   const restaurantId =
@@ -5058,3 +5061,37 @@ window.aprobarReservaDuenoGRUK =
 
 window.registrarRetiroDuenoGRUK =
   registrarRetiroDuenoGRUK;
+
+let presupuestoSyncActivoGRUK = false;
+async function sincronizarPresupuestoGRUK() {
+  if (presupuestoSyncActivoGRUK || !navigator.onLine || typeof contextoEmpresaGRUK === "undefined" || !contextoEmpresaGRUK?.sedeId) return;
+  const ctx = contextoEmpresaGRUK, id = claveFinanzasGRUK();
+  const keys = ["presupuestoVentas_"+id,"presupuestoUtilidad_"+id];
+  const marca = "presupuestoSync_"+ctx.empresaId+"_"+ctx.sedeId;
+  const url = "/api/finanzas/planificacion/"+encodeURIComponent(ctx.sedeId)+"/presupuestos";
+  const leer = () => keys.map(k=>localStorage.getItem(k));
+  presupuestoSyncActivoGRUK = true;
+  try {
+    const inicial = leer(), meta = JSON.parse(localStorage.getItem(marca)||"null");
+    const res = await grukFetch(url,{cache:"no-store"});
+    if (!res.ok) throw new Error("Consulta no disponible");
+    const remoto = await res.json();
+    if (ctx !== contextoEmpresaGRUK || JSON.stringify(inicial)!==JSON.stringify(leer())) return;
+    const actual = inicial.every(v=>v===null) ? null : [{ventas:Number(inicial[0]||0),utilidad:Number(inicial[1]||0)}];
+    const base = JSON.stringify(actual), servidor = JSON.stringify(remoto.datos);
+    if (base===servidor) {localStorage.setItem(marca,JSON.stringify({revision:remoto.revision,base}));return;}
+    if (actual===null || (meta && meta.base===base)) {
+      const d=remoto.datos?.[0];
+      if (!d || ![d.ventas,d.utilidad].every(Number.isFinite)) return;
+      keys.forEach((k,i)=>localStorage.setItem(k,String(i===0?d.ventas:d.utilidad)));
+      localStorage.setItem(marca,JSON.stringify({revision:remoto.revision,base:servidor}));return;
+    }
+    if (!(remoto.revision===0 || (meta && meta.revision===remoto.revision))) {mostrarToast("Conflicto de presupuesto: metas locales conservadas.","error");return;}
+    const put=await grukFetch(url,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({revision:remoto.revision,datos:actual})});
+    if (!put.ok) throw new Error("Sincronización no confirmada");
+    const confirmado=await put.json();
+    localStorage.setItem(marca,JSON.stringify({revision:confirmado.revision,base}));
+  } catch(error) {console.warn("Presupuesto pendiente de sincronización",error);}
+  finally {presupuestoSyncActivoGRUK=false;}
+}
+window.addEventListener("online",sincronizarPresupuestoGRUK);

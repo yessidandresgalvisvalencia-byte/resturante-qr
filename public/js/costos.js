@@ -2,9 +2,11 @@ let centrosCostoGRUK = [];
 let costosGRUK = [];
 
 function getRestaurantIdCostosGRUK() {
+  if (typeof contextoEmpresaGRUK !== 'undefined' && contextoEmpresaGRUK && !contextoEmpresaGRUK.restaurantId) return 'empresa_'+contextoEmpresaGRUK.empresaId+'_sede_'+contextoEmpresaGRUK.sedeId;
   return getRestaurantId();
 }
 
+function escaparCostoGRUK(v) { return String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function formatoCOPCostos(valor) {
   return "$" + Math.round(Number(valor || 0)).toLocaleString("es-CO");
 }
@@ -15,13 +17,22 @@ async function inicializarCostosGRUK() {
   pintarSelectsCostosGRUK();
   pintarCentrosCostoGRUK();
   pintarCostosGRUK();
+  await sincronizarCostosGRUK();
 }
 
+function leerCostosPersistentesGRUK(clave) {
+  const actual = localStorage.getItem(clave);
+  const anterior = sessionStorage.getItem(clave);
+  const datos = JSON.parse(actual ?? anterior ?? "null");
+  if (datos !== null && !Array.isArray(datos)) throw new Error("Registro de costos inválido");
+  if (actual === null && anterior !== null) localStorage.setItem(clave, anterior);
+  return datos;
+}
 function cargarCentrosCostoGRUK() {
   const restaurantId = getRestaurantIdCostosGRUK();
 
   centrosCostoGRUK =
-    JSON.parse(sessionStorage.getItem(`centrosCosto_GRUK_${restaurantId}`)) || [
+    leerCostosPersistentesGRUK(`centrosCosto_GRUK_${restaurantId}`) || [
       { codigo: "10", nombre: "Alimentos y bebidas" },
       { codigo: "20", nombre: "Lavandería" },
       { codigo: "30", nombre: "Comunicaciones" },
@@ -33,26 +44,28 @@ function cargarCentrosCostoGRUK() {
 function guardarCentrosCostoGRUK() {
   const restaurantId = getRestaurantIdCostosGRUK();
 
-  sessionStorage.setItem(
+  localStorage.setItem(
     `centrosCosto_GRUK_${restaurantId}`,
     JSON.stringify(centrosCostoGRUK)
   );
+  void sincronizarCostosGRUK();
 }
 
 function cargarCostosGRUK() {
   const restaurantId = getRestaurantIdCostosGRUK();
 
   costosGRUK =
-    JSON.parse(sessionStorage.getItem(`costos_GRUK_${restaurantId}`)) || [];
+    leerCostosPersistentesGRUK(`costos_GRUK_${restaurantId}`) || [];
 }
 
 function guardarCostosLocalGRUK() {
   const restaurantId = getRestaurantIdCostosGRUK();
 
-  sessionStorage.setItem(
+  localStorage.setItem(
     `costos_GRUK_${restaurantId}`,
     JSON.stringify(costosGRUK)
   );
+  void sincronizarCostosGRUK();
 }
 
 function pintarSelectsCostosGRUK() {
@@ -70,8 +83,8 @@ function pintarSelectsCostosGRUK() {
     select.innerHTML = `
       <option value="">Selecciona departamento</option>
       ${centrosCostoGRUK.map(c => `
-        <option value="${c.codigo}">
-          ${c.codigo} · ${c.nombre}
+        <option value="${escaparCostoGRUK(c.codigo)}">
+          ${escaparCostoGRUK(c.codigo)} · ${escaparCostoGRUK(c.nombre)}
         </option>
       `).join("")}
     `;
@@ -95,8 +108,7 @@ function agregarCentroCostoGRUK() {
   }
 
   centrosCostoGRUK.push({ codigo, nombre });
-
-  guardarCentrosCostoGRUK();
+  try { guardarCentrosCostoGRUK(); } catch (error) { centrosCostoGRUK.pop(); mostrarToast("No se pudo guardar el centro de costo.", "error"); return; }
   pintarCentrosCostoGRUK();
   pintarSelectsCostosGRUK();
 
@@ -123,8 +135,8 @@ function pintarCentrosCostoGRUK() {
       <tbody>
         ${centrosCostoGRUK.map((c, index) => `
           <tr>
-            <td>${c.codigo}</td>
-            <td>${c.nombre}</td>
+            <td>${escaparCostoGRUK(c.codigo)}</td>
+            <td>${escaparCostoGRUK(c.nombre)}</td>
             <td>
               <button onclick="eliminarCentroCostoGRUK(${index})">
                 Eliminar
@@ -138,8 +150,10 @@ function pintarCentrosCostoGRUK() {
 }
 
 function eliminarCentroCostoGRUK(index) {
+  if (!Number.isInteger(index) || index < 0 || index >= centrosCostoGRUK.length) return;
+  const anteriores = centrosCostoGRUK.slice();
   centrosCostoGRUK.splice(index, 1);
-  guardarCentrosCostoGRUK();
+  try { guardarCentrosCostoGRUK(); } catch (error) { centrosCostoGRUK = anteriores; mostrarToast("No se pudo guardar el cambio.", "error"); return; }
   pintarCentrosCostoGRUK();
   pintarSelectsCostosGRUK();
 }
@@ -157,7 +171,7 @@ function guardarCostoGRUK() {
   const metodo = document.getElementById("costoMetodoDistribucion")?.value;
   const observacion = document.getElementById("costoObservacion")?.value.trim();
 
-  if (!concepto || !tipo || valor <= 0 || !departamento) {
+  if (!concepto || !tipo || !Number.isFinite(valor) || valor <= 0 || !departamento) {
     alert("Completa concepto, tipo, valor y departamento.");
     return;
   }
@@ -176,7 +190,7 @@ function guardarCostoGRUK() {
   };
 
   costosGRUK.push(costo);
-  guardarCostosLocalGRUK();
+  try { guardarCostosLocalGRUK(); } catch (error) { costosGRUK.pop(); mostrarToast("No se pudo guardar el costo.", "error"); return; }
 
   limpiarFormularioCostoGRUK();
   pintarCostosGRUK();
@@ -246,11 +260,11 @@ function pintarCostosGRUK() {
         <tbody>
           ${costosGRUK.map(c => `
             <tr>
-              <td>${c.concepto}</td>
-              <td>${traducirTipoCostoGRUK(c.tipo)}</td>
+              <td>${escaparCostoGRUK(c.concepto)}</td>
+              <td>${escaparCostoGRUK(traducirTipoCostoGRUK(c.tipo))}</td>
               <td>${formatoCOPCostos(c.valor)}</td>
-              <td>${c.departamentoNombre}</td>
-              <td>${traducirMetodoCostoGRUK(c.metodo)}</td>
+              <td>${escaparCostoGRUK(c.departamentoNombre)}</td>
+              <td>${escaparCostoGRUK(traducirMetodoCostoGRUK(c.metodo))}</td>
               <td>${new Date(c.fecha).toLocaleDateString("es-CO")}</td>
             </tr>
           `).join("")}
@@ -296,7 +310,7 @@ function analizarServicioPublicoGRUK() {
   const consumo = Number(document.getElementById("servicioPublicoConsumo")?.value || 0);
   const unidad = document.getElementById("servicioPublicoUnidad")?.value.trim();
 
-  if (!valor || !consumo || !unidad) {
+  if (!Number.isFinite(valor) || !Number.isFinite(consumo) || valor <= 0 || consumo <= 0 || !unidad) {
     alert("Completa valor, consumo y unidad.");
     return;
   }
@@ -310,8 +324,8 @@ function analizarServicioPublicoGRUK() {
       <h3>Análisis de servicio público</h3>
       <p><strong>Servicio:</strong> ${tipo}</p>
       <p><strong>Valor factura:</strong> ${formatoCOPCostos(valor)}</p>
-      <p><strong>Consumo:</strong> ${consumo} ${unidad}</p>
-      <p><strong>Costo por unidad:</strong> ${formatoCOPCostos(costoUnidad)} por ${unidad}</p>
+      <p><strong>Consumo:</strong> ${consumo} ${escaparCostoGRUK(unidad)}</p>
+      <p><strong>Costo por unidad:</strong> ${formatoCOPCostos(costoUnidad)} por ${escaparCostoGRUK(unidad)}</p>
 
       <p>
         GRUK recomienda distribuir este costo por consumo real cuando sea posible.
@@ -328,7 +342,7 @@ function calcularLavanderiaGRUK() {
   const departamento = document.getElementById("lavanderiaDepartamento")?.value;
   const prendasDepto = Number(document.getElementById("lavanderiaPrendasDepartamento")?.value || 0);
 
-  if (!totalCargos || !totalPrendas || !departamento || !prendasDepto) {
+  if (![totalCargos,totalPrendas,prendasDepto].every(Number.isFinite) || totalCargos <= 0 || totalPrendas <= 0 || !departamento || prendasDepto <= 0 || prendasDepto > totalPrendas) {
     alert("Completa los datos de lavandería.");
     return;
   }
@@ -348,11 +362,11 @@ function calcularLavanderiaGRUK() {
 
       <hr>
 
-      <p><strong>Departamento:</strong> ${obtenerNombreCentroCostoGRUK(departamento)}</p>
+      <p><strong>Departamento:</strong> ${escaparCostoGRUK(obtenerNombreCentroCostoGRUK(departamento))}</p>
       <p><strong>Prendas del departamento:</strong> ${prendasDepto}</p>
       <p><strong>Costo aplicado:</strong> ${formatoCOPCostos(costoDepartamento)}</p>
 
-      <button onclick="registrarCostoCalculadoGRUK('Lavandería', 'lavanderia', ${costoDepartamento}, '${departamento}', 'prendas')">
+      <button onclick="registrarCostoCalculadoGRUK('Lavandería', 'lavanderia', ${costoDepartamento}, ${escaparCostoGRUK(JSON.stringify(departamento))}, 'prendas')">
         Registrar como costo
       </button>
     </div>
@@ -366,7 +380,7 @@ function calcularDepreciacionGRUK() {
   const vidaUtil = Number(document.getElementById("activoVidaUtil")?.value || 0);
   const adiciones = Number(document.getElementById("activoAdiciones")?.value || 0);
 
-  if (!activo || !departamento || !costo || !vidaUtil) {
+  if (!activo || !departamento || ![costo,vidaUtil,adiciones].every(Number.isFinite) || costo <= 0 || vidaUtil <= 0 || adiciones < 0) {
     alert("Completa activo, departamento, costo y vida útil.");
     return;
   }
@@ -381,8 +395,8 @@ function calcularDepreciacionGRUK() {
     <div class="card">
       <h3>Depreciación del activo</h3>
 
-      <p><strong>Activo:</strong> ${activo}</p>
-      <p><strong>Departamento:</strong> ${obtenerNombreCentroCostoGRUK(departamento)}</p>
+      <p><strong>Activo:</strong> ${escaparCostoGRUK(activo)}</p>
+      <p><strong>Departamento:</strong> ${escaparCostoGRUK(obtenerNombreCentroCostoGRUK(departamento))}</p>
       <p><strong>Base depreciable:</strong> ${formatoCOPCostos(baseDepreciable)}</p>
       <p><strong>Vida útil:</strong> ${vidaUtil} meses</p>
 
@@ -391,7 +405,7 @@ function calcularDepreciacionGRUK() {
       <p><strong>Depreciación mensual:</strong> ${formatoCOPCostos(depreciacionMensual)}</p>
       <p><strong>Depreciación diaria:</strong> ${formatoCOPCostos(depreciacionDiaria)}</p>
 
-      <button onclick="registrarCostoCalculadoGRUK('Depreciación ${activo}', 'depreciacion', ${depreciacionMensual}, '${departamento}', 'directo')">
+      <button onclick="registrarCostoCalculadoGRUK(${escaparCostoGRUK(JSON.stringify("Depreciación "+activo))}, 'depreciacion', ${depreciacionMensual}, ${escaparCostoGRUK(JSON.stringify(departamento))}, 'directo')">
         Registrar depreciación mensual
       </button>
     </div>
@@ -404,7 +418,7 @@ function calcularAlimentacionEmpleadosGRUK() {
   const dias = Number(document.getElementById("alimentacionDias")?.value || 0);
   const departamento = document.getElementById("alimentacionDepartamento")?.value;
 
-  if (!valor || !empleados || !dias || !departamento) {
+  if (![valor,empleados,dias].every(Number.isFinite) || valor <= 0 || !Number.isInteger(empleados) || empleados <= 0 || !Number.isInteger(dias) || dias <= 0 || !departamento) {
     alert("Completa alimentación, empleados, días y departamento.");
     return;
   }
@@ -421,9 +435,9 @@ function calcularAlimentacionEmpleadosGRUK() {
       <p><strong>Empleados:</strong> ${empleados}</p>
       <p><strong>Días:</strong> ${dias}</p>
       <p><strong>Costo por empleado/día:</strong> ${formatoCOPCostos(costoEmpleadoDia)}</p>
-      <p><strong>Departamento:</strong> ${obtenerNombreCentroCostoGRUK(departamento)}</p>
+      <p><strong>Departamento:</strong> ${escaparCostoGRUK(obtenerNombreCentroCostoGRUK(departamento))}</p>
 
-      <button onclick="registrarCostoCalculadoGRUK('Alimentación empleados', 'alimentacion_empleados', ${valor}, '${departamento}', 'empleados')">
+      <button onclick="registrarCostoCalculadoGRUK('Alimentación empleados', 'alimentacion_empleados', ${valor}, ${escaparCostoGRUK(JSON.stringify(departamento))}, 'empleados')">
         Registrar alimentación
       </button>
     </div>
@@ -431,6 +445,7 @@ function calcularAlimentacionEmpleadosGRUK() {
 }
 
 function registrarCostoCalculadoGRUK(concepto, tipo, valor, departamento, metodo) {
+  if (!Number.isFinite(Number(valor)) || Number(valor) <= 0 || !centrosCostoGRUK.some(c => String(c.codigo) === String(departamento))) { mostrarToast("Costo o departamento inválido.", "error"); return; }
   costosGRUK.push({
     id: Date.now(),
     restaurantId: getRestaurantIdCostosGRUK(),
@@ -444,7 +459,7 @@ function registrarCostoCalculadoGRUK(concepto, tipo, valor, departamento, metodo
     fecha: new Date().toISOString()
   });
 
-  guardarCostosLocalGRUK();
+  try { guardarCostosLocalGRUK(); } catch (error) { costosGRUK.pop(); mostrarToast("No se pudo guardar el costo.", "error"); return; }
   pintarCostosGRUK();
 
   mostrarToast("Costo calculado registrado.", "success");
@@ -528,3 +543,42 @@ function obtenerSaludoCostosGRUK() {
   if (hora >= 12 && hora < 18) return "Buenas tardes";
   return "Buenas noches";
 }
+let sincronizandoCostosGRUK = false;
+async function sincronizarCostosGRUK() {
+  if (sincronizandoCostosGRUK || !navigator.onLine || typeof contextoEmpresaGRUK === "undefined" || !contextoEmpresaGRUK?.sedeId) return;
+  const ctx = contextoEmpresaGRUK;
+  const restaurante = getRestaurantIdCostosGRUK();
+  sincronizandoCostosGRUK = true;
+  try {
+    for (const [tipo,clave] of [["centros-costos", "centrosCosto_GRUK_"+restaurante],["costos","costos_GRUK_"+restaurante]]) {
+      if (contextoEmpresaGRUK !== ctx) return;
+      const url = "/api/finanzas/planificacion/"+encodeURIComponent(ctx.sedeId)+"/"+tipo;
+      const marca = clave+"_sync_"+ctx.empresaId+"_"+ctx.sedeId;
+      const local = localStorage.getItem(clave);
+      const meta = JSON.parse(localStorage.getItem(marca)||"null");
+      const res = await grukFetch(url,{cache:"no-store"});
+      if (!res.ok) throw new Error("Consulta no disponible");
+      const remoto = await res.json();
+      if (contextoEmpresaGRUK !== ctx || local !== localStorage.getItem(clave)) continue;
+      if (local === null && remoto.datos === null) continue;
+      const servidor = JSON.stringify(remoto.datos || []);
+      if (local === servidor) {
+        localStorage.setItem(marca,JSON.stringify({revision:remoto.revision,base:local})); continue;
+      }
+      if (local === null || (meta && local === meta.base)) {
+        localStorage.setItem(clave,servidor);
+        localStorage.setItem(marca,JSON.stringify({revision:remoto.revision,base:servidor}));
+        cargarCentrosCostoGRUK(); cargarCostosGRUK(); pintarSelectsCostosGRUK(); pintarCentrosCostoGRUK(); pintarCostosGRUK(); continue;
+      }
+      if (!(remoto.revision===0 || (meta && meta.revision===remoto.revision))) {
+        mostrarToast("Conflicto de costos: datos locales conservados.","error"); continue;
+      }
+      const put = await grukFetch(url,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({revision:remoto.revision,datos:JSON.parse(local)})});
+      if (!put.ok) throw new Error("Sincronización no confirmada");
+      const confirmado = await put.json();
+      localStorage.setItem(marca,JSON.stringify({revision:confirmado.revision,base:local}));
+    }
+  } catch(error) { console.warn("Costos pendientes de sincronización",error); }
+  finally { sincronizandoCostosGRUK = false; }
+}
+window.addEventListener("online", sincronizarCostosGRUK);

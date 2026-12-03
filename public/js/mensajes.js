@@ -1,4 +1,7 @@
-const socketMensajesAdminGRUK = io();
+const socketMensajesAdminGRUK = io({autoConnect:false, auth: cb => cb({token: localStorage.getItem("grukAuthToken") || ""})});
+function escaparMensajeGRUK(v) {
+  return String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
 
 let mensajesLaboralGRUK = [];
 
@@ -13,7 +16,10 @@ function getAdminNombreGRUK() {
 async function inicializarMensajesGRUK() {
   const restaurantId = getRestaurantIdMensajesGRUK();
 
-  socketMensajesAdminGRUK.emit("laboral:unirse", restaurantId);
+  socketMensajesAdminGRUK.off("connect", unirSalaMensajesGRUK);
+  socketMensajesAdminGRUK.on("connect", unirSalaMensajesGRUK);
+  if (socketMensajesAdminGRUK.connected) unirSalaMensajesGRUK();
+  else socketMensajesAdminGRUK.connect();
 
   socketMensajesAdminGRUK.off("laboral:mensaje:nuevo");
 
@@ -26,19 +32,25 @@ async function inicializarMensajesGRUK() {
   await cargarMensajesLaboralGRUK();
 }
 
+function unirSalaMensajesGRUK() {
+  socketMensajesAdminGRUK.emit("laboral:unirse", getRestaurantIdMensajesGRUK());
+}
 async function cargarMensajesLaboralGRUK() {
   const restaurantId = getRestaurantIdMensajesGRUK();
 
   try {
-    const res = await fetch(`/laboral/mensajes/general/${restaurantId}`);
+    const res = await grukFetch(`/laboral/mensajes/general/${encodeURIComponent(restaurantId)}`);
     const data = await res.json();
 
-    mensajesLaboralGRUK = data.ok ? data.mensajes || [] : [];
+    if (!res.ok || !data.ok) throw new Error(data.mensaje || "No se pudieron cargar los mensajes");
+    if (restaurantId !== getRestaurantIdMensajesGRUK()) return;
+    mensajesLaboralGRUK = data.mensajes || [];
 
     pintarMensajesLaboralGRUK();
 
   } catch (error) {
     console.error("Error cargando mensajes:", error);
+    mostrarToast("No se pudieron cargar los mensajes", "error");
   }
 }
 
@@ -50,15 +62,12 @@ async function enviarMensajeLaboralGRUK() {
 
   const body = {
     restaurantId: getRestaurantIdMensajesGRUK(),
-    remitenteId: "admin",
-    remitenteNombre: getAdminNombreGRUK(),
-    remitenteRol: "admin",
     tipoChat: "general",
     mensaje: texto
   };
 
   try {
-    const res = await fetch("/laboral/mensajes", {
+    const res = await grukFetch("/laboral/mensajes", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -68,7 +77,7 @@ async function enviarMensajeLaboralGRUK() {
 
     const data = await res.json();
 
-    if (!data.ok) {
+    if (!res.ok || !data.ok) {
       alert(data.mensaje || "No se pudo enviar el mensaje.");
       return;
     }
@@ -112,8 +121,8 @@ function pintarMensajesLaboralGRUK() {
           padding:10px 14px;
           border-radius:14px;
         ">
-          <strong>${m.remitenteNombre || "Usuario"}</strong>
-          <p style="margin:6px 0;">${m.mensaje}</p>
+          <strong>${escaparMensajeGRUK(m.remitenteNombre || "Usuario")}</strong>
+          <p style="margin:6px 0;">${escaparMensajeGRUK(m.mensaje)}</p>
           <small style="opacity:.8;">
             ${new Date(m.createdAt || Date.now()).toLocaleTimeString("es-CO", {
               hour: "2-digit",

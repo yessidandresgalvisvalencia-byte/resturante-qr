@@ -9,6 +9,7 @@ function escaparDeudaGRUK(v) { return String(v ?? "").replace(/[&<>"']/g,c=>({"&
 async function inicializarDeudasGRUK() {
   cargarDeudasGRUK();
   mostrarDeudasGRUK();
+  await sincronizarDeudasGRUK();
 
   const finanzas = deudaMultisectorGRUK() ? {} : await calcularFinanzasGRUK(getRestaurantId());
 
@@ -33,7 +34,7 @@ async function calcularDeudaGRUK() {
 const utilidadMensual =
   Number(finanzas.utilidadNeta || finanzas.utilidadOperacional || finanzas.saldoCaja || 0);
 
-  if (!nombre || valor <= 0 || meses <= 0) {
+  if (!nombre || ![valor, tasaMensual, meses, pagoMensual].every(Number.isFinite) || valor <= 0 || !Number.isInteger(meses) || meses <= 0 || tasaMensual < 0 || pagoMensual <= 0) {
     mostrarToast("Completa los datos principales de la deuda", "error");
     return;
   }
@@ -41,6 +42,10 @@ const utilidadMensual =
   const valorFuturo = valor * Math.pow(1 + tasaMensual, meses);
   const totalPagado = pagoMensual * meses;
   const intereses = totalPagado - valor;
+  if (![valorFuturo, totalPagado, intereses].every(Number.isFinite) || totalPagado < valor) {
+    mostrarToast("Revisa el plazo y la cuota: el total debe cubrir el capital.", "error");
+    return;
+  }
   const cargaMensual = utilidadMensual > 0 ? (pagoMensual / utilidadMensual) * 100 : null;
 
   let riesgo = cargaMensual === null ? "No determinado" : "Saludable";
@@ -72,7 +77,11 @@ const utilidadMensual =
   };
 
   deudasGRUK.push(deuda);
-  guardarDeudasGRUK();
+  try { guardarDeudasGRUK(); } catch (error) {
+    deudasGRUK.pop();
+    mostrarToast("No se pudo guardar la simulación.", "error");
+    return;
+  }
   mostrarResultadoDeudaGRUK(deuda);
   mostrarDeudasGRUK();
 
@@ -127,7 +136,7 @@ function mostrarDeudasGRUK() {
       <p><strong>Total pagado:</strong> ${formatoCOP(d.totalPagado)}</p>
       <p><strong>Riesgo:</strong> ${escaparDeudaGRUK(d.riesgo)}</p>
 
-      <button onclick="eliminarDeudaGRUK(${d.id})">
+      <button onclick="eliminarDeudaGRUK(${Number.isSafeInteger(d.id) ? d.id : -1})">
         Eliminar
       </button>
     </div>
@@ -135,16 +144,60 @@ function mostrarDeudasGRUK() {
 }
 
 function eliminarDeudaGRUK(id) {
+  const anteriores = deudasGRUK;
   deudasGRUK = deudasGRUK.filter(d => d.id !== id);
-  guardarDeudasGRUK();
+  try { guardarDeudasGRUK(); } catch (error) {
+    deudasGRUK = anteriores;
+    mostrarToast("No se pudo eliminar la simulación.", "error");
+    return;
+  }
   mostrarDeudasGRUK();
   mostrarToast("Simulación eliminada", "info");
 }
 
 function guardarDeudasGRUK() {
   localStorage.setItem(claveDeudasGRUK(), JSON.stringify(deudasGRUK));
+  void sincronizarDeudasGRUK();
 }
 
 function cargarDeudasGRUK() {
-  deudasGRUK = JSON.parse(localStorage.getItem(claveDeudasGRUK())) || [];
+  const datos = JSON.parse(localStorage.getItem(claveDeudasGRUK()) || "[]");
+  if (!Array.isArray(datos)) throw new Error("Registro de deudas inválido");
+  deudasGRUK = datos;
 }
+let sincronizandoDeudasGRUK = false;
+async function sincronizarDeudasGRUK() {
+  if (sincronizandoDeudasGRUK || !navigator.onLine || typeof contextoEmpresaGRUK === "undefined" || !contextoEmpresaGRUK?.sedeId) return;
+  const clave = claveDeudasGRUK();
+  const url = "/api/finanzas/planificacion/" + encodeURIComponent(contextoEmpresaGRUK.sedeId) + "/deudas";
+  const marca = clave + "_sync";
+  sincronizandoDeudasGRUK = true;
+  try {
+    const local = localStorage.getItem(clave);
+    const meta = JSON.parse(localStorage.getItem(marca) || "null");
+    const res = await grukFetch(url,{cache:"no-store"});
+    if (!res.ok) throw new Error("Consulta no disponible");
+    const remoto = await res.json();
+    if (clave !== claveDeudasGRUK() || local !== localStorage.getItem(clave)) return;
+    const actual = local || "[]";
+    const servidor = JSON.stringify(remoto.datos || []);
+    if (actual === servidor) {
+      localStorage.setItem(marca,JSON.stringify({revision:remoto.revision,base:actual}));
+      return;
+    }
+    if (local === null || (meta && actual === meta.base)) {
+      localStorage.setItem(clave,servidor);
+      localStorage.setItem(marca,JSON.stringify({revision:remoto.revision,base:servidor}));
+      cargarDeudasGRUK(); mostrarDeudasGRUK(); return;
+    }
+    if (!(remoto.revision === 0 || (meta && meta.revision === remoto.revision))) {
+      mostrarToast("Conflicto de deudas: se conservaron los datos locales.", "error"); return;
+    }
+    const put = await grukFetch(url,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({revision:remoto.revision,datos:JSON.parse(actual)})});
+    if (!put.ok) throw new Error("Sincronización no confirmada");
+    const confirmacion = await put.json();
+    localStorage.setItem(marca,JSON.stringify({revision:confirmacion.revision,base:actual}));
+  } catch(error) { console.warn("Deudas pendientes de sincronización",error); }
+  finally { sincronizandoDeudasGRUK = false; }
+}
+window.addEventListener("online", sincronizarDeudasGRUK);
