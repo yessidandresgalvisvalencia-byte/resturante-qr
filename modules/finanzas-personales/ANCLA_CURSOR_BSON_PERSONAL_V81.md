@@ -41,3 +41,9 @@ Mongo local sigue bloqueado según `evidencias/MONGO_ARRANQUE_LOCAL_R172.json`: 
 4. Resolver #407 con custodio/anclas/auditoría independientes reales, backups durables independientes/retención/accesos/credenciales separados/restore aislado/RPO-RTO, roles sin UPDATE/DELETE histórico, índices/validadores/migración/configuración, seguridad/concurrencia/carga/UI380-1280/Safari/dispositivos y verificación final trazable.
 
 Aceptación global pendiente; tarea activa con trabajo independiente. Sin integración a feature/main ni Render, cambios Empresarial/Blushéa, datos reales, borrados, costos nuevos o certificaciones inventadas. Publicado en GitHub no equivale a desplegado/verificado en producción.
+
+## Publicación y checkpoint r176
+
+Código `6635862e054527764dc27ee236b25607abc8362d`, padre `af125f1dfa11042ab4f2a0917dcfa4cf7f863ed7`, árbol `8da37202568896d22a3ec683820283eb6bf27852` idéntico al índice local probado. Seis archivos personales explícitos, avance fast-forward con lease en rama de integración; PR389 abierto/base652126a sin merge.
+
+Consulta del3 de diciembre de2026 a12:53:48UTC /07:53:48Bogotá: Actions REST del SHA de código exacto sin filtro de evento devuelve total_count0,workflow_runs[]. No hay CI remota verde acreditada. Checkpoint documental descendiente conserva esta evidencia; su SHA se obtiene de HEAD remoto/mensaje del commit, exigir su propia CI. Continúan Mongo autorizado/#407/custodia/operación pendientes, sin Render. Siguiente bloque: recibos por subconjunto/fuentes originales con privacidad/admisión coordinada; reservas financieras de metas pendientes, no confundir con cupo BSON de retorno.
