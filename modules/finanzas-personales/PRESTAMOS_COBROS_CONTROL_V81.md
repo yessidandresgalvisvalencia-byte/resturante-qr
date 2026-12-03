@@ -69,3 +69,9 @@ Mongo sigue bloqueado según `evidencias/MONGO_ARRANQUE_LOCAL_R172.json`: arranq
 3. Resolver #407/custodio/anclas/auditoría independientes reales, backups independientes/retención/accesos/credenciales separados/restore aislado/RPO-RTO, presupuesto global/históricos/migración/configuración, UI380/1280/Safari/dispositivos, seguridad/concurrencia/carga e informe final trazable.
 
 Aceptación global pendiente; tarea activa con trabajo independiente. Sin merge a feature/main, Render parcial, Empresarial/Blushéa, datos reales, borrados/restauraciones destructivas ni costos nuevos. Sin certificaciones/superioridad absoluta/garantías inventadas. GitHub publicado no equivale a producción desplegada/verificada.
+
+## Publicación verificable r182
+
+3 de diciembre de 2026, 13:59:38 America/Bogota: código/pruebas/documentación publicados en `66c628ffde3dd2fb56c04d0dd7cd2dba701fa44c`, padre `925b1f35c4dc13b73db5d3fb92583849693c2715`, árbol `59455ce6c2858d55fba2edf32e97e32342505820` idéntico a git write-tree local. Ref de integración actualizada fast-forward con expected_sha y force:false, éxito confirmado. Siete archivos exclusivamente personales; base sin cambios. Actions REST sin filtro de evento para ese SHA: `{"total_count":0,"workflow_runs":[]}`; CI remota no aprobada. Tres workflows individuales activos no sustituyen checks.
+
+Este checkpoint descendiente conserva plan, aceptación, pruebas, límites y siguiente paso en Git. Su SHA queda en HEAD del PR #389 y footer r182; obtenerlo desde GitHub al retomar, sin depender de scratch o chat. No integración final ni despliegue Render; #407/roles/Mongo/custodia/backup-restore/compatibilidad/interfaz y CI siguen pendientes.
