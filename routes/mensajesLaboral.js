@@ -55,6 +55,10 @@ router.post("/", tenant, async (req, res) => {
 
     if (io && mensaje.tipoChat === "general") {
       io.to(`laboral-${mensaje.restaurantId}`).emit("laboral:mensaje:nuevo", mensaje);
+    } else if (io && mensaje.tipoChat === "privado") {
+      io.to(`laboral-${restaurantId}-privado-${req.auth.usuarioId}`)
+        .to(`laboral-${restaurantId}-privado-${destinatarioId}`)
+        .emit("laboral:mensaje:nuevo", mensaje);
     }
 
     res.json({
