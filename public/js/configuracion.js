@@ -5,9 +5,6 @@ function claveConfiguracionFinancieraGRUK() {
   }
   return getRestaurantId();
 }
-function inicializarConfiguracionGRUK() {
-  cargarConfiguracionFinanciera();
-}
 function guardarConfiguracionFinanciera() {
 
 const restaurantId = claveConfiguracionFinancieraGRUK();
@@ -600,7 +597,8 @@ async function inicializarConfiguracionGRUK() {
   cargarConfiguracionFinanciera();
 
   try {
-    await cargarConfiguracionInteligenciaGRUK();\n    await cargarConfiguracionFiscalGRUK();
+    await cargarConfiguracionInteligenciaGRUK();
+    await cargarConfiguracionFiscalGRUK();
   } catch (error) {
     const estado =
       document.getElementById(
