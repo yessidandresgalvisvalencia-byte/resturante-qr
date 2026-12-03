@@ -18,9 +18,9 @@ function entrada(usuarioId,solicitud,pago){
 function validarTarjeta(t){
  if(t.moneda!=="COP"||t.activa!==true||t.tipo!=="TARJETA_CREDITO"||![t.saldoMinor,t.cupoTotalMinor,t.cupoDisponibleMinor].every(Number.isSafeInteger)||t.saldoMinor<0||t.cupoTotalMinor<=0||t.cupoDisponibleMinor<0||t.cupoDisponibleMinor>t.cupoTotalMinor)throw falla("Saldo o cupo de tarjeta no verificable; requiere revisión");
 }
-async function comprar(usuarioId,solicitud){
- const d=entrada(usuarioId,solicitud,false),session=await mongoose.startSession();let tx;
- try{await session.withTransaction(async()=>{
+async function comprar(usuarioId,solicitud,{session:externa}={}){
+ const d=entrada(usuarioId,solicitud,false);if(externa&&(typeof externa.inTransaction!=="function"||externa.inTransaction()!==true))throw falla("Transacción externa activa requerida");const session=externa||await mongoose.startSession();let tx,eventoId;
+ try{const ejecutar=async()=>{
   await serializarEscrituraFuente(d.usuarioId,session);
   const tarjeta=await Deuda.findOne({_id:d.deudaId,usuarioId:d.usuarioId,tipo:"TARJETA_CREDITO",activa:true}).session(session);
   if(!tarjeta)throw falla("Tarjeta no encontrada",404);validarTarjeta(tarjeta);
@@ -28,12 +28,12 @@ async function comprar(usuarioId,solicitud){
   const saldo=BigInt(tarjeta.saldoMinor)+BigInt(d.montoMinor);if(saldo>MAX)throw falla("El saldo de tarjeta excede el rango exacto");
   tarjeta.saldoMinor=Number(saldo);tarjeta.cupoDisponibleMinor=Number(BigInt(tarjeta.cupoDisponibleMinor)-BigInt(d.montoMinor));await tarjeta.save({session});
   [tx]=await Transaccion.create([{usuarioId:d.usuarioId,tipo:"GASTO",montoMinor:d.montoMinor,moneda:"COP",impactoCaja:false,concepto:d.concepto,categoria:d.categoria,cuenta:"TARJETA:"+tarjeta._id,medioPago:"CREDITO",fecha:d.fecha,origen:"SISTEMA",descripcion:"Compra a crédito; aumenta pasivo y no reduce caja"}],{session});
-  await Outbox.create([{usuarioId:d.usuarioId,eventId:crypto.randomUUID(),eventName:"GASTO_REGISTRADO",aggregateId:tx._id,payload:{transaccionId:String(tx._id),deudaId:String(tarjeta._id),tipo:"GASTO",medioPago:"CREDITO",montoMinor:d.montoMinor,fecha:tx.fecha}}],{session});
- },{readConcern:{level:"snapshot"},writeConcern:{w:"majority"},readPreference:"primary"});return tx;}finally{await session.endSession();}
+  const [evento]=await Outbox.create([{usuarioId:d.usuarioId,eventId:crypto.randomUUID(),eventName:"GASTO_REGISTRADO",aggregateId:tx._id,payload:{transaccionId:String(tx._id),deudaId:String(tarjeta._id),tipo:"GASTO",medioPago:"CREDITO",montoMinor:d.montoMinor,fecha:tx.fecha}}],{session});eventoId=evento._id;
+ };if(externa)await ejecutar();else await session.withTransaction(ejecutar,{readConcern:{level:"snapshot"},writeConcern:{w:"majority"},readPreference:"primary"});return externa?{transaccion:tx,outboxId:eventoId}:tx;}finally{if(!externa)await session.endSession();}
 }
-async function pagar(usuarioId,solicitud){
- const d=entrada(usuarioId,solicitud,true),session=await mongoose.startSession();let tx;
- try{await session.withTransaction(async()=>{
+async function pagar(usuarioId,solicitud,{session:externa}={}){
+ const d=entrada(usuarioId,solicitud,true);if(externa&&(typeof externa.inTransaction!=="function"||externa.inTransaction()!==true))throw falla("Transacción externa activa requerida");const session=externa||await mongoose.startSession();let tx,eventoId;
+ try{const ejecutar=async()=>{
   await serializarEscrituraFuente(d.usuarioId,session);
   const tarjeta=await Deuda.findOne({_id:d.deudaId,usuarioId:d.usuarioId,tipo:"TARJETA_CREDITO",activa:true,saldoMinor:{$gt:0}}).session(session);
   if(!tarjeta)throw falla("Tarjeta no encontrada o sin saldo",404);validarTarjeta(tarjeta);
@@ -46,8 +46,8 @@ async function pagar(usuarioId,solicitud){
   if(!caja)throw falla("La caja cambió o no permite el pago; revisa antes de repetir");
   tarjeta.saldoMinor=Number(BigInt(tarjeta.saldoMinor)-BigInt(d.montoMinor));const cupo=BigInt(tarjeta.cupoDisponibleMinor)+BigInt(d.montoMinor);tarjeta.cupoDisponibleMinor=Number(cupo>BigInt(tarjeta.cupoTotalMinor)?BigInt(tarjeta.cupoTotalMinor):cupo);await tarjeta.save({session});
   [tx]=await Transaccion.create([{usuarioId:d.usuarioId,tipo:"PAGO_DEUDA",montoMinor:d.montoMinor,moneda:"COP",impactoCaja:true,cuentaId:caja._id,concepto:d.concepto,categoria:"Deuda",cuenta:d.cuenta,medioPago:"DEBITO",fecha:d.fecha,origen:"SISTEMA",descripcion:"Pago de tarjeta; reduce caja y pasivo"}],{session});
-  await Outbox.create([{usuarioId:d.usuarioId,eventId:crypto.randomUUID(),eventName:"PAGO_DEUDA",aggregateId:tx._id,payload:{transaccionId:String(tx._id),deudaId:String(tarjeta._id),tipo:"PAGO_DEUDA",montoMinor:d.montoMinor,fecha:tx.fecha}}],{session});
- },{readConcern:{level:"snapshot"},writeConcern:{w:"majority"},readPreference:"primary"});return tx;}finally{await session.endSession();}
+  const [evento]=await Outbox.create([{usuarioId:d.usuarioId,eventId:crypto.randomUUID(),eventName:"PAGO_DEUDA",aggregateId:tx._id,payload:{transaccionId:String(tx._id),deudaId:String(tarjeta._id),tipo:"PAGO_DEUDA",montoMinor:d.montoMinor,fecha:tx.fecha}}],{session});eventoId=evento._id;
+ };if(externa)await ejecutar();else await session.withTransaction(ejecutar,{readConcern:{level:"snapshot"},writeConcern:{w:"majority"},readPreference:"primary"});return externa?{transaccion:tx,outboxId:eventoId}:tx;}finally{if(!externa)await session.endSession();}
 }
 function pagoExigible(tarjeta){if(!tarjeta||tarjeta.tipo!=="TARJETA_CREDITO"||!tarjeta.activa||tarjeta.saldoMinor<=0)return 0;const minimo=Number(tarjeta.pagoMinimoMinor||0);return Math.min(tarjeta.saldoMinor,minimo>0?minimo:tarjeta.saldoMinor);}
-module.exports={comprar,pagar,pagoExigible};
+module.exports={comprar,pagar,pagoExigible,entrada};

@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r186 — 3 de diciembre de 2026 (Colombia)
+## Corte vigente r187 — 3 de diciembre de 2026 (Colombia)
+
+Padrec1798ae0/base652126a verificados;389 abierto/no fusionado,407 issue abierto/cuatro comentarios;Actions padre sin runs. [TARJETA_RECIBO_RECUPERABLE_V81.md](TARJETA_RECIBO_RECUPERABLE_V81.md) conserva plan/criterios/evidencias/contrato/límites/checkpoint/siguiente paso.
+
+Un bloque backend: tarjeta HTTP exige confirmación/fecha explícita/clave estable; recibo append-only con fotos/fuentes/auditoría ligada y raw acotado postINSERT comparte transacción de deuda/caja/Tx/Outbox. Replay/GET por dueño verifican evidencia sin ejecutar otra vez.16 nuevas/30dirigidas OK; módulo2031aprobadas/9omisiones;ci:personal349/4;0fallos/cancelaciones finales. Modelo/política INSERT-only/auditor e índices de arranque ampliados; provisión aditiva preparada, no ejecutada. Helper con carrera/GET/rollback/roles integrado al fixture Mongo existente, ejecución real pendiente. Gates intactos.
+
+Siguiente: interfaz/diario recuperable de tarjetas, compensaciones de deuda/cupo y callers de aprobación; consumidores internos/versiones antiguas/inventario total. CI/Mongo autorizado/roles/índices/compatibilidad, #407/custodia/auditoría independientes, backups/retención/accesos/credenciales/restore aislado/RPO-RTO, históricos/migración/UI/dispositivos/seguridad/concurrencia/carga/informe final pendientes. Sin reservas reales, merge, Render, main, Empresarial, Blushéa, datos reales ni costos; tarea activa.
+
+
+## Antecedente r186 — 3 de diciembre de 2026 (Colombia)
 
 Padre1acc3294/base652126a verificados;389 abierto/no fusionado,407 issue abierto/cuatro comentarios;Actions padre sin runs. [TARJETA_CONTROL_EXACTITUD_V81.md](TARJETA_CONTROL_EXACTITUD_V81.md) conserva plan/criterios/evidencias/inventario/límites/checkpoint/siguiente paso.
 

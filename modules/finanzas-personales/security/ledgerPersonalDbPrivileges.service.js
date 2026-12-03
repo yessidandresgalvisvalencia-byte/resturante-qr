@@ -2,6 +2,7 @@
 // Política conservadora de la conexión de aplicación. No certifica la configuración
 // del servidor, la custodia de anclas ni la ausencia de otras credenciales privilegiadas.
 const COLECCIONES=Object.freeze([
+ require("../models/reciboOperacionTarjetaPersonal.model").collection.collectionName,
  require("../models/reciboCierreTransferenciaPersonal.model").collection.collectionName,
  require("../models/transferenciaDirectaPersonal.model").collection.collectionName,
  require("../models/resolucionRetiroDeudaPersonal.model").collection.collectionName,

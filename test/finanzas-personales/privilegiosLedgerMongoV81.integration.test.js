@@ -61,7 +61,7 @@ async function probarMigracionAutorizada(db,uri,password,t){
   const {probarCajaAutorizada,probarCadenaV81Autorizada,probarIndicesEnCaliente,probarCadenaCompensatoriaAlterada}=require("./helpers/operacionesLedgerAutorizadas");
   await t.test("historial paginado de revisión aísla dueño/cursor y no modifica fuentes ni recibos",()=>require("./helpers/historialRevisionTrabajoAutorizado").probarHistorialRevision(db));
   await t.test("recibo global de revisión se recupera por dueño y conserva aplicación/no aplicación atómicas",()=>require("./helpers/reciboRevisionTrabajoAutorizado").probarReciboRevision(db));
-  await t.test("caja, compensaciones, reintentos y rollback con rol restringido",probarCajaAutorizada);
+  await t.test("caja, compensaciones, reintentos y rollback con rol restringido",async()=>{await probarCajaAutorizada();await require("./helpers/tarjetaControlAutorizado").probarTarjetaControlAutorizado();});
   await t.test("cadena V81 y anulación con rol restringido",probarCadenaV81Autorizada);
   await t.test("índices cambiados en caliente bloquean escrituras sin alterar caja ni historial",()=>probarIndicesEnCaliente(db));
   await t.test("cadena compensatoria incompleta o alterada bloquea escrituras en otros movimientos",()=>probarCadenaCompensatoriaAlterada(db));
