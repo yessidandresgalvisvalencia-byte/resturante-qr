@@ -71,5 +71,20 @@ const root=path.resolve(__dirname,"../../public");
  assert.equal(calls[2].body.monto,100);
  assert.equal(calls[2].body.cuentaDestinoId,"b");
  console.log("PASS: priority up/down, save policy, create account, transfer and invalid transfer rejection");
+ const nav=await browser.newPage();
+ await nav.setContent('<main id="contenidoPrincipalGRUK"></main>');
+ await nav.evaluate(html=>{window.io=()=>({on(){}});window.grukFetch=async()=>({ok:true,text:async()=>html});},fs.readFileSync(path.join(root,"modulos/finanzas.html"),"utf8"));
+ const admin=fs.readFileSync(path.join(root,"admin.js"),"utf8");
+ await nav.addScriptTag({content:admin.slice(0,admin.indexOf('document.addEventListener("DOMContentLoaded"'))});
+ await nav.evaluate(async()=>{adminReadyGRUK=true;cargarCSSModuloGRUK=()=>{};cargarScriptModuloGRUK=async()=>{};inicializarModuloGRUK=async()=>{};await cargarModuloGRUK("finanzas");});
+ for(const key of ["obligaciones","movimientos","proyecciones","configuracion","resumen"]){
+ await nav.locator('[data-finance-tab="'+key+'"]').click();
+ const state=await nav.evaluate(()=>({active:Array.from(document.querySelectorAll('[data-finance-tab][aria-pressed="true"]'),e=>e.dataset.financeTab),visible:Array.from(document.querySelectorAll("[data-finance-group]")).filter(e=>!e.hidden).map(e=>e.dataset.financeGroup)}));
+ assert.deepEqual(state.active,[key]);
+ assert.ok(state.visible.length>0);
+ assert.ok(state.visible.every(v=>v===key));
+ }
+ await nav.close();
+ console.log("PASS: all five finance navigation tabs");
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
