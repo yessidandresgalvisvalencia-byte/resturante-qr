@@ -233,7 +233,7 @@ router.get(
 /* Isolated planning snapshots: never posted to the accounting ledger.
  * Revision comparison prevents silent replacement by another device. */
 const SedePlanificacion = require("../models/sede");
-const dominiosPlanificacion = new Set(["costos","centros-costos","deudas","presupuestos"]);
+const dominiosPlanificacion = new Set(["costos","centros-costos","deudas","presupuestos","configuracion"]);
 const esquemaPlanificacion = new mongoose.Schema({
   empresaId: {type: mongoose.Schema.Types.ObjectId, required:true},
   sedeId: {type: mongoose.Schema.Types.ObjectId, required:true},
