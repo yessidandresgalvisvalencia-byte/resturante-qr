@@ -1,6 +1,17 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r164 — 2 de diciembre de 2026 (Colombia)
+## Corte vigente r165 — 2 de diciembre de 2026 (Colombia)
+
+Padre687042b8/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin ejecuciones. [ARCHIVO_TRANSFERENCIAS_PERSONAL_V81.md](ARCHIVO_TRANSFERENCIAS_PERSONAL_V81.md) conserva criterios, contratos, pruebas y límites.
+
+Un bloque candidato completo de archivo/conservación/consulta/copia: confirmación y plan de dueño/huellas/terminales; conserva página activa literal con SHA256 y decisiones, libera solo terminales, mantiene control y acuses pendientes activos. Raíz completa en una escritura con readback y replay sin duplicar páginas; no delete ni purga automática. Recarga/cambio exige verificar páginas antes de asesoría/mutaciones; recibos corruptos también bloquean control general. UI consulta activos/archivados por GET; paquete portableV2 incluye páginas/decisiones y conserva V1, todo importado requiere GET propio. Sin caja ni cambios Mongo/backupV35-48/política29. Bundle20261202-archivo-transferencias-v81.
+
+Once pruebas nuevas,61dirigidas aprobadas; módulo1750aprobadas/9omisiones,ci:personal349/4,caché9/9;0fallos/cancelaciones. WebCrypto real, DB/DOM simulados; no acredita Mongo/Chromium/Safari/dispositivos reales ni backup independiente. Límites finitos100/página,20páginas/8MiB; capacidad se conserva sin borrar datos.
+
+Siguiente: pruebas reales de archivo/copia/interfaz/cierre y CI exacta; continuar metas/reservas/aportes/retiros/recuperación y archivo financiero. #407/custodia/anclas/auditoría reales, backups/retención/accesos/credenciales/restauración aislada/RPO-RTO, roles/índices/validadores/migración/configuración, seguridad/carga/compatibilidad/informe final pendientes. CI3workflows/13jobs/Mongo110/Chromium33 requerida del SHA real. Tarea activa sin merge/Render/main/Empresarial/Blushéa/datos reales/costos.
+
+
+## Antecedente r164 — 2 de diciembre de 2026 (Colombia)
 
 Padre9373f76b/base652126a verificados;389 abierto,407 issue abierto con cuatro comentarios; Actions padre sin ejecuciones. [COPIA_TRANSFERENCIAS_PERSONAL_V81.md](COPIA_TRANSFERENCIAS_PERSONAL_V81.md) contiene criterios, contrato, pruebas, límites y plan recuperable.
 
