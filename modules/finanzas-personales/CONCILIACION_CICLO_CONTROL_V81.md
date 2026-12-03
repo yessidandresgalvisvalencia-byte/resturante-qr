@@ -61,3 +61,9 @@ Mongo mantiene bloqueo documentado en evidencias/MONGO_ARRANQUE_LOCAL_R172.json:
 La copia acotada (1MiB/10000 nodos/profundidad20/tipos admitidos) puede rechazar llamadores históricos no canónicos; inventariar compatibilidad, sin migrar/borrar automáticamente. No cambian esquema/índices/hash/unidades monetarias. El control por usuario no sustituye permisos DB ni protege frente a escritores antiguos que no lo usan.
 
 Aceptación global pendiente. Tarea activa con trabajo independiente. Solo GitHub personal; sin merge a feature/main, Render parcial, Empresarial/Blushéa, datos reales, borrados/restauraciones destructivas ni costos nuevos. Publicado en GitHub no equivale a producción desplegada/verificada. SHA/árbol de publicación quedan en checkpoint descendiente.
+
+## Publicación verificable r183
+
+3 de diciembre de 2026, 14:49:54 America/Bogota: código/pruebas/documentación publicados en `f5ffcc333946b394e5117bcd88d7394562c5be70`, padre `3779d497e9eca0d023e4cbc358aa6757b7d26135`, árbol `860e4e31ffa05ec14f8ebca03de4c378c6f41183` idéntico a git write-tree local. Actualización fast-forward de integración con expected_sha/force:false confirmada; ocho archivos exclusivamente personales, base sin cambios. Actions REST sin filtro de evento del SHA de código devolvió `{"total_count":0,"workflow_runs":[]}`: CI remota no aprobada. Workflow activo no acredita ejecución.
+
+El checkpoint descendiente conserva esta evidencia; obtener su SHA desde HEAD del PR #389/footer r183 al retomar. Fuente de continuidad: este informe y matriz versionados. Quedan apertura/saldo inicial y cursor de metas/inventario de escritores como trabajo independiente; CI/Mongo autorizado y #407/custodia/roles/backup-restore/compatibilidad/interfaz/seguridad siguen pendientes. No merge final ni Render.
