@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r185 — 3 de diciembre de 2026 (Colombia)
+## Corte vigente r186 — 3 de diciembre de 2026 (Colombia)
+
+Padre1acc3294/base652126a verificados;389 abierto/no fusionado,407 issue abierto/cuatro comentarios;Actions padre sin runs. [TARJETA_CONTROL_EXACTITUD_V81.md](TARJETA_CONTROL_EXACTITUD_V81.md) conserva plan/criterios/evidencias/inventario/límites/checkpoint/siguiente paso.
+
+Un bloque de coordinación/exactitud: tarjeta comprar/pagar toma control global antes de efectos, captura entrada antes de await, valida importes/cupos/fechas, usa BigInt y vincula pago a cuenta propia COP única; compra impactoCaja:false. HTTP sin coerción monetaria/fecha literal.14dirigidas OK; módulo2015aprobadas/9omisiones;ci:personal349/4;0fallos/cancelaciones. Helper FP_TARJETA_CONTROL_EXACTITUD preparado, falta conectar/ejecutar fixture Mongo autorizado. No acredita idempotencia de intención: rutas tarjeta aún sin confirmación/recibo/GET/auditoría/ciclo completos.
+
+Siguiente: contrato recuperable/idempotencia/auditoría/ciclo de tarjeta y callers de aprobacionConversacional; inventario total/compatibilidad/roles/índices/carreras reales. #407/custodia/auditoría independientes, backup/retención/accesos/credenciales/restore aislado/RPO-RTO, históricos/migración/configuración/UI/dispositivos/seguridad/concurrencia/carga/informe final pendientes. Sin reservas reales, merge, Render, main, Empresarial, Blushéa, datos reales ni costos; tarea activa.
+
+
+## Antecedente r185 — 3 de diciembre de 2026 (Colombia)
 
 Padre27d3decc/base652126a verificados;389 abierto/no fusionado,407 issue abierto/cuatro comentarios;Actions padre sin runs. [METAS_CONTROL_GLOBAL_V81.md](METAS_CONTROL_GLOBAL_V81.md) conserva plan/criterios/evidencias/inventario/límites/checkpoint/siguiente paso.
 
