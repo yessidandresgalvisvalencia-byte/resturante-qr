@@ -31,6 +31,19 @@ async function probarAnclaCompensacionesAutorizada(db){
   cuentas:await Cuenta.find({usuarioId}).lean(),outbox:await Outbox.find({usuarioId}).sort({_id:1}).lean()});
  const antes=await estado(),resultado=await auditar();assert.equal(resultado.valida,true);
  assert.equal(resultado.certificaCustodiaIndependiente,false);assert.deepEqual(await estado(),antes);
+ // FP_ANCLA_COMPENSACIONES_CURSOR_RAW: fallo de cierre sobre cursor real, solo datos sintéticos.
+ const findOriginal=Evento.collection.find;let lecturasRaw=0,cierresRaw=0;
+ Evento.collection.find=function(...args){
+  assert.equal(args[1].raw,true);lecturasRaw++;
+  const cursor=findOriginal.apply(this,args),cerrar=cursor.close;
+  cursor.close=async function(...opciones){cierresRaw++;await cerrar.apply(this,opciones);throw new Error("CIERRE_RAW_ANCLA_ENSAYO");};
+  return cursor;
+ };
+ try{
+  const fallida=await auditar();assert.equal(fallida.valida,false);
+  assert.equal(fallida.codigo,"LECTURA_LEDGER_NO_DISPONIBLE");assert.equal(fallida.certificaCustodiaIndependiente,false);
+ }finally{Evento.collection.find=findOriginal;}
+ assert.ok(lecturasRaw>=1);assert.ok(cierresRaw>=1);assert.deepEqual(await estado(),antes);
  const segundo=await aplicar({usuarioId,movimientoId:String(gasto._id),tipo:"ANULACION",idempotencyKey:"ancla-dos"});
  assert.equal((await auditar()).secuenciaAnclada,1);
  ultima=firmar(segundo);

@@ -4,6 +4,7 @@ const Evento=require("../models/EventoCompensatorioPersonal");
 const {validarDocumento}=require("./eventoCompensatorioPersonal.service");
 const Cursor=require("../models/CursorCompensacionPersonal");
 const {DOMINIO,verificarAnclaCompensaciones}=require("../security/anclaCompensacionesPersonal.service");
+const {leerCadenaBson}=require("./bytesCompensacionPersonal.service");
 const fallo=codigo=>({valida:false,codigo,certificaCustodiaIndependiente:false});
 // Solo para llamadores del servidor con clave pública y adaptador confiables.
 // No recibe referencias desde HTTP ni configura un custodio de producción.
@@ -29,9 +30,9 @@ async function auditarAnclaCompensaciones({usuarioId,clavePublica,custodio}={}){
  try{
   session=await mongoose.startSession();
   await session.withTransaction(async()=>{
-   const eventos=await Evento.find({usuarioId:usuario},{_id:0}).sort({secuencia:1})
-    .limit(10001).maxTimeMS(5000).session(session).lean();
-   if(eventos.length>10000){resultado=fallo("LIMITE_VERIFICABLE_EXCEDIDO");return;}
+   let eventos;
+   try{eventos=await leerCadenaBson(Evento,usuario,session);}
+   catch(e){resultado=fallo(e.statusCode===422?"LIMITE_VERIFICABLE_EXCEDIDO":"LECTURA_LEDGER_NO_DISPONIBLE");return;}
    for(const e of eventos)validarDocumento(e,usuario);
    const cursor=await Cursor.findById(usuario).maxTimeMS(5000).session(session).lean();
    resultado=verificarAnclaCompensaciones({ancla,clavePublica,eventos,cursor,usuarioId:usuario});

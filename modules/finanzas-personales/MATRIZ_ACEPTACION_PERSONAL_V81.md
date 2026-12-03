@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r175 — 3 de diciembre de 2026 (Colombia)
+## Corte vigente r176 — 3 de diciembre de 2026 (Colombia)
+
+Padreaf125f1d/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin ejecuciones. [ANCLA_CURSOR_BSON_PERSONAL_V81.md](ANCLA_CURSOR_BSON_PERSONAL_V81.md) conserva alcance, criterios, pruebas, límites e inventario recuperable.
+
+Un bloque: auditor de anclas usa cursor BSON raw compartido, snapshot/propietario/índice/batch1/10000+1/16MiB/5000; exceso y error/cierre fallido rechazan sin confirmar prefijos. Conserva firma/cadena/cursor y detección de truncamiento; siempre independenciafalse. Nueve pruebas nuevas; módulo1876aprobadas/9omisiones,ci:personal349/4,0fallos/cancelaciones. Helper FP_ANCLA_COMPENSACIONES_CURSOR_RAW preparado sin ejecución Mongo acreditada. Evidencia dirigida y SHA publicados en informe.
+
+Siguiente: CI/Mongo autorizados; recibos por subconjunto/fuentes originales con privacidad/admisión coordinada y presupuesto global; reservas financieras de metas coordinadas con caja. #407/custodia/auditoría reales, backups/retención/accesos/credenciales/restore aislado/RPO-RTO, roles/índices/validadores/migración/configuración, UI/dispositivos, seguridad/carga/informe final pendientes. Sin merge, Render, main, Empresarial, Blushéa, datos reales ni costos. Tarea activa; raw no garantiza memoria constante ni mide disco.
+
+
+## Antecedente r175 — 3 de diciembre de 2026 (Colombia)
 
 Padrea883bde5/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin ejecuciones. [CURSOR_BSON_COMPENSACIONES_V81.md](CURSOR_BSON_COMPENSACIONES_V81.md) conserva criterios, evidencia, compatibilidad y límites.
 

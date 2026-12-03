@@ -2,6 +2,7 @@
 const test=require("node:test"),assert=require("node:assert/strict"),crypto=require("node:crypto");
 const {auditarAnclaCompensaciones:auditar}=require("../../modules/finanzas-personales/services/auditoriaAnclaCompensacionesPersonal.service");
 const {publicKey,privateKey}=crypto.generateKeyPairSync("ed25519");
+const {desdeModelo}=require("./helpers/cursorCompensacionFake");
 const usuarioId="507f1f77bcf86cd799439011";
 test("sin identidad, clave pública o custodio no se consulta MongoDB",async()=>{
  assert.equal((await auditar({usuarioId:"otro",clavePublica:publicKey})).codigo,"USUARIO_INVALIDO");
@@ -47,14 +48,15 @@ test("la sesión se cierra ante fallos y un cierre fallido nunca confirma integr
   else delete mongoose.connection.readyState;});
  for(const caso of ["correcta","apertura","lectura","cierre","lectura-y-cierre"]){
   await t.test(caso,async s=>{
-   let cierres=0;
-   const session={withTransaction:async fn=>fn(),endSession:async()=>{
+   let cierres=0,activa=false;
+   const session={inTransaction:()=>activa,withTransaction:async fn=>{activa=true;try{return await fn();}finally{activa=false;}},endSession:async()=>{
     cierres++;if(caso.includes("cierre"))throw Error("secreto-cierre");
    }};
    s.mock.method(mongoose,"startSession",async()=>{if(caso==="apertura")throw Error("secreto-apertura");return session;});
    const consulta=valor=>({sort(){return this;},limit(){return this;},maxTimeMS(){return this;},
     session(actual){assert.equal(actual,session);return this;},async lean(){return valor;}});
    s.mock.method(Evento,"find",()=>{if(caso.includes("lectura"))throw Error("secreto-lectura");return consulta([evento]);});
+   s.mock.method(Evento.collection,"find",desdeModelo(Evento));
    s.mock.method(Cursor,"findById",()=>consulta({_id:usuarioId,secuencia:1,hashActual:evento.hashActual}));
    const r=await auditar({usuarioId,clavePublica:publicKey,custodio:{obtenerUltimaAncla:async()=>ancla}});
    assert.equal(cierres,caso==="apertura"?0:1);
