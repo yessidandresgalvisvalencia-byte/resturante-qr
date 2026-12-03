@@ -96,8 +96,7 @@ function agregarCentroCostoGRUK() {
   }
 
   centrosCostoGRUK.push({ codigo, nombre });
-
-  guardarCentrosCostoGRUK();
+  try { guardarCentrosCostoGRUK(); } catch (error) { centrosCostoGRUK.pop(); mostrarToast("No se pudo guardar el centro de costo.", "error"); return; }
   pintarCentrosCostoGRUK();
   pintarSelectsCostosGRUK();
 
@@ -139,8 +138,10 @@ function pintarCentrosCostoGRUK() {
 }
 
 function eliminarCentroCostoGRUK(index) {
+  if (!Number.isInteger(index) || index < 0 || index >= centrosCostoGRUK.length) return;
+  const anteriores = centrosCostoGRUK.slice();
   centrosCostoGRUK.splice(index, 1);
-  guardarCentrosCostoGRUK();
+  try { guardarCentrosCostoGRUK(); } catch (error) { centrosCostoGRUK = anteriores; mostrarToast("No se pudo guardar el cambio.", "error"); return; }
   pintarCentrosCostoGRUK();
   pintarSelectsCostosGRUK();
 }
@@ -177,7 +178,7 @@ function guardarCostoGRUK() {
   };
 
   costosGRUK.push(costo);
-  guardarCostosLocalGRUK();
+  try { guardarCostosLocalGRUK(); } catch (error) { costosGRUK.pop(); mostrarToast("No se pudo guardar el costo.", "error"); return; }
 
   limpiarFormularioCostoGRUK();
   pintarCostosGRUK();
@@ -349,11 +350,11 @@ function calcularLavanderiaGRUK() {
 
       <hr>
 
-      <p><strong>Departamento:</strong> ${obtenerNombreCentroCostoGRUK(departamento)}</p>
+      <p><strong>Departamento:</strong> ${escaparCostoGRUK(obtenerNombreCentroCostoGRUK(departamento))}</p>
       <p><strong>Prendas del departamento:</strong> ${prendasDepto}</p>
       <p><strong>Costo aplicado:</strong> ${formatoCOPCostos(costoDepartamento)}</p>
 
-      <button onclick="registrarCostoCalculadoGRUK('Lavandería', 'lavanderia', ${costoDepartamento}, '${departamento}', 'prendas')">
+      <button onclick="registrarCostoCalculadoGRUK('Lavandería', 'lavanderia', ${costoDepartamento}, ${escaparCostoGRUK(JSON.stringify(departamento))}, 'prendas')">
         Registrar como costo
       </button>
     </div>
@@ -367,7 +368,7 @@ function calcularDepreciacionGRUK() {
   const vidaUtil = Number(document.getElementById("activoVidaUtil")?.value || 0);
   const adiciones = Number(document.getElementById("activoAdiciones")?.value || 0);
 
-  if (!activo || !departamento || !costo || !vidaUtil) {
+  if (!activo || !departamento || ![costo,vidaUtil,adiciones].every(Number.isFinite) || costo <= 0 || vidaUtil <= 0 || adiciones < 0) {
     alert("Completa activo, departamento, costo y vida útil.");
     return;
   }
@@ -382,8 +383,8 @@ function calcularDepreciacionGRUK() {
     <div class="card">
       <h3>Depreciación del activo</h3>
 
-      <p><strong>Activo:</strong> ${activo}</p>
-      <p><strong>Departamento:</strong> ${obtenerNombreCentroCostoGRUK(departamento)}</p>
+      <p><strong>Activo:</strong> ${escaparCostoGRUK(activo)}</p>
+      <p><strong>Departamento:</strong> ${escaparCostoGRUK(obtenerNombreCentroCostoGRUK(departamento))}</p>
       <p><strong>Base depreciable:</strong> ${formatoCOPCostos(baseDepreciable)}</p>
       <p><strong>Vida útil:</strong> ${vidaUtil} meses</p>
 
@@ -392,7 +393,7 @@ function calcularDepreciacionGRUK() {
       <p><strong>Depreciación mensual:</strong> ${formatoCOPCostos(depreciacionMensual)}</p>
       <p><strong>Depreciación diaria:</strong> ${formatoCOPCostos(depreciacionDiaria)}</p>
 
-      <button onclick="registrarCostoCalculadoGRUK('Depreciación ${activo}', 'depreciacion', ${depreciacionMensual}, '${departamento}', 'directo')">
+      <button onclick="registrarCostoCalculadoGRUK(${escaparCostoGRUK(JSON.stringify("Depreciación "+activo))}, 'depreciacion', ${depreciacionMensual}, ${escaparCostoGRUK(JSON.stringify(departamento))}, 'directo')">
         Registrar depreciación mensual
       </button>
     </div>
@@ -405,7 +406,7 @@ function calcularAlimentacionEmpleadosGRUK() {
   const dias = Number(document.getElementById("alimentacionDias")?.value || 0);
   const departamento = document.getElementById("alimentacionDepartamento")?.value;
 
-  if (!valor || !empleados || !dias || !departamento) {
+  if (![valor,empleados,dias].every(Number.isFinite) || valor <= 0 || !Number.isInteger(empleados) || empleados <= 0 || !Number.isInteger(dias) || dias <= 0 || !departamento) {
     alert("Completa alimentación, empleados, días y departamento.");
     return;
   }
@@ -422,9 +423,9 @@ function calcularAlimentacionEmpleadosGRUK() {
       <p><strong>Empleados:</strong> ${empleados}</p>
       <p><strong>Días:</strong> ${dias}</p>
       <p><strong>Costo por empleado/día:</strong> ${formatoCOPCostos(costoEmpleadoDia)}</p>
-      <p><strong>Departamento:</strong> ${obtenerNombreCentroCostoGRUK(departamento)}</p>
+      <p><strong>Departamento:</strong> ${escaparCostoGRUK(obtenerNombreCentroCostoGRUK(departamento))}</p>
 
-      <button onclick="registrarCostoCalculadoGRUK('Alimentación empleados', 'alimentacion_empleados', ${valor}, '${departamento}', 'empleados')">
+      <button onclick="registrarCostoCalculadoGRUK('Alimentación empleados', 'alimentacion_empleados', ${valor}, ${escaparCostoGRUK(JSON.stringify(departamento))}, 'empleados')">
         Registrar alimentación
       </button>
     </div>
@@ -432,6 +433,7 @@ function calcularAlimentacionEmpleadosGRUK() {
 }
 
 function registrarCostoCalculadoGRUK(concepto, tipo, valor, departamento, metodo) {
+  if (!Number.isFinite(Number(valor)) || Number(valor) <= 0 || !centrosCostoGRUK.some(c => String(c.codigo) === String(departamento))) { mostrarToast("Costo o departamento inválido.", "error"); return; }
   costosGRUK.push({
     id: Date.now(),
     restaurantId: getRestaurantIdCostosGRUK(),
@@ -445,7 +447,7 @@ function registrarCostoCalculadoGRUK(concepto, tipo, valor, departamento, metodo
     fecha: new Date().toISOString()
   });
 
-  guardarCostosLocalGRUK();
+  try { guardarCostosLocalGRUK(); } catch (error) { costosGRUK.pop(); mostrarToast("No se pudo guardar el costo.", "error"); return; }
   pintarCostosGRUK();
 
   mostrarToast("Costo calculado registrado.", "success");
