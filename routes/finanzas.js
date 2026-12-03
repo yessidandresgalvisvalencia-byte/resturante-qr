@@ -283,4 +283,22 @@ router.put("/planificacion/:sedeId/:dominio", ...permisosPlanificacion, async(re
   }
 });
 
+// Planning records are not accounting entries. Scope is verified against the existing Sede model.
+const Sede = require("../models/sede");
+const tiposPlanificacion = new Set(["costos", "centros-costos", "deudas", "presupuestos"]);
+router.get("/planificacion/:sedeId/:tipo", authMiddleware,
+  roleCheck(ROLES_GRUK.DUENO, ROLES_GRUK.ADMIN_SEDE), async (req,res,next) => {
+  try {
+    const {sedeId,tipo} = req.params;
+    if (!/^[a-fA-F0-9]{24}$/.test(sedeId) || !tiposPlanificacion.has(tipo))
+      return res.status(400).json({ok:false,error:"Ámbito inválido"});
+    if (req.auth.rol === ROLES_GRUK.ADMIN_SEDE && req.auth.sedeId !== sedeId)
+      return res.status(403).json({ok:false,error:"Sede no autorizada"});
+    const sede = await Sede.findOne({_id:sedeId,empresaId:req.auth.empresaId}).select("_id").lean();
+    if (!sede) return res.status(403).json({ok:false,error:"Sede no autorizada"});
+    const id = JSON.stringify([req.auth.empresaId,sedeId,tipo]);
+    const registro = await mongoose.connection.collection("planificacion_financiera").findOne({_id:id});
+    return res.json({ok:true,revision:registro?.revision ?? 0,datos:registro?.datos ?? null});
+  } catch(error) { next(error); }
+});
 module.exports = router;
