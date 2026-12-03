@@ -9,11 +9,23 @@ router.use(auth);
 // ENVIAR MENSAJE
 router.post("/", tenant, async (req, res) => {
   try {
-    const mensaje = await MensajeLaboral.create(req.body);
+    const {restaurantId, tipoChat = "general", destinatarioId = "", mensaje: texto} = req.body;
+    if (typeof texto !== "string" || !texto.trim() || texto.length > 4000 ||
+        !["general","privado"].includes(tipoChat) ||
+        (tipoChat === "privado" && (typeof destinatarioId !== "string" || !destinatarioId.trim()))) {
+      return res.status(400).json({ok:false,mensaje:"Mensaje inválido."});
+    }
+    const mensaje = await MensajeLaboral.create({
+      restaurantId, tipoChat, mensaje: texto.trim(),
+      remitenteId: req.auth.usuarioId,
+      remitenteNombre: req.auth.rol === "EMPLEADO" ? "Empleado" : "Administrador",
+      remitenteRol: req.auth.rol === "EMPLEADO" ? "empleado" : "admin",
+      destinatarioId: tipoChat === "privado" ? destinatarioId : ""
+    });
 
     const io = req.app.get("io");
 
-    if (io) {
+    if (io && mensaje.tipoChat === "general") {
       io.to(`laboral-${mensaje.restaurantId}`).emit("laboral:mensaje:nuevo", mensaje);
     }
 
@@ -39,7 +51,8 @@ router.get("/general/:restaurantId", tenant, async (req, res) => {
     const mensajes = await MensajeLaboral.find({
       restaurantId: req.params.restaurantId,
       tipoChat: "general"
-    }).sort({ createdAt: 1 }).limit(100);
+    }).sort({ createdAt: -1, _id: -1 }).limit(100);
+    mensajes.reverse();
 
     res.json({
       ok: true,
@@ -60,6 +73,7 @@ router.get("/general/:restaurantId", tenant, async (req, res) => {
 router.get("/privado/:restaurantId/:usuarioA/:usuarioB", tenant, async (req, res) => {
   try {
     const { restaurantId, usuarioA, usuarioB } = req.params;
+    if (![usuarioA, usuarioB].includes(req.auth.usuarioId)) return res.status(403).json({ok:false,mensaje:"Conversación no autorizada."});
 
     const mensajes = await MensajeLaboral.find({
       restaurantId,
@@ -68,7 +82,8 @@ router.get("/privado/:restaurantId/:usuarioA/:usuarioB", tenant, async (req, res
         { remitenteId: usuarioA, destinatarioId: usuarioB },
         { remitenteId: usuarioB, destinatarioId: usuarioA }
       ]
-    }).sort({ createdAt: 1 }).limit(100);
+    }).sort({ createdAt: -1, _id: -1 }).limit(100);
+    mensajes.reverse();
 
     res.json({
       ok: true,
