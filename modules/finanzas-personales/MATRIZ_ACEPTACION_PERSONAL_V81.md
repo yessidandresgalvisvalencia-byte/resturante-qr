@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r178 — 3 de diciembre de 2026 (Colombia)
+## Corte vigente r179 — 3 de diciembre de 2026 (Colombia)
+
+Padre5723a020/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin runs. [RECIBOS_REVISION_LECTURA_BSON_V81.md](RECIBOS_REVISION_LECTURA_BSON_V81.md) conserva criterios/evidencia/límites/checkpoint/plan.
+
+Un bloque: buscar/replay/GET e historial de recibos usan raw/snapshot/propietario/índices/batch1/5000ms,1MiB por recibo, búsqueda2/página21. Página valida centinela y entrega20 resúmenes sin selección/auditoría; creación conserva JSON1MiB, añade admisión BSON y relectura raw postINSERT con hash esperado capturado. Fallos no confirman prefijos ni borran originales.14nuevas/30dirigidas OK; módulo1915aprobadas/9omisiones;ci:personal349/4;0fallos/cancelaciones. Helpers FP_REVISION_RECIBO_RAW_POSTINSERT/FP_REVISION_HISTORIAL_CURSOR_RAW preparados, no Mongo real acreditado. Admisión más estricta requiere inventario histórico antes de producción.
+
+Siguiente: CI/Mongo autorizados, históricos/índices/roles/compatibilidad y presupuesto global de fuentes; priorizar reservas financieras de metas coordinadas con caja. #407/custodia/auditoría reales, backups/retención/accesos/credenciales/restore aislado/RPO-RTO, roles/índices/validadores/migración/configuración, UI/dispositivos/seguridad/carga/informe final pendientes. Sin merge, Render, main, Empresarial, Blushéa, datos reales ni costos; tarea activa.
+
+
+## Antecedente r178 — 3 de diciembre de 2026 (Colombia)
 
 Padre63a33522/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin runs. [REFERENCIAS_REVISION_CADENA_V81.md](REFERENCIAS_REVISION_CADENA_V81.md) conserva alcance/criterios/evidencia/límites/checkpoint/plan.
 

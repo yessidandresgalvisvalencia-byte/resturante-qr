@@ -1,6 +1,7 @@
 "use strict";
 const mongoose=require("mongoose"),crypto=require("node:crypto"),R=require("../models/reciboRevisionTrabajoPersonal.model"),Aud=require("../security/contextoAuditoriaRevisionTrabajoPersonal.service"),{indiceExacto,indiceConsultaExacto}=require("../security/auditoriaIndicesMongoV81.service"),{canonSeleccion,versionSeleccion}=require("./seleccionRevisionTrabajoPersonal.service");
 const {leerHuellasFuentes}=require("./huellasFuentesRevisionTrabajoPersonal.service");
+const {leerRecibos,validarCapacidadRecibo,TAM_PAGINA}=require("./lecturaRecibosRevisionTrabajoPersonal.service");
 const PATH="/reconciliar-ingresos-trabajo",falla=(m,c=409)=>Object.assign(Error(m),{statusCode:c}),digest=v=>crypto.createHash("sha256").update(JSON.stringify(canonSeleccion(v))).digest("hex"),idValido=s=>typeof s==="string"&&/^[A-Za-z0-9_-]{8,100}$/.test(s);
 function validarSolicitud(u,s){if(!mongoose.isObjectIdOrHexString(u)||s?.confirmacion!==true||typeof s.versionSeleccion!=="string"||!/^[a-f0-9]{64}$/.test(s.versionSeleccion)||!idValido(s.solicitudId)||Object.keys(s).some(k=>!["confirmacion","versionSeleccion","solicitudId"].includes(k)))throw falla("Previsualiza y confirma con versión y clave estable de revisión",400);}
 function solicitudHuella(v){return digest({metodo:"POST",path:PATH,cuerpo:{confirmacion:true,versionSeleccion:v}});}
@@ -15,7 +16,7 @@ function verificar(r){
  if(r.compensaciones.length!==x.corregidos||new Set(r.compensaciones.map(c=>c.movimientoId)).size!==r.compensaciones.length||r.compensaciones.some(c=>!mongoose.isObjectIdOrHexString(c.movimientoId)||!/^[a-f0-9]{64}$/.test(c.hash||"")||!Number.isSafeInteger(c.secuencia)||c.secuencia<1||!r.fuentes.some(f=>f.id===c.movimientoId)))throw falla("Compensaciones de revisión inválidas");return r;
 }
 async function exigirIndices(){let i;try{i=await R.collection.indexes();}catch{throw falla("Índices de recibos de revisión no disponibles",503);}if(!indiceExacto(i,["usuarioId","solicitudId"]))throw falla("Índice de revisión no verificado",503);}
-async function buscar(usuarioId,solicitudId,session){return R.findOne({usuarioId,solicitudId}).select("+seleccion +fuentes +compensaciones +auditoriaContexto").session(session).maxTimeMS(5000).lean();}
+async function buscar(usuarioId,solicitudId,session){return (await leerRecibos(usuarioId,{solicitudId},session))[0]||null;}
 async function verificarFuentes(r,session){
  verificar(r);const fuentes=await leerHuellasFuentes(r.usuarioId,r.fuentes.map(f=>f.id),session),porId=new Map(fuentes.map(f=>[f.id,f.hash]));
  if(r.fuentes.some(f=>porId.get(f.id)!==f.hash))throw falla("Fuentes originales de la revisión no verificables");
@@ -28,7 +29,11 @@ async function crear({usuarioId,solicitud,huellas,versionObservada,resultado,com
  const fuentes=await leerHuellasFuentes(usuarioId,ids,session);
  const r={usuarioId,solicitudId:solicitud.solicitudId,versionSeleccion:solicitud.versionSeleccion,versionObservada,seleccion:canonSeleccion(huellas),resultado,compensaciones,fuentes,fecha:new Date(),auditoriaContexto};r.hashActual=hash(r);verificar(r);
  if(Buffer.byteLength(JSON.stringify(canonSeleccion(r)))>1024*1024)throw falla("Recibo de revisión supera capacidad verificable",422);
- await R.create([r],{session});return r;
+ validarCapacidadRecibo(r);const hashEsperado=r.hashActual,claveEsperada=r.solicitudId;
+ await R.create([r],{session});
+ const persistido=await buscar(usuarioId,claveEsperada,session);
+ if(!persistido||verificar(persistido).hashActual!==hashEsperado)throw falla("El recibo persistido no coincide; conserva la solicitud sin confirmar");
+ return persistido;
 }
 function salida(r,duplicado=false){verificar(r);const recibo={confirmado:true,usuarioId:String(r.usuarioId),solicitudId:r.solicitudId,versionSeleccion:r.versionSeleccion,solicitudHuella:solicitudHuella(r.versionSeleccion),ruta:PATH,metodo:"POST",hash:r.hashActual,certificaEstadoActual:false,afectaCaja:false,noAplicada:r.resultado.estado==="NO_APLICADA",duplicado,...Aud.enlace(r),contextoAuditoria:Aud.resumen(r.auditoriaContexto)};return{...r.resultado,recibo};}
 async function consultar(u,id){if(!mongoose.isObjectIdOrHexString(u)||!idValido(id))throw falla("Solicitud de revisión inválida",400);await exigirIndices();const session=await mongoose.startSession();try{return await session.withTransaction(async()=>{const r=await buscar(u,id,session);if(!r)throw falla("No hay recibo verificable; conserva la solicitud original",404);await verificarFuentes(r,session);return salida(r,true);},{readConcern:{level:"snapshot"},readPreference:"primary"});}finally{await session.endSession();}}
@@ -38,9 +43,9 @@ async function listar(u,cursor=null){
  if(!indiceConsultaExacto(indices,"fp_revision_trabajo_historial_v1",["usuarioId","_id"]))throw falla("Índice de historial de revisión no verificado",503);
  const session=await mongoose.startSession();try{return await session.withTransaction(async()=>{
   if(cursor&&!await R.findOne({_id:cursor,usuarioId:u}).select("_id").session(session).maxTimeMS(5000).lean())throw falla("Cursor de historial no encontrado para tu usuario",404);
-  const filas=await R.find({usuarioId:u,...(cursor?{_id:{$lt:new mongoose.Types.ObjectId(cursor)}}:{})}).select("+seleccion +fuentes +compensaciones +auditoriaContexto").sort({_id:-1}).hint("fp_revision_trabajo_historial_v1").limit(21).maxTimeMS(5000).session(session).lean();
-  const pagina=filas.slice(0,20);for(const r of pagina)verificar(r);
-  return{recibos:pagina.map(r=>({solicitudId:r.solicitudId,fecha:r.fecha.toISOString(),estado:r.resultado.estado,corregidos:r.resultado.corregidos,requierenRevisionManual:r.resultado.requierenRevisionManual,hash:r.hashActual,verificacionFuentesPendiente:true})),siguiente:filas.length>20?String(pagina.at(-1)._id):null,soloLectura:true,certificaEstadoActual:false};
+  const filas=await leerRecibos(u,{pagina:true,cursor},session);
+  for(const r of filas)verificar(r);const pagina=filas.slice(0,TAM_PAGINA);
+  return{recibos:pagina.map(r=>({solicitudId:r.solicitudId,fecha:r.fecha.toISOString(),estado:r.resultado.estado,corregidos:r.resultado.corregidos,requierenRevisionManual:r.resultado.requierenRevisionManual,hash:r.hashActual,verificacionFuentesPendiente:true})),siguiente:filas.length>TAM_PAGINA?String(pagina.at(-1)._id):null,soloLectura:true,certificaEstadoActual:false};
  },{readConcern:{level:"snapshot"},readPreference:"primary"});}finally{await session.endSession();}
 }
 module.exports={listar,Aud,validarSolicitud,exigirIndices,buscar,verificar,verificarFuentes,crear,salida,consultar,hash,solicitudHuella};

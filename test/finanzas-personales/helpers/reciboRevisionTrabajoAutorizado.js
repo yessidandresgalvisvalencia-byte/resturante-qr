@@ -22,6 +22,16 @@ async function probarReciboRevision(db){
  };
  await cierreRawFallido(async()=>{assert.equal((await http(path,body,{key})).status,503);});
  assert.deepEqual(await foto(),antes,"fallo de cierre revierte compensación/outbox/cursor y no crea recibo");
+ // FP_REVISION_RECIBO_RAW_POSTINSERT: fallo de cierre en relectura impide commit.
+ const findRecibo=R.collection.find;let lecturasRecibo=0,cierresRecibo=0;
+ R.collection.find=function(...args){
+  const cursor=findRecibo.apply(this,args);assert.equal(args[1]?.raw,true);lecturasRecibo++;
+  if(lecturasRecibo===2){const cerrar=cursor.close;cursor.close=async function(...opciones){cierresRecibo++;await cerrar.apply(this,opciones);throw Error("CIERRE_RECIBO_POSTINSERT_ENSAYO");};}
+  return cursor;
+ };
+ try{const fallo=await http(path,body,{key});assert.equal(fallo.status,503);assert.doesNotMatch(JSON.stringify(fallo.body),/CIERRE_RECIBO_POSTINSERT_ENSAYO/);}
+ finally{R.collection.find=findRecibo;}
+ assert.equal(lecturasRecibo,2);assert.ok(cierresRecibo>=1);assert.deepEqual(await foto(),antes,"relectura fallida revierte recibo/compensación/cursor/outbox juntos");
  const crear=R.create;R.create=async(...args)=>{await crear.apply(R,args);throw Error("ENSAYO_FALLO_DESPUES_RECIBO");};try{assert.equal((await http(path,body,{key})).status,500);}finally{R.create=crear;}assert.deepEqual(await foto(),antes,"recibo y efectos revierten juntos");
  const carrera=await Promise.all([http(path,body,{key}),http(path,body,{key})]);assert.ok(carrera.some(r=>r.status===200));assert.ok(carrera.every(r=>[200,409].includes(r.status)));const r=await http(reciboPath);assert.equal(r.status,200);assert.equal(r.body.corregidos,1);assert.equal(r.body.recibo.confirmado,true);assert.equal(r.body.recibo.noAplicada,false);assert.equal(r.body.recibo.usuarioId,String(u));assert.equal(r.body.recibo.contextoAuditoria.ipExpuesta,false);assert.equal(r.body.recibo.contextoAuditoria.dispositivoDeclarado,"MOVIL");assert.match(r.headers.get("cache-control"),/no-store/);assert.equal(r.body.seleccion,undefined);assert.equal(r.body.auditoriaContexto,undefined);assert.equal((await http(reciboPath,undefined,{owner:1})).status,404);
  const despues=await foto();assert.equal(despues.r.length,1);assert.equal(despues.f.length,1);assert.deepEqual(despues.t,antes.t);assert.deepEqual(despues.c,antes.c);assert.deepEqual(despues.p,antes.p);assert.deepEqual(despues.e,antes.e);assert.equal(despues.r[0].auditoriaContexto.origen,"HTTP_SOCKET");assert.equal(JSON.stringify(r.body).includes(despues.r[0].auditoriaContexto.red.token),false);assert.equal(Service.verificar(despues.r[0]).hashActual,r.body.recibo.hash);
