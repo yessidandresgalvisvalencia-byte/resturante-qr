@@ -30,15 +30,17 @@ async function cargarMensajesLaboralGRUK() {
   const restaurantId = getRestaurantIdMensajesGRUK();
 
   try {
-    const res = await fetch(`/laboral/mensajes/general/${restaurantId}`);
+    const res = await grukFetch(`/laboral/mensajes/general/${encodeURIComponent(restaurantId)}`);
     const data = await res.json();
 
-    mensajesLaboralGRUK = data.ok ? data.mensajes || [] : [];
+    if (!res.ok || !data.ok) throw new Error(data.mensaje || "No se pudieron cargar los mensajes");
+    mensajesLaboralGRUK = data.mensajes || [];
 
     pintarMensajesLaboralGRUK();
 
   } catch (error) {
     console.error("Error cargando mensajes:", error);
+    mostrarToast("No se pudieron cargar los mensajes", "error");
   }
 }
 
@@ -58,7 +60,7 @@ async function enviarMensajeLaboralGRUK() {
   };
 
   try {
-    const res = await fetch("/laboral/mensajes", {
+    const res = await grukFetch("/laboral/mensajes", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
