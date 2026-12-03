@@ -285,7 +285,7 @@ router.put("/planificacion/:sedeId/:dominio", ...permisosPlanificacion, async(re
 
 // Planning records are not accounting entries. Scope is verified against the existing Sede model.
 const Sede = require("../models/sede");
-const tiposPlanificacion = new Set(["costos", "centros-costos", "deudas", "presupuestos"]);
+const tiposPlanificacion = new Set(["costos", "centros-costos", "deudas", "presupuestos", "configuracion"]);
 router.get("/planificacion/:sedeId/:tipo", authMiddleware,
   roleCheck(ROLES_GRUK.DUENO, ROLES_GRUK.ADMIN_SEDE), async (req,res,next) => {
   try {
