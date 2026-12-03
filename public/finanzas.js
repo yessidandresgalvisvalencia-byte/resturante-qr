@@ -1558,8 +1558,7 @@ ${formatoCOPFinanzas(ventasEquilibrio)}.
   `;
 }
 function guardarPresupuestoGRUK() {
-  const restaurantId =
-    getRestaurantIdFinanzas();
+  const restaurantId = claveFinanzasGRUK();
 
   const ventas =
     Number(document.getElementById("presupuestoVentas").value || 0);
@@ -2747,7 +2746,7 @@ function generarMotorInteligenciaGRUK(contexto = {}) {
 
 window.calcularPrecioInteligente = calcularPrecioInteligente;
 function guardarPresupuestoGerencial() {
-  const restaurantId = getRestaurantId();
+  const restaurantId = claveFinanzasGRUK();
 
   const presupuestoVentas =
     Number(document.getElementById("presupuestoVentasGerencial").value || 0);
@@ -5065,8 +5064,8 @@ window.registrarRetiroDuenoGRUK =
 
 let presupuestoSyncActivoGRUK = false;
 async function sincronizarPresupuestoGRUK() {
-  if (presupuestoSyncActivoGRUK || !navigator.onLine || typeof contextoEmpresaGRUK === "undefined" || !contextoEmpresaGRUK?.sedeId || !contextoEmpresaGRUK.restaurantId) return;
-  const ctx = contextoEmpresaGRUK, id = ctx.restaurantId;
+  if (presupuestoSyncActivoGRUK || !navigator.onLine || typeof contextoEmpresaGRUK === "undefined" || !contextoEmpresaGRUK?.sedeId) return;
+  const ctx = contextoEmpresaGRUK, id = claveFinanzasGRUK();
   const keys = ["presupuestoVentas_"+id,"presupuestoUtilidad_"+id];
   const marca = "presupuestoSync_"+ctx.empresaId+"_"+ctx.sedeId;
   const url = "/api/finanzas/planificacion/"+encodeURIComponent(ctx.sedeId)+"/presupuestos";
