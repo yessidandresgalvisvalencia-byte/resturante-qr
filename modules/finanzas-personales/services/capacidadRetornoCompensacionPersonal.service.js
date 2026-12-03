@@ -1,8 +1,7 @@
 "use strict";
 const {vigente}=require("./estadoCompensadoPersonal.service");
 const {eventoCompensatorio}=require("./eventoCompensatorioPersonal.service");
-const {MAX_BYTES,bytesEvento,bytesCadena}=require("./bytesCompensacionPersonal.service");
-const MAX_EVENTOS=10000;
+const {MAX_BYTES,MAX_EVENTOS,bytesEvento,bytesCadena}=require("./bytesCompensacionPersonal.service");
 const fallo=(m,c=409)=>Object.assign(Error(m),{statusCode:c});
 function reservaRetorno(anulacion){
  // Original e identidad no cambian mientras esté anulado. Clave máxima y

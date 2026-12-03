@@ -1,6 +1,17 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r174 — 3 de diciembre de 2026 (Colombia)
+## Corte vigente r175 — 3 de diciembre de 2026 (Colombia)
+
+Padrea883bde5/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin ejecuciones. [CURSOR_BSON_COMPENSACIONES_V81.md](CURSOR_BSON_COMPENSACIONES_V81.md) conserva criterios, evidencia, compatibilidad y límites.
+
+Un bloque de lector compartido de compensaciones: cursor nativo raw/snapshot/propietario, índice usuario/secuencia, batch1,10000+1/16MiB, plazo5000; cuenta antes de deserializar, separa_id del hash y liga bytes raw al presupuesto de retorno. Rechaza exceso/errores/sin raw/dueño ajeno y cierre fallido sin confirmar prefijos. Registrador/relectura postINSERT y consulta de caja/período usan el mismo lector; fuentes originales y otros lectores quedan fuera de este alcance.
+
+11nuevas/72dirigidas aprobadas; módulo1867aprobadas/9omisiones;ci:personal349/4;0fallos/cancelaciones. Helper prepara FP_COMPENSACION_CURSOR_RAW sin ejecución Mongo real acreditada. Gate mantiene límites exactos y comprueba enlace al cursor; adaptadores raw solo en fixtures. Sin cambios de hashes/contratos/esquema/política29/backupV35-48. Raw BSON no mide disco/indexación ni garantiza memoria constante/tiempo total; inventario real pendiente.
+
+Siguiente: CI/Mongo autorizados, lectores restantes/fuentes originales y presupuesto global; reservas/aportes/liberaciones financieras coordinadas con caja. #407/custodio/anclas/auditoría, backups/retención/accesos/credenciales/restore aislado/RPO-RTO, roles/índices/validadores/migración/configuración, UI/dispositivos, seguridad/carga/informe final pendientes. Tarea activa sin merge/Render/main/Empresarial/Blushéa/datos reales/costos.
+
+
+## Antecedente r174 — 3 de diciembre de 2026 (Colombia)
 
 Padref9a2ea89/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin ejecuciones. [BSON_RETORNO_COMPENSACIONES_V81.md](BSON_RETORNO_COMPENSACIONES_V81.md) conserva criterios, evidencia, compatibilidad y límites.
 

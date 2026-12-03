@@ -21,7 +21,7 @@ async function probarRestauracionCajaAutorizada(){
  const iniciar=mongoose.startSession;mongoose.startSession=async function(...args){const ses=await iniciar.apply(this,args);mutable.cambios.montoMinor=999999;mutable.usuarioId.id=Buffer.alloc(12);mutable.movimientoId.id=Buffer.alloc(12);return ses;};
  try{await aplicar(mutable);}finally{mongoose.startSession=iniciar;}
  const correccionFija=await Evento.findOne({usuarioId:String(usuarioId),idempotencyKey:"corregir"}).lean();assert.equal(correccionFija.cambios.montoMinor,2500);assert.equal(correccionFija.movimientoId,String(gasto._id));assert.equal((await Cuenta.findById(cuenta._id).lean()).saldoMinor,7500);assert.deepEqual(await Tx.find({usuarioId}).sort({_id:1}).lean(),fuentes);console.log("FP_COMPENSACION_SOLICITUD_INMUTABLE: corrección mantiene propietario, fuente, monto y delta durante espera de sesión");
- const capacidad=require("../../../modules/finanzas-personales/services/capacidadRetornoCompensacionPersonal.service"),leerCapacidad=async()=>capacidad.capacidadRetorno(await Evento.find({usuarioId:String(usuarioId)},{_id:0}).sort({secuencia:1}).lean());
+ const capacidad=require("../../../modules/finanzas-personales/services/capacidadRetornoCompensacionPersonal.service"),leerCapacidad=async()=>{const s=await mongoose.startSession();let cap;try{await s.withTransaction(async()=>{const {cadena}=await require("../../../modules/finanzas-personales/services/registradorCompensacionPersonal.service").leerCadenaVerificada(String(usuarioId),{session:s});cap=capacidad.capacidadRetorno(cadena);},{readConcern:{level:"snapshot"},readPreference:"primary"});return cap;}finally{await s.endSession();}};
  const anular=await aplicar(pedir(gasto,"ANULACION","anular"));
  const cupoAnulado=await leerCapacidad();assert.equal(cupoAnulado.reservados,1);assert.ok(cupoAnulado.ocupados+cupoAnulado.reservados<=capacidad.MAX_EVENTOS);assert.ok(cupoAnulado.bytesOcupados+cupoAnulado.bytesReservados<=capacidad.MAX_BYTES);assert.ok(cupoAnulado.bytesReservados>0);
  const borrados=await historial.buscar(usuarioId,{estado:"ANULADA",pagina:1});
@@ -51,6 +51,8 @@ async function probarRestauracionCajaAutorizada(){
  const foto=async()=>({cuenta:await Cuenta.findById(cuenta._id).lean(),eventos:await Evento.find({usuarioId:String(usuarioId)}).lean(),
   cursor:await Cursor.findById(String(usuarioId)).lean(),outbox:await Outbox.find({usuarioId}).lean()});
  const siguiente=pedir(gasto,"RESTAURACION","restaurar2",{anulacionHash:nueva.hashActual}),antes=await foto();
+ const findRaw=Evento.collection.find;let lecturasRaw=0,fallosCierre=0;Evento.collection.find=function(...args){const cursor=findRaw.apply(this,args);if(args[1]?.raw&&++lecturasRaw===3){const cerrar=cursor.close.bind(cursor);cursor.close=async function(...xs){await cerrar(...xs);fallosCierre++;throw Error("CIERRE_RAW_POST_INSERT_ENSAYO");};}return cursor;};
+ try{await assert.rejects(aplicar(siguiente),e=>e.statusCode===503);}finally{Evento.collection.find=findRaw;}assert.equal(lecturasRaw,3);assert.ok(fallosCierre>=1);assert.deepEqual(await foto(),antes);console.log("FP_COMPENSACION_CURSOR_RAW: lectura snapshot propia y cierre fallido tras INSERT revierte sin fuente/caja/evento duplicados");
  const fallido=crearAplicador({OutboxModelo:{create:async()=>{throw Error("OUTBOX_RESTAURAR_FALLIDO");}}});
  await assert.rejects(fallido(siguiente),/OUTBOX_RESTAURAR_FALLIDO/);assert.deepEqual(await foto(),antes);
  await registrarTransaccion(usuarioId,{...datos,tipo:"GASTO",montoMinor:9000,externalId:"gasto-saldo-ensayo"});

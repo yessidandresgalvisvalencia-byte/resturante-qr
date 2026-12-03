@@ -73,9 +73,15 @@ test("todas las consultas de conciliación tienen presupuesto temporal y nunca u
  assert.equal(source.split(".limit(MAX_FILAS_CONCILIACION_V81+1)").length-1,3);
  assert.ok(source.includes("{$limit:MAX_FILAS_CONCILIACION_V81+1}"));
  const lector=fs.readFileSync(path.join(__dirname,"../../modules/finanzas-personales/services/consultaCompensadaPersonal.service.js"),"utf8");
- assert.match(lector,/MAX_MOVIMIENTOS=5000,MAX_EVENTOS=10000/);
+ assert.match(lector,/MAX_MOVIMIENTOS=5000/);
+ const limites=require("../../modules/finanzas-personales/services/bytesCompensacionPersonal.service");
+ assert.equal(limites.MAX_EVENTOS,10000);assert.equal(limites.MAX_BYTES,16*1024*1024);
+ assert.ok(lector.includes('const {leerCadenaBson,MAX_EVENTOS}=require("./bytesCompensacionPersonal.service");'));
+ assert.ok(lector.includes('await leerCadenaBson(Evento,String(usuarioId),session)'));
  assert.match(lector,/\.limit\(MAX_MOVIMIENTOS\+1\)\.maxTimeMS\(5000\)/);
- assert.match(lector,/\.limit\(MAX_EVENTOS\+1\)\.maxTimeMS\(5000\)/);
+ const raw=fs.readFileSync(path.join(__dirname,"../../modules/finanzas-personales/services/bytesCompensacionPersonal.service.js"),"utf8");
+ assert.match(raw,/\.limit\(MAX_EVENTOS\+1\)\.batchSize\(1\)\.maxTimeMS\(5000\)/);
+ assert.ok(raw.includes("raw:true"));assert.doesNotMatch(raw,/\.toArray\(/);
 });
 
 test("el período máximo admite año bisiesto y rechaza rangos excesivos antes de Mongo",()=>{

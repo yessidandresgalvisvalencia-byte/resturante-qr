@@ -1,5 +1,6 @@
 "use strict";
 const test=require("node:test"),assert=require("node:assert/strict"),{eventoCompensatorio,verificarCadena}=require("../../modules/finanzas-personales/services/eventoCompensatorioPersonal.service"),{MAX_EVENTOS,capacidadRetorno,exigirCupoRetorno}=require("../../modules/finanzas-personales/services/capacidadRetornoCompensacionPersonal.service"),{crearRegistrador,GENESIS}=require("../../modules/finanzas-personales/services/registradorCompensacionPersonal.service");
+const {desdeModelo}=require("./helpers/cursorCompensacionFake");
 const u="507f1f77bcf86cd799439011",fechaISO="2026-01-01T12:00:00.000Z",original=(movimientoId="principal",montoMinor=100)=>({usuarioId:u,movimientoId,tipo:"GASTO",montoMinor,concepto:"Mercado",categoria:"Hogar"});
 const prefijo=[];for(let i=0;i<9999;i++)prefijo.push(eventoCompensatorio({original:original("principal",100+i%2),tipo:"CORRECCION",cambios:{montoMinor:100+(i+1)%2},idempotencyKey:"prefijo_"+i,fechaISO,prevHash:prefijo.at(-1)?.hashActual||GENESIS,secuencia:i+1}));
 const entrada=(o,tipo,key,extra={})=>({original:o,tipo,cambios:tipo==="CORRECCION"?{montoMinor:o.montoMinor+1}:{},idempotencyKey:key,fechaISO,...extra});
@@ -8,6 +9,7 @@ function banco(rows=[],{alterarInsercion,conflicto=false}={}){
  const d={rows:[...rows],cursor:rows.length?{_id:u,secuencia:rows.length,hashActual:rows.at(-1).hashActual}:null,lecturas:0,cas:0,insertados:0,cerradas:0};let activa=false;
  const q=v=>({sort(){return this;},limit(){return this;},maxTimeMS(){return this;},session(){return this;},lean:async()=>v});
  const EventoModelo={find:f=>{d.lecturas++;return q(d.rows.filter(e=>e.usuarioId===f.usuarioId));},findOne:f=>q(d.rows.find(e=>e.usuarioId===f.usuarioId&&e.idempotencyKey===f.idempotencyKey)||null),async create(xs){d.insertados++;d.rows.push(...(alterarInsercion?alterarInsercion(xs):xs));return xs;}};
+ EventoModelo.collection={find:desdeModelo(EventoModelo)};
  const CursorModelo={findById:()=>q(d.cursor),async create(xs){d.cursor={...xs[0]};return xs;},async findOneAndUpdate(f,op){d.cas++;if(conflicto||!d.cursor||d.cursor.secuencia!==f.secuencia||d.cursor.hashActual!==f.hashActual)return null;d.cursor={...d.cursor,...op.$set};return d.cursor;}};
  const registrar=crearRegistrador({EventoModelo,CursorModelo,revisarIndices:async()=>{},nuevaSesion:async()=>({inTransaction:()=>activa,async withTransaction(fn){const antes={rows:[...d.rows],cursor:d.cursor&&{...d.cursor}};activa=true;try{return await fn();}catch(e){d.rows=antes.rows;d.cursor=antes.cursor;throw e;}finally{activa=false;}},async endSession(){d.cerradas++;}})});
  return{d,registrar};

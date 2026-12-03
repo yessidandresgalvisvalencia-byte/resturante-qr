@@ -1,5 +1,6 @@
 "use strict";
 const test=require("node:test"),assert=require("node:assert/strict"),mongoose=require("mongoose"),base="../../modules/finanzas-personales/",{copiarSolicitudCaja}=require(base+"services/copiaSolicitudCajaPersonal.service"),{crearAplicador}=require(base+"services/compensarMovimientoPersonal.service"),{crearRegistrador,GENESIS}=require(base+"services/registradorCompensacionPersonal.service"),{crearRestauradorMovimiento}=require(base+"services/restauracionMovimientoPersonal.service"),Hash=require(base+"services/eventoCompensatorioPersonal.service"),Aud=require(base+"security/contextoAuditoriaCompensacionPersonal.service"),T=require(base+"models/TransaccionPersonal"),E=require(base+"models/EventoCompensatorioPersonal"),C=require(base+"models/cuentaFinanciera.model"),Cursor=require(base+"models/CursorCompensacionPersonal"),O=require(base+"models/outboxPersonal.model");
+const {desdeModelo}=require("./helpers/cursorCompensacionFake");
 const u="507f1f77bcf86cd799439011",id="507f1f77bcf86cd799439012",cuenta="507f1f77bcf86cd799439013",prestamo="507f1f77bcf86cd799439014",cop=x=>copiarSolicitudCaja(null,{x}).input.x;
 const original=()=>({usuarioId:u,movimientoId:id,tipo:"GASTO",montoMinor:100,concepto:"Mercado",categoria:"Hogar"}),sol=()=>({usuarioId:u,movimientoId:id,tipo:"CORRECCION",cambios:{montoMinor:200,categoria:"Alimentos"},idempotencyKey:"corregir_snapshot"});
 async function entorno(fn,{alSesion=()=>{},alIndices=()=>{},reintentar=false,falloOutbox=false}={}){
@@ -10,6 +11,7 @@ async function entorno(fn,{alSesion=()=>{},alIndices=()=>{},reintentar=false,fal
  parche(T,"findOne",f=>{assert.equal(String(f.usuarioId),u);assert.equal(String(f._id),id);return q(fuente);});
  parche(E,"exists",f=>q(state.eventos.some(e=>e.usuarioId===f.usuarioId&&e.movimientoId===f.movimientoId&&e.idempotencyKey===f.idempotencyKey)));
  parche(E,"find",f=>q(state.eventos.filter(e=>e.usuarioId===f.usuarioId)));
+ parche(E.collection,"find",desdeModelo(E));
  parche(E,"findOne",f=>q(state.eventos.find(e=>e.usuarioId===f.usuarioId&&e.idempotencyKey===f.idempotencyKey)||null));
  parche(E,"create",async rows=>{state.eventos.push(...cop(rows));return rows;});
  parche(E.collection,"indexes",async()=>{indices++;await alIndices();return[{name:"fp_compensacion_idempotencia_usuario_v1",key:{usuarioId:1,idempotencyKey:1},unique:true},{name:"fp_compensacion_orden_usuario_v1",key:{usuarioId:1,secuencia:1},unique:true}];});

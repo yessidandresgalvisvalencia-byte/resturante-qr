@@ -6,6 +6,7 @@ const {crearRegistrador,verificarIndices,exigirIndices,leerCadenaVerificada,GENE
 const {verificarCadena}=require("../../modules/finanzas-personales/services/eventoCompensatorioPersonal.service");
 const original={usuarioId:"507f1f77bcf86cd799439011",movimientoId:"507f1f77bcf86cd799439012",
  tipo:"GASTO",montoMinor:25000,concepto:"Rappi",categoria:"Alimentacion"};
+const {desdeModelo}=require("../finanzas-personales/helpers/cursorCompensacionFake");
 const fechaISO="2026-10-20T15:00:00.000Z";
 function bancoSimulado({colision=false,repetido=false,romperInsercion=false}={}){
  const data={cursor:null,eventos:[],cerradas:0,abortadas:0,indices:0};
@@ -32,6 +33,7 @@ function bancoSimulado({colision=false,repetido=false,romperInsercion=false}={})
    staged.eventos.push(...rows);return rows;
   }
  };
+ ModeloEvento.collection={find:desdeModelo(ModeloEvento)};
  const nuevaSesion=async()=>({
   inTransaction:()=>staged!==null,
   async withTransaction(fn){

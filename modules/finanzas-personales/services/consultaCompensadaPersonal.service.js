@@ -6,8 +6,9 @@ const Cursor=require("../models/CursorCompensacionPersonal");
 const {vigente}=require("./estadoCompensadoPersonal.service");
 const {verificarCadena,originalDesdeFuente,validarDocumento}=require("./eventoCompensatorioPersonal.service");
 const Registro=require("./auditoriaRegistroPersonal.service");
+const {leerCadenaBson,MAX_EVENTOS}=require("./bytesCompensacionPersonal.service");
 function fuenteVisible(f){const {auditoriaRegistro,...visible}=f;return visible;}
-const GENESIS="0".repeat(64),MAX_MOVIMIENTOS=5000,MAX_EVENTOS=10000;
+const GENESIS="0".repeat(64),MAX_MOVIMIENTOS=5000;
 function integridad(){throw new Error("INTEGRIDAD_LEDGER: lectura compensada inconsistente");}
 // Recibe la cadena COMPLETA del usuario. Un subconjunto no permite verificar el cursor.
 function proyectar({usuarioId,fuentes,eventos,cursor}){
@@ -88,8 +89,7 @@ async function consultarPeriodo({usuarioId,desde,hasta,tipo,categoria,incluirAnu
   const leer=async()=>{
    const fuentes=await Transaccion.find({usuarioId,moneda:"COP",fecha:{$gte:inicio,$lt:fin}}).select("+auditoriaRegistro")
     .sort({fecha:1,_id:1}).limit(MAX_MOVIMIENTOS+1).maxTimeMS(5000).session(session).lean();
-   const eventos=await Evento.find({usuarioId:String(usuarioId)},{_id:0}).sort({secuencia:1})
-    .limit(MAX_EVENTOS+1).maxTimeMS(5000).session(session).lean();
+   const eventos=await leerCadenaBson(Evento,String(usuarioId),session);
    if(fuentes.length>MAX_MOVIMIENTOS||eventos.length>MAX_EVENTOS)
     throw Object.assign(new Error("Consulta compensada excede el límite verificable"),{statusCode:422});
    const cursor=await Cursor.findById(String(usuarioId)).maxTimeMS(5000).session(session).lean();
