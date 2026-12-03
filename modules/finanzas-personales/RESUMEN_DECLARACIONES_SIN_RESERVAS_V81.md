@@ -50,3 +50,10 @@ Actions REST del padre exacto sin filtro de evento devuelve total_count0/workflo
 4. Completar #407/custodio/anclas/auditoría independientes reales; backups completos durables, retención/accesos/credenciales administrativas separadas, restauración aislada con métricas/RPO-RTO; roles/índices/validadores/migración/configuración, seguridad/carga/compatibilidad e informe final. No afirmar superioridad, recuperación garantizada ni seguridad absoluta sin evidencia.
 
 Tarea activa con trabajo independiente. Sin merge a feature/main, cambios Empresarial/Blushéa, Render parcial, datos reales, operaciones destructivas ni gastos nuevos. Producción continúa pendiente de aceptación integral.
+
+
+## Publicación y checkpoint r167
+
+Código `c8270617de5942d6eb60e2729fcd3bdece311b27`; padre `f3b38fc49bf1b03888001e00b711baec141ea6a9`; árbol `fdb85e049fcc73298fac6bb4bfe250345cffc5cc`, idéntico al índice local probado. Seis archivos personales explícitos; publicación fast-forward con lease sobre integration/fp-hormiga-clasificacion-credito-v81. PR389 abierto/base feature/finanzas-personales `652126a03f19fbec3c529cad1e84bff11cd3699e`, sin merge.
+
+Consulta del3 de diciembre03:53:38UTC (2 de diciembre22:53:38Bogotá), Actions REST por SHA de código sin filtro de evento: `total_count:0,workflow_runs:[]`. CI remota pendiente, no verde. El checkpoint documental descendiente conserva resultado, plan y métricas; su SHA se obtiene del HEAD remoto/mensaje, sin autorreferencia circular. Requerir CI propia del checkpoint al retomar. #407/custodia/operación siguen pendientes. Sin Render/datos reales; cambio de contrato3 debe entrar con aceptación final y compatibilidad de clientes. Siguiente: reserva/aporte/liberación real con cuenta, evento y recibo recuperable, sin usar declaraciones como saldos ni duplicar descuento de disponible.
