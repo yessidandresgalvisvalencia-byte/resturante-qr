@@ -1,6 +1,17 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r168 — 2 de diciembre de2026 (Colombia)
+## Corte vigente r169 — 3 de diciembre de2026 (Colombia)
+
+Padrec74fe067/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin ejecuciones. [CAPACIDAD_CICLO_METAS_V81.md](CAPACIDAD_CICLO_METAS_V81.md) conserva criterios/cotas/compatibilidad, evidencia y límites.
+
+Un bloque de lectura/admisión/recuperación: diario de ciclo BSON raw5000/16MiB, medida física ligada al array, dueño/snapshot/batch1/cierre; reserva por retirada original+proyección canónicos más16KiB para evento de retorno. Correcciones/adopciones no consumen retorno ajeno; retiro exige su espacio y restauración consume su cota sin empeorar déficit conservador anterior. Medición antes de INSERT con_id asignado y después sobre persistencia real; falta de capacidad/cierre fallido aborta sin podas. Errores externos422/503 no filtran mensajes. No es reserva de dinero. Contrato3/hashes/modelos/política29/backupV35-48 intactos.
+
+13nuevas/44dirigidas aprobadas; suite módulo1796aprobadas/9omisiones,ci:personal349/4;0fallos/cancelaciones. Helper Mongo prepara marcador FP_META_CICLO_BSON_RESERVA, no acreditado en Mongo real. Presupuestos por conjunto, no plazo global de red/CPU; históricos fuera de capacidad se conservan y requieren revisión/ampliación, no borrado.
+
+Siguiente: reserva/aporte/liberación financiera con cuenta/evento/recibo, serialización con caja y descuento único; capacidad/compatibilidad operativa global y CI/Mongo/UI reales. #407/custodio/anclas/auditoría, backups/retención/accesos/credenciales/restore aislado/RPO-RTO, roles/índices/validadores/migración/configuración, seguridad/carga/compatibilidad/informe final siguen pendientes. Tarea activa sin merge/Render/main/Empresarial/Blushéa/datos reales/costos.
+
+
+## Antecedente r168 — 2 de diciembre de2026 (Colombia)
 
 Padrea3a1596a/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin ejecuciones. [LECTURA_BSON_METAS_V81.md](LECTURA_BSON_METAS_V81.md) conserva criterios, evidencia y límites.
 
