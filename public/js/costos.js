@@ -18,11 +18,19 @@ async function inicializarCostosGRUK() {
   pintarCostosGRUK();
 }
 
+function leerCostosPersistentesGRUK(clave) {
+  const actual = localStorage.getItem(clave);
+  const anterior = sessionStorage.getItem(clave);
+  const datos = JSON.parse(actual ?? anterior ?? "null");
+  if (datos !== null && !Array.isArray(datos)) throw new Error("Registro de costos inválido");
+  if (actual === null && anterior !== null) localStorage.setItem(clave, anterior);
+  return datos;
+}
 function cargarCentrosCostoGRUK() {
   const restaurantId = getRestaurantIdCostosGRUK();
 
   centrosCostoGRUK =
-    JSON.parse(sessionStorage.getItem(`centrosCosto_GRUK_${restaurantId}`)) || [
+    leerCostosPersistentesGRUK(`centrosCosto_GRUK_${restaurantId}`) || [
       { codigo: "10", nombre: "Alimentos y bebidas" },
       { codigo: "20", nombre: "Lavandería" },
       { codigo: "30", nombre: "Comunicaciones" },
@@ -34,7 +42,7 @@ function cargarCentrosCostoGRUK() {
 function guardarCentrosCostoGRUK() {
   const restaurantId = getRestaurantIdCostosGRUK();
 
-  sessionStorage.setItem(
+  localStorage.setItem(
     `centrosCosto_GRUK_${restaurantId}`,
     JSON.stringify(centrosCostoGRUK)
   );
@@ -44,13 +52,13 @@ function cargarCostosGRUK() {
   const restaurantId = getRestaurantIdCostosGRUK();
 
   costosGRUK =
-    JSON.parse(sessionStorage.getItem(`costos_GRUK_${restaurantId}`)) || [];
+    leerCostosPersistentesGRUK(`costos_GRUK_${restaurantId}`) || [];
 }
 
 function guardarCostosLocalGRUK() {
   const restaurantId = getRestaurantIdCostosGRUK();
 
-  sessionStorage.setItem(
+  localStorage.setItem(
     `costos_GRUK_${restaurantId}`,
     JSON.stringify(costosGRUK)
   );
