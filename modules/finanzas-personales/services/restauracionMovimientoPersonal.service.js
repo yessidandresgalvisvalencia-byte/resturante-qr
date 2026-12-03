@@ -5,8 +5,11 @@ const {crearAplicador}=require("./compensarMovimientoPersonal.service");
 const compromisos=require("./compromisosCuotas.service");
 const {originalDesdeFuente}=require("./eventoCompensatorioPersonal.service");
 const prestamos=require("./reversionCuotaCreditoPersonal.service");
+const {copiarSolicitudCaja}=require("./copiaSolicitudCajaPersonal.service");
 function crearRestauradorMovimiento({TransaccionModelo=Tx,restaurarCuota=compromisos.restaurar,restaurarPrestamo=prestamos.restaurar,restaurarCaja=crearAplicador()}={}){
  return async (datos,opciones={})=>{
+  datos=copiarSolicitudCaja(null,datos).input;
+  opciones={capturarContexto:opciones.capturarContexto};
   if(datos.tipo!=="RESTAURACION"||!mongoose.isObjectIdOrHexString(datos.usuarioId)||!mongoose.isObjectIdOrHexString(datos.movimientoId))
    throw Object.assign(new Error("Usuario y movimiento válidos obligatorios"),{statusCode:400});
   const fuente=await TransaccionModelo.findOne({_id:datos.movimientoId,usuarioId:datos.usuarioId}).maxTimeMS(5000).lean();

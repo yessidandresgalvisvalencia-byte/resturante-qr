@@ -17,7 +17,10 @@ async function probarRestauracionCajaAutorizada(){
  const gasto=await registrarTransaccion(usuarioId,{...datos,tipo:"GASTO",montoMinor:3000,externalId:"gasto-restaurar"});
  const fuentes=await Tx.find({usuarioId}).sort({_id:1}).lean(),cuenta=await Cuenta.findOne({usuarioId}).lean();
  const pedir=(tx,tipo,key,extra={})=>({usuarioId,movimientoId:String(tx._id),tipo,idempotencyKey:key,...extra});
- await aplicar(pedir(gasto,"CORRECCION","corregir",{cambios:{montoMinor:2500}}));
+ const mutable=pedir(gasto,"CORRECCION","corregir",{cambios:{montoMinor:2500}});mutable.usuarioId=new mongoose.Types.ObjectId(String(usuarioId));mutable.movimientoId=new mongoose.Types.ObjectId(String(gasto._id));
+ const iniciar=mongoose.startSession;mongoose.startSession=async function(...args){const ses=await iniciar.apply(this,args);mutable.cambios.montoMinor=999999;mutable.usuarioId.id=Buffer.alloc(12);mutable.movimientoId.id=Buffer.alloc(12);return ses;};
+ try{await aplicar(mutable);}finally{mongoose.startSession=iniciar;}
+ const correccionFija=await Evento.findOne({usuarioId:String(usuarioId),idempotencyKey:"corregir"}).lean();assert.equal(correccionFija.cambios.montoMinor,2500);assert.equal(correccionFija.movimientoId,String(gasto._id));assert.equal((await Cuenta.findById(cuenta._id).lean()).saldoMinor,7500);assert.deepEqual(await Tx.find({usuarioId}).sort({_id:1}).lean(),fuentes);console.log("FP_COMPENSACION_SOLICITUD_INMUTABLE: corrección mantiene propietario, fuente, monto y delta durante espera de sesión");
  const anular=await aplicar(pedir(gasto,"ANULACION","anular"));
  const borrados=await historial.buscar(usuarioId,{estado:"ANULADA",pagina:1});
  assert.equal(borrados.length,1);assert.equal(borrados[0].recuperacion.anulacionHash,anular.hashActual);

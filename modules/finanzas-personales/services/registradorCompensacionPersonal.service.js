@@ -5,6 +5,7 @@ const Evento=require("../models/EventoCompensatorioPersonal");
 const {eventoCompensatorio,verificarCadena,validarDocumento}=require("./eventoCompensatorioPersonal.service");
 const {vigente}=require("./estadoCompensadoPersonal.service");
 const {indiceExacto}=require("../security/auditoriaIndicesMongoV81.service");
+const {copiarSolicitudCaja}=require("./copiaSolicitudCajaPersonal.service");
 const GENESIS="0".repeat(64);
 const MAX_EVENTOS=10000;
 const ID=/^[A-Za-z0-9_-]{1,128}$/;
@@ -50,7 +51,8 @@ function crearRegistrador({
 }={}){
  // Una sesión externa pertenece al llamador: este debe propagar errores y confirmar/abortar
  // la unidad completa (evento, saldo, reserva y outbox). El retorno NO confirma esa transacción.
- return async function registrar({original,tipo,cambios={},idempotencyKey,fechaISO,anulacionHash,auditoriaContexto},{session:externa}={}){
+ return async function registrar(solicitud,{session:externa}={}){
+  const {original,tipo,cambios={},idempotencyKey,fechaISO,anulacionHash,auditoriaContexto}=copiarSolicitudCaja(null,solicitud).input;
   if(!original||typeof original.usuarioId!=="string"||!ID.test(original.usuarioId)||
     typeof original.movimientoId!=="string"||!ID.test(original.movimientoId)||
     typeof idempotencyKey!=="string"||!ID.test(idempotencyKey))

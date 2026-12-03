@@ -1,6 +1,17 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r171 — 3 de diciembre de 2026 (Colombia)
+## Corte vigente r172 — 3 de diciembre de 2026 (Colombia)
+
+Padrec6a1d14d/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin ejecuciones. [SOLICITUD_COMPENSACION_INMUTABLE_V81.md](SOLICITUD_COMPENSACION_INMUTABLE_V81.md) conserva criterios, integración, evidencia y plan.
+
+Un bloque de intención estable en corrección/anulación/restauración: aplicador/registrador/despachador capturan DTO antes de esperas; monto/original/contexto/ObjectId/clave/anulación y proveedor de auditoría no se sustituyen por referencias externas. Copia del contexto al resolver antes de reservar; replay inicialmente distinto no se vuelve coincidente mediante mutación. Ciclo/replay, cadena, saldo y outbox conservan atomicidad sin reescribir fuentes. Mismos límites de copia r170; no implementa reserva financiera nueva.
+
+12nuevas/31dirigidas aprobadas; módulo1832aprobadas/9omisiones;ci:personal349/4;0fallos/cancelaciones. Helper prepara FP_COMPENSACION_SOLICITUD_INMUTABLE, sin acreditar Mongo real. Paquete Mongo7.0.16 oficial descargado/checksum cotejado; arranque local loopback/auth en directorio sintético nuevo terminó exit100 con open:Operation not permitted antes de conexión. Evidencia JSON versionada; no se sortearon permisos ni se ejecutaron pruebas Mongo.
+
+Siguiente: entorno autorizado que permita arranque Mongo y CI exacta; reservas/aportes/liberaciones financieras coordinadas con caja. #407/custodio/anclas/auditoría, backups/retención/accesos/credenciales/restore aislado/RPO-RTO, roles/índices/validadores/migración/configuración, UI/dispositivos, seguridad/carga/compatibilidad/informe final pendientes. Tarea activa sin merge/Render/main/Empresarial/Blushéa/datos reales/costos.
+
+
+## Antecedente r171 — 3 de diciembre de 2026 (Colombia)
 
 Padrea8f784bb/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin ejecuciones. [DETALLE_COMPROMISOS_COMPRA_V81.md](DETALLE_COMPROMISOS_COMPRA_V81.md) conserva criterios, hallazgo, evidencia, compatibilidad y plan.
 
