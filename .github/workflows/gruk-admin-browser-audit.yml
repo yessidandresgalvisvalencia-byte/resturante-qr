@@ -18,6 +18,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node test/gruk/admin-browser-audit.cjs > admin-browser-evidence.json
       - run: node test/gruk/board-browser-actions.cjs
+      - run: node test/gruk/finance-browser-actions.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
