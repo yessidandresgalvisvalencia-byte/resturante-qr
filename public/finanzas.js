@@ -683,14 +683,19 @@ return resultadoFinanciero;
 }
 
 async function cerrarMesFinanciero() {
+  try {
   const restaurantId =
     getRestaurantIdFinanzas();
 
   const f =
     await calcularFinanzasGRUK(restaurantId);
 
+  if (!restaurantId || ![f.ingresosTotales, f.utilidadOperacional, f.rentabilidadReal, f.costosMateriaPrima, f.gastosOperativosRegistrados, f.gastoNomina].every(Number.isFinite)) {
+    alert("No se puede cerrar: datos financieros incompletos o inválidos."); return;
+  }
   const mesActual =
     new Date().toLocaleString("es-CO", {
+      timeZone: "America/Bogota",
       month: "long",
       year: "numeric"
     });
@@ -698,7 +703,7 @@ async function cerrarMesFinanciero() {
   const historico =
     JSON.parse(localStorage.getItem(`historicoFinanciero_${restaurantId}`)) || [];
 
-console.log("FINANZAS:", f);
+
 
   const yaExiste =
     historico.some(h => h.mes === mesActual);
@@ -743,7 +748,10 @@ console.log("FINANZAS:", f);
     `;
   }
 
-  alert("Mes financiero cerrado correctamente");
+  alert("Cierre guardado en este dispositivo; no constituye un cierre centralizado.");
+  } catch (error) {
+    alert("No se pudo completar el cierre financiero local. Revisa los datos y el almacenamiento.");
+  }
 }
 
 function porcentajeSobreIngresos(valor, ingresos) {
@@ -1671,8 +1679,8 @@ async function analizarGasto() {
   const pedidoRelacionado = document.getElementById("pedidoRelacionado").value.trim();
   const esCostoRecuperable = gastoPertenece === "no";
 
-  if (!nombre || !valor || !categoria || !impacto || !objetivo) {
-    alert("Completa todos los datos del gasto");
+  if (!nombre || !Number.isFinite(valor) || valor <= 0 || !categoria || !impacto || !objetivo) {
+    alert("Completa todos los datos del gasto e introduce un valor positivo y válido.");
     return;
   }
 
@@ -1861,6 +1869,7 @@ No reduzca personal ni capacidad logística. El problema no es exceso operativo:
   const restaurantId = claveFinanzasGRUK();
   const fechaGasto = new Date().toISOString();
 
+  let registrado = false;
   try {
     const empresaId = await getEmpresaIdFinanzas();
 
@@ -1898,6 +1907,7 @@ No reduzca personal ni capacidad logística. El problema no es exceso operativo:
         data.error || "No se pudo registrar el gasto"
       );
     }
+    registrado = true;
     document.getElementById("resultadoControlGasto").innerHTML = `
       <div class="card">
         <h3>${metodo}</h3>
@@ -1955,7 +1965,7 @@ No reduzca personal ni capacidad logística. El problema no es exceso operativo:
     );
   } catch (error) {
     console.error("GRUK: error registrando gasto:", error);
-    alert("No se pudo guardar el gasto. No fue registrado.");
+    alert(registrado ? "El gasto fue registrado en el servidor, pero no se pudo actualizar la vista o la copia local. No lo registres nuevamente." : "No se pudo confirmar el registro del gasto. Verifica el historial antes de reintentar.");
   }
 }
 window.calcularFinanzasGRUK = calcularFinanzasGRUK;
@@ -2006,7 +2016,7 @@ async function calcularPrecioInteligente() {
   const tipo = document.getElementById("tipoProductoPrecio").value;
   const demanda = document.getElementById("demandaProducto").value;
 
-  if (!producto || !materiaPrima || !costoOperativo || !precioActual || !tiempo) {
+  if (!producto || ![materiaPrima, costoOperativo, precioActual, tiempo].every(v => Number.isFinite(v) && v > 0)) {
     alert("Completa todos los campos");
     return;
   }
@@ -2085,11 +2095,16 @@ const costoIndirectoGRUK =
   const costoTotal = costoBase + costoTrabajo;
 
   const configFinanciera =
-    JSON.parse(localStorage.getItem(`configFinanciera_${getRestaurantId()}`)) || {
+    JSON.parse(localStorage.getItem(`configFinanciera_${claveFinanzasGRUK()}`)) || {
       margenSeguridad: 0.02
     };
   
-  const MS = Number(configFinanciera.margenSeguridad || 0.02);
+  const MS = Number(configFinanciera.margenSeguridad ?? 0.02);
+  if (!Number.isFinite(MS) || MS < 0 || MS >= 1 || !Number.isFinite(costoTotal) || costoTotal <= 0) {
+    alert("Revisa los costos y el margen de seguridad antes de analizar el precio.");
+    return;
+  }
+  let Dmax;
 
 
 const PB =
@@ -2469,7 +2484,7 @@ ${inteligenciaGRUK.contexto.join("<br>")}
 
 <br><br>
 
-${inteligenciaGRUK.recomendaciones.join("<br><br>")}
+${inteligenciaGRUK.diagnostico.join("<br><br>")}
 
 </p>
 
@@ -2478,7 +2493,8 @@ ${inteligenciaGRUK.recomendaciones.join("<br><br>")}
   `;
 }
 function guardarInteligenciaGRUK() {
-  const restaurantId = getRestaurantId();
+  const restaurantId = claveFinanzasGRUK();
+  if (!restaurantId) { alert("No hay una empresa o sede activa."); return; }
 
   const presupuestoVentas =
     Number(localStorage.getItem(`presupuestoVentas_${restaurantId}`) || 0);
@@ -2497,10 +2513,16 @@ function guardarInteligenciaGRUK() {
     fechaActualizacion: new Date().toISOString()
   };
 
-  localStorage.setItem(
-    `inteligenciaGRUK_${restaurantId}`,
-    JSON.stringify(datos)
-  );
+  if (!datos.ciudad || !datos.competencia || !datos.temporada || !datos.marketing || !datos.valor || ![presupuestoVentas, presupuestoUtilidad].every(Number.isFinite)) {
+    alert("Revisa los datos de Inteligencia Comercial antes de guardar.");
+    return;
+  }
+  try {
+    localStorage.setItem(`inteligenciaGRUK_${restaurantId}`, JSON.stringify(datos));
+  } catch (error) {
+    alert("No se pudo guardar Inteligencia Comercial en este dispositivo.");
+    return;
+  }
 
   alert(
     "Inteligencia Comercial GRUK guardada. Las estrategias se ajustarán a las metas mensuales de ventas y utilidad."
@@ -2510,7 +2532,7 @@ function guardarInteligenciaGRUK() {
 function obtenerInteligenciaGRUK() {
   return (
     JSON.parse(
-      localStorage.getItem(`inteligenciaGRUK_${getRestaurantId()}`)
+      localStorage.getItem(`inteligenciaGRUK_${claveFinanzasGRUK()}`)
     ) || null
   );
 }
@@ -2800,182 +2822,6 @@ function guardarPresupuestoGerencial() {
     </div>
   `;
 }
-async function cerrarMesFinanciero() {
-  const restaurantId =
-    getRestaurantId();
-
-  const pagosCaja =
-    JSON.parse(
-      localStorage.getItem(
-        `pagos_caja_${restaurantId}`
-      )
-    ) || [];
-
-  const mesActual =
-    new Date().toLocaleString("es-CO", {
-      month: "long",
-      year: "numeric"
-    });
-
-  const totalVendidoTexto =
-    document.getElementById("totalVendido")?.innerText || "$0";
-
-  const ingresosPanel =
-    Number(
-      String(totalVendidoTexto).replace(/[^0-9]/g, "")
-    );
-
-  const gastos =
-    JSON.parse(
-      localStorage.getItem(`gastos_${restaurantId}`)
-    ) || [];
-
-  const totalGastos =
-    gastos.reduce(
-      (acc, g) => acc + Number(g.valor || 0),
-      0
-    );
-
-  const ventasManualCaja =
-    pagosCaja
-      .filter(p => p.tipoVenta === "manual")
-      .reduce(
-        (acc, p) => acc + Number(p.total || 0),
-        0
-      );
-
-  let datosVentas = [];
-  let personal = [];
-
-  try {
-    let resVentas =
-      await grukFetch(`/estadisticas/pareto?restaurantId=${restaurantId}`);
-
-    if (!resVentas.ok) {
-      resVentas =
-        await grukFetch(`/estadisticas/pareto?restaurant=${restaurantId}`);
-    }
-
-    if (resVentas.ok) {
-      datosVentas = await resVentas.json();
-    }
-  } catch (error) {
-    console.log("No se pudo cargar ventas para cierre:", error);
-  }
-
-  try {
-    const resPersonal =
-      await grukFetch(`/api/personal?restaurantId=${restaurantId}`);
-
-    if (resPersonal.ok) {
-      personal =
-        await resPersonal.json();
-    }
-  } catch (error) {
-    console.log("No se pudo cargar personal para cierre:", error);
-  }
-
-  const ventasOrdenadas =
-    datosVentas
-      .map(p => ({
-        precioUnitarioActual:
-          Number(p.precioUnitarioActual || 0),
-
-        costoMateriaPrimaTotal:
-          Number(p.costoMateriaPrimaTotal || 0),
-
-        ventas:
-          Number(p.ventas || 0),
-
-        totalDinero:
-          Number(p.totalCalculado || 0)
-      }))
-      .filter(p =>
-        p.ventas > 0 &&
-        p.precioUnitarioActual > 0 &&
-        p.totalDinero > 0
-      );
-
-  const ventasQR =
-    ventasOrdenadas.reduce(
-      (acc, p) => acc + p.totalDinero,
-      0
-    );
-
-  const costosMateriaPrima =
-    ventasOrdenadas.reduce(
-      (acc, p) => acc + Number(p.costoMateriaPrimaTotal || 0),
-      0
-    );
-
-  const gastoNomina =
-    personal.reduce(
-      (acc, p) => acc + Number(p.salario || 0),
-      0
-    );
-
-  const ingresosTotales =
-    ventasQR +
-    ventasManualCaja;
-
-  const utilidadBruta =
-    ingresosTotales -
-    costosMateriaPrima;
-
-  const utilidadNeta =
-    utilidadBruta -
-    totalGastos -
-    gastoNomina;
-
-  const historico =
-    JSON.parse(
-      localStorage.getItem(`historicoFinanciero_${restaurantId}`)
-    ) || [];
-
-  const yaExiste =
-    historico.some(h => h.mes === mesActual);
-
-  if (yaExiste) {
-    alert("Este mes ya fue cerrado. No se puede cerrar dos veces.");
-    return;
-  }
-
-  historico.push({
-    mes: mesActual,
-    ingresosPanel,
-    ingresosTotales,
-    ventasQR,
-    ventasManualCaja,
-    costosMateriaPrima,
-    utilidadBruta,
-    totalGastos,
-    gastoNomina,
-    utilidadNeta,
-    fechaCierre: new Date().toISOString()
-  });
-
-  localStorage.setItem(
-    `historicoFinanciero_${restaurantId}`,
-    JSON.stringify(historico)
-  );
-
-  const estado =
-    document.getElementById("estadoCierreMensual");
-
-  if (estado) {
-    estado.innerHTML = `
-      <div class="card">
-        <p><strong>Mes cerrado correctamente:</strong> ${mesActual}</p>
-        <p><strong>Ingresos reales:</strong> ${formatoCOP(ingresosTotales)}</p>
-        <p><strong>Utilidad neta:</strong> ${formatoCOP(utilidadNeta)}</p>
-      </div>
-    `;
-  }
-
-  alert("Mes financiero cerrado correctamente");
-}
-
-
 function escaparTesoreriaGRUK(valor) {
   return String(valor ?? "").replace(
     /[&<>"']/g,
