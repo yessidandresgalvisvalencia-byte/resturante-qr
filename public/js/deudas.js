@@ -33,7 +33,7 @@ async function calcularDeudaGRUK() {
 const utilidadMensual =
   Number(finanzas.utilidadNeta || finanzas.utilidadOperacional || finanzas.saldoCaja || 0);
 
-  if (!nombre || valor <= 0 || meses <= 0) {
+  if (!nombre || ![valor, tasaMensual, meses, pagoMensual].every(Number.isFinite) || valor <= 0 || !Number.isInteger(meses) || meses <= 0 || tasaMensual < 0 || pagoMensual <= 0) {
     mostrarToast("Completa los datos principales de la deuda", "error");
     return;
   }
@@ -41,6 +41,10 @@ const utilidadMensual =
   const valorFuturo = valor * Math.pow(1 + tasaMensual, meses);
   const totalPagado = pagoMensual * meses;
   const intereses = totalPagado - valor;
+  if (![valorFuturo, totalPagado, intereses].every(Number.isFinite) || totalPagado < valor) {
+    mostrarToast("Revisa el plazo y la cuota: el total debe cubrir el capital.", "error");
+    return;
+  }
   const cargaMensual = utilidadMensual > 0 ? (pagoMensual / utilidadMensual) * 100 : null;
 
   let riesgo = cargaMensual === null ? "No determinado" : "Saludable";
@@ -72,7 +76,11 @@ const utilidadMensual =
   };
 
   deudasGRUK.push(deuda);
-  guardarDeudasGRUK();
+  try { guardarDeudasGRUK(); } catch (error) {
+    deudasGRUK.pop();
+    mostrarToast("No se pudo guardar la simulación.", "error");
+    return;
+  }
   mostrarResultadoDeudaGRUK(deuda);
   mostrarDeudasGRUK();
 
@@ -135,8 +143,13 @@ function mostrarDeudasGRUK() {
 }
 
 function eliminarDeudaGRUK(id) {
+  const anteriores = deudasGRUK;
   deudasGRUK = deudasGRUK.filter(d => d.id !== id);
-  guardarDeudasGRUK();
+  try { guardarDeudasGRUK(); } catch (error) {
+    deudasGRUK = anteriores;
+    mostrarToast("No se pudo eliminar la simulación.", "error");
+    return;
+  }
   mostrarDeudasGRUK();
   mostrarToast("Simulación eliminada", "info");
 }
