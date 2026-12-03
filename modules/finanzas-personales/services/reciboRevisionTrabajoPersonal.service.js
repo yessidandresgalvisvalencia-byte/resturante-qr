@@ -1,5 +1,6 @@
 "use strict";
-const mongoose=require("mongoose"),crypto=require("node:crypto"),R=require("../models/reciboRevisionTrabajoPersonal.model"),T=require("../models/TransaccionPersonal"),Aud=require("../security/contextoAuditoriaRevisionTrabajoPersonal.service"),{indiceExacto,indiceConsultaExacto}=require("../security/auditoriaIndicesMongoV81.service"),{canonSeleccion,versionSeleccion}=require("./seleccionRevisionTrabajoPersonal.service");
+const mongoose=require("mongoose"),crypto=require("node:crypto"),R=require("../models/reciboRevisionTrabajoPersonal.model"),Aud=require("../security/contextoAuditoriaRevisionTrabajoPersonal.service"),{indiceExacto,indiceConsultaExacto}=require("../security/auditoriaIndicesMongoV81.service"),{canonSeleccion,versionSeleccion}=require("./seleccionRevisionTrabajoPersonal.service");
+const {leerHuellasFuentes}=require("./huellasFuentesRevisionTrabajoPersonal.service");
 const PATH="/reconciliar-ingresos-trabajo",falla=(m,c=409)=>Object.assign(Error(m),{statusCode:c}),digest=v=>crypto.createHash("sha256").update(JSON.stringify(canonSeleccion(v))).digest("hex"),idValido=s=>typeof s==="string"&&/^[A-Za-z0-9_-]{8,100}$/.test(s);
 function validarSolicitud(u,s){if(!mongoose.isObjectIdOrHexString(u)||s?.confirmacion!==true||typeof s.versionSeleccion!=="string"||!/^[a-f0-9]{64}$/.test(s.versionSeleccion)||!idValido(s.solicitudId)||Object.keys(s).some(k=>!["confirmacion","versionSeleccion","solicitudId"].includes(k)))throw falla("Previsualiza y confirma con versión y clave estable de revisión",400);}
 function solicitudHuella(v){return digest({metodo:"POST",path:PATH,cuerpo:{confirmacion:true,versionSeleccion:v}});}
@@ -16,8 +17,8 @@ function verificar(r){
 async function exigirIndices(){let i;try{i=await R.collection.indexes();}catch{throw falla("Índices de recibos de revisión no disponibles",503);}if(!indiceExacto(i,["usuarioId","solicitudId"]))throw falla("Índice de revisión no verificado",503);}
 async function buscar(usuarioId,solicitudId,session){return R.findOne({usuarioId,solicitudId}).select("+seleccion +fuentes +compensaciones +auditoriaContexto").session(session).maxTimeMS(5000).lean();}
 async function verificarFuentes(r,session){
- verificar(r);const ids=r.fuentes.map(f=>new mongoose.Types.ObjectId(f.id)),rows=ids.length?await T.collection.find({_id:{$in:ids},usuarioId:new mongoose.Types.ObjectId(String(r.usuarioId))},{session,maxTimeMS:5000}).toArray():[],porId=new Map(rows.map(x=>[String(x._id),x]));
- if(r.fuentes.some(f=>!porId.has(f.id)||digest(porId.get(f.id))!==f.hash))throw falla("Fuentes originales de la revisión no verificables");
+ verificar(r);const fuentes=await leerHuellasFuentes(r.usuarioId,r.fuentes.map(f=>f.id),session),porId=new Map(fuentes.map(f=>[f.id,f.hash]));
+ if(r.fuentes.some(f=>porId.get(f.id)!==f.hash))throw falla("Fuentes originales de la revisión no verificables");
  // Verifica la cadena completa actual; no exige que la clasificación histórica siga vigente.
  if(r.compensaciones.length){const es=await require("../models/EventoCompensatorioPersonal").find({usuarioId:String(r.usuarioId),hashActual:{$in:r.compensaciones.map(c=>c.hash)}}).session(session).maxTimeMS(5000).lean();const porHash=new Map(es.map(e=>[e.hashActual,e]));if(r.compensaciones.some(c=>{const e=porHash.get(c.hash);return !e||e.movimientoId!==c.movimientoId||e.secuencia!==c.secuencia||e.tipo!=="CORRECCION"||e.cambios?.tipo!=="INGRESO"||e.deltaCajaMinor!=="0";}))throw falla("Compensaciones conservadas no verificables");}
  if(r.fuentes.length)try{await require("./consultaCompensadaPersonal.service").consultarPeriodo({usuarioId:r.usuarioId,desde:"0001-01-01T00:00:00.000Z",hasta:"9999-12-31T23:59:59.999Z"},{session});}catch(e){if(typeof e.message==="string"&&e.message.startsWith("INTEGRIDAD_LEDGER:"))throw falla("Cadena de compensaciones no verificable; conserva la solicitud sin confirmar");throw e;}return r;
@@ -25,9 +26,8 @@ async function verificarFuentes(r,session){
 async function crear({usuarioId,solicitud,huellas,versionObservada,resultado,compensaciones,auditoriaContexto},session){
  if(!session?.inTransaction())throw falla("El recibo requiere la transacción de revisión");
  const ids=[...new Set(huellas.flatMap(p=>p.movimientos.map(m=>String(m._id))))];if(ids.length>5000)throw falla("Demasiadas fuentes de revisión",422);
- const rows=ids.length?await T.collection.find({_id:{$in:ids.map(id=>new mongoose.Types.ObjectId(id))},usuarioId:new mongoose.Types.ObjectId(String(usuarioId))},{session,maxTimeMS:5000}).sort({_id:1}).toArray():[];
- if(rows.length!==ids.length)throw falla("Fuente de revisión ausente");
- const r={usuarioId,solicitudId:solicitud.solicitudId,versionSeleccion:solicitud.versionSeleccion,versionObservada,seleccion:canonSeleccion(huellas),resultado,compensaciones,fuentes:rows.map(x=>({id:String(x._id),hash:digest(x)})),fecha:new Date(),auditoriaContexto};r.hashActual=hash(r);verificar(r);
+ const fuentes=await leerHuellasFuentes(usuarioId,ids,session);
+ const r={usuarioId,solicitudId:solicitud.solicitudId,versionSeleccion:solicitud.versionSeleccion,versionObservada,seleccion:canonSeleccion(huellas),resultado,compensaciones,fuentes,fecha:new Date(),auditoriaContexto};r.hashActual=hash(r);verificar(r);
  if(Buffer.byteLength(JSON.stringify(canonSeleccion(r)))>1024*1024)throw falla("Recibo de revisión supera capacidad verificable",422);
  await R.create([r],{session});return r;
 }

@@ -9,9 +9,25 @@ async function probarReciboRevision(db){
  const fecha=new Date(Date.now()-60000),c=await C.create({usuarioId:u,nombre:"EFECTIVO",tipo:"EFECTIVO",saldoMinor:1000}),p=await P.create({usuarioId:u,direccion:"POR_COBRAR",origenCuentaPorCobrar:"TRABAJO",contraparte:"Recibo prueba",concepto:"Servicio sintético",principalMinor:1000,saldoMinor:0,fechaInicio:fecha,estado:"PAGADO"});await T.create({usuarioId:u,prestamoId:p._id,cuentaId:c._id,cuenta:c.nombre,tipo:"COBRO_PRESTAMO",montoMinor:1000,concepto:"Histórico sintético",categoria:"Cuentas por cobrar",impactoCaja:true,medioPago:"EFECTIVO",fecha});await require(root+"services/patrimonioPersonal.service").corregirPrestamo(u,p._id,{origenCuentaPorCobrar:"TRABAJO",versionOrigen:(await require(root+"services/diagnosticoOrigenCobroPersonal.service").consultar(u,p._id)).versionOrigen},{confirmacion:true,solicitudId:crypto.randomUUID()});
  const vista=await http("/reconciliar-ingresos-trabajo/previsualizacion");assert.equal(vista.body.reclasificacionesPropuestas,1);const body={confirmacion:true,versionSeleccion:vista.body.versionSeleccion},path="/reconciliar-ingresos-trabajo",key="revision_trabajo_"+crypto.randomUUID(),reciboPath=path+"/recibos/"+key,antes=await foto();
  assert.equal((await http(reciboPath)).status,404);assert.equal((await http(path,body,{key:"x"})).status,400);assert.deepEqual(await foto(),antes);
+ // FP_REVISION_FUENTES_CURSOR_RAW: fallo de cierre en fuentes, sin confirmar efectos/recibos.
+ const cierreRawFallido=async fn=>{
+  const findOriginal=T.collection.find;let lecturas=0,cierres=0;
+  T.collection.find=function(...args){
+   const cursor=findOriginal.apply(this,args);if(args[1]?.raw){lecturas++;const cerrar=cursor.close;
+    cursor.close=async function(...opciones){cierres++;await cerrar.apply(this,opciones);throw Error("CIERRE_FUENTES_REVISION_ENSAYO");};}
+   return cursor;
+  };
+  try{await fn();}finally{T.collection.find=findOriginal;}
+  assert.ok(lecturas>=1);assert.ok(cierres>=1);
+ };
+ await cierreRawFallido(async()=>{assert.equal((await http(path,body,{key})).status,503);});
+ assert.deepEqual(await foto(),antes,"fallo de cierre revierte compensación/outbox/cursor y no crea recibo");
  const crear=R.create;R.create=async(...args)=>{await crear.apply(R,args);throw Error("ENSAYO_FALLO_DESPUES_RECIBO");};try{assert.equal((await http(path,body,{key})).status,500);}finally{R.create=crear;}assert.deepEqual(await foto(),antes,"recibo y efectos revierten juntos");
  const carrera=await Promise.all([http(path,body,{key}),http(path,body,{key})]);assert.ok(carrera.some(r=>r.status===200));assert.ok(carrera.every(r=>[200,409].includes(r.status)));const r=await http(reciboPath);assert.equal(r.status,200);assert.equal(r.body.corregidos,1);assert.equal(r.body.recibo.confirmado,true);assert.equal(r.body.recibo.noAplicada,false);assert.equal(r.body.recibo.usuarioId,String(u));assert.equal(r.body.recibo.contextoAuditoria.ipExpuesta,false);assert.equal(r.body.recibo.contextoAuditoria.dispositivoDeclarado,"MOVIL");assert.match(r.headers.get("cache-control"),/no-store/);assert.equal(r.body.seleccion,undefined);assert.equal(r.body.auditoriaContexto,undefined);assert.equal((await http(reciboPath,undefined,{owner:1})).status,404);
  const despues=await foto();assert.equal(despues.r.length,1);assert.equal(despues.f.length,1);assert.deepEqual(despues.t,antes.t);assert.deepEqual(despues.c,antes.c);assert.deepEqual(despues.p,antes.p);assert.deepEqual(despues.e,antes.e);assert.equal(despues.r[0].auditoriaContexto.origen,"HTTP_SOCKET");assert.equal(JSON.stringify(r.body).includes(despues.r[0].auditoriaContexto.red.token),false);assert.equal(Service.verificar(despues.r[0]).hashActual,r.body.recibo.hash);
+ await cierreRawFallido(async()=>{const fallo=await http(reciboPath);assert.equal(fallo.status,503);assert.doesNotMatch(JSON.stringify(fallo.body),/CIERRE_FUENTES_REVISION_ENSAYO/);});
+ assert.deepEqual(await foto(),despues,"GET con cierre fallido no altera originales ni efectos");
+ assert.equal((await http(reciboPath)).body.recibo.hash,r.body.recibo.hash);
  const replay=await http(path,body,{key});assert.equal(replay.status,200);assert.equal(replay.body.recibo.duplicado,true);assert.equal(replay.body.recibo.hash,r.body.recibo.hash);assert.deepEqual(await foto(),despues);assert.equal((await http(path,{...body,versionSeleccion:"0".repeat(64)},{key})).status,409);assert.deepEqual(await foto(),despues);
  const staleKey="revision_trabajo_"+crypto.randomUUID(),rechazo=await http(path,body,{key:staleKey});assert.equal(rechazo.status,409);assert.equal(rechazo.body.recibo.noAplicada,true);assert.equal(rechazo.body.corregidos,0);assert.equal(rechazo.body.requierenRevisionManual,null);const cerrada=await foto(),getNo=await http(path+"/recibos/"+staleKey);assert.equal(getNo.status,200);assert.equal(getNo.body.recibo.hash,rechazo.body.recibo.hash);assert.equal((await http(path,body,{key:staleKey})).body.recibo.hash,rechazo.body.recibo.hash);assert.deepEqual(await foto(),cerrada);
  // El recibo acredita resultado histórico aunque después haya otra corrección legítima.

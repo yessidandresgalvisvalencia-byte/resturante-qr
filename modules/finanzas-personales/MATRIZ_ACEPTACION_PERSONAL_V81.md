@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r176 — 3 de diciembre de 2026 (Colombia)
+## Corte vigente r177 — 3 de diciembre de 2026 (Colombia)
+
+Padre7af30eb2/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin runs. [HUELLAS_FUENTES_REVISION_BSON_V81.md](HUELLAS_FUENTES_REVISION_BSON_V81.md) conserva alcance/criterios/resultados/límites/plan y checkpoint.
+
+Un bloque: crear/verificar recibos de revisión calcula hashes completos de fuentes por cursor raw/snapshot/propietario/IDs/_id_/batch1/5000+1/16MiB/5000ms sin toArray ni devolver campos privados. Exceso/ausencia/error/cierre fallido no confirma prefijos ni inserta recibo. Hash histórico/salida/cadena posterior conservados.13nuevas/16dirigidas OK; módulo1889aprobadas/9omisiones;ci:personal349/4;0fallos/cancelaciones. Helper FP_REVISION_FUENTES_CURSOR_RAW preparado, no Mongo real acreditado. Históricos fuera de presupuesto se conservan; inventario/admisión coordinada pendientes antes de producción.
+
+Siguiente: CI/Mongo autorizados, subconjunto compensatorio/recibo propio y fuentes restantes con privacidad/presupuesto global; revisar cierre ante configuración fallida en otros lectores. Reservas financieras de metas coordinadas con caja pendientes. #407/custodia/auditoría reales, backups/retención/accesos/credenciales/restore aislado/RPO-RTO, roles/índices/validadores/migración/configuración, UI/dispositivos/seguridad/carga/informe final pendientes. Sin merge, Render, main, Empresarial, Blushéa, datos reales ni costos; tarea activa.
+
+
+## Antecedente r176 — 3 de diciembre de 2026 (Colombia)
 
 Padreaf125f1d/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin ejecuciones. [ANCLA_CURSOR_BSON_PERSONAL_V81.md](ANCLA_CURSOR_BSON_PERSONAL_V81.md) conserva alcance, criterios, pruebas, límites e inventario recuperable.
 
