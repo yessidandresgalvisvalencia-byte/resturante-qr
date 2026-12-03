@@ -2748,10 +2748,10 @@ function guardarPresupuestoGerencial() {
   const restaurantId = getRestaurantId();
 
   const presupuestoVentas =
-    Number(document.getElementById("presupuestoVentas").value || 0);
+    Number(document.getElementById("presupuestoVentasGerencial").value || 0);
 
   const presupuestoUtilidad =
-    Number(document.getElementById("presupuestoUtilidad").value || 0);
+    Number(document.getElementById("presupuestoUtilidadGerencial").value || 0);
 
   localStorage.setItem(
     `presupuestoVentas_${restaurantId}`,
