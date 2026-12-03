@@ -61,3 +61,9 @@ Mongo sigue bloqueado según evidencias/MONGO_ARRANQUE_LOCAL_R172.json: arranque
 #407 abierto: custodia/anclas/auditoría independientes reales, roles DB/índices/validadores/credenciales separados, migración histórica auditable, backups independientes/retención/accesos/restore aislado/RPO-RTO, seguridad/concurrencia/carga, UI/dispositivos, compatibilidad operativa e informe final pendientes. Sin certificaciones/garantías externas inventadas. Control global no protege frente a versiones antiguas que no lo usan ni sustituye autorización/recuperación.
 
 Aceptación global pendiente; tarea activa con trabajo independiente. Solo GitHub personal; sin merge a feature/main, Render parcial, Empresarial/Blushéa, usuarios reales, operaciones destructivas ni costos nuevos. SHA/árbol/CI de publicación quedan en checkpoint descendiente. GitHub publicado no equivale a producción desplegada/verificada.
+
+## Publicación verificable r186
+
+3 de diciembre de 2026, 17:55:29 America/Bogota: código/pruebas/documentación publicados en `f70ba890fc9af994e360bf0cb0125fe5a33893ea`, padre `1acc32945eef443a33180cf643489e0c1ca04a3a`, árbol `7a5c36ac2305bac82a8810c5f8b8afcdb05ea33f` idéntico a git write-tree local. Ref de integración fast-forward con expected_sha/force:false confirmada, seis archivos exclusivamente personales; base sin cambios. Actions REST del SHA de código exacto sin filtro de evento: `{"total_count":0,"workflow_runs":[]}`; no CI remota aprobada.
+
+Checkpoint descendiente conserva evidencia/plan/criterios/límites; recuperar su SHA desde HEAD del PR #389/footer r186, sin depender de scratch/chat. Próximo bloque independiente: confirmación/clave/recibo/GET/idempotencia/auditoría/ciclo de tarjeta y coordinación del llamador de aprobación. Helper Mongo de tarjeta requiere incorporación explícita al fixture autorizado antes de ejecutarlo. CI/Mongo/#407/custodia/roles/backup-restore/compatibilidad/UI pendientes. Sin merge final ni Render.
