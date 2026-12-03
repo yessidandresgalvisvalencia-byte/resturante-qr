@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r181 — 3 de diciembre de 2026 (Colombia)
+## Corte vigente r182 — 3 de diciembre de 2026 (Colombia)
+
+Padre925b1f35/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin runs. [PRESTAMOS_COBROS_CONTROL_V81.md](PRESTAMOS_COBROS_CONTROL_V81.md) conserva criterios/evidencias/inventario/límites/checkpoint/plan.
+
+Un bloque: creación de préstamos y nuevos cobros usan control compartido antes de efectos; capturan datos/identidad/fecha/cuenta/HMAC antes de await. Propietario no sustituible por payload, sesión externa estricta; replay de cobro sin control/escrituras, auditoría antes del primer escritor. Rollback/retry conservan saldo/originales/Outbox/encabezado financiero y solo revisión mutable confirmada.13nuevas/18dirigidas OK; módulo1956aprobadas/9omisiones;ci:personal349/4;0fallos/cancelaciones. Helpers FP_PRESTAMO_CONTROL_COMPARTIDO/FP_COBRO_CONTROL_COMPARTIDO preparados, no Mongo real acreditado. Sin reservas reales ni cobertura universal certificada.
+
+Siguiente: CI/Mongo autorizados, conciliación/ciclo de cuentas y vínculo con ciclo de metas antes de reservas/aportes; aliases/roles/índices/compatibilidad. #407/custodia/auditoría, backups/retención/accesos/credenciales/restore aislado/RPO-RTO, históricos/presupuesto global/migración/configuración/UI/dispositivos/seguridad/carga/informe final pendientes. Sin merge, Render, main, Empresarial, Blushéa, datos reales ni costos; tarea activa.
+
+
+## Antecedente r181 — 3 de diciembre de 2026 (Colombia)
 
 Padred7ece94f/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin runs. [CAJA_CONTROL_COMPARTIDO_V81.md](CAJA_CONTROL_COMPARTIDO_V81.md) conserva criterios/evidencias/inventario parcial/límites/checkpoint/plan.
 

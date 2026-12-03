@@ -1,5 +1,6 @@
 "use strict";
 const mongoose=require("mongoose");
+const {copiarSolicitudCaja}=require("./copiaSolicitudCajaPersonal.service");
 const {serializarEscrituraFuente}=require("./proteccionOriginalCompensadoPersonal.service");
 const {filtroSaldoSeguro}=require("./limitesSaldoPersonal.service");
 const {consultarCaja,consultarPeriodo}=require("./consultaCompensadaPersonal.service");const Cuenta=require("../models/cuentaFinanciera.model");const Activo=require("../models/ActivoPatrimonial");const Prestamo=require("../models/prestamoPersonal.model");const Transaccion=require("../models/TransaccionPersonal");const Outbox=require("../models/outboxPersonal.model");const crypto=require("crypto");
@@ -164,9 +165,14 @@ function exigirSaldoCuentaSeguro(cuenta){
  return cuenta.saldoMinor;
 }
 async function crearPrestamo(usuarioId,data,{session:sesionExterna}={}){
- const principal=safe(data.principalMinor),session=sesionExterna||await mongoose.startSession();let prestamo,transaccionId=null;
+ ({usuarioId,input:data}=copiarSolicitudCaja(usuarioId,data));
+ if(Object.hasOwn(data,"usuarioId"))throw Object.assign(new Error("El propietario del préstamo lo determina la sesión personal"),{statusCode:400});
+ if(sesionExterna&&(typeof sesionExterna.inTransaction!=="function"||sesionExterna.inTransaction()!==true))throw Object.assign(new Error("La creación requiere una transacción activa"),{statusCode:409});
+ const principal=safe(data.principalMinor);if(principal<1)throw Object.assign(new Error("El principal debe ser positivo"),{statusCode:400});
+ const session=sesionExterna||await mongoose.startSession();let prestamo,transaccionId=null;
  const ejecutar=async()=>{
-  [prestamo]=await Prestamo.create([{usuarioId,...data,tasaConfirmada:Object.prototype.hasOwnProperty.call(data,"tasaMensualPct"),principalMinor:principal,saldoMinor:principal,cuotaMinor:safe(data.cuotaMinor===undefined?0:data.cuotaMinor)}],{session});
+  await serializarEscrituraFuente(usuarioId,session);
+  [prestamo]=await Prestamo.create([{...data,usuarioId,tasaConfirmada:Object.prototype.hasOwnProperty.call(data,"tasaMensualPct"),principalMinor:principal,saldoMinor:principal,cuotaMinor:safe(data.cuotaMinor===undefined?0:data.cuotaMinor)}],{session});
   if(data.cuentaId&&data.direccion==="POR_COBRAR"&&data.origenCuentaPorCobrar!=="PRESTAMO")throw Object.assign(new Error("Una cuenta por cobrar por trabajo u otro concepto no puede registrar salida de efectivo como préstamo"),{statusCode:422});
   if(data.cuentaId){
    const cuentaOriginal=await Cuenta.findOne({_id:data.cuentaId,usuarioId,activa:true,moneda:"COP"}).session(session).lean();
@@ -183,7 +189,9 @@ async function crearPrestamo(usuarioId,data,{session:sesionExterna}={}){
   await session.withTransaction(ejecutar,{readConcern:{level:"snapshot"},writeConcern:{w:"majority"},readPreference:"primary"});return prestamo;
  }finally{if(!sesionExterna)await session.endSession();}
 }
-async function cobrarCuentaPorCobrar(usuarioId,{prestamoId,montoMinor,cuentaId,externalId},opciones={}){
+async function cobrarCuentaPorCobrar(usuarioId,solicitud,opciones={}){
+ ({usuarioId,input:solicitud}=copiarSolicitudCaja(usuarioId,solicitud));
+ const {prestamoId,montoMinor,cuentaId,externalId}=solicitud;
  const Registro=require("./auditoriaRegistroPersonal.service"),Aud=require("../security/contextoAuditoriaRegistroPersonal.service");
  const capturar=opciones.capturarContexto?Aud.resolver(usuarioId,opciones):null;
  const monto=safe(montoMinor);
@@ -201,6 +209,7 @@ async function cobrarCuentaPorCobrar(usuarioId,{prestamoId,montoMinor,cuentaId,e
    const tipoCobro=await require("./clasificacionCobroPersonal.service").tipoEnSesion(usuarioId,original,session);
    if(!Number.isSafeInteger(original.principalMinor)||original.principalMinor<=0||!Number.isSafeInteger(original.saldoMinor)||original.saldoMinor<monto||original.saldoMinor>original.principalMinor)throw Object.assign(new Error("Saldo por cobrar no conciliable con su importe original"),{statusCode:409});
    const contexto=capturar?capturar():undefined;
+   await serializarEscrituraFuente(usuarioId,session);
    const prestamo=await Prestamo.findOneAndUpdate({_id:prestamoId,usuarioId,direccion:"POR_COBRAR",origenCuentaPorCobrar:original.origenCuentaPorCobrar,estado:{$in:["ACTIVO","VENCIDO"]},saldoMinor:{$gte:monto}},{$inc:{saldoMinor:-monto}},{new:true,session});
    if(!prestamo)throw Object.assign(new Error("Cuenta por cobrar inexistente o saldo insuficiente"),{statusCode:409});
    if(prestamo.saldoMinor===0){prestamo.estado="PAGADO";await prestamo.save({session});}
