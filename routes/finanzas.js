@@ -269,6 +269,20 @@ router.put("/planificacion/:sedeId/:dominio", ...permisosPlanificacion, async(re
     const {revision,datos}=req.body || {};
     if (!Number.isSafeInteger(revision) || revision<0 || revision>=Number.MAX_SAFE_INTEGER || !Array.isArray(datos) || datos.length>5000)
       return res.status(400).json({ok:false,error:"Datos o revisión inválidos"});
+    // Validate nested snapshots before they can be consumed by another device.
+    const pendientes = [{valor:datos, profundidad:0}];
+    while (pendientes.length) {
+      const {valor,profundidad}=pendientes.pop();
+      if (profundidad>32 || (typeof valor==="number" && !Number.isFinite(valor)))
+        return res.status(400).json({ok:false,error:"Datos inválidos"});
+      if (valor && typeof valor==="object") {
+        for (const [clave,hijo] of Object.entries(valor)) {
+          if (["__proto__","constructor","prototype"].includes(clave) || clave.startsWith("$") || clave.includes("."))
+            return res.status(400).json({ok:false,error:"Campos inválidos"});
+          pendientes.push({valor:hijo,profundidad:profundidad+1});
+        }
+      }
+    }
     const serializado=JSON.stringify(datos);
     if (Buffer.byteLength(serializado)>500000) return res.status(413).json({ok:false,error:"Registro demasiado grande"});
     await Planificacion.init();
