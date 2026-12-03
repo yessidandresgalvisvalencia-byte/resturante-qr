@@ -81,3 +81,10 @@ Siguen #407/custodio/anclas/auditoría reales; backups independientes/retención
 4. Seguir metas/reservas/aportes/retiros y archivo verificable sin duplicar Disponible Hoy; obtener evidencias independientes/operativas antes de cerrar #407, merge y despliegue final.
 
 Un bloque candidato local no equivale a aceptación global. Tarea activa con trabajo independiente; SHA/árbol/lease/CI remota se registran en checkpoint descendiente.
+
+
+## Publicación y checkpoint r163
+
+Código publicado: `ff03cf246e672ca93136b4754a1c059c2d450ddf`; padre `e2fd931a80fb5b1e8115c4d0bb7cb0ac773f6c00`; árbol `46e128552d44114a40b40548e3d61141b93bd16a`, idéntico al índice local probado. Publicación fast-forward con lease sobre integration/fp-hormiga-clasificacion-credito-v81; 30 archivos personales explícitos. PR389 abierto con base feature/finanzas-personales `652126a03f19fbec3c529cad1e84bff11cd3699e`, sin merge. #407 sigue abierto.
+
+Consulta Actions REST por SHA de código, sin filtro de evento: `total_count:0`, `workflow_runs:[]`. CI remota pendiente; no se atribuye éxito de otros commits. El commit documental descendiente conserva esta evidencia y este plan; su SHA se obtiene del HEAD remoto y su mensaje, sin autorreferencia circular. Verificar también su CI exacta al retomar. No se hizo despliegue Render ni cambio de configuración/datos reales. Siguiente bloque: copia cifrada, archivo/importación conservadora de solicitudes/decisiones/acuse, con comprobación GET propia antes de asesoría; obtener en paralelo evidencia externa real de CI, custodia y recuperación.
