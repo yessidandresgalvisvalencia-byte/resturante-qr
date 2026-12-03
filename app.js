@@ -204,9 +204,9 @@ io.on("connection", (socket) => {
           (a.rol !== "DUEÑO" && !a.restaurantId)) return;
       const restaurante = await require("./models/restaurante").findOne({restaurantId, empresaId:a.empresaId}).select("_id").lean();
       if (!restaurante || !socket.connected) return;
-      for (const room of socket.rooms) if (room.startsWith("laboral-")) await socket.leave(room);
-      await socket.join(`laboral-${restaurantId}`);
-      await socket.join(`laboral-${restaurantId}-privado-${a.usuarioId}`);
+      for (const room of socket.rooms) if (room.startsWith("laboral:")) await socket.leave(room);
+      await socket.join(`laboral:${restaurantId}`);
+      await socket.join(`laboral:${restaurantId}:privado:${a.usuarioId}`);
     } catch (error) { console.error("[GRUK LABORAL] Error autorizando sala", error.message); }
   });
 
