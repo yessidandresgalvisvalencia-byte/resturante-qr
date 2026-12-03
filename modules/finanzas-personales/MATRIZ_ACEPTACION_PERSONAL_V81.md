@@ -1,6 +1,17 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r169 — 3 de diciembre de2026 (Colombia)
+## Corte vigente r170 — 3 de diciembre de 2026 (Colombia)
+
+Padre6d76ca66/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin ejecuciones. [SOLICITUD_CAJA_INMUTABLE_V81.md](SOLICITUD_CAJA_INMUTABLE_V81.md) conserva criterios, hallazgo, compatibilidad, evidencia y plan.
+
+Un bloque de admisión de caja: copia propia de solicitud/propietario/idMovimiento antes de índices/sesión; registro y confirmación usan valores estables durante esperas/reintentos. Conserva Date/ObjectId/Buffer/metadatos sin referencias externas; límite1MiB/10000nodos/profundidad20, error400 seguro ante tipos/ciclos/accesores no admitidos. Monto exacto, clave, auditoría, fuente, outbox y delta coherentes; insuficiencia revierte sin fuentes parciales. No implementa reserva financiera ni cambia contratos/hashes/modelos/política29/backupV35-48.
+
+Doce pruebas nuevas dirigidas aprobadas, servicio/modelos/cifrado reales con driver y rollback simulados. Helper Mongo prepara marcador FP_CAJA_SOLICITUD_INMUTABLE, sin acreditar ejecución real. Métricas finales en informe r170.
+
+Siguiente: CI/Mongo/compatibilidad de DTO y reservas/aportes/liberaciones financieras coordinadas con todos los escritores de caja. #407/custodio/anclas/auditoría, backups/retención/accesos/credenciales/restore aislado/RPO-RTO, roles/índices/validadores/migración/configuración, UI/dispositivos, seguridad/carga/compatibilidad/informe final pendientes. Tarea activa; sin merge/Render/main/Empresarial/Blushéa/datos reales/costos.
+
+
+## Antecedente r169 — 3 de diciembre de2026 (Colombia)
 
 Padrec74fe067/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin ejecuciones. [CAPACIDAD_CICLO_METAS_V81.md](CAPACIDAD_CICLO_METAS_V81.md) conserva criterios/cotas/compatibilidad, evidencia y límites.
 

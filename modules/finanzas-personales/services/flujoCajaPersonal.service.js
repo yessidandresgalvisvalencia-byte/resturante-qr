@@ -17,6 +17,7 @@ const {filtroSaldoSeguro}=require("./limitesSaldoPersonal.service");
 const {validarFechaPagoVinculado,validarNoDuplicarOrigenHoy,periodoRecurrenteColombia,validarTotalPeriodoRecurrente}=require("./vinculoRecurrenteV81.service");
 const {personalEventBus,PERSONAL_EVENTS}=require("../events/eventBusPersonal");
 const {encryptObject}=require("../security/fieldEncryption.service");
+const {copiarSolicitudCaja}=require("./copiaSolicitudCajaPersonal.service");
 
 function eventFor(tipo){if(tipo==="GASTO")return PERSONAL_EVENTS.GASTO_REGISTRADO;if(tipo==="INGRESO")return PERSONAL_EVENTS.INGRESO_DETECTADO;if(tipo==="PAGO_DEUDA")return PERSONAL_EVENTS.PAGO_DEUDA;if(tipo==="MOVIMIENTO_CORREGIDO")return PERSONAL_EVENTS.MOVIMIENTO_CORREGIDO;if(tipo==="MOVIMIENTO_ANULADO")return PERSONAL_EVENTS.MOVIMIENTO_ANULADO;if(tipo==="ACCION_PROGRESO_ACTUALIZADA")return PERSONAL_EVENTS.ACCION_PROGRESO_ACTUALIZADA;if(["PRESTAMO_OTORGADO","PRESTAMO_RECIBIDO","COBRO_PRESTAMO"].includes(tipo))return PERSONAL_EVENTS.MOVIMIENTO_PATRIMONIAL;throw new TypeError("Tipo de transacción no soportado");}
 function hashExternalId(usuarioId,externalId){if(!externalId)return null;const secret=process.env.PERSONAL_IDEMPOTENCY_SECRET;if(!secret)throw new Error("PERSONAL_IDEMPOTENCY_SECRET requerido");return crypto.createHmac("sha256",secret).update(String(usuarioId)).update(":").update(String(externalId)).digest("hex");}
@@ -28,6 +29,7 @@ async function exigirIndiceUnicoReservaRecurrente(){
  if(!unico)throw Object.assign(new Error("Índice único de cuotas recurrentes no configurado"),{statusCode:503});
 }
 async function confirmarRegistroIntento(usuarioId,input,{incluirConstancia=false}={}){
+ ({usuarioId,input}=copiarSolicitudCaja(usuarioId,input));
  if(typeof input.externalId!=="string"||!input.externalId.trim())
   throw Object.assign(new Error("externalId obligatorio para confirmar"),{statusCode:400});
  const session=await mongoose.startSession();
@@ -51,6 +53,7 @@ async function confirmarRegistroIntento(usuarioId,input,{incluirConstancia=false
  }finally{await session.endSession();}
 }
 async function registrarTransaccion(usuarioId,input,{session:externa=null,idMovimiento=null,capturarContexto}={}){
+ ({usuarioId,input,idMovimiento}=copiarSolicitudCaja(usuarioId,input,idMovimiento));
  if(externa&&!externa.inTransaction?.())throw Object.assign(new Error("Registro requiere transacción externa activa"),{statusCode:503});
  if(idMovimiento!==null&&(!externa||!mongoose.isObjectIdOrHexString(idMovimiento)))throw Object.assign(new Error("Identidad de registro externo inválida"),{statusCode:400});
  if(input.tipo==="GASTO"&&String(input.cuenta||"EFECTIVO").trim().toUpperCase()==="EFECTIVO"&&input.medioPago==="TRANSFERENCIA")input={...input,medioPago:"EFECTIVO"};
