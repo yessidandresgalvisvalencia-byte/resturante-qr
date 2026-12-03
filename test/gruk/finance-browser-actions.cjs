@@ -27,5 +27,49 @@ const root=path.resolve(__dirname,"../../public");
  await click("simularFinanzasGRUK()");
  await page.waitForFunction(()=>document.getElementById("resultadoSimuladorFinanciero").textContent.includes("40.00%"));
  console.log("PASS: two budget buttons and financial simulation");
+ await page.evaluate(()=>{
+ window.auditCalls=[];
+ window.cargarTesoreriaGRUK=async()=>{};
+ window.cargarObligacionesRecurrentesGRUK=async()=>{};
+ window.grukFetch=async(url,opts)=>{
+ const body=JSON.parse(opts.body);
+ auditCalls.push({url,method:opts.method,body});
+ return {ok:true,json:async()=>({ok:true,politica:body})};
+ };
+ const s=document.getElementById("politicaPagosCategorias");s.selectedIndex=1;
+ });
+ const order=()=>page.evaluate(()=>Array.from(document.getElementById("politicaPagosCategorias").options,o=>o.value));
+ const original=await order();
+ await click("moverCategoriaPoliticaGRUK(-1)");
+ assert.deepEqual(await order(),[original[1],original[0],...original.slice(2)]);
+ await click("moverCategoriaPoliticaGRUK(1)");
+ assert.deepEqual(await order(),original);
+ await page.evaluate(()=>document.getElementById("politicaPagosActiva").checked=true);
+ await click("guardarPoliticaPagosGRUK()");
+ await page.waitForFunction(()=>document.getElementById("estadoPoliticaPagosGRUK").textContent.includes("Política guardada"));
+ assert.deepEqual(await page.evaluate(()=>auditCalls[0].body.precedencia_categorias),original);
+ await page.evaluate(()=>{
+ document.getElementById("tesoreriaNombreCuenta").value="Cuenta prueba";
+ document.getElementById("tesoreriaSaldoInicial").value="1000";
+ document.getElementById("tesoreriaSaldoInicialAt").value="2026-12-03T10:00";
+ const s=document.getElementById("tesoreriaTipoCuenta");if(!s.value)s.selectedIndex=1;
+ for(const id of ["tesoreriaCuentaOrigen","tesoreriaCuentaDestino"]){const el=document.getElementById(id);el.replaceChildren(new Option("A","a"),new Option("B","b"));el.value="a";}
+ document.getElementById("tesoreriaTransferenciaMonto").value="100";
+ });
+ await click("crearCuentaTesoreriaGRUK()");
+ await page.waitForFunction(()=>document.getElementById("estadoCuentaTesoreriaGRUK").textContent.includes("Cuenta creada"));
+ await click("transferirTesoreriaGRUK()");
+ await page.waitForFunction(()=>document.getElementById("estadoTransferenciaTesoreriaGRUK").textContent.includes("cuentas diferentes"));
+ assert.equal(await page.evaluate(()=>auditCalls.length),2);
+ await page.evaluate(()=>document.getElementById("tesoreriaCuentaDestino").value="b");
+ await click("transferirTesoreriaGRUK()");
+ await page.waitForFunction(()=>document.getElementById("estadoTransferenciaTesoreriaGRUK").textContent.includes("completada"));
+ const calls=await page.evaluate(()=>auditCalls);
+ assert.equal(calls[1].url,"/api/tesoreria/cuentas");
+ assert.equal(calls[1].body.saldoInicial,1000);
+ assert.equal(calls[2].url,"/api/tesoreria/transferencias");
+ assert.equal(calls[2].body.monto,100);
+ assert.equal(calls[2].body.cuentaDestinoId,"b");
+ console.log("PASS: priority up/down, save policy, create account, transfer and invalid transfer rejection");
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
