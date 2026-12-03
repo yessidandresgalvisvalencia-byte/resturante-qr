@@ -1,6 +1,17 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r166 — 2 de diciembre de2026 (Colombia)
+## Corte vigente r167 — 2 de diciembre de2026 (Colombia)
+
+Padref3b38fc4/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin ejecuciones. [RESUMEN_DECLARACIONES_SIN_RESERVAS_V81.md](RESUMEN_DECLARACIONES_SIN_RESERVAS_V81.md) conserva hallazgo, contrato3, trazado, pruebas, compatibilidad y límites.
+
+Un bloque de rigor del resumen: contrato2 etiquetaba toda la liquidez como fondoEmergencia.saldo sin evidencia de fondo separado. Contrato3 devuelve ese saldo null con verificación/reserva false; liquidez conciliada observada en campo propio, conserva cero conocido y desconocido null. Metas incluyen acumulado/progreso declarados, origen y saldoReservadoMinor null, sin caja ni autorización de gasto. Aliases declarativos conservados; datos monetarios Home intactos. Nombres inválidos también rechazan resumen. No altera historial/roles/backupV35-48/política29 ni frontend; clientes externos de contrato2 requieren adaptación antes de liberar.
+
+9nuevas/21dirigidas aprobadas, suite módulo1773aprobadas/9omisiones,ci:personal349/4;0fallos/cancelaciones. Servicios con DB simulada y API real del handler; helper Mongo prepara marcador FP_RESUMEN_DECLARACIONES_NO_RESERVAS, no acreditado en Mongo real. No hay reserva financiera nueva implementada ni se infiere de perfil/metas.
+
+Siguiente: implementar reserva/aporte/liberación de dinero con cuenta/evento/recibo y serialización, descuento único de disponible sin alterar liquidez patrimonial, restauración idempotente. Pendientes presupuesto bytes/tiempo de metas, CI/Mongo/UI real, #407/custodio/anclas/auditoría, backups/retención/accesos/credenciales/restore aislado/RPO-RTO, roles/índices/validadores/migración/configuración, seguridad/carga/compatibilidad/informe final. Tarea activa; sin merge/Render/main/Empresarial/Blushéa/datos reales/costos.
+
+
+## Antecedente r166 — 2 de diciembre de2026 (Colombia)
 
 Padrec7cd6661/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin ejecuciones. [METAS_PERSISTENCIA_VERIFICADA_V81.md](METAS_PERSISTENCIA_VERIFICADA_V81.md) conserva hallazgo, criterios, evidencia, límites y plan.
 
