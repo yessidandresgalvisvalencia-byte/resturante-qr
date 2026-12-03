@@ -3153,7 +3153,7 @@ function renderizarTesoreriaGRUK(resumen, proyeccion = null) {
           )}</div></div>
 
         <div class="gruk-exec-metric"><span>Escenario 7 días</span><div>${escaparTesoreriaGRUK(
-            proyeccion.escenario7d?.estado || "SIN_DATOS"
+            String(proyeccion.escenario7d?.estado || "SIN_DATOS").toLowerCase().replace(/_/g, " ").replace(/^./, c => c.toUpperCase())
           )}</div></div>
 
         <div class="gruk-exec-metric"><span>Saldo después de obligaciones con caja actual</span><div>${proyeccion.escenario7d

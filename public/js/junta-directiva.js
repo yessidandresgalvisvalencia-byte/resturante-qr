@@ -364,8 +364,8 @@ function renderizarJuntaVivaGRUK(estadoVivo) {
       <h4 class="gruk-exec-section">Proyección 7/30 días</h4>
 
       <div class="gruk-exec-metric"><span>Estado 7 días</span><div>${escaparJuntaGRUK(
-          proyeccionTesoreria.estado7d ||
-          "SIN_SALDO_VERIFICABLE"
+          String(proyeccionTesoreria.estado7d ||
+          "SIN_SALDO_VERIFICABLE").toLowerCase().replace(/_/g, " ").replace(/^./, c => c.toUpperCase())
         )}</div></div>
 
       <p>
