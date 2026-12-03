@@ -2,6 +2,7 @@ let centrosCostoGRUK = [];
 let costosGRUK = [];
 
 function getRestaurantIdCostosGRUK() {
+  if (typeof contextoEmpresaGRUK !== 'undefined' && contextoEmpresaGRUK && !contextoEmpresaGRUK.restaurantId) return 'empresa_'+contextoEmpresaGRUK.empresaId+'_sede_'+contextoEmpresaGRUK.sedeId;
   return getRestaurantId();
 }
 
@@ -544,9 +545,9 @@ function obtenerSaludoCostosGRUK() {
 }
 let sincronizandoCostosGRUK = false;
 async function sincronizarCostosGRUK() {
-  if (sincronizandoCostosGRUK || !navigator.onLine || typeof contextoEmpresaGRUK === "undefined" || !contextoEmpresaGRUK?.sedeId || !contextoEmpresaGRUK.restaurantId) return;
+  if (sincronizandoCostosGRUK || !navigator.onLine || typeof contextoEmpresaGRUK === "undefined" || !contextoEmpresaGRUK?.sedeId) return;
   const ctx = contextoEmpresaGRUK;
-  const restaurante = ctx.restaurantId;
+  const restaurante = getRestaurantIdCostosGRUK();
   sincronizandoCostosGRUK = true;
   try {
     for (const [tipo,clave] of [["centros-costos", "centrosCosto_GRUK_"+restaurante],["costos","costos_GRUK_"+restaurante]]) {
