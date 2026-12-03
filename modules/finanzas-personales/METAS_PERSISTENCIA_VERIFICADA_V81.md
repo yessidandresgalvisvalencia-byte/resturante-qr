@@ -46,3 +46,10 @@ Actions REST del padre exacto sin filtro de evento devuelve total_count0/workflo
 4. Completar #407/custodio/anclas/auditoría independientes reales; backups Mongo completos y durables, retención, accesos/credenciales administrativas separadas, restore aislado con métricas; roles/índices/validadores/migración/configuración reales, seguridad/concurrencia/carga/compatibilidad e informe final. No afirmar recuperación garantizada o protección absoluta sin evidencia.
 
 Tarea activa con trabajo independiente. Sin merge a feature/main, cambios Empresarial/Blushéa, despliegue parcial Render, datos reales, operaciones destructivas ni costos nuevos. La aceptación global y liberación siguen pendientes.
+
+
+## Publicación y checkpoint r166
+
+Código `a05eee8cc84cbec98b4c3ae4d1d9adec27ffe1f5`; padre `c7cd66611db9666a9e97524cc042474681d4cfcd`; árbol `bb962af1cc4d006ae683fd827f6dffc2925ba5af`, idéntico al índice local probado. Ocho archivos personales explícitos; publicación fast-forward con lease sobre integration/fp-hormiga-clasificacion-credito-v81. PR389 abierto/base feature/finanzas-personales `652126a03f19fbec3c529cad1e84bff11cd3699e`, sin merge.
+
+Consulta del3 de diciembre02:54:19UTC (2 de diciembre21:54:19Bogotá), Actions REST por SHA de código sin filtro de evento: `total_count:0,workflow_runs:[]`. CI remota pendiente, no verde. El checkpoint documental descendiente conserva este resultado y el plan; su SHA se obtiene del HEAD remoto/mensaje, sin autorreferencia circular. Requerir CI propia del checkpoint al retomar. #407/custodia/operación siguen pendientes; sin Render/datos reales. Siguiente: rastrear acumulado declarado hasta asesoría/UI y completar contrato de reserva/aporte/retiro real con cuenta y recibo, sin inferir dinero reservado de esta declaración.
