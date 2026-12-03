@@ -64,6 +64,7 @@ localStorage.setItem(
   })
 );
 
+void sincronizarConfiguracionFinancieraGRUK();
 const estado =
 document.getElementById(
 "estadoConfiguracionFinanciera"
@@ -640,3 +641,35 @@ async function guardarConfiguracionFiscalGRUK(){
  const res=await grukFetch("/api/facturacion-v2/configuracion-fiscal",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}),d=await res.json();if(!res.ok||!d.ok)throw new Error(d.error||"No fue posible guardar la configuración fiscal");pintarEstadoFiscalGRUK(d.estado);mostrarToast("Configuración fiscal guardada","success");
 }
 window.guardarConfiguracionFiscalGRUK=guardarConfiguracionFiscalGRUK;
+
+let configSyncActivoGRUK=false;
+async function sincronizarConfiguracionFinancieraGRUK(){
+  if(configSyncActivoGRUK || !navigator.onLine || typeof contextoEmpresaGRUK==="undefined" || !contextoEmpresaGRUK?.sedeId)return;
+  const ctx=contextoEmpresaGRUK, clave="configFinanciera_"+claveConfiguracionFinancieraGRUK();
+  const marca=clave+"_sync_"+ctx.empresaId+"_"+ctx.sedeId;
+  const url="/api/finanzas/planificacion/"+encodeURIComponent(ctx.sedeId)+"/configuracion";
+  configSyncActivoGRUK=true;
+  try{
+    const local=localStorage.getItem(clave), meta=JSON.parse(localStorage.getItem(marca)||"null");
+    const res=await grukFetch(url,{cache:"no-store"});
+    if(!res.ok)throw new Error("Consulta no disponible");
+    const remoto=await res.json();
+    if(ctx!==contextoEmpresaGRUK || local!==localStorage.getItem(clave))return;
+    const base=JSON.stringify(local===null?null:[JSON.parse(local)]), servidor=JSON.stringify(remoto.datos);
+    if(base===servidor){localStorage.setItem(marca,JSON.stringify({revision:remoto.revision,base}));return;}
+    if(local===null || meta?.base===base){
+      const d=remoto.datos?.[0];
+      if(!d || !Number.isFinite(d.margenSeguridad) || d.margenSeguridad<0.02 || d.margenSeguridad>1)return;
+      localStorage.setItem(clave,JSON.stringify(d));
+      localStorage.setItem(marca,JSON.stringify({revision:remoto.revision,base:servidor}));
+      cargarConfiguracionFinanciera();return;
+    }
+    if(!(remoto.revision===0 || meta?.revision===remoto.revision)){mostrarToast("Conflicto de configuración: datos locales conservados.","error");return;}
+    const put=await grukFetch(url,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({revision:remoto.revision,datos:JSON.parse(base)})});
+    if(!put.ok)throw new Error("Sincronización no confirmada");
+    const confirmado=await put.json();
+    localStorage.setItem(marca,JSON.stringify({revision:confirmado.revision,base}));
+  }catch(error){console.warn("Configuración pendiente de sincronización",error);}
+  finally{configSyncActivoGRUK=false;}
+}
+window.addEventListener("online",sincronizarConfiguracionFinancieraGRUK);
