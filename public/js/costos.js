@@ -5,6 +5,7 @@ function getRestaurantIdCostosGRUK() {
   return getRestaurantId();
 }
 
+function escaparCostoGRUK(v) { return String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function formatoCOPCostos(valor) {
   return "$" + Math.round(Number(valor || 0)).toLocaleString("es-CO");
 }
@@ -70,8 +71,8 @@ function pintarSelectsCostosGRUK() {
     select.innerHTML = `
       <option value="">Selecciona departamento</option>
       ${centrosCostoGRUK.map(c => `
-        <option value="${c.codigo}">
-          ${c.codigo} · ${c.nombre}
+        <option value="${escaparCostoGRUK(c.codigo)}">
+          ${escaparCostoGRUK(c.codigo)} · ${escaparCostoGRUK(c.nombre)}
         </option>
       `).join("")}
     `;
@@ -123,8 +124,8 @@ function pintarCentrosCostoGRUK() {
       <tbody>
         ${centrosCostoGRUK.map((c, index) => `
           <tr>
-            <td>${c.codigo}</td>
-            <td>${c.nombre}</td>
+            <td>${escaparCostoGRUK(c.codigo)}</td>
+            <td>${escaparCostoGRUK(c.nombre)}</td>
             <td>
               <button onclick="eliminarCentroCostoGRUK(${index})">
                 Eliminar
@@ -157,7 +158,7 @@ function guardarCostoGRUK() {
   const metodo = document.getElementById("costoMetodoDistribucion")?.value;
   const observacion = document.getElementById("costoObservacion")?.value.trim();
 
-  if (!concepto || !tipo || valor <= 0 || !departamento) {
+  if (!concepto || !tipo || !Number.isFinite(valor) || valor <= 0 || !departamento) {
     alert("Completa concepto, tipo, valor y departamento.");
     return;
   }
@@ -246,11 +247,11 @@ function pintarCostosGRUK() {
         <tbody>
           ${costosGRUK.map(c => `
             <tr>
-              <td>${c.concepto}</td>
-              <td>${traducirTipoCostoGRUK(c.tipo)}</td>
+              <td>${escaparCostoGRUK(c.concepto)}</td>
+              <td>${escaparCostoGRUK(traducirTipoCostoGRUK(c.tipo))}</td>
               <td>${formatoCOPCostos(c.valor)}</td>
-              <td>${c.departamentoNombre}</td>
-              <td>${traducirMetodoCostoGRUK(c.metodo)}</td>
+              <td>${escaparCostoGRUK(c.departamentoNombre)}</td>
+              <td>${escaparCostoGRUK(traducirMetodoCostoGRUK(c.metodo))}</td>
               <td>${new Date(c.fecha).toLocaleDateString("es-CO")}</td>
             </tr>
           `).join("")}
@@ -296,7 +297,7 @@ function analizarServicioPublicoGRUK() {
   const consumo = Number(document.getElementById("servicioPublicoConsumo")?.value || 0);
   const unidad = document.getElementById("servicioPublicoUnidad")?.value.trim();
 
-  if (!valor || !consumo || !unidad) {
+  if (!Number.isFinite(valor) || !Number.isFinite(consumo) || valor <= 0 || consumo <= 0 || !unidad) {
     alert("Completa valor, consumo y unidad.");
     return;
   }
@@ -310,8 +311,8 @@ function analizarServicioPublicoGRUK() {
       <h3>Análisis de servicio público</h3>
       <p><strong>Servicio:</strong> ${tipo}</p>
       <p><strong>Valor factura:</strong> ${formatoCOPCostos(valor)}</p>
-      <p><strong>Consumo:</strong> ${consumo} ${unidad}</p>
-      <p><strong>Costo por unidad:</strong> ${formatoCOPCostos(costoUnidad)} por ${unidad}</p>
+      <p><strong>Consumo:</strong> ${consumo} ${escaparCostoGRUK(unidad)}</p>
+      <p><strong>Costo por unidad:</strong> ${formatoCOPCostos(costoUnidad)} por ${escaparCostoGRUK(unidad)}</p>
 
       <p>
         GRUK recomienda distribuir este costo por consumo real cuando sea posible.
@@ -328,7 +329,7 @@ function calcularLavanderiaGRUK() {
   const departamento = document.getElementById("lavanderiaDepartamento")?.value;
   const prendasDepto = Number(document.getElementById("lavanderiaPrendasDepartamento")?.value || 0);
 
-  if (!totalCargos || !totalPrendas || !departamento || !prendasDepto) {
+  if (![totalCargos,totalPrendas,prendasDepto].every(Number.isFinite) || totalCargos <= 0 || totalPrendas <= 0 || !departamento || prendasDepto <= 0 || prendasDepto > totalPrendas) {
     alert("Completa los datos de lavandería.");
     return;
   }
