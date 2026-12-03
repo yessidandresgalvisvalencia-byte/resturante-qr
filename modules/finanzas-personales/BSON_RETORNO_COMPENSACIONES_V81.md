@@ -66,3 +66,9 @@ Mongo local sigue bloqueado según [evidencia r172](evidencias/MONGO_ARRANQUE_LO
 4. Obtener UI380/1280/Safari/dispositivos/copia/archivo/recuperación reales; resolver #407/custodio/anclas/auditoría independientes, backups durables completos/retención/accesos/credenciales separados/restore aislado/RPO-RTO, roles sin UPDATE/DELETE histórico, índices/validadores/migración/configuración, seguridad/concurrencia/carga e informe final trazable.
 
 Aceptación global pendiente. Tarea activa con bloques independientes. Sin merge a feature/main, cambios Empresarial/Blushéa, Render parcial, datos reales, operaciones destructivas ni costos nuevos. Sin certificaciones o garantías absolutas inventadas.
+
+## Publicación y checkpoint r174
+
+Código `b4256b36b9ca76a267c7da8beb4ef2d83ed01d85`; padre `f9a2ea895484d2fe2890dacf268305e18d724315`; árbol `ab83b5c0191804ceccc105f005be67d2ca7081e0`, idéntico al índice local probado. Siete archivos personales explícitos; fast-forward con lease en integration/fp-hormiga-clasificacion-credito-v81. PR389 abierto/base feature/finanzas-personales `652126a03f19fbec3c529cad1e84bff11cd3699e`, sin merge.
+
+Consulta del3 de diciembre de2026 a10:58:38UTC /05:58:38Bogotá: Actions REST del SHA de código sin filtro de evento devuelve `total_count:0,workflow_runs:[]`. CI remota pendiente, no verde. El checkpoint documental descendiente conserva resultados/criterios/plan; su SHA se obtiene de HEAD remoto/mensaje de commit, sin autorreferencia circular. Exigir CI propia del checkpoint. Mongo EPERM/#407/custodia/operación siguen pendientes; sin Render ni datos reales. Siguiente: Mongo autorizado, lectura por cursor/BSON raw y presupuesto global; reservas/aportes/liberaciones financieras coordinadas con caja. Este lote controla representación BSON y cota de retorno, sin certificar bytes físicos ni memoria inicial.
