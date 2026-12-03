@@ -2006,7 +2006,7 @@ async function calcularPrecioInteligente() {
   const tipo = document.getElementById("tipoProductoPrecio").value;
   const demanda = document.getElementById("demandaProducto").value;
 
-  if (!producto || !materiaPrima || !costoOperativo || !precioActual || !tiempo) {
+  if (!producto || ![materiaPrima, costoOperativo, precioActual, tiempo].every(v => Number.isFinite(v) && v > 0)) {
     alert("Completa todos los campos");
     return;
   }
@@ -2089,7 +2089,12 @@ const costoIndirectoGRUK =
       margenSeguridad: 0.02
     };
   
-  const MS = Number(configFinanciera.margenSeguridad || 0.02);
+  const MS = Number(configFinanciera.margenSeguridad ?? 0.02);
+  if (!Number.isFinite(MS) || MS < 0 || MS >= 1 || !Number.isFinite(costoTotal) || costoTotal <= 0) {
+    alert("Revisa los costos y el margen de seguridad antes de analizar el precio.");
+    return;
+  }
+  let Dmax;
 
 
 const PB =
