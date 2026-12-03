@@ -267,7 +267,7 @@ router.get("/planificacion/:sedeId/:dominio", ...permisosPlanificacion, async(re
 router.put("/planificacion/:sedeId/:dominio", ...permisosPlanificacion, async(req,res,next)=>{
   try {
     const {revision,datos}=req.body || {};
-    if (!Number.isSafeInteger(revision) || revision<0 || !Array.isArray(datos) || datos.length>5000)
+    if (!Number.isSafeInteger(revision) || revision<0 || revision>=Number.MAX_SAFE_INTEGER || !Array.isArray(datos) || datos.length>5000)
       return res.status(400).json({ok:false,error:"Datos o revisión inválidos"});
     const serializado=JSON.stringify(datos);
     if (Buffer.byteLength(serializado)>500000) return res.status(413).json({ok:false,error:"Registro demasiado grande"});
@@ -283,56 +283,4 @@ router.put("/planificacion/:sedeId/:dominio", ...permisosPlanificacion, async(re
   }
 });
 
-// Planning records are not accounting entries. Scope is verified against the existing Sede model.
-const Sede = require("../models/sede");
-const tiposPlanificacion = new Set(["costos", "centros-costos", "deudas", "presupuestos", "configuracion"]);
-router.get("/planificacion/:sedeId/:tipo", authMiddleware,
-  roleCheck(ROLES_GRUK.DUENO, ROLES_GRUK.ADMIN_SEDE), async (req,res,next) => {
-  try {
-    const {sedeId,tipo} = req.params;
-    if (!/^[a-fA-F0-9]{24}$/.test(sedeId) || !tiposPlanificacion.has(tipo))
-      return res.status(400).json({ok:false,error:"Ámbito inválido"});
-    if (req.auth.rol === ROLES_GRUK.ADMIN_SEDE && req.auth.sedeId !== sedeId)
-      return res.status(403).json({ok:false,error:"Sede no autorizada"});
-    const sede = await Sede.findOne({_id:sedeId,empresaId:req.auth.empresaId}).select("_id").lean();
-    if (!sede) return res.status(403).json({ok:false,error:"Sede no autorizada"});
-    const id = JSON.stringify([req.auth.empresaId,sedeId,tipo]);
-    const registro = await mongoose.connection.collection("planificacion_financiera").findOne({_id:id});
-    return res.json({ok:true,revision:registro?.revision ?? 0,datos:registro?.datos ?? null});
-  } catch(error) { next(error); }
-});
-router.put("/planificacion/:sedeId/:tipo", authMiddleware,
-  roleCheck(ROLES_GRUK.DUENO, ROLES_GRUK.ADMIN_SEDE), async (req,res,next) => {
-  try {
-    const {sedeId,tipo} = req.params;
-    const {revision,datos} = req.body || {};
-    if (!/^[a-fA-F0-9]{24}$/.test(sedeId) || !tiposPlanificacion.has(tipo) ||
-        !Number.isSafeInteger(revision) || revision < 0 || revision >= Number.MAX_SAFE_INTEGER ||
-        !Array.isArray(datos) || datos.length > 2000 || Buffer.byteLength(JSON.stringify(datos)) > 500000)
-      return res.status(400).json({ok:false,error:"Datos o revisión inválidos"});
-    if (req.auth.rol === ROLES_GRUK.ADMIN_SEDE && req.auth.sedeId !== sedeId)
-      return res.status(403).json({ok:false,error:"Sede no autorizada"});
-    const sede = await Sede.findOne({_id:sedeId,empresaId:req.auth.empresaId}).select("_id").lean();
-    if (!sede) return res.status(403).json({ok:false,error:"Sede no autorizada"});
-    // Reject unsafe nested field names before storing planning records.
-    function seguro(v) { return v === null || typeof v !== "object" || Object.entries(v).every(([k,x]) => !k.startsWith("$") && !k.includes(".") && !["__proto__","constructor","prototype"].includes(k) && seguro(x)); }
-    if (!seguro(datos)) return res.status(400).json({ok:false,error:"Campos inválidos"});
-    const id = JSON.stringify([req.auth.empresaId,sedeId,tipo]);
-    const col = mongoose.connection.collection("planificacion_financiera");
-    const registro = {datos, revision:revision+1, actualizadoAt:new Date(), actualizadoPor:req.auth.usuarioId};
-    // Never overwrite a concurrent revision.
-    try {
-      const resultado = await col.updateOne({_id:id,revision}, {
-        $set:registro,
-        $setOnInsert:{empresaId:req.auth.empresaId,sedeId,tipo}
-      }, {upsert:revision===0});
-      if (!resultado.matchedCount && !resultado.upsertedCount)
-        return res.status(409).json({ok:false,error:"Conflicto de revisión"});
-    } catch(error) {
-      if (error.code===11000) return res.status(409).json({ok:false,error:"Conflicto de revisión"});
-      throw error;
-    }
-    return res.json({ok:true,revision:revision+1});
-  } catch(error) { next(error); }
-});
 module.exports = router;
