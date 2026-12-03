@@ -190,3 +190,26 @@
 .gruk-workspace .gruk-board-diagnoses{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;align-items:start}.gruk-workspace .gruk-board-diagnosis{padding:14px;border:1px solid #294550;border-radius:9px;background:#10232f;line-height:1.55}.gruk-workspace .gruk-board-diagnosis summary{cursor:pointer;font-size:14px;color:#bdece6}.gruk-workspace .gruk-board-diagnosis p{font-size:14px;overflow-wrap:anywhere}.gruk-workspace #juntaVivaGRUK>h3,.gruk-workspace #juntaVivaGRUK>p,.gruk-workspace #juntaVivaGRUK>ul{grid-column:1/-1}.gruk-workspace #juntaVivaGRUK>hr{grid-column:1/-1;width:100%;opacity:.3}
 
 .gruk-workspace .gruk-board-history{grid-column:1/-1;padding:14px;border:1px solid #294550;border-radius:9px}.gruk-workspace .gruk-board-history h4{margin-top:0}
+
+/* Reading hierarchy: scoped to finance and board, preserving all controls. */
+.gruk-workspace :is(.gruk-finance-reference,.gruk-board-reference){gap:24px;font-size:15px;line-height:1.65;container-type:inline-size}
+.gruk-workspace :is(.gruk-finance-reference,.gruk-board-reference)>.card{padding:clamp(16px,2.5vw,28px);background:#101e28;border-color:#304653}
+.gruk-workspace :is(.gruk-finance-reference,.gruk-board-reference) :is(p,li){font-size:15px;font-weight:400;line-height:1.75;color:#d1dce5}
+.gruk-workspace :is(.gruk-finance-reference,.gruk-board-reference) :is(ol,ul){padding-inline-start:24px;margin-block:12px 20px}
+.gruk-workspace :is(.gruk-finance-reference,.gruk-board-reference) li+li{margin-top:7px}
+.gruk-workspace :is(.gruk-finance-reference,.gruk-board-reference) :is(h2,h3,h4){line-height:1.35;letter-spacing:normal;margin:20px 0 12px;color:#f3f8fc}
+.gruk-workspace :is(.gruk-finance-reference,.gruk-board-reference) h3{font-size:21px}
+.gruk-workspace :is(.gruk-finance-reference,.gruk-board-reference) h4{font-size:17px}
+.gruk-workspace :is(.gruk-finance-reference,.gruk-board-reference) .gruk-exec-dashboard,.gruk-workspace :is(.gruk-finance-reference,.gruk-board-reference) .gruk-exec-dashboard>div:not(.gruk-exec-metric):not(.gruk-treasury-chart):not(.gruk-composition){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;align-items:stretch}
+.gruk-workspace :is(.gruk-finance-reference,.gruk-board-reference) .gruk-exec-dashboard .gruk-exec-metric{padding:18px;min-width:0;width:auto;max-width:none;box-sizing:border-box;background:#0a1721;border:1px solid #304653;overflow-wrap:break-word}
+.gruk-workspace :is(.gruk-finance-reference,.gruk-board-reference) .gruk-exec-metric>span{font-size:14px;line-height:1.5;color:#bacbd8;margin-bottom:10px}
+.gruk-workspace :is(.gruk-finance-reference,.gruk-board-reference) .gruk-exec-metric>div{font-size:17px;line-height:1.55;word-break:normal;overflow-wrap:anywhere}
+.gruk-workspace .gruk-finance-reference .gruk-exec-metric>div{font-size:20px}
+.gruk-workspace :is(.gruk-finance-reference,.gruk-board-reference) .gruk-exec-dashboard :is(p,ul,hr,h2,h3,h4){grid-column:1/-1}
+.gruk-workspace :is(.gruk-finance-reference,.gruk-board-reference) .gruk-exec-dashboard p{margin:4px 0 12px}
+.gruk-workspace :is(.gruk-finance-reference,.gruk-board-reference) .gruk-exec-dashboard hr{width:100%;border:0;border-top:1px solid #304653;margin:16px 0}
+.gruk-workspace .gruk-finance-reference .gruk-composition-body ul{padding:0;margin:0}
+.gruk-workspace .gruk-finance-tabs{gap:12px;padding-bottom:20px}
+.gruk-workspace .gruk-board-diagnosis{padding:20px;line-height:1.75}
+.gruk-workspace .gruk-board-diagnosis summary{font-size:16px;line-height:1.5}
+@container (max-width:700px){.gruk-workspace :is(.gruk-finance-reference,.gruk-board-reference) .gruk-exec-dashboard,.gruk-workspace :is(.gruk-finance-reference,.gruk-board-reference) .gruk-exec-dashboard>div:not(.gruk-exec-metric):not(.gruk-treasury-chart):not(.gruk-composition){grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}}
