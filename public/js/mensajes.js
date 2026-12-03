@@ -1,4 +1,7 @@
-const socketMensajesAdminGRUK = io();
+const socketMensajesAdminGRUK = io({auth: {token: localStorage.getItem("grukAuthToken") || ""}});
+function escaparMensajeGRUK(v) {
+  return String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
 
 let mensajesLaboralGRUK = [];
 
@@ -52,9 +55,6 @@ async function enviarMensajeLaboralGRUK() {
 
   const body = {
     restaurantId: getRestaurantIdMensajesGRUK(),
-    remitenteId: "admin",
-    remitenteNombre: getAdminNombreGRUK(),
-    remitenteRol: "admin",
     tipoChat: "general",
     mensaje: texto
   };
@@ -70,7 +70,7 @@ async function enviarMensajeLaboralGRUK() {
 
     const data = await res.json();
 
-    if (!data.ok) {
+    if (!res.ok || !data.ok) {
       alert(data.mensaje || "No se pudo enviar el mensaje.");
       return;
     }
@@ -114,8 +114,8 @@ function pintarMensajesLaboralGRUK() {
           padding:10px 14px;
           border-radius:14px;
         ">
-          <strong>${m.remitenteNombre || "Usuario"}</strong>
-          <p style="margin:6px 0;">${m.mensaje}</p>
+          <strong>${escaparMensajeGRUK(m.remitenteNombre || "Usuario")}</strong>
+          <p style="margin:6px 0;">${escaparMensajeGRUK(m.mensaje)}</p>
           <small style="opacity:.8;">
             ${new Date(m.createdAt || Date.now()).toLocaleTimeString("es-CO", {
               hour: "2-digit",
