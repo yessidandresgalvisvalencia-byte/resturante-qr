@@ -57,3 +57,9 @@ Actions REST del padre exacto sin filtro de evento devuelve `total_count:0,workf
 4. Resolver #407 con custodio/anclas/auditoría independientes reales, backups completos durables/retención/accesos/credenciales separadas, restore aislado con métricas/RPO-RTO. Comprobar roles Mongo sin UPDATE/DELETE histórico, índices/validadores/migración/configuración, seguridad/concurrencia/carga e informe final trazable.
 
 Aceptación global pendiente; tarea activa con bloques independientes. Sin merge a feature/main, cambios Empresarial/Blushéa, Render parcial, datos reales, operaciones destructivas ni costos nuevos. No se inventan certificaciones ni garantías absolutas de seguridad/recuperación.
+
+## Publicación y checkpoint r172
+
+Código `2035619ddfd1f1a5ad456f07b1f4e71dc5229c88`; padre `c6a1d14dc036d9b83c539f3472263f531a977940`; árbol `2bbb4cbffb4951f89728963d5f10281bcc722150`, idéntico al índice local probado. Ocho archivos personales explícitos; fast-forward con lease en integration/fp-hormiga-clasificacion-credito-v81. PR389 permanece abierto/base feature/finanzas-personales `652126a03f19fbec3c529cad1e84bff11cd3699e`, sin merge.
+
+Consulta del3 de diciembre de2026 a08:54:53UTC /03:54:53Bogotá: Actions REST del SHA de código sin filtro de evento devuelve `total_count:0,workflow_runs:[]`. CI remota pendiente, no verde. El checkpoint documental descendiente conserva evidencia/criterios/plan; su SHA se obtiene de HEAD remoto/mensaje de commit, sin autorreferencia circular. Exigir CI propia del checkpoint. Mongo local bloqueado antes de conexión por EPERM; #407/custodia/operación siguen pendientes. Sin Render ni datos reales. Siguiente: ejecución Mongo en entorno autorizado y reservas/aportes/liberaciones financieras coordinadas con todos los escritores de caja.
