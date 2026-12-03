@@ -17,7 +17,19 @@ async function probarCajaAutorizada(){
   moneda:"COP",subcategoria:"",cuenta:"PRUEBA_AUTH",medioPago:"TRANSFERENCIA",
   contraparte:"",descripcion:"",recurrente:false,frecuencia:"NINGUNA",origen:"MANUAL",
   fecha:new Date(Date.now()-60000),externalId:"ingreso-auth"};
- await registrarTransaccion(usuarioId,input);
+ const ingresoOriginal=await registrarTransaccion(usuarioId,input);
+ // FP_CAJA_CONTROL_COMPARTIDO: registro ordinario incrementa solo control mutable.
+ const controlIngreso=await Cursor.findById(String(usuarioId)).lean();assert.equal(controlIngreso.revisionCompatibilidad,1);assert.equal(controlIngreso.secuencia,0);assert.equal(controlIngreso.hashActual,"0".repeat(64));
+ const referenciaOriginal=await Tx.findById(ingresoOriginal._id).lean();
+ const beforeControl=await Cursor.findById(String(usuarioId)).lean();
+ await assert.rejects(registrarTransaccion(usuarioId,input),e=>e.code===11000);assert.deepEqual(await Cursor.findById(String(usuarioId)).lean(),beforeControl);assert.deepEqual(await Tx.findById(referenciaOriginal._id).lean(),referenciaOriginal);
+ // Dos cuentas distintas del mismo dueño también escriben la misma fila de control.
+ const carreraOwner=new mongoose.Types.ObjectId(),anteriorCarrera=await Cursor.findById(String(carreraOwner)).lean();assert.equal(anteriorCarrera,null);
+ const solicitudesCarrera=[{...input,cuenta:"CONTROL_A",externalId:"control-a"},{...input,cuenta:"CONTROL_B",externalId:"control-b"}],carrera=await Promise.allSettled(solicitudesCarrera.map(b=>registrarTransaccion(carreraOwner,b)));
+ for(let i=0;i<carrera.length;i++)if(carrera[i].status==="rejected"){assert.equal(carrera[i].reason.code,11000);assert.equal((await confirmarRegistroIntento(carreraOwner,solicitudesCarrera[i])).confirmado,false);await registrarTransaccion(carreraOwner,solicitudesCarrera[i]);}
+ assert.equal(carrera.length,2);const controlCarrera=await Cursor.findById(String(carreraOwner)).lean();assert.equal(controlCarrera.revisionCompatibilidad,2);assert.equal(controlCarrera.secuencia,0);assert.equal(controlCarrera.hashActual,"0".repeat(64));
+ assert.equal(await Tx.countDocuments({usuarioId:carreraOwner}),2);assert.equal(await Outbox.countDocuments({usuarioId:carreraOwner}),2);
+ const cuentasCarrera=await Cuenta.find({usuarioId:carreraOwner}).lean();assert.equal(cuentasCarrera.length,2);assert.ok(cuentasCarrera.every(c=>c.saldoMinor===input.montoMinor));console.log("FP_CAJA_CONTROL_COMPARTIDO: dos cuentas y reintento conservan revisión/ledger/outbox exactos");
  const cuenta=await Cuenta.findOne({usuarioId,nombre:input.cuenta}).lean();
  assert.equal(cuenta.saldoMinor,10000);
  assert.equal((await confirmarRegistroIntento(usuarioId,input)).confirmado,true);

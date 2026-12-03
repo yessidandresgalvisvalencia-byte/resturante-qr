@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r180 — 3 de diciembre de 2026 (Colombia)
+## Corte vigente r181 — 3 de diciembre de 2026 (Colombia)
+
+Padred7ece94f/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin runs. [CAJA_CONTROL_COMPARTIDO_V81.md](CAJA_CONTROL_COMPARTIDO_V81.md) conserva criterios/evidencias/inventario parcial/límites/checkpoint/plan.
+
+Un bloque: registro ordinario de caja adquiere control compartido antes de fuentes/cuenta/INSERT/Outbox, con rollback/retry de revisión mutable sin avanzar secuencia/hash financieros. Guardia exige sesión true e identidad canónica, valida dueño/encabezado y captura referencia antes de await; no normaliza/migra históricos ambiguos.12nuevas/37dirigidas OK; módulo1943aprobadas/9omisiones;ci:personal349/4;0fallos/cancelaciones. Helper FP_CAJA_CONTROL_COMPARTIDO preparado, no Mongo real acreditado. No habilita reservas ni certifica todos los escritores.
+
+Siguiente: CI/Mongo autorizados y aliases/compatibilidad/roles; coordinar préstamos/cobros/conciliación/ciclo de cuentas y metas antes de reservas/aportes reales. #407/custodia/auditoría, backups/retención/accesos/credenciales/restore aislado/RPO-RTO, índices/históricos/presupuesto global/migración/configuración/UI/dispositivos/seguridad/carga/informe final pendientes. Sin merge, Render, main, Empresarial, Blushéa, datos reales ni costos; tarea activa.
+
+
+## Antecedente r180 — 3 de diciembre de 2026 (Colombia)
 
 Padre1ef29db9/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin runs. [SIMULACION_APORTE_META_V81.md](SIMULACION_APORTE_META_V81.md) conserva criterios/evidencias/límites/checkpoint/plan.
 

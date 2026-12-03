@@ -3,21 +3,22 @@ const test=require("node:test"),assert=require("node:assert/strict"),crypto=requ
 const base="../../modules/finanzas-personales/",S=require(base+"services/flujoCajaPersonal.service"),{copiarSolicitudCaja:copiar}=require(base+"services/copiaSolicitudCajaPersonal.service"),T=require(base+"models/TransaccionPersonal"),C=require(base+"models/cuentaFinanciera.model"),O=require(base+"models/outboxPersonal.model"),Enc=require(base+"security/fieldEncryption.service");
 const u="507f1f77bcf86cd799439011",fecha="2026-01-02T12:00:00.000Z";
 const solicitud=()=>({tipo:"GASTO",montoMinor:100,externalId:"caja_solicitud_prueba",cuenta:"BANCO",medioPago:"TRANSFERENCIA",fecha:new Date(fecha),concepto:"Mercado",categoria:"Hogar"});
-async function entorno(fn,{alIndice=()=>{},alSesion=()=>{},reintentar=false}={}){
+async function entorno(fn,{alIndice=()=>{},alSesion=()=>{},reintentar=false,falloLock=false,controlInicial=null}={}){
  const guardados=[],restaurar=(obj,k,v)=>{const previo=obj[k];guardados.push(()=>obj[k]=previo);obj[k]=v;};
  const vars=["PERSONAL_IDEMPOTENCY_SECRET","PERSONAL_DATA_KEY"],prev=vars.map(k=>process.env[k]);process.env.PERSONAL_IDEMPOTENCY_SECRET="solo-prueba-snapshot";process.env.PERSONAL_DATA_KEY=Buffer.alloc(32,3).toString("base64");
- let state={saldo:1000,tx:[],outbox:[]},sesiones=0,cierres=0,indices=0;
+ let state={saldo:1000,tx:[],outbox:[]},sesiones=0,cierres=0,indices=0,control=controlInicial&&{...controlInicial},activa=false;const orden=[];
  const clon=x=>copiar(u,{x}).input.x;
- restaurar(mongoose,"startSession",async()=>{sesiones++;await alSesion();return{async withTransaction(cb){const antes=clon(state);try{if(reintentar){await cb();state=clon(antes);}return await cb();}catch(e){state=antes;throw e;}},async endSession(){cierres++;}};});
+ restaurar(mongoose,"startSession",async()=>{sesiones++;await alSesion();return{inTransaction:()=>activa,async withTransaction(cb){const antes=clon(state),controlAntes=control&&{...control};activa=true;try{if(reintentar){await cb();state=clon(antes);control=controlAntes&&{...controlAntes};}return await cb();}catch(e){state=antes;control=controlAntes;throw e;}finally{activa=false;}},async endSession(){cierres++;}};});
+ restaurar(require(base+"models/CursorCompensacionPersonal"),"findOneAndUpdate",async(f,op,o)=>{orden.push("control");assert.equal(f._id,u);assert.equal(o.session.inTransaction(),true);assert.deepEqual(op.$inc,{revisionCompatibilidad:1});control=control||{_id:u,revisionCompatibilidad:0,secuencia:0,hashActual:"0".repeat(64)};control.revisionCompatibilidad++;return falloLock?null:{...control};});
  restaurar(T.collection,"indexes",async()=>{indices++;await alIndice();return[{key:{usuarioId:1,externalIdHash:1},unique:true,partialFilterExpression:{externalIdHash:{$type:"string"}}}];});
  const query=value=>({session(){return this;},select(){return this;},lean:async()=>value,then:(ok,no)=>Promise.resolve(value).then(ok,no)});
- restaurar(C,"findOne",f=>{assert.equal(String(f.usuarioId),u);assert.equal(f.nombre,"BANCO");return query({_id:new mongoose.Types.ObjectId(),saldoMinor:state.saldo});});
- restaurar(T,"create",async xs=>{const docs=xs.map(x=>new T(x).toObject({transform:false}));state.tx.push(...docs);return docs;});
- restaurar(O,"create",async xs=>{const docs=xs.map(x=>({...x,_id:new mongoose.Types.ObjectId()}));state.outbox.push(...docs);return docs;});
+ restaurar(C,"findOne",f=>{orden.push("leerCuenta");assert.equal(String(f.usuarioId),u);assert.equal(f.nombre,"BANCO");return query({_id:new mongoose.Types.ObjectId(),saldoMinor:state.saldo});});
+ restaurar(T,"create",async xs=>{orden.push("INSERT");if(xs.some(x=>x.externalIdHash&&state.tx.some(t=>t.externalIdHash===x.externalIdHash)))throw Object.assign(Error("duplicado"),{code:11000});const docs=xs.map(x=>new T(x).toObject({transform:false}));state.tx.push(...docs);return docs;});
+ restaurar(O,"create",async xs=>{orden.push("outbox");const docs=xs.map(x=>({...x,_id:new mongoose.Types.ObjectId()}));state.outbox.push(...docs);return docs;});
  restaurar(C,"findOneAndUpdate",async(f,op)=>{assert.equal(String(f.usuarioId),u);if(state.saldo<f.saldoMinor.$gte||state.saldo>f.saldoMinor.$lte)return null;state.saldo+=op.$inc.saldoMinor;return{saldoMinor:state.saldo};});
  restaurar(O,"findOneAndUpdate",async()=>null);
  restaurar(T,"findOne",f=>{assert.equal(String(f.usuarioId),u);assert.equal(f.externalIdHash,crypto.createHmac("sha256",process.env.PERSONAL_IDEMPOTENCY_SECRET).update(u+":caja_solicitud_prueba").digest("hex"));const doc=state.tx.find(x=>x.externalIdHash===f.externalIdHash);return query(doc||null);});
- try{await fn({state:()=>state,counts:()=>({sesiones,cierres,indices})});}finally{for(const f of guardados.reverse())f();vars.forEach((k,i)=>{if(prev[i]===undefined)delete process.env[k];else process.env[k]=prev[i];});}
+ try{await fn({state:()=>state,cursor:()=>control&&{...control},orden,counts:()=>({sesiones,cierres,indices})});}finally{for(const f of guardados.reverse())f();vars.forEach((k,i)=>{if(prev[i]===undefined)delete process.env[k];else process.env[k]=prev[i];});}
 }
 test("copia conserva tipos, separa referencias y no contamina prototipos",()=>{
  const owner=new mongoose.Types.ObjectId(u),id=new mongoose.Types.ObjectId(),raw=solicitud();raw.meta={fecha:new Date(fecha),id,buffer:Buffer.from("abc"),lista:[true,null,undefined,1.5]};raw.meta.dato=JSON.parse('{"__proto__":{"seguro":true}}');
@@ -63,3 +64,9 @@ test("confirmación contrasta todos los datos originales aunque se muten fecha y
 test("fallos de representación no filtran errores internos",()=>{
  assert.throws(()=>copiar(u,{x:Object.create(Date.prototype)}),e=>e.statusCode===400&&e.message==="Solicitud de caja inválida o fuera de capacidad");
 });
+
+test("registro ordinario serializa antes de leer cuenta/INSERT/outbox y no avanza hash financiero",async()=>{await entorno(async f=>{await S.registrarTransaccion(u,solicitud());assert.deepEqual(f.orden.slice(0,4),["control","leerCuenta","INSERT","outbox"]);assert.deepEqual(f.cursor(),{_id:u,revisionCompatibilidad:1,secuencia:0,hashActual:"0".repeat(64)});assert.equal(f.state().saldo,900);});});
+test("control rechazado revierte revisión y no alcanza fuente/cuenta/outbox",async()=>{await entorno(async f=>{await assert.rejects(S.registrarTransaccion(u,solicitud()),e=>e.statusCode===409);assert.deepEqual(f.orden,["control"]);assert.equal(f.cursor(),null);assert.deepEqual(f.state(),{saldo:1000,tx:[],outbox:[]});},{falloLock:true});});
+test("duplicado y saldo insuficiente no dejan revisión extra ni efectos duplicados",async()=>{await entorno(async f=>{await S.registrarTransaccion(u,solicitud());const control=f.cursor(),antes=copiar(u,{x:f.state()}).input.x;await assert.rejects(S.registrarTransaccion(u,solicitud()),e=>e.code===11000);assert.deepEqual(f.state(),antes);assert.deepEqual(f.cursor(),control);await assert.rejects(S.registrarTransaccion(u,{...solicitud(),externalId:"otro",montoMinor:1001}),e=>e.statusCode===409);assert.deepEqual(f.state(),antes);assert.deepEqual(f.cursor(),control);});});
+test("retry rehace control en la misma transacción y solo confirma una revisión/INSERT/débito",async()=>{await entorno(async f=>{await S.registrarTransaccion(u,solicitud());assert.equal(f.orden.filter(x=>x==="control").length,2);assert.equal(f.cursor().revisionCompatibilidad,1);assert.equal(f.state().tx.length,1);assert.equal(f.state().outbox.length,1);assert.equal(f.state().saldo,900);},{reintentar:true});});
+test("registro preserva secuencia/hash anteriores y solo avanza revisión mutable",async()=>{const c={_id:u,revisionCompatibilidad:11,secuencia:3,hashActual:"a".repeat(64)};await entorno(async f=>{await S.registrarTransaccion(u,solicitud());assert.deepEqual(f.cursor(),{...c,revisionCompatibilidad:12});},{controlInicial:c});});

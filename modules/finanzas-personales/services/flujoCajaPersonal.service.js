@@ -66,6 +66,9 @@ async function registrarTransaccion(usuarioId,input,{session:externa=null,idMovi
  try{
   const resolverContexto=capturarContexto?contextoRegistro.resolver(usuarioId,{capturarContexto}):null;
   const ejecutar=async()=>{
+   // Mismo control que compensaciones/traspasos, incluso en cuentas distintas.
+   // Solo metadatos mutables de concurrencia; la secuencia/hash financieros no avanzan.
+   await require("./proteccionOriginalCompensadoPersonal.service").serializarEscrituraFuente(usuarioId,session);
    const externalIdHash=hashExternalId(usuarioId,input.externalId);
    const yaExiste=resolverContexto&&externalIdHash?await Transaccion.exists({usuarioId,externalIdHash}).session(session):false;
    const contexto=resolverContexto&&!yaExiste?resolverContexto():undefined;
