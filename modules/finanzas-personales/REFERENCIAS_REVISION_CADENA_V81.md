@@ -50,3 +50,9 @@ Mongo sigue bloqueado según `evidencias/MONGO_ARRANQUE_LOCAL_R172.json`: arranq
 4. Resolver #407/custodio/anclas/auditoría independientes reales, backups independientes/retención/accesos/credenciales separados/restore aislado/RPO-RTO, roles sin UPDATE/DELETE histórico, índices/validadores/migración/configuración, UI380/1280/Safari/dispositivos, seguridad/concurrencia/carga e informe final trazable.
 
 Aceptación global pendiente, tarea activa con trabajo independiente. Sin merge a feature/main, Render parcial, Empresarial/Blushéa, datos reales, borrados/restauraciones destructivas ni costos nuevos. Sin certificaciones/superioridad absoluta/garantías inventadas. Publicado en GitHub no equivale a desplegado/verificado en producción.
+
+## Publicación y checkpoint r178
+
+Código `50f6cd9357369c6b8a9fdef96cfd4ac595ee6dcf`; padre `63a3352254d18f73a1df4eb8a126f2e1b4bec9d5`; árbol `e0fe6df55020369fbf771d00425098fd1f10076a`, idéntico al índice local probado. Ocho archivos personales explícitos; fast-forward con lease en integración. PR389 abierto/base652126a sin merge.
+
+Consulta del3 de diciembre de2026 a14:54:05UTC /09:54:05Bogotá: Actions REST del SHA de código exacto sin filtro de evento devuelve total_count0,workflow_runs[]. CI remota pendiente, no verde acreditada. Checkpoint documental descendiente conserva criterios/resultados/límites/plan; su SHA se obtiene de HEAD remoto/mensaje de commit y exige CI propia. Mongo/#407/custodia/operación pendientes, sin Render. Siguiente: lectura del propio recibo/historial con admisión y privacidad, inventario/presupuesto global de fuentes; reservas financieras de metas coordinadas con caja pendientes.
