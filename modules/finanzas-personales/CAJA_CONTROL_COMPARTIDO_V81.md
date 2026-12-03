@@ -60,3 +60,9 @@ Mongo sigue bloqueado según `evidencias/MONGO_ARRANQUE_LOCAL_R172.json`: arranq
 3. Resolver #407/custodio/anclas/auditoría independientes reales, backups independientes/retención/accesos/credenciales separados/restore aislado/RPO-RTO, roles sin UPDATE/DELETE histórico, migración/configuración, UI380/1280/Safari/dispositivos, seguridad/concurrencia/carga e informe final trazable.
 
 Aceptación global pendiente; tarea activa con bloques independientes. Sin merge a feature/main, Render parcial, Empresarial/Blushéa, datos reales, borrados/restauraciones destructivas ni costos nuevos. Sin certificaciones/superioridad absoluta/garantías inventadas. GitHub publicado no equivale a producción desplegada/verificada.
+
+## Publicación y checkpoint r181
+
+Código `6e3fc956e49bd98410253ea4aae77547d88eef65`; padre `d7ece94f5d38c39b9fa52c35217377ac4580288d`; árbol `c9decf701b4153276a4504b49ca0d4d3815d8851`, idéntico al índice local probado. Nueve archivos personales explícitos; fast-forward con lease en integración. PR389 abierto/base652126a sin merge.
+
+Consulta del3 de diciembre de2026 a17:59:49UTC /12:59:49Bogotá: Actions REST del SHA de código exacto sin filtro de evento devuelve total_count0,workflow_runs[]. CI remota pendiente, no verde acreditada. Checkpoint documental descendiente conserva criterios/evidencias/inventario/límites/plan; su SHA se obtiene de HEAD remoto/mensaje de commit y exige CI propia. Mongo/#407/custodia/operación pendientes, sin Render. Siguiente: préstamos/cobros/conciliación/ciclos de cuentas y metas, permisos/aliases/compatibilidad y orden de control global antes de reservas financieras reales.
