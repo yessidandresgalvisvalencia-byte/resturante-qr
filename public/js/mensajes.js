@@ -1,4 +1,4 @@
-const socketMensajesAdminGRUK = io({auth: {token: localStorage.getItem("grukAuthToken") || ""}});
+const socketMensajesAdminGRUK = io({autoConnect:false, auth: cb => cb({token: localStorage.getItem("grukAuthToken") || ""})});
 function escaparMensajeGRUK(v) {
   return String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
@@ -16,7 +16,10 @@ function getAdminNombreGRUK() {
 async function inicializarMensajesGRUK() {
   const restaurantId = getRestaurantIdMensajesGRUK();
 
-  socketMensajesAdminGRUK.emit("laboral:unirse", restaurantId);
+  socketMensajesAdminGRUK.off("connect", unirSalaMensajesGRUK);
+  socketMensajesAdminGRUK.on("connect", unirSalaMensajesGRUK);
+  if (socketMensajesAdminGRUK.connected) unirSalaMensajesGRUK();
+  else socketMensajesAdminGRUK.connect();
 
   socketMensajesAdminGRUK.off("laboral:mensaje:nuevo");
 
@@ -29,6 +32,9 @@ async function inicializarMensajesGRUK() {
   await cargarMensajesLaboralGRUK();
 }
 
+function unirSalaMensajesGRUK() {
+  socketMensajesAdminGRUK.emit("laboral:unirse", getRestaurantIdMensajesGRUK());
+}
 async function cargarMensajesLaboralGRUK() {
   const restaurantId = getRestaurantIdMensajesGRUK();
 
@@ -37,6 +43,7 @@ async function cargarMensajesLaboralGRUK() {
     const data = await res.json();
 
     if (!res.ok || !data.ok) throw new Error(data.mensaje || "No se pudieron cargar los mensajes");
+    if (restaurantId !== getRestaurantIdMensajesGRUK()) return;
     mensajesLaboralGRUK = data.mensajes || [];
 
     pintarMensajesLaboralGRUK();
