@@ -50,3 +50,10 @@ Esta copia local descargable no acredita custodia independiente, retención dura
 4. Continuar metas/reservas/aportes/retiros y archivo financiero. Completar backups independientes/retención/accesos/credenciales administrativas separadas, restauración aislada, roles/índices/validadores/migración/configuración, seguridad/carga/compatibilidad e informe final. Solo aceptación integral autoriza merge a feature y Render final.
 
 Tarea activa con bloques independientes. Sin merge a feature/main, cambios Empresarial/Blushéa, despliegue parcial Render, datos reales, operaciones destructivas ni gastos nuevos.
+
+
+## Publicación y checkpoint r164
+
+Código publicado `4d8d83048bb8037aee03fb326d02259911f907ac`, padre `9373f76b75736b1e75f4167c7f9ba0e6a7279e17`, árbol `1aab4d1a280f2a2585680874a6544c8ac1ced0fb`, idéntico al árbol local probado. Nueve archivos personales explícitos; actualización fast-forward con lease sobre integration/fp-hormiga-clasificacion-credito-v81. PR389 continúa abierto, base feature/finanzas-personales `652126a03f19fbec3c529cad1e84bff11cd3699e`, sin merge.
+
+Verificación 3 de diciembre00:48:28UTC (2 de diciembre19:48:28Bogotá): Actions REST del SHA de código sin filtro de evento devuelve `total_count:0,workflow_runs:[]`. CI remota no acreditada; causa desconocida, no se considera verde. El commit documental descendiente conserva este resultado, el plan y las métricas; su SHA es el HEAD remoto/mensaje, sin autorreferencia circular. Exigir CI propia también del checkpoint al retomar. #407/custodia real y operación siguen pendientes; ningún despliegue Render ni modificación de datos/configuración productivos. Próximo bloque: archivo terminal conservando páginas literales, consulta/importación compatible y pendientes intactos, antes de continuar metas/archivo financiero.
