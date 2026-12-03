@@ -3,7 +3,19 @@ const router = express.Router();
 const MensajeLaboral = require("../models/MensajeLaboral");
 const Restaurante = require("../models/restaurante");
 const auth = require("../core/auth/auth.middleware");
-async function tenant(req,res,next){const restaurantId=req.body?.restaurantId||req.params.restaurantId;const r=await Restaurante.findOne({restaurantId,empresaId:req.auth.empresaId}).select("_id").lean();if(!r)return res.status(403).json({ok:false,mensaje:"Restaurante fuera del tenant autorizado."});next();}
+async function tenant(req,res,next) {
+  try {
+    const restaurantId = req.params.restaurantId ?? req.body?.restaurantId;
+    if (typeof restaurantId !== "string" || !/^[A-Za-z0-9_-]{1,80}$/.test(restaurantId))
+      return res.status(400).json({ok:false,mensaje:"Restaurante inválido."});
+    if ((req.auth.restaurantId && req.auth.restaurantId !== restaurantId) ||
+        (req.auth.rol !== "DUEÑO" && !req.auth.restaurantId))
+      return res.status(403).json({ok:false,mensaje:"Restaurante fuera del alcance autorizado."});
+    const r = await Restaurante.findOne({restaurantId,empresaId:req.auth.empresaId}).select("_id").lean();
+    if (!r) return res.status(403).json({ok:false,mensaje:"Restaurante fuera del tenant autorizado."});
+    next();
+  } catch (error) { next(error); }
+}
 router.use(auth);
 
 // ENVIAR MENSAJE
