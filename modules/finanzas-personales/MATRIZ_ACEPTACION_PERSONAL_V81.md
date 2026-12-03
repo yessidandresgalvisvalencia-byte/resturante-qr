@@ -1,6 +1,17 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r172 — 3 de diciembre de 2026 (Colombia)
+## Corte vigente r173 — 3 de diciembre de 2026 (Colombia)
+
+Padre20765896/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin ejecuciones. [CUPO_RETORNO_COMPENSACIONES_V81.md](CUPO_RETORNO_COMPENSACIONES_V81.md) conserva criterios, compatibilidad, evidencia y plan.
+
+Un bloque de capacidad de recuperación: cada anulación compensatoria vigente reserva una fila de retorno dentro del límite10000; correcciones/nuevas anulaciones no consumen ese cupo. Restauración consume solo el suyo; déficit histórico puede restaurar lo que cabe sin empeorar el déficit, nunca superar máximo físico. Registrador verifica toda la cadena/ciclos y relee persistencia/cursor antes de confirmar. Sin podas, contadores financieros nuevos ni cambios de hash. Es cupo de almacenamiento, no reserva de dinero.
+
+12nuevas/49dirigidas aprobadas; módulo1844aprobadas/9omisiones;ci:personal349/4;0fallos/cancelaciones. Fronteras reales9999/10000 probadas con registrador/persistencia simulada; helper Mongo prepara FP_COMPENSACION_CUPO_RETORNO, sin ejecución real acreditada. Histórico lleno puede requerir ampliación auditada; límite por filas no garantiza bytes/tiempo/recuperación. Mongo EPERM de r172 y CI remota siguen pendientes; no se repitió arranque idéntico ni se sortearon permisos.
+
+Siguiente: Mongo autorizado y CI exacta, capacidad/compatibilidad de históricos y reservas/aportes/liberaciones financieras coordinadas con caja. #407/custodio/anclas/auditoría, backups/retención/accesos/credenciales/restore aislado/RPO-RTO, roles/índices/validadores/migración/configuración, UI/dispositivos, seguridad/carga/informe final pendientes. Tarea activa sin merge/Render/main/Empresarial/Blushéa/datos reales/costos.
+
+
+## Antecedente r172 — 3 de diciembre de 2026 (Colombia)
 
 Padrec6a1d14d/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin ejecuciones. [SOLICITUD_COMPENSACION_INMUTABLE_V81.md](SOLICITUD_COMPENSACION_INMUTABLE_V81.md) conserva criterios, integración, evidencia y plan.
 

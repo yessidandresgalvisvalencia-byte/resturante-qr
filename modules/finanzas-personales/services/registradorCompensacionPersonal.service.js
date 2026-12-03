@@ -6,8 +6,8 @@ const {eventoCompensatorio,verificarCadena,validarDocumento}=require("./eventoCo
 const {vigente}=require("./estadoCompensadoPersonal.service");
 const {indiceExacto}=require("../security/auditoriaIndicesMongoV81.service");
 const {copiarSolicitudCaja}=require("./copiaSolicitudCajaPersonal.service");
+const {MAX_EVENTOS,capacidadRetorno,exigirCupoRetorno}=require("./capacidadRetornoCompensacionPersonal.service");
 const GENESIS="0".repeat(64);
-const MAX_EVENTOS=10000;
 const ID=/^[A-Za-z0-9_-]{1,128}$/;
 
 function conflicto(mensaje){
@@ -91,6 +91,7 @@ function crearRegistrador({
      throw conflicto("Cursor del ledger inconsistente");
     const evento=construir({original,tipo,cambios,idempotencyKey,fechaISO,...(auditoriaContexto===undefined?{}:{auditoriaContexto}),...(tipo==="RESTAURACION"?{anulacionHash}:{}),
       prevHash:cursor.hashActual,secuencia:cursor.secuencia+1});
+    const capacidadEsperada=exigirCupoRetorno(cadena,evento);
     // El cursor CAS coordina la escritura por usuario. Una carrera aborta toda la transacción.
     const avance=await CursorModelo.findOneAndUpdate(
       {_id:original.usuarioId,secuencia:cursor.secuencia,hashActual:cursor.hashActual},
@@ -101,6 +102,12 @@ function crearRegistrador({
     const insertados=await EventoModelo.create([evento],{session});
     if(!Array.isArray(insertados)||insertados.length!==1)
      throw new Error("No se confirmó inserción del evento compensatorio");
+    const persistida=await leerCadenaVerificada(original.usuarioId,{session,EventoModelo,CursorModelo});
+    const capacidadPersistida=capacidadRetorno(persistida.cadena);
+    if(capacidadPersistida.ocupados!==capacidadEsperada.ocupados||
+       capacidadPersistida.reservados!==capacidadEsperada.reservados||
+       persistida.cadena.at(-1)?.hashActual!==evento.hashActual)
+     throw conflicto("Compensación persistida no conserva capacidad de recuperación");
     resultado=evento;
    };
    if(externa)await anexar();

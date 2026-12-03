@@ -21,7 +21,9 @@ async function probarRestauracionCajaAutorizada(){
  const iniciar=mongoose.startSession;mongoose.startSession=async function(...args){const ses=await iniciar.apply(this,args);mutable.cambios.montoMinor=999999;mutable.usuarioId.id=Buffer.alloc(12);mutable.movimientoId.id=Buffer.alloc(12);return ses;};
  try{await aplicar(mutable);}finally{mongoose.startSession=iniciar;}
  const correccionFija=await Evento.findOne({usuarioId:String(usuarioId),idempotencyKey:"corregir"}).lean();assert.equal(correccionFija.cambios.montoMinor,2500);assert.equal(correccionFija.movimientoId,String(gasto._id));assert.equal((await Cuenta.findById(cuenta._id).lean()).saldoMinor,7500);assert.deepEqual(await Tx.find({usuarioId}).sort({_id:1}).lean(),fuentes);console.log("FP_COMPENSACION_SOLICITUD_INMUTABLE: corrección mantiene propietario, fuente, monto y delta durante espera de sesión");
+ const capacidad=require("../../../modules/finanzas-personales/services/capacidadRetornoCompensacionPersonal.service"),leerCapacidad=async()=>capacidad.capacidadRetorno(await Evento.find({usuarioId:String(usuarioId)},{_id:0}).sort({secuencia:1}).lean());
  const anular=await aplicar(pedir(gasto,"ANULACION","anular"));
+ const cupoAnulado=await leerCapacidad();assert.equal(cupoAnulado.reservados,1);assert.ok(cupoAnulado.ocupados+cupoAnulado.reservados<=capacidad.MAX_EVENTOS);
  const borrados=await historial.buscar(usuarioId,{estado:"ANULADA",pagina:1});
  assert.equal(borrados.length,1);assert.equal(borrados[0].recuperacion.anulacionHash,anular.hashActual);
  const restaurar=pedir(gasto,"RESTAURACION","restaurar",{anulacionHash:anular.hashActual});
@@ -30,6 +32,7 @@ async function probarRestauracionCajaAutorizada(){
  assert.ok(intentos.some(x=>x.status==="fulfilled"));
  const confirmado=await aplicar(restaurar);
  assert.equal(confirmado.version,5);assert.equal(confirmado.deltaCajaMinor,"-2500");
+ assert.equal((await leerCapacidad()).reservados,0);console.log("FP_COMPENSACION_CUPO_RETORNO: anulación reserva un evento y restauración consume su cupo sin duplicar fuente ni caja");
  assert.equal((await Cuenta.findById(cuenta._id).lean()).saldoMinor,7500);
  assert.equal(await Evento.countDocuments({usuarioId:String(usuarioId),tipo:"RESTAURACION"}),1);
  assert.equal(await Outbox.countDocuments({usuarioId,eventName:"MOVIMIENTO_RESTAURADO"}),1);
