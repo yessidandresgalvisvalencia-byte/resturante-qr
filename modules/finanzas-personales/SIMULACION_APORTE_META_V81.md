@@ -48,3 +48,9 @@ Mongo sigue bloqueado según `evidencias/MONGO_ARRANQUE_LOCAL_R172.json`: arranq
 3. Resolver #407/custodio/anclas/auditoría independientes reales, backups independientes/retención/accesos/credenciales separados/restore aislado/RPO-RTO, roles sin UPDATE/DELETE histórico, índices/validadores/migración/configuración, seguridad/concurrencia/carga e informe final trazable.
 
 Aceptación global pendiente; tarea activa con bloques independientes. Sin merge a feature/main, Render parcial, Empresarial/Blushéa, datos reales, borrados/restauraciones destructivas ni costos nuevos. Sin certificaciones/superioridad absoluta/garantías inventadas. Publicado en GitHub no equivale a desplegado/verificado en producción.
+
+## Publicación y checkpoint r180
+
+Código `8ef0d49d489a38b6feabffc803737e817cf9c49a`; padre `1ef29db98d053632084d2cde2870d044dcc4de25`; árbol `6b0a36eacb1a170069b1b9e631a318f06ad30c8f`, idéntico al índice local probado. Nueve archivos personales explícitos; fast-forward con lease en integración. PR389 abierto/base652126a sin merge.
+
+Consulta del3 de diciembre de2026 a16:59:16UTC /11:59:16Bogotá: Actions REST del SHA de código exacto sin filtro de evento devuelve total_count0,workflow_runs[]. CI remota pendiente, no verde acreditada. Checkpoint documental descendiente conserva criterios/evidencias/límites/plan; su SHA se obtiene de HEAD remoto/mensaje de commit y exige CI propia. Mongo/#407/custodia/operación pendientes, sin Render. Siguiente: aporte/reserva/liberación financieros reales con cuenta/consentimiento/ledger/recibos/idempotencia y serialización contra escritores de caja; simulación no los autoriza ni implementa.
