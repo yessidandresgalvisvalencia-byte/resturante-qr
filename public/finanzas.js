@@ -2484,7 +2484,7 @@ ${inteligenciaGRUK.contexto.join("<br>")}
 
 <br><br>
 
-${inteligenciaGRUK.recomendaciones.join("<br><br>")}
+${inteligenciaGRUK.diagnostico.join("<br><br>")}
 
 </p>
 
