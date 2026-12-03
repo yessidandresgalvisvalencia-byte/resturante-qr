@@ -593,7 +593,8 @@ async function inicializarConfiguracionGRUK() {
   cargarConfiguracionFinanciera();
 
   try {
-    await cargarConfiguracionInteligenciaGRUK();\n    await cargarConfiguracionFiscalGRUK();
+    await cargarConfiguracionInteligenciaGRUK();
+    await cargarConfiguracionFiscalGRUK();
   } catch (error) {
     const estado =
       document.getElementById(
