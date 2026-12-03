@@ -196,6 +196,19 @@ async function iniciarAplicacion() {
 io.use(createSocketAuthMiddleware());
 
 io.on("connection", (socket) => {
+  socket.on("laboral:unirse", async (restaurantId) => {
+    try {
+      if (typeof restaurantId !== "string" || !/^[A-Za-z0-9_-]{1,80}$/.test(restaurantId)) return;
+      const a = socket.auth;
+      if ((a.restaurantId && a.restaurantId !== restaurantId) ||
+          (a.rol !== "DUEÑO" && !a.restaurantId)) return;
+      const restaurante = await require("./models/restaurante").findOne({restaurantId, empresaId:a.empresaId}).select("_id").lean();
+      if (!restaurante || !socket.connected) return;
+      for (const room of socket.rooms) if (room.startsWith("laboral-")) await socket.leave(room);
+      await socket.join(`laboral-${restaurantId}`);
+    } catch (error) { console.error("[GRUK LABORAL] Error autorizando sala", error.message); }
+  });
+
   // Only owners subscribe to the tenant-wide room; branch staff cannot read
   // notifications from sibling sites in the same company.
   if (socket.auth.rol === "DUEÑO") {
