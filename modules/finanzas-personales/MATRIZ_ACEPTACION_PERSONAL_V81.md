@@ -1,6 +1,17 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r165 — 2 de diciembre de 2026 (Colombia)
+## Corte vigente r166 — 2 de diciembre de2026 (Colombia)
+
+Padrec7cd6661/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin ejecuciones. [METAS_PERSISTENCIA_VERIFICADA_V81.md](METAS_PERSISTENCIA_VERIFICADA_V81.md) conserva hallazgo, criterios, evidencia, límites y plan.
+
+Un bloque de integridad de metas: alta/ciclo capturan solicitudes e identidad antes de esperar; tras INSERT/cierre de cursor releen fuentes/recibos/eventos/cursor en la misma transacción, exigen clave/hash/cardinalidad y devuelven evidencia persistida. Corrupción/ausencia de persistencia aborta; replay no reescribe y originales quedan intactos. Incluye corrección/retiro/restauración/adopción. Metas siguen declaradas: no son reservas/aportes/retiros de dinero, no cambian caja ni autorizan gasto. Rutas/hashes/modelos/política29/backupV35-48 intactos; sin cambios frontend.
+
+14nuevas/31dirigidas aprobadas; suite módulo1764aprobadas/9omisiones,ci:personal349/4;0fallos/cancelaciones. Simulación de DB y servicios reales; helpers Mongo preparan INSERT distinto y rollback con marcadores FP_META_PERSISTIDA_CREACION/FP_META_PERSISTIDA_CICLO, no ejecutados aquí. No acredita Mongo/CI/producción.
+
+Siguiente: rastrear consumidores de acumulado declarado para evitar confusión con caja reservada; diseñar/implementar reservas/aportes/retiros financieros explícitos con cuenta/evento/recibo sin doble descuento. Pendiente presupuesto total de bytes/tiempo de historial, pruebas reales UI/Mongo y CI exacta. #407/custodio/anclas/auditoría reales, backups/retención/accesos/credenciales/restore aislado/RPO-RTO, roles/índices/validadores/migración/configuración, seguridad/carga/compatibilidad e informe final siguen pendientes. Sin merge/Render/main/Empresarial/Blushéa/datos reales/costos; tarea activa.
+
+
+## Antecedente r165 — 2 de diciembre de 2026 (Colombia)
 
 Padre687042b8/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin ejecuciones. [ARCHIVO_TRANSFERENCIAS_PERSONAL_V81.md](ARCHIVO_TRANSFERENCIAS_PERSONAL_V81.md) conserva criterios, contratos, pruebas y límites.
 
