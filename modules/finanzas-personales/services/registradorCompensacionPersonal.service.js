@@ -6,7 +6,8 @@ const {eventoCompensatorio,verificarCadena,validarDocumento}=require("./eventoCo
 const {vigente}=require("./estadoCompensadoPersonal.service");
 const {indiceExacto}=require("../security/auditoriaIndicesMongoV81.service");
 const {copiarSolicitudCaja}=require("./copiaSolicitudCajaPersonal.service");
-const {MAX_EVENTOS,capacidadRetorno,exigirCupoRetorno}=require("./capacidadRetornoCompensacionPersonal.service");
+const {MAX_EVENTOS,capacidadRetorno,exigirCupoRetorno,exigirPresupuestoRetorno}=require("./capacidadRetornoCompensacionPersonal.service");
+const {prepararCadenaBson}=require("./bytesCompensacionPersonal.service");
 const GENESIS="0".repeat(64);
 const ID=/^[A-Za-z0-9_-]{1,128}$/;
 
@@ -31,10 +32,11 @@ async function exigirIndices({EventoModelo=Evento,CursorModelo=Cursor}={}){
 async function leerCadenaVerificada(usuarioId,{session,EventoModelo=Evento,CursorModelo=Cursor,paraAnexar=false}={}){
  if(typeof usuarioId!=="string"||!ID.test(usuarioId)||!session?.inTransaction?.())
   throw new TypeError("Usuario y transacción activa requeridos para verificar la cadena");
- const cadena=await EventoModelo.find({usuarioId},{_id:0})
+ const documentos=await EventoModelo.find({usuarioId})
   .sort({secuencia:1}).limit(MAX_EVENTOS+1).maxTimeMS(5000).session(session).lean();
- if(cadena.length>MAX_EVENTOS||paraAnexar&&cadena.length===MAX_EVENTOS)
+ if(documentos.length>MAX_EVENTOS||paraAnexar&&documentos.length===MAX_EVENTOS)
   throw Object.assign(new Error("Ledger compensatorio alcanza el límite verificable; requiere ampliación de capacidad"),{statusCode:422});
+ const cadena=prepararCadenaBson(documentos);
  const cursor=await CursorModelo.findById(usuarioId).session(session).lean();
  let cadenaValida=false;
  try{for(const e of cadena)validarDocumento(e,usuarioId);cadenaValida=verificarCadena(cadena,{prevHash:GENESIS});}catch(_){}
@@ -108,6 +110,7 @@ function crearRegistrador({
        capacidadPersistida.reservados!==capacidadEsperada.reservados||
        persistida.cadena.at(-1)?.hashActual!==evento.hashActual)
      throw conflicto("Compensación persistida no conserva capacidad de recuperación");
+    exigirPresupuestoRetorno(capacidadEsperada.anterior,capacidadPersistida,evento);
     resultado=evento;
    };
    if(externa)await anexar();

@@ -1,6 +1,17 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r173 — 3 de diciembre de 2026 (Colombia)
+## Corte vigente r174 — 3 de diciembre de 2026 (Colombia)
+
+Padref9a2ea89/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin ejecuciones. [BSON_RETORNO_COMPENSACIONES_V81.md](BSON_RETORNO_COMPENSACIONES_V81.md) conserva criterios, evidencia, compatibilidad y límites.
+
+Un bloque de admisión por bytes: cadena compensatoria dentro de16MiB de BSON reconstruido; _id leído se mide y separa del hash, propuesta sin_id presupuesta ObjectId. Cada anulada conserva cota de RESTAURACION con original/clave máxima+16KiB; corrección/anulación nueva no consume retornos ajenos. Restaurar usa solo su cota, histórico con déficit conservador puede reducirlo si cabe. Repite presupuesto tras persistencia, sin podas ni nuevos contadores. No es reserva de dinero ni medición raw física.
+
+12nuevas/61dirigidas aprobadas; módulo1856aprobadas/9omisiones;ci:personal349/4;0fallos/cancelaciones. Helper prepara FP_COMPENSACION_BSON_RETORNO sin ejecución real acreditada. La consulta todavía materializa hasta10001 documentos antes de medir: no limita memoria/red inicial ni tiempo total; lector raw por cursor/cierre seguro pendiente. Métricas finales del lote en informe. Hashes/esquema/contratos/política29/backupV35-48 intactos; admisión más estricta exige inventario de históricos.
+
+Siguiente: CI/Mongo autorizados, lector por cursor/BSON raw y presupuesto global, reservas/aportes/liberaciones financieras coordinadas con caja. #407/custodio/anclas/auditoría, backups/retención/accesos/credenciales/restore aislado/RPO-RTO, roles/índices/validadores/migración/configuración, UI/dispositivos, seguridad/carga/informe final pendientes. Tarea activa sin merge/Render/main/Empresarial/Blushéa/datos reales/costos.
+
+
+## Antecedente r173 — 3 de diciembre de 2026 (Colombia)
 
 Padre20765896/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin ejecuciones. [CUPO_RETORNO_COMPENSACIONES_V81.md](CUPO_RETORNO_COMPENSACIONES_V81.md) conserva criterios, compatibilidad, evidencia y plan.
 
