@@ -1,5 +1,6 @@
 "use strict";
 const mongoose=require("mongoose"),crypto=require("node:crypto"),C=require("../models/cuentaFinanciera.model"),E=require("../models/conciliacionCuentaPersonal.model"),{indiceExacto}=require("../security/auditoriaIndicesMongoV81.service");
+const {copiarSolicitudCaja}=require("./copiaSolicitudCajaPersonal.service"),{serializarEscrituraFuente}=require("./proteccionOriginalCompensadoPersonal.service");
 const auditoria=require("../security/contextoAuditoriaConciliacionPersonal.service");
 const MAX=1000,GENESIS="0".repeat(64),falla=(m,c=409)=>Object.assign(new Error(m),{statusCode:c});
 function canon(v){if(v instanceof Date)return v.toISOString();if(v instanceof mongoose.Types.ObjectId)return String(v);if(v===null||typeof v!=="object")return v;if(Array.isArray(v))return v.map(canon);return Object.fromEntries(Object.keys(v).sort().map(k=>[k,canon(v[k])]));}
@@ -26,7 +27,8 @@ function verificar(eventos,c){
 const leerEventos=(u,id,session)=>E.find({usuarioId:u,cuentaId:id}).sort({secuencia:1}).limit(MAX+1).maxTimeMS(5000).session(session).lean();
 function resumen(e){return{confirmado:true,solicitudId:e.solicitudId,solicitudHuella:e.solicitudHuella,cuentaId:String(e.cuentaId),hash:e.hashActual,ruta:ruta(e.cuentaId),metodo:"POST",certificaEstadoActual:false,contextoAuditoria:auditoria.resumen(e.auditoriaContexto)};}
 async function reconciliar(u,data,{session:externa,solicitud,capturarContexto}={},aplicar){
- const d=normalizar(u,data);if(externa&&!externa.inTransaction?.())throw falla("Transacción externa activa requerida",400);
+ const copia=copiarSolicitudCaja(u,{data,solicitud});u=copia.usuarioId;({data,solicitud}=copia.input);
+ const d=normalizar(u,data);if(externa&&(typeof externa.inTransaction!=="function"||externa.inTransaction()!==true))throw falla("Transacción externa activa requerida",400);
  if(solicitud&&!igual(canon(validarHttp(u,d.cuentaId,solicitud.solicitudId,solicitud.cuerpo)),canon(d)))throw falla("Solicitud y conciliación no coinciden",400);
  const solicitudId=solicitud?.solicitudId||"interno_"+crypto.randomUUID(),origen=solicitud?"HTTP_USUARIO":"INTERNO",s=solicitud?canon(solicitud.cuerpo):canon(d),huella=solicitud?huellaSolicitud(d.cuentaId,s):digest({metodo:"INTERNO",cuentaId:d.cuentaId,cuerpo:s});await exigirIndices();const capturar=auditoria.resolver(u,{capturarContexto}),session=externa||await mongoose.startSession();let salida;
  try{const ejecutar=async()=>{
@@ -37,6 +39,7 @@ async function reconciliar(u,data,{session:externa,solicitud,capturarContexto}={
   if(solicitud&&solicitud.cuerpo.versionCuenta!==versionCuenta(c))throw falla("La cuenta cambió desde la revisión; vuelve a consultar antes de conciliar");
   require("./verificacionTraspasosCuentaPersonal.service").exigirFechaPosterior(traspasos,d.cuentaId,d.fecha);
   const auditoriaContexto=capturar();
+  await serializarEscrituraFuente(u,session);
   await aplicar(u,d,session);const posterior=await C.findOne({_id:c._id,usuarioId:u}).session(session).lean();if(!posterior)throw falla("Cuenta posterior ausente");
   const e={auditoriaContexto,usuarioId:c.usuarioId,cuentaId:c._id,secuencia:eventos.length+1,solicitudId,solicitudHuella:huella,origen,solicitud:s,datos:canon(d),anterior:foto(c),posterior:foto(posterior),fecha:new Date(),hashAnterior:ultimo?.hashActual||GENESIS};e.hashActual=hash(e);if(Buffer.byteLength(JSON.stringify(canon(e)))>1024*1024)throw falla("Evidencia supera capacidad verificable",422);await E.create([e],{session});
   const filtro={_id:c._id,usuarioId:u};for(const k of ["conciliacionRevision","conciliacionHash"])filtro[k]=Object.hasOwn(c,k)?c[k]:{$exists:false};const cambio=await C.updateOne(filtro,{$set:{conciliacionRevision:e.secuencia,conciliacionHash:e.hashActual}},{session});if(cambio.matchedCount!==1)throw falla("Cuenta cambió durante conciliación");verificar([...eventos,e],{...posterior,conciliacionRevision:e.secuencia,conciliacionHash:e.hashActual});salida={...posterior,conciliacionRevision:e.secuencia,conciliacionHash:e.hashActual,recibo:resumen(e),duplicado:false};

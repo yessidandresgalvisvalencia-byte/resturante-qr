@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r182 — 3 de diciembre de 2026 (Colombia)
+## Corte vigente r183 — 3 de diciembre de 2026 (Colombia)
+
+Padre3779d497/base652126a verificados;389 abierto/no fusionado,407 issue abierto/cuatro comentarios revisados;Actions padre sin runs, workflow V81 activo. [CONCILIACION_CICLO_CONTROL_V81.md](CONCILIACION_CICLO_CONTROL_V81.md) conserva plan/criterios/evidencias/inventario/límites/checkpoint/siguiente paso.
+
+Un bloque: conciliación y retiro/restauración de cuentas toman control compartido antes de efectos, capturan identidad/cuerpo/Date antes de await, conservan replay sin escrituras y auditoría antes del control. Sesión externa de conciliación estricta y bajo responsabilidad del padre; rollback/retry no duplican revisión/eventos/caja.17 nuevas/45 dirigidas OK; módulo1973aprobadas/9omisiones;ci:personal349/4;0fallos/cancelaciones. Helpers FP_CONCILIACION_CONTROL_COMPARTIDO/FP_CICLO_CUENTA_CONTROL_COMPARTIDO preparados; Mongo real pendiente. No habilita reservas ni acredita cobertura global.
+
+Siguiente: apertura de cuenta/saldo inicial al control, después vínculo con cursor de metas e inventario completo de escritores/orden; CI/Mongo autorizados/roles/índices/aliases/compatibilidad. #407/custodia/auditoría independientes, backup/retención/accesos/credenciales/restore aislado/RPO-RTO, históricos/migración/configuración, UI/dispositivos/seguridad/concurrencia/carga e informe final pendientes. Sin merge, Render, main, Empresarial, Blushéa, datos reales o costos; tarea activa.
+
+
+## Antecedente r182 — 3 de diciembre de 2026 (Colombia)
 
 Padre925b1f35/base652126a verificados;389 abierto,407 issue abierto/cuatro comentarios;Actions padre sin runs. [PRESTAMOS_COBROS_CONTROL_V81.md](PRESTAMOS_COBROS_CONTROL_V81.md) conserva criterios/evidencias/inventario/límites/checkpoint/plan.
 

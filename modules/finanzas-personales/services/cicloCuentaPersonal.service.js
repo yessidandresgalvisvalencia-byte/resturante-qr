@@ -1,5 +1,6 @@
 "use strict";
 const mongoose=require("mongoose"),crypto=require("node:crypto"),C=require("../models/cuentaFinanciera.model"),E=require("../models/cicloCuentaPersonal.model"),{indiceExacto}=require("../security/auditoriaIndicesMongoV81.service");
+const {copiarSolicitudCaja}=require("./copiaSolicitudCajaPersonal.service"),{serializarEscrituraFuente}=require("./proteccionOriginalCompensadoPersonal.service");
 const auditoria=require("../security/contextoAuditoriaCuentaPersonal.service");
 const MAX=1000,GENESIS="0".repeat(64),falla=(m,c=409)=>Object.assign(new Error(m),{statusCode:c});
 function canon(v){if(v instanceof Date)return v.toISOString();if(v instanceof mongoose.Types.ObjectId)return String(v);if(v===null||typeof v!=="object")return v;if(Array.isArray(v))return v.map(canon);return Object.fromEntries(Object.keys(v).sort().map(k=>[k,canon(v[k])]));}
@@ -30,12 +31,14 @@ async function exigirCero(u,c,session,rows){
 }
 function resumen(e){return{confirmado:true,solicitudId:e.solicitudId,solicitudHuella:e.solicitudHuella,cuentaId:String(e.cuentaId),hash:e.hashActual,tipo:e.tipo,ruta:ruta(e.cuentaId,e.tipo),metodo:"POST",certificaEstadoActual:false,contextoAuditoria:auditoria.resumen(e.auditoriaContexto)};}
 async function aplicar(u,id,tipo,key,s,opciones={}){
+ const copia=copiarSolicitudCaja(u,{id,tipo,key,s});u=copia.usuarioId;({id,tipo,key,s}=copia.input);
  validar(u,id,tipo,key,s);await exigirIndices();const huella=huellaSolicitud(id,tipo,s),capturar=auditoria.resolver(u,opciones),session=await mongoose.startSession();let salida;
  try{await session.withTransaction(async()=>{
   const c=await C.findOne({_id:id,usuarioId:u}).session(session).lean();if(!c)throw falla("Cuenta no encontrada",404);const eventos=await leerEventos(u,id,session),ultimo=verificar(eventos,c);await require("./conciliacionCuentaPersonal.service").verificarCuentas(u,await C.find({usuarioId:u}).limit(501).maxTimeMS(5000).session(session).lean(),{session});
   const replay=await E.findOne({usuarioId:u,solicitudId:key}).session(session).maxTimeMS(5000).lean();if(replay){if(String(replay.cuentaId)!==String(id)||replay.tipo!==tipo||replay.solicitudHuella!==huella)throw falla("Clave del ciclo usada con otros datos");salida={cuenta:replay.posterior,recibo:resumen(replay),duplicado:true};return;}
   if(eventos.length>=MAX)throw falla("Ciclo de cuenta supera capacidad verificable");if(s.versionCuenta!==versionCuenta(c))throw falla("La cuenta cambió desde la revisión; consulta de nuevo");if(tipo==="RETIRO"&&c.activa!==true||tipo==="RESTAURACION"&&(ultimo?.tipo!=="RETIRO"||s.retiroHash!==ultimo.hashActual))throw falla("El retiro o estado de cuenta cambió; consulta de nuevo");await exigirCero(u,c,session);
   const auditoriaContexto=capturar();
+  await serializarEscrituraFuente(u,session);
   const activa=tipo==="RESTAURACION",filtro={_id:c._id,usuarioId:u,activa:c.activa,saldoMinor:0};for(const k of ["cicloRevision","cicloHash"])filtro[k]=Object.hasOwn(c,k)?c[k]:{$exists:false};const posterior=await C.findOneAndUpdate(filtro,{$set:{activa,...(activa?{requiereReconciliacion:true}:{})}},{session,new:true}).lean();if(!posterior)throw falla("Cuenta cambió durante la operación");
   const e={auditoriaContexto,usuarioId:c.usuarioId,cuentaId:c._id,secuencia:eventos.length+1,solicitudId:key,solicitudHuella:huella,tipo,referencia:tipo==="RESTAURACION"?ultimo.hashActual:null,solicitud:canon(s),anterior:foto(c),posterior:foto(posterior),fecha:new Date(),hashAnterior:ultimo?.hashActual||GENESIS};e.hashActual=hash(e);if(Buffer.byteLength(JSON.stringify(e))>1024*1024)throw falla("Evidencia de ciclo supera capacidad",422);await E.create([e],{session});const cursor=await C.updateOne({_id:c._id,usuarioId:u},{$set:{cicloRevision:e.secuencia,cicloHash:e.hashActual}},{session});if(cursor.matchedCount!==1)throw falla("Cuenta cambió durante operación");verificar([...eventos,e],{...posterior,cicloRevision:e.secuencia,cicloHash:e.hashActual});salida={cuenta:e.posterior,recibo:resumen(e),duplicado:false};
  },{readConcern:{level:"snapshot"},writeConcern:{w:"majority"},readPreference:"primary"});return salida;
