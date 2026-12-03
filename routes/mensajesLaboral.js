@@ -17,6 +17,17 @@ async function tenant(req,res,next) {
   } catch (error) { next(error); }
 }
 router.use(auth);
+async function identidadLaboral(id, restaurantId, empresaId) {
+  if (typeof id !== "string" || !/^[a-fA-F0-9]{24}$/.test(id)) return null;
+  const consultas = [
+    require("../models/usuario").findOne({_id:id, empresaId, restauranteId:restaurantId, estado:"activo"}).select("nombre").lean(),
+    require("../models/personal").findOne({_id:id, restaurantId}).select("nombre").lean(),
+    require("../models/admin").findOne({_id:id, restaurantId}).select("usuario").lean()
+  ];
+  const registros = (await Promise.all(consultas)).filter(Boolean);
+  if (registros.length !== 1) return null;
+  return registros[0].nombre || registros[0].usuario || "Usuario";
+}
 
 // ENVIAR MENSAJE
 router.post("/", tenant, async (req, res) => {
@@ -27,10 +38,15 @@ router.post("/", tenant, async (req, res) => {
         (tipoChat === "privado" && (typeof destinatarioId !== "string" || !destinatarioId.trim()))) {
       return res.status(400).json({ok:false,mensaje:"Mensaje inválido."});
     }
+    const nombre = await identidadLaboral(req.auth.usuarioId, restaurantId, req.auth.empresaId);
+    const destinatarioNombre = tipoChat === "privado" ? await identidadLaboral(destinatarioId, restaurantId, req.auth.empresaId) : "";
+    if (tipoChat === "privado" && !destinatarioNombre)
+      return res.status(400).json({ok:false,mensaje:"Destinatario no disponible en este restaurante."});
     const mensaje = await MensajeLaboral.create({
       restaurantId, tipoChat, mensaje: texto.trim(),
       remitenteId: req.auth.usuarioId,
-      remitenteNombre: req.auth.rol === "EMPLEADO" ? "Empleado" : "Administrador",
+      remitenteNombre: nombre || (req.auth.rol === "EMPLEADO" ? "Empleado" : "Administrador"),
+      destinatarioNombre,
       remitenteRol: req.auth.rol === "EMPLEADO" ? "empleado" : "admin",
       destinatarioId: tipoChat === "privado" ? destinatarioId : ""
     });
