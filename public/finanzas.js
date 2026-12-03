@@ -1671,8 +1671,8 @@ async function analizarGasto() {
   const pedidoRelacionado = document.getElementById("pedidoRelacionado").value.trim();
   const esCostoRecuperable = gastoPertenece === "no";
 
-  if (!nombre || !valor || !categoria || !impacto || !objetivo) {
-    alert("Completa todos los datos del gasto");
+  if (!nombre || !Number.isFinite(valor) || valor <= 0 || !categoria || !impacto || !objetivo) {
+    alert("Completa todos los datos del gasto e introduce un valor positivo y válido.");
     return;
   }
 
