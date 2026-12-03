@@ -16,6 +16,7 @@ async function inicializarCostosGRUK() {
   pintarSelectsCostosGRUK();
   pintarCentrosCostoGRUK();
   pintarCostosGRUK();
+  await sincronizarCostosGRUK();
 }
 
 function leerCostosPersistentesGRUK(clave) {
@@ -46,6 +47,7 @@ function guardarCentrosCostoGRUK() {
     `centrosCosto_GRUK_${restaurantId}`,
     JSON.stringify(centrosCostoGRUK)
   );
+  void sincronizarCostosGRUK();
 }
 
 function cargarCostosGRUK() {
@@ -62,6 +64,7 @@ function guardarCostosLocalGRUK() {
     `costos_GRUK_${restaurantId}`,
     JSON.stringify(costosGRUK)
   );
+  void sincronizarCostosGRUK();
 }
 
 function pintarSelectsCostosGRUK() {
@@ -539,3 +542,42 @@ function obtenerSaludoCostosGRUK() {
   if (hora >= 12 && hora < 18) return "Buenas tardes";
   return "Buenas noches";
 }
+let sincronizandoCostosGRUK = false;
+async function sincronizarCostosGRUK() {
+  if (sincronizandoCostosGRUK || !navigator.onLine || typeof contextoEmpresaGRUK === "undefined" || !contextoEmpresaGRUK?.sedeId || !contextoEmpresaGRUK.restaurantId) return;
+  const ctx = contextoEmpresaGRUK;
+  const restaurante = ctx.restaurantId;
+  sincronizandoCostosGRUK = true;
+  try {
+    for (const [tipo,clave] of [["centros-costos", "centrosCosto_GRUK_"+restaurante],["costos","costos_GRUK_"+restaurante]]) {
+      if (contextoEmpresaGRUK !== ctx) return;
+      const url = "/api/finanzas/planificacion/"+encodeURIComponent(ctx.sedeId)+"/"+tipo;
+      const marca = clave+"_sync_"+ctx.empresaId+"_"+ctx.sedeId;
+      const local = localStorage.getItem(clave);
+      const meta = JSON.parse(localStorage.getItem(marca)||"null");
+      const res = await grukFetch(url,{cache:"no-store"});
+      if (!res.ok) throw new Error("Consulta no disponible");
+      const remoto = await res.json();
+      if (contextoEmpresaGRUK !== ctx || local !== localStorage.getItem(clave)) continue;
+      if (local === null && remoto.datos === null) continue;
+      const servidor = JSON.stringify(remoto.datos || []);
+      if (local === servidor) {
+        localStorage.setItem(marca,JSON.stringify({revision:remoto.revision,base:local})); continue;
+      }
+      if (local === null || (meta && local === meta.base)) {
+        localStorage.setItem(clave,servidor);
+        localStorage.setItem(marca,JSON.stringify({revision:remoto.revision,base:servidor}));
+        cargarCentrosCostoGRUK(); cargarCostosGRUK(); pintarSelectsCostosGRUK(); pintarCentrosCostoGRUK(); pintarCostosGRUK(); continue;
+      }
+      if (!(remoto.revision===0 || (meta && meta.revision===remoto.revision))) {
+        mostrarToast("Conflicto de costos: datos locales conservados.","error"); continue;
+      }
+      const put = await grukFetch(url,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({revision:remoto.revision,datos:JSON.parse(local)})});
+      if (!put.ok) throw new Error("Sincronización no confirmada");
+      const confirmado = await put.json();
+      localStorage.setItem(marca,JSON.stringify({revision:confirmado.revision,base:local}));
+    }
+  } catch(error) { console.warn("Costos pendientes de sincronización",error); }
+  finally { sincronizandoCostosGRUK = false; }
+}
+window.addEventListener("online", sincronizarCostosGRUK);
