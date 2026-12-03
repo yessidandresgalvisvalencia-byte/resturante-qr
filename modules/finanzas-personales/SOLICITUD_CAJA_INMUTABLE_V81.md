@@ -44,3 +44,9 @@ Actions REST del padre exacto, sin filtro de evento: `total_count:0,workflow_run
 4. Resolver #407 con evidencia independiente real de custodio/anclas/auditoría; backups durables independientes completos, retención/accesos/credenciales separados, restore aislado con métricas/RPO-RTO. Comprobar roles Mongo sin UPDATE/DELETE histórico, índices/validadores/migración/configuración, seguridad/concurrencia/carga/compatibilidad e informe final trazable.
 
 La aceptación global sigue pendiente. Tarea activa con trabajo independiente. Sin merge a feature/main, cambios Empresarial/Blushéa, despliegue parcial Render, operaciones destructivas, datos reales o costos nuevos. No se afirman certificaciones, recuperación garantizada ni superioridad absoluta.
+
+## Publicación y checkpoint r170
+
+Código publicado `08e0398942d047c4ac3a10799d6e8fbac8e2a50c`; padre `6d76ca6631cce6657cc8bdc9977df1faf0022d3f`; árbol `20d729209f79f9e4ed5f0e8da4425788cd37f325`, idéntico al índice local probado. Seis archivos personales explícitos, fast-forward con lease sobre integration/fp-hormiga-clasificacion-credito-v81. PR389 permanece abierto, base feature/finanzas-personales `652126a03f19fbec3c529cad1e84bff11cd3699e`, sin merge.
+
+Consulta del 3 de diciembre de2026 a06:51:23UTC /01:51:23Bogotá: Actions REST por SHA de código sin filtro de evento devuelve `total_count:0,workflow_runs:[]`. CI remota pendiente, no verde. Este checkpoint documental descendiente conserva resultados/plan; su SHA se obtiene del HEAD remoto/mensaje de commit, sin autorreferencia circular. Exigir también CI exacta del checkpoint. #407 y evidencia operativa independiente siguen pendientes; sin Render ni datos reales. Siguiente: ensayo real de admisión estable y reserva/aporte/liberación financiera coordinada con todos los escritores de caja; este lote corrige mutabilidad de solicitud, no reserva dinero.
