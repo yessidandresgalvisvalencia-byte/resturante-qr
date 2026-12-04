@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r189 — 3 de diciembre de 2026 (Colombia)
+## Corte vigente r190 — 3 de diciembre de 2026 (Colombia)
+
+Padre69cb7c9/base652126a verificados;389 abierto/no fusionado,407 issue abierto/cuatro comentarios;Actions padre sin runs. [TARJETA_COPIA_RECUPERABLE_V81.md](TARJETA_COPIA_RECUPERABLE_V81.md) conserva plan/criterios/evidencias/límites/checkpoint/siguiente paso.
+
+Un bloque: copia cifrada del diario de tarjetas y recuperación explícita en pestaña vacía, originales/clave/cuerpo conservados, fallos de escritura recuperables y no reapertura al reimportar. Recibos importados bloquean mutaciones/Disponible Hoy hasta GET propio; sin nuevos pagos ni cambios financieros.12 pruebas nuevas;41dirigidas OK; módulo2072aprobadas/9omisiones;ci:personal349/4;0fallos/cancelaciones. Helper Mongo autorizado preparado; ejecución real/dispositivos pendientes. Compensación de tarjetas sigue bloqueada, no se cuenta implementada: documento detalla deuda/cupo efectivo/caja, cadena/capacidad/proyecciones necesarios antes de habilitarla.
+
+Siguiente: ciclo completo tarjeta y sus proyecciones, archivo sin pérdida y cierre/adopción; CI exacta/Mongo autorizado/roles/índices/compatibilidad, #407/custodia/auditoría independientes, backups/retención/accesos/credenciales/restore aislado/RPO-RTO, históricos/migración/UI/dispositivos/seguridad/concurrencia/carga/informe final pendientes. No acredita respaldo independiente. Sin merge, Render, main, Empresarial, Blushéa, datos reales ni costos; tarea activa.
+
+## Antecedente r189 — 3 de diciembre de 2026 (Colombia)
 
 Padreede4ff4/base652126a verificados;389 abierto/no fusionado,407 issue abierto/cuatro comentarios;Actions padre sin runs. [TARJETA_HISTORIAL_SERVIDOR_V81.md](TARJETA_HISTORIAL_SERVIDOR_V81.md) conserva plan/criterios/evidencias/límites/checkpoint/siguiente paso.
 
