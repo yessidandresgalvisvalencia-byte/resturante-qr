@@ -3,6 +3,7 @@ const {consultarPeriodo}=require("./consultaCompensadaPersonal.service");
 const {originalDesdeFuente}=require("./eventoCompensatorioPersonal.service");
 const CAMPOS=["_id","tipo","montoMinor","concepto","categoria","contraparte","fecha","estado","prestamoId"];
 function recuperacion(t){
+ if(t.compensacionTarjeta===true)return{}; // El ciclo de tarjeta no se despacha como caja/cuota.
  const simple=t.estado==="ANULADA"&&["INGRESO","GASTO"].includes(t.tipo)&&t.moneda==="COP"&&
   t.impactoCaja===true&&t.cuentaId&&!t.prestamoId&&!t.recurrente&&(!t.recurrenteOrigenId||t.tipo==="GASTO")&&t.medioPago!=="CREDITO"&&
   /^[a-f0-9]{64}$/.test(t.compensacionHash||"");

@@ -35,11 +35,12 @@ function proyectar({usuarioId,fuentes,eventos,cursor}){
   const historial=porMovimiento.get(id)||[];
   if(!historial.length)return Object.freeze(visible);
   if(f.estado!=="ACTIVA")integridad();
+  for(const e of historial)if(e.tarjeta)require("./contratoCompensacionTarjetaPersonal.service").verificarFuente(e,f);
   const original=originalDesdeFuente(f);
   const estado=vigente(original,historial);
   const {usuarioId:_,movimientoId:__,...campos}=estado.actual;
   return Object.freeze({...visible,...campos,estado:estado.anulado?"ANULADA":"ACTIVA",
-   compensacionHash:historial.at(-1).hashActual});
+   compensacionHash:historial.at(-1).hashActual,...(historial[0].tarjeta?{compensacionTarjeta:true}:{})});
  });
 }
 // Para reconstruir saldos desde anclas se conserva el flujo original y se añaden
@@ -55,11 +56,13 @@ function proyectarCaja(datos){
   if(e.version===3&&e.tipo==="CORRECCION"&&e.deltaCajaMinor==="0"&&fuente.prestamoId&&
    ((e.original.tipo==="COBRO_PRESTAMO"&&e.cambios.tipo==="INGRESO")||
     (e.original.tipo==="INGRESO"&&e.cambios.tipo==="COBRO_PRESTAMO")))continue;
+  if(e.tarjeta?.tipoOperacion==="COMPRA"){if(e.deltaCajaMinor!=="0")integridad();continue;}
+  const tarjetaPago=e.tarjeta?.tipoOperacion==="PAGO"&&[8,9].includes(e.version)&&["ANULACION","RESTAURACION"].includes(e.tipo);
   const deuda=fuente.tipo==="PAGO_DEUDA";
   const restauracionCuota=deuda&&e.version===6&&e.tipo==="RESTAURACION"&&!fuente.prestamoId;
   const credito=deuda&&(e.version===4&&e.tipo==="ANULACION"||e.version===7&&e.tipo==="RESTAURACION")&&e.original.prestamoId===String(fuente.prestamoId);
   if((fuente.impactoCaja!==true&&!(deuda&&fuente.impactoCaja===false))||
-     (deuda&&e.tipo!=="ANULACION"&&!restauracionCuota&&!credito)||fuente.medioPago==="CREDITO"||fuente.recurrente||
+     (deuda&&e.tipo!=="ANULACION"&&!restauracionCuota&&!credito&&!tarjetaPago)||fuente.medioPago==="CREDITO"||fuente.recurrente||
      (fuente.recurrenteOrigenId&&!(e.tipo==="ANULACION"||e.tipo==="RESTAURACION"&&e.version===5&&fuente.tipo==="GASTO"))||(fuente.prestamoId&&!credito))integridad();
   const delta=BigInt(e.deltaCajaMinor);if(delta===0n)continue;
   const monto=Number(delta<0n?-delta:delta);

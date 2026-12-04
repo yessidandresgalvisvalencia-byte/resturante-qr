@@ -8,7 +8,7 @@ function reservaRetorno(anulacion){
  // 16KiB para contexto validado/overhead del esquema vigente, no para dinero.
  const retorno=eventoCompensatorio({original:anulacion.original,tipo:"RESTAURACION",cambios:{},
   idempotencyKey:"r".repeat(128),fechaISO:"2026-01-01T00:00:00.000Z",prevHash:"0".repeat(64),
-  secuencia:MAX_EVENTOS,anulacionHash:anulacion.hashActual});
+  secuencia:MAX_EVENTOS,anulacionHash:anulacion.hashActual,...(anulacion.tarjeta?{tarjeta:anulacion.tarjeta}:{})});
  return bytesEvento(retorno)+16*1024;
 }
 // Solo sobre la cadena completa ya verificada en el snapshot del registrador.

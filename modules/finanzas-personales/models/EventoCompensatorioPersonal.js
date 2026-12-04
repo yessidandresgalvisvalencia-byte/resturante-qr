@@ -22,8 +22,20 @@ const cambios=new Schema({
  concepto:{type:String,minlength:1},
  categoria:{type:String,minlength:1}
 },{_id:false,strict:"throw"});
+const tarjeta=new Schema({
+ version:{type:String,required:true,enum:["FP_COMPENSACION_TARJETA_V1"]},
+ tipoOperacion:{type:String,required:true,enum:["COMPRA","PAGO"]},
+ deudaId:{type:String,required:true,match:/^[a-f0-9]{24}$/},
+ cuentaId:{type:String,default:null,match:/^[a-f0-9]{24}$/},
+ solicitudId:{type:String,required:true,match:/^tarjeta_[A-Za-z0-9_-]{8,80}$/},
+ reciboHash:{type:String,required:true,match:HEX},
+ cupoTotalMinor:{type:Number,required:true,min:1,validate:Number.isSafeInteger},
+ deltaDeudaOriginalMinor:{type:String,required:true,match:moneySigned},
+ deltaCupoOriginalMinor:{type:String,required:true,match:moneySigned}
+},{_id:false,strict:"throw"});
+const esTarjeta=function(){return this.version===8||this.version===9;};
 const schema=new Schema({
- version:{type:Number,required:true,enum:[1,2,3,4,5,6,7]},
+ version:{type:Number,required:true,enum:[1,2,3,4,5,6,7,8,9]},
  usuarioId:{type:String,required:true,match:NONEMPTY},
  movimientoId:{type:String,required:true,match:NONEMPTY},
  tipo:{type:String,required:true,enum:["CORRECCION","ANULACION","RESTAURACION"]},
@@ -36,11 +48,15 @@ const schema=new Schema({
  original:{type:original,required:true},
  cambios:{type:cambios,required:true},
  auditoriaContexto:{type:Schema.Types.Mixed,default:undefined,immutable:true},
- deltaCajaMinor:{type:String,required:true,match:moneySigned}
+ deltaCajaMinor:{type:String,required:true,match:moneySigned},
+ tarjeta:{type:tarjeta,default:undefined,required:esTarjeta},
+ deltaDeudaMinor:{type:String,default:undefined,match:moneySigned,required:esTarjeta},
+ deltaCupoMinor:{type:String,default:undefined,match:moneySigned,required:esTarjeta}
 },{collection:"fin_eventos_compensatorios_personales_v1",strict:"throw",versionKey:false,timestamps:false});
 schema.index({usuarioId:1,idempotencyKey:1},{unique:true,name:"fp_compensacion_idempotencia_usuario_v1"});
 schema.index({usuarioId:1,secuencia:1},{unique:true,name:"fp_compensacion_orden_usuario_v1"});
 schema.index({usuarioId:1,movimientoId:1,secuencia:1},{name:"fp_compensacion_movimiento_v1"});
+schema.pre("validate",function(){if([8,9].includes(this.version)||this.tarjeta!==undefined||this.deltaDeudaMinor!==undefined||this.deltaCupoMinor!==undefined){const {_id,...e}=this.toObject();require("../services/eventoCompensatorioPersonal.service").validarDocumento(e,e.usuarioId);}});
 // Defensa de aplicación, NO sustituto de roles Mongo insert-only ni de garantías de transacción.
 function prohibirMutacion(){throw new Error("LEDGER_PERSONAL_APPEND_ONLY: modificación o borrado prohibido");}
 schema.pre("save",function(){if(!this.isNew)prohibirMutacion();});

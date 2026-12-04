@@ -52,7 +52,7 @@ function crearRegistrador({
  // Una sesión externa pertenece al llamador: este debe propagar errores y confirmar/abortar
  // la unidad completa (evento, saldo, reserva y outbox). El retorno NO confirma esa transacción.
  return async function registrar(solicitud,{session:externa}={}){
-  const {original,tipo,cambios={},idempotencyKey,fechaISO,anulacionHash,auditoriaContexto}=copiarSolicitudCaja(null,solicitud).input;
+  const {original,tipo,cambios={},idempotencyKey,fechaISO,anulacionHash,auditoriaContexto,tarjeta}=copiarSolicitudCaja(null,solicitud).input;
   if(!original||typeof original.usuarioId!=="string"||!ID.test(original.usuarioId)||
     typeof original.movimientoId!=="string"||!ID.test(original.movimientoId)||
     typeof idempotencyKey!=="string"||!ID.test(idempotencyKey))
@@ -89,7 +89,7 @@ function crearRegistrador({
        typeof cursor.hashActual!=="string"||!(/^[a-f0-9]{64}$/).test(cursor.hashActual)||
        cursor.secuencia>=Number.MAX_SAFE_INTEGER)
      throw conflicto("Cursor del ledger inconsistente");
-    const evento=construir({original,tipo,cambios,idempotencyKey,fechaISO,...(auditoriaContexto===undefined?{}:{auditoriaContexto}),...(tipo==="RESTAURACION"?{anulacionHash}:{}),
+    const evento=construir({original,tipo,cambios,idempotencyKey,fechaISO,...(tarjeta===undefined?{}:{tarjeta}),...(auditoriaContexto===undefined?{}:{auditoriaContexto}),...(tipo==="RESTAURACION"?{anulacionHash}:{}),
       prevHash:cursor.hashActual,secuencia:cursor.secuencia+1});
     const capacidadEsperada=exigirCupoRetorno(cadena,evento);
     // El cursor CAS coordina la escritura por usuario. Una carrera aborta toda la transacción.

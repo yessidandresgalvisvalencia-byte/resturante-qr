@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r191 — 3 de diciembre de 2026 (Colombia)
+## Corte vigente r192 — 3 de diciembre de 2026 (Colombia)
+
+Padrea8fa7be/base652126a verificados;389 abierto/no fusionado,407 issue abierto/cuatro comentarios;Actions padre sin runs. [TARJETA_CONTRATO_COMPENSATORIO_V81.md](TARJETA_CONTRATO_COMPENSATORIO_V81.md) conserva plan/criterios/evidencias/límites/checkpoint/siguiente paso.
+
+Un bloque de contrato/proyección: V8/V9 liga recibo/deuda/cuenta y deltas exactos de deuda/cupo efectivo/caja; estado/cadena/registrador/esquema/capacidad de retorno y caja/historial compatibles. Preserva siete vectores de hash V1–V7.15 nuevas/46dirigidas OK; módulo2100aprobadas/9omisiones;ci:personal349/4;0fallos/cancelaciones. Helper Mongo sintético preparado, ejecución real pendiente. No ajusta saldos de tarjeta, no habilita rutas y no cuenta una anulación financiera completa.
+
+Siguiente: coordinador atómico deuda/cupo/caja con intención/recibo/idempotencia/rollback/concurrencia, estado/ciclo vigente y UI; después archivo sin pérdida/cierre/adopción. CI exacta/Mongo autorizado/roles/índices/compatibilidad, #407/custodia/auditoría independientes, backups/retención/accesos/credenciales/restore aislado/RPO-RTO, históricos/migración/UI/dispositivos/seguridad/concurrencia/carga/informe final pendientes. Sin merge, Render, main, Empresarial, Blushéa, datos reales ni costos; tarea activa.
+
+## Antecedente r191 — 3 de diciembre de 2026 (Colombia)
 
 Padre673c1d4/base652126a verificados;389 abierto/no fusionado,407 issue abierto/cuatro comentarios;Actions padre sin runs. [TARJETA_PREVISUALIZACION_ANULACION_V81.md](TARJETA_PREVISUALIZACION_ANULACION_V81.md) conserva plan/criterios/evidencias/límites/checkpoint/siguiente paso.
 
