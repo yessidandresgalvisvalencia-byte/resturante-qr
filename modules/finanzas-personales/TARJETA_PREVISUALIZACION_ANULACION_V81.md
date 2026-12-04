@@ -46,3 +46,9 @@ Siguen pendientes Actions del SHA exacto sin runs (causa no diagnosticada; sin d
 Backups durables completos/retención/acceso/restore aislado/RPO-RTO, roles sin UPDATE/DELETE de historial, índices/validadores/credenciales admin-app separados, históricos/migración, seguridad/concurrencia/carga, dispositivos380/1280/Safari y compatibilidad/informe final siguen pendientes. Cifrado/Map o custodia simulada no son respaldo independiente ni certificación. Sin garantías inventadas.
 
 Aceptación global pendiente; tarea activa con bloques independientes. Sin merge a feature/main, Render parcial, Empresarial/Blushéa, usuarios reales, operaciones destructivas ni costos nuevos. SHA/árbol/evidencia de publicación se registran en checkpoint hijo.
+
+## Publicación r191 — 3 de diciembre de 2026, 22:49 Colombia
+
+Código `57e2f90dbb23a867ebdbee4882cddb02529dd08c`; padre `673c1d470c678d7ca2a9bd9c6330743aac9a417a`; árbol `21141b0d6fcb049343f81a043ca73bd3a3dda2ee`. Nueve archivos del lote coinciden por árbol Git local/remoto. Actualización de integration/fp-hormiga-clasificacion-credito-v81 con expected_sha del padre y force:false, confirmada. Base feature/finanzas-personales permanece `652126a03f19fbec3c529cad1e84bff11cd3699e`.
+
+Actions REST del código exacto sin filtro de evento, consulta2026-12-04 03:49:41 UTC (3 dic22:49:41 Colombia): `{"total_count":0,"workflow_runs":[]}`. No equivale a CI verde ni a causa diagnosticada. Se genera checkpoint hijo exclusivamente documental; verificar su HEAD y CI exacta al retomar. Gates intactos, sin merge ni Render. Cálculo/consulta/interfaz de simulación publicados; anulación financiera todavía no habilitada. Próximo: contrato de evento/enlace al recibo, cupo efectivo, cadena/capacidad/proyecciones y unidad atómica deuda/cupo/caja antes de habilitar el ciclo.
