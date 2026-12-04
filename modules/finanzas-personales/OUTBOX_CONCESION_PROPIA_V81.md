@@ -51,3 +51,9 @@ CI exacta sigue sin ejecuciones, Mongo autorizado según evidencias/MONGO_ARRANQ
 Ejecutar carreras del publicador con Mongo autorizado y validar coordinación de todos los workers/consumidores. Revisar deduplicación/recuperación de consumidores, especialmente interrupción entre marcador y handler, sin considerar un marcador previo como comprobante de efecto completo. Continuar cierre explícito de solicitudes de ciclo no aplicadas con exclusión atómica/recibo, y procedimiento posterior a cuarentena para sesiones/derechos/Outbox. Obtener CI exacta y evidencia real de #407 antes de aceptación/merge/despliegue.
 
 Sin merge a feature, main/Empresarial/Blushéa, despliegue Render ni datos reales. Tarea activa con trabajo independiente pendiente; no se promete ejecución ininterrumpida.
+
+## Publicación verificable
+
+Código `f89f00976121ded8d70663bdbd68bf478201d40a`, árbol `a3e142e563ee5edfcf1f4eb0f57cd39279da7d99`, hijo directo de `03ea09eeabef55bf303c00bbd402d5b59553acd9`. Ocho archivos del lote coinciden con el árbol local completo. Ref actualizada con expected_sha y force:false; #389 permanece abierto/no fusionado sobre rama/base personales verificadas.
+
+A las10:49:14 Colombia del4 de diciembre de2026, Actions REST del SHA publicado sin filtro de evento devuelve `total_count:0`, `workflow_runs:[]`. No hay CI verde exacta; causa no demostrada. Este informe se publica como checkpoint documental hijo del código probado; su SHA se obtiene de HEAD de #389 y su padre identifica el código. Antes de continuar verificar HEAD/árbol/CI y pendientes de nuevo. Sin aceptación final ni despliegue Render.
