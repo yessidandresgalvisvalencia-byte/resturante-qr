@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r205 — 4 de diciembre de 2026 (Colombia)
+## Corte vigente r206 — 4 de diciembre de 2026 (Colombia)
+
+HEAD37248b5/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [ACUSE_CONSUMIDORES_OUTBOX_V81.md](ACUSE_CONSUMIDORES_OUTBOX_V81.md) conserva plan, criterios, resultados, límites y siguiente paso.
+
+Un bloque: Outbox espera acuse versionado de oyentes async antes de PUBLICADO; ausencia/fallo/pendiente/plazo queda ERROR propio para reintento. Realtime devuelve promesa; eventId/usuario/payload conservados.36 dirigidas aprobadas con bus real y persistencia simulada; módulo/ci:personal en informe. Fixture Mongo preparado, no ejecutado físicamente. No implica recepción de navegador ni exactamente una vez; legado no reinterpretado.
+
+Siguiente: ensayos Mongo/tiempos/carga y emisiones directas/observabilidad de pendientes; cierre seguro de solicitudes/recuperación posterior a cuarentena. CI exacta/Mongo autorizado/roles/índices, #407/custodia/auditoría independientes, backup-RPO/RTO, históricos/migración/seguridad/dispositivos/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+
+## Antecedente r205 — 4 de diciembre de 2026 (Colombia)
 
 HEAD3c847d6/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [CONSUMO_MONGO_VERIFICABLE_V81.md](CONSUMO_MONGO_VERIFICABLE_V81.md) conserva plan, criterios, resultados, límites y siguiente paso.
 

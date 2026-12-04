@@ -8,6 +8,7 @@ const schema=new mongoose.Schema({
  aggregateId:{type:mongoose.Schema.Types.ObjectId,required:true},
  payload:{type:mongoose.Schema.Types.Mixed,required:true},
  estado:{type:String,enum:["PENDIENTE","PUBLICANDO","PUBLICADO","ERROR"],default:"PENDIENTE",index:true},
+ acuseVersion:{type:String,enum:["FP_ACUSE_BUS_V1"]},consumidoresConfirmados:{type:Number,min:1,validate:Number.isSafeInteger},
  leaseId:{type:String,maxlength:36},
  intentos:{type:Number,default:0,min:0},publicadoEn:{type:Date,default:null},reclamadoEn:{type:Date,default:null,index:true},ultimoError:{type:String,default:null,maxlength:500}
 },{timestamps:true,collection:"fin_outbox_personal"});

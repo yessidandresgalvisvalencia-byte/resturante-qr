@@ -30,9 +30,10 @@ function registerPersonalRealtime(io){
  });
  for(const name of Object.values(PERSONAL_EVENTS)){
   const forward=event=>{
-   if(cerrado)return;
-   const usuario=String(event?.usuarioId||"");if(!/^[a-f0-9]{24}$/i.test(usuario))return;
-   void procesarUnaVez({consumidor:"SOCKET_REALTIME",event},async e=>{
+   const tarea=(async()=>{
+   if(cerrado)throw Error("REALTIME_CERRADO");
+   const usuario=String(event?.usuarioId||"");if(!/^[a-f0-9]{24}$/i.test(usuario))throw Error("EVENTO_NO_VERIFICABLE");
+   const resultado=await procesarUnaVez({consumidor:"SOCKET_REALTIME",event},async e=>{
     // Revisar cada destinatario, sin broadcast de sala ni permisos cacheados entre eventos.
     const comprobaciones=new Map(),destinos=[...(porUsuario.get(usuario)||[])];
     await Promise.all(destinos.map(async socket=>{
@@ -45,7 +46,12 @@ function registerPersonalRealtime(io){
       socket.emit("finanzas:evento",{eventId:e.eventId,eventName:name,occurredAt:e.occurredAt,payload:e.payload});
      }catch{if(sesiones.get(socket)===s)desconectar(socket);}
     }));
-   }).catch(()=>console.error("[FIN_PERSONAL_REALTIME_EVENT] No se pudo confirmar entrega del aviso personal"));
+   });
+   if(resultado?.procesado!==true&&resultado?.duplicado!==true)throw Error("CONSUMO_PENDIENTE");
+   return resultado;
+   })();
+   void tarea.catch(()=>console.error("[FIN_PERSONAL_REALTIME_EVENT] No se pudo confirmar entrega del aviso personal"));
+   return tarea;
   };
   personalEventBus.on(name,forward);oyentes.push([name,forward]);
  }

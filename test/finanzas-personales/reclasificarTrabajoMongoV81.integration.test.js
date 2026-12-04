@@ -158,7 +158,7 @@ test("MongoDB real: reparar cobros de trabajo conserva fuentes y caja, con reint
   assert.ok(caso.movimientos.every(m=>m.tipo==="INGRESO"));
   const cobros=await fetch(`http://127.0.0.1:${server.address().port}/diagnostico-cobros`);
   assert.equal(cobros.status,200);assert.ok((await cobros.json()).cobros[0].movimientos.every(m=>m.tipo==="INGRESO"));
-  await republicarPendientes(500);
+  await require("./helpers/receptorAcuseEnsayo").conReceptorAcuseEnsayo(()=>republicarPendientes(500));
   assert.equal(await Outbox.countDocuments({usuarioId:{$in:usuarios},estado:{$ne:"PUBLICADO"}}),0);
  }finally{
   Outbox.create=outboxCreate;

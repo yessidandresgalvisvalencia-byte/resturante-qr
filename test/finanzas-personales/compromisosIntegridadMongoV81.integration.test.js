@@ -170,7 +170,7 @@ test("MongoDB real: pagos y reversiones de cuotas conservan saldos, aislamiento 
   const nombres=[PERSONAL_EVENTS.COMPROMISO_CUOTAS_CREADO,PERSONAL_EVENTS.COMPROMISO_CUOTA_PAGADA,PERSONAL_EVENTS.COMPROMISO_CUOTA_REVERTIDA];
   const escuchar=e=>recibidos.push(e);
   nombres.forEach(n=>personalEventBus.on(n,escuchar));
-  try{await republicarPendientes(500);}finally{nombres.forEach(n=>personalEventBus.off(n,escuchar));}
+  try{await require("./helpers/receptorAcuseEnsayo").conReceptorAcuseEnsayo(()=>republicarPendientes(500));}finally{nombres.forEach(n=>personalEventBus.off(n,escuchar));}
   for(const nombre of nombres){
    assert.ok(recibidos.some(e=>e.eventName===nombre&&e.usuarioId===String(f.usuarioId)));
   }

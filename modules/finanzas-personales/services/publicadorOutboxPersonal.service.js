@@ -13,8 +13,9 @@ async function publicar(referencia){
   if(reclamado.leaseId!==leaseId||reclamado.estado!=="PUBLICANDO")throw falla();
   // Una respuesta de claim demasiado tardía no autoriza emitir con lease vencido.
   if(Date.now()>=ahora+LEASE_MS)return false;
-  personalEventBus.emitFinancial(reclamado.eventName,{eventId:reclamado.eventId,usuarioId:reclamado.usuarioId.toString(),aggregateId:reclamado.aggregateId.toString(),payload:reclamado.payload});
-  const r=await O.updateOne({_id:reclamado._id,estado:"PUBLICANDO",leaseId},{$set:{estado:"PUBLICADO",publicadoEn:new Date(),reclamadoEn:null,leaseId:null,ultimoError:null}},{maxTimeMS:5000});
+  const acuse=await personalEventBus.emitFinancialConAcuse(reclamado.eventName,{eventId:reclamado.eventId,usuarioId:reclamado.usuarioId.toString(),aggregateId:reclamado.aggregateId.toString(),payload:reclamado.payload});
+  if(acuse?.version!=="FP_ACUSE_BUS_V1"||acuse.eventId!==reclamado.eventId||acuse.usuarioId!==reclamado.usuarioId.toString()||!Number.isSafeInteger(acuse.consumidoresConfirmados)||acuse.consumidoresConfirmados<1)throw falla();
+  const r=await O.updateOne({_id:reclamado._id,estado:"PUBLICANDO",leaseId},{$set:{estado:"PUBLICADO",acuseVersion:acuse.version,consumidoresConfirmados:acuse.consumidoresConfirmados,publicadoEn:new Date(),reclamadoEn:null,leaseId:null,ultimoError:null}},{maxTimeMS:5000});
   return r?.modifiedCount===1;
  }catch{
   if(reclamado&&leaseId)try{await O.updateOne({_id:reclamado._id,estado:"PUBLICANDO",leaseId},{$set:{estado:"ERROR",reclamadoEn:null,leaseId:null,ultimoError:"PUBLICACION_NO_CONFIRMADA"}},{maxTimeMS:5000});}catch{}

@@ -5,9 +5,9 @@ async function probarPublicadorOutboxAutorizado(usuarioExistente){
  const u=new mongoose.Types.ObjectId(),ids=[u,usuarioExistente],modelos=["TransaccionPersonal","cuentaFinanciera.model","EventoCompensatorioPersonal","CursorCompensacionPersonal"].map(n=>require("../../../modules/finanzas-personales/models/"+n));
  const foto=async()=>Promise.all(modelos.map(M=>M.find({$or:[{usuarioId:{$in:ids}},{usuarioId:{$in:ids.map(String)}},{_id:{$in:ids.map(String)}}]}).sort({_id:1}).lean()));
  const antes=await foto(),[doc]=await O.create([{usuarioId:u,eventId:"OUTBOX_LEASE_ENSAYO_"+crypto.randomUUID(),eventName:"GASTO_REGISTRADO",aggregateId:new mongoose.Types.ObjectId(),payload:{sintetico:true,sinEfectoFinanciero:true}}]);
- const emitir=personalEventBus.emitFinancial,actualizar=O.updateOne,emisiones=[],tokens=[];let retomado=false;
+ const emitir=personalEventBus.emitFinancialConAcuse,actualizar=O.updateOne,emisiones=[],tokens=[];let retomado=false;
  try{
-  personalEventBus.emitFinancial=(nombre,e)=>{emisiones.push({nombre,eventId:e.eventId,usuarioId:e.usuarioId,payload:e.payload});};
+  personalEventBus.emitFinancialConAcuse=async(nombre,e)=>{emisiones.push({nombre,eventId:e.eventId,usuarioId:e.usuarioId,payload:e.payload});return{version:"FP_ACUSE_BUS_V1",eventId:e.eventId,usuarioId:e.usuarioId,consumidoresConfirmados:1};};
   O.updateOne=async function(f,c,o){
    if(String(f._id)===String(doc._id)&&c.$set.estado==="PUBLICADO"){
     tokens.push(f.leaseId);
@@ -17,7 +17,11 @@ async function probarPublicadorOutboxAutorizado(usuarioExistente){
   };
   assert.equal(await P.publicar({_id:doc._id}),false);const final=await O.findById(doc._id).lean();assert.equal(final.estado,"PUBLICADO");assert.equal(final.intentos,2);assert.equal(final.leaseId,null);assert.equal(new Set(tokens).size,2);assert.equal(emisiones.length,2);assert.equal(new Set(emisiones.map(e=>e.eventId)).size,1);assert.ok(emisiones.every(e=>e.usuarioId===String(u)));assert.deepEqual(final.payload,doc.payload);assert.deepEqual(await foto(),antes);
   console.log("FP_OUTBOX_LEASE_PROPIO_V1: acuse vencido no modifica concesión nueva; mismo eventId/payload, fuentes/caja intactas");
- }finally{personalEventBus.emitFinancial=emitir;O.updateOne=actualizar;}
+ }finally{personalEventBus.emitFinancialConAcuse=emitir;O.updateOne=actualizar;}
+ const [aviso]=await O.create([{usuarioId:u,eventId:"OUTBOX_ACUSE_ENSAYO_"+crypto.randomUUID(),eventName:"GASTO_REGISTRADO",aggregateId:new mongoose.Types.ObjectId(),payload:{sintetico:true,sinEfectoFinanciero:true}}]);
+ let fallar=true,llamadas=0;const receptor=async e=>{if(e.eventId!==aviso.eventId)return;llamadas++;if(fallar)throw Error("DETALLE_PRIVADO");};personalEventBus.on("GASTO_REGISTRADO",receptor);
+ try{await assert.rejects(P.publicar({_id:aviso._id}),e=>e.code==="OUTBOX_PERSONAL_NO_CONFIRMADO");assert.equal((await O.findById(aviso._id).lean()).estado,"ERROR");fallar=false;assert.equal(await P.publicar({_id:aviso._id}),true);const confirmado=await O.findById(aviso._id).lean();assert.equal(confirmado.estado,"PUBLICADO");assert.equal(confirmado.acuseVersion,"FP_ACUSE_BUS_V1");assert.ok(confirmado.consumidoresConfirmados>=1);assert.equal(llamadas,2);assert.deepEqual(confirmado.payload,aviso.payload);}finally{personalEventBus.off("GASTO_REGISTRADO",receptor);}
+ console.log("FP_ACUSE_BUS_OUTBOX_V1: rechazo async conserva ERROR y reintento confirma versión/evento sin cambiar fuente financiera");
  await require("./consumidorRecuperableAutorizado").probarConsumidorRecuperableAutorizado();
  assert.deepEqual(await foto(),antes);
 }

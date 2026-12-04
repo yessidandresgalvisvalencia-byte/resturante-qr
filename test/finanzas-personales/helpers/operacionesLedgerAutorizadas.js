@@ -83,7 +83,7 @@ async function probarCajaAutorizada(){
  assert.deepEqual(await Tx.find({usuarioId}).sort({_id:1}).lean(),fuentes);
  assert.equal(await Evento.countDocuments({usuarioId:String(usuarioId)}),2);
  assert.equal(await Outbox.countDocuments({usuarioId}),4);
- await republicarPendientes();
+ await require("./receptorAcuseEnsayo").conReceptorAcuseEnsayo(()=>republicarPendientes());
  assert.equal(await Outbox.countDocuments({usuarioId,estado:"PUBLICADO"}),4);
  // Pasar por el driver evita hooks: es MongoDB quien rechaza estas escrituras.
  await assert.rejects(Tx.collection.updateOne({_id:gasto._id},{$set:{montoMinor:1}}),e=>e.code===13);

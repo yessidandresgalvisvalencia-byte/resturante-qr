@@ -110,7 +110,7 @@ test("MongoDB real: reversión de créditos conserva capital, pago real, fuentes
   const primeraHttp=await request();assert.equal(primeraHttp.status,200);const reciboHttp=await primeraHttp.json();assert.equal(reciboHttp.resultado.compensacion.auditoriaContexto,undefined);assert.match(reciboHttp.resultado.compensacion.auditoriaCompromiso,/^[a-f0-9]{64}$/);assert.equal((await (await request()).json()).resultado.duplicado,true);
   const vista=await fetch(url);assert.equal(vista.status,200);const body=await vista.json();
   assert.equal(body.cuotasPagadas.length,0);assert.equal(body.proximaCuota,1);assert.equal(body.saldoPendienteMinor,1000);
-  await republicarPendientes(500);assert.equal(await Outbox.countDocuments({usuarioId:{$in:usuarios},estado:{$ne:"PUBLICADO"}}),0);
+  await require("./helpers/receptorAcuseEnsayo").conReceptorAcuseEnsayo(()=>republicarPendientes(500));assert.equal(await Outbox.countDocuments({usuarioId:{$in:usuarios},estado:{$ne:"PUBLICADO"}}),0);
  }finally{
   Outbox.create=crearOutbox;if(server)await new Promise(resolve=>server.close(resolve));
   for(const Modelo of [Prestamo,Tx,Cuenta,Outbox])await Modelo.collection.deleteMany({usuarioId:{$in:usuarios}});
