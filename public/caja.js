@@ -1,9 +1,29 @@
 const paramsCaja = new URLSearchParams(window.location.search);
 
-const restaurantIdCaja =
-paramsCaja.get("restaurantId") ||
-localStorage.getItem("adminRestaurantId") ||
-"rest1";
+let restaurantIdCaja = null;
+let contextoCaja = null;
+let claveCaja = null;
+let tokenCaja = null;
+function escaparCaja(valor) { return String(valor ?? "").replace(/[&<>"\']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","\'":"&#39;"}[c])); }
+async function iniciarCajaGRUK() {
+  try {
+    const contexto = await cargarContextoEmpresaGRUK();
+    if (paramsCaja.has("restaurantId") && paramsCaja.get("restaurantId") !== contexto.restaurantId) throw new Error("Contexto incorrecto");
+    tokenCaja = localStorage.getItem("grukAuthToken");
+    contextoCaja = contexto;
+    restaurantIdCaja = contexto.restaurantId;
+    claveCaja = restaurantIdCaja ? "pagos_caja_" + restaurantIdCaja : "pagos_caja_empresa_" + contexto.empresaId + "_sede_" + contexto.sedeId;
+    if (!restaurantIdCaja) document.querySelector('#tipoVentaCaja option[value="qr"]').disabled = true;
+    cargarHistorialCaja();
+  } catch (error) {
+    document.getElementById("resultadoCaja").textContent = "Caja requiere una sesión empresarial autorizada.";
+  }
+}
+function cajaAutorizada() {
+  if (claveCaja && contextoCaja && tokenCaja && tokenCaja === localStorage.getItem("grukAuthToken")) return true;
+  alert("Caja requiere una sesión empresarial autorizada.");
+  return false;
+}
 
 let ultimoPagoCaja = null;
 
@@ -12,16 +32,18 @@ return "$" + Math.round(Number(valor || 0)).toLocaleString("es-CO");
 }
 
 function calcularCaja() {
+if (!cajaAutorizada()) return;
 const total = Number(document.getElementById("totalCaja").value || 0);
 const recibido = Number(document.getElementById("dineroRecibidoCaja").value || 0);
 const metodo = document.getElementById("metodoPagoCaja").value;
 
+if (!Number.isFinite(total) || total <= 0) { alert("Ingresa un total válido"); return; }
 let cambio = 0;
 
 if (metodo === "Efectivo") {
 cambio = recibido - total;
 
-if (recibido < total) {
+if (!Number.isFinite(recibido) || recibido < total) {
 alert("El dinero recibido es menor al total a pagar");
 return;
 }
@@ -49,6 +71,7 @@ metodo === "Efectivo"
 }
 
 function guardarPagoCaja() {
+  if (!cajaAutorizada()) return;
   const cliente = document.getElementById("clienteCaja").value.trim();
   const descripcion = document.getElementById("descripcionCaja").value.trim();
   const total = Number(document.getElementById("totalCaja").value || 0);
@@ -62,7 +85,7 @@ function guardarPagoCaja() {
 const correoCliente =
   document.getElementById("correoClienteCaja")?.value.trim() || "";
 
-  if (!cliente || !descripcion || !total) {
+  if (!cliente || !descripcion || !Number.isFinite(total) || total <= 0 || (!restaurantIdCaja && tipoVenta !== "manual")) {
     alert("Completa cliente/mesa, descripción y total");
     return;
   }
@@ -70,7 +93,7 @@ const correoCliente =
   let cambio = 0;
 
   if (metodo === "Efectivo") {
-    if (recibido < total) {
+    if (!Number.isFinite(recibido) || recibido < total) {
       alert("El dinero recibido es menor al total");
       return;
     }
@@ -81,6 +104,8 @@ const correoCliente =
     id: Date.now(),
     numeroInternoGruk: Date.now(),
     restaurantId: restaurantIdCaja,
+    empresaId: contextoCaja.empresaId,
+    sedeId: contextoCaja.sedeId,
 
     tipoVenta,
 
@@ -109,25 +134,25 @@ descripcion,
   };
 
   const pagos =
-    JSON.parse(localStorage.getItem(`pagos_caja_${restaurantIdCaja}`)) || [];
+    JSON.parse(localStorage.getItem(claveCaja)) || [];
 
   pagos.push(pago);
 
   localStorage.setItem(
-    `pagos_caja_${restaurantIdCaja}`,
+    claveCaja,
     JSON.stringify(pagos)
   );
 
   ultimoPagoCaja = pago;
-  facturarPagoCaja(pago);
+  if (restaurantIdCaja) facturarPagoCaja(pago);
 
-  alert("Pago guardado correctamente");
+  alert("Pago guardado en este dispositivo. No implica registro contable centralizado.");
 
   cargarHistorialCaja();
 }
 async function facturarPagoCaja(pago) {
   try {
-    const res = await fetch("/api/facturacion/caja", {
+    const res = await grukFetch("/api/facturacion/caja", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -145,14 +170,14 @@ async function facturarPagoCaja(pago) {
       pago.facturaElectronica.numeroDIAN = data.factura.reference_code || null;
 
       const pagos =
-        JSON.parse(localStorage.getItem(`pagos_caja_${restaurantIdCaja}`)) || [];
+        JSON.parse(localStorage.getItem(claveCaja)) || [];
 
       const pagosActualizados = pagos.map((p) =>
         p.id === pago.id ? pago : p
       );
 
       localStorage.setItem(
-        `pagos_caja_${restaurantIdCaja}`,
+        claveCaja,
         JSON.stringify(pagosActualizados)
       );
 
@@ -164,7 +189,7 @@ async function facturarPagoCaja(pago) {
 }
 function cargarHistorialCaja() {
 const pagos =
-JSON.parse(localStorage.getItem(`pagos_caja_${restaurantIdCaja}`)) || [];
+JSON.parse(localStorage.getItem(claveCaja)) || [];
 
 const contenedor =
 document.getElementById("historialCaja");
@@ -177,9 +202,9 @@ pagos
 .forEach(pago => {
 contenedor.innerHTML += `
 <div class="card">
-<h3>${pago.cliente}</h3>
+<h3>${escaparCaja(pago.cliente)}</h3>
 <p><strong>Total:</strong> ${formatoCOPCaja(pago.total)}</p>
-<p><strong>Método:</strong> ${pago.metodo}</p>
+<p><strong>Método:</strong> ${escaparCaja(pago.metodo)}</p>
 <p>
 <strong>Origen:</strong>
 ${
@@ -191,16 +216,17 @@ pago.tipoVenta === "manual"
 <p><strong>Recibido:</strong> ${formatoCOPCaja(pago.recibido)}</p>
 <p><strong>Cambio:</strong> ${formatoCOPCaja(pago.cambio)}</p>
 <p><strong>Fecha:</strong> ${new Date(pago.fecha).toLocaleString("es-CO")}</p>
-<p><strong>Pedido:</strong><br>${pago.descripcion}</p>
+<p><strong>Pedido:</strong><br>${escaparCaja(pago.descripcion)}</p>
 </div>
 `;
 });
 }
 
 function imprimirFacturaCaja() {
+  if (!cajaAutorizada()) return;
   if (!ultimoPagoCaja) {
     const pagos =
-      JSON.parse(localStorage.getItem(`pagos_caja_${restaurantIdCaja}`)) || [];
+      JSON.parse(localStorage.getItem(claveCaja)) || [];
 
     ultimoPagoCaja = pagos[pagos.length - 1];
   }
@@ -272,8 +298,8 @@ margin:10px 0;
 
 <hr>
 
-<p><strong>Restaurante ID:</strong> ${pago.restaurantId}</p>
-<p><strong>Cliente / Mesa:</strong> ${pago.cliente}</p>
+<p><strong>Empresa / Restaurante ID:</strong> ${escaparCaja(pago.restaurantId || pago.empresaId)}</p>
+<p><strong>Cliente / Mesa:</strong> ${escaparCaja(pago.cliente)}</p>
 <p><strong>Fecha:</strong> ${new Date(pago.fecha).toLocaleString("es-CO")}</p>
 <p><strong>N° interno GRUK:</strong> ${pago.numeroInternoGruk || pago.id}</p>
 
@@ -286,12 +312,12 @@ margin:10px 0;
 <hr>
 
 <p><strong>Pedido:</strong></p>
-<p>${pago.descripcion}</p>
+<p>${escaparCaja(pago.descripcion)}</p>
 
 <hr>
 
 <p class="total">Total: ${formatoCOPCaja(pago.total)}</p>
-<p><strong>Método:</strong> ${pago.metodo}</p>
+<p><strong>Método:</strong> ${escaparCaja(pago.metodo)}</p>
 <p>
 <strong>Origen:</strong>
 ${
@@ -325,4 +351,4 @@ window.print();
   ventana.document.close();
 }
 
-cargarHistorialCaja();
+iniciarCajaGRUK();
