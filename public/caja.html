@@ -14,9 +14,10 @@
 
 <div class="card">
 <h3>Registrar pago</h3>
+<p>Los pagos se guardan en este dispositivo. No constituyen un registro contable centralizado.</p>
 
-<label>Nombre del cliente / mesa</label>
-<input id="clienteCaja" type="text" placeholder="Ej: Mesa 4">
+<label>Nombre del cliente / mesa (si aplica)</label>
+<input id="clienteCaja" type="text" placeholder="Ej: Cliente o mesa 4">
 
 <label>Documento cliente</label>
 <input type="text" id="documentoClienteCaja">
@@ -24,8 +25,8 @@
 <label>Correo cliente</label>
 <input type="email" id="correoClienteCaja">
 
-<label>Descripción del pedido</label>
-<textarea id="descripcionCaja" placeholder="Ej: 2 carnes asadas, 3 empanadas"></textarea>
+<label>Descripción de la venta o servicio</label>
+<textarea id="descripcionCaja" placeholder="Ej: Productos o servicios vendidos"></textarea>
 <label>Origen de la venta</label>
 
 <select id="tipoVentaCaja">
@@ -70,6 +71,7 @@ Seleccione "Venta manual" cuando el pedido no fue registrado mediante GRUK en ti
 
 </div>
 
-<script src="caja.js"></script>
+<script src="/js/gruk-api.js"></script>
+<script src="caja.js?v=enterprise-1"></script>
 </body>
 </html>
