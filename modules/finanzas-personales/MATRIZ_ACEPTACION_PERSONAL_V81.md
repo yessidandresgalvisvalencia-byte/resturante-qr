@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r194 — 4 de diciembre de 2026 (Colombia)
+## Corte vigente r195 — 4 de diciembre de 2026 (Colombia)
+
+HEAD96df202/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [TARJETA_DIARIO_INTENCION_CICLO_V81.md](TARJETA_DIARIO_INTENCION_CICLO_V81.md) conserva plan, criterios, pruebas, límites y siguiente paso.
+
+Un bloque de diario local: revisión GET del ciclo, intención explícita con clave/cuerpo/originales conservados, recarga y recibo GET vinculante e idempotente. Diario pendiente/no verificable bloquea asesoría. Sin POST financiero ni aplicación pública; no se cuenta anulación/restauración completa.72 dirigidas aprobadas; módulo2146/9omisiones;ci:personal349/4;0 fallos.16 nuevas; helper Mongo preparado, ejecución real/dispositivos pendientes.
+
+Siguiente: copia portable/archivo y cierre de solicitudes no aplicadas/obsoletas sin pérdida; admisión pública segura, consumidores Outbox y validación integral. CI exacta/Mongo autorizado/roles/índices, #407/custodia/auditoría independientes, backups/restauración aislada/RPO-RTO, históricos/migración/seguridad/dispositivos/carga/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+
+## Antecedente r194 — 4 de diciembre de 2026 (Colombia)
 
 HEAD cf75ea5/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios sin cierre. [TARJETA_HISTORIAL_CICLOS_V81.md](TARJETA_HISTORIAL_CICLOS_V81.md) conserva plan, criterios, pruebas, límites y siguiente paso.
 
