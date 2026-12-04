@@ -38,8 +38,9 @@
   <label>Fecha de compra</label>
   <input id="inventarioCompra" type="date">
 
-  <label>Fecha de vencimiento</label>
-  <input id="inventarioVencimiento" type="date">
+  <label for="inventarioVencimiento">Fecha de vencimiento (opcional)</label>
+  <input id="inventarioVencimiento" type="date" aria-describedby="inventarioVencimientoAyuda">
+  <small id="inventarioVencimientoAyuda">Si el producto no tiene fecha de vencimiento, deja este campo vacío. Aplica a alimentos y otros productos sujetos a caducidad.</small>
 
   <button onclick="guardarInventario()">Guardar inventario</button>
 
