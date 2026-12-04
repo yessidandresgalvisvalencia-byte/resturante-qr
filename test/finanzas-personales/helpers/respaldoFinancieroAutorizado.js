@@ -14,8 +14,13 @@ async function probarRespaldoFinancieroAutorizado({db,uri,password}){
   const payload=descifrar(respaldo.archivo,clave);
   assert.equal(payload.version,37);const nombreRecibosTarjeta=require("../../../modules/finanzas-personales/models/reciboOperacionTarjetaPersonal.model").collection.collectionName,tarjetasPayload=payload.colecciones.find(c=>c.nombre===nombreRecibosTarjeta);assert.ok(tarjetasPayload&&tarjetasPayload.documentos.length>0,"el fixture previo debe crear recibos originales de tarjeta");for(const raw of tarjetasPayload.documentos)require("../../../modules/finanzas-personales/services/operacionTarjetaRecuperablePersonal.service").verificar(BSON.deserialize(Buffer.from(raw,"base64")));
   assert.equal(payload.colecciones.length,COLECCIONES.length);assert.equal(respaldo.resumen.documentos,antes.reduce((n,[,c])=>n+c,0));
-  const dir=await fs.mkdtemp(path.join(os.tmpdir(),"gruk-backup-ensayo-")),archivo=path.join(dir,"respaldo.aesgcm.json");
-  await fs.writeFile(archivo,respaldo.archivo,{mode:0o600,flag:"wx"});
+  const dir=await fs.mkdtemp(path.join(os.tmpdir(),"gruk-backup-ensayo-"));
+  const archivoServicio=require("../../../modules/finanzas-personales/services/archivoRespaldoPersonal.service");
+  const reciboArchivo=await archivoServicio.archivarRespaldo({directorio:dir,archivo:respaldo.archivo,clave}),archivo=path.join(dir,reciboArchivo.sha256+".gruk-backup");
+  assert.equal(reciboArchivo.sincronizadoLocal,true);assert.equal(reciboArchivo.certificaCustodiaIndependiente,false);
+  assert.equal((await archivoServicio.archivarRespaldo({directorio:dir,archivo:respaldo.archivo,clave})).repetido,true);
+  assert.equal((await archivoServicio.verificarArchivo({directorio:dir,sha256:reciboArchivo.sha256,clave})).verificado,true);
+  console.log("FP_ARCHIVO_RESPALDO_V1: creación exclusiva, lectura autenticada, sincronización local y reintento sin sobrescribir; no acredita retención externa");
   assert.equal((await fs.stat(archivo)).mode&0o777,0o600);
   await assert.rejects(fs.writeFile(archivo,Buffer.from("no sobrescribir"),{flag:"wx"}),e=>e.code==="EEXIST");
   assert.deepEqual(await fs.readFile(archivo),respaldo.archivo);

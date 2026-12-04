@@ -1,0 +1,49 @@
+"use strict";
+const fs=require("node:fs/promises"),{constants:C}=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
+const B=require("./respaldoFinancieroPersonal.service");
+const MAX=32*1024*1024,hash=b=>crypto.createHash("sha256").update(b).digest("hex");
+const falla=()=>Object.assign(Error("Archivo de respaldo no verificado; conservar originales y revisar el destino"),{code:"ARCHIVO_RESPALDO_NO_VERIFICADO"});
+function privado(s,tipo){return s[tipo]()&&s.uid===process.getuid()&&(s.mode&0o7777)===(tipo==="isFile"?0o600:0o700)&&(tipo!=="isFile"||s.nlink===1);}
+function autenticar(archivo,clave){
+ const e=JSON.parse(archivo.toString());
+ if(!e||Object.keys(e).sort().join(",")!=="algoritmo,cifrado,etiqueta,iv,version"||!Buffer.from(JSON.stringify(e)).equals(archivo)||["iv","cifrado","etiqueta"].some(k=>typeof e[k]!=="string"||!e[k]||Buffer.from(e[k],"base64").toString("base64")!==e[k]))throw falla();
+ return B.descifrar(archivo,clave);
+}
+async function carpeta(directorio){
+ if(typeof process.getuid!=="function"||!Number.isInteger(C.O_NOFOLLOW)||!Number.isInteger(C.O_DIRECTORY)||typeof directorio!=="string"||!path.isAbsolute(directorio)||path.resolve(directorio)!==directorio||await fs.realpath(directorio)!==directorio)throw falla();
+ const st=await fs.lstat(directorio);if(!privado(st,"isDirectory"))throw falla();
+ const fd=await fs.open(directorio,C.O_RDONLY|C.O_DIRECTORY|C.O_NOFOLLOW);
+ try{const actual=await fd.stat();if(!privado(actual,"isDirectory")||actual.ino!==st.ino||actual.dev!==st.dev)throw falla();return fd;}catch(e){await fd.close();throw e;}
+}
+async function leer(directorio,id,clave){
+ const fd=await fs.open(path.join(directorio,id+".gruk-backup"),C.O_RDONLY|C.O_NOFOLLOW);
+ try{
+  const st=await fd.stat();if(!privado(st,"isFile")||st.size<1||st.size>MAX)throw falla();
+  const archivo=await fd.readFile();if(archivo.length!==st.size||hash(archivo)!==id)throw falla();
+  const p=autenticar(archivo,clave);return{archivo,p};
+ }finally{await fd.close();}
+}
+const recibo=(id,archivo,p,repetido)=>({version:1,sha256:id,bytes:archivo.length,versionRespaldo:p.version,colecciones:p.colecciones.length,documentos:p.colecciones.reduce((n,c)=>n+c.documentos.length,0),retenerHasta:p.retenerHasta,repetido,verificado:true,sincronizadoLocal:true,certificaCustodiaIndependiente:false,certificaRetencionInmutable:false,certificaRpoProduccion:false});
+async function archivarRespaldo({directorio,archivo,clave}={}){
+ let dir,fd;try{
+  // Copia defensiva: un llamador no puede cambiar el búfer mientras se escribe.
+  if(!Buffer.isBuffer(archivo)||!archivo.length||archivo.length>MAX)throw falla();
+  archivo=Buffer.from(archivo);const p=autenticar(archivo,clave),id=hash(archivo);dir=await carpeta(directorio);
+  let repetido=false;
+  try{fd=await fs.open(path.join(directorio,id+".gruk-backup"),C.O_WRONLY|C.O_CREAT|C.O_EXCL|C.O_NOFOLLOW,0o600);}
+  catch(e){if(e.code!=="EEXIST")throw e;repetido=true;}
+  if(!repetido){await fd.writeFile(archivo);await fd.sync();await fd.close();fd=null;}
+  const verificado=await leer(directorio,id,clave);
+  if(!verificado.archivo.equals(archivo))throw falla();
+  // También sincroniza un reintento tras respuesta perdida o fallo previo de fsync.
+  const existente=await fs.open(path.join(directorio,id+".gruk-backup"),C.O_RDONLY|C.O_NOFOLLOW);
+  try{await existente.sync();}finally{await existente.close();}
+  const actual=await fs.lstat(directorio),abierta=await dir.stat();if(actual.ino!==abierta.ino||actual.dev!==abierta.dev||!privado(actual,"isDirectory"))throw falla();
+  await dir.sync();return recibo(id,archivo,p,repetido);
+ }catch{throw falla();}finally{if(fd)await fd.close().catch(()=>{});if(dir)await dir.close().catch(()=>{});}
+}
+async function verificarArchivo({directorio,sha256,clave}={}){
+ let dir;try{if(typeof sha256!=="string"||!/^[a-f0-9]{64}$/.test(sha256))throw falla();dir=await carpeta(directorio);const r=await leer(directorio,sha256,clave);return{version:1,sha256,bytes:r.archivo.length,versionRespaldo:r.p.version,colecciones:r.p.colecciones.length,retenerHasta:r.p.retenerHasta,verificado:true,certificaRetencionInmutable:false,certificaCustodiaIndependiente:false};}catch{throw falla();}finally{if(dir)await dir.close().catch(()=>{});}
+}
+async function capturarYArchivar({directorio,...opciones}={}){const r=await B.crearRespaldo(opciones);return{...await archivarRespaldo({directorio,archivo:r.archivo,clave:opciones.clave}),capturaMs:r.resumen.capturaMs};}
+module.exports={archivarRespaldo,verificarArchivo,capturarYArchivar};

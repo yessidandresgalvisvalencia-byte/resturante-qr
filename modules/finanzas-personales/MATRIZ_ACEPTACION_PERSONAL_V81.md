@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r199 — 4 de diciembre de 2026 (Colombia)
+## Corte vigente r200 — 4 de diciembre de 2026 (Colombia)
+
+HEAD fe4ca70/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [ARCHIVO_RESPALDO_VERIFICADO_V81.md](ARCHIVO_RESPALDO_VERIFICADO_V81.md) conserva plan, criterios, pruebas, límites y siguiente paso.
+
+Un bloque de protección: archivo cifrado exclusivo0600 en carpeta privada0700, hash/lectura autenticada y fsync antes de recibo; reintento de mismos bytes sin sobrescribir, fallos conservan objetos, sin limpieza. Integra captura y restauración;55 dirigidas aprobadas. Módulo/ci:personal en informe. Fixture Mongo preparado; ejecución física y durabilidad/custodia/retención independientes pendientes. No se guardan llaves ni datos reales.
+
+Siguiente: almacenamiento independiente autorizado y RPO/RTO, procedimiento posterior a cuarentena/cierre seguro de solicitudes. CI exacta/Mongo autorizado/roles/índices, #407/custodia/auditoría independientes, históricos/migración/seguridad/concurrencia/dispositivos/carga/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+
+## Antecedente r199 — 4 de diciembre de 2026 (Colombia)
 
 HEAD b38c12b/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [ARRANQUE_CUARENTENA_RECUPERACION_V81.md](ARRANQUE_CUARENTENA_RECUPERACION_V81.md) conserva plan, criterios, pruebas, límites y siguiente paso.
 
