@@ -47,3 +47,9 @@ Persisten bloqueos: CI exacta sin ejecuciones; Mongo autorizado (evidencias/MONG
 Completar UI de intención confirmada y diario recuperable de ciclos (clave/cuerpo/recibo, respuesta perdida, doble clic/cambio de sesión); junto con sus controles/pruebas, admitir aplicación pública. Después cierre/adopción de solicitudes no aplicadas u obsoletas y archivo/copia portable de ciclos sin pérdida. Este historial permite recuperar claves previas por original aunque no exista diario local. Ejecutar controles reales y obtener CI del SHA exacto antes de cualquier aceptación final.
 
 Sin merge a feature, main, Empresarial, Blushéa, despliegue Render, modificación de datos reales ni costos nuevos. Tarea activa; continuidad condicionada por disponibilidad de las próximas ejecuciones y servicios.
+
+## Publicación recuperable
+
+Código `d3b58f552bba713c97f148b238b8f3646dbc816b`, árbol `b69063b455ee7bfe466060b2c9d3e075ec423297`, hijo del HEAD revisado `cf75ea5ab00311f714f60c83f80cfc7aa50d5aec`. Ocho archivos personales; árbol remoto idéntico al índice validado. Publicado con expected_sha y force:false, sin reescritura de historia. A las01:53:32 Colombia del4 de diciembre de2026, Actions REST del SHA de código (sin filtro de evento) respondió total_count=0 y workflow_runs=[]. No se declara CI verde. No se inicia Render ni se fusiona a feature.
+
+Este checkpoint documental se publica como commit hijo del código anterior; consultar HEAD/historial del PR #389 para su SHA definitivo, sin autorreferencia. Reanudar verificando ese HEAD, base, #407 y CI, y continuar intención/diario de ciclos. No se pierden referencias ni se liberan pendientes por iniciativa automática.
