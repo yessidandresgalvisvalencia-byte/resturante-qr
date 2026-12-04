@@ -46,3 +46,9 @@ Persisten CI exacta sin ejecuciones; Mongo autorizado bloqueado según evidencia
 Definir y probar el procedimiento autorizado de recuperación posterior a cuarentena: identidad con revocación de sesiones anteriores, derechos verificados y Outbox reconciliado con consumidores/idempotencia, preservando los originales. No reducirlo a borrar la marca o renombrar colecciones. Ejecutar los fixtures en Mongo autorizado, obtener CI del SHA exacto y evidencias de #407. Continuar cierre explícito de solicitudes no aplicadas/obsoletas con exclusión atómica y recibo recuperable antes de admisión pública.
 
 Sin merge a feature, main/Empresarial/Blushéa, despliegue Render, operaciones sobre datos reales ni costos nuevos. Publicación GitHub se verifica aparte de cualquier eventual despliegue.
+
+## Publicación verificable
+
+Código publicado `9b274b1d497ee9f1c0469710fb8bbe92e03110e4`, árbol `f2edf95c3dc1ded7b991ba4c1f8f971f093206e2`, hijo directo de `b38c12b98cce19f84dda32f29a965d3b75afa6b2`. Ocho archivos del lote coinciden con el árbol local completo. Ref actualizada con expected_sha y force:false; PR #389 abierto/no fusionado sobre la misma base personal.
+
+A las06:51:15 Colombia del4 de diciembre de2026, Actions REST del SHA publicado sin filtro de evento devuelve `total_count:0`, `workflow_runs:[]`. No se declara CI verde; causa no demostrada. Este informe se publica como checkpoint documental hijo del código probado, sin ampliar alcance. El SHA del checkpoint se consulta en HEAD del PR y su padre identifica el código. Antes de continuar verificar HEAD/árbol/CI/pendientes; no asumir vigente este corte. No hay despliegue Render ni aceptación final.
