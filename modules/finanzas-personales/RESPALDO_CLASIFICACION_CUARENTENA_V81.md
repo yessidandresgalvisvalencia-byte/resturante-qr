@@ -54,3 +54,9 @@ Continúan CI exacta sin ejecuciones, Mongo autorizado (evidencias/MONGO_ARRANQU
 Definir y probar el procedimiento autorizado de habilitación posterior a recuperación sin reactivar sesiones, derechos obsoletos ni eventos ya procesados. Ejecutar restauración real en Mongo autorizado y comprobar catálogo físico/retención/llaves. Continuar cierre explícito de solicitudes de ciclo no aplicadas u obsoletas, con exclusión atómica frente a aplicación y recibo recuperable; revisar Outbox antes de admisión pública. Obtener CI del SHA exacto y evidencia real de #407 antes de aceptación final.
 
 Sin merge a feature, cambios en main/Empresarial/Blushéa, despliegue Render, datos reales ni costos nuevos. Tarea activa; continuidad sujeta a disponibilidad de próximas ejecuciones y servicios.
+
+## Publicación verificable
+
+Código publicado el 4 de diciembre de 2026 a las05:54:20 Colombia: `a72d37c28ef76d95b6151b705c22ef155d437828`, árbol `ad12674a4201af32160a7ec0414b99ff79ddf4e5`. Diez archivos del lote coinciden con el árbol del índice local; commit hijo directo de `5b22889c986dc2e1280d40a7b06ac65595603fff`, ref actualizada sin force y con expected_sha. PR #389 permanece abierto, base `feature/finanzas-personales` en `652126a03f19fbec3c529cad1e84bff11cd3699e`.
+
+Actions REST del SHA publicado, sin filtro de evento: `total_count:0`, `workflow_runs:[]` a las05:54:20 Colombia. No hay CI verde del lote; causa de ausencia sin demostrar. Esta documentación se publica como checkpoint hijo del código, conservando el mismo alcance. Su SHA se obtiene en HEAD del PR y su padre identifica el código probado. Antes de continuar, verificar HEAD/árbol/CI y pendientes nuevamente; no asumir que estas observaciones siguen vigentes.
