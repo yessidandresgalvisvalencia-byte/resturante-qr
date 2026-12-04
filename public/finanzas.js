@@ -2012,12 +2012,13 @@ async function calcularPrecioInteligente() {
     document.getElementById("precioActualVenta").value
   );
 
-  const tiempo = Number(document.getElementById("tiempoPreparacion").value);
+  const tiempoTexto = document.getElementById("tiempoPreparacion").value.trim();
+  const tiempo = Number(tiempoTexto);
   const tipo = document.getElementById("tipoProductoPrecio").value;
   const demanda = document.getElementById("demandaProducto").value;
 
-  if (!producto || ![materiaPrima, costoOperativo, precioActual, tiempo].every(v => Number.isFinite(v) && v > 0)) {
-    alert("Completa todos los campos");
+  if (!producto || ![materiaPrima, costoOperativo, precioActual].every(v => Number.isFinite(v) && v > 0) || tiempoTexto === "" || !Number.isFinite(tiempo) || tiempo < 0) {
+    alert("Completa los costos y el precio con valores positivos. El tiempo debe ser 0 o mayor.");
     return;
   }
   const finanzasActuales =
@@ -2085,6 +2086,7 @@ const costoIndirectoGRUK =
   costoIndirectoGRUK;
 
   const costoTrabajo =
+    tiempo === 0 ? 0 :
     tiempo >= 45 ? 18000 :
     tiempo >= 30 ? 12000 :
     tiempo >= 20 ? 8000 :
