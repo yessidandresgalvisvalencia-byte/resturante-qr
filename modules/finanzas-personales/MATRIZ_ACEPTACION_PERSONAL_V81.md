@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r201 — 4 de diciembre de 2026 (Colombia)
+## Corte vigente r202 — 4 de diciembre de 2026 (Colombia)
+
+HEAD bdaae0a/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [LECTURA_ACOTADA_RESPALDOS_V81.md](LECTURA_ACOTADA_RESPALDOS_V81.md) conserva plan, criterios, resultados, límites y siguiente paso.
+
+Un bloque de fallos: apertura NONBLOCK rechaza FIFO sin esperar escritor; lectura por posiciones acotada detecta crecimiento/truncamiento/cambio y sincroniza el mismo descriptor verificado. Sin borrar/reparar archivos ni cambiar formatos.24 dirigidas aprobadas, incluida FIFO/CLI reales; módulo/ci:personal en informe. Mongo real y almacenamiento independiente siguen pendientes.
+
+Siguiente: ensayo autorizado de recuperación/RPO-RTO y cierre seguro de solicitudes; procedimiento posterior a cuarentena. CI exacta/Mongo autorizado/roles/índices, #407/custodia/auditoría independientes, históricos/migración/seguridad/concurrencia/dispositivos/carga/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+
+## Antecedente r201 — 4 de diciembre de 2026 (Colombia)
 
 HEAD70b9290/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [OPERACION_RESPALDO_SOLO_LECTURA_V81.md](OPERACION_RESPALDO_SOLO_LECTURA_V81.md) conserva plan, criterios, resultados, límites y siguiente paso.
 

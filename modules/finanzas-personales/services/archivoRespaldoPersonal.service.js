@@ -10,19 +10,28 @@ function autenticar(archivo,clave){
  return B.descifrar(archivo,clave);
 }
 async function carpeta(directorio){
- if(typeof process.getuid!=="function"||!Number.isInteger(C.O_NOFOLLOW)||!Number.isInteger(C.O_DIRECTORY)||typeof directorio!=="string"||!path.isAbsolute(directorio)||path.resolve(directorio)!==directorio||await fs.realpath(directorio)!==directorio)throw falla();
+ if(typeof process.getuid!=="function"||!Number.isInteger(C.O_NOFOLLOW)||!Number.isInteger(C.O_DIRECTORY)||!Number.isInteger(C.O_NONBLOCK)||typeof directorio!=="string"||!path.isAbsolute(directorio)||path.resolve(directorio)!==directorio||await fs.realpath(directorio)!==directorio)throw falla();
  const st=await fs.lstat(directorio);if(!privado(st,"isDirectory"))throw falla();
  const fd=await fs.open(directorio,C.O_RDONLY|C.O_DIRECTORY|C.O_NOFOLLOW);
  try{const actual=await fd.stat();if(!privado(actual,"isDirectory")||actual.ino!==st.ino||actual.dev!==st.dev)throw falla();return fd;}catch(e){await fd.close();throw e;}
 }
-async function leer(directorio,id,clave){
- const fd=await fs.open(path.join(directorio,id+".gruk-backup"),C.O_RDONLY|C.O_NOFOLLOW);
+const estable=(a,b)=>privado(b,"isFile")&&["dev","ino","size","mtimeMs","ctimeMs"].every(k=>a[k]===b[k]);
+async function leer(directorio,id,clave,sincronizar=false){
+ // NONBLOCK evita esperar al abrir una tubería antes de poder rechazar su tipo.
+ const fd=await fs.open(path.join(directorio,id+".gruk-backup"),C.O_RDONLY|C.O_NOFOLLOW|C.O_NONBLOCK);
  try{
-  const st=await fd.stat();if(!privado(st,"isFile")||st.size<1||st.size>MAX)throw falla();
-  const archivo=await fd.readFile();if(archivo.length!==st.size||hash(archivo)!==id)throw falla();
-  const p=autenticar(archivo,clave);return{archivo,p};
+  const st=await fd.stat();if(!privado(st,"isFile")||!Number.isSafeInteger(st.size)||st.size<1||st.size>MAX)throw falla();
+  // Tamaño fijo validado; nunca readFile sobre un objeto que pueda crecer.
+  const archivo=Buffer.alloc(st.size);let pos=0;
+  while(pos<archivo.length){const {bytesRead}=await fd.read(archivo,pos,Math.min(1024*1024,archivo.length-pos),pos);if(!Number.isSafeInteger(bytesRead)||bytesRead<1||bytesRead>Math.min(1024*1024,archivo.length-pos))throw falla();pos+=bytesRead;}
+  const extra=Buffer.alloc(1);if((await fd.read(extra,0,1,pos)).bytesRead!==0||!estable(st,await fd.stat())||hash(archivo)!==id)throw falla();
+  const p=autenticar(archivo,clave);
+  // Sincronizar el mismo descriptor leído, no reabrir un nombre sustituible.
+  if(sincronizar){await fd.sync();if(!estable(st,await fd.stat()))throw falla();}
+  return{archivo,p};
  }finally{await fd.close();}
 }
+
 const recibo=(id,archivo,p,repetido)=>({version:1,sha256:id,bytes:archivo.length,versionRespaldo:p.version,colecciones:p.colecciones.length,documentos:p.colecciones.reduce((n,c)=>n+c.documentos.length,0),retenerHasta:p.retenerHasta,repetido,verificado:true,sincronizadoLocal:true,certificaCustodiaIndependiente:false,certificaRetencionInmutable:false,certificaRpoProduccion:false});
 async function archivarRespaldo({directorio,archivo,clave}={}){
  let dir,fd;try{
@@ -33,11 +42,8 @@ async function archivarRespaldo({directorio,archivo,clave}={}){
   try{fd=await fs.open(path.join(directorio,id+".gruk-backup"),C.O_WRONLY|C.O_CREAT|C.O_EXCL|C.O_NOFOLLOW,0o600);}
   catch(e){if(e.code!=="EEXIST")throw e;repetido=true;}
   if(!repetido){await fd.writeFile(archivo);await fd.sync();await fd.close();fd=null;}
-  const verificado=await leer(directorio,id,clave);
+  const verificado=await leer(directorio,id,clave,true);
   if(!verificado.archivo.equals(archivo))throw falla();
-  // También sincroniza un reintento tras respuesta perdida o fallo previo de fsync.
-  const existente=await fs.open(path.join(directorio,id+".gruk-backup"),C.O_RDONLY|C.O_NOFOLLOW);
-  try{await existente.sync();}finally{await existente.close();}
   const actual=await fs.lstat(directorio),abierta=await dir.stat();if(actual.ino!==abierta.ino||actual.dev!==abierta.dev||!privado(actual,"isDirectory"))throw falla();
   await dir.sync();return recibo(id,archivo,p,repetido);
  }catch{throw falla();}finally{if(fd)await fd.close().catch(()=>{});if(dir)await dir.close().catch(()=>{});}
