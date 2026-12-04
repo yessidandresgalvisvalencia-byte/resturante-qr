@@ -35,4 +35,18 @@ async function crear(u,k,t,s,opciones={}){
  },{readConcern:{level:"snapshot"},writeConcern:{w:"majority"},readPreference:"primary"});return out;}catch(e){if(e.code===11000)throw falla("Operación concurrente: consulta el recibo y conserva la clave");throw e;}finally{await session.endSession();}
 }
 async function consultar(u,k,t){const copia=copiarSolicitudCaja(u,{k,t});u=String(copia.usuarioId);({k,t}=copia.input);identidad(u,k,t);await exigirIndices();const session=await mongoose.startSession();let out;try{await session.withTransaction(async()=>{const r=await buscar(u,k,session);if(!r||r.tipo!==t)throw falla("Sin recibo verificable; conserva solicitud y clave",404);await verificarFuentes(r,session);out=resumen(r);},{readConcern:{level:"snapshot"},readPreference:"primary"});return out;}finally{await session.endSession();}}
-module.exports={crear,consultar,exigirIndices,verificar,resumen,hash,huella,canon,leer};
+// Cada página verifica una instantánea; el cursor es por referencia, no por fecha.
+// No certifica completitud histórica ni una instantánea única entre páginas.
+async function listar(u,despues=""){
+ const copia=copiarSolicitudCaja(u,{despues});u=String(copia.usuarioId);despues=copia.input.despues;
+ if(typeof despues!=="string")throw falla("Cursor de recibos no válido",400);identidad(u,despues||"tarjeta_historial_000","COMPRA");await exigirIndices();
+ const session=await mongoose.startSession();let out;
+ try{await session.withTransaction(async()=>{
+  let cursor;const rows=[];let anterior=despues;
+  try{cursor=R.collection.find({usuarioId:oid(u),...(despues?{solicitudId:{$gt:despues}}:{})},{session,raw:true,collation:{locale:"simple"}}).sort({solicitudId:1}).hint({usuarioId:1,solicitudId:1}).limit(6).batchSize(1).maxTimeMS(5000);
+   for await(const raw of cursor){if(!Buffer.isBuffer(raw)||raw.length>MAX||rows.length>=6)throw falla("Página de recibos fuera de capacidad");const r=mongoose.mongo.BSON.deserialize(raw);if(String(r.usuarioId)!==u||typeof r.solicitudId!=="string"||r.solicitudId<=anterior)throw falla("Orden o propietario de recibos no verificable");await verificarFuentes(r,session);rows.push(r);anterior=r.solicitudId;}
+  }catch(e){if(e.statusCode)throw e;throw falla("Historial de tarjeta no disponible",503);}finally{if(cursor)try{await cursor.close();}catch{throw falla("No se pudo cerrar el historial de tarjeta",503);}}
+  out={orden:"REFERENCIA_ASC",certificaEstadoActual:false,instantaneaEntrePaginas:false,filas:rows.slice(0,5).map(r=>({recibo:resumen(r),solicitud:{path:ruta(r.tipo),body:canon(r.solicitud)}})),siguiente:rows.length>5?rows[4].solicitudId:null};
+ },{readConcern:{level:"snapshot"},readPreference:"primary"});return out;}finally{await session.endSession();}
+}
+module.exports={crear,consultar,listar,exigirIndices,verificar,resumen,hash,huella,canon,leer};

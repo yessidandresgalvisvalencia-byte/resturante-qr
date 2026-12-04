@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r188 — 3 de diciembre de 2026 (Colombia)
+## Corte vigente r189 — 3 de diciembre de 2026 (Colombia)
+
+Padreede4ff4/base652126a verificados;389 abierto/no fusionado,407 issue abierto/cuatro comentarios;Actions padre sin runs. [TARJETA_HISTORIAL_SERVIDOR_V81.md](TARJETA_HISTORIAL_SERVIDOR_V81.md) conserva plan/criterios/evidencias/límites/checkpoint/siguiente paso.
+
+Un bloque de recuperación: historial de recibos/solicitudes originales del servidor por dueño, cinco por página y fuentes verificadas en snapshot, raw acotado/cursor de índice/collation simple. Interfaz GET aun sin storage, sin reenviar compra/pago ni liberar pendientes, sesión/doble clic/página inválida controlados.14 pruebas nuevas;45dirigidas OK; módulo2060aprobadas/9omisiones;ci:personal349/4;0fallos/cancelaciones. Helper Mongo autorizado preparado, ejecución real pendiente. No acredita historia completa, saldo actual ni backup independiente.
+
+Siguiente: compensaciones tarjeta deuda/cupo/caja, cierre/adopción de solicitudes, archivo/copia protegida y callers de aprobación/escritores. CI exacta/Mongo autorizado/roles/índices/compatibilidad, #407/custodia/auditoría independientes, backups/retención/accesos/credenciales/restore aislado/RPO-RTO, históricos/migración/UI/dispositivos/seguridad/concurrencia/carga/informe final pendientes. Sin reservas reales, merge, Render, main, Empresarial, Blushéa, datos reales ni costos; tarea activa.
+
+## Antecedente r188 — 3 de diciembre de 2026 (Colombia)
 
 Padre4a08423a/base652126a verificados;389 abierto/no fusionado,407 issue abierto/cuatro comentarios;Actions padre sin runs. [TARJETA_INTERFAZ_RECUPERABLE_V81.md](TARJETA_INTERFAZ_RECUPERABLE_V81.md) conserva plan/criterios/evidencias/límites/checkpoint/siguiente paso.
 
