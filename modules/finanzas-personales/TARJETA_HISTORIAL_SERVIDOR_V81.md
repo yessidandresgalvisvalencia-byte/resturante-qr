@@ -44,3 +44,9 @@ También faltan permisos/índices/validadores y credenciales admin/app separados
 1. Revisar instrucciones/matriz/informes, HEAD/base/389/407/CI exacta y lease antes de modificar. Priorizar compensación de tarjeta coordinando deuda/cupo/caja y preservando originales; inventariar callers de aprobación/escritores para no aplicar reversos parciales o duplicar caja.
 2. Cierre/adopción explícitos de solicitudes antiguas/no aplicadas con prueba propia; archivo y copia protegida de referencias/solicitudes/recibos, retención sin limpieza automática y verificación al recuperar.
 3. Ejecutar helper autorizado y dispositivos reales; obtener evidencias externas y CI antes de aceptación global. Sin merge a feature/main ni Render parcial, Empresarial/Blushéa, datos reales, borrados/restores destructivos o costos nuevos. La tarea sigue activa con trabajo independiente.
+
+## Publicación r189 — 3 de diciembre de 2026, 20:52 Colombia
+
+Código `599c6b84efa902eb22d5d03e6c4d928fb7885c09`, padre `ede4ff4ad046771c7c2d81832f560bc5d65c7d21`, árbol `f9bd12a81605dba4f3c575860471c4ccf8e96036`. Los diez archivos del lote coinciden por árbol Git local/remoto. Publicación en integration/fp-hormiga-clasificacion-credito-v81 con expected_sha del padre y force:false, confirmada. Base feature/finanzas-personales permanece `652126a03f19fbec3c529cad1e84bff11cd3699e`.
+
+Consulta REST Actions a las 2026-12-04 01:52:12 UTC (3 dic20:52:12 Colombia), SHA de código exacto sin filtro de evento: `{"total_count":0,"workflow_runs":[]}`. No es CI verde ni causa diagnosticada. Se genera checkpoint hijo solo documental; comprobar su HEAD y CI exacta al retomar. Pruebas y límites arriba; sin cambios de gates, merge final, Render ni datos reales. Siguiente bloque: compensación de tarjeta completa deuda/cupo/caja; no aplicar solo el reverso genérico de caja.
