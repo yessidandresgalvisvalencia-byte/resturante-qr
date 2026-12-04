@@ -52,3 +52,9 @@ Bloqueos de entrega: CI exacta sin ejecuciones; Mongo autorizado (evidencias/MON
 Resolver solicitudes de ciclo no aplicadas u obsoletas con confirmación del propietario y evidencia de servidor, sin borrar originales ni inferir certeza desde404. Revisar consumidores de Outbox para evitar efectos duplicados. Completar admisión pública/reintento de la misma intención/clave con validación de recibos y pruebas integrales; luego archivo local sin pérdida para ampliar capacidad. Ejecutar Mongo autorizado, dispositivos y CI del SHA exacto; obtener evidencia independiente de #407 antes de la aceptación final.
 
 Sin merge a feature, cambios en main/Empresarial/Blushéa, despliegue Render, datos reales ni costos nuevos. Tarea activa; continuidad condicionada por próximas ejecuciones y disponibilidad de servicios.
+
+## Publicación y continuidad
+
+Código `76f357934b67238be61f9512e50bac598f286b07`, árbol `24d7f6a411dad2da0a8b8514f7e4bdf4de41e7a8`, hijo del HEAD revisado `14e4fc02e5e3f7153cfa657d16c64d113c0d9fb6`. Nueve archivos personales; árbol remoto idéntico al índice validado. Publicado con expected_sha y force:false, sin reescribir historia. A las03:55:17 Colombia del4 de diciembre de2026, Actions REST del SHA publicado (sin filtro de evento) respondió total_count=0, workflow_runs=[]. No se declara CI verde ni se alteran gates. Sin merge ni Render.
+
+Este checkpoint documental se publica como commit hijo del código anterior. Su SHA definitivo se obtiene del HEAD/historial del PR #389, sin autorreferencia. Reanudar verificando ese HEAD/base, #407 y CI; seguir resolución explícita de solicitudes no aplicadas/obsoletas, revisión Outbox y admisión pública con preservación de originales. La tarea permanece activa mientras existan bloques independientes; no se promete continuidad sin disponibilidad externa.
