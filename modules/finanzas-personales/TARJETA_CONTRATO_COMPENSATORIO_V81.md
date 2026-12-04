@@ -49,3 +49,9 @@ CI exacta sigue sin runs (causa no diagnosticada; no desactivar gates ni atribui
 #407/custodio/anclas/auditoría independientes reales, backups durables completos/retención/acceso/restore aislado/RPO-RTO, roles sin UPDATE/DELETE de historial, índices/validadores/credenciales admin-app separados, históricos/migración, seguridad/concurrencia/carga, dispositivos380/1280/Safari y compatibilidad/informe final permanecen pendientes. No inventar certificación, superioridad absoluta ni recuperación garantizada.
 
 Aceptación global pendiente, tarea activa con trabajo independiente. Sin merge a feature/main, Render parcial, Empresarial/Blushéa, usuarios reales, borrados/restores destructivos ni costos nuevos. SHA/árbol/publicación quedan en checkpoint hijo.
+
+## Publicación r192 — 3 de diciembre de 2026, 23:55 Colombia
+
+Código `080033ea8d84d94fe953c93dfc3c1e54e2299da2`; padre `a8fa7be4fb67d816ffa7e33ffa577869bf4ea15a`; árbol `8e15d5ae94a5b5c57b6cadd5cd2e93e1ea6ee33f`. Doce archivos del lote coinciden por árbol Git local/remoto. Publicación en integration/fp-hormiga-clasificacion-credito-v81 con expected_sha del padre y force:false, confirmada. Base feature/finanzas-personales permanece `652126a03f19fbec3c529cad1e84bff11cd3699e`.
+
+Actions REST del código exacto sin filtro de evento, consulta2026-12-04 04:55:24 UTC (3 dic23:55:24 Colombia): `{"total_count":0,"workflow_runs":[]}`. No equivale a CI verde ni causa diagnosticada. Se genera checkpoint hijo solo documental; verificar HEAD/CI exacta al retomar. Gates intactos, sin merge ni Render. Contrato/proyecciones publicados; aplicación financiera de tarjeta todavía no habilitada. Siguiente: coordinador transaccional deuda/cupo/caja con intención/recibo y pruebas de idempotencia/concurrencia/rollback antes de habilitar rutas.
