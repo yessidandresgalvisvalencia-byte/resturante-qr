@@ -48,6 +48,12 @@ emitFinancial legacy permanece para emisores directos como recordatoriosCobro y 
 
 No se ha conectado Mongo/Render ni usado datos reales. La nueva versión es de protocolo operativo, no certificación externa. Persisten CI exacta sin ejecuciones, Mongo autorizado según evidencias/MONGO_ARRANQUE_LOCAL_R172.json (Operation not permitted, no repetir/eludir), #407/custodio/anclas/auditoría independientes, backup durable/retención/acceso/llaves/restauración con RPO-RTO reales, roles/índices físicos, históricos/migración/seguridad/concurrencia/dispositivos/carga y compatibilidad Node20/Render. No se aumentan costos ni se reduce ningún gate.
 
+## Publicación y comprobación del SHA
+
+Código publicado `5487e6663f3485a595eb980c0c90b3a7cea04ef9`, árbol `92ed40c2ede7cb8df9306f5dfbfb0ce969fd20c5`, padre `37248b561ecccbc3e5d1b01739d4eb7d8fbca58b`. Árbol remoto igual a git write-tree local; 16 rutas exclusivamente personales, diff/sintaxis aprobados. Actualización de rama con expected_sha y force:false; base sin modificar.
+
+Consulta Actions REST sin filtro de evento del SHA de código a las 13:59:04 Colombia del 4 de diciembre de 2026: total_count:0/workflow_runs:[]. No hay CI verde verificable para ese SHA; causa no demostrada. Este checkpoint documental hijo conserva las pruebas y límites del lote; su SHA se obtiene del HEAD de #389 y no se inserta a sí mismo. Volver a consultar CI del HEAD al retomar. Publicado en GitHub; sin integración a feature ni despliegue Render.
+
 ## Siguiente paso recuperable
 
 Ejecutar ensayos de acuse/consumidor/publicador con Mongo autorizado y validar tiempos de cliente, carga y versiones coordinadas. Revisar recordatorios/emisiones directas y observabilidad de pendientes sin inventar entrega ni limpiar información. Continuar cierre explícito de solicitudes de ciclo no aplicadas con exclusión atómica/recibo y procedimiento posterior a cuarentena para sesiones/derechos/Outbox. Obtener CI exacta y evidencia real #407 antes de aceptación/merge/despliegue.
