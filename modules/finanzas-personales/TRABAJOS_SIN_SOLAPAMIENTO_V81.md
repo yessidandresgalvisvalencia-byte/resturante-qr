@@ -40,6 +40,12 @@ No se cambia la entrega directa de recordatorios: aún existe ventana entre Noti
 
 CI exacta sin ejecuciones; Mongo autorizado bloqueado por Operation not permitted documentado en evidencias/MONGO_ARRANQUE_LOCAL_R172.json, sin repetir/eludir; #407/custodio/anclas/auditoría reales pendientes. También pendientes backup durable independiente/retención/acceso/llaves y restauración aislada con RPO-RTO reales, roles/índices físicos, históricos/migración/seguridad/concurrencia/carga/dispositivos y compatibilidad Node20/Render. No se desactiva ningún gate ni se afirma certificación externa.
 
+## Publicación y CI del SHA
+
+Código publicado `1b45bb4e5d0c4e2f16cecb434d1affa0e0e2dfc2`, árbol `e62607b1390d164ba30d76de085f8f802c0658a7`, padre `26dd045e64ecb9a8c8c260c091c4954d02eba254`. Seis rutas personales, árbol remoto igual a git write-tree local, diff/sintaxis sin errores. Actualización con expected_sha del HEAD comprobado y force:false, sin cambio de base.
+
+Actions REST sin filtro de evento del SHA de código consultado el 4 de diciembre de 2026 a las 14:45:18 Colombia: total_count:0/workflow_runs:[]. No hay CI verde verificable del SHA publicado; causa no demostrada. Este checkpoint documental hijo se identifica mediante el HEAD de #389 y conserva el plan/evidencia; no inserta su propio hash. Consultar CI exacta de ese HEAD al retomar. Publicado en GitHub, sin integración a feature ni despliegue Render.
+
 ## Siguiente paso recuperable
 
 Revisar recordatorios durables y observabilidad de cola/estancamiento sin considerar salud HTTP como entrega. Verificar índices únicos de notificaciones/Outbox y privilegios antes de un nuevo flujo transaccional; diseñar ensayo Mongo autorizado de respuesta perdida/concurrencia/rollback y conservar legado ambiguo para revisión. Continuar cierre explícito de solicitudes de ciclo no aplicadas y procedimiento posterior a cuarentena. CI exacta y evidencia independiente #407 son requisitos previos a aceptación, integración y despliegue.
