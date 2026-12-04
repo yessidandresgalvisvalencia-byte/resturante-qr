@@ -494,28 +494,42 @@ Guardar configuración
 
 <h3>Inteligencia de precios</h3>
 
-<input id="productoPrecio" type="text" placeholder="Producto">
+<label for="productoPrecio">Producto o servicio</label>
+<input id="productoPrecio" type="text" placeholder="Ej. Camiseta, asesoría o café" aria-describedby="productoPrecioAyuda">
+<small id="productoPrecioAyuda">Nombre del producto o servicio que deseas analizar.</small>
 
-<input id="costoMateriaPrima" type="number" placeholder="Materia prima">
+<label for="costoMateriaPrima">Costo de adquisición o materia prima (COP)</label>
+<input id="costoMateriaPrima" type="number" placeholder="Ej. 8000" aria-describedby="costoMateriaPrimaAyuda">
+<small id="costoMateriaPrimaAyuda">Costo por unidad de compra o materiales.</small>
 
-<input id="costoOperativo" type="number" placeholder="Costo operativo">
+<label for="costoOperativo">Costo operativo por unidad (COP)</label>
+<input id="costoOperativo" type="number" placeholder="Ej. 3000" aria-describedby="costoOperativoAyuda">
+<small id="costoOperativoAyuda">Costos operativos asociados a cada unidad.</small>
 
-<input id="tiempoPreparacion" type="number" placeholder="Tiempo">
+<label for="tiempoPreparacion">Tiempo de preparación o ejecución (minutos)</label>
+<input id="tiempoPreparacion" type="number" placeholder="Ej. 15 o 0" aria-describedby="tiempoPreparacionAyuda" min="0" step="any">
+<small id="tiempoPreparacionAyuda">(Si no requiere preparación, fabricación o ejecución, ingresa 0).</small>
 
-<select id="tipoProductoPrecio">
+<label for="tipoProductoPrecio">Estrategia del producto o servicio</label>
+<small id="tipoProductoPrecioAyuda">Ancla: atrae clientes. Estrella: destacado. Diamante: premium. Normal: estándar.</small>
+<select id="tipoProductoPrecio" aria-describedby="tipoProductoPrecioAyuda">
 <option value="ancla">Ancla</option>
 <option value="estrella">Estrella</option>
 <option value="diamante">Diamante</option>
 <option value="normal">Normal</option>
 </select>
 
-<select id="demandaProducto">
+<label for="demandaProducto">Nivel de demanda</label>
+<small id="demandaProductoAyuda">Selecciona según la frecuencia de compra de tus clientes.</small>
+<select id="demandaProducto" aria-describedby="demandaProductoAyuda">
 <option value="alta">Alta</option>
 <option value="media">Media</option>
 <option value="baja">Baja</option>
 </select>
 
-<input id="precioActualVenta" type="number">
+<label for="precioActualVenta">Precio de venta actual (COP)</label>
+<input id="precioActualVenta" type="number" placeholder="Ej. 22000" aria-describedby="precioActualVentaAyuda">
+<small id="precioActualVentaAyuda">Precio de venta por unidad o servicio.</small>
 
 <button onclick="calcularPrecioInteligente()">
 Analizar precio
