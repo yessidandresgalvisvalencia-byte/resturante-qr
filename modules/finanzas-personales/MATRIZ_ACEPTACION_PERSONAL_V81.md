@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r193 — 4 de diciembre de 2026 (Colombia)
+## Corte vigente r194 — 4 de diciembre de 2026 (Colombia)
+
+HEAD cf75ea5/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios sin cierre. [TARJETA_HISTORIAL_CICLOS_V81.md](TARJETA_HISTORIAL_CICLOS_V81.md) conserva plan, criterios, pruebas, límites y siguiente paso.
+
+Un bloque de recuperación de solo lectura: historial propio de anulaciones/restauraciones por recibo original, cinco por página, cursor ligado a prefijo/posición, recibos verificados y UI integrada. Recupera referencias anteriores sin otra operación ni escritura local.56 dirigidas aprobadas,16 nuevas; ci:personal349/4omisiones; cero fallos. Módulo2130 aprobadas/9omisiones. Helper Mongo preparado, ejecución real/dispositivos pendientes.
+
+Siguiente: intención/diario de ciclos y aplicación pública segura; cierre/adopción y archivo sin pérdida. CI exacta/Mongo autorizado, roles/índices/credenciales, #407/custodia/auditoría independientes, respaldos/restauración aislada/RPO-RTO, migración/seguridad/dispositivos/carga y compatibilidad siguen pendientes. Sin merge ni Render; tarea activa.
+
+
+## Antecedente r193 — 4 de diciembre de 2026 (Colombia)
 
 Padre f668550/base652126a verificados; #389 abierto/no fusionado y #407 issue abierto/cuatro comentarios. [TARJETA_CICLO_ATOMICO_INTERNO_V81.md](TARJETA_CICLO_ATOMICO_INTERNO_V81.md) conserva plan, criterios, evidencia, límites y siguiente paso.
 
