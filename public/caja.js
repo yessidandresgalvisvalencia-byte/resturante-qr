@@ -1,9 +1,26 @@
 const paramsCaja = new URLSearchParams(window.location.search);
 
-const restaurantIdCaja =
-paramsCaja.get("restaurantId") ||
-localStorage.getItem("adminRestaurantId") ||
-"rest1";
+let restaurantIdCaja = null;
+let contextoCaja = null;
+let claveCaja = null;
+async function iniciarCajaGRUK() {
+  try {
+    const contexto = await cargarContextoEmpresaGRUK();
+    if (paramsCaja.has("restaurantId") && paramsCaja.get("restaurantId") !== contexto.restaurantId) throw new Error("Contexto incorrecto");
+    contextoCaja = contexto;
+    restaurantIdCaja = contexto.restaurantId;
+    claveCaja = restaurantIdCaja ? "pagos_caja_" + restaurantIdCaja : "pagos_caja_empresa_" + contexto.empresaId + "_sede_" + contexto.sedeId;
+    if (!restaurantIdCaja) document.querySelector('#tipoVentaCaja option[value="qr"]').disabled = true;
+    cargarHistorialCaja();
+  } catch (error) {
+    document.getElementById("resultadoCaja").textContent = "Caja requiere una sesión empresarial autorizada.";
+  }
+}
+function cajaAutorizada() {
+  if (claveCaja && contextoCaja) return true;
+  alert("Caja requiere una sesión empresarial autorizada.");
+  return false;
+}
 
 let ultimoPagoCaja = null;
 
@@ -49,6 +66,7 @@ metodo === "Efectivo"
 }
 
 function guardarPagoCaja() {
+  if (!cajaAutorizada()) return;
   const cliente = document.getElementById("clienteCaja").value.trim();
   const descripcion = document.getElementById("descripcionCaja").value.trim();
   const total = Number(document.getElementById("totalCaja").value || 0);
@@ -62,7 +80,7 @@ function guardarPagoCaja() {
 const correoCliente =
   document.getElementById("correoClienteCaja")?.value.trim() || "";
 
-  if (!cliente || !descripcion || !total) {
+  if (!cliente || !descripcion || !Number.isFinite(total) || total <= 0 || (!restaurantIdCaja && tipoVenta !== "manual")) {
     alert("Completa cliente/mesa, descripción y total");
     return;
   }
@@ -81,6 +99,8 @@ const correoCliente =
     id: Date.now(),
     numeroInternoGruk: Date.now(),
     restaurantId: restaurantIdCaja,
+    empresaId: contextoCaja.empresaId,
+    sedeId: contextoCaja.sedeId,
 
     tipoVenta,
 
@@ -109,25 +129,25 @@ descripcion,
   };
 
   const pagos =
-    JSON.parse(localStorage.getItem(`pagos_caja_${restaurantIdCaja}`)) || [];
+    JSON.parse(localStorage.getItem(claveCaja)) || [];
 
   pagos.push(pago);
 
   localStorage.setItem(
-    `pagos_caja_${restaurantIdCaja}`,
+    claveCaja,
     JSON.stringify(pagos)
   );
 
   ultimoPagoCaja = pago;
-  facturarPagoCaja(pago);
+  if (restaurantIdCaja) facturarPagoCaja(pago);
 
-  alert("Pago guardado correctamente");
+  alert("Pago guardado en este dispositivo. No implica registro contable centralizado.");
 
   cargarHistorialCaja();
 }
 async function facturarPagoCaja(pago) {
   try {
-    const res = await fetch("/api/facturacion/caja", {
+    const res = await grukFetch("/api/facturacion/caja", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -145,14 +165,14 @@ async function facturarPagoCaja(pago) {
       pago.facturaElectronica.numeroDIAN = data.factura.reference_code || null;
 
       const pagos =
-        JSON.parse(localStorage.getItem(`pagos_caja_${restaurantIdCaja}`)) || [];
+        JSON.parse(localStorage.getItem(claveCaja)) || [];
 
       const pagosActualizados = pagos.map((p) =>
         p.id === pago.id ? pago : p
       );
 
       localStorage.setItem(
-        `pagos_caja_${restaurantIdCaja}`,
+        claveCaja,
         JSON.stringify(pagosActualizados)
       );
 
@@ -164,7 +184,7 @@ async function facturarPagoCaja(pago) {
 }
 function cargarHistorialCaja() {
 const pagos =
-JSON.parse(localStorage.getItem(`pagos_caja_${restaurantIdCaja}`)) || [];
+JSON.parse(localStorage.getItem(claveCaja)) || [];
 
 const contenedor =
 document.getElementById("historialCaja");
@@ -198,9 +218,10 @@ pago.tipoVenta === "manual"
 }
 
 function imprimirFacturaCaja() {
+  if (!cajaAutorizada()) return;
   if (!ultimoPagoCaja) {
     const pagos =
-      JSON.parse(localStorage.getItem(`pagos_caja_${restaurantIdCaja}`)) || [];
+      JSON.parse(localStorage.getItem(claveCaja)) || [];
 
     ultimoPagoCaja = pagos[pagos.length - 1];
   }
@@ -325,4 +346,4 @@ window.print();
   ventana.document.close();
 }
 
-cargarHistorialCaja();
+iniciarCajaGRUK();
