@@ -206,6 +206,7 @@ test("MongoDB con autorización: rol insert-only bloquea modificación y borrado
   assert.equal(adminCli.status,0,adminCli.stderr);assert.equal(JSON.parse(adminCli.stdout).coleccionesCreadas,0);
   const proyecciones=modelosPersonales().map(m=>m.collection.collectionName).filter(c=>!COLECCIONES.includes(c));
   await db.command({createRole:"ledger_writer",privileges:[
+   {resource:{db:base,collection:""},actions:["listCollections"]},
    ...COLECCIONES.map(collection=>({resource:{db:base,collection},actions:["find","insert","listIndexes"]})),
    ...proyecciones.map(collection=>({resource:{db:base,collection},actions:["find","insert","update","remove","listIndexes"]}))
   ],roles:[]});
@@ -213,6 +214,9 @@ test("MongoDB con autorización: rol insert-only bloquea modificación y borrado
    await db.command({createUser:user,pwd:password,roles});creados.push(user);
   }
   const writer=(await client("writer")).db(base);
+  const baseOperativa=require("../../modules/finanzas-personales/security/baseOperativaPersonal.service");
+  assert.equal((await baseOperativa.exigirBaseOperativa(writer)).estado,"SIN_MARCAS_DE_RESTAURACION");
+  for(const name of baseOperativa.RESERVADAS)await assert.rejects(writer.collection(name).findOne({}),e=>e.code===13);
   const informe=await auditar(writer);
   assert.equal(informe.compatible,true);assert.equal(informe.certificaInmutabilidad,false);
   for(const nombre of COLECCIONES){

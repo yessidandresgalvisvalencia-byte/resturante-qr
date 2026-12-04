@@ -15,6 +15,7 @@ function buildApp(){const app=express();app.disable("x-powered-by");app.set("tru
 async function start(){indicesVerificados=false;privilegiosVerificados=false;validateEnv();const app=buildApp(),server=http.createServer(app),io=new Server(server,{maxHttpBufferSize:256000,cors:{origin:false}});registerPersonalRealtime(io);try{await mongoose.connect(process.env.PERSONAL_MONGO_URI,{
  autoIndex:false,autoCreate:false,...(process.env.PERSONAL_MONGO_DB?{dbName:process.env.PERSONAL_MONGO_DB}:{})
 });
+await require("./security/baseOperativaPersonal.service").exigirBaseOperativa(mongoose.connection.db);
 const privilegios=await auditarPrivilegiosLedgerPersonal(mongoose.connection.db);
 console.log("[GRUK_PRIVILEGIOS_PERSONAL]",JSON.stringify(privilegios));
 privilegiosVerificados=privilegios.compatible===true;

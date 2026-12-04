@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r198 — 4 de diciembre de 2026 (Colombia)
+## Corte vigente r199 — 4 de diciembre de 2026 (Colombia)
+
+HEAD b38c12b/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [ARRANQUE_CUARENTENA_RECUPERACION_V81.md](ARRANQUE_CUARENTENA_RECUPERACION_V81.md) conserva plan, criterios, pruebas, límites y siguiente paso.
+
+Un bloque: arranque personal rechaza marca de recuperación o cualquiera de los cuatro namespaces de cuarentena antes de HTTP/tareas; catálogo no verificable falla cerrado. Solo lectura de nombres, sin promoción/borrado ni credenciales de cuarentena.19 dirigidas aprobadas;ci:personal349/4 omitidas,0 fallos. Módulo completo en informe. Fixture Mongo preparado, ejecución física pendiente. Requiere permiso mínimo listCollections de base; no cambia roles reales.
+
+Siguiente: procedimiento autorizado posterior a cuarentena y cierre seguro de solicitudes. CI exacta/Mongo autorizado/roles/índices, #407/custodia/auditoría independientes, backup durable/RPO-RTO, históricos/migración/seguridad/concurrencia/dispositivos/carga/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+
+## Antecedente r198 — 4 de diciembre de 2026 (Colombia)
 
 HEAD5b22889/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [RESPALDO_CLASIFICACION_CUARENTENA_V81.md](RESPALDO_CLASIFICACION_CUARENTENA_V81.md) conserva plan/criterios/evidencia/límites/siguiente paso.
 

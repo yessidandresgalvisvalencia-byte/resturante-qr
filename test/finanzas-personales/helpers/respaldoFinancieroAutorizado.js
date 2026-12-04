@@ -32,6 +32,8 @@ async function probarRespaldoFinancieroAutorizado({db,uri,password}){
   assert.ok(resultado.restauracionMs>=0);assert.ok(resultado.edadRespaldoMs>=0);
   const guard=await objetivo.collection("__gruk_restore_guard").findOne({_id:"ensayo"});assert.equal(guard.estado,"VERIFICADO_EN_CUARENTENA");assert.equal(resultado.habilitaProduccion,false);for(const c of resultado.cuarentena){assert.equal(await objetivo.collection(c.origen).countDocuments({}),0);const esperado=payload.colecciones.find(x=>x.nombre===c.origen).documentos;const actual=await objetivo.collection(c.destino).find({},{raw:true}).sort({_id:1}).toArray();assert.deepEqual(actual.map(b=>b.toString("base64")),esperado);}assert.equal(await objetivo.collection("fin_reset_tokens_personales").countDocuments({}),0);console.log("FP_RECUPERACION_CUARENTENA_V37: identidad/derechos/outbox aislados, tokens efímeros excluidos, sin habilitación de producción");
   const antesReintento=await objetivo.collection("fin_transacciones_personales").countDocuments({});
+  await assert.rejects(require("../../../modules/finanzas-personales/security/baseOperativaPersonal.service").exigirBaseOperativa(objetivo),e=>e.code==="BASE_RESTAURADA_EN_CUARENTENA");
+  console.log("FP_ARRANQUE_CUARENTENA_V1: catálogo de restauración bloquea habilitación sin leer ni mutar sus documentos");
   await assert.rejects(restaurarEnEnsayo({uri:"mongodb://127.0.0.1:27018/"+destino,auth:{username:usuario,password:secreto},archivo:respaldo.archivo,clave}),/completamente vacía/);
   assert.equal(await objetivo.collection("fin_transacciones_personales").countDocuments({}),antesReintento);
   // Paquete de ensayo autenticado pero con _id duplicado: falla al insertar,
@@ -45,6 +47,7 @@ async function probarRespaldoFinancieroAutorizado({db,uri,password}){
   const defectuoso=cifrar(mal,clave),destinoParcial={uri:"mongodb://127.0.0.1:27018/"+parcial,auth:{username:usuarioParcial,password:claveParcial},archivo:defectuoso,clave};
   await assert.rejects(restaurarEnEnsayo(destinoParcial),e=>e.code==="RESPALDO_PERSONAL_RECHAZADO"&&!e.message.includes("E11000"));
   assert.equal((await dbParcial.collection("__gruk_restore_guard").findOne({_id:"ensayo"})).estado,"INCOMPLETO");
+  await assert.rejects(require("../../../modules/finanzas-personales/security/baseOperativaPersonal.service").exigirBaseOperativa(dbParcial),e=>e.code==="BASE_RESTAURADA_EN_CUARENTENA");
   const cantidadParcial=await dbParcial.collection(COLECCIONES[0]).countDocuments({});
   await assert.rejects(restaurarEnEnsayo(destinoParcial),/completamente vacía/);
   assert.equal(await dbParcial.collection(COLECCIONES[0]).countDocuments({}),cantidadParcial);
