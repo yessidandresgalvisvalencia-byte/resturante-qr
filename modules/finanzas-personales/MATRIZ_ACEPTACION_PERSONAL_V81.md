@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r209 — 4 de diciembre de 2026 (Colombia)
+## Corte vigente r210 — 4 de diciembre de 2026 (Colombia)
+
+HEAD851cd9c/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [REINTENTOS_OUTBOX_PROGRAMADOS_V81.md](REINTENTOS_OUTBOX_PROGRAMADOS_V81.md) conserva plan, aceptación, pruebas, límites y siguiente paso.
+
+Un bloque: fallo Outbox programa espera creciente60s–3600s con lease propio; selección/claim respetan fecha/versionado, nuevo aviso puede avanzar durante la espera. No elimina eventos ni abandona por máximo de intentos; legado ambiguo intacto para revisión.39 dirigidas aprobadas con DB/reloj simulados; módulo/ci:personal en informe. Fixture Mongo actualizado/no ejecutado. No es SLA, equidad global ni entrega exactamente una vez.
+
+Siguiente: diagnóstico acotado de edad/aplazados/legacy, ensayos Mongo/plan físico/carga/reloj y cierre de solicitudes/recuperación posterior a cuarentena. CI exacta/Mongo autorizado/#407/custodia independiente/backup-RPO-RTO/históricos/seguridad/dispositivos/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+## Antecedente r209 — 4 de diciembre de 2026 (Colombia)
 
 HEAD08bf0bc/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [INFORME_LOTE_OUTBOX_V81.md](INFORME_LOTE_OUTBOX_V81.md) conserva plan, aceptación, pruebas, límites y siguiente paso.
 

@@ -1,8 +1,10 @@
 "use strict";
 const crypto=require("node:crypto"),mongoose=require("mongoose"),O=require("../models/outboxPersonal.model"),{personalEventBus}=require("../events/eventBusPersonal");
 const LEASE_MS=5*60*1000;
+const REINTENTO_VERSION="FP_REINTENTO_OUTBOX_V1",REINTENTO_BASE_MS=60000,REINTENTO_MAX_MS=3600000;
+const demora=intentos=>Number.isSafeInteger(intentos)&&intentos>0?Math.min(REINTENTO_MAX_MS,REINTENTO_BASE_MS*2**Math.min(intentos-1,6)):REINTENTO_MAX_MS;
 const falla=()=>Object.assign(Error("No se pudo confirmar la publicación personal; el evento se conserva"),{code:"OUTBOX_PERSONAL_NO_CONFIRMADO"});
-const elegibles=ahora=>({$or:[{estado:{$in:["PENDIENTE","ERROR"]}},{estado:"PUBLICANDO",reclamadoEn:{$type:"date",$lte:new Date(ahora-LEASE_MS)}}]});
+const elegibles=ahora=>({$or:[{estado:"PENDIENTE"},{estado:"ERROR",reintentoVersion:{$exists:false},reintentarEn:{$exists:false}},{estado:"ERROR",reintentoVersion:REINTENTO_VERSION,reintentarEn:{$type:"date",$lte:new Date(ahora)}},{estado:"PUBLICANDO",reclamadoEn:{$type:"date",$lte:new Date(ahora-LEASE_MS)}}]});
 async function publicar(referencia){
  let reclamado,leaseId;
  try{
@@ -15,10 +17,10 @@ async function publicar(referencia){
   if(Date.now()>=ahora+LEASE_MS)return false;
   const acuse=await personalEventBus.emitFinancialConAcuse(reclamado.eventName,{eventId:reclamado.eventId,usuarioId:reclamado.usuarioId.toString(),aggregateId:reclamado.aggregateId.toString(),payload:reclamado.payload});
   if(acuse?.version!=="FP_ACUSE_BUS_V1"||acuse.eventId!==reclamado.eventId||acuse.usuarioId!==reclamado.usuarioId.toString()||!Number.isSafeInteger(acuse.consumidoresConfirmados)||acuse.consumidoresConfirmados<1)throw falla();
-  const r=await O.updateOne({_id:reclamado._id,estado:"PUBLICANDO",leaseId},{$set:{estado:"PUBLICADO",acuseVersion:acuse.version,consumidoresConfirmados:acuse.consumidoresConfirmados,publicadoEn:new Date(),reclamadoEn:null,leaseId:null,ultimoError:null}},{maxTimeMS:5000});
+  const r=await O.updateOne({_id:reclamado._id,estado:"PUBLICANDO",leaseId},{$set:{estado:"PUBLICADO",acuseVersion:acuse.version,consumidoresConfirmados:acuse.consumidoresConfirmados,publicadoEn:new Date(),reclamadoEn:null,leaseId:null,ultimoError:null,reintentoVersion:REINTENTO_VERSION,reintentarEn:null}},{maxTimeMS:5000});
   return r?.modifiedCount===1;
  }catch{
-  if(reclamado&&leaseId)try{await O.updateOne({_id:reclamado._id,estado:"PUBLICANDO",leaseId},{$set:{estado:"ERROR",reclamadoEn:null,leaseId:null,ultimoError:"PUBLICACION_NO_CONFIRMADA"}},{maxTimeMS:5000});}catch{}
+  if(reclamado&&leaseId)try{await O.updateOne({_id:reclamado._id,estado:"PUBLICANDO",leaseId},{$set:{estado:"ERROR",reclamadoEn:null,leaseId:null,ultimoError:"PUBLICACION_NO_CONFIRMADA",reintentoVersion:REINTENTO_VERSION,reintentarEn:new Date(Date.now()+demora(reclamado.intentos))}},{maxTimeMS:5000});}catch{}
   throw falla();
  }
 }
@@ -36,4 +38,4 @@ async function republicarConInforme(limite=100){
  }catch{throw falla();}
 }
 async function republicar(limite=100){return(await republicarConInforme(limite)).publicados;}
-module.exports={LEASE_MS,publicar,republicar,republicarConInforme};
+module.exports={LEASE_MS,REINTENTO_VERSION,REINTENTO_BASE_MS,REINTENTO_MAX_MS,publicar,republicar,republicarConInforme};
