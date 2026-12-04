@@ -49,4 +49,18 @@ async function listar(u,despues=""){
   out={orden:"REFERENCIA_ASC",certificaEstadoActual:false,instantaneaEntrePaginas:false,filas:rows.slice(0,5).map(r=>({recibo:resumen(r),solicitud:{path:ruta(r.tipo),body:canon(r.solicitud)}})),siguiente:rows.length>5?rows[4].solicitudId:null};
  },{readConcern:{level:"snapshot"},readPreference:"primary"});return out;}finally{await session.endSession();}
 }
-module.exports={crear,consultar,listar,exigirIndices,verificar,resumen,hash,huella,canon,leer};
+
+async function previsualizarAnulacion(u,k,t){
+ const copia=copiarSolicitudCaja(u,{k,t});u=String(copia.usuarioId);({k,t}=copia.input);identidad(u,k,t);
+ const Reg=require("./registradorCompensacionPersonal.service");await exigirIndices();await Reg.exigirIndices();const session=await mongoose.startSession();let out;
+ try{await session.withTransaction(async()=>{
+  const r=await buscar(u,k,session);if(!r||r.tipo!==t)throw falla("Recibo de tarjeta propio no disponible",404);await verificarFuentes(r,session);
+  if(r.transaccion.estado!=="ACTIVA"||r.transaccion.prestamoId||r.transaccion.recurrente||r.transaccion.recurrenteOrigenId)throw falla("Movimiento de tarjeta requiere revisión específica");
+  const {cadena,cursor}=await Reg.leerCadenaVerificada(u,{session});if(cadena.some(e=>e.movimientoId===String(r.transaccionId)))throw falla("El movimiento ya tiene ajustes; requiere su ciclo vigente");
+  const deuda=await fuente(D,r.deudaId,u,session),cuenta=r.cuentaDespues?await fuente(C,r.cuentaDespues._id,u,session):null;
+  const plan=require("./planAnulacionTarjetaPersonal.service").calcular({usuarioId:u,tipo:t,montoMinor:r.solicitud.montoMinor,deudaId:String(r.deudaId),cuentaId:r.cuentaDespues?String(r.cuentaDespues._id):null,cupoTotalOriginalMinor:r.deudaAntes.cupoTotalMinor,deltaDeudaOriginalMinor:String(BigInt(r.deudaDespues.saldoMinor)-BigInt(r.deudaAntes.saldoMinor)),deltaCupoOriginalMinor:String(BigInt(r.deudaDespues.cupoDisponibleMinor)-BigInt(r.deudaAntes.cupoDisponibleMinor)),deuda,cuenta});
+  out={version:"FP_TARJETA_PREVISUALIZACION_ANULACION_V1",soloLectura:true,aplicaCambios:false,anulacionHabilitada:false,certificaSaldoActual:false,usuarioId:u,solicitudId:k,tipo:t,deudaId:String(r.deudaId),transaccionId:String(r.transaccionId),reciboOriginalHash:r.hashActual,montoMinor:r.solicitud.montoMinor,consultadaEn:new Date().toISOString(),versionContexto:digest({recibo:r.hashActual,deuda,cuenta,cursor}),...plan};
+ },{readConcern:{level:"snapshot"},readPreference:"primary"});return out;}finally{await session.endSession();}
+}
+
+module.exports={previsualizarAnulacion,crear,consultar,listar,exigirIndices,verificar,resumen,hash,huella,canon,leer};

@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r190 — 3 de diciembre de 2026 (Colombia)
+## Corte vigente r191 — 3 de diciembre de 2026 (Colombia)
+
+Padre673c1d4/base652126a verificados;389 abierto/no fusionado,407 issue abierto/cuatro comentarios;Actions padre sin runs. [TARJETA_PREVISUALIZACION_ANULACION_V81.md](TARJETA_PREVISUALIZACION_ANULACION_V81.md) conserva plan/criterios/evidencias/límites/checkpoint/siguiente paso.
+
+Un bloque de solo lectura: simulación propia de anulación de tarjeta verifica recibo/fuentes/cadena/cursor/deuda/cuenta en snapshot y usa delta efectivo de cupo. UI GET ligada al recibo valida cifras y descarta sesión anterior; no aplica ni habilita compensaciones.13 nuevas/70dirigidas OK; módulo2085aprobadas/9omisiones;ci:personal349/4;0fallos/cancelaciones. Helper Mongo preparado, ejecución real pendiente. versionContexto no es autorización ni saldo bancario.
+
+Siguiente: ciclo financiero completo deuda/cupo/caja, cadena/capacidad/proyecciones/idempotencia/rollback/concurrencia; archivo sin pérdida y cierre/adopción. CI exacta/Mongo autorizado/roles/índices/compatibilidad, #407/custodia/auditoría independientes, backups/retención/accesos/credenciales/restore aislado/RPO-RTO, históricos/migración/UI/dispositivos/seguridad/concurrencia/carga/informe final pendientes. Sin merge, Render, main, Empresarial, Blushéa, datos reales ni costos; tarea activa.
+
+## Antecedente r190 — 3 de diciembre de 2026 (Colombia)
 
 Padre69cb7c9/base652126a verificados;389 abierto/no fusionado,407 issue abierto/cuatro comentarios;Actions padre sin runs. [TARJETA_COPIA_RECUPERABLE_V81.md](TARJETA_COPIA_RECUPERABLE_V81.md) conserva plan/criterios/evidencias/límites/checkpoint/siguiente paso.
 
