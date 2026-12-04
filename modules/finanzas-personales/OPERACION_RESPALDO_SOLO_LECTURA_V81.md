@@ -65,3 +65,9 @@ Persisten CI exacta sin ejecuciones; Mongo autorizado según evidencias/MONGO_AR
 Ejecutar captura/archivo/verificación/restauración en el entorno de prueba autorizado y almacenamiento independiente existente, contrastar identidad/roles/retención/acceso/llaves y medir recuperación sin datos reales. Obtener CI exacta y evidencia de #407. Continuar procedimiento posterior a cuarentena para sesiones/derechos/consumidores y cierre explícito de solicitudes no aplicadas con exclusión atómica/recibo recuperable antes de admisión pública.
 
 Sin merge a feature, cambios main/Empresarial/Blushéa, despliegue Render ni costos nuevos. Publicación GitHub se verifica separada de despliegue y aceptación final.
+
+## Publicación verificable
+
+Código `660392512712a7b3fe65e5f1ce0e42f3b8c93f7a`, árbol `2fef7fa6cdbd009d9c8b34d07dde6b1e2d10b833`, hijo directo de `70b9290b12a58f59d18e8d5272ade2d5a04f4727`. Seis archivos del lote coinciden con el árbol local completo. Ref actualizada con expected_sha y force:false; #389 permanece abierto/no fusionado sobre rama/base personales verificadas.
+
+A las08:46:03 Colombia del4 de diciembre de2026, Actions REST del SHA publicado sin filtro de evento devuelve `total_count:0`, `workflow_runs:[]`. No hay CI verde exacta; causa no demostrada. Este informe se publica como checkpoint documental hijo del código probado; su SHA se obtiene en HEAD de #389 y su padre identifica el código. Antes de continuar verificar HEAD/árbol/CI/pendientes de nuevo. Sin aceptación final ni despliegue Render.
