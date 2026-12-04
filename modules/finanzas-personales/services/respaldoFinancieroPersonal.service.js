@@ -5,15 +5,16 @@ const COLECCIONES=Object.freeze([
  "fin_transacciones_personales","fin_eventos_compensatorios_personales_v1","decisionproofpersonals",
  "fin_eventos_v81","fin_vinculos_historicos_v81","fin_cursor_compensaciones_personales_v1",
  "fin_cuentas_personales","fin_reservas_cuotas_recurrentes","fin_prestamos_personales",
- "fin_compromisos_cuotas","fin_compromisos_cuotas_hijas","fin_outbox_personal","fin_retiros_deudas_personales_v1","fin_creditos","fin_ciclo_creditos_legacy_personales_v1","fin_correcciones_prestamos_personales_v1","fin_recibos_aprobacion_personales_v1","fin_borradores_conversacionales","fin_recibos_creacion_prestamos_personales_v1","fin_recibos_creacion_cuentas_personales_v1","fin_conciliaciones_cuentas_personales_v1","fin_ciclo_cuentas_personales_v1","fin_inversiones","fin_inversiones_patrimoniales","fin_activos","fin_activos_patrimoniales","fin_recibos_creacion_activos_personales_v1","fin_recibos_creacion_inversiones_personales_v1","fin_ciclo_activos_personales_v1","fin_ciclo_inversiones_personales_v1","fin_deudas_personales","fin_usuarios_patrimonio","fin_personas","fin_calendario_financiero","fin_capturas_copilot_personales_v1","fin_turnos_conversacionales_personales","fin_contexto_conversacional_personal","fin_eventos_calendario_ingreso_personales_v1","fin_imputaciones_pagos_personales_v1","fin_ciclo_borradores_personales_v1","fin_metas","fin_recibos_creacion_metas_personales_v1","fin_ciclo_metas_personales_v1","fin_cursor_metas_personales_v1","fin_recibos_revision_trabajo_personales_v1","fin_resoluciones_retiros_deudas_personales_v1","fin_transferencias_directas_personales_v1","fin_cierres_transferencias_personales_v1"
+ "fin_compromisos_cuotas","fin_compromisos_cuotas_hijas","fin_outbox_personal","fin_retiros_deudas_personales_v1","fin_creditos","fin_ciclo_creditos_legacy_personales_v1","fin_correcciones_prestamos_personales_v1","fin_recibos_aprobacion_personales_v1","fin_borradores_conversacionales","fin_recibos_creacion_prestamos_personales_v1","fin_recibos_creacion_cuentas_personales_v1","fin_conciliaciones_cuentas_personales_v1","fin_ciclo_cuentas_personales_v1","fin_inversiones","fin_inversiones_patrimoniales","fin_activos","fin_activos_patrimoniales","fin_recibos_creacion_activos_personales_v1","fin_recibos_creacion_inversiones_personales_v1","fin_ciclo_activos_personales_v1","fin_ciclo_inversiones_personales_v1","fin_deudas_personales","fin_usuarios_patrimonio","fin_personas","fin_calendario_financiero","fin_capturas_copilot_personales_v1","fin_turnos_conversacionales_personales","fin_contexto_conversacional_personal","fin_eventos_calendario_ingreso_personales_v1","fin_imputaciones_pagos_personales_v1","fin_ciclo_borradores_personales_v1","fin_metas","fin_recibos_creacion_metas_personales_v1","fin_ciclo_metas_personales_v1","fin_cursor_metas_personales_v1","fin_recibos_revision_trabajo_personales_v1","fin_resoluciones_retiros_deudas_personales_v1","fin_transferencias_directas_personales_v1","fin_cierres_transferencias_personales_v1","fin_recibos_tarjetas_personales_v1","fin_movimientos","fin_cabezas_v81","decisionchainheadpersonals","fin_migraciones_personales"
 ]);
+const VERSION_ACTUAL=36;
 const MAX_DOCS=5000,MAX_BYTES=16*1024*1024,AAD=Buffer.from("GRUK_PERSONAL_BACKUP_V1");
 const iso=s=>typeof s==="string"&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString()===s;
 const problema=m=>Object.assign(new Error(m),{code:"RESPALDO_PERSONAL_RECHAZADO"});
 const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
 function claveValida(clave){if(!Buffer.isBuffer(clave)||clave.length!==32)throw problema("Clave independiente de 32 bytes requerida");}
 function validarContenido(p){
- const alcance=p?.version===1?COLECCIONES.slice(0,12):p?.version===2?COLECCIONES.slice(0,13):p?.version===3?COLECCIONES.slice(0,15):p?.version===4?COLECCIONES.slice(0,16):p?.version===5?COLECCIONES.slice(0,18):p?.version===6?COLECCIONES.slice(0,19):p?.version===7?COLECCIONES.slice(0,20):p?.version===8?COLECCIONES.slice(0,21):p?.version===9?COLECCIONES.slice(0,22):p?.version===10?COLECCIONES.slice(0,24):p?.version===11?COLECCIONES.slice(0,27):p?.version===12?COLECCIONES.slice(0,28):p?.version===13?COLECCIONES.slice(0,29):p?.version===14?COLECCIONES.slice(0,30):p?.version===15?COLECCIONES.slice(0,33):p?.version===16?COLECCIONES.slice(0,34):p?.version===17?COLECCIONES.slice(0,37):p?.version===18?COLECCIONES.slice(0,38):p?.version===19?COLECCIONES.slice(0,39):p?.version===20?COLECCIONES.slice(0,40):p?.version===21?COLECCIONES.slice(0,42):[22,23,24,25,26,27,28,29,30,31].includes(p?.version)?COLECCIONES.slice(0,44):p?.version===32?COLECCIONES.slice(0,45):p?.version===33?COLECCIONES.slice(0,46):p?.version===34?COLECCIONES.slice(0,47):p?.version===35?COLECCIONES:[];
+ const alcance=p?.version===1?COLECCIONES.slice(0,12):p?.version===2?COLECCIONES.slice(0,13):p?.version===3?COLECCIONES.slice(0,15):p?.version===4?COLECCIONES.slice(0,16):p?.version===5?COLECCIONES.slice(0,18):p?.version===6?COLECCIONES.slice(0,19):p?.version===7?COLECCIONES.slice(0,20):p?.version===8?COLECCIONES.slice(0,21):p?.version===9?COLECCIONES.slice(0,22):p?.version===10?COLECCIONES.slice(0,24):p?.version===11?COLECCIONES.slice(0,27):p?.version===12?COLECCIONES.slice(0,28):p?.version===13?COLECCIONES.slice(0,29):p?.version===14?COLECCIONES.slice(0,30):p?.version===15?COLECCIONES.slice(0,33):p?.version===16?COLECCIONES.slice(0,34):p?.version===17?COLECCIONES.slice(0,37):p?.version===18?COLECCIONES.slice(0,38):p?.version===19?COLECCIONES.slice(0,39):p?.version===20?COLECCIONES.slice(0,40):p?.version===21?COLECCIONES.slice(0,42):[22,23,24,25,26,27,28,29,30,31].includes(p?.version)?COLECCIONES.slice(0,44):p?.version===32?COLECCIONES.slice(0,45):p?.version===33?COLECCIONES.slice(0,46):p?.version===34?COLECCIONES.slice(0,47):p?.version===35?COLECCIONES.slice(0,48):p?.version===36?COLECCIONES:[];
  if(!alcance.length||!Array.isArray(p.colecciones)||p.colecciones.length!==alcance.length||
   new Set(p.colecciones.map(c=>c.nombre)).size!==alcance.length||
   !iso(p.inicio)||!iso(p.fin)||Date.parse(p.fin)<Date.parse(p.inicio)||
@@ -68,8 +69,15 @@ async function catalogo(db){
   throw problema("Se requieren todas las colecciones ordinarias del alcance sin opciones especiales");
  return BSON.EJSON.stringify(rows.map(c=>({nombre:c.name,uuid:c.info?.uuid})).sort((a,b)=>a.nombre.localeCompare(b.nombre)),{relaxed:false});
 }
+// Todo historial protegido debe entrar en las capturas nuevas. Los paquetes antiguos
+// conservan su manifiesto exacto; no se inventan colecciones al leerlos.
+function verificarCoberturaProtegida({colecciones=COLECCIONES,protegidas=require("../security/ledgerPersonalDbPrivileges.service").COLECCIONES,referencias=["movimiento.model","cabezaV81.model","decisionChainHeadPersonal.model","migracionPersonal.model"].map(n=>require("../models/"+n).collection.collectionName)}={}){
+ const lista=x=>Array.isArray(x)&&x.length>0&&x.every(n=>typeof n==="string"&&n.length>0)&&new Set(x).size===x.length;
+ if(!lista(colecciones)||!lista(protegidas)||!lista(referencias)||[...protegidas,...referencias].some(n=>!colecciones.includes(n)))throw problema("Manifiesto no cubre todo el historial protegido");
+ return{version:1,colecciones:colecciones.length,historialProtegido:protegidas.length,referenciasRecuperacion:referencias.length,coberturaProtegidaCompleta:true,certificaRespaldoCompletoAplicacion:false};
+}
 async function crearRespaldo({cliente,base,clave,retenerHasta}){
- claveValida(clave);
+ claveValida(clave);verificarCoberturaProtegida();
  if(!cliente||typeof base!=="string"||!base||!iso(retenerHasta)||Date.parse(retenerHasta)<=Date.now())
   throw problema("Conexión, base y retención explícitas requeridas");
  const inicio=new Date(),t=performance.now(),db=cliente.db(base),antes=await catalogo(db),indices={};
@@ -94,7 +102,7 @@ async function crearRespaldo({cliente,base,clave,retenerHasta}){
  if(antes!==await catalogo(db))throw problema("El catálogo cambió durante la captura");
  for(const nombre of COLECCIONES)if(JSON.stringify(indices[nombre])!==JSON.stringify(indicesNormales(await db.collection(nombre).listIndexes({maxTimeMS:5000}).toArray())))
   throw problema("Los índices cambiaron durante la captura");
- const fin=new Date(),payload={version:35,inicio:inicio.toISOString(),fin:fin.toISOString(),retenerHasta,colecciones};
+ const fin=new Date(),payload={version:VERSION_ACTUAL,inicio:inicio.toISOString(),fin:fin.toISOString(),retenerHasta,colecciones};
  const archivo=cifrar(payload,clave);
  return {archivo,resumen:{sha256:sha(archivo),colecciones:colecciones.length,documentos:colecciones.reduce((n,c)=>n+c.documentos.length,0),
   bytes:archivo.length,capturaMs:Math.ceil(performance.now()-t),retenerHasta,certificaCustodiaIndependiente:false}};
@@ -138,4 +146,4 @@ async function restaurarEnEnsayo({uri,auth,archivo,clave}){
   throw problema("No se pudo completar la restauración; conservar destino en cuarentena");
  }finally{await cliente.close();}
 }
-module.exports={COLECCIONES,crearRespaldo,restaurarEnEnsayo,validarDestino,cifrar,descifrar};
+module.exports={VERSION_ACTUAL,COLECCIONES,verificarCoberturaProtegida,crearRespaldo,restaurarEnEnsayo,validarDestino,cifrar,descifrar};

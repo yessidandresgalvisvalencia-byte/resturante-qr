@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r196 — 4 de diciembre de 2026 (Colombia)
+## Corte vigente r197 — 4 de diciembre de 2026 (Colombia)
+
+HEAD5c13a95/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [RESPALDO_FUENTES_RECUPERACION_V81.md](RESPALDO_FUENTES_RECUPERACION_V81.md) conserva plan, criterios, evidencias, límites y siguiente paso.
+
+Un bloque prioritario de respaldo: V36 incorpora recibos de tarjeta/fuentes legacy/cabeceras/reporte de migración antes omitidos (53 colecciones), rechaza capturas sin todo historial protegido y conserva lectura V1–V35. Captura y restauración simuladas verifican BSON/índices y ausencia de sobrescritura.61 dirigidas aprobadas; módulo2167/9omisiones;ci:personal349/4;0 fallos. Fixture Mongo preparado, ejecución real pendiente. Inventario estático deja15 modelos fuera; no se afirma backup completo de la aplicación.
+
+Siguiente: clasificar/completar alcance restante y evidencia de restauración; cierre de solicitudes no aplicadas/obsoletas y revisión Outbox. CI exacta/Mongo autorizado/roles/índices, #407/custodia/auditoría independientes, backup durable/RPO-RTO, históricos/migración/seguridad/concurrencia/dispositivos/carga/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+
+## Antecedente r196 — 4 de diciembre de 2026 (Colombia)
 
 HEAD14e4fc0/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [TARJETA_COPIA_DIARIO_CICLO_V81.md](TARJETA_COPIA_DIARIO_CICLO_V81.md) conserva plan/criterios/evidencia/límites/siguiente paso.
 

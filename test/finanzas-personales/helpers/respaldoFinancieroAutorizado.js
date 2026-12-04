@@ -12,6 +12,7 @@ async function probarRespaldoFinancieroAutorizado({db,uri,password}){
   const antes=await conteos(),respaldo=await crearRespaldo({cliente:reader,base:db.databaseName,clave,retenerHasta:new Date(Date.now()+7*86400000).toISOString()});
   assert.deepEqual(await conteos(),antes);assert.equal(respaldo.resumen.certificaCustodiaIndependiente,false);
   const payload=descifrar(respaldo.archivo,clave);
+  assert.equal(payload.version,36);const nombreRecibosTarjeta=require("../../../modules/finanzas-personales/models/reciboOperacionTarjetaPersonal.model").collection.collectionName,tarjetasPayload=payload.colecciones.find(c=>c.nombre===nombreRecibosTarjeta);assert.ok(tarjetasPayload&&tarjetasPayload.documentos.length>0,"el fixture previo debe crear recibos originales de tarjeta");for(const raw of tarjetasPayload.documentos)require("../../../modules/finanzas-personales/services/operacionTarjetaRecuperablePersonal.service").verificar(BSON.deserialize(Buffer.from(raw,"base64")));
   assert.equal(payload.colecciones.length,COLECCIONES.length);assert.equal(respaldo.resumen.documentos,antes.reduce((n,[,c])=>n+c,0));
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),"gruk-backup-ensayo-")),archivo=path.join(dir,"respaldo.aesgcm.json");
   await fs.writeFile(archivo,respaldo.archivo,{mode:0o600,flag:"wx"});
@@ -26,6 +27,7 @@ async function probarRespaldoFinancieroAutorizado({db,uri,password}){
   const resultado=await restaurarEnEnsayo({uri:"mongodb://127.0.0.1:27018/"+destino,auth:{username:usuario,password:secreto},archivo:await fs.readFile(archivo),clave});
   assert.equal(resultado.verificado,true);assert.equal(resultado.documentos,respaldo.resumen.documentos);assert.equal(resultado.colecciones,COLECCIONES.length);
   assert.equal(await objetivo.collection("fin_cuentas_personales").countDocuments({_id:post}),0);
+  const tarjetasRestauradas=await objetivo.collection(nombreRecibosTarjeta).find({},{raw:true,maxTimeMS:5000}).sort({_id:1}).toArray();assert.deepEqual(tarjetasRestauradas.map(b=>b.toString("base64")),tarjetasPayload.documentos);for(const raw of tarjetasRestauradas)require("../../../modules/finanzas-personales/services/operacionTarjetaRecuperablePersonal.service").verificar(BSON.deserialize(raw));console.log("FP_RESPALDO_TARJETA_V36: recibos originales e índices incluidos, BSON exacto y verificación semántica en destino aislado");
   assert.equal(resultado.certificaRpoProduccion,false);assert.equal(resultado.certificaCustodiaIndependiente,false);
   assert.ok(resultado.restauracionMs>=0);assert.ok(resultado.edadRespaldoMs>=0);
   const guard=await objetivo.collection("__gruk_restore_guard").findOne({_id:"ensayo"});assert.equal(guard.estado,"VERIFICADO");
