@@ -56,3 +56,9 @@ Persisten CI exacta sin ejecuciones; Mongo autorizado según evidencias/MONGO_AR
 Ensayar archivado/recuperación en el almacenamiento independiente autorizado, verificar retención/acceso/llaves separados y medir RPO/RTO con datos sintéticos en destino aislado. Obtener CI exacta y evidencia de #407. Continuar procedimiento autorizado posterior a cuarentena (sesiones/derechos/consumidores) y cierre explícito de solicitudes no aplicadas con exclusión atómica y recibo recuperable.
 
 Sin merge a feature, main/Empresarial/Blushéa, despliegue Render ni costos nuevos. Tarea activa con trabajo independiente pendiente; no se promete ejecución ininterrumpida.
+
+## Publicación verificable
+
+Código `9cd56bffe7a7448b44f0694e9fb475b28c1c8aa1`, árbol `4e06ef7807792b3237c3afbe374a3abd1562d82a`, hijo directo de `fe4ca70675ee99d28a7c54ec1f66d7dc77e84298`. Cinco archivos del lote coinciden con el árbol local completo. Ref actualizada con expected_sha y force:false. PR #389 permanece abierto/no fusionado en la rama/base personales verificadas.
+
+A las07:51:04 Colombia del4 de diciembre de2026, Actions REST del SHA publicado sin filtro de evento devuelve `total_count:0`, `workflow_runs:[]`. No hay CI verde del lote; causa de ausencia no demostrada. Se publica este informe como checkpoint documental hijo del código probado; su SHA se obtiene del HEAD del PR y su padre identifica el código. Antes de continuar, verificar de nuevo HEAD/árbol/CI y pendientes. No hay aceptación final ni despliegue Render.
