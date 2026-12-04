@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r208 — 4 de diciembre de 2026 (Colombia)
+## Corte vigente r209 — 4 de diciembre de 2026 (Colombia)
+
+HEAD08bf0bc/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [INFORME_LOTE_OUTBOX_V81.md](INFORME_LOTE_OUTBOX_V81.md) conserva plan, aceptación, pruebas, límites y siguiente paso.
+
+Un bloque: informe acotado de intentos Outbox distingue publicados/fallidos/sinConfirmacion y fila adicional no intentada; servidor registra metadatos sin payload/identidades y advierte resultado parcial. API numérica previa conservada; sin cambios de fuentes, leases o gates.38 dirigidas aprobadas con DB/timers simulados; módulo/ci:personal en informe. No certifica entrega de navegador ni cola vacía/global ni monitoreo durable.
+
+Siguiente: antigüedad/backlog/legacy/equidad de reintentos, ensayos Mongo autorizados y cierre de solicitudes/recuperación posterior a cuarentena. CI exacta/Mongo autorizado/#407/custodia independiente/backup-RPO-RTO/históricos/seguridad/dispositivos/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+## Antecedente r208 — 4 de diciembre de 2026 (Colombia)
 
 HEAD6eee581/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [RECORDATORIOS_OUTBOX_ATOMICOS_V81.md](RECORDATORIOS_OUTBOX_ATOMICOS_V81.md) conserva plan, aceptación, pruebas, límites y siguiente paso.
 

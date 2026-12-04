@@ -157,6 +157,7 @@ async function registrarTransaccion(usuarioId,input,{session:externa=null,idMovi
 }
 async function publicarEvento(outbox){return require("./publicadorOutboxPersonal.service").publicar(outbox);}
 async function republicarPendientes(limite=100){return require("./publicadorOutboxPersonal.service").republicar(limite);}
+async function republicarPendientesConInforme(limite=100){return require("./publicadorOutboxPersonal.service").republicarConInforme(limite);}
 
 async function flujoPeriodo(usuarioId,{desde,hasta}){
  const inicio=new Date(desde),fin=new Date(hasta);if(Number.isNaN(inicio.getTime())||Number.isNaN(fin.getTime())||inicio>=fin)throw Object.assign(new Error("Periodo inválido"),{statusCode:400});
@@ -169,4 +170,4 @@ async function operacionHeredadaRetirada(){
 }
 const corregirTransaccion=operacionHeredadaRetirada;
 const anularTransaccion=operacionHeredadaRetirada;
-module.exports={registrarTransaccion,confirmarRegistroIntento,republicarPendientes,flujoPeriodo,anularTransaccion,corregirTransaccion};
+module.exports={registrarTransaccion,confirmarRegistroIntento,republicarPendientes,republicarPendientesConInforme,flujoPeriodo,anularTransaccion,corregirTransaccion};

@@ -41,7 +41,11 @@ const runCobros=crearTrabajoAuxiliar(()=>recordatoriosCobro.ejecutar(),
  ()=>console.error("[RECORDATORIOS_COBRO]","TRABAJO_NO_CONFIRMADO"));
 void runCobros();
 const recordatoriosTimer=setInterval(runCobros,60*60*1000);recordatoriosTimer.unref();
-const runOutbox=crearTrabajoAuxiliar(()=>flujoCaja.republicarPendientes(100),
+const runOutbox=crearTrabajoAuxiliar(async()=>{
+ const informe=await flujoCaja.republicarPendientesConInforme(100);
+ console.log("[FIN_PERSONAL_OUTBOX_LOTE]",JSON.stringify(informe));
+ if(informe.fallidos||informe.sinConfirmacion)console.error("[FIN_PERSONAL_OUTBOX]","LOTE_SIN_CONFIRMACION_COMPLETA");
+},
  ()=>console.error("[FIN_PERSONAL_OUTBOX]","TRABAJO_NO_CONFIRMADO"));
 void runOutbox();
 const outboxTimer=setInterval(runOutbox,60*1000);outboxTimer.unref();

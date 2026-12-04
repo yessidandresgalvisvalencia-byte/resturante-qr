@@ -20,7 +20,7 @@ test("permiso insuficiente, timeout, cursor fallido y catálogo inválido fallan
  }
 });
 function cargar(db,trabajos={}){
- const llamadas=[],rutas=new Map(),timers=[],errores=[];let conectado=false;
+ const llamadas=[],rutas=new Map(),timers=[],errores=[],logs=[];let conectado=false;
  const app={disable(){},set(){},use(){},post(){},get(r,h){rutas.set(r,h);}};
  const express=()=>app;express.json=express.urlencoded=express.static=()=>()=>{};
  const mongoose={connection:{db,get readyState(){return conectado?1:0;}},async connect(){llamadas.push("connect");conectado=true;},async disconnect(){llamadas.push("disconnect");conectado=false;}};
@@ -39,15 +39,15 @@ function cargar(db,trabajos={}){
   if(n==="./security/auditoriaIndicesMongoV81.service")return{async auditarIndicesMongoV81(){llamadas.push("indices");return{integridadIndices:"VERIFICADA"};}};
   if(n==="./services/macroCollector.service")return{async persistColombia(){llamadas.push("macro");}};
   if(n==="./services/recordatoriosCobro.service")return{async exigirIndices(){llamadas.push("indiceRecordatorios");if(trabajos.indicesFallan)throw Error("INDICE_PRIVADO");},async ejecutar(){llamadas.push("cobros");return trabajos.cobros?.();}};
-  if(n==="./services/flujoCajaPersonal.service")return{async republicarPendientes(limite){assert.equal(limite,100);llamadas.push("outbox");return trabajos.outbox?.();}};
+  if(n==="./services/flujoCajaPersonal.service")return{async republicarPendientesConInforme(limite){assert.equal(limite,100);llamadas.push("outbox");await trabajos.outbox?.();return trabajos.informe||{version:"FP_LOTE_OUTBOX_V1",limite:100,seleccionados:0,hayMasAlSeleccionar:false,publicados:0,sinConfirmacion:0,fallidos:0,resultado:"SIN_CANDIDATOS"};}};
   if(n==="./services/trabajoAuxiliarPersonal.service")return require("../../modules/finanzas-personales/services/trabajoAuxiliarPersonal.service");
   if(n.startsWith("./"))return{async exigirIndices(){llamadas.push("indiceServicio");}};
   return require(n);
  };
- const contexto={require:req,module:{exports:{}},__dirname:path.resolve(__dirname,"../../modules/finanzas-personales"),Buffer,process:{env},console:{log(){},error(...x){errores.push(x);}},setInterval(fn,ms){llamadas.push("timer");timers.push({fn,ms,unreferenced:false});return{unref(){timers.at(-1).unreferenced=true;}};}};
+ const contexto={require:req,module:{exports:{}},__dirname:path.resolve(__dirname,"../../modules/finanzas-personales"),Buffer,process:{env},console:{log(...x){logs.push(x);},error(...x){errores.push(x);}},setInterval(fn,ms){llamadas.push("timer");timers.push({fn,ms,unreferenced:false});return{unref(){timers.at(-1).unreferenced=true;}};}};
  vm.runInNewContext(fs.readFileSync(path.join(contexto.__dirname,"server.js"),"utf8"),contexto);
  const salud=()=>{let status,body;const res={set(){return this;},status(n){status=n;return this;},json(x){body=x;}};rutas.get("/healthz")({},res);return{status,ok:body.ok};};
- return{...contexto.module.exports,llamadas,salud,timers,errores};
+ return{...contexto.module.exports,llamadas,salud,timers,errores,logs};
 }
 test("servidor rechaza marcas de ensayo antiguas/nuevas antes de HTTP y trabajos, desconecta y deja salud 503",async()=>{
  for(const estado of ["INCOMPLETO","VERIFICADO","VERIFICADO_EN_CUARENTENA","APROBADO",null]){
@@ -87,6 +87,16 @@ test("servidor contiene fallos de ambos trabajos con log fijo y reintento poster
  assert.equal(s.errores.length,2);for(const x of s.errores){assert.ok(["[FIN_PERSONAL_OUTBOX]","[RECORDATORIOS_COBRO]"].includes(x[0]));assert.equal(x[1],"TRABAJO_NO_CONFIRMADO");assert.equal(x.length,2);}
  fallar=false;for(const timer of s.timers)assert.deepEqual(await timer.fn(),{estado:"COMPLETADO"});
  assert.equal(s.llamadas.filter(x=>x==="outbox").length,2);assert.equal(s.llamadas.filter(x=>x==="cobros").length,2);assert.deepEqual(s.salud(),{status:200,ok:true});assert.equal(s.errores.length,2);
+});
+test("servidor registra informe parcial agregado y advertencia sin convertirlo en recibo de entrega",async()=>{
+ const informe={version:"FP_LOTE_OUTBOX_V1",limite:100,seleccionados:3,hayMasAlSeleccionar:true,publicados:1,sinConfirmacion:1,fallidos:1,resultado:"CON_FALLOS"},s=cargar(dbPara([]),{informe});await s.start();await new Promise(r=>setImmediate(r));
+ const registros=s.logs.filter(x=>x[0]==="[FIN_PERSONAL_OUTBOX_LOTE]");assert.equal(registros.length,1);assert.deepEqual(JSON.parse(registros[0][1]),informe);
+ assert.deepEqual(s.errores,[["[FIN_PERSONAL_OUTBOX]","LOTE_SIN_CONFIRMACION_COMPLETA"]]);assert.deepEqual(s.salud(),{status:200,ok:true});
+ assert.deepEqual(await s.timers.find(x=>x.ms===60000).fn(),{estado:"COMPLETADO"});assert.equal(s.logs.filter(x=>x[0]==="[FIN_PERSONAL_OUTBOX_LOTE]").length,2);assert.equal(s.errores.length,2);
+});
+test("servidor no imprime informe vacío ante fallo de consulta ni alerta por lote vacío válido",async()=>{
+ const s=cargar(dbPara([]));await s.start();await new Promise(r=>setImmediate(r));assert.equal(s.errores.length,0);assert.equal(JSON.parse(s.logs.find(x=>x[0]==="[FIN_PERSONAL_OUTBOX_LOTE]")[1]).resultado,"SIN_CANDIDATOS");
+ const f=cargar(dbPara([]),{outbox:()=>{throw Error("mongodb://PRIVADO");}});await f.start();await new Promise(r=>setImmediate(r));assert.equal(f.logs.some(x=>x[0]==="[FIN_PERSONAL_OUTBOX_LOTE]"),false);assert.deepEqual(f.errores,[["[FIN_PERSONAL_OUTBOX]","TRABAJO_NO_CONFIRMADO"]]);assert.doesNotMatch(JSON.stringify([...f.logs,...f.errores]),/PRIVADO/);
 });
 test("paquete cifrado restaurado o parcial bloquea el arranque sin alterar BSON",async()=>{
  const B=require("../../modules/finanzas-personales/services/respaldoFinancieroPersonal.service"),crypto=require("node:crypto"),{origen,destino,conDestino}=require("./helpers/respaldoPersonalFake"),{u,id}=require("./helpers/tarjetaPersistenciaFake");

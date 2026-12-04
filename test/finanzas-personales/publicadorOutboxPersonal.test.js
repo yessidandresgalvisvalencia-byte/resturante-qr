@@ -27,3 +27,27 @@ test("fallos antes de claim o al confirmar no autorizan actualización de otro t
 test("campo lease opcional no requiere nuevo índice ni altera fuentes financieras",()=>{assert.equal(O.schema.path("leaseId").instance,"String");assert.equal(O.schema.indexes().some(([k])=>Object.hasOwn(k,"leaseId")),false);assert.equal(mongoose.isObjectIdOrHexString(id),true);});
 test("publicador espera al acuse y conserva ERROR ante fallo o respuesta ajena",async()=>{let rechazar,iniciar;const inicio=new Promise(r=>iniciar=r);await conFake(async f=>{const p=P.publicar({_id:id});await inicio;assert.equal(f.rows[0].estado,"PUBLICANDO");assert.equal(f.updates.length,0);rechazar(Error("PRIVADO"));await assert.rejects(p,codigo);assert.equal(f.rows[0].estado,"ERROR");},{emit:()=>{iniciar();return new Promise((_,r)=>rechazar=r);}});await conFake(async f=>{personalEventBus.emitFinancialConAcuse=async()=>({version:"FP_ACUSE_BUS_V1",eventId:"AJENO",usuarioId:uid,consumidoresConfirmados:1});await assert.rejects(P.publicar({_id:id}),codigo);assert.equal(f.rows[0].estado,"ERROR");});});
 test("bus real sin oyente no confirma; receptor async habilita reintento con identidad original",async()=>{await conFake(async f=>{personalEventBus.emitFinancialConAcuse=Object.getPrototypeOf(personalEventBus).emitFinancialConAcuse;await assert.rejects(P.publicar({_id:id}),codigo);assert.equal(f.rows[0].estado,"ERROR");let recibidos=0;const recibir=async e=>{recibidos++;assert.equal(e.eventId,f.rows[0].eventId);assert.equal(e.usuarioId,uid);};personalEventBus.on("GASTO_REGISTRADO",recibir);try{assert.equal(await P.publicar({_id:id}),true);assert.equal(f.rows[0].acuseVersion,"FP_ACUSE_BUS_V1");assert.equal(f.rows[0].consumidoresConfirmados,1);assert.equal(recibidos,1);}finally{personalEventBus.off("GASTO_REGISTRADO",recibir);}});});
+test("informe de lote distingue confirmados, fallidos e inciertos y no pierde candidatos posteriores",async()=>{
+ const ids=[id,"507f1f77bcf86cd799439021","507f1f77bcf86cd799439022","507f1f77bcf86cd799439023"];let fallar=true;
+ await conFake(async f=>{
+  const reclamar=O.findOneAndUpdate;O.findOneAndUpdate=async(...args)=>args[0]._id===ids[2]?null:reclamar(...args);
+  const fuentes=f.rows.map(sustancia);let r;
+  try{r=await require("../../modules/finanzas-personales/services/flujoCajaPersonal.service").republicarPendientesConInforme(3);}finally{O.findOneAndUpdate=reclamar;}
+  assert.deepEqual(r,{version:"FP_LOTE_OUTBOX_V1",limite:3,seleccionados:3,hayMasAlSeleccionar:true,publicados:1,sinConfirmacion:1,fallidos:1,resultado:"CON_FALLOS"});
+  assert.equal(r.seleccionados,r.publicados+r.sinConfirmacion+r.fallidos);assert.equal(f.rows[1].estado,"ERROR");assert.equal(f.rows[3].estado,"PENDIENTE");assert.equal(f.rows[3].intentos,0);assert.deepEqual(f.rows.map(sustancia),fuentes);
+  assert.doesNotMatch(JSON.stringify(r),/PRIVADO|usuarioId|eventId|montoMinor|payload|507f/);
+  fallar=false;const segundo=await P.republicarConInforme(3);assert.equal(segundo.publicados,3);assert.equal(segundo.fallidos,0);assert.equal(segundo.resultado,"FINALIZADO");assert.equal(segundo.hayMasAlSeleccionar,false);assert.deepEqual(f.rows.map(sustancia),fuentes);
+ },{rows:ids.map((_id,i)=>fila({_id,eventId:"evento_"+i})),emit:({event})=>{if(fallar&&event.eventId==="evento_1")throw Error("mongodb://PRIVADO");}});
+});
+test("acuse no aplicado después de emitir se informa incierto sin afirmar que no hubo envío",async()=>{
+ await conFake(async f=>{const r=await P.republicarConInforme(1);assert.equal(r.resultado,"SIN_CONFIRMACION");assert.equal(r.sinConfirmacion,1);assert.equal(r.publicados,0);assert.equal(r.fallidos,0);assert.equal(f.emisiones.length,1);assert.equal(f.rows[0].estado,"PUBLICANDO");assert.equal(f.rows[0].leaseId,"nuevo_propietario");},{update:({rows,u})=>{if(u.$set.estado==="PUBLICADO")rows[0].leaseId="nuevo_propietario";}});
+});
+test("lote sin candidatos es observación de selección y no publica ni inventa estado global",async()=>{
+ await conFake(async f=>{const r=await P.republicarConInforme(5);assert.deepEqual(r,{version:"FP_LOTE_OUTBOX_V1",limite:5,seleccionados:0,hayMasAlSeleccionar:false,publicados:0,sinConfirmacion:0,fallidos:0,resultado:"SIN_CANDIDATOS"});assert.equal(f.claims.length,0);assert.equal(f.emisiones.length,0);},{rows:[]});
+});
+test("error de consulta o respuesta inválida no produce un informe de éxito parcial inventado",async()=>{
+ await conFake(async f=>{for(const respuesta of [null,{},Array(3).fill({_id:id})]){O.find=()=>({select(){return this;},sort(){return this;},limit(){return this;},maxTimeMS(){return this;},async lean(){return respuesta;}});await assert.rejects(P.republicarConInforme(1),codigo);}O.find=()=>{throw Error("URI_PRIVADA");};await assert.rejects(P.republicarConInforme(1),codigo);assert.equal(f.claims.length,0);assert.equal(f.updates.length,0);});
+});
+test("informe rechaza límites ambiguos antes de consultar y API anterior conserva número",async()=>{
+ await conFake(async f=>{for(const n of [0,-1,501,1.5,NaN,Infinity,"100",null])await assert.rejects(P.republicarConInforme(n),codigo);assert.equal(f.consultas.length,0);assert.equal(await P.republicar(1),1);assert.equal(typeof await P.republicar(1),"number");});
+});

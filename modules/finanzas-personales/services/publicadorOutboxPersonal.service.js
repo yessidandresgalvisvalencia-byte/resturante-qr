@@ -22,13 +22,18 @@ async function publicar(referencia){
   throw falla();
  }
 }
-async function republicar(limite=100){
+async function republicarConInforme(limite=100){
  if(!Number.isSafeInteger(limite)||limite<1||limite>500)throw falla();
  try{
   // Reclamación/recuperación vencida ocurren juntas, por evento. Sin reset masivo.
-  const docs=await O.find(elegibles(Date.now())).select("_id").sort({createdAt:1,_id:1}).limit(limite).maxTimeMS(5000).lean();
-  let publicados=0;for(const doc of docs)try{if(await publicar(doc))publicados++;}catch{}
-  return publicados;
+  const docs=await O.find(elegibles(Date.now())).select("_id").sort({createdAt:1,_id:1}).limit(limite+1).maxTimeMS(5000).lean();
+  if(!Array.isArray(docs)||docs.length>limite+1)throw falla();
+  const informe={version:"FP_LOTE_OUTBOX_V1",limite,seleccionados:Math.min(docs.length,limite),hayMasAlSeleccionar:docs.length>limite,publicados:0,sinConfirmacion:0,fallidos:0};
+  for(const doc of docs.slice(0,limite))try{if(await publicar(doc))informe.publicados++;else informe.sinConfirmacion++;}catch{informe.fallidos++;}
+  // false también puede significar acuse incierto después de emitir, no solo ausencia de claim.
+  informe.resultado=informe.fallidos?"CON_FALLOS":informe.sinConfirmacion?"SIN_CONFIRMACION":informe.seleccionados?"FINALIZADO":"SIN_CANDIDATOS";
+  return informe;
  }catch{throw falla();}
 }
-module.exports={LEASE_MS,publicar,republicar};
+async function republicar(limite=100){return(await republicarConInforme(limite)).publicados;}
+module.exports={LEASE_MS,publicar,republicar,republicarConInforme};
