@@ -18,7 +18,7 @@ async function guardarInventario() {
       unidad: document.getElementById("inventarioUnidad").value,
       proveedor: document.getElementById("inventarioProveedor").value,
       fechaCompra: document.getElementById("inventarioCompra").value,
-      fechaVencimiento: document.getElementById("inventarioVencimiento").value
+      fechaVencimiento: document.getElementById("inventarioVencimiento").value || null
     };
 
     const res = await grukFetch("/api/inventario", {
@@ -214,7 +214,7 @@ async function cargarInventario() {
                   ${
                     producto.fechaVencimiento
                       ? producto.fechaVencimiento.split("T")[0]
-                      : "-"
+                      : "No aplica"
                   }
                 </td>
                 <td>
