@@ -43,3 +43,9 @@ Mongo autorizado sigue pendiente: evidencia r172 en evidencias/MONGO_ARRANQUE_LO
 Construir intención confirmada en UI con diario estable, clave/cuerpo y recibo recuperables, doble clic y cambio de sesión; admitir POST público solo junto con ese flujo y sus controles/pruebas. Completar cierre/adopción de solicitudes no aplicadas u obsoletas sin borrar originales. Añadir historial completo de claves de ciclo y archivo portable sin pérdida (ultimaSolicitudId recupera únicamente la última). Ejecutar fixture Mongo en entorno autorizado y obtener CI del SHA exacto. Mantener gates; no fusionar a feature ni desplegar hasta cerrar todos los criterios.
 
 GitHub y producción son estados distintos: este lote no modifica main, Empresarial, Blushéa, Render, datos reales ni costos. La tarea permanece activa; la continuidad depende de próximas ejecuciones y disponibilidad externa.
+
+## Publicación y checkpoint
+
+Código publicado `1b9bf37742bfbc97e0646c44c34b3597cd1465db`, árbol `f5150a6ea74dad36639ec4ebf29efea71e4c2e7c`, hijo del HEAD revisado; 15 archivos exclusivamente personales, árbol remoto idéntico al índice validado. Actualización con expected_sha y force:false, sin reescribir historia. Consulta Actions REST sin filtro de evento a las 01:08:59 Colombia del 4 de diciembre: total_count=0, workflow_runs=[] para ese SHA; no se declara CI verde ni se altera un gate. GitHub informa mergeable:false aunque la comparación local inicial no encontró conflictos: no autoriza integración; revalidar ambas ramas antes de ella.
+
+Este documento actualizado se publica como commit documental hijo del código anterior; su SHA definitivo se obtiene del HEAD del PR #389 y del historial Git (evita una autorreferencia imposible). Siguiente ejecución: verificar ese HEAD, CI y #407, continuar UI/diario de ciclo e integración segura. Producción sigue sin cambios.
