@@ -31,7 +31,7 @@ function escaparRegex(valor) {
 function calcularEstadoInventario(producto, hoy) {
   const cantidad = Number(producto.cantidad || 0);
   if (cantidad <= 0) return { estado: "agotado", diasRestantes: producto.fechaVencimiento ? 0 : null };
-  if (!producto.fechaVencimiento) return { estado: producto.estado || "vigente", diasRestantes: null };
+  if (!producto.fechaVencimiento) return { estado: "vigente", diasRestantes: null };
   const vencimiento = new Date(producto.fechaVencimiento);
   vencimiento.setHours(0, 0, 0, 0);
   const diasRestantes = Math.ceil((vencimiento - hoy) / (1000 * 60 * 60 * 24));
@@ -60,6 +60,7 @@ router.post(
   async (req, res) => {
   try {
     const datos = { ...req.body };
+    if (datos.fechaVencimiento === "" || datos.fechaVencimiento == null) datos.fechaVencimiento = null;
     // Reject orphan inventory and caller-controlled audit/lifecycle state.
     // The model allows legacy null restaurantId, but new writes must not.
     if (datos.restaurantId != null && (typeof datos.restaurantId !== "string" ||
