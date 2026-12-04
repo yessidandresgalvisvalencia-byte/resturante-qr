@@ -18,5 +18,7 @@ async function probarPublicadorOutboxAutorizado(usuarioExistente){
   assert.equal(await P.publicar({_id:doc._id}),false);const final=await O.findById(doc._id).lean();assert.equal(final.estado,"PUBLICADO");assert.equal(final.intentos,2);assert.equal(final.leaseId,null);assert.equal(new Set(tokens).size,2);assert.equal(emisiones.length,2);assert.equal(new Set(emisiones.map(e=>e.eventId)).size,1);assert.ok(emisiones.every(e=>e.usuarioId===String(u)));assert.deepEqual(final.payload,doc.payload);assert.deepEqual(await foto(),antes);
   console.log("FP_OUTBOX_LEASE_PROPIO_V1: acuse vencido no modifica concesión nueva; mismo eventId/payload, fuentes/caja intactas");
  }finally{personalEventBus.emitFinancial=emitir;O.updateOne=actualizar;}
+ await require("./consumidorRecuperableAutorizado").probarConsumidorRecuperableAutorizado();
+ assert.deepEqual(await foto(),antes);
 }
 module.exports={probarPublicadorOutboxAutorizado};

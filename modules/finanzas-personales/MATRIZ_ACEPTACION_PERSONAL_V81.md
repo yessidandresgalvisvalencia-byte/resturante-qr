@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r203 — 4 de diciembre de 2026 (Colombia)
+## Corte vigente r204 — 4 de diciembre de 2026 (Colombia)
+
+HEAD5fe0be0/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [CONSUMIDOR_RECUPERABLE_PERSONAL_V81.md](CONSUMIDOR_RECUPERABLE_PERSONAL_V81.md) conserva plan, criterios, resultados, límites y siguiente paso.
+
+Un bloque: avisos distinguen PROCESANDO/ERROR/COMPLETADO con contenido/usuario/concesión propios; fallos conservan marcador, reemisión recupera vencido y solo completado prueba duplicado. Legacy ambiguo queda intacto para revisión.28 dirigidas aprobadas con integración realtime/modelo simulados; módulo/ci:personal en informe. Fixture Mongo preparado, no ejecutado físicamente. No acredita entrega exactamente una vez ni acuse de navegador.
+
+Siguiente: acuse/reemisión verificable de pendientes y modo Mongo transaccional; cierre seguro de solicitudes/recuperación posterior a cuarentena. CI exacta/Mongo autorizado/roles/índices, #407/custodia/auditoría independientes, backup-RPO/RTO, históricos/migración/seguridad/dispositivos/carga/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+
+## Antecedente r203 — 4 de diciembre de 2026 (Colombia)
 
 HEAD03ea09e/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [OUTBOX_CONCESION_PROPIA_V81.md](OUTBOX_CONCESION_PROPIA_V81.md) conserva plan, criterios, resultados, límites y siguiente paso.
 
