@@ -34,3 +34,8 @@ Se añadió `test/gruk/ledger-v81-mongo-idempotencia-real.test.js` para comproba
 - Ejecutar `npm run test:personal:mongo-idempotencia` tras levantar el replica set local y configurar su URI. **Este comando exige la URI antes de ejecutar** y falla con código distinto de cero si no se proporcionó una instancia de pruebas válida. Para CI, usar un servicio MongoDB efímero dedicado y revisar que el test termine sin fallos ni omisiones.
 - La limpieza elimina únicamente registros de los dos identificadores aleatorios generados por la prueba; no realiza `dropDatabase`.
 - No alcanza los endpoints HTTP, el JWT real ni el entorno de producción. Esas pruebas siguen pendientes antes del despliegue.
+
+
+## Respaldo operativo personal (desarrollo, sin despliegue)
+
+[Operación de captura y verificación offline](OPERACION_RESPALDO_SOLO_LECTURA_V81.md): herramienta con credencial de lectura y llave por descriptor heredado. Conserva originales, exige archivo privado y no restaura ni borra. Custodia/retención independientes, Mongo autorizado, CI exacta y aceptación final continúan pendientes.

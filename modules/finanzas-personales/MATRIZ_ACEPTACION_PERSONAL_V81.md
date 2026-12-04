@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r200 — 4 de diciembre de 2026 (Colombia)
+## Corte vigente r201 — 4 de diciembre de 2026 (Colombia)
+
+HEAD70b9290/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [OPERACION_RESPALDO_SOLO_LECTURA_V81.md](OPERACION_RESPALDO_SOLO_LECTURA_V81.md) conserva plan, criterios, resultados, límites y siguiente paso.
+
+Un bloque: herramienta explícita de captura/archivo con auditoría de credencial solo lectura, llave fd3 privada y verificación offline por SHA; sin comando de borrado/restauración ni automatización instalada.25 dirigidas aprobadas;ci:personal349/4 omitidas,0 fallos. Módulo completo en informe. Captura con Mongo simulado, archivo/CLI offline reales; fixture Mongo preparado, no ejecutado físicamente.
+
+Siguiente: ensayo autorizado con almacenamiento independiente y RPO/RTO; procedimiento posterior a cuarentena/cierre seguro de solicitudes. CI exacta/Mongo autorizado/roles/índices, #407/custodia/auditoría independientes, históricos/migración/seguridad/concurrencia/dispositivos/carga/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+
+## Antecedente r200 — 4 de diciembre de 2026 (Colombia)
 
 HEAD fe4ca70/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [ARCHIVO_RESPALDO_VERIFICADO_V81.md](ARCHIVO_RESPALDO_VERIFICADO_V81.md) conserva plan, criterios, pruebas, límites y siguiente paso.
 

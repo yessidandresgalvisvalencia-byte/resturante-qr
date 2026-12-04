@@ -7,6 +7,10 @@ async function probarRespaldoFinancieroAutorizado({db,uri,password}){
  const clave=crypto.randomBytes(32),destino="gruk_v81_restore_test_"+crypto.randomBytes(8).toString("hex"),usuario="restore_"+crypto.randomBytes(5).toString("hex"),secreto=crypto.randomBytes(24).toString("hex");
  try{
   await reader.connect();const origen=reader.db(db.databaseName);
+  const {validarLectura}=require("../../../modules/finanzas-personales/tools/respaldoPersonal");
+  assert.equal(validarLectura(await origen.command({connectionStatus:1,showPrivileges:true}),db.databaseName,COLECCIONES).soloLectura,true);
+  assert.throws(()=>validarLectura({ok:1,authInfo:{authenticatedUsers:[{user:"ensayo",db:db.databaseName}],authenticatedUserRoles:[{role:"inseguro",db:db.databaseName}],authenticatedUserPrivileges:[{resource:{db:db.databaseName,collection:""},actions:["find","listCollections","listIndexes","insert"]}]}},db.databaseName,COLECCIONES),e=>e.code==="RESPALDO_OPERATIVO_RECHAZADO");
+  console.log("FP_RESPALDO_SOLO_LECTURA_V1: privilegios efectivos del lector verificados antes de capturar; escritura rechazada");
   await assert.rejects(origen.collection(COLECCIONES[0]).updateOne({_id:"sin-coincidencia"},{$set:{valor:1}}),e=>e.code===13);
   const conteos=async()=>Promise.all(COLECCIONES.map(async n=>[n,await origen.collection(n).countDocuments({})]));
   const antes=await conteos(),respaldo=await crearRespaldo({cliente:reader,base:db.databaseName,clave,retenerHasta:new Date(Date.now()+7*86400000).toISOString()});
