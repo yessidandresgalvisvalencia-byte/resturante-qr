@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r187 — 3 de diciembre de 2026 (Colombia)
+## Corte vigente r188 — 3 de diciembre de 2026 (Colombia)
+
+Padre4a08423a/base652126a verificados;389 abierto/no fusionado,407 issue abierto/cuatro comentarios;Actions padre sin runs. [TARJETA_INTERFAZ_RECUPERABLE_V81.md](TARJETA_INTERFAZ_RECUPERABLE_V81.md) conserva plan/criterios/evidencias/límites/checkpoint/siguiente paso.
+
+Un bloque: formulario tarjeta con listado propio/confirmación/fecha explícita y solicitud estable conservada; API valida y guarda recibo antes de liberar pendiente. GET/reintento explícito original, historial local100/1MiB sin poda, aislamiento/doble clic/control asíncrono.15 nuevas/44dirigidas OK; módulo2046aprobadas/9omisiones;ci:personal349/4;0fallos/cancelaciones. Helper FP_TARJETA_INTERFAZ_RECIBO preparado en fixture Mongo existente, ejecución real/dispositivos pendientes. No acredita backup independiente ni compensación de deuda/cupo.
+
+Siguiente: compensaciones tarjeta, cierre/adopción de solicitudes antiguas/no aplicadas, archivo/copia protegida de referencias y callers de aprobación; inventario total. CI/Mongo autorizado/roles/índices/compatibilidad, #407/custodia/auditoría independientes, backups/retención/accesos/credenciales/restore aislado/RPO-RTO, históricos/migración/UI/dispositivos/seguridad/concurrencia/carga/informe final pendientes. Sin reservas reales, merge, Render, main, Empresarial, Blushéa, datos reales ni costos; tarea activa.
+
+
+## Antecedente r187 — 3 de diciembre de 2026 (Colombia)
 
 Padrec1798ae0/base652126a verificados;389 abierto/no fusionado,407 issue abierto/cuatro comentarios;Actions padre sin runs. [TARJETA_RECIBO_RECUPERABLE_V81.md](TARJETA_RECIBO_RECUPERABLE_V81.md) conserva plan/criterios/evidencias/contrato/límites/checkpoint/siguiente paso.
 
