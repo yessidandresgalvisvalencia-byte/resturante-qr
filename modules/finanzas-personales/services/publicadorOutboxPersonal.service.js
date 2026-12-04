@@ -1,0 +1,33 @@
+"use strict";
+const crypto=require("node:crypto"),mongoose=require("mongoose"),O=require("../models/outboxPersonal.model"),{personalEventBus}=require("../events/eventBusPersonal");
+const LEASE_MS=5*60*1000;
+const falla=()=>Object.assign(Error("No se pudo confirmar la publicación personal; el evento se conserva"),{code:"OUTBOX_PERSONAL_NO_CONFIRMADO"});
+const elegibles=ahora=>({$or:[{estado:{$in:["PENDIENTE","ERROR"]}},{estado:"PUBLICANDO",reclamadoEn:{$type:"date",$lte:new Date(ahora-LEASE_MS)}}]});
+async function publicar(referencia){
+ let reclamado,leaseId;
+ try{
+  if(!mongoose.isObjectIdOrHexString(referencia?._id))throw falla();
+  const ahora=Date.now();leaseId=crypto.randomUUID();
+  reclamado=await O.findOneAndUpdate({_id:referencia._id,...elegibles(ahora)},{$set:{estado:"PUBLICANDO",reclamadoEn:new Date(ahora),leaseId},$inc:{intentos:1}},{returnDocument:"after",maxTimeMS:5000});
+  if(!reclamado)return false;
+  if(reclamado.leaseId!==leaseId||reclamado.estado!=="PUBLICANDO")throw falla();
+  // Una respuesta de claim demasiado tardía no autoriza emitir con lease vencido.
+  if(Date.now()>=ahora+LEASE_MS)return false;
+  personalEventBus.emitFinancial(reclamado.eventName,{eventId:reclamado.eventId,usuarioId:reclamado.usuarioId.toString(),aggregateId:reclamado.aggregateId.toString(),payload:reclamado.payload});
+  const r=await O.updateOne({_id:reclamado._id,estado:"PUBLICANDO",leaseId},{$set:{estado:"PUBLICADO",publicadoEn:new Date(),reclamadoEn:null,leaseId:null,ultimoError:null}},{maxTimeMS:5000});
+  return r?.modifiedCount===1;
+ }catch{
+  if(reclamado&&leaseId)try{await O.updateOne({_id:reclamado._id,estado:"PUBLICANDO",leaseId},{$set:{estado:"ERROR",reclamadoEn:null,leaseId:null,ultimoError:"PUBLICACION_NO_CONFIRMADA"}},{maxTimeMS:5000});}catch{}
+  throw falla();
+ }
+}
+async function republicar(limite=100){
+ if(!Number.isSafeInteger(limite)||limite<1||limite>500)throw falla();
+ try{
+  // Reclamación/recuperación vencida ocurren juntas, por evento. Sin reset masivo.
+  const docs=await O.find(elegibles(Date.now())).select("_id").sort({createdAt:1,_id:1}).limit(limite).maxTimeMS(5000).lean();
+  let publicados=0;for(const doc of docs)try{if(await publicar(doc))publicados++;}catch{}
+  return publicados;
+ }catch{throw falla();}
+}
+module.exports={LEASE_MS,publicar,republicar};

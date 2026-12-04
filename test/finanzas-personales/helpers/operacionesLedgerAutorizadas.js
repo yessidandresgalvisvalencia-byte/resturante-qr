@@ -96,6 +96,7 @@ async function probarCajaAutorizada(){
  await assert.rejects(Tx.deleteOne({_id:gasto._id},{middleware:false}),e=>e.code===13);
  await assert.rejects(Tx.bulkWrite([{updateOne:{filter:{_id:gasto._id},update:{$set:{montoMinor:1}}}}],{middleware:false}),e=>e.code===13);
  assert.deepEqual(await Tx.find({usuarioId}).sort({_id:1}).lean(),fuentes);
+ await require("./publicadorOutboxAutorizado").probarPublicadorOutboxAutorizado(usuarioId);
 }
 
 async function probarCadenaV81Autorizada(){

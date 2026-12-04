@@ -152,15 +152,12 @@ async function registrarTransaccion(usuarioId,input,{session:externa=null,idMovi
   };
   if(externa)await ejecutar();else await session.withTransaction(ejecutar,{readConcern:{level:"snapshot"},writeConcern:{w:"majority"},readPreference:"primary"});
  }finally{if(!externa)await session.endSession();}
- if(!externa)try{await publicarEvento(outbox);}catch(err){console.error("[FIN_PERSONAL_OUTBOX_POST_COMMIT]",err);}
+ if(!externa)try{await publicarEvento(outbox);}catch(err){console.error("[FIN_PERSONAL_OUTBOX_POST_COMMIT]","PUBLICACION_NO_CONFIRMADA");}
  return tx;
 }
-async function publicarEvento(outbox){
- try{const claimed=await Outbox.findOneAndUpdate({_id:outbox._id,estado:{$in:["PENDIENTE","ERROR"]}},{$set:{estado:"PUBLICANDO",reclamadoEn:new Date()},$inc:{intentos:1}},{returnDocument:"after"});if(!claimed)return false;personalEventBus.emitFinancial(claimed.eventName,{eventId:claimed.eventId,usuarioId:claimed.usuarioId.toString(),aggregateId:claimed.aggregateId.toString(),payload:claimed.payload});
-  await Outbox.updateOne({_id:claimed._id,estado:"PUBLICANDO"},{$set:{estado:"PUBLICADO",publicadoEn:new Date(),reclamadoEn:null,ultimoError:null}});return true;
- }catch(err){await Outbox.updateOne({_id:outbox._id,estado:"PUBLICANDO"},{$set:{estado:"ERROR",reclamadoEn:null,ultimoError:String(err.message||err).slice(0,500)}});throw err;}
-}
-async function republicarPendientes(limite=100){const expirado=new Date(Date.now()-5*60*1000);await Outbox.updateMany({estado:"PUBLICANDO",reclamadoEn:{$lte:expirado}},{$set:{estado:"ERROR",reclamadoEn:null,ultimoError:"Lease de publicación expirado; reintento seguro"}});const docs=await Outbox.find({estado:{$in:["PENDIENTE","ERROR"]}}).sort({createdAt:1}).limit(Math.min(limite,500));let publicados=0;for(const doc of docs){try{if(await publicarEvento(doc))publicados++;}catch(_){}}return publicados;}
+async function publicarEvento(outbox){return require("./publicadorOutboxPersonal.service").publicar(outbox);}
+async function republicarPendientes(limite=100){return require("./publicadorOutboxPersonal.service").republicar(limite);}
+
 async function flujoPeriodo(usuarioId,{desde,hasta}){
  const inicio=new Date(desde),fin=new Date(hasta);if(Number.isNaN(inicio.getTime())||Number.isNaN(fin.getTime())||inicio>=fin)throw Object.assign(new Error("Periodo inválido"),{statusCode:400});
  const rows=await consultarPeriodo({usuarioId,desde:inicio.toISOString(),hasta:fin.toISOString()});

@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r202 — 4 de diciembre de 2026 (Colombia)
+## Corte vigente r203 — 4 de diciembre de 2026 (Colombia)
+
+HEAD03ea09e/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [OUTBOX_CONCESION_PROPIA_V81.md](OUTBOX_CONCESION_PROPIA_V81.md) conserva plan, criterios, resultados, límites y siguiente paso.
+
+Un bloque: publicador reclama con leaseId por intento y exige el mismo para acuse/error; recupera vencidos atómicamente sin reset masivo. Acuse/error viejo no modifica concesión nueva; mantiene eventId/payload y fuentes.19 dirigidas aprobadas, módulo/ci:personal en informe. Fixture Mongo de carrera preparado, no ejecutado físicamente. No implica entrega exactamente una vez ni fencing externo; coordinar versiones de workers antes de producción.
+
+Siguiente: consumidores/deduplicación y carreras Mongo autorizadas, cierre seguro de solicitudes/recuperación posterior a cuarentena. CI exacta/Mongo autorizado/roles/índices, #407/custodia/auditoría independientes, backup-RPO/RTO, históricos/migración/seguridad/dispositivos/carga/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+
+## Antecedente r202 — 4 de diciembre de 2026 (Colombia)
 
 HEAD bdaae0a/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [LECTURA_ACOTADA_RESPALDOS_V81.md](LECTURA_ACOTADA_RESPALDOS_V81.md) conserva plan, criterios, resultados, límites y siguiente paso.
 
