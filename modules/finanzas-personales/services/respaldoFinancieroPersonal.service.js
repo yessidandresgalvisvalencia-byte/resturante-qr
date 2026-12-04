@@ -1,20 +1,21 @@
 "use strict";
 const crypto=require("node:crypto"),{performance}=require("node:perf_hooks");
+const Politica=require("./politicaRecuperacionPersonal.service");
 const {MongoClient,BSON}=require("mongoose").mongo;
 const COLECCIONES=Object.freeze([
  "fin_transacciones_personales","fin_eventos_compensatorios_personales_v1","decisionproofpersonals",
  "fin_eventos_v81","fin_vinculos_historicos_v81","fin_cursor_compensaciones_personales_v1",
  "fin_cuentas_personales","fin_reservas_cuotas_recurrentes","fin_prestamos_personales",
- "fin_compromisos_cuotas","fin_compromisos_cuotas_hijas","fin_outbox_personal","fin_retiros_deudas_personales_v1","fin_creditos","fin_ciclo_creditos_legacy_personales_v1","fin_correcciones_prestamos_personales_v1","fin_recibos_aprobacion_personales_v1","fin_borradores_conversacionales","fin_recibos_creacion_prestamos_personales_v1","fin_recibos_creacion_cuentas_personales_v1","fin_conciliaciones_cuentas_personales_v1","fin_ciclo_cuentas_personales_v1","fin_inversiones","fin_inversiones_patrimoniales","fin_activos","fin_activos_patrimoniales","fin_recibos_creacion_activos_personales_v1","fin_recibos_creacion_inversiones_personales_v1","fin_ciclo_activos_personales_v1","fin_ciclo_inversiones_personales_v1","fin_deudas_personales","fin_usuarios_patrimonio","fin_personas","fin_calendario_financiero","fin_capturas_copilot_personales_v1","fin_turnos_conversacionales_personales","fin_contexto_conversacional_personal","fin_eventos_calendario_ingreso_personales_v1","fin_imputaciones_pagos_personales_v1","fin_ciclo_borradores_personales_v1","fin_metas","fin_recibos_creacion_metas_personales_v1","fin_ciclo_metas_personales_v1","fin_cursor_metas_personales_v1","fin_recibos_revision_trabajo_personales_v1","fin_resoluciones_retiros_deudas_personales_v1","fin_transferencias_directas_personales_v1","fin_cierres_transferencias_personales_v1","fin_recibos_tarjetas_personales_v1","fin_movimientos","fin_cabezas_v81","decisionchainheadpersonals","fin_migraciones_personales"
+ "fin_compromisos_cuotas","fin_compromisos_cuotas_hijas","fin_outbox_personal","fin_retiros_deudas_personales_v1","fin_creditos","fin_ciclo_creditos_legacy_personales_v1","fin_correcciones_prestamos_personales_v1","fin_recibos_aprobacion_personales_v1","fin_borradores_conversacionales","fin_recibos_creacion_prestamos_personales_v1","fin_recibos_creacion_cuentas_personales_v1","fin_conciliaciones_cuentas_personales_v1","fin_ciclo_cuentas_personales_v1","fin_inversiones","fin_inversiones_patrimoniales","fin_activos","fin_activos_patrimoniales","fin_recibos_creacion_activos_personales_v1","fin_recibos_creacion_inversiones_personales_v1","fin_ciclo_activos_personales_v1","fin_ciclo_inversiones_personales_v1","fin_deudas_personales","fin_usuarios_patrimonio","fin_personas","fin_calendario_financiero","fin_capturas_copilot_personales_v1","fin_turnos_conversacionales_personales","fin_contexto_conversacional_personal","fin_eventos_calendario_ingreso_personales_v1","fin_imputaciones_pagos_personales_v1","fin_ciclo_borradores_personales_v1","fin_metas","fin_recibos_creacion_metas_personales_v1","fin_ciclo_metas_personales_v1","fin_cursor_metas_personales_v1","fin_recibos_revision_trabajo_personales_v1","fin_resoluciones_retiros_deudas_personales_v1","fin_transferencias_directas_personales_v1","fin_cierres_transferencias_personales_v1","fin_recibos_tarjetas_personales_v1","fin_movimientos","fin_cabezas_v81","decisionchainheadpersonals","fin_migraciones_personales","fin_acciones_progreso_personal","cerebro_decisiones_personales","fin_entitlement_sync","fin_eventos_procesados_personal","fin_feedback_decisiones","fin_identidades_personales","fin_macro_snapshots","fin_market_snapshots","fin_notificaciones_personales","fin_perfiles_inversion","fin_preferencias_mentor","cerebro_recomendaciones_inversion","cerebro_reportes_neuronas_personales","fin_suscripciones"
 ]);
-const VERSION_ACTUAL=36;
+const VERSION_ACTUAL=37;
 const MAX_DOCS=5000,MAX_BYTES=16*1024*1024,AAD=Buffer.from("GRUK_PERSONAL_BACKUP_V1");
 const iso=s=>typeof s==="string"&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString()===s;
 const problema=m=>Object.assign(new Error(m),{code:"RESPALDO_PERSONAL_RECHAZADO"});
 const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
 function claveValida(clave){if(!Buffer.isBuffer(clave)||clave.length!==32)throw problema("Clave independiente de 32 bytes requerida");}
 function validarContenido(p){
- const alcance=p?.version===1?COLECCIONES.slice(0,12):p?.version===2?COLECCIONES.slice(0,13):p?.version===3?COLECCIONES.slice(0,15):p?.version===4?COLECCIONES.slice(0,16):p?.version===5?COLECCIONES.slice(0,18):p?.version===6?COLECCIONES.slice(0,19):p?.version===7?COLECCIONES.slice(0,20):p?.version===8?COLECCIONES.slice(0,21):p?.version===9?COLECCIONES.slice(0,22):p?.version===10?COLECCIONES.slice(0,24):p?.version===11?COLECCIONES.slice(0,27):p?.version===12?COLECCIONES.slice(0,28):p?.version===13?COLECCIONES.slice(0,29):p?.version===14?COLECCIONES.slice(0,30):p?.version===15?COLECCIONES.slice(0,33):p?.version===16?COLECCIONES.slice(0,34):p?.version===17?COLECCIONES.slice(0,37):p?.version===18?COLECCIONES.slice(0,38):p?.version===19?COLECCIONES.slice(0,39):p?.version===20?COLECCIONES.slice(0,40):p?.version===21?COLECCIONES.slice(0,42):[22,23,24,25,26,27,28,29,30,31].includes(p?.version)?COLECCIONES.slice(0,44):p?.version===32?COLECCIONES.slice(0,45):p?.version===33?COLECCIONES.slice(0,46):p?.version===34?COLECCIONES.slice(0,47):p?.version===35?COLECCIONES.slice(0,48):p?.version===36?COLECCIONES:[];
+ const alcance=p?.version===1?COLECCIONES.slice(0,12):p?.version===2?COLECCIONES.slice(0,13):p?.version===3?COLECCIONES.slice(0,15):p?.version===4?COLECCIONES.slice(0,16):p?.version===5?COLECCIONES.slice(0,18):p?.version===6?COLECCIONES.slice(0,19):p?.version===7?COLECCIONES.slice(0,20):p?.version===8?COLECCIONES.slice(0,21):p?.version===9?COLECCIONES.slice(0,22):p?.version===10?COLECCIONES.slice(0,24):p?.version===11?COLECCIONES.slice(0,27):p?.version===12?COLECCIONES.slice(0,28):p?.version===13?COLECCIONES.slice(0,29):p?.version===14?COLECCIONES.slice(0,30):p?.version===15?COLECCIONES.slice(0,33):p?.version===16?COLECCIONES.slice(0,34):p?.version===17?COLECCIONES.slice(0,37):p?.version===18?COLECCIONES.slice(0,38):p?.version===19?COLECCIONES.slice(0,39):p?.version===20?COLECCIONES.slice(0,40):p?.version===21?COLECCIONES.slice(0,42):[22,23,24,25,26,27,28,29,30,31].includes(p?.version)?COLECCIONES.slice(0,44):p?.version===32?COLECCIONES.slice(0,45):p?.version===33?COLECCIONES.slice(0,46):p?.version===34?COLECCIONES.slice(0,47):p?.version===35?COLECCIONES.slice(0,48):p?.version===36?COLECCIONES.slice(0,53):p?.version===37?COLECCIONES:[];
  if(!alcance.length||!Array.isArray(p.colecciones)||p.colecciones.length!==alcance.length||
   new Set(p.colecciones.map(c=>c.nombre)).size!==alcance.length||
   !iso(p.inicio)||!iso(p.fin)||Date.parse(p.fin)<Date.parse(p.inicio)||
@@ -77,7 +78,7 @@ function verificarCoberturaProtegida({colecciones=COLECCIONES,protegidas=require
  return{version:1,colecciones:colecciones.length,historialProtegido:protegidas.length,referenciasRecuperacion:referencias.length,coberturaProtegidaCompleta:true,certificaRespaldoCompletoAplicacion:false};
 }
 async function crearRespaldo({cliente,base,clave,retenerHasta}){
- claveValida(clave);verificarCoberturaProtegida();
+ claveValida(clave);verificarCoberturaProtegida();Politica.verificarClasificacion({colecciones:COLECCIONES});
  if(!cliente||typeof base!=="string"||!base||!iso(retenerHasta)||Date.parse(retenerHasta)<=Date.now())
   throw problema("Conexión, base y retención explícitas requeridas");
  const inicio=new Date(),t=performance.now(),db=cliente.db(base),antes=await catalogo(db),indices={};
@@ -125,22 +126,24 @@ async function restaurarEnEnsayo({uri,auth,archivo,clave}){
   await db.createCollection("__gruk_restore_guard");
   const guard=db.collection("__gruk_restore_guard");
   await guard.insertOne({_id:"ensayo",estado:"INCOMPLETO",archivoHash:sha(archivo)});
+  const cuarentena=[];
   for(const c of p.colecciones){
-   await db.createCollection(c.nombre);
+   const destino=Politica.nombreDestino(p.version,c.nombre);if(destino!==c.nombre)cuarentena.push({origen:c.nombre,destino});
+   await db.createCollection(destino);
    for(const i of c.indices)if(i.name!=="_id_"){
-    const {key,...opciones}=i;await db.collection(c.nombre).createIndex(key,opciones);
+    const {key,...opciones}=i;await db.collection(destino).createIndex(key,opciones);
    }
-   if(c.documentos.length)await db.collection(c.nombre).insertMany(c.documentos.map(raw=>BSON.deserialize(Buffer.from(raw,"base64"),{promoteValues:false})),{ordered:true});
-   const rows=await db.collection(c.nombre).find({},{raw:true,maxTimeMS:5000}).sort({_id:1}).toArray();
+   if(c.documentos.length)await db.collection(destino).insertMany(c.documentos.map(raw=>BSON.deserialize(Buffer.from(raw,"base64"),{promoteValues:false})),{ordered:true});
+   const rows=await db.collection(destino).find({},{raw:true,maxTimeMS:5000}).sort({_id:1}).toArray();
    const h=crypto.createHash("sha256");for(const b of rows)h.update(b);
    if(rows.length!==c.documentos.length||h.digest("hex")!==c.hash||
-    JSON.stringify(indicesNormales(await db.collection(c.nombre).listIndexes({maxTimeMS:5000}).toArray()))!==JSON.stringify(c.indices))
+    JSON.stringify(indicesNormales(await db.collection(destino).listIndexes({maxTimeMS:5000}).toArray()))!==JSON.stringify(c.indices))
     throw problema("Restauración no coincide con documentos o índices originales");
   }
   const restauracionMs=Math.ceil(performance.now()-t);
-  await guard.updateOne({_id:"ensayo"},{$set:{estado:"VERIFICADO",restauracionMs}});
+  await guard.updateOne({_id:"ensayo"},{$set:{estado:cuarentena.length?"VERIFICADO_EN_CUARENTENA":"VERIFICADO",restauracionMs,...(cuarentena.length?{cuarentena,habilitaProduccion:false}:{})}});
   return {verificado:true,colecciones:p.colecciones.length,documentos:p.colecciones.reduce((n,c)=>n+c.documentos.length,0),
-   restauracionMs,edadRespaldoMs:Math.max(0,Date.now()-Date.parse(p.fin)),certificaRpoProduccion:false,certificaCustodiaIndependiente:false};
+   restauracionMs,edadRespaldoMs:Math.max(0,Date.now()-Date.parse(p.fin)),...(cuarentena.length?{cuarentena,habilitaProduccion:false,requiereRevisionOperativa:true}:{}),certificaRpoProduccion:false,certificaCustodiaIndependiente:false};
  }catch(e){
   if(e.code==="RESPALDO_PERSONAL_RECHAZADO")throw e;
   throw problema("No se pudo completar la restauración; conservar destino en cuarentena");

@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r197 — 4 de diciembre de 2026 (Colombia)
+## Corte vigente r198 — 4 de diciembre de 2026 (Colombia)
+
+HEAD5b22889/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [RESPALDO_CLASIFICACION_CUARENTENA_V81.md](RESPALDO_CLASIFICACION_CUARENTENA_V81.md) conserva plan/criterios/evidencia/límites/siguiente paso.
+
+Un bloque de recuperación: V37 de67 colecciones clasifica68 modelos (un token efímero excluido), rechaza modelos sin clasificar y restaura identidad/derechos/Outbox solo en cuarentena, también colas de formatos previos. Sin promoción ni activación de producción.52 dirigidas aprobadas;ci:personal349/4omisiones;0 fallos. Módulo completo en informe. Fixture Mongo preparado, ejecución física pendiente; no acredita cobertura completa de la base.
+
+Siguiente: procedimiento autorizado tras recuperación, catálogo/retención/llaves y cierre seguro de solicitudes; CI exacta/Mongo autorizado/roles/índices, #407/custodia/auditoría independientes, RPO-RTO, históricos/migración/seguridad/concurrencia/dispositivos/carga/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+
+## Antecedente r197 — 4 de diciembre de 2026 (Colombia)
 
 HEAD5c13a95/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [RESPALDO_FUENTES_RECUPERACION_V81.md](RESPALDO_FUENTES_RECUPERACION_V81.md) conserva plan, criterios, evidencias, límites y siguiente paso.
 
