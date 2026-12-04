@@ -50,3 +50,9 @@ Continúan: CI exacta sin ejecuciones; Mongo autorizado (evidencias/MONGO_ARRANQ
 Completar archivo/copia portable del diario sin pérdida y resolución explícita/auditable de solicitudes no aplicadas u obsoletas (sin borrar originales ni convertir404 en certeza). Preparar admisión pública de aplicación/reintento con misma intención/clave, validación de recibos e integración completa; verificar además consumidores de Outbox para evitar efectos duplicados. Ejecutar fixture en Mongo autorizado y pruebas de interfaz/dispositivos, obtener CI del SHA exacto y evidencia independiente de #407 antes de aceptación final.
 
 Sin merge a feature ni cambios en main, Empresarial, Blushéa, Render, datos reales o costos. Tarea activa; continuidad sujeta a disponibilidad de las próximas ejecuciones y servicios.
+
+## Publicación y continuidad
+
+Código publicado `c902fb916f0435735835835db70476413df1c6ea`, árbol `0f17765444005bcb5051ee23d4f3d86c3d444557`, hijo de `96df20250af756d64729722739534a180743b1ad`. Nueve archivos exclusivamente personales; árbol remoto idéntico al índice validado. Actualización con expected_sha y force:false, sin reescritura de historia. A las02:57:01 Colombia del4 de diciembre de2026, Actions REST del SHA publicado, sin filtro de evento, respondió total_count=0, workflow_runs=[]. No se declara CI verde ni se alteran gates. Sin merge ni Render.
+
+Este checkpoint documental se publica como commit hijo del código anterior. Su SHA definitivo se obtiene del HEAD/historial del PR #389, evitando autorreferencia. Reanudar desde ese HEAD verificando base, #407, CI y matriz; seguir copia portable/resolución explícita de solicitudes y admisión pública completa, conservando claves/cuerpos originales. No se desactiva la tarea por estos bloqueos mientras existan bloques independientes.
