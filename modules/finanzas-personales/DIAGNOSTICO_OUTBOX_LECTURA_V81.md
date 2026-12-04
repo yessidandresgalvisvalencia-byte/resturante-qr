@@ -48,6 +48,12 @@ La edad de createdAt es del aviso operativo, no fecha del gasto/ingreso ni tiemp
 
 No se conectó producción/Mongo real/Render ni se inspeccionaron secretos reales. Persisten CI exacta sin ejecuciones; Mongo autorizado bloqueado (evidencias/MONGO_ARRANQUE_LOCAL_R172.json:Operation not permitted), #407/custodio/anclas/auditoría independientes, backup durable/retención/acceso/llaves/restauración aislada-RPO/RTO reales, roles/índices físicos, históricos/migración/seguridad/concurrencia/dispositivos/carga y compatibilidad Node20/Render. Gates intactos, sin certificación externa.
 
+## Publicación y CI del SHA
+
+Código publicado `a6daa1415169c28bf1882dd817260f6dd3f974ea`, árbol `e5ba4b0d85e9fe5d7d6514c155027bc0f0241254`, padre `e0103985fcd07973ce3b928b6b9534769a4372fc`. Seis rutas personales, árbol remoto igual a git write-tree local, diff/sintaxis aprobados. Actualización con expected_sha y force:false, base intacta.
+
+Actions REST del SHA de código sin filtro de evento, 4 de diciembre de 2026 a las 18:51:39 Colombia: total_count:0/workflow_runs:[]. No hay CI verde verificable para el SHA publicado; causa no demostrada. Este checkpoint documental hijo conserva plan/evidencia/siguiente paso; su SHA se obtiene del HEAD de #389, sin insertar su propio hash. Consultar CI exacta al retomar. Publicado en GitHub; sin integración a feature ni despliegue Render.
+
 ## Siguiente paso recuperable
 
 Ejecutar diagnóstico y ensayos Mongo con credencial/entorno autorizados, revisar metadatos ambiguos y capacidad/plan físico sin reparar automáticamente. Completar cierre explícito de solicitudes de ciclo no aplicadas y procedimiento operativo posterior a cuarentena, pruebas de interfaz/dispositivos y coherencia de avisos obsoletos. CI exacta y evidencia real #407 siguen siendo requisitos previos a aceptación/integración/despliegue.
