@@ -39,9 +39,10 @@ function originalDesdeFuente(f){
  }
  return originalVerificado(o);
 }
-function eventoCompensatorio({original,tipo,cambios={},idempotencyKey,prevHash,secuencia,fechaISO,anulacionHash,auditoriaContexto,tarjeta}){
+function eventoCompensatorio({original,tipo,cambios={},idempotencyKey,prevHash,secuencia,fechaISO,anulacionHash,auditoriaContexto,tarjeta,solicitudTarjetaHuella,ejecucionTarjetaHuella}){
  const anterior=originalVerificado(original);
  const efectosTarjeta=tarjeta===undefined?null:require("./contratoCompensacionTarjetaPersonal.service").deltas(tarjeta,anterior,tipo);
+ const conRecibo=solicitudTarjetaHuella!==undefined||ejecucionTarjetaHuella!==undefined;if(conRecibo&&(!efectosTarjeta||!HEX.test(solicitudTarjetaHuella||"")||!HEX.test(ejecucionTarjetaHuella||"")))throw new TypeError("Huellas de intención y ejecución de tarjeta obligatorias");
  // V2 añade únicamente reversión de pagos de deuda, con su efecto de caja explícito.
  // Conservar el payload V1 de ingresos/gastos mantiene verificables los hashes históricos.
  if(anterior.tipo==="PAGO_DEUDA"&&tipo!=="ANULACION"&&tipo!=="RESTAURACION")throw new TypeError("Pago de deuda requiere su flujo específico");
@@ -79,7 +80,7 @@ function eventoCompensatorio({original,tipo,cambios={},idempotencyKey,prevHash,s
  if(delta>BigInt(Number.MAX_SAFE_INTEGER)||delta<BigInt(Number.MIN_SAFE_INTEGER))
   throw new RangeError("Delta fuera de rango seguro");
  const payload={version:efectosTarjeta?(restaurar?9:8):restaurar?(anterior.tipo==="PAGO_DEUDA"?(anterior.prestamoId?7:6):5):reclasificacion?3:anterior.tipo==="PAGO_DEUDA"?(anterior.prestamoId?4:2):1,usuarioId:anterior.usuarioId,movimientoId:anterior.movimientoId,tipo,secuencia,fechaISO,
-  idempotencyKey,prevHash,...(restaurar?{anulacionHash}:{}),original:anterior,cambios:Object.freeze({...cambios}),deltaCajaMinor:String(delta),...(efectosTarjeta?{tarjeta:efectosTarjeta.tarjeta,deltaDeudaMinor:efectosTarjeta.deltaDeudaMinor,deltaCupoMinor:efectosTarjeta.deltaCupoMinor}:{})};
+  idempotencyKey,prevHash,...(restaurar?{anulacionHash}:{}),original:anterior,cambios:Object.freeze({...cambios}),deltaCajaMinor:String(delta),...(efectosTarjeta?{tarjeta:efectosTarjeta.tarjeta,deltaDeudaMinor:efectosTarjeta.deltaDeudaMinor,deltaCupoMinor:efectosTarjeta.deltaCupoMinor}:{}),...(conRecibo?{solicitudTarjetaHuella,ejecucionTarjetaHuella}:{})};
  auditoria.validar(auditoriaContexto,anterior.usuarioId);
  const documento={...payload,...(auditoriaContexto===undefined?{}:{auditoriaContexto})};
  return Object.freeze({...documento,hashActual:hashEvento(documento)});
@@ -92,9 +93,9 @@ function hashEvento(e){
  return crypto.createHash("sha256").update(canon({...sinContexto(e),...auditoria.enlace(e)})).digest("hex");
 }
 function validarDocumento(e,u){auditoria.validarDocumento(e,u);if(e.contextoAuditoria!==undefined)throw Object.assign(Error("INTEGRIDAD_LEDGER: resumen público almacenado"),{statusCode:409});
- if([8,9].includes(e.version)||["tarjeta","deltaDeudaMinor","deltaCupoMinor"].some(k=>Object.hasOwn(e,k))){
+ if([8,9].includes(e.version)||["tarjeta","deltaDeudaMinor","deltaCupoMinor","solicitudTarjetaHuella","ejecucionTarjetaHuella"].some(k=>Object.hasOwn(e,k))){
   if(![8,9].includes(e.version)||!e.tarjeta)throw new Error("INTEGRIDAD_LEDGER: versión de tarjeta inconsistente");
-  const esperado=eventoCompensatorio({original:e.original,tipo:e.tipo,cambios:e.cambios,idempotencyKey:e.idempotencyKey,prevHash:e.prevHash,secuencia:e.secuencia,fechaISO:e.fechaISO,tarjeta:e.tarjeta,...(e.tipo==="RESTAURACION"?{anulacionHash:e.anulacionHash}:{})});
+  const esperado=eventoCompensatorio({original:e.original,tipo:e.tipo,cambios:e.cambios,idempotencyKey:e.idempotencyKey,prevHash:e.prevHash,secuencia:e.secuencia,fechaISO:e.fechaISO,tarjeta:e.tarjeta,...(e.solicitudTarjetaHuella!==undefined||e.ejecucionTarjetaHuella!==undefined?{solicitudTarjetaHuella:e.solicitudTarjetaHuella,ejecucionTarjetaHuella:e.ejecucionTarjetaHuella}:{}),...(e.tipo==="RESTAURACION"?{anulacionHash:e.anulacionHash}:{})});
   if(e.hashActual!==hashEvento(e)||esperado.hashActual!==hashEvento(sinContexto(e)))throw new Error("INTEGRIDAD_LEDGER: efectos de tarjeta inconsistentes");
  }
 }

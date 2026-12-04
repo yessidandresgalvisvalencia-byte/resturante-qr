@@ -63,4 +63,4 @@ async function previsualizarAnulacion(u,k,t){
  },{readConcern:{level:"snapshot"},readPreference:"primary"});return out;}finally{await session.endSession();}
 }
 
-module.exports={previsualizarAnulacion,crear,consultar,listar,exigirIndices,verificar,resumen,hash,huella,canon,leer};
+module.exports={verificarFuentes,previsualizarAnulacion,crear,consultar,listar,exigirIndices,verificar,resumen,hash,huella,canon,leer};

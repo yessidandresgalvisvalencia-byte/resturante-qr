@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r192 — 3 de diciembre de 2026 (Colombia)
+## Corte vigente r193 — 4 de diciembre de 2026 (Colombia)
+
+Padre f668550/base652126a verificados; #389 abierto/no fusionado y #407 issue abierto/cuatro comentarios. [TARJETA_CICLO_ATOMICO_INTERNO_V81.md](TARJETA_CICLO_ATOMICO_INTERNO_V81.md) conserva plan, criterios, evidencia, límites y siguiente paso.
+
+Un bloque backend interno: ANULACION/RESTAURACION de COMPRA/PAGO con CAS deuda/cupo/caja, evento/Outbox/recibo atómicos, intención y ejecución verificables, replay histórico sin repetir efectos y originales conservados. GET propios de estado/confirmación; sin POST público ni interfaz de aplicación. 58 dirigidas aprobadas; módulo2114 aprobadas/9omisiones; ci:personal349/4; cero fallos/cancelaciones. Fixture Mongo de carrera/rollback preparado, ejecución real pendiente.
+
+Siguiente: UI de intención/diario/recuperación e integración pública completa; cierre/adopción e historial completo de ciclos sin pérdida. CI exacta/Mongo autorizado/roles/índices, #407/custodio/auditoría independientes, respaldos/restauración aislada/RPO-RTO, migración, seguridad/dispositivos/carga y compatibilidad operativa siguen pendientes. Sin merge ni Render; tarea activa.
+
+
+## Antecedente r192 — 3 de diciembre de 2026 (Colombia)
 
 Padrea8fa7be/base652126a verificados;389 abierto/no fusionado,407 issue abierto/cuatro comentarios;Actions padre sin runs. [TARJETA_CONTRATO_COMPENSATORIO_V81.md](TARJETA_CONTRATO_COMPENSATORIO_V81.md) conserva plan/criterios/evidencias/límites/checkpoint/siguiente paso.
 

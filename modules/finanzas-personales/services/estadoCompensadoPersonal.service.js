@@ -17,7 +17,7 @@ function vigente(original,eventos=[]){
    hashEvento(e)!==hashActual)
    throw new Error("INTEGRIDAD_LEDGER: firma de evento alterada");
   const esperado=eventoCompensatorio({original:actual,tipo:e.tipo,cambios:e.cambios,
-   idempotencyKey:e.idempotencyKey,prevHash:e.prevHash,secuencia:e.secuencia,fechaISO:e.fechaISO,...(e.tarjeta?{tarjeta:e.tarjeta}:{}),...(e.tipo==="RESTAURACION"?{anulacionHash:e.anulacionHash}:{})});
+   idempotencyKey:e.idempotencyKey,prevHash:e.prevHash,secuencia:e.secuencia,fechaISO:e.fechaISO,...(e.solicitudTarjetaHuella!==undefined||e.ejecucionTarjetaHuella!==undefined?{solicitudTarjetaHuella:e.solicitudTarjetaHuella,ejecucionTarjetaHuella:e.ejecucionTarjetaHuella}:{}),...(e.tarjeta?{tarjeta:e.tarjeta}:{}),...(e.tipo==="RESTAURACION"?{anulacionHash:e.anulacionHash}:{})});
   if(esperado.hashActual!==hashEvento(sinContexto(e))||esperado.deltaCajaMinor!==e.deltaCajaMinor)
    throw new Error("INTEGRIDAD_LEDGER: delta o contenido inconsistente");
   ultimaSecuencia=e.secuencia;

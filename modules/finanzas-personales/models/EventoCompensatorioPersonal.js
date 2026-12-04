@@ -50,13 +50,15 @@ const schema=new Schema({
  auditoriaContexto:{type:Schema.Types.Mixed,default:undefined,immutable:true},
  deltaCajaMinor:{type:String,required:true,match:moneySigned},
  tarjeta:{type:tarjeta,default:undefined,required:esTarjeta},
+ solicitudTarjetaHuella:{type:String,default:undefined,match:HEX},
+ ejecucionTarjetaHuella:{type:String,default:undefined,match:HEX},
  deltaDeudaMinor:{type:String,default:undefined,match:moneySigned,required:esTarjeta},
  deltaCupoMinor:{type:String,default:undefined,match:moneySigned,required:esTarjeta}
 },{collection:"fin_eventos_compensatorios_personales_v1",strict:"throw",versionKey:false,timestamps:false});
 schema.index({usuarioId:1,idempotencyKey:1},{unique:true,name:"fp_compensacion_idempotencia_usuario_v1"});
 schema.index({usuarioId:1,secuencia:1},{unique:true,name:"fp_compensacion_orden_usuario_v1"});
 schema.index({usuarioId:1,movimientoId:1,secuencia:1},{name:"fp_compensacion_movimiento_v1"});
-schema.pre("validate",function(){if([8,9].includes(this.version)||this.tarjeta!==undefined||this.deltaDeudaMinor!==undefined||this.deltaCupoMinor!==undefined){const {_id,...e}=this.toObject();require("../services/eventoCompensatorioPersonal.service").validarDocumento(e,e.usuarioId);}});
+schema.pre("validate",function(){if([8,9].includes(this.version)||this.tarjeta!==undefined||this.deltaDeudaMinor!==undefined||this.deltaCupoMinor!==undefined||this.solicitudTarjetaHuella!==undefined||this.ejecucionTarjetaHuella!==undefined){const {_id,...e}=this.toObject();require("../services/eventoCompensatorioPersonal.service").validarDocumento(e,e.usuarioId);}});
 // Defensa de aplicación, NO sustituto de roles Mongo insert-only ni de garantías de transacción.
 function prohibirMutacion(){throw new Error("LEDGER_PERSONAL_APPEND_ONLY: modificación o borrado prohibido");}
 schema.pre("save",function(){if(!this.isNew)prohibirMutacion();});
