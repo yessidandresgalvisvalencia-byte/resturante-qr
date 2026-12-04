@@ -23,6 +23,7 @@ async function probarPublicadorOutboxAutorizado(usuarioExistente){
  try{await assert.rejects(P.publicar({_id:aviso._id}),e=>e.code==="OUTBOX_PERSONAL_NO_CONFIRMADO");assert.equal((await O.findById(aviso._id).lean()).estado,"ERROR");fallar=false;assert.equal(await P.publicar({_id:aviso._id}),true);const confirmado=await O.findById(aviso._id).lean();assert.equal(confirmado.estado,"PUBLICADO");assert.equal(confirmado.acuseVersion,"FP_ACUSE_BUS_V1");assert.ok(confirmado.consumidoresConfirmados>=1);assert.equal(llamadas,2);assert.deepEqual(confirmado.payload,aviso.payload);}finally{personalEventBus.off("GASTO_REGISTRADO",receptor);}
  console.log("FP_ACUSE_BUS_OUTBOX_V1: rechazo async conserva ERROR y reintento confirma versión/evento sin cambiar fuente financiera");
  await require("./consumidorRecuperableAutorizado").probarConsumidorRecuperableAutorizado();
+ await require("./recordatoriosOutboxAutorizados").probarRecordatoriosOutboxAutorizados();
  assert.deepEqual(await foto(),antes);
 }
 module.exports={probarPublicadorOutboxAutorizado};

@@ -21,6 +21,7 @@ const privilegios=await auditarPrivilegiosLedgerPersonal(mongoose.connection.db)
 console.log("[GRUK_PRIVILEGIOS_PERSONAL]",JSON.stringify(privilegios));
 privilegiosVerificados=privilegios.compatible===true;
 if(!privilegiosVerificados)throw new Error("PRIVILEGIOS_FINANCIEROS_NO_VERIFICADOS");
+await recordatoriosCobro.exigirIndices();
 const auditoria=await auditarIndicesMongoV81({
  transacciones:Transaccion,reservas:ReservaCuota,vinculos:VinculoHistorico
 });console.log("[GRUK_INDICES_V81]",JSON.stringify(auditoria));

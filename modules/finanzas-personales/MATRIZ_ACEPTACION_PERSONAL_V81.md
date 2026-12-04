@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r207 — 4 de diciembre de 2026 (Colombia)
+## Corte vigente r208 — 4 de diciembre de 2026 (Colombia)
+
+HEAD6eee581/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [RECORDATORIOS_OUTBOX_ATOMICOS_V81.md](RECORDATORIOS_OUTBOX_ATOMICOS_V81.md) conserva plan, aceptación, pruebas, límites y siguiente paso.
+
+Un bloque: recordatorio nuevo y aviso Outbox en transacción con identidad diaria estable; replay verifica vínculo, 11000 no implica éxito y legado queda intacto para revisión. Índices físicos exigidos antes de HTTP/escritura; lote acotado y sin emisión directa desde transacción.23 dirigidas aprobadas con persistencia simulada; módulo/ci:personal en informe. Fixture Mongo autenticado preparado/no ejecutado. Encolado no acredita entrega ni saldo vigente posterior.
+
+Siguiente: ensayos Mongo/observabilidad de pendientes/legados, avisos obsoletos y paginación; cierre explícito de solicitudes/recuperación posterior a cuarentena. CI exacta/Mongo autorizado/#407/custodia independiente/backup-RPO-RTO/históricos/seguridad/dispositivos/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+## Antecedente r207 — 4 de diciembre de 2026 (Colombia)
 
 HEAD26dd045/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [TRABAJOS_SIN_SOLAPAMIENTO_V81.md](TRABAJOS_SIN_SOLAPAMIENTO_V81.md) conserva plan, aceptación, pruebas, límites y siguiente paso.
 

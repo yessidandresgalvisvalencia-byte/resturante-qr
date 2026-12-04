@@ -38,7 +38,7 @@ function cargar(db,trabajos={}){
   if(n==="./security/ledgerPersonalDbPrivileges.service")return{async auditarPrivilegiosLedgerPersonal(){llamadas.push("privilegios");return{compatible:true};}};
   if(n==="./security/auditoriaIndicesMongoV81.service")return{async auditarIndicesMongoV81(){llamadas.push("indices");return{integridadIndices:"VERIFICADA"};}};
   if(n==="./services/macroCollector.service")return{async persistColombia(){llamadas.push("macro");}};
-  if(n==="./services/recordatoriosCobro.service")return{async ejecutar(){llamadas.push("cobros");return trabajos.cobros?.();}};
+  if(n==="./services/recordatoriosCobro.service")return{async exigirIndices(){llamadas.push("indiceRecordatorios");if(trabajos.indicesFallan)throw Error("INDICE_PRIVADO");},async ejecutar(){llamadas.push("cobros");return trabajos.cobros?.();}};
   if(n==="./services/flujoCajaPersonal.service")return{async republicarPendientes(limite){assert.equal(limite,100);llamadas.push("outbox");return trabajos.outbox?.();}};
   if(n==="./services/trabajoAuxiliarPersonal.service")return require("../../modules/finanzas-personales/services/trabajoAuxiliarPersonal.service");
   if(n.startsWith("./"))return{async exigirIndices(){llamadas.push("indiceServicio");}};
@@ -66,8 +66,12 @@ test("servidor falla cerrado por error de catálogo y permite reintentar sin rep
 });
 test("arranque normal verifica catálogo, privilegios e índices antes de HTTP y tareas",async()=>{
  const s=cargar(dbPara([]));await s.start();await Promise.resolve();assert.deepEqual(s.salud(),{status:200,ok:true});
- for(const paso of ["catalogo","privilegios","indices","indiceServicio"])assert.ok(s.llamadas.indexOf(paso)<s.llamadas.indexOf("listen"));
+ for(const paso of ["catalogo","privilegios","indices","indiceServicio","indiceRecordatorios"])assert.ok(s.llamadas.indexOf(paso)<s.llamadas.indexOf("listen"));
  for(const paso of ["macro","cobros","outbox","timer"])assert.ok(s.llamadas.indexOf(paso)>s.llamadas.indexOf("listen"));
+});
+test("índices de recordatorios no verificables bloquean antes de HTTP y trabajos",async()=>{
+ const s=cargar(dbPara([]),{indicesFallan:true});await assert.rejects(s.start());assert.deepEqual(s.salud(),{status:503,ok:false});
+ for(const paso of ["listen","outbox","cobros","timer"])assert.equal(s.llamadas.includes(paso),false);assert.ok(s.llamadas.includes("disconnect"));
 });
 test("ticks reales del servidor comparten lote activo y mantienen cobros independientes",async()=>{
  let liberar;const s=cargar(dbPara([]),{outbox:()=>new Promise(r=>liberar=r)});await s.start();await new Promise(r=>setImmediate(r));
