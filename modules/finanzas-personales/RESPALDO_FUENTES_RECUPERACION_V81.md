@@ -51,3 +51,9 @@ No se ejecutaron nuevas operaciones Mongo por la restricción ya documentada en 
 Clasificar y completar el alcance de los15 modelos restantes antes de afirmar respaldo completo de la aplicación; verificar permisos/retención/llaves y restauración en Mongo autorizado. Continuar resolución explícita de solicitudes de ciclo no aplicadas/obsoletas con fuentes originales protegidas, exclusión atómica frente a aplicación y recibo recuperable; revisar consumidores Outbox antes de admisión pública. Mantener separado GitHub de producción y obtener CI del SHA exacto/evidencia de #407 antes de aceptar liberación.
 
 Sin merge a feature, cambios en main/Empresarial/Blushéa, despliegue Render, datos reales ni costos nuevos. Tarea activa; continuidad condicionada por disponibilidad de próximas ejecuciones y servicios.
+
+## Publicación y checkpoint
+
+Código `7fae7a09e07231ac59bf0a8684049bf7db66aad5`, árbol `843a84313c47ac6609b6852840d27990b8f86d9d`, hijo del HEAD revisado `5c13a955c66b9210fa9870a7af28df394a7f446f`. Ocho archivos personales; árbol remoto idéntico al índice validado. Publicación con expected_sha y force:false, sin reescritura de historia. A las04:54:48 Colombia del4 de diciembre de2026, Actions REST del SHA de código, sin filtro de evento, devolvió total_count=0, workflow_runs=[]. No se declara CI verde ni se cambia ningún gate. Sin merge ni Render.
+
+Este checkpoint documental se publica como hijo del código anterior; su SHA definitivo se obtiene del HEAD/historial del PR #389, sin autorreferencia. Reanudar desde ese HEAD comprobando base, #407 y CI, y continuar alcance pendiente de recuperación y cierre seguro de solicitudes. Mantener originales y distinguir respaldo probado con driver simulado de restauración física pendiente.
