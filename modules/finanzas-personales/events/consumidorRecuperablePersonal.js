@@ -4,15 +4,19 @@ const VERSION="FP_CONSUMO_RECUPERABLE_V1",LEASE_MS=5*60*1000;
 const falla=(code="CONSUMO_PERSONAL_NO_CONFIRMADO")=>Object.assign(Error("Consumo personal no confirmado; conservar el evento y revisar o reintentar"),{code});
 const texto=v=>typeof v==="string"&&v.length>0&&v.length<=120&&v===v.trim()&&!/[\x00-\x1f\x7f]/.test(v),uuid=v=>typeof v==="string"&&/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(v),fecha=v=>v instanceof Date&&Number.isFinite(+v)&&+v<=Date.now();
 function canon(v){if(v===undefined)return["undefined"];if(v===null)return["null"];if(v instanceof Date)return["date",v.toISOString()];if(v instanceof mongoose.Types.ObjectId)return["oid",v.toHexString()];if(Buffer.isBuffer(v))return["buffer",v.toString("base64")];if(Array.isArray(v))return["array",v.map(canon)];if(typeof v==="object")return["object",Object.keys(v).sort().map(k=>[k,canon(v[k])])];return[typeof v,v];}
+function preparar(consumidor,event,handler){
+ const evento=copiarSolicitudCaja(null,event).input;
+ if(!texto(consumidor)||typeof handler!=="function"||!texto(evento.eventId)||!texto(evento.eventName)||!mongoose.isObjectIdOrHexString(evento.usuarioId)||!Object.hasOwn(evento,"payload"))throw falla();
+ evento.usuarioId=String(evento.usuarioId).toLowerCase();
+ const hash=crypto.createHash("sha256").update(JSON.stringify(canon(Object.fromEntries(Object.entries(evento).filter(([k])=>k!=="occurredAt"))))).digest("hex");
+ return{evento,hash};
+}
+async function exigirIndices(){const xs=await E.collection.indexes();if(!indiceExacto(xs,["consumidor","eventId"])||xs.some(i=>i.expireAfterSeconds!==undefined))throw falla();}
 async function procesar({consumidor,event},handler){
  let evento,hash,base,leaseId,marca;
  try{
-  evento=copiarSolicitudCaja(null,event).input;
-  if(!texto(consumidor)||typeof handler!=="function"||!texto(evento.eventId)||!texto(evento.eventName)||!mongoose.isObjectIdOrHexString(evento.usuarioId)||!Object.hasOwn(evento,"payload"))throw falla();
-  evento.usuarioId=String(evento.usuarioId).toLowerCase();
-  // occurredAt cambia al republicar al bus: la identidad vincula contenido/origen.
-  hash=crypto.createHash("sha256").update(JSON.stringify(canon(Object.fromEntries(Object.entries(evento).filter(([k])=>k!=="occurredAt"))))).digest("hex");
-  const xs=await E.collection.indexes();if(!indiceExacto(xs,["consumidor","eventId"])||xs.some(i=>i.expireAfterSeconds!==undefined))throw falla();
+  ({evento,hash}=preparar(consumidor,event,handler));
+  await exigirIndices();
   base={consumidor,eventId:evento.eventId,eventName:evento.eventName,usuarioId:evento.usuarioId,versionConsumo:VERSION,contenidoHash:hash};leaseId=crypto.randomUUID();
   try{marca=await E.create({...base,estadoConsumo:"PROCESANDO",leaseId,reclamadoEn:new Date(),completadoEn:null,ultimoError:null});}
   catch(e){
@@ -35,4 +39,4 @@ async function procesar({consumidor,event},handler){
   throw falla(e?.code==="CONSUMO_PERSONAL_REQUIERE_REVISION"?e.code:undefined);
  }
 }
-module.exports={VERSION,LEASE_MS,procesar};
+module.exports={VERSION,LEASE_MS,procesar,preparar,exigirIndices};

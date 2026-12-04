@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r204 — 4 de diciembre de 2026 (Colombia)
+## Corte vigente r205 — 4 de diciembre de 2026 (Colombia)
+
+HEAD3c847d6/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [CONSUMO_MONGO_VERIFICABLE_V81.md](CONSUMO_MONGO_VERIFICABLE_V81.md) conserva plan, criterios, resultados, límites y siguiente paso.
+
+Un bloque: modo Mongo confirma duplicado solo con marcador propio/versionado/completado, no por cualquier11000; marcador/handler/completado en misma sesión y salida después de commit. Rollback y respuesta perdida probados con modelo/transacción simulados.23 dirigidas aprobadas, módulo/ci:personal en informe. Fixture Mongo de rollback/carrera preparado, no ejecutado físicamente. No nuevo flujo financiero público ni garantía exactamente una vez.
+
+Siguiente: ensayos Mongo autorizados y acuse/reemisión de avisos; cierre seguro de solicitudes/recuperación posterior a cuarentena. CI exacta/Mongo autorizado/roles/índices, #407/custodia/auditoría independientes, backup-RPO/RTO, históricos/migración/seguridad/dispositivos/carga/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+
+## Antecedente r204 — 4 de diciembre de 2026 (Colombia)
 
 HEAD5fe0be0/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [CONSUMIDOR_RECUPERABLE_PERSONAL_V81.md](CONSUMIDOR_RECUPERABLE_PERSONAL_V81.md) conserva plan, criterios, resultados, límites y siguiente paso.
 
