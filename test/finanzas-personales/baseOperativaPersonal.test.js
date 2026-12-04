@@ -19,8 +19,8 @@ test("permiso insuficiente, timeout, cursor fallido y catálogo inválido fallan
   await assert.rejects(P.exigirBaseOperativa(db),e=>e.code==="ESTADO_RECUPERACION_NO_VERIFICABLE"&&e.message==="ESTADO_RECUPERACION_NO_VERIFICABLE");
  }
 });
-function cargar(db){
- const llamadas=[],rutas=new Map();let conectado=false;
+function cargar(db,trabajos={}){
+ const llamadas=[],rutas=new Map(),timers=[],errores=[];let conectado=false;
  const app={disable(){},set(){},use(){},post(){},get(r,h){rutas.set(r,h);}};
  const express=()=>app;express.json=express.urlencoded=express.static=()=>()=>{};
  const mongoose={connection:{db,get readyState(){return conectado?1:0;}},async connect(){llamadas.push("connect");conectado=true;},async disconnect(){llamadas.push("disconnect");conectado=false;}};
@@ -38,15 +38,16 @@ function cargar(db){
   if(n==="./security/ledgerPersonalDbPrivileges.service")return{async auditarPrivilegiosLedgerPersonal(){llamadas.push("privilegios");return{compatible:true};}};
   if(n==="./security/auditoriaIndicesMongoV81.service")return{async auditarIndicesMongoV81(){llamadas.push("indices");return{integridadIndices:"VERIFICADA"};}};
   if(n==="./services/macroCollector.service")return{async persistColombia(){llamadas.push("macro");}};
-  if(n==="./services/recordatoriosCobro.service")return{async ejecutar(){llamadas.push("cobros");}};
-  if(n==="./services/flujoCajaPersonal.service")return{async republicarPendientes(){llamadas.push("outbox");}};
+  if(n==="./services/recordatoriosCobro.service")return{async ejecutar(){llamadas.push("cobros");return trabajos.cobros?.();}};
+  if(n==="./services/flujoCajaPersonal.service")return{async republicarPendientes(limite){assert.equal(limite,100);llamadas.push("outbox");return trabajos.outbox?.();}};
+  if(n==="./services/trabajoAuxiliarPersonal.service")return require("../../modules/finanzas-personales/services/trabajoAuxiliarPersonal.service");
   if(n.startsWith("./"))return{async exigirIndices(){llamadas.push("indiceServicio");}};
   return require(n);
  };
- const contexto={require:req,module:{exports:{}},__dirname:path.resolve(__dirname,"../../modules/finanzas-personales"),Buffer,process:{env},console:{log(){},error(){}},setInterval(){llamadas.push("timer");return{unref(){}};}};
+ const contexto={require:req,module:{exports:{}},__dirname:path.resolve(__dirname,"../../modules/finanzas-personales"),Buffer,process:{env},console:{log(){},error(...x){errores.push(x);}},setInterval(fn,ms){llamadas.push("timer");timers.push({fn,ms,unreferenced:false});return{unref(){timers.at(-1).unreferenced=true;}};}};
  vm.runInNewContext(fs.readFileSync(path.join(contexto.__dirname,"server.js"),"utf8"),contexto);
  const salud=()=>{let status,body;const res={set(){return this;},status(n){status=n;return this;},json(x){body=x;}};rutas.get("/healthz")({},res);return{status,ok:body.ok};};
- return{...contexto.module.exports,llamadas,salud};
+ return{...contexto.module.exports,llamadas,salud,timers,errores};
 }
 test("servidor rechaza marcas de ensayo antiguas/nuevas antes de HTTP y trabajos, desconecta y deja salud 503",async()=>{
  for(const estado of ["INCOMPLETO","VERIFICADO","VERIFICADO_EN_CUARENTENA","APROBADO",null]){
@@ -67,6 +68,21 @@ test("arranque normal verifica catálogo, privilegios e índices antes de HTTP y
  const s=cargar(dbPara([]));await s.start();await Promise.resolve();assert.deepEqual(s.salud(),{status:200,ok:true});
  for(const paso of ["catalogo","privilegios","indices","indiceServicio"])assert.ok(s.llamadas.indexOf(paso)<s.llamadas.indexOf("listen"));
  for(const paso of ["macro","cobros","outbox","timer"])assert.ok(s.llamadas.indexOf(paso)>s.llamadas.indexOf("listen"));
+});
+test("ticks reales del servidor comparten lote activo y mantienen cobros independientes",async()=>{
+ let liberar;const s=cargar(dbPara([]),{outbox:()=>new Promise(r=>liberar=r)});await s.start();await new Promise(r=>setImmediate(r));
+ assert.deepEqual(s.salud(),{status:200,ok:true});assert.equal(s.llamadas.filter(x=>x==="outbox").length,1);
+ const outbox=s.timers.find(x=>x.ms===60000),cobros=s.timers.find(x=>x.ms===3600000);assert.ok(outbox.unreferenced&&cobros.unreferenced);
+ const p=outbox.fn();for(let i=0;i<100;i++)assert.equal(outbox.fn(),p);await cobros.fn();assert.equal(s.llamadas.filter(x=>x==="cobros").length,2);
+ assert.equal(s.llamadas.filter(x=>x==="outbox").length,1);liberar();await p;await new Promise(r=>setImmediate(r));
+ assert.equal(s.llamadas.filter(x=>x==="outbox").length,1);const siguiente=outbox.fn();await new Promise(r=>setImmediate(r));liberar();await siguiente;
+ assert.equal(s.llamadas.filter(x=>x==="outbox").length,2);assert.deepEqual(s.errores,[]);
+});
+test("servidor contiene fallos de ambos trabajos con log fijo y reintento posterior",async()=>{
+ let fallar=true;const fallo=()=>{if(fallar)throw Error("mongodb://CREDENCIAL_PRIVADA");};const s=cargar(dbPara([]),{outbox:fallo,cobros:fallo});await s.start();await new Promise(r=>setImmediate(r));
+ assert.equal(s.errores.length,2);for(const x of s.errores){assert.ok(["[FIN_PERSONAL_OUTBOX]","[RECORDATORIOS_COBRO]"].includes(x[0]));assert.equal(x[1],"TRABAJO_NO_CONFIRMADO");assert.equal(x.length,2);}
+ fallar=false;for(const timer of s.timers)assert.deepEqual(await timer.fn(),{estado:"COMPLETADO"});
+ assert.equal(s.llamadas.filter(x=>x==="outbox").length,2);assert.equal(s.llamadas.filter(x=>x==="cobros").length,2);assert.deepEqual(s.salud(),{status:200,ok:true});assert.equal(s.errores.length,2);
 });
 test("paquete cifrado restaurado o parcial bloquea el arranque sin alterar BSON",async()=>{
  const B=require("../../modules/finanzas-personales/services/respaldoFinancieroPersonal.service"),crypto=require("node:crypto"),{origen,destino,conDestino}=require("./helpers/respaldoPersonalFake"),{u,id}=require("./helpers/tarjetaPersistenciaFake");

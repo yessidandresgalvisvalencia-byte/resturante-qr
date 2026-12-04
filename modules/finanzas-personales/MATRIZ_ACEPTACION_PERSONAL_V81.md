@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r206 — 4 de diciembre de 2026 (Colombia)
+## Corte vigente r207 — 4 de diciembre de 2026 (Colombia)
+
+HEAD26dd045/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [TRABAJOS_SIN_SOLAPAMIENTO_V81.md](TRABAJOS_SIN_SOLAPAMIENTO_V81.md) conserva plan, aceptación, pruebas, límites y siguiente paso.
+
+Un bloque: intervalos de Outbox/cobros comparten promesa mientras su trabajo sigue activo en la instancia, sin acumular ejecuciones ni liberar por timeout. Éxito/fallo permite siguiente tick; trabajos independientes, logs fijos sin error interno.18 dirigidas aprobadas con servidor real/timers y servicios simulados; suite completa/ci:personal en informe. No es lock distribuido ni recibo de entrega; no modifica datos ni protege llamadas directas.
+
+Siguiente: recordatorios durables/índices/roles y observabilidad de cola/estancamiento; ensayos Mongo/carga y cierre de solicitudes/recuperación posterior a cuarentena. CI exacta/Mongo autorizado/#407/custodia independiente/backup-RPO-RTO/históricos/seguridad/dispositivos/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+## Antecedente r206 — 4 de diciembre de 2026 (Colombia)
 
 HEAD37248b5/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [ACUSE_CONSUMIDORES_OUTBOX_V81.md](ACUSE_CONSUMIDORES_OUTBOX_V81.md) conserva plan, criterios, resultados, límites y siguiente paso.
 

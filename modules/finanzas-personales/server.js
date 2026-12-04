@@ -7,6 +7,7 @@ const ReservaCuota=require("./models/reservaCuotaRecurrente.model");
 const VinculoHistorico=require("./models/vinculoHistoricoV81.model");
 const {auditarPrivilegiosLedgerPersonal}=require("./security/ledgerPersonalDbPrivileges.service");
 const {exigirIndices}=require("./services/registradorCompensacionPersonal.service");
+const {crearTrabajoAuxiliar}=require("./services/trabajoAuxiliarPersonal.service");
 const REQUIRED=["PERSONAL_MARKET_INGEST_SECRET","PERSONAL_MONGO_URI","PERSONAL_JWT_SECRET","PERSONAL_RESET_SECRET","PERSONAL_IDEMPOTENCY_SECRET","PERSONAL_DATA_KEY","PERSONAL_ENTITLEMENT_SYNC_SECRET"];
 function validateEnv(){const missing=REQUIRED.filter(k=>!process.env[k]);if(missing.length)throw new Error("Configuración personal incompleta: "+missing.join(","));const key=Buffer.from(process.env.PERSONAL_DATA_KEY,"base64");if(key.length!==32)throw new Error("PERSONAL_DATA_KEY debe ser base64 de 32 bytes");}
 let indicesVerificados=false;
@@ -35,12 +36,12 @@ const port=Number(process.env.PORT||process.env.PERSONAL_PORT||3100);if(!Number.
 Promise.resolve().then(()=>macroCollector.persistColombia())
  .then(()=>console.log("GRUK macro CO actualizado"))
  .catch(e=>console.error("[MACRO_COLLECTOR]",e.message));
-const runCobros=()=>Promise.resolve().then(()=>recordatoriosCobro.ejecutar())
- .catch(e=>console.error("[RECORDATORIOS_COBRO]",e.message));
+const runCobros=crearTrabajoAuxiliar(()=>recordatoriosCobro.ejecutar(),
+ ()=>console.error("[RECORDATORIOS_COBRO]","TRABAJO_NO_CONFIRMADO"));
 void runCobros();
 const recordatoriosTimer=setInterval(runCobros,60*60*1000);recordatoriosTimer.unref();
-const runOutbox=()=>Promise.resolve().then(()=>flujoCaja.republicarPendientes(100))
- .catch(e=>console.error("[FIN_PERSONAL_OUTBOX]",e.message));
+const runOutbox=crearTrabajoAuxiliar(()=>flujoCaja.republicarPendientes(100),
+ ()=>console.error("[FIN_PERSONAL_OUTBOX]","TRABAJO_NO_CONFIRMADO"));
 void runOutbox();
 const outboxTimer=setInterval(runOutbox,60*1000);outboxTimer.unref();
 return{app,server,io};
