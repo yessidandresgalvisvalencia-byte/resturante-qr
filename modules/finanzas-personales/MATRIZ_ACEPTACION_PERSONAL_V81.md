@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r210 — 4 de diciembre de 2026 (Colombia)
+## Corte vigente r211 — 4 de diciembre de 2026 (Colombia)
+
+HEADe010398/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [DIAGNOSTICO_OUTBOX_LECTURA_V81.md](DIAGNOSTICO_OUTBOX_LECTURA_V81.md) conserva plan, aceptación, pruebas, límites y siguiente paso.
+
+Un bloque: diagnóstico/CLI de solo lectura verifica privilegios antes de snapshot y resume no PUBLICADO: elegibles/aplazados/en curso/revisión/edad válida, sin IDs/payload. Límite5000, error no devuelve cola vacía ficticia; sin reparación ni ejecución automática en server.9 dirigidas aprobadas con Mongo simulado y CLI real sin conexión; módulo/ci:personal en informe. Fixture lector real preparado/no ejecutado; no certifica salud global ni entrega.
+
+Siguiente: ensayos Mongo/diagnóstico autorizado y plan físico/capacidad, cierre de solicitudes no aplicadas/recuperación posterior a cuarentena/interfaz. CI exacta/Mongo autorizado/#407/custodia independiente/backup-RPO-RTO/históricos/seguridad/dispositivos/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+## Antecedente r210 — 4 de diciembre de 2026 (Colombia)
 
 HEAD851cd9c/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [REINTENTOS_OUTBOX_PROGRAMADOS_V81.md](REINTENTOS_OUTBOX_PROGRAMADOS_V81.md) conserva plan, aceptación, pruebas, límites y siguiente paso.
 

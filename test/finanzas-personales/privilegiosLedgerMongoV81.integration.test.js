@@ -235,6 +235,15 @@ test("MongoDB con autorización: rol insert-only bloquea modificación y borrado
   assert.equal((await auditar((await client("unsafe")).db(base))).compatible,false);
   const reader=await auditar((await client("reader")).db(base));
   assert.equal(reader.compatible,false);assert.ok(reader.colecciones.every(c=>c.faltantes.includes("insert")));
+  await t.test("diagnóstico Outbox con lector real conserva documentos y rechaza escritor",async()=>{
+   const D=require("../../modules/finanzas-personales/services/diagnosticoOutboxPersonal.service"),antes=await writer.collection("fin_outbox_personal").find({}).sort({_id:1}).toArray();
+   const diagnostico=await D.diagnosticar({cliente:await client("reader"),base});
+   assert.equal(diagnostico.soloLectura,true);assert.equal(diagnostico.certificaSaludGlobal,false);assert.ok(diagnostico.revisionRequerida>=1);
+   assert.equal(diagnostico.totalObservado,await writer.collection("fin_outbox_personal").countDocuments({estado:{$ne:"PUBLICADO"}}));
+   await assert.rejects(D.diagnosticar({cliente:await client("writer"),base}),e=>e.code==="DIAGNOSTICO_OUTBOX_NO_VERIFICABLE");
+   assert.deepEqual(await writer.collection("fin_outbox_personal").find({}).sort({_id:1}).toArray(),antes);
+   console.log("FP_DIAGNOSTICO_OUTBOX_LECTOR_V1: snapshot con rol lector, escritor rechazado y documentos intactos");
+  });
   assert.equal((await auditar(db)).compatible,false);
   const anonimo=new MongoClient(uri,{serverSelectionTimeoutMS:7000});clientes.push(anonimo);await anonimo.connect();
   assert.equal((await auditar(anonimo.db(base))).compatible,false);
