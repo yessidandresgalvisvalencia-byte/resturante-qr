@@ -22,3 +22,10 @@ test("financial audit rejects absent authenticated branch and invalid calendar r
  const r=await llamar(auth,{...query,...extra});assert.equal(r.code,400);assert.equal(r.body.error,"PERIODO_INVALIDO");
  }
 });
+
+test("financial audit controller denies unauthorized roles even with valid tenant scope",async()=>{
+ for(const rol of [undefined,null,"EMPLEADO","ADMIN","dueño","SUPERADMIN",["ADMIN_SEDE"]]){
+ const r=await llamar({...auth,rol},query);
+ assert.equal(r.code,403);assert.deepEqual(r.body,{ok:false,error:"ROL_AUDITORIA_NO_AUTORIZADO"});
+ }
+});
