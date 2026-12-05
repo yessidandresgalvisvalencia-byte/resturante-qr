@@ -97,4 +97,22 @@ async function cerrar(usuarioId,originalSolicitudId,tipoOperacion,solicitudId,bo
  },true);}catch(e){if(e.code===11000)throw falla("Cierre concurrente; conserva la misma clave");throw e;}
 }
 
-module.exports={cerrar,aplicar,consultar,estado,listar,indices,eventoId,huellaSolicitud,verificarEjecucion};
+function leerCursorCierres(texto,u,original,t){
+ if(texto==="")return null;
+ try{
+  if(typeof texto!=="string"||texto.length>1024||! /^[A-Za-z0-9_-]+$/.test(texto))throw Error();
+  const raw=Buffer.from(texto,"base64url");if(raw.toString("base64url")!==texto)throw Error();const x=JSON.parse(raw.toString("utf8"));
+  if(!x||Object.keys(x).sort().join(",")!=="despues,despuesHash,limite,limiteHash,originalSolicitudId,reciboOriginalHash,tipoOperacion,usuarioId,version"||x.version!=="FP_CURSOR_CIERRES_TARJETA_V1"||x.usuarioId!==u||x.originalSolicitudId!==original||x.tipoOperacion!==t||!Number.isSafeInteger(x.despues)||x.despues<1||!Number.isSafeInteger(x.limite)||x.limite<x.despues||![x.despuesHash,x.limiteHash,x.reciboOriginalHash].every(hex))throw Error();return x;
+ }catch{throw falla("Cursor de cierres de tarjeta no válido",400);}
+}
+async function listarCierres(usuarioId,originalSolicitudId,tipoOperacion,cursorTexto=""){
+ const copia=copiarSolicitudCaja(usuarioId,{originalSolicitudId,tipoOperacion,cursorTexto}),u=String(copia.usuarioId),{originalSolicitudId:original,tipoOperacion:t,cursorTexto:texto}=copia.input;
+ identidad(u,original,t);const avance=leerCursorCierres(texto,u,original,t);await indices();
+ return enSesion(async session=>{
+  const c=await cargar(u,original,t,session),head=Cierre.cabeza(c.cursor),limite=avance?.limite??head.secuencia,limiteHash=avance?.limiteHash??head.hash,despues=avance?.despues??0,hashEn=n=>n===0?Reg.GENESIS:c.cierres[n-1]?.hashActual;
+  if(limite>head.secuencia||hashEn(limite)!==limiteHash||avance&&(avance.reciboOriginalHash!==c.r.hashActual||hashEn(despues)!==avance.despuesHash||!c.cierres.some(x=>x.secuencia===despues&&x.originalSolicitudId===original&&x.tipoOperacion===t)))throw falla("El prefijo de cierres cambió; conserva referencias y vuelve al inicio");
+  const elegidos=c.cierres.filter(x=>x.originalSolicitudId===original&&x.tipoOperacion===t&&x.secuencia>despues&&x.secuencia<=limite).slice(0,6),filas=elegidos.slice(0,5).map(Cierre.resumen),ultimo=filas.at(-1),siguiente=elegidos.length>5?Buffer.from(JSON.stringify({version:"FP_CURSOR_CIERRES_TARJETA_V1",usuarioId:u,originalSolicitudId:original,tipoOperacion:t,reciboOriginalHash:c.r.hashActual,limite,limiteHash,despues:ultimo.secuencia,despuesHash:ultimo.hash})).toString("base64url"):null;
+  return{version:"FP_HISTORIAL_CIERRES_TARJETA_V1",soloLectura:true,afectaCaja:false,autorizaGasto:false,certificaEstadoActual:false,instantaneaEntrePaginas:false,usuarioId:u,originalSolicitudId:original,tipoOperacion:t,transaccionId:String(c.r.transaccionId),deudaId:String(c.r.deudaId),reciboOriginalHash:c.r.hashActual,orden:"SECUENCIA_ASC",limite:{secuencia:limite,hash:limiteHash},despues,filas,siguiente};
+ });
+}
+module.exports={listarCierres,cerrar,aplicar,consultar,estado,listar,indices,eventoId,huellaSolicitud,verificarEjecucion};

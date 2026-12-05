@@ -37,5 +37,9 @@ async function probarTarjetaControlAutorizado(){
  const finCarrera=await Ciclo.consultar(String(u),key,"PAGO",claveCarrera),cierresCarrera=await H.countDocuments({usuarioId:u,solicitudId:claveCarrera}),eventosCarrera=await require(root+"models/EventoCompensatorioPersonal").countDocuments({usuarioId:String(u),idempotencyKey:claveCarrera});assert.equal(cierresCarrera+eventosCarrera,1);assert.equal(finCarrera.noAplicada===true,cierresCarrera===1);
  console.log("FP_CIERRE_CICLO_TARJETA: cierre/replay/GET, permisos insert-only, rollback y carrera con aplicación en Mongo autorizado");
 
+ const antesHistoriaCierres=await foto(),cierresRawAntes=await H.collection.find({usuarioId:u}).sort({secuencia:1}).toArray(),paginaCierres=await Ciclo.listarCierres(String(u),key,"PAGO");
+ assert.equal(paginaCierres.soloLectura,true);assert.equal(paginaCierres.afectaCaja,false);assert.equal(paginaCierres.autorizaGasto,false);assert.ok(paginaCierres.filas.some(r=>r.solicitudId===claveCerrar&&r.hash===cierre.recibo.hash));assert.equal(JSON.stringify(paginaCierres).includes("auditoriaContexto"),false);await assert.rejects(Ciclo.listarCierres(String(ajeno),key,"PAGO"),e=>e.statusCode===404);assert.deepEqual(await foto(),antesHistoriaCierres);assert.deepEqual(await H.collection.find({usuarioId:u}).sort({secuencia:1}).toArray(),cierresRawAntes);
+ console.log("FP_HISTORIAL_CIERRES_TARJETA: página propia de cierres Mongo, aislamiento y conservación de fuentes/control");
+
 }
 module.exports={probarTarjetaControlAutorizado};

@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r220 — 5 de diciembre de2026 (Colombia)
+## Corte vigente r221 — 5 de diciembre de2026 (Colombia)
+
+HEADe5067de/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [HISTORIAL_CIERRES_TARJETA_SERVIDOR_V81.md](HISTORIAL_CIERRES_TARJETA_SERVIDOR_V81.md) conserva plan, aceptación, evidencia, límites y siguiente paso.
+
+Un bloque: historial de cierres propios del servidor,5 por página y cursor de prefijo vinculado al original/cadena; UI accesible sin diario local y sin escrituras/confirmaciones. Daño fuera de página rechaza; consultas no resuelven pendientes.66 dirigidas; módulo2360/9 omitidas; ci:personal349/4. DOM/Mongo simulados; fixture físico ampliado, no ejecutado.
+
+Siguiente: recuperación explícita de referencias/constancias desde servidor sin inventar intenciones; recuperación posterior a cuarentena y ensayos Mongo/dispositivos. CI exacta sin runs/Mongo/#407/custodia/backup-RPO-RTO/históricos/seguridad/compatibilidad pendientes. Aplicación pública financiera no habilitada; sin merge ni Render; tarea activa.
+
+## Antecedente r220 — 5 de diciembre de2026 (Colombia)
 
 HEADb6c05a3/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [CIERRE_CICLO_TARJETA_DIARIO_INTERFAZ_V81.md](CIERRE_CICLO_TARJETA_DIARIO_INTERFAZ_V81.md) conserva plan, aceptación, evidencia, límites y siguiente paso.
 
