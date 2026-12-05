@@ -2,8 +2,14 @@
 const {resumirMemoriaAuditoria}=require("./auditoriaMemoria.service");
 const {recuperarObservaciones}=require("./auditoriaHistorial.service");
 const {ejecutarAuditoriaFinanciera}=require("./auditoriaOrquestador.service");
-async function reevaluarObservaciones({empresaId,sedeId,cuentaId,despuesId,limite=10}={}, {recuperar=recuperarObservaciones,ejecutar=ejecutarAuditoriaFinanciera}={}){
+async function reevaluarObservaciones({empresaId,sedeId,cuentaId,despuesId,limite=10}={}, {recuperar=recuperarObservaciones,ejecutar=ejecutarAuditoriaFinanciera,verificarCadena=require('./auditoriaCadena.service').auditarCadenaEmpresa}={}){
  if(![empresaId,sedeId,cuentaId].every(v=>typeof v==="string"&&/^[a-f0-9]{24}$/i.test(v))||!Number.isInteger(limite)||limite<1||limite>20)throw Error("SCOPE_O_LIMITE_INVALIDO");
+ if(process.env.GRUK_AUDITORIA_CADENA==="true"){
+  const {clasificarIncidenteCadena}=require("./auditoriaCadena.service");
+  let diagnostico;
+  try{diagnostico=clasificarIncidenteCadena(await verificarCadena({empresaId}));}catch{diagnostico=clasificarIncidenteCadena({estado:"NO_EVALUABLE",codigo:"CADENA_VERIFICACION_FALLIDA"});}
+  if(!diagnostico.usarEvidencia)return {resultados:[],resumen:{observaciones:0,limitaciones:1,resolucionesAcreditadas:0},memoria:null,alcance:"EVIDENCIA_HISTORICA_RESTRINGIDA",continuacion:null,periodosEvaluados:0,diagnostico};
+ }
  const pagina=await recuperar({empresaId,sedeId,cuentaId,despuesId,limite});
  const cache=new Map(),resultados=[];
  for(const fila of pagina.registros){
