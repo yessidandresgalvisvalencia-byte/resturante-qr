@@ -42,7 +42,7 @@ Mongo autorizado continúa pendiente según evidencias/MONGO_ARRANQUE_LOCAL_R172
 
 ## Publicación y checkpoint
 
-Pendiente registrar SHA/árbol de código y CI exacta tras actualización expected_sha/force:false. Checkpoint documental hijo conserva plan/evidencia/siguiente paso sin insertar su propio hash; consultar HEAD de #389. Solo GitHub personal, sin merge feature/main, Empresarial/Blushéa, Render, datos reales o costos nuevos.
+Código publicado `6378826f192898aa506178a340e0c1dda5a822b4`, árbol `a36bbf900040866dc7d0d3a5a20dd3c201ed74c2`, padre `3138dec2fa38cb589ffb257a1dcb1730f7395186`. Cuatro rutas personales; árbol remoto igual a git write-tree local. Actualización con expected_sha/force:false. Actions REST del SHA de código sin filtro de evento, 5 de diciembre de2026 a las00:49:39 Colombia: total_count:0/workflow_runs:[]. No hay CI verde verificable; causa no demostrada. Checkpoint documental hijo conserva plan/evidencia/siguiente paso sin insertar su propio hash; consultar HEAD de #389. Solo GitHub personal, sin merge feature/main, Empresarial/Blushéa, Render, datos reales o costos nuevos.
 
 ## Siguiente paso recuperable
 
