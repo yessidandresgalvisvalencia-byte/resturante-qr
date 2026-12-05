@@ -2,7 +2,7 @@
 const {generarAlertasAuditoria,crearFiltroAlertas}=require("./auditoriaAlertas.service");
 const {ejecutarAuditoriaFinanciera}=require("./auditoriaOrquestador.service");
 // Internal scheduler only. No financial mutations, new collections or external notifications.
-function crearCicloAuditoria({CuentaTesoreria,ejecutar=ejecutarAuditoriaFinanciera,ahora=()=>new Date(),maxCuentas=20}={}){
+function crearCicloAuditoria({CuentaTesoreria,ejecutar=ejecutarAuditoriaFinanciera,ahora=()=>new Date(),maxCuentas=20,registrar=null}={}){
  if(!CuentaTesoreria||!Number.isInteger(maxCuentas)||maxCuentas<1||maxCuentas>100)throw Error("CONFIGURACION_INVALIDA");
  const filtrar=crearFiltroAlertas();
  let ocupado=false,cursor=null;
@@ -14,6 +14,7 @@ function crearCicloAuditoria({CuentaTesoreria,ejecutar=ejecutarAuditoriaFinancie
    const filtro={deletedAt:null,estado:"activa",moneda:"COP",sedeId:{$ne:null},...(cursor?{_id:{$gt:cursor}}:{})};
    const cuentas=await CuentaTesoreria.find(filtro).select("_id empresaId sedeId moneda").sort({_id:1}).limit(maxCuentas).maxTimeMS(5000).lean().exec();
    const informes=[],sedes=new Set();
+   const historial={registrados:0,existentes:0,errores:0};
    for(const c of cuentas){
     try{
      const claveSede=JSON.stringify([String(c.empresaId),String(c.sedeId)]);
@@ -21,11 +22,23 @@ function crearCicloAuditoria({CuentaTesoreria,ejecutar=ejecutarAuditoriaFinancie
      const informe=await ejecutar({incluirMulticuenta,scope:{empresaId:String(c.empresaId),sedeId:String(c.sedeId),cuentaId:String(c._id),moneda:c.moneda},desde,hasta});
      if(informe.controles?.some(x=>x.control==="AF-C008"&&x.evidencia?.cuentas>0))sedes.add(claveSede);
      informes.push({cuentaId:String(c._id),informe});
+     if(typeof registrar==="function"){
+      for(const control of informe.controles||[]){
+       if(control.estado!=="HALLAZGO")continue;
+       try{
+        // Control-level observation only, not an individual finding closure identity.
+        const r=await registrar({scope:informe.scope,control,identidadHallazgo:"OBSERVACION_CONTROL:"+control.codigo,capturadoAt:informe.capturadoAt});
+        if(r.estado==="REGISTRADO")historial.registrados++;
+        else if(r.estado==="YA_REGISTRADO")historial.existentes++;
+        else historial.errores++;
+       }catch{historial.errores++;}
+      }
+     }
     }catch{informes.push({cuentaId:String(c._id),estado:"ERROR"});}
    }
    cursor=cuentas.length===maxCuentas?cuentas[cuentas.length-1]._id:null;
    const alertas=filtrar(informes.flatMap(r=>generarAlertasAuditoria(r.informe)));
-   return {estado:"COMPLETADO",informes,alertas,continuacion:cursor!==null};
+   return {estado:"COMPLETADO",informes,alertas,historial,continuacion:cursor!==null};
   }finally{ocupado=false;}
  };
 }
