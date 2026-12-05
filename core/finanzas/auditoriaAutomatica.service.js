@@ -1,0 +1,26 @@
+"use strict";
+const {ejecutarAuditoriaFinanciera}=require("./auditoriaOrquestador.service");
+// Internal scheduler only. No financial mutations, new collections or external notifications.
+function crearCicloAuditoria({CuentaTesoreria,ejecutar=ejecutarAuditoriaFinanciera,ahora=()=>new Date(),maxCuentas=20}={}){
+ if(!CuentaTesoreria||!Number.isInteger(maxCuentas)||maxCuentas<1||maxCuentas>100)throw Error("CONFIGURACION_INVALIDA");
+ let ocupado=false,cursor=null;
+ return async function ciclo(){
+  if(ocupado)return {estado:"OCUPADO",informes:[]};
+  ocupado=true;
+  try{
+   const hasta=ahora(),desde=new Date(+hasta-86400000);
+   const filtro={deletedAt:null,estado:"activa",moneda:"COP",sedeId:{$ne:null},...(cursor?{_id:{$gt:cursor}}:{})};
+   const cuentas=await CuentaTesoreria.find(filtro).select("_id empresaId sedeId moneda").sort({_id:1}).limit(maxCuentas).maxTimeMS(5000).lean().exec();
+   const informes=[];
+   for(const c of cuentas){
+    try{
+     const informe=await ejecutar({scope:{empresaId:String(c.empresaId),sedeId:String(c.sedeId),cuentaId:String(c._id),moneda:c.moneda},desde,hasta});
+     informes.push({cuentaId:String(c._id),informe});
+    }catch{informes.push({cuentaId:String(c._id),estado:"ERROR"});}
+   }
+   cursor=cuentas.length===maxCuentas?cuentas[cuentas.length-1]._id:null;
+   return {estado:"COMPLETADO",informes,continuacion:cursor!==null};
+  }finally{ocupado=false;}
+ };
+}
+module.exports={crearCicloAuditoria};
