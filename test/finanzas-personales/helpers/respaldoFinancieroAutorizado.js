@@ -44,8 +44,10 @@ async function probarRespaldoFinancieroAutorizado({db,uri,password}){
   const lectorVerificacion=usuario+"_verificar",secretoVerificacion=crypto.randomBytes(24).toString("hex");
   await objetivo.command({createUser:lectorVerificacion,pwd:secretoVerificacion,roles:[{role:"read",db:destino}]});
   const guardAntes=BSON.serialize(guard),reverificacion=await verificarEnsayoRestaurado({uri:"mongodb://127.0.0.1:27018/"+destino,auth:{username:lectorVerificacion,password:secretoVerificacion},archivo:respaldo.archivo,clave});
+  assert.equal(reverificacion.privilegiosLecturaVerificados,true);await assert.rejects(verificarEnsayoRestaurado({uri:"mongodb://127.0.0.1:27018/"+destino,auth:{username:usuario,password:secreto},archivo:respaldo.archivo,clave}),e=>e.code==="RESPALDO_PERSONAL_RECHAZADO");
   assert.equal(reverificacion.estado,"COINCIDE_CON_ARCHIVO_EN_CUARENTENA");assert.equal(reverificacion.documentos,respaldo.resumen.documentos);assert.equal(reverificacion.habilitaProduccion,false);assert.equal(reverificacion.certificaEstadoOperativo,false);
   assert.deepEqual(BSON.serialize(await objetivo.collection("__gruk_restore_guard").findOne({_id:"ensayo"})),guardAntes);assert.deepEqual(await conteos(),antes.map(([n,c])=>[n,c+(n==="fin_cuentas_personales"?1:0)]));
+  console.log("FP_REVERIFICACION_LECTOR_V2: readWrite rechazado y lectura efectiva comprobada, sin mutar guardia");
   console.log("FP_REVERIFICACION_RESTAURACION_V1: lector separado contrasta archivo/BSON/índices/guardia; conserva cuarentena, sin habilitación operativa");
   const antesReintento=await objetivo.collection("fin_transacciones_personales").countDocuments({});
   await assert.rejects(require("../../../modules/finanzas-personales/security/baseOperativaPersonal.service").exigirBaseOperativa(objetivo),e=>e.code==="BASE_RESTAURADA_EN_CUARENTENA");

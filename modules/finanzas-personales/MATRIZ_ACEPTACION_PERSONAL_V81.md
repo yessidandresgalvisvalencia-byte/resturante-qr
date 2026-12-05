@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r223 — 5 de diciembre de2026 (Colombia)
+## Corte vigente r224 — 5 de diciembre de2026 (Colombia)
+
+HEAD2a8b20f/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [OPERACION_REVERIFICACION_ENSAYO_V81.md](OPERACION_REVERIFICACION_ENSAYO_V81.md) conserva plan, aceptación, operación/evidencia, límites y siguiente paso.
+
+Un bloque: orden reverificar-ensayo con archivo privado autenticado, llave FD3 y lector FD4; privilegios efectivos de solo lectura obligatorios antes de datos, política compartida con captura. No escribe ni promueve cuarentena.36 dirigidas; módulo2390/9 omitidas; ci:personal349/4. Proceso CLI de rechazo real y camino positivo con Mongo simulado; fixture físico preparado, no ejecutado.
+
+Siguiente: ensayos físicos de herramienta/lector/dispositivos cuando el entorno lo permita y procedimiento posterior a cuarentena con revocación, derechos y Outbox. CI exacta sin runs/Mongo/#407/custodia/backup-RPO-RTO/históricos/seguridad/compatibilidad pendientes. Aplicación pública financiera no habilitada; sin merge ni Render; tarea activa.
+
+## Antecedente r223 — 5 de diciembre de2026 (Colombia)
 
 HEAD52a0b0e/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [REVERIFICAR_RESTAURACION_CUARENTENA_V81.md](REVERIFICAR_RESTAURACION_CUARENTENA_V81.md) conserva plan, aceptación, evidencia, límites y siguiente paso.
 

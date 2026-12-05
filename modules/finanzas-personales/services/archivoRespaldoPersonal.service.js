@@ -51,5 +51,14 @@ async function archivarRespaldo({directorio,archivo,clave}={}){
 async function verificarArchivo({directorio,sha256,clave}={}){
  let dir;try{if(typeof sha256!=="string"||!/^[a-f0-9]{64}$/.test(sha256))throw falla();dir=await carpeta(directorio);const r=await leer(directorio,sha256,clave);return{version:1,sha256,bytes:r.archivo.length,versionRespaldo:r.p.version,colecciones:r.p.colecciones.length,retenerHasta:r.p.retenerHasta,verificado:true,certificaRetencionInmutable:false,certificaCustodiaIndependiente:false};}catch{throw falla();}finally{if(dir)await dir.close().catch(()=>{});}
 }
+async function verificarEnsayoArchivado({directorio,sha256,clave,uri,auth}={}){
+ let dir;try{
+  if(typeof sha256!=="string"||!/^[a-f0-9]{64}$/.test(sha256))throw falla();
+  // Validar destino antes de leer el archivo, nunca aceptar producción.
+  B.validarDestino(uri);dir=await carpeta(directorio);const r=await leer(directorio,sha256,clave);
+  const actual=await fs.lstat(directorio),abierta=await dir.stat();if(actual.ino!==abierta.ino||actual.dev!==abierta.dev||!privado(actual,"isDirectory"))throw falla();
+  return await B.verificarEnsayoRestaurado({uri,auth,archivo:r.archivo,clave});
+ }catch{throw falla();}finally{if(dir)try{await dir.close();}catch{throw falla();}}
+}
 async function capturarYArchivar({directorio,...opciones}={}){const r=await B.crearRespaldo(opciones);return{...await archivarRespaldo({directorio,archivo:r.archivo,clave:opciones.clave}),capturaMs:r.resumen.capturaMs};}
-module.exports={archivarRespaldo,verificarArchivo,capturarYArchivar};
+module.exports={archivarRespaldo,verificarArchivo,verificarEnsayoArchivado,capturarYArchivar};
