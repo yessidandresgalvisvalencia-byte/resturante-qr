@@ -82,7 +82,14 @@ async function leerEvidenciaFinanciera({scope,desde,hasta,limite=2000,incluirMul
      }
     }
    }
-   salida={tesoreria,obligacionesLiquidez,obligaciones,obligacionesScope,multicuenta,completo:fuentes.completo&&movimientos.completo,scope:alcance,fuentes,movimientos,cobertura:"REGISTROS_CON_FECHA_EN_PERIODO_NO_CERTIFICA_LIQUIDACION_NI_SALDOS",capturadoAt:new Date().toISOString()};
+   let inventario=null,inventarioScope=null;
+   const Inventario=deps?.Inventario||(!deps?require('../../models/Inventario'):null);
+   if(Inventario?.db===connection){
+    inventarioScope={...base,corte:new Date().toISOString()};
+    const items=await leer(Inventario,{...base,anulado:false},'_id empresaId sedeId cantidad costo estado fechaVencimiento anulado');
+    if(items.length<=limite)inventario={...inventarioScope,completo:true,registros:items.map(v=>({...inventarioScope,...v,id:String(v._id),empresaId:String(v.empresaId),sedeId:String(v.sedeId)}))};
+   }
+   salida={inventario,inventarioScope,tesoreria,obligacionesLiquidez,obligaciones,obligacionesScope,multicuenta,completo:fuentes.completo&&movimientos.completo,scope:alcance,fuentes,movimientos,cobertura:"REGISTROS_CON_FECHA_EN_PERIODO_NO_CERTIFICA_LIQUIDACION_NI_SALDOS",capturadoAt:new Date().toISOString()};
   },{readConcern:{level:"snapshot"},readPreference:"primary"});
   return salida||fail("LECTURA_INCOMPLETA");
  }catch{return fail("LECTURA_CONSISTENTE_NO_DISPONIBLE");}
