@@ -93,4 +93,20 @@ function evolucionarIncidenteCadena(previo,resultado,fecha){
  if(!Number.isSafeInteger(observaciones)||observaciones<1)throw Error("CONTADOR_INCIDENTE_INVALIDO");
  return Object.freeze({estado:"ABIERTO",codigo,nivel:d.nivel,accion:d.accion,primeraDeteccion:recurrente?previo.primeraDeteccion:at,ultimaRevision:at,observaciones,cierreCertificado:false,notificar:!recurrente||previo.nivel!==d.nivel});
 }
-module.exports={hashEslabon,verificarCadenaHallazgos,ZERO_HASH,anexarHallazgoCadena,auditarCadenaEmpresa,clasificarIncidenteCadena,evolucionarIncidenteCadena};
+// Called within existing company fencing transaction. Latest state only, not an immutable incident log.
+async function persistirIncidenteCadena({empresaId,resultado,fecha},{session,Empresa=require("../../models/Empresa")}={}){
+ if(!id(empresaId)||!session?.inTransaction())throw Error("INCIDENTE_TRANSACCION_REQUERIDA");
+ const filtro={_id:new (require("mongoose").Types.ObjectId)(empresaId),estado:"activa"};
+ const campo="auditoriaIncidenteCadena";
+ const doc=await Empresa.collection.findOne(filtro,{session,projection:{[campo]:1}});
+ if(!doc)throw Error("CADENA_EMPRESA_NO_DISPONIBLE");
+ const previo=doc[campo];
+ const siguiente=evolucionarIncidenteCadena(previo,resultado,fecha);
+ if(!siguiente)return null;
+ const cas=previo===undefined?{[campo]:{$exists:false}}:{[campo+".ultimaRevision"]:previo.ultimaRevision};
+ const {notificar,...estado}=siguiente;
+ const r=await Empresa.collection.updateOne({...filtro,...cas},{$set:{[campo]:estado}},{session});
+ if(r.matchedCount!==1)throw Error("INCIDENTE_CONFLICTO_ESTADO");
+ return siguiente;
+}
+module.exports={hashEslabon,verificarCadenaHallazgos,ZERO_HASH,anexarHallazgoCadena,auditarCadenaEmpresa,clasificarIncidenteCadena,evolucionarIncidenteCadena,persistirIncidenteCadena};
