@@ -118,6 +118,7 @@ async function auditoriaFinanciera(req,res) {
   res.set("Cache-Control","no-store");
   const auth=req.auth;
   if(!auth?.empresaId || !auth?.sedeId) return res.status(403).json({ok:false,error:"SEDE_AUTENTICADA_REQUERIDA"});
+  if(!["DUEÑO","ADMIN_SEDE"].includes(auth.rol)) return res.status(403).json({ok:false,error:"ROL_AUDITORIA_NO_AUTORIZADO"});
   const q=req.query||{};
   if(Object.keys(q).some(k=>!["cuentaId","desde","hasta","intencion"].includes(k)) ||
      (q.intencion!==undefined && !["RIESGOS","RENTABILIDAD","LIQUIDEZ","FISCAL","CIERRE","ANOMALIAS"].includes(q.intencion)) ||
