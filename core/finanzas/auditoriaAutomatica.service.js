@@ -39,11 +39,12 @@ function crearCicloAuditoria({CuentaTesoreria,ejecutar=ejecutarAuditoriaFinancie
       }
      }
      };
-     if(coordinar){const r=await coordinar({empresaId:String(c.empresaId),ejecutar:procesar});if(r.estado!=="COMPLETADO"){informes.push({cuentaId:String(c._id),estado:r.estado});bloqueado=true;break;}}
+     if(coordinar){const r=await coordinar({empresaId:String(c.empresaId),ejecutar:procesar});if(r.estado!=="COMPLETADO"){informes.push({cuentaId:String(c._id),estado:r.estado});bloqueado=true;continue;}}
      else await procesar();
-    }catch{informes.push({cuentaId:String(c._id),estado:"ERROR"});if(coordinar){bloqueado=true;break;}}
+    }catch{informes.push({cuentaId:String(c._id),estado:"ERROR"});if(coordinar){bloqueado=true;}}}
    }
-   if(!bloqueado)cursor=cuentas.length===maxCuentas?cuentas[cuentas.length-1]._id:null;
+   // Round-robin scan revisits blocked accounts after wrapping; no unbounded retry queue.
+   cursor=cuentas.length===maxCuentas?cuentas[cuentas.length-1]._id:null;
    const candidatas=informes.flatMap(r=>generarAlertasAuditoria(r.informe));
    const alertas=diferirSupresion?candidatas:filtrar(candidatas);
    return {estado:bloqueado?"REINTENTO_PENDIENTE":"COMPLETADO",informes,alertas,historial,continuacion:bloqueado||cursor!==null};
