@@ -66,7 +66,13 @@ function iniciarCerebroJob({ io } = {}) {
           for(const empresa of empresas){
             const empresaId=String(empresa._id);
             try{
-              const r=await auditarCadenaEmpresa({empresaId});
+              let r;
+              try{r=await auditarCadenaEmpresa({empresaId});}catch{r={estado:"NO_EVALUABLE",codigo:"CADENA_VERIFICACION_FALLIDA"};}
+              const {persistirIncidenteCadena}=require("../../core/finanzas/auditoriaCadena.service");
+              const fecha=new Date().toISOString();
+              await coordinar({empresaId,ejecutar:async({protegido})=>{
+                await protegido(session=>persistirIncidenteCadena({empresaId,resultado:r,fecha},{session,Empresa}));
+              }});
               if(r.estado!=="SATISFACTORIO"){
                 console.warn("[GRUK AUDITORIA] integridad",{empresaId,estado:r.estado,codigo:r.codigo});
                 const {clasificarIncidenteCadena}=require("../../core/finanzas/auditoriaCadena.service");
