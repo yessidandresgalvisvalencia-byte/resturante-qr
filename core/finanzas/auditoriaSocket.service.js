@@ -2,12 +2,14 @@
 const jwt=require("jsonwebtoken");
 const {claimsValidas}=require("../auth/jwtClaims.guard");
 const {validarVersionSesion}=require("../auth/sessionVersion.service");
-async function entregarAlertasAuditoria(io,alertas,{verify=jwt.verify,validate=validarVersionSesion}={}){
- let entregas=0;
+async function entregarAlertasAuditoria(io,alertas,{verify=jwt.verify,validate=validarVersionSesion,maxIntentos=100}={}){
+ if(!Number.isInteger(maxIntentos)||maxIntentos<1||maxIntentos>500)throw Error("LIMITE_INVALIDO");
+ let entregas=0,intentos=0;
  const clavesEmitidas=new Set(),clavesConfirmadas=new Set();
  if(!io||!Array.isArray(alertas)||!process.env.JWT_SECRET)return {entregas,clavesEmitidas:[...clavesEmitidas],clavesConfirmadas:[...clavesConfirmadas]};
  // Local sockets only: no broad room broadcast or cross-instance delivery claim.
  for(const socket of io.of("/").sockets.values()){
+  if(intentos>=maxIntentos)break;
   try{
    const a=socket.auth;
    if(!a||!["DUEÑO","ADMIN_SEDE"].includes(a.rol)||!a.identityType)continue;
@@ -18,7 +20,8 @@ async function entregarAlertasAuditoria(io,alertas,{verify=jwt.verify,validate=v
    const p=verify(raw.trim().replace(/^Bearer\s+/i,""),process.env.JWT_SECRET,{algorithms:["HS256"]});
    if(!claimsValidas(p)||String(p.sub)!==a.usuarioId||String(p.empresaId)!==a.empresaId||String(p.sedeId)!==a.sedeId||p.rol!==a.rol||p.identityType!==a.identityType||!(await validate(p)))continue;
    for(const x of candidatas){
-    if(!socket.connected)break;
+    if(!socket.connected||intentos>=maxIntentos)break;
+    intentos++;
     const payload={clave:x.clave,control:x.control,tipo:x.tipo,prioridad:x.prioridad,codigo:x.codigo};
     if(typeof socket.timeout==="function"){
      const respuesta=await new Promise(resolve=>socket.timeout(2000).emit("gruk:auditoria:alerta",payload,(error,ack)=>resolve(!error&&ack?.recibida===true&&ack.clave===x.clave)));
