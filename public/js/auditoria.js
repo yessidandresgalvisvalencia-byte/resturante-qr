@@ -8,6 +8,7 @@ function escaparAuditoriaGRUK(valor) {
 
 async function inicializarAuditoriaGRUK() {
   inicializarAuditoriaFinancieraGRUK();
+  inicializarAlertasAuditoriaGRUK();
   const contenedor = document.getElementById("auditoriaGRUK");
   if (!contenedor) return;
 
@@ -85,5 +86,35 @@ function inicializarAuditoriaFinancieraGRUK(){
    }
   }catch{out.textContent="No fue posible completar la auditoría. Verifica la cuenta, el período y los permisos.";}
   finally{button.disabled=false;}
+ });
+}
+
+function inicializarAlertasAuditoriaGRUK(){
+ const form=document.getElementById("auditoriaFinancieraForm");
+ if(!form||form.dataset.alertasInicializadas)return;
+ form.dataset.alertasInicializadas="1";
+ const panel=document.createElement("section");panel.setAttribute("aria-live","polite");
+ const h=document.createElement("h3");h.textContent="Alertas financieras en tiempo real";panel.appendChild(h);
+ const estado=document.createElement("p");estado.textContent="Conectando alertas...";panel.appendChild(estado);
+ const lista=document.createElement("ul");panel.appendChild(lista);form.before(panel);
+ const token=localStorage.getItem("grukAuthToken");
+ if(!token||typeof window.io!=="function"){estado.textContent="Canal de alertas no disponible.";return;}
+ const socket=window.io({auth:{token},forceNew:true});
+ const vistas=new Set();
+ const cerrar=()=>{socket.disconnect();lista.replaceChildren();};
+ const observer=new MutationObserver(()=>{if(!panel.isConnected){cerrar();observer.disconnect();window.removeEventListener("storage",cambio);}});
+ const cambio=()=>{if(localStorage.getItem("grukAuthToken")!==token)cerrar();};
+ observer.observe(document.body,{childList:true,subtree:true});
+ window.addEventListener("storage",cambio);
+ socket.on("connect",()=>{estado.textContent="Canal conectado.";});
+ socket.on("disconnect",()=>{estado.textContent="Canal desconectado.";});
+ socket.on("connect_error",()=>{estado.textContent="Canal de alertas no disponible.";});
+ socket.on("gruk:auditoria:alerta",a=>{
+  if(localStorage.getItem("grukAuthToken")!==token||!panel.isConnected){cerrar();return;}
+  if(!a||typeof a.clave!=="string"||vistas.has(a.clave))return;
+  vistas.add(a.clave);
+  const li=document.createElement("li");li.textContent=[a.tipo,a.control,a.prioridad,a.codigo].join(" · ");lista.prepend(li);
+  if(lista.children.length>50)lista.lastElementChild.remove();
+  if(vistas.size>1000)vistas.delete(vistas.values().next().value);
  });
 }
