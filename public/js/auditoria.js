@@ -125,12 +125,14 @@ function inicializarAlertasAuditoriaGRUK(){
  socket.on("connect",()=>{estado.textContent="Canal conectado.";});
  socket.on("disconnect",()=>{estado.textContent="Canal desconectado.";});
  socket.on("connect_error",()=>{estado.textContent="Canal de alertas no disponible.";});
- socket.on("gruk:auditoria:alerta",a=>{
+ socket.on("gruk:auditoria:alerta",(a,ack)=>{
   if(localStorage.getItem("grukAuthToken")!==token||!panel.isConnected){cerrar();return;}
-  if(!a||typeof a.clave!=="string"||vistas.has(a.clave))return;
+  if(!a||typeof a.clave!=="string")return;
+  if(vistas.has(a.clave)){if(typeof ack==="function")ack({clave:a.clave,recibida:true});return;}
   vistas.add(a.clave);
   const li=document.createElement("li");li.textContent=[a.tipo,a.control,a.prioridad,a.codigo].join(" · ");lista.prepend(li);
   if(lista.children.length>50)lista.lastElementChild.remove();
   if(vistas.size>1000)vistas.delete(vistas.values().next().value);
+  if(typeof ack==="function")ack({clave:a.clave,recibida:true});
  });
 }
