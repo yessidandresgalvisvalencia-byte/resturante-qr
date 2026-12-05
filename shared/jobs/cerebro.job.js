@@ -62,26 +62,39 @@ function iniciarCerebroJob({ io } = {}) {
       try {
         const resultado = await ciclo();
         const { entregarAlertasAuditoria } = require('../../core/finanzas/auditoriaSocket.service');
-        let pendientes = emisiones.pendientes(resultado.alertas || []);
+        const pendientes = emisiones.pendientes(resultado.alertas || []);
         const {registrarRecepcion,recuperarRecepciones}=require("../../core/finanzas/auditoriaRecepciones.service");
-        if(persistir){
-          const previas=new Set(await recuperarRecepciones(pendientes,new Date()));
-          pendientes=pendientes.filter(a=>!previas.has(a.clave));
+        const grupos=new Map();
+        for(const alerta of pendientes){
+          if(!grupos.has(alerta.empresaId))grupos.set(alerta.empresaId,[]);
+          grupos.get(alerta.empresaId).push(alerta);
         }
-        const entrega = await entregarAlertasAuditoria(io, pendientes);
-        const confirmadas=new Set(entrega.clavesConfirmadas || []);
-        const fechaRecepcion=new Date();
+        const entrega={entregas:0,clavesConfirmadas:[]};
         let erroresRecepcion=0;
-        if(persistir){
-          for(const alerta of pendientes){
-            if(!confirmadas.has(alerta.clave))continue;
-            try{
-              const r=await coordinar({empresaId:alerta.empresaId,ejecutar:({protegido})=>protegido(session=>registrarRecepcion(alerta,fechaRecepcion,{session}))});
-              if(r.estado!=="COMPLETADO"||!["REGISTRADO","YA_REGISTRADO"].includes(r.resultado?.estado))throw Error("RECEPCION_NO_PERSISTIDA");
-            }catch{confirmadas.delete(alerta.clave);erroresRecepcion++;}
-          }
+        for(const [empresaId,alertas] of grupos){
+          try{
+            await coordinar({empresaId,ejecutar:async({protegido})=>{
+              const previas=persistir?new Set(await recuperarRecepciones(alertas,new Date())):new Set();
+              const candidatas=alertas.filter(a=>!previas.has(a.clave));
+              // Socket.IO is deliberately outside retryable Mongo transactions.
+              const lote=await entregarAlertasAuditoria(io,candidatas);
+              entrega.entregas+=lote.entregas||0;
+              const confirmadas=new Set(lote.clavesConfirmadas||[]);
+              const fechaRecepcion=new Date();
+              for(const alerta of candidatas){
+                if(!confirmadas.has(alerta.clave))continue;
+                try{
+                  if(persistir){
+                    const r=await protegido(session=>registrarRecepcion(alerta,fechaRecepcion,{session}));
+                    if(!["REGISTRADO","YA_REGISTRADO"].includes(r.estado))throw Error("RECEPCION_NO_PERSISTIDA");
+                  }
+                  entrega.clavesConfirmadas.push(alerta.clave);
+                  emisiones.registrar([alerta.clave]);
+                }catch{erroresRecepcion++;}
+              }
+            }});
+          }catch{erroresRecepcion++;}
         }
-        emisiones.registrar([...confirmadas]);
         let revisadas=0, erroresRevision=0;
         if(reevaluar){
           for(const item of resultado.informes.slice(0,2)){
