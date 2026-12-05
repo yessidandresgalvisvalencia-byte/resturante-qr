@@ -21,13 +21,20 @@ async function entregarAlertasAuditoria(io,alertas,{verify=jwt.verify,validate=v
  const clavesEmitidas=new Set(),clavesConfirmadas=new Set();
  if(!io||!Array.isArray(alertas)||!process.env.JWT_SECRET)return {entregas,clavesEmitidas:[...clavesEmitidas],clavesConfirmadas:[...clavesConfirmadas]};
  // Local sockets only: no broad room broadcast or cross-instance delivery claim.
+ const indice=new Map();
+ for(const x of alertas){
+  if(!x||typeof x.empresaId!=="string"||typeof x.sedeId!=="string")continue;
+  const k=JSON.stringify([x.empresaId,x.sedeId]);
+  if(!indice.has(k))indice.set(k,[]);
+  indice.get(k).push(x);
+ }
  const colas=[];
  for(const socket of rotarDestinatarios(io.of("/").sockets.values())){
   if(intentos>=maxIntentos)break;
   try{
    const a=socket.auth;
    if(!a||!["DUEÑO","ADMIN_SEDE"].includes(a.rol)||!a.identityType)continue;
-   const candidatas=alertas.filter(x=>x.empresaId===a.empresaId&&x.sedeId===a.sedeId);
+   const candidatas=indice.get(JSON.stringify([a.empresaId,a.sedeId]))||[];
    if(!candidatas.length)continue;
    const raw=socket.handshake?.auth?.token;
    if(typeof raw!=="string")continue;
