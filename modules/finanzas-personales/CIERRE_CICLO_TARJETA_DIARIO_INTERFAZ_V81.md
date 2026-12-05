@@ -47,7 +47,7 @@ Persisten CI exacta sin runs y Mongo autorizado según evidencias/MONGO_ARRANQUE
 
 ## Publicación y checkpoint
 
-Pendiente registrar SHA/árbol y consulta Actions exacta al publicar con expected_sha/force:false. Checkpoint documental hijo conserva plan/evidencia/siguiente paso sin insertar su propio hash; consultar HEAD de #389. Solo GitHub personal; sin merge feature/main, Empresarial/Blushéa, Render, datos reales o costos nuevos.
+Código publicado `d1e27f1be11aa2382030e48d44c2e29fa7c22974`, árbol `e33a3e7c2b8e0b32d4661130dad07210ba146760`, padre `b6c05a34eb2ab416239a5707b01782f42204606b`. Once rutas personales; árbol remoto igual a git write-tree local. Publicación expected_sha/force:false. Actions REST del SHA de código sin filtro de evento, 5 de diciembre de2026 a las03:50:54 Colombia: total_count:0/workflow_runs:[]. No hay CI verde verificable; causa no demostrada. Checkpoint documental hijo conserva plan/evidencia/siguiente paso sin insertar su propio hash; consultar HEAD de #389. Solo GitHub personal; sin merge feature/main, Empresarial/Blushéa, Render, datos reales o costos nuevos.
 
 ## Siguiente paso recuperable
 
