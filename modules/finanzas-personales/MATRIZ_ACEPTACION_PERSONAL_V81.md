@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r217 — 5 de diciembre de 2026 (Colombia)
+## Corte vigente r218 — 5 de diciembre de 2026 (Colombia)
+
+HEAD061ab6a/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [RETIRO_SOLICITUD_ESTABLE_V81.md](RETIRO_SOLICITUD_ESTABLE_V81.md) conserva plan, aceptación, evidencia, límites y siguiente paso.
+
+Un bloque: retiro/restauración/cierre y consultas de deuda capturan identidad/consentimiento/clave/referencia antes de await; cambios del llamador durante índices/sesión/retry no redirigen operación. Cierre conserva solicitud anidada y recibo; fallos revierten adaptador transaccional.39 dirigidas; módulo2324/9 omitidas; ci:personal349/4. Código/handler reales, persistencia simulada; Mongo físico pendiente.
+
+Siguiente: cierre explícito de intenciones de ciclo de tarjeta no aplicadas y recuperación posterior a cuarentena. CI exacta sin runs/Mongo/#407/custodia/backup-RPO-RTO/históricos/seguridad/dispositivos/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+## Antecedente r217 — 5 de diciembre de 2026 (Colombia)
 
 HEAD3138dec/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [RETENCION_RECIBOS_TARJETA_V81.md](RETENCION_RECIBOS_TARJETA_V81.md) conserva plan, aceptación, evidencia, límites y siguiente paso.
 

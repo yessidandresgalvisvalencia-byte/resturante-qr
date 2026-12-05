@@ -5,6 +5,7 @@ const Tx=require("../models/TransaccionPersonal"),Outbox=require("../models/outb
 const {indiceExacto}=require("../security/auditoriaIndicesMongoV81.service");
 const Aud=require("../security/contextoAuditoriaRetiroDeudaPersonal.service");
 const Resolucion=require("./resolucionRetiroDeudaPersonal.service");
+const {copiarSolicitudCaja}=require("./copiaSolicitudCajaPersonal.service");
 const GENESIS="0".repeat(64),MAX=1000;
 const falla=(mensaje,statusCode=409)=>Object.assign(new Error(mensaje),{statusCode});
 function canon(v){if(v instanceof Date)return v.toISOString();if(v===null||typeof v!=="object")return v;if(v instanceof mongoose.Types.ObjectId)return String(v);if(Array.isArray(v))return v.map(canon);return Object.fromEntries(Object.keys(v).sort().map(k=>[k,canon(v[k])]));}
@@ -33,9 +34,11 @@ function validar(s,tipo){
  if(s?.confirmacion!==true||typeof s.solicitudId!=="string"||!/^[A-Za-z0-9_-]{8,100}$/.test(s.solicitudId))throw falla("Confirma explícitamente la operación y conserva su identificador de reintento",400);
 }
 async function operar(usuarioId,prestamoId,s,tipo,{capturarContexto}={}){
+ const copia=copiarSolicitudCaja(usuarioId,{prestamoId,s});usuarioId=String(copia.usuarioId);prestamoId=String(copia.input.prestamoId);s=copia.input.s;
  validar(s,tipo);if(!mongoose.isValidObjectId(usuarioId)||!mongoose.isValidObjectId(prestamoId))throw falla("Identificador inválido",400);
  if(tipo==="RESTAURACION"&&!/^[a-f0-9]{64}$/.test(s.retiroHash||""))throw falla("Referencia de retiro requerida",400);
- await exigirIndices();await Resolucion.exigirIndices();const capturar=capturarContexto?Aud.resolver(usuarioId,{capturarContexto}):null,session=await mongoose.startSession();let resultado;
+ const capturar=capturarContexto?Aud.resolver(usuarioId,{capturarContexto}):null;
+ await exigirIndices();await Resolucion.exigirIndices();const session=await mongoose.startSession();let resultado;
  try{
   await session.withTransaction(async()=>{
    const p=await Prestamo.findOne({_id:prestamoId,usuarioId,direccion:"POR_PAGAR"}).session(session);
@@ -69,9 +72,10 @@ async function operar(usuarioId,prestamoId,s,tipo,{capturarContexto}={}){
  }catch(e){if(e.code===11000)throw falla("Operación de retiro concurrente; conserva la solicitud para reintentar");throw e;}finally{await session.endSession();}
 }
 async function historial(usuarioId,prestamoId){
+ const copia=copiarSolicitudCaja(usuarioId,{prestamoId});usuarioId=String(copia.usuarioId);prestamoId=String(copia.input.prestamoId);
  if(!mongoose.isObjectIdOrHexString(usuarioId)||!mongoose.isObjectIdOrHexString(prestamoId))throw falla("Identificador inválido",400);
  const session=await mongoose.startSession();try{return await session.withTransaction(async()=>{const p=await Prestamo.findOne({_id:prestamoId,usuarioId,direccion:"POR_PAGAR"}).maxTimeMS(5000).session(session).lean();if(!p)throw falla("Deuda no encontrada",404);const eventos=await Evento.find({usuarioId,prestamoId}).select("+auditoriaContexto").sort({secuencia:1}).limit(MAX+1).maxTimeMS(5000).session(session).lean();verificar(eventos,p);await Resolucion.leer(p,session,eventos);return{eventos:eventos.map(e=>e.auditoriaContexto===undefined?e:Aud.visible(e)),certificaEstadoActual:false,certificaHistoriaCompleta:false,afectaCaja:false,autorizaGasto:false};},{readConcern:{level:"snapshot"},readPreference:"primary"});}finally{await session.endSession();}
 }
 function recibo(e){const restauracion=e.tipo==="RESTAURACION",ruta="/prestamos/"+e.prestamoId+(restauracion?"/restaurar-retiro":""),metodo=restauracion?"POST":"DELETE",cuerpo={confirmacion:true,solicitudId:e.solicitudId,...(restauracion?{retiroHash:e.referencia}:{})};return{confirmado:true,usuarioId:String(e.usuarioId),prestamoId:String(e.prestamoId),solicitudId:e.solicitudId,tipo:e.tipo,ruta,metodo,solicitudHuella:crypto.createHash("sha256").update(JSON.stringify(canon({metodo,path:ruta,cuerpo}))).digest("hex"),hash:e.hashActual,certificaEstadoActual:false,afectaCaja:false,autorizaGasto:false};}
-async function consultarRecibo(usuarioId,prestamoId,k){if(!mongoose.isObjectIdOrHexString(usuarioId)||!mongoose.isObjectIdOrHexString(prestamoId)||typeof k!=="string"||!/^[A-Za-z0-9_-]{8,100}$/.test(k))throw falla("Referencia de recibo inválida",400);const session=await mongoose.startSession();try{return await session.withTransaction(async()=>{const p=await Prestamo.findOne({_id:prestamoId,usuarioId,direccion:"POR_PAGAR"}).maxTimeMS(5000).session(session).lean();if(!p)throw falla("Deuda no encontrada",404);const eventos=await Evento.find({usuarioId,prestamoId}).select("+auditoriaContexto").sort({secuencia:1}).limit(MAX+1).maxTimeMS(5000).session(session).lean();verificar(eventos,p);const resoluciones=await Resolucion.leer(p,session,eventos),cierre=resoluciones.find(e=>e.solicitudId===k&&e.resultado==="CERRADA");if(cierre)return{recibo:Resolucion.recibo(cierre)};const e=eventos.find(e=>e.solicitudId===k);if(!e)throw falla("No hay recibo; conserva la solicitud original",404);return{recibo:recibo(e)};},{readConcern:{level:"snapshot"},readPreference:"primary"});}finally{await session.endSession();}}
+async function consultarRecibo(usuarioId,prestamoId,k){const copia=copiarSolicitudCaja(usuarioId,{prestamoId,k});usuarioId=String(copia.usuarioId);prestamoId=String(copia.input.prestamoId);k=copia.input.k;if(!mongoose.isObjectIdOrHexString(usuarioId)||!mongoose.isObjectIdOrHexString(prestamoId)||typeof k!=="string"||!/^[A-Za-z0-9_-]{8,100}$/.test(k))throw falla("Referencia de recibo inválida",400);const session=await mongoose.startSession();try{return await session.withTransaction(async()=>{const p=await Prestamo.findOne({_id:prestamoId,usuarioId,direccion:"POR_PAGAR"}).maxTimeMS(5000).session(session).lean();if(!p)throw falla("Deuda no encontrada",404);const eventos=await Evento.find({usuarioId,prestamoId}).select("+auditoriaContexto").sort({secuencia:1}).limit(MAX+1).maxTimeMS(5000).session(session).lean();verificar(eventos,p);const resoluciones=await Resolucion.leer(p,session,eventos),cierre=resoluciones.find(e=>e.solicitudId===k&&e.resultado==="CERRADA");if(cierre)return{recibo:Resolucion.recibo(cierre)};const e=eventos.find(e=>e.solicitudId===k);if(!e)throw falla("No hay recibo; conserva la solicitud original",404);return{recibo:recibo(e)};},{readConcern:{level:"snapshot"},readPreference:"primary"});}finally{await session.endSession();}}
 module.exports={foto,hash,verificar,exigirIndices,historial,recibo,consultarRecibo,retirar:(u,p,s,o)=>operar(u,p,s,"RETIRO",o),restaurar:(u,p,s,o)=>operar(u,p,s,"RESTAURACION",o)};
