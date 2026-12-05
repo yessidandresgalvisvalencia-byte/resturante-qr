@@ -105,8 +105,16 @@ async function persistirIncidenteCadena({empresaId,resultado,fecha},{session,Emp
  if(!siguiente)return null;
  const cas=previo===undefined?{[campo]:{$exists:false}}:{[campo+".ultimaRevision"]:previo.ultimaRevision};
  const {notificar,...estado}=siguiente;
+ // Stable pending notification survives restart; a changed incident supersedes the previous pending notification.
+ estado.alertaPendiente=notificar?{clave:createHash("sha256").update(JSON.stringify(["GRUK_INCIDENTE_V1",empresaId,estado.codigo,estado.nivel,estado.ultimaRevision])).digest("hex"),creadaAt:estado.ultimaRevision}:estado.estado==="ABIERTO"?previo?.alertaPendiente||null:null;
  const r=await Empresa.collection.updateOne({...filtro,...cas},{$set:{[campo]:estado}},{session});
  if(r.matchedCount!==1)throw Error("INCIDENTE_CONFLICTO_ESTADO");
- return siguiente;
+ return Object.freeze({...siguiente,alertaPendiente:estado.alertaPendiente});
 }
-module.exports={hashEslabon,verificarCadenaHallazgos,ZERO_HASH,anexarHallazgoCadena,auditarCadenaEmpresa,clasificarIncidenteCadena,evolucionarIncidenteCadena,persistirIncidenteCadena};
+async function confirmarAlertaIncidente({empresaId,clave},{session,Empresa=require("../../models/Empresa")}={}){
+ if(!id(empresaId)||!hex(clave)||!session?.inTransaction())throw Error("INCIDENTE_CONFIRMACION_INVALIDA");
+ const campo="auditoriaIncidenteCadena";
+ const r=await Empresa.collection.updateOne({_id:new (require("mongoose").Types.ObjectId)(empresaId),estado:"activa",[campo+".alertaPendiente.clave"]:clave},{$set:{[campo+".alertaPendiente"]:null,[campo+".ultimaAlertaConfirmada"]:clave}},{session});
+ return r.matchedCount===1;
+}
+module.exports={hashEslabon,verificarCadenaHallazgos,ZERO_HASH,anexarHallazgoCadena,auditarCadenaEmpresa,clasificarIncidenteCadena,evolucionarIncidenteCadena,persistirIncidenteCadena,confirmarAlertaIncidente};
