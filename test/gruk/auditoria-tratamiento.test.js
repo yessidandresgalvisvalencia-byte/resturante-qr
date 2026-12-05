@@ -1,0 +1,11 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {generarTratamiento}=require("../../core/finanzas/auditoriaTratamiento.service");
+const c={control:"AF-C019",version:"1",codigo:"FALTA",estado:"HALLAZGO"};
+const run=(controles=[c])=>generarTratamiento({scope:{periodo:"p"},capturadoAt:"2026-12-04T00:00:00Z",controles});
+test("fiscal finding routed to suggested fiscal area",()=>assert.equal(run().planes[0].areaSugerida,"TRIBUTARIA"));
+test("no fabricated assignee or deadline",()=>{const p=run().planes[0];assert.equal(p.responsableId,null);assert.equal(p.fechaLimite,null);});
+test("individual evidence required for closure",()=>{const p=run().planes[0];assert.equal(p.cierreAutomaticoPermitido,false);assert.equal(p.criterioVerificacion,"VERIFICAR_HALLAZGO_INDIVIDUAL_CON_EVIDENCIA");});
+test("satisfactory control does not generate remediation",()=>assert.equal(run([{...c,estado:"SATISFACTORIO"}]).planes.length,0));
+test("duplicate evidence rejected",()=>assert.equal(run([c,c]).estado,"EVIDENCIA_INSUFICIENTE"));
+test("no financial action executed",()=>assert.equal(run().accionesFinancierasEjecutadas,0));
