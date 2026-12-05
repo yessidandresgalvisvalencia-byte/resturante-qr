@@ -36,7 +36,9 @@ async function leerEvidenciaFinanciera({scope,desde,hasta,limite=2000,incluirMul
      const ids=cuentas.map(c=>String(c._id));
      const todos=await leer(MovimientoCaja,{...base,cuentaTesoreriaId:{$in:ids},confirmadoAt:rango,deletedAt:null},"_id empresaId sedeId cuentaTesoreriaId moneda direccion monto tipoAsiento movimientoOriginalId estadoAsignacionCuenta deletedAt confirmadoAt origenTipo origenId");
      if(todos.length<=limite){
-      const snapshots=ids.map(cuentaId=>adaptarMovimientosCaja({scope:{...alcance,cuentaId},registros:etiquetar(todos.filter(r=>String(r.cuentaTesoreriaId)===cuentaId)),completo:true}));
+      const porCuenta=new Map(ids.map(id=>[id,[]]));
+      for(const r of todos)porCuenta.get(String(r.cuentaTesoreriaId)).push({...r,periodo});
+      const snapshots=ids.map(cuentaId=>adaptarMovimientosCaja({scope:{...alcance,cuentaId},registros:porCuenta.get(cuentaId),completo:true}));
       multicuenta={cuentas:ids,snapshots};
      }
     }
