@@ -1,0 +1,15 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {auditarReversiones}=require("../../core/finanzas/auditoriaReversiones.service");
+const scope={empresaId:"e",sedeId:"s",cuentaId:"c",periodo:"p",moneda:"COP"};
+const original={...scope,id:"1",tipo:"ENTRADA",monto:100,movimientoOriginalId:null};
+const reverso={...scope,id:"2",tipo:"SALIDA",monto:100,movimientoOriginalId:"1"};
+const run=(registros)=>auditarReversiones({scope,snapshot:{...scope,completo:true,registros}});
+test("reversion exacta satisface control limitado",()=>assert.equal(run([original,reverso]).estado,"SATISFACTORIO"));
+test("diferencia de un centavo genera hallazgo",()=>assert.equal(run([original,{...reverso,monto:100.01}]).estado,"HALLAZGO"));
+test("direccion incorrecta genera hallazgo",()=>assert.equal(run([original,{...reverso,tipo:"ENTRADA"}]).estado,"HALLAZGO"));
+test("origen fuera de evidencia no equivale a fraude",()=>assert.equal(run([reverso]).estado,"NO_EVALUABLE"));
+test("reversion duplicada genera hallazgo",()=>assert.equal(run([original,reverso,{...reverso,id:"3"}]).estado,"HALLAZGO"));
+test("autorreferencia genera hallazgo",()=>assert.equal(run([{...reverso,movimientoOriginalId:"2"}]).estado,"HALLAZGO"));
+test("reversion de reversion genera hallazgo",()=>assert.equal(run([original,reverso,{...original,id:"3",movimientoOriginalId:"2"}]).estado,"HALLAZGO"));
+test("otra empresa rechazada",()=>assert.equal(run([original,{...reverso,empresaId:"otra"}]).estado,"ERROR"));
