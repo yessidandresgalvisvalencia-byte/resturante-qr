@@ -89,7 +89,24 @@ async function leerEvidenciaFinanciera({scope,desde,hasta,limite=2000,incluirMul
     const items=await leer(Inventario,{...base,anulado:false},'_id empresaId sedeId cantidad costo estado fechaVencimiento anulado');
     if(items.length<=limite)inventario={...inventarioScope,completo:true,registros:items.map(v=>({...inventarioScope,...v,id:String(v._id),empresaId:String(v.empresaId),sedeId:String(v.sedeId)}))};
    }
-   salida={inventario,inventarioScope,tesoreria,obligacionesLiquidez,obligaciones,obligacionesScope,multicuenta,completo:fuentes.completo&&movimientos.completo,scope:alcance,fuentes,movimientos,cobertura:"REGISTROS_CON_FECHA_EN_PERIODO_NO_CERTIFICA_LIQUIDACION_NI_SALDOS",capturadoAt:new Date().toISOString()};
+   let recetas=null,recetasScope=null;
+   const Sede=deps?.Sede||(!deps?require("../../models/sede"):null);
+   const Restaurante=deps?.Restaurante||(!deps?require("../../models/restaurante"):null);
+   const Receta=deps?.Receta||(!deps?require("../../models/Receta"):null);
+   if([Sede,Restaurante,Receta].every(m=>m?.db===connection)){
+    const sede=await Sede.findOne({_id:base.sedeId,empresaId:base.empresaId}).select("_id empresaId restauranteId").maxTimeMS(5000).session(session).lean().exec();
+    if(sede&&typeof sede.restauranteId==="string"&&sede.restauranteId){
+     const restaurantId=sede.restauranteId;
+     const restaurante=await Restaurante.findOne({restaurantId,empresaId:base.empresaId}).select("_id empresaId restaurantId").maxTimeMS(5000).session(session).lean().exec();
+     const sedes=await Sede.find({restauranteId:restaurantId}).select("_id empresaId restauranteId").limit(2).maxTimeMS(5000).session(session).lean().exec();
+     if(restaurante&&String(restaurante.empresaId)===base.empresaId&&restaurante.restaurantId===restaurantId&&sedes.length===1&&String(sedes[0]._id)===base.sedeId&&String(sedes[0].empresaId)===base.empresaId){
+      recetasScope={...base,restaurantId,corte:new Date().toISOString()};
+      const rows=await leer(Receta,{restaurantId,activa:true},"_id restaurantId activa materiaPrima manoObra cis costoTotal porciones costoPorPorcion");
+      if(rows.length<=limite)recetas={...recetasScope,completo:true,sedes:sedes.map(s=>({empresaId:String(s.empresaId),sedeId:String(s._id),restaurantId:s.restauranteId})),registros:rows.map(v=>({...v,id:String(v._id)}))};
+     }
+    }
+   }
+   salida={recetas,recetasScope,inventario,inventarioScope,tesoreria,obligacionesLiquidez,obligaciones,obligacionesScope,multicuenta,completo:fuentes.completo&&movimientos.completo,scope:alcance,fuentes,movimientos,cobertura:"REGISTROS_CON_FECHA_EN_PERIODO_NO_CERTIFICA_LIQUIDACION_NI_SALDOS",capturadoAt:new Date().toISOString()};
   },{readConcern:{level:"snapshot"},readPreference:"primary"});
   return salida||fail("LECTURA_INCOMPLETA");
  }catch{return fail("LECTURA_CONSISTENTE_NO_DISPONIBLE");}
