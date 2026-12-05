@@ -7,6 +7,7 @@ function escaparAuditoriaGRUK(valor) {
 }
 
 async function inicializarAuditoriaGRUK() {
+  inicializarAuditoriaFinancieraGRUK();
   const contenedor = document.getElementById("auditoriaGRUK");
   if (!contenedor) return;
 
@@ -48,4 +49,41 @@ async function inicializarAuditoriaGRUK() {
     console.error("Auditoría GRUK:", error);
     contenedor.innerHTML = "<p>No fue posible cargar la auditoría.</p>";
   }
+}
+
+function inicializarAuditoriaFinancieraGRUK(){
+ const form=document.getElementById("auditoriaFinancieraForm"),out=document.getElementById("auditoriaFinancieraResultado");
+ if(!form||!out||form.dataset.inicializado)return;
+ form.dataset.inicializado="1";
+ form.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button=form.querySelector("button");
+  if(button.disabled)return;
+  button.disabled=true;out.textContent="Consultando evidencias...";
+  try{
+   const data=new FormData(form);
+   const desde=new Date(data.get("desde")+"T00:00:00Z"),hasta=new Date(data.get("hasta")+"T00:00:00Z");
+   hasta.setUTCDate(hasta.getUTCDate()+1);
+   if(!Number.isFinite(+desde)||!Number.isFinite(+hasta)||desde>=hasta||hasta-desde>32*86400000)throw Error("periodo");
+   const params=new URLSearchParams({cuentaId:data.get("cuentaId"),desde:desde.toISOString().replace(".000Z","Z"),hasta:hasta.toISOString().replace(".000Z","Z")});
+   const res=await grukFetch("/api/cerebro/auditoria/financiera?"+params);
+   const body=await res.json();
+   if(!res.ok||!body.ok||!Array.isArray(body.informe?.controles))throw Error("consulta");
+   const informe=body.informe;
+   out.replaceChildren();
+   const add=(parent,tag,value)=>{const el=document.createElement(tag);el.textContent=String(value??"");parent.appendChild(el);return el;};
+   add(out,"h3","Resultado: "+informe.estado);
+   add(out,"p","Cobertura: "+informe.cobertura);
+   for(const estado of ["SATISFACTORIO","HALLAZGO","NO_EVALUABLE","ERROR"])add(out,"p",estado+": "+(informe.resumen?.[estado]??"No disponible"));
+   for(const c of informe.controles){
+    const card=add(out,"section","");card.className="card";
+    add(card,"h4",c.control+" · "+c.estado);
+    add(card,"p",c.codigo);
+    const details=add(card,"details","");
+    add(details,"summary","Evidencia disponible");
+    add(details,"pre",JSON.stringify(c.evidencia??{},null,2));
+   }
+  }catch{out.textContent="No fue posible completar la auditoría. Verifica la cuenta, el período y los permisos.";}
+  finally{button.disabled=false;}
+ });
 }
