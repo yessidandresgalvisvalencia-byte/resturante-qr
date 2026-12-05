@@ -21,6 +21,7 @@ async function entregarAlertasAuditoria(io,alertas,{verify=jwt.verify,validate=v
  const clavesEmitidas=new Set(),clavesConfirmadas=new Set();
  if(!io||!Array.isArray(alertas)||!process.env.JWT_SECRET)return {entregas,clavesEmitidas:[...clavesEmitidas],clavesConfirmadas:[...clavesConfirmadas]};
  // Local sockets only: no broad room broadcast or cross-instance delivery claim.
+ const colas=[];
  for(const socket of rotarDestinatarios(io.of("/").sockets.values())){
   if(intentos>=maxIntentos)break;
   try{
@@ -32,8 +33,17 @@ async function entregarAlertasAuditoria(io,alertas,{verify=jwt.verify,validate=v
    if(typeof raw!=="string")continue;
    const p=verify(raw.trim().replace(/^Bearer\s+/i,""),process.env.JWT_SECRET,{algorithms:["HS256"]});
    if(!claimsValidas(p)||String(p.sub)!==a.usuarioId||String(p.empresaId)!==a.empresaId||String(p.sedeId)!==a.sedeId||p.rol!==a.rol||p.identityType!==a.identityType||!(await validate(p)))continue;
-   for(const x of candidatas){
-    if(!socket.connected||intentos>=maxIntentos)break;
+   colas.push({socket,candidatas,p});
+  }catch{/* fail closed for this recipient */}
+ }
+ for(let ronda=0;intentos<maxIntentos&&colas.some(q=>ronda<q.candidatas.length);ronda++){
+  for(const {socket,candidatas,p} of colas){
+   if(intentos>=maxIntentos)break;
+   if(ronda>=candidatas.length||!socket.connected)continue;
+   try{
+    if(!(await validate(p)))continue;
+    const x=candidatas[ronda];
+    if(!socket.connected)continue;
     intentos++;
     const payload={clave:x.clave,control:x.control,tipo:x.tipo,prioridad:x.prioridad,codigo:x.codigo};
     if(typeof socket.timeout==="function"){
@@ -44,8 +54,8 @@ async function entregarAlertasAuditoria(io,alertas,{verify=jwt.verify,validate=v
      socket.emit("gruk:auditoria:alerta",payload);
      entregas++;clavesEmitidas.add(x.clave);
     }
-   }
-  }catch{/* fail closed for this recipient */}
+   }catch{/* fail closed for this attempt */}
+  }
  }
  return {entregas,clavesEmitidas:[...clavesEmitidas],clavesConfirmadas:[...clavesConfirmadas]};
 }
