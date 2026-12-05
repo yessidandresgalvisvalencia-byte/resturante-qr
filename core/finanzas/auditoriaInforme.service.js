@@ -14,6 +14,8 @@ function generarInformeEjecutivo(informe){
  }
  const orden={ALTA:0,REVISION_PRIORITARIA:1,REVISION_TECNICA:2,INVESTIGAR_ANOMALIA:3,OBTENER_EVIDENCIA:4};
  acciones.sort((a,b)=>(orden[a.prioridad]??5)-(orden[b.prioridad]??5)||a.referencia.control.localeCompare(b.referencia.control));
- return {estado:"INTERPRETACION_LIMITADA_AL_ALCANCE",resumen,controlesEvaluados:ids.size,controlesNoIncluidos:20-ids.size,acciones,opinion:"NO_EMITIDA",fraude:"NO_DETERMINADO",materialidad:"NO_DETERMINADA",accionesFinancierasEjecutadas:0};
+ const cierre=informe.controles.find(c=>c.control==="AF-C020");
+ const estadoPreparacion=resumen.HALLAZGO||resumen.ERROR?"REQUIERE_REVISION":"EVIDENCIA_INSUFICIENTE_PARA_CERTIFICAR";
+ return {estado:"INTERPRETACION_LIMITADA_AL_ALCANCE",alcance:informe.scope,capturadoAt:informe.capturadoAt,cobertura:informe.cobertura||"NO_ACREDITADA",confiabilidad:{estado:"NO_CERTIFICADA",controlesSatisfactorios:resumen.SATISFACTORIO,controlesConLimitaciones:resumen.ERROR+resumen.NO_EVALUABLE,controlesAusentes:20-ids.size},cierre:{estado:estadoPreparacion,referencia:cierre?{control:cierre.control,version:cierre.version,codigo:cierre.codigo}:null,certificado:false},exposicionEconomica:{estado:"NO_DETERMINADA",totalCentavos:null},evolucionHistorica:{estado:"NO_EVALUADA_EN_ESTE_INFORME"},resumen,controlesEvaluados:ids.size,controlesNoIncluidos:20-ids.size,acciones,opinion:"NO_EMITIDA",fraude:"NO_DETERMINADO",materialidad:"NO_DETERMINADA",accionesFinancierasEjecutadas:0};
 }
 module.exports={generarInformeEjecutivo};
