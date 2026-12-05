@@ -50,7 +50,7 @@ Persisten bloqueo Mongo documentado en evidencias/MONGO_ARRANQUE_LOCAL_R172.json
 
 ## Publicación y siguiente paso recuperable
 
-Pendiente registrar SHA/árbol de código y Actions exacta tras actualización expected_sha/force:false. Checkpoint documental hijo conservará evidencia sin autoidentificarse; su SHA se obtiene del HEAD de #389 y su padre identifica código probado.
+Código publicado 5269a10396ced579357d0f9845397b42c42643b6, árbolafda883182e8abd8e77146dbbff1af110ad44289, padre52a0b0ecb1f820110600b68d3db3f3b3ff8cf01a. Siete rutas personales; árbol remoto igual a git write-tree local. Publicación expected_sha/force:false. Actions REST del SHA de código sin filtro de evento, 5 de diciembre de2026 a las06:47:24 Colombia: total_count:0/workflow_runs:[]. No hay CI verde verificable; causa no demostrada. Checkpoint documental hijo conservará evidencia sin autoidentificarse; su SHA se obtiene del HEAD de #389 y su padre identifica código probado.
 
 Próxima ejecución: revalidar HEAD/base/instrucciones/pendientes/CI. Ensayar reverificación con lector Mongo real y prueba de recuperación/dispositivos cuando el entorno lo permita. Continuar procedimiento posterior a cuarentena con revocación de sesiones, validación de derechos y reconciliación Outbox, preservando fuentes; no reducirlo a renombrar colecciones o borrar guardia. Obtener evidencias independientes e informe final antes de integrar/desplegar.
 
