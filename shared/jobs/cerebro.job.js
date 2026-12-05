@@ -34,7 +34,7 @@ async function ejecutarCiclosActivos() {
   }
 }
 
-function iniciarCerebroJob() {
+function iniciarCerebroJob({ io } = {}) {
   if (iniciado) return;
   iniciado = true;
 
@@ -51,9 +51,12 @@ function iniciarCerebroJob() {
     cron.schedule("15 * * * *", async () => {
       try {
         const resultado = await ciclo();
+        const { entregarAlertasAuditoria } = require('../../core/finanzas/auditoriaSocket.service');
+        const entrega = await entregarAlertasAuditoria(io, resultado.alertas || []);
         console.info("[GRUK AUDITORIA] ciclo", {
           estado: resultado.estado,
           cuentas: resultado.informes.length,
+          emisiones: entrega.entregas,
           continuacion: Boolean(resultado.continuacion)
         });
       } catch {
