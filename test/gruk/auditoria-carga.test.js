@@ -21,7 +21,10 @@ test("synthetic load: 10, 100 and 1000 tenants",{timeout:30000},async t=>{
  assert.ok(emitidas.every(x=>x.empresaId!=="e0"));
  const primeraRonda=emitidas.slice(0,Math.min(n-1,100));
  assert.equal(new Set(primeraRonda.map(x=>x.empresaId)).size,primeraRonda.length);
- t.diagnostic(JSON.stringify({empresas:n,alertas:alertas.length,emisiones:r.entregas,duracionMs:Math.round(performance.now()-inicio),variacionHeapBytes:process.memoryUsage().heapUsed-heap}));
+ const duracionMs=performance.now()-inicio;
+ const presupuestoMs={10:1000,100:2000,1000:5000}[n];
+ assert.ok(duracionMs<=presupuestoMs,"Presupuesto de regresion sintetica excedido: "+n);
+ t.diagnostic(JSON.stringify({empresas:n,alertas:alertas.length,emisiones:r.entregas,duracionMs:Math.round(duracionMs),presupuestoMs,variacionHeapBytes:process.memoryUsage().heapUsed-heap}));
  }
  }finally{if(anterior===undefined)delete process.env.JWT_SECRET;else process.env.JWT_SECRET=anterior;}
 });
