@@ -1,0 +1,13 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {auditarRecetas}=require("../../core/finanzas/auditoriaRecetas.service");
+const scope={empresaId:"e",sedeId:"s",restaurantId:"r",corte:"2026-12-04T12:00:00Z"};
+const row=(extra={})=>({id:"1",restaurantId:"r",activa:true,materiaPrima:15,manoObra:5,cis:3,costoTotal:23,porciones:2,costoPorPorcion:11.5,...extra});
+const run=(registros,sedes=[scope])=>auditarRecetas({scope,snapshot:{...scope,completo:true,sedes,registros}});
+test("recipe cost mismatch",()=>assert.equal(run([row({costoTotal:20})]).evidencia.hallazgos[0].diferenciaCentavos,"-300"));
+test("shared restaurant blocked",()=>assert.equal(run([row()],[scope,{...scope,sedeId:"other"}]).codigo,"RESTAURANTE_SIN_SEDE_EXCLUSIVA"));
+test("foreign restaurant rejected",()=>assert.equal(run([row({restaurantId:"other"})]).estado,"ERROR"));
+test("duplicate recipe rejected",()=>assert.equal(run([row(),row()]).estado,"ERROR"));
+test("correct arithmetic does not certify real costs",()=>assert.equal(run([row()]).estado,"NO_EVALUABLE"));
+test("portion mismatch detected",()=>assert.equal(run([row({costoPorPorcion:10})]).estado,"HALLAZGO"));
+test("fractional cent requires rounding policy",()=>assert.equal(run([row({porciones:3})]).evidencia.pendientes[0].codigo,"POLITICA_REDONDEO_NO_ACREDITADA"));
