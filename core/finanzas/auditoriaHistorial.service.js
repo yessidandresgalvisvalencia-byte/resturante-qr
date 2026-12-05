@@ -11,9 +11,17 @@ function prepararEventoHallazgo({scope,control,identidadHallazgo,capturadoAt}={}
  return {empresaId:scope.empresaId,sedeId:scope.sedeId,tipoRegistro:"AUDITORIA_FINANCIERA",accion:"HALLAZGO_DETECTADO",metadata:{eventoId,identidad,cuentaId:scope.cuentaId,periodo:scope.periodo,moneda:scope.moneda,control:control.control,version:control.version,codigo:control.codigo,capturadoAt:fecha.toISOString()}};
 }
 // Deterministic Mongo _id uses the existing unique primary index; no new collection or index.
-async function registrarHallazgo(datos,{Auditoria=require("../../intelligence/models/CerebroAuditoria")}={}){
+async function registrarHallazgo(datos,{Auditoria=require("../../intelligence/models/CerebroAuditoria"),session=null}={}){
  const evento=prepararEventoHallazgo(datos);
  const _id=evento.metadata.eventoId.slice(0,24);
+ if(session){
+  if(!session.inTransaction())throw Error("TRANSACCION_REQUERIDA");
+  const filtro={_id,empresaId:evento.empresaId,sedeId:evento.sedeId,tipoRegistro:evento.tipoRegistro,"metadata.eventoId":evento.metadata.eventoId,deletedAt:null};
+  const previo=await Auditoria.findOne(filtro).select("_id").session(session).lean().exec();
+  if(previo)return {estado:"YA_REGISTRADO",eventoId:evento.metadata.eventoId};
+  await Auditoria.create([{...evento,_id}],{session});
+  return {estado:"REGISTRADO",eventoId:evento.metadata.eventoId};
+ }
  try{
   await Auditoria.create({...evento,_id});
   return {estado:"REGISTRADO",eventoId:evento.metadata.eventoId};
