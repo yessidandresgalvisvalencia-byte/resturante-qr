@@ -56,7 +56,7 @@ test("rutas GET conservan JWT/no-store, solo cursor y error interno genérico",a
  finally{S.listarCierres=prev;}
 });
 test("HTML distingue cierres y recursos coordinados, con controles únicos y avance deshabilitado",()=>{
- const html=fs.readFileSync(require.resolve("../../public/finanzas-personales.html"),"utf8");for(const id of ["tarjetaCierresServidor","tarjetaCierresMsg","tarjetaCierresSiguiente"])assert.equal(html.split('id="'+id+'"').length-1,1);assert.match(html,/<button id="tarjetaCierresSiguiente"[^>]*disabled/);assert.match(html,/aunque falte el diario/);assert.match(html,/finanzas-personales-tarjetas.js\?v=20261205-historial-cierres-v81/);
+ const html=fs.readFileSync(require.resolve("../../public/finanzas-personales.html"),"utf8");for(const id of ["tarjetaCierresServidor","tarjetaCierresMsg","tarjetaCierresSiguiente"])assert.equal(html.split('id="'+id+'"').length-1,1);assert.match(html,/<button id="tarjetaCierresSiguiente"[^>]*disabled/);assert.match(html,/aunque falte el diario/);assert.match(html,/finanzas-personales-tarjetas.js\?v=20261205-recuperar-constancia-cierre-v81/);
 });
 
 test("handler real devuelve página propia y404 ajeno sin tocar persistencia",async()=>entornoCiclo(async f=>{

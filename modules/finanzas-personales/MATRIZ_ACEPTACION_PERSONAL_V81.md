@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r221 — 5 de diciembre de2026 (Colombia)
+## Corte vigente r222 — 5 de diciembre de2026 (Colombia)
+
+HEAD8f850bd/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [RECUPERAR_CONSTANCIA_CIERRE_TARJETA_V81.md](RECUPERAR_CONSTANCIA_CIERRE_TARJETA_V81.md) conserva plan, aceptación, evidencia, límites y siguiente paso.
+
+Un bloque: recuperar constancia de cierre del servidor por GET fresco y confirmación, preservando fuentes y procedencia. Fecha local es de esta copia; no inventa una intención perdida. Idempotencia, conflictos, capacidad sin poda, copia cifrada y GET importado verificados; otro pendiente no se libera.65 dirigidas; módulo2371/9 omitidas; ci:personal349/4 omitidas. DOM/Mongo simulados; ensayos físicos pendientes.
+
+Siguiente: ensayos autenticados/dispositivos cuando el entorno lo permita; recuperación posterior a cuarentena y compatibilidad de escritores. CI exacta sin runs/Mongo/#407/custodia/backup-RPO-RTO/históricos/seguridad/compatibilidad pendientes. Aplicación pública financiera no habilitada; sin merge ni Render; tarea activa.
+
+## Antecedente r221 — 5 de diciembre de2026 (Colombia)
 
 HEADe5067de/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [HISTORIAL_CIERRES_TARJETA_SERVIDOR_V81.md](HISTORIAL_CIERRES_TARJETA_SERVIDOR_V81.md) conserva plan, aceptación, evidencia, límites y siguiente paso.
 
