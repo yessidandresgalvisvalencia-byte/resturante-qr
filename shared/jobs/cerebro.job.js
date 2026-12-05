@@ -47,13 +47,35 @@ function iniciarCerebroJob({ io } = {}) {
       process.env.NODE_ENV !== "production") {
     const { crearCicloAuditoria } = require("../../core/finanzas/auditoriaAutomatica.service");
     const CuentaTesoreria = require("../../core/finanzas/models/CuentaTesoreria");
-    const ciclo = crearCicloAuditoria({ CuentaTesoreria });
+    const { registrarHallazgo } = require("../../core/finanzas/auditoriaHistorial.service");
+    const { reevaluarObservaciones } = require("../../core/finanzas/auditoriaReevaluacion.service");
+    const persistir = process.env.GRUK_AUDITORIA_FINANCIERA_HISTORIAL === "true";
+    const ciclo = crearCicloAuditoria({ CuentaTesoreria, registrar: persistir ? registrarHallazgo : null });
+    const cursores = new Map();
+    const reevaluar = process.env.GRUK_AUDITORIA_FINANCIERA_REEVALUAR === "true";
     cron.schedule("15 * * * *", async () => {
       try {
         const resultado = await ciclo();
         const { entregarAlertasAuditoria } = require('../../core/finanzas/auditoriaSocket.service');
         const entrega = await entregarAlertasAuditoria(io, resultado.alertas || []);
+        let revisadas=0, erroresRevision=0;
+        if(reevaluar){
+          for(const item of resultado.informes.slice(0,2)){
+            const scope=item.informe?.scope;
+            if(!scope)continue;
+            const {empresaId,sedeId,cuentaId}=scope;
+            const clave=JSON.stringify([empresaId,sedeId,cuentaId]);
+            try{
+              const revision=await reevaluarObservaciones({empresaId,sedeId,cuentaId,despuesId:cursores.get(clave),limite:5});
+              revisadas+=revision.resultados.length;
+              cursores.delete(clave);
+              if(revision.continuacion)cursores.set(clave,revision.continuacion);
+              if(cursores.size>1000)cursores.delete(cursores.keys().next().value);
+            }catch{erroresRevision++;}
+          }
+        }
         console.info("[GRUK AUDITORIA] ciclo", {
+          revisadas, erroresRevision, historial: resultado.historial,
           estado: resultado.estado,
           cuentas: resultado.informes.length,
           emisiones: entrega.entregas,
