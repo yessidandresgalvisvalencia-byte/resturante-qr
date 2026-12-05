@@ -23,7 +23,7 @@ async function leerEvidenciaFinanciera({scope,desde,hasta,limite=2000}={},deps) 
    const leer=async(model,filtro,campos)=>model.find(filtro).select(campos).sort({_id:1}).limit(limite+1).maxTimeMS(5000).session(session).lean().exec();
    const ventas=await leer(Venta,{...base,fecha:rango},"_id empresaId sedeId estado total origen origenId fecha");
    const gastos=await leer(Gasto,{...base,fecha:rango},"_id empresaId sedeId estado estadoPago monto fecha");
-   const caja=await leer(MovimientoCaja,{...base,cuentaTesoreriaId:scope.cuentaId,confirmadoAt:rango,deletedAt:null},"_id empresaId sedeId cuentaTesoreriaId moneda direccion monto tipoAsiento movimientoOriginalId estadoAsignacionCuenta deletedAt confirmadoAt");
+   const caja=await leer(MovimientoCaja,{...base,cuentaTesoreriaId:scope.cuentaId,confirmadoAt:rango,deletedAt:null},"_id empresaId sedeId cuentaTesoreriaId moneda direccion monto tipoAsiento movimientoOriginalId estadoAsignacionCuenta deletedAt confirmadoAt origenTipo origenId");
    if([ventas,gastos,caja].some(a=>a.length>limite)){salida=fail("LIMITE_EXCEDIDO");return;}
    const etiquetar=rows=>rows.map(r=>({...r,periodo}));
    const fuentes=adaptarFuentesFinancieras({scope:alcance,ventas:etiquetar(ventas),gastos:etiquetar(gastos),completo:true});
