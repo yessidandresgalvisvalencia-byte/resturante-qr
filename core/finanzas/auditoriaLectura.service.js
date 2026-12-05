@@ -1,0 +1,35 @@
+"use strict";
+const {adaptarFuentesFinancieras}=require("./auditoriaFuentes.adapter");
+const {adaptarMovimientosCaja}=require("./auditoriaCaja.adapter");
+// Internal reader: scope must come from authorized server context, never directly from HTTP input.
+// Reuses existing models and connection. Snapshot transaction is read-only.
+async function leerEvidenciaFinanciera({scope,desde,hasta,limite=2000}={},deps) {
+ const fail=codigo=>({completo:false,codigo});
+ if(!scope||!["empresaId","sedeId","cuentaId"].every(k=>typeof scope[k]==="string"&&/^[a-f0-9]{24}$/i.test(scope[k]))||scope.moneda!=="COP")return fail("SCOPE_INVALIDO");
+ if(!(desde instanceof Date)||!(hasta instanceof Date)||!Number.isFinite(+desde)||!Number.isFinite(+hasta)||desde>=hasta||hasta-desde>32*86400000||!Number.isInteger(limite)||limite<1||limite>5000)return fail("PERIODO_O_LIMITE_INVALIDO");
+ const periodo=desde.toISOString()+"/"+hasta.toISOString();
+ const alcance={...scope,periodo};
+ const {Venta,Gasto,MovimientoCaja,connection}=deps||{Venta:require("../../models/Venta"),Gasto:require("../../models/Gasto"),MovimientoCaja:require("./models/MovimientoCaja"),connection:require("mongoose").connection};
+ if([Venta,Gasto,MovimientoCaja].some(m=>m.db!==connection))return fail("CONEXION_INCONSISTENTE");
+ let session;
+ try {
+  session=await connection.startSession();
+  let salida;
+  await session.withTransaction(async()=>{
+   const base={empresaId:scope.empresaId,sedeId:scope.sedeId};
+   const rango={$gte:desde,$lt:hasta};
+   const leer=async(model,filtro,campos)=>model.find(filtro).select(campos).sort({_id:1}).limit(limite+1).maxTimeMS(5000).session(session).lean().exec();
+   const ventas=await leer(Venta,{...base,fecha:rango},"_id empresaId sedeId estado total origen origenId fecha");
+   const gastos=await leer(Gasto,{...base,fecha:rango},"_id empresaId sedeId estado estadoPago monto fecha");
+   const caja=await leer(MovimientoCaja,{...base,cuentaTesoreriaId:scope.cuentaId,confirmadoAt:rango,deletedAt:null},"_id empresaId sedeId cuentaTesoreriaId moneda direccion monto tipoAsiento movimientoOriginalId estadoAsignacionCuenta deletedAt confirmadoAt");
+   if([ventas,gastos,caja].some(a=>a.length>limite)){salida=fail("LIMITE_EXCEDIDO");return;}
+   const etiquetar=rows=>rows.map(r=>({...r,periodo}));
+   const fuentes=adaptarFuentesFinancieras({scope:alcance,ventas:etiquetar(ventas),gastos:etiquetar(gastos),completo:true});
+   const movimientos=adaptarMovimientosCaja({scope:alcance,registros:etiquetar(caja),completo:true});
+   salida={completo:fuentes.completo&&movimientos.completo,scope:alcance,fuentes,movimientos,cobertura:"REGISTROS_CON_FECHA_EN_PERIODO_NO_CERTIFICA_LIQUIDACION_NI_SALDOS",capturadoAt:new Date().toISOString()};
+  },{readConcern:{level:"snapshot"},readPreference:"primary"});
+  return salida||fail("LECTURA_INCOMPLETA");
+ }catch{return fail("LECTURA_CONSISTENTE_NO_DISPONIBLE");}
+ finally{if(session)await session.endSession();}
+}
+module.exports={leerEvidenciaFinanciera};
