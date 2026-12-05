@@ -24,3 +24,22 @@ test("entrega financiera restringida a destinatarios autenticados y vigentes",as
  for(const s of [admin,dueno])assert.deepEqual(s.eventos,[["gruk:auditoria:alerta",{clave:"k",control:"AF-C003",tipo:"HALLAZGO_FINANCIERO",prioridad:"ALTA",codigo:"DUPLICADO"}]]);
  }finally{if(anterior===undefined)delete process.env.JWT_SECRET;else process.env.JWT_SECRET=anterior;}
 });
+
+test("financial alert queue rejects expiry, revocation and changed identity during delivery",async()=>{
+ const anterior=process.env.JWT_SECRET;process.env.JWT_SECRET="test-only-audit-secret";
+ try{
+ const p={sub:"u1",empresaId:"e1",sedeId:"s1",rol:"DUEÑO",identityType:"ADMIN",tokenVersion:1};
+ for(const modo of ["expirado","revocado","identidad","vigente"]){
+  let verificaciones=0,validaciones=0;const eventos=[];
+  const socket={auth:{usuarioId:p.sub,...p},handshake:{auth:{token:"token"}},connected:true,emit:(...args)=>eventos.push(args)};
+  const io={of:()=>({sockets:new Map([["u1",socket]])})};
+  const alerta={empresaId:"e1",sedeId:"s1",soloDueno:true,clave:"k",control:"INTEGRIDAD_CADENA",tipo:"INCIDENTE_INTEGRIDAD",prioridad:"CRITICO",codigo:"CADENA_HASH_INVALIDO"};
+  const r=await entregarAlertasAuditoria(io,[alerta],{
+   verify:()=>{verificaciones++;if(modo==="expirado"&&verificaciones>1)throw Error("expired");return {...p,...(modo==="identidad"&&verificaciones>1?{empresaId:"e2"}:{})};},
+   validate:async()=>{validaciones++;return modo!=="revocado"||validaciones<3;}
+  });
+  assert.equal(r.entregas,modo==="vigente"?1:0,modo);
+  assert.equal(eventos.length,modo==="vigente"?1:0,modo);
+ }
+ }finally{if(anterior===undefined)delete process.env.JWT_SECRET;else process.env.JWT_SECRET=anterior;}
+});
