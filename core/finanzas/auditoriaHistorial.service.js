@@ -70,13 +70,20 @@ async function recuperarObservaciones({empresaId,sedeId,cuentaId,despuesId,limit
  const filas=await Auditoria.find(filtro).select("_id empresaId sedeId metadata").sort({_id:1}).limit(limite+1).maxTimeMS(5000).lean().exec();
  const pagina=filas.slice(0,limite);
  const registros=[],integridad={coinciden:0,inconsistentes:0,sinHuella:0};
+ const autenticidad={validas:0,invalidas:0,sinFirma:0,claveNoDisponible:0};
  for(const fila of pagina){
   let estado;
   try{estado=verificarHuellaHallazgo(fila);}catch{estado="HUELLA_INCONSISTENTE";}
   if(estado==="HUELLA_INCONSISTENTE"){integridad.inconsistentes++;continue;}
   if(estado==="SIN_HUELLA_HISTORICA")integridad.sinHuella++;else integridad.coinciden++;
-  registros.push({...fila,integridad:estado});
+  let firma;
+  try{firma=verificarAutenticidadHallazgo(fila);}catch{firma="CLAVE_NO_DISPONIBLE";}
+  if(firma==="FIRMA_INVALIDA"){autenticidad.invalidas++;continue;}
+  if(firma==="FIRMA_VALIDA")autenticidad.validas++;
+  else if(firma==="SIN_FIRMA")autenticidad.sinFirma++;
+  else autenticidad.claveNoDisponible++;
+  registros.push({...fila,integridad:estado,autenticidad:firma});
  }
- return {registros,integridad,continuacion:filas.length>limite?String(pagina[pagina.length-1]._id):null,alcance:"OBSERVACIONES_HISTORICAS_NO_ESTADO_DE_RESOLUCION"};
+ return {registros,integridad,autenticidad,continuacion:filas.length>limite?String(pagina[pagina.length-1]._id):null,alcance:"OBSERVACIONES_HISTORICAS_NO_ESTADO_DE_RESOLUCION"};
 }
 module.exports={prepararEventoHallazgo,registrarHallazgo,recuperarObservaciones,verificarHuellaHallazgo,verificarAutenticidadHallazgo};
