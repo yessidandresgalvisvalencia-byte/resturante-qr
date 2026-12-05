@@ -1,4 +1,5 @@
 "use strict";
+const {resumirMemoriaAuditoria}=require("./auditoriaMemoria.service");
 const {recuperarObservaciones}=require("./auditoriaHistorial.service");
 const {ejecutarAuditoriaFinanciera}=require("./auditoriaOrquestador.service");
 async function reevaluarObservaciones({empresaId,sedeId,cuentaId,despuesId,limite=10}={}, {recuperar=recuperarObservaciones,ejecutar=ejecutarAuditoriaFinanciera}={}){
@@ -19,6 +20,6 @@ async function reevaluarObservaciones({empresaId,sedeId,cuentaId,despuesId,limit
   }catch{resultados.push({...base,codigo:"REEVALUACION_NO_DISPONIBLE"});}
  }
  const resumen={observaciones:resultados.length,controlesConHallazgosReiterados:resultados.filter(r=>r.codigo==="CONTROL_CON_HALLAZGOS_REITERADOS").length,pendientesVerificacion:resultados.length,resolucionesAcreditadas:0,limitaciones:resultados.filter(r=>["SCOPE_INCONSISTENTE","PERIODO_INVALIDO","EVIDENCIA_NO_COMPARABLE","REEVALUACION_NO_DISPONIBLE"].includes(r.codigo)).length};
- return {resultados,resumen,alcance:"PAGINA_DE_OBSERVACIONES_NO_CERTIFICA_RESOLUCION_INDIVIDUAL",continuacion:pagina.continuacion,periodosEvaluados:cache.size};
+ return {resultados,resumen,memoria:resumirMemoriaAuditoria({scope:{empresaId,sedeId,cuentaId},registros:pagina.registros}),alcance:"PAGINA_DE_OBSERVACIONES_NO_CERTIFICA_RESOLUCION_INDIVIDUAL",continuacion:pagina.continuacion,periodosEvaluados:cache.size};
 }
 module.exports={reevaluarObservaciones};
