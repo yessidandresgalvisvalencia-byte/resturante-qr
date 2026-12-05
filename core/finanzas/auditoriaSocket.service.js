@@ -4,7 +4,8 @@ const {claimsValidas}=require("../auth/jwtClaims.guard");
 const {validarVersionSesion}=require("../auth/sessionVersion.service");
 async function entregarAlertasAuditoria(io,alertas,{verify=jwt.verify,validate=validarVersionSesion}={}){
  let entregas=0;
- if(!io||!Array.isArray(alertas)||!process.env.JWT_SECRET)return {entregas};
+ const clavesEmitidas=new Set();
+ if(!io||!Array.isArray(alertas)||!process.env.JWT_SECRET)return {entregas,clavesEmitidas:[...clavesEmitidas]};
  // Local sockets only: no broad room broadcast or cross-instance delivery claim.
  for(const socket of io.of("/").sockets.values()){
   try{
@@ -19,10 +20,10 @@ async function entregarAlertasAuditoria(io,alertas,{verify=jwt.verify,validate=v
    for(const x of candidatas){
     if(!socket.connected)break;
     socket.emit("gruk:auditoria:alerta",{clave:x.clave,control:x.control,tipo:x.tipo,prioridad:x.prioridad,codigo:x.codigo});
-    entregas++;
+    entregas++;clavesEmitidas.add(x.clave);
    }
   }catch{/* fail closed for this recipient */}
  }
- return {entregas};
+ return {entregas,clavesEmitidas:[...clavesEmitidas]};
 }
 module.exports={entregarAlertasAuditoria};
