@@ -17,4 +17,16 @@ async function registrarRecepcion(alerta,fecha,{Auditoria=require("../../intelli
  return {estado:"YA_REGISTRADO"};
  }
 }
-module.exports={prepararRecepcion,registrarRecepcion};
+async function recuperarRecepciones(alertas,fecha,{Auditoria=require("../../intelligence/models/CerebroAuditoria")}={}){
+ if(!Array.isArray(alertas)||alertas.length>2000||!(fecha instanceof Date)||!Number.isFinite(+fecha))throw Error("CONSULTA_INVALIDA");
+ const grupos=new Map(),confirmadas=new Set();
+ for(const a of alertas){prepararRecepcion(a,fecha);const k=JSON.stringify([a.empresaId,a.sedeId,a.cuentaId]);if(!grupos.has(k))grupos.set(k,new Set());grupos.get(k).add(a.clave);}
+ const desde=new Date(+fecha-86400000).toISOString();
+ for(const [k,claves] of grupos){
+ const [empresaId,sedeId,cuentaId]=JSON.parse(k);
+ const filas=await Auditoria.distinct("metadata.clave",{empresaId,sedeId,tipoRegistro:"AUDITORIA_FINANCIERA",accion:"ALERTA_CONFIRMADA",deletedAt:null,"metadata.cuentaId":cuentaId,"metadata.clave":{$in:[...claves]},"metadata.confirmadoAt":{$gt:desde,$lte:fecha.toISOString()}}).maxTimeMS(5000).exec();
+ for(const clave of filas)if(claves.has(clave))confirmadas.add(clave);
+ }
+ return [...confirmadas];
+}
+module.exports={prepararRecepcion,registrarRecepcion,recuperarRecepciones};
