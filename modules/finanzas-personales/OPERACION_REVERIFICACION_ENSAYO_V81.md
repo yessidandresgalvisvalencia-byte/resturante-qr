@@ -59,7 +59,7 @@ Persisten CI exacta sin ejecuciones; Mongo autorizado bloqueado según evidencia
 
 ## Publicación y siguiente paso
 
-Pendiente registrar SHA/árbol de código y Actions exacta tras publicar con expected_sha/force:false. El checkpoint documental hijo conserva evidencia sin autoidentificarse: obtener SHA en HEAD de #389, cuyo padre es el código probado.
+Código publicado e516078c95d85ca21a34d5a03e2d0c5869cf3a97, árbol9adb24aa4e493c958e151aa5cebea8d63d4cf932, padre2a8b20fd3f02bc298311030bb6698ff761da77a0. Once rutas personales; árbol remoto igual a git write-tree local. Ref actualizada expected_sha/force:false. Actions REST del SHA de código sin filtro de evento, 5 de diciembre de2026 a las07:47:06 Colombia: total_count:0/workflow_runs:[]. No hay CI verde verificable; causa no demostrada. El checkpoint documental hijo conserva evidencia sin autoidentificarse: obtener SHA en HEAD de #389, cuyo padre es el código probado.
 
 Revisar HEAD/base/instrucciones/CI en próxima ejecución. Ensayar herramienta y lector físico cuando el entorno lo permita. Continuar procedimiento posterior a cuarentena: identidad autorizada con sesiones previas revocadas, derechos verificados y Outbox reconciliado con consumidores/idempotencia, preservando fuentes. No promover por renombrado ni borrar guardia. Obtener evidencia externa e informe final antes de aceptación, integración y despliegue.
 
