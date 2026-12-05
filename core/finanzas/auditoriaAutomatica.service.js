@@ -14,6 +14,7 @@ function crearCicloAuditoria({CuentaTesoreria,ejecutar=ejecutarAuditoriaFinancie
    const filtro={deletedAt:null,estado:"activa",moneda:"COP",sedeId:{$ne:null},...(cursor?{_id:{$gt:cursor}}:{})};
    const cuentas=await CuentaTesoreria.find(filtro).select("_id empresaId sedeId moneda").sort({_id:1}).limit(maxCuentas).maxTimeMS(5000).lean().exec();
    const informes=[],sedes=new Set();
+   let bloqueado=false;
    const historial={registrados:0,existentes:0,errores:0};
    for(const c of cuentas){
     try{
@@ -38,14 +39,14 @@ function crearCicloAuditoria({CuentaTesoreria,ejecutar=ejecutarAuditoriaFinancie
       }
      }
      };
-     if(coordinar){const r=await coordinar({empresaId:String(c.empresaId),ejecutar:procesar});if(r.estado!=="COMPLETADO")informes.push({cuentaId:String(c._id),estado:r.estado});}
+     if(coordinar){const r=await coordinar({empresaId:String(c.empresaId),ejecutar:procesar});if(r.estado!=="COMPLETADO"){informes.push({cuentaId:String(c._id),estado:r.estado});bloqueado=true;break;}}
      else await procesar();
-    }catch{informes.push({cuentaId:String(c._id),estado:"ERROR"});}
+    }catch{informes.push({cuentaId:String(c._id),estado:"ERROR"});if(coordinar){bloqueado=true;break;}}
    }
-   cursor=cuentas.length===maxCuentas?cuentas[cuentas.length-1]._id:null;
+   if(!bloqueado)cursor=cuentas.length===maxCuentas?cuentas[cuentas.length-1]._id:null;
    const candidatas=informes.flatMap(r=>generarAlertasAuditoria(r.informe));
    const alertas=diferirSupresion?candidatas:filtrar(candidatas);
-   return {estado:"COMPLETADO",informes,alertas,historial,continuacion:cursor!==null};
+   return {estado:bloqueado?"REINTENTO_PENDIENTE":"COMPLETADO",informes,alertas,historial,continuacion:bloqueado||cursor!==null};
   }finally{ocupado=false;}
  };
 }
