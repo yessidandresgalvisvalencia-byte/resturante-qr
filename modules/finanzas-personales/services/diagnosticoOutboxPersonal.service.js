@@ -1,8 +1,11 @@
 "use strict";
 const {validarLectura}=require("../tools/respaldoPersonal");
+const {exigirBaseOperativa}=require("../security/baseOperativaPersonal.service");
 const {LEASE_MS,REINTENTO_VERSION}=require("./publicadorOutboxPersonal.service");
 const COLECCION="fin_outbox_personal",MAX_FILAS=5000;
 const error=()=>Object.assign(Error("Diagnóstico Outbox no verificable; conservar originales"),{code:"DIAGNOSTICO_OUTBOX_NO_VERIFICABLE"});
+const cuarentena=()=>Object.assign(Error("Diagnóstico Outbox bloqueado por cuarentena de recuperación; conservar originales"),{code:"DIAGNOSTICO_OUTBOX_EN_CUARENTENA"});
+async function verificarBase(db){try{await exigirBaseOperativa(db);}catch(e){if(e?.code==="BASE_RESTAURADA_EN_CUARENTENA")throw cuarentena();throw e;}}
 const fecha=v=>v instanceof Date&&Number.isFinite(+v);
 async function diagnosticar({cliente,base,ahora=new Date()}={}){
  let session;
@@ -10,6 +13,7 @@ async function diagnosticar({cliente,base,ahora=new Date()}={}){
   if(!cliente||typeof cliente.db!=="function"||typeof cliente.startSession!=="function"||typeof base!=="string"||!/^[A-Za-z0-9_-]{1,64}$/.test(base)||["admin","local","config"].includes(base)||!fecha(ahora))throw error();
   const corte=new Date(+ahora),db=cliente.db(base);
   validarLectura(await db.command({connectionStatus:1,showPrivileges:true}),base,[COLECCION]);
+  await verificarBase(db);
   session=cliente.startSession();let informe;
   await session.withTransaction(async()=>{
    informe=undefined;
@@ -32,7 +36,7 @@ async function diagnosticar({cliente,base,ahora=new Date()}={}){
    }
    informe=r;
   },{readConcern:{level:"snapshot"},readPreference:"primary"});
-  await session.endSession();session=null;if(!informe)throw error();return informe;
- }catch{throw error();}finally{if(session)try{await session.endSession();}catch{}}
+  await session.endSession();session=null;if(!informe)throw error();await verificarBase(db);return informe;
+ }catch(e){if(e?.code==="DIAGNOSTICO_OUTBOX_EN_CUARENTENA")throw cuarentena();throw error();}finally{if(session)try{await session.endSession();}catch{}}
 }
 module.exports={diagnosticar,MAX_FILAS};

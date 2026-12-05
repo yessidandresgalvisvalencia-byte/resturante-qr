@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r211 — 4 de diciembre de 2026 (Colombia)
+## Corte vigente r212 — 4 de diciembre de 2026 (Colombia)
+
+HEAD7a65ef0/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [DIAGNOSTICO_RESPETA_CUARENTENA_V81.md](DIAGNOSTICO_RESPETA_CUARENTENA_V81.md) conserva plan, aceptación, pruebas, límites y siguiente paso.
+
+Un bloque: diagnóstico Outbox exige catálogo sin guard/cuarentenas antes y después del snapshot; CLI conserva código seguro y no imprime ceros ante avisos restaurados en otra colección. No mueve datos ni libera base.25 dirigidas aprobadas, incluido restore V37 sobre destino simulado/BSON intacto; módulo/ci:personal en informe. No es lock administrativo ni restauración/Mongo físico aprobados.
+
+Siguiente: ensayos Mongo autorizados y recuperación posterior a cuarentena completa, cierre de solicitudes/interfaz/avisos obsoletos. CI exacta/Mongo autorizado/#407/custodia independiente/backup-RPO-RTO/históricos/seguridad/dispositivos/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+## Antecedente r211 — 4 de diciembre de 2026 (Colombia)
 
 HEADe010398/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [DIAGNOSTICO_OUTBOX_LECTURA_V81.md](DIAGNOSTICO_OUTBOX_LECTURA_V81.md) conserva plan, aceptación, pruebas, límites y siguiente paso.
 
