@@ -61,7 +61,7 @@ function iniciarCerebroJob({ io } = {}) {
         const { entregarAlertasAuditoria } = require('../../core/finanzas/auditoriaSocket.service');
         const pendientes = emisiones.pendientes(resultado.alertas || []);
         const entrega = await entregarAlertasAuditoria(io, pendientes);
-        emisiones.registrar(entrega.clavesEmitidas || []);
+        emisiones.registrar(entrega.clavesConfirmadas || []);
         let revisadas=0, erroresRevision=0;
         if(reevaluar){
           for(const item of resultado.informes.slice(0,2)){
@@ -83,6 +83,7 @@ function iniciarCerebroJob({ io } = {}) {
           estado: resultado.estado,
           cuentas: resultado.informes.length,
           emisiones: entrega.entregas,
+          clavesConfirmadas: entrega.clavesConfirmadas?.length || 0,
           continuacion: Boolean(resultado.continuacion)
         });
       } catch {
