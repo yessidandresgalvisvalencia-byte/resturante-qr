@@ -113,7 +113,27 @@ function crearProcesadorOrden(accion, operacion) {
 const aprobarOrden = crearProcesadorOrden("APROBAR", "aprobar orden");
 const rechazarOrden = crearProcesadorOrden("RECHAZAR", "rechazar orden");
 
+// Financial audit uses authenticated branch scope only; no client tenant overrides.
+async function auditoriaFinanciera(req,res) {
+  res.set("Cache-Control","no-store");
+  const auth=req.auth;
+  if(!auth?.empresaId || !auth?.sedeId) return res.status(403).json({ok:false,error:"SEDE_AUTENTICADA_REQUERIDA"});
+  const q=req.query||{};
+  if(Object.keys(q).some(k=>!["cuentaId","desde","hasta"].includes(k)) ||
+     typeof q.cuentaId!=="string" || !/^[a-f0-9]{24}$/i.test(q.cuentaId) ||
+     ![q.desde,q.hasta].every(v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(v))) return res.status(400).json({ok:false,error:"PARAMETROS_INVALIDOS"});
+  const desde=new Date(q.desde),hasta=new Date(q.hasta);
+  if(!Number.isFinite(+desde)||!Number.isFinite(+hasta)||desde.toISOString().replace(".000Z","Z")!==q.desde||hasta.toISOString().replace(".000Z","Z")!==q.hasta||desde>=hasta||hasta-desde>32*86400000) return res.status(400).json({ok:false,error:"PERIODO_INVALIDO"});
+  try {
+    const {ejecutarAuditoriaFinanciera}=require("../../core/finanzas/auditoriaOrquestador.service");
+    const informe=await ejecutarAuditoriaFinanciera({scope:{empresaId:auth.empresaId,sedeId:auth.sedeId,cuentaId:q.cuentaId,moneda:"COP"},desde,hasta});
+    if(informe.cobertura==="CUENTA_NO_DISPONIBLE") return res.status(404).json({ok:false,error:"CUENTA_NO_DISPONIBLE"});
+    return res.json({ok:true,informe});
+  } catch {return res.status(500).json({ok:false,error:"AUDITORIA_NO_DISPONIBLE"});}
+}
+
 module.exports = {
+  auditoriaFinanciera,
   ultimaDecision,
   auditoriaCerebro,
   planesPagoDecision,
