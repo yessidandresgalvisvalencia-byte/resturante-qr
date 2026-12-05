@@ -46,4 +46,21 @@ async function anexarHallazgoCadena(evento,{session,Empresa,Auditoria}={}){
  await Auditoria.create([{...evento,metadata:{...m,secuenciaCadena:secuencia,hashAnteriorCadena:hashAnterior,hashCadena:hash}}],{session});
  return {secuencia,lastHash:hash};
 }
-module.exports={hashEslabon,verificarCadenaHallazgos,ZERO_HASH,anexarHallazgoCadena};
+// Bounded, read-only snapshot. Never certify a truncated chain.
+async function auditarCadenaEmpresa({empresaId,limite=5000}={}, {Empresa=require("../../models/Empresa"),Auditoria=require("../../intelligence/models/CerebroAuditoria")}={}){
+ if(!id(empresaId)||!Number.isSafeInteger(limite)||limite<1||limite>10000||Empresa.db!==Auditoria.db)throw Error("CADENA_ENTRADA_INVALIDA");
+ const session=await Empresa.db.startSession();
+ try{return await session.withTransaction(async()=>{
+ const doc=await Empresa.collection.findOne({_id:new (require("mongoose").Types.ObjectId)(empresaId),estado:"activa"},{session,projection:{auditoriaCadenaHead:1},maxTimeMS:5000});
+ if(!doc)return {estado:"NO_EVALUABLE",codigo:"CADENA_EMPRESA_NO_DISPONIBLE"};
+ const head=doc.auditoriaCadenaHead;
+ const registros=await Auditoria.find({empresaId,tipoRegistro:"AUDITORIA_FINANCIERA",accion:"HALLAZGO_DETECTADO","metadata.secuenciaCadena":{$exists:true}}).sort({"metadata.secuenciaCadena":1}).limit(limite+1).maxTimeMS(5000).session(session).lean().exec();
+ if(!head)return {estado:registros.length?"HALLAZGO":"NO_EVALUABLE",codigo:registros.length?"CADENA_CABECERA_AUSENTE":"CADENA_NO_INICIADA"};
+ if(registros.length>limite||head.secuencia>limite)return {estado:"NO_EVALUABLE",codigo:"CADENA_SUPERA_LIMITE"};
+ if(registros.some(r=>r.deletedAt!=null))return {estado:"HALLAZGO",codigo:"CADENA_REGISTRO_ELIMINADO"};
+ try{const resultado=verificarCadenaHallazgos({registros,head:{...head,empresaId}});return {estado:"SATISFACTORIO",...resultado};}
+ catch(e){return {estado:"HALLAZGO",codigo:/^CADENA_[A-Z_]+$/.test(e.message)?e.message:"CADENA_VERIFICACION_FALLIDA"};}
+ },{readPreference:"primary",readConcern:{level:"snapshot"}});}
+ finally{await session.endSession();}
+}
+module.exports={hashEslabon,verificarCadenaHallazgos,ZERO_HASH,anexarHallazgoCadena,auditarCadenaEmpresa};
