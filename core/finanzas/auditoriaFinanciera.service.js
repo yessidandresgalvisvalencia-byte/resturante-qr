@@ -31,4 +31,48 @@ function auditarEcuacionContable({ activos, pasivos, patrimonio } = {}) {
     return result(control,"ERROR","IMPORTE_INVALIDO");
   }
 }
-module.exports = { auditarLedger, auditarEcuacionContable };
+
+function validarLote(scope, snapshot) {
+  const keys=["empresaId","sedeId","periodo","moneda"];
+  if (!scope || !keys.every(k=>typeof scope[k]==="string" && scope[k])) return "SCOPE_INVALIDO";
+  if (!snapshot || snapshot.completo!==true || !Array.isArray(snapshot.registros)) return "EVIDENCIA_INSUFICIENTE";
+  if (!keys.every(k=>snapshot[k]===scope[k]) || snapshot.registros.some(r=>!r || !keys.every(k=>r[k]===scope[k]) || typeof r.id!=="string" || !r.id)) return "SCOPE_INCONSISTENTE";
+  return null;
+}
+function auditarDuplicados({scope,snapshot}={}) {
+  const control="AF-C003", error=validarLote(scope,snapshot);
+  if(error) return result(control,error==="EVIDENCIA_INSUFICIENTE"?"NO_EVALUABLE":"ERROR",error);
+  const seen=new Map(), hallazgos=[];
+  for(const r of snapshot.registros) {
+    if(typeof r.origen!=="string" || !r.origen || typeof r.referencia!=="string" || !r.referencia) return result(control,"NO_EVALUABLE","REFERENCIA_INSUFICIENTE");
+    const key=JSON.stringify([r.origen,r.referencia]);
+    if(seen.has(key)) hallazgos.push({origen:r.origen,referencia:r.referencia,ids:[seen.get(key),r.id]});
+    else seen.set(key,r.id);
+  }
+  return result(control,hallazgos.length?"HALLAZGO":"SATISFACTORIO",hallazgos.length?"REFERENCIA_REPETIDA":"SIN_REFERENCIAS_REPETIDAS",{scope,registros:snapshot.registros.length,hallazgos});
+}
+// Compare only settled cash receipts with their cash postings, not accrued sales.
+function auditarConciliacionCaja({scope,cobros,caja}={}) {
+  const control="AF-C002";
+  for(const s of [cobros,caja]) {
+    const error=validarLote(scope,s);
+    if(error) return result(control,error==="EVIDENCIA_INSUFICIENTE"?"NO_EVALUABLE":"ERROR",error);
+  }
+  const maps=[new Map(),new Map()];
+  try {
+    for(const [i,s] of [cobros,caja].entries()) for(const r of s.registros) {
+      if(r.tipo!=="COBRO_EFECTIVO_LIQUIDADO" || typeof r.referencia!=="string" || !r.referencia) return result(control,"NO_EVALUABLE","CLASIFICACION_INSUFICIENTE");
+      if(maps[i].has(r.referencia)) return result(control,"NO_EVALUABLE","REFERENCIA_AMBIGUA");
+      const monto=cents(r.monto);
+      if(monto<0n) return result(control,"ERROR","IMPORTE_INVALIDO");
+      maps[i].set(r.referencia,{id:r.id,monto});
+    }
+  } catch { return result(control,"ERROR","IMPORTE_INVALIDO"); }
+  const hallazgos=[];
+  for(const referencia of new Set([...maps[0].keys(),...maps[1].keys()])) {
+    const a=maps[0].get(referencia),b=maps[1].get(referencia);
+    if(!a || !b || a.monto!==b.monto) hallazgos.push({referencia,cobroId:a?.id??null,cajaId:b?.id??null,diferenciaCentavos:String((a?.monto??0n)-(b?.monto??0n))});
+  }
+  return result(control,hallazgos.length?"HALLAZGO":"SATISFACTORIO",hallazgos.length?"DIFERENCIA_CAJA":"COBROS_CONCILIADOS",{scope,cobros:cobros.registros.length,caja:caja.registros.length,hallazgos});
+}
+module.exports = { auditarLedger, auditarEcuacionContable, auditarDuplicados, auditarConciliacionCaja };
