@@ -210,7 +210,7 @@ async function obtenerAuditoria(auth, limite = 100) {
   const maximo = Math.max(1, Math.min(200, Number(limite) || 100));
 
   const [accionesOrden, juntas, memorias, planesPago] = await Promise.all([
-    Auditoria.find(filtroTenant(auth))
+    Auditoria.find({$and:[filtroTenant(auth),{tipoRegistro:{$ne:"AUDITORIA_FINANCIERA"}}]})
       .sort({ createdAt: -1 })
       .limit(maximo)
       .lean(),
