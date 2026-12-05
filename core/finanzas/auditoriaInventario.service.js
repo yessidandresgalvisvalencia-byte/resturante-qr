@@ -19,4 +19,18 @@ function auditarInventario({scope,snapshot}={}){
  }
  return r(hallazgos.length?"HALLAZGO":"NO_EVALUABLE",hallazgos.length?"INCONSISTENCIAS_REGISTRADAS":"SIN_CONTEO_FISICO_INDEPENDIENTE",{alcance:"EXISTENCIAS_REGISTRADAS_AL_CORTE",registros:ids.size,hallazgos});
 }
-module.exports={auditarInventario};
+function auditarValoracion({scope,snapshot}={}){
+ const r=(estado,codigo,evidencia={})=>({control:"AF-C014",version:"1.0.0",estado,codigo,evidencia});
+ const integridad=auditarInventario({scope,snapshot});
+ if(integridad.estado==="ERROR"||!snapshot?.completo||!scope)return r("NO_EVALUABLE","INVENTARIO_NO_VALIDADO");
+ if(!Array.isArray(snapshot.registros)||integridad.codigo==="INVENTARIO_NO_ACREDITADO")return r("NO_EVALUABLE","INVENTARIO_NO_VALIDADO");
+ const {cents,exactProduct}=require("./dineroExacto");
+ let total=0n;const pendientes=[];
+ for(const v of snapshot.registros){
+  if(v.cantidad===0&&v.costo>=0)continue;
+  if(v.cantidad<0||v.costo<=0){pendientes.push({id:v.id,codigo:"COSTO_O_CANTIDAD_NO_ACREDITADO"});continue;}
+  try{total+=exactProduct(cents(v.costo),v.cantidad,"inventario");}catch{pendientes.push({id:v.id,codigo:"PRECISION_NO_ACREDITADA"});}
+ }
+ return r("NO_EVALUABLE","BASE_DE_COSTO_UNITARIO_NO_CERTIFICADA",{valorHipoteticoCentavos:String(total),pendientes,alcance:"ESCENARIO_CANTIDAD_POR_COSTO_REGISTRADO_NO_VALORACION_CONTABLE"});
+}
+module.exports={auditarInventario,auditarValoracion};
