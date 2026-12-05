@@ -74,10 +74,10 @@ async function leerEvidenciaFinanciera({scope,desde,hasta,limite=2000,incluirMul
      obligacionesLiquidez={...obligacionesScope,completo:true,...evaluacion.evidencia};
      const cuentas=await CuentaTesoreria.find({...base,estado:"activa",moneda:"COP",deletedAt:null}).select("_id empresaId sedeId saldoInicial saldoInicialAt").sort({_id:1}).limit(21).maxTimeMS(5000).session(session).lean().exec();
      const sinAsignar=await leer(MovimientoCaja,{...base,deletedAt:null,$or:[{cuentaTesoreriaId:null},{estadoAsignacionCuenta:"SIN_ASIGNAR"}]},"_id");
-     if(!deps&&cuentas.length>0&&cuentas.length<=20&&sinAsignar.length===0&&cuentas.every(c=>String(c.empresaId)===base.empresaId&&String(c.sedeId)===base.sedeId&&c.saldoInicial!=null&&Number.isFinite(+new Date(c.saldoInicialAt))&&c.saldoInicialAt!=null&&+new Date(c.saldoInicialAt)<=Date.parse(obligacionesScope.corte))){
+     if(cuentas.length>0&&cuentas.length<=20&&sinAsignar.length===0&&cuentas.every(c=>String(c.empresaId)===base.empresaId&&String(c.sedeId)===base.sedeId&&c.saldoInicial!=null&&Number.isFinite(+new Date(c.saldoInicialAt))&&c.saldoInicialAt!=null&&+new Date(c.saldoInicialAt)<=Date.parse(obligacionesScope.corte))){
       const {calcularSaldoCuenta}=require("./tesoreria.service");
       let saldo=0n;
-      for(const c of cuentas){const s=await calcularSaldoCuenta(c,session);saldo+=cents(s.saldoDisponible,"saldoDisponible");}
+      for(const c of cuentas){const s=await calcularSaldoCuenta(c,session,{hasta:new Date(obligacionesScope.corte),modelo:MovimientoCaja});saldo+=cents(s.saldoDisponible,"saldoDisponible");}
       tesoreria={...obligacionesScope,completo:true,saldoCentavos:String(saldo),alcance:"SALDO_INTERNO_REGISTRADO_NO_CONCILIADO_CON_BANCOS"};
      }
     }
