@@ -31,6 +31,12 @@ test("real Mongo fenced audit chain append, rollback, idempotency and contention
  const doc=await modelos[1].Empresa.collection.findOne({_id:new mongoose.Types.ObjectId(empresaId)});
  const registros=await modelos[1].Auditoria.find({empresaId}).sort({"metadata.secuenciaCadena":1}).lean();
  assert.equal(registros.length,2);assert.equal(verificarCadenaHallazgos({registros,head:{empresaId,...doc.auditoriaCadenaHead}}).secuencia,2);
+ // Simulate a privileged deletion of the head while chained records remain.
+ await modelos[1].Empresa.collection.updateOne({_id:new mongoose.Types.ObjectId(empresaId)},{$unset:{auditoriaCadenaHead:1}});
+ await assert.rejects(q.ejecutarProtegido(scope,sucesor,s=>registrarHallazgo(datos(3),{Auditoria:modelos[1].Auditoria,session:s})),/CADENA_CABECERA_AUSENTE/);
+ assert.equal(await modelos[1].Auditoria.countDocuments({empresaId}),2);
+ const sinHead=await modelos[1].Empresa.collection.findOne({_id:new mongoose.Types.ObjectId(empresaId)});
+ assert.equal(sinHead.auditoriaCadenaHead,undefined);
  await q.liberar(scope,sucesor);
  }finally{vars.forEach((k,i)=>{if(prev[i]===undefined)delete process.env[k];else process.env[k]=prev[i];});try{if(conexiones[0]?.readyState===1)await conexiones[0].dropDatabase();}finally{await Promise.all(conexiones.map(c=>c.close()));}}
 });
