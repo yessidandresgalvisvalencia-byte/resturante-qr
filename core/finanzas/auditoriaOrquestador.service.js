@@ -4,6 +4,7 @@ const {auditarReversiones}=require("./auditoriaReversiones.service");
 const {auditarConciliacionInterna}=require("./auditoriaConciliacionInterna.service");
 const {auditarMulticuenta}=require("./auditoriaMulticuenta.service");
 const {auditarIngresosGastos}=require("./auditoriaIngresosGastos.service");
+const {auditarCartera,auditarObligaciones,auditarLiquidez}=require("./auditoriaObligaciones.service");
 const {generarDiagnostico}=require("./auditoriaDiagnostico.service");
 const {clasificarControl}=require("./auditoriaRiesgo.service");
 const {leerEvidenciaFinanciera}=require("./auditoriaLectura.service");
@@ -29,6 +30,9 @@ async function ejecutarAuditoriaFinanciera(args,leer=leerEvidenciaFinanciera){
  controles.push(auditarConciliacionInterna({scope:lectura.scope,fuentes:lectura.fuentes,movimientos:lectura.movimientos}));
  if(args?.incluirMulticuenta===true)controles.push(auditarMulticuenta({scope:lectura.scope,fuentes:lectura.fuentes,cuentas:lectura.multicuenta?.cuentas,snapshots:lectura.multicuenta?.snapshots}));
  controles.push(auditarIngresosGastos({scope:lectura.scope,fuentes:lectura.fuentes}));
+ controles.push(auditarCartera({scope:lectura.scope,fuentes:lectura.fuentes}));
+ controles.push(auditarObligaciones({scope:lectura.obligacionesScope,snapshot:lectura.obligaciones}));
+ controles.push(auditarLiquidez({scope:lectura.obligacionesScope,obligaciones:lectura.obligacionesLiquidez,tesoreria:lectura.tesoreria}));
  const resumen={SATISFACTORIO:0,HALLAZGO:0,NO_EVALUABLE:0,ERROR:0};
  for(const c of controles)resumen[c.estado]++;
  const informe={version:"1.0.0",scope:lectura.scope||null,capturadoAt:lectura.capturadoAt||null,cobertura:lectura.cobertura||lectura.codigo||"INSUFICIENTE",estado:resumen.ERROR?"ERROR":resumen.HALLAZGO?"HALLAZGOS":resumen.NO_EVALUABLE?"INCOMPLETA":"CONTROLES_SATISFACTORIOS",resumen,controles:controles.map(c=>({...c,clasificacion:clasificarControl(c)}))};
