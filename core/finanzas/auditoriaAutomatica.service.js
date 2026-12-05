@@ -1,8 +1,10 @@
 "use strict";
+const {generarAlertasAuditoria,crearFiltroAlertas}=require("./auditoriaAlertas.service");
 const {ejecutarAuditoriaFinanciera}=require("./auditoriaOrquestador.service");
 // Internal scheduler only. No financial mutations, new collections or external notifications.
 function crearCicloAuditoria({CuentaTesoreria,ejecutar=ejecutarAuditoriaFinanciera,ahora=()=>new Date(),maxCuentas=20}={}){
  if(!CuentaTesoreria||!Number.isInteger(maxCuentas)||maxCuentas<1||maxCuentas>100)throw Error("CONFIGURACION_INVALIDA");
+ const filtrar=crearFiltroAlertas();
  let ocupado=false,cursor=null;
  return async function ciclo(){
   if(ocupado)return {estado:"OCUPADO",informes:[]};
@@ -19,7 +21,8 @@ function crearCicloAuditoria({CuentaTesoreria,ejecutar=ejecutarAuditoriaFinancie
     }catch{informes.push({cuentaId:String(c._id),estado:"ERROR"});}
    }
    cursor=cuentas.length===maxCuentas?cuentas[cuentas.length-1]._id:null;
-   return {estado:"COMPLETADO",informes,continuacion:cursor!==null};
+   const alertas=filtrar(informes.flatMap(r=>generarAlertasAuditoria(r.informe)));
+   return {estado:"COMPLETADO",informes,alertas,continuacion:cursor!==null};
   }finally{ocupado=false;}
  };
 }
