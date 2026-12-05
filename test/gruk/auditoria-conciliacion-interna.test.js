@@ -1,0 +1,15 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {auditarConciliacionInterna}=require("../../core/finanzas/auditoriaConciliacionInterna.service");
+const scope={empresaId:"e",sedeId:"s",cuentaId:"c",periodo:"p",moneda:"COP"};
+const venta={...scope,id:"v",origen:"Venta",montoCentavos:"150000",estadoPago:"PAGADO_DECLARADO"};
+const mov=(id,monto,tipo="ENTRADA")=>({...scope,id,monto,tipo,origenTipo:"VENTA",origenId:"v"});
+const run=(registros,fuentes=[venta])=>auditarConciliacionInterna({scope,fuentes:{...scope,completo:true,registros:fuentes},movimientos:{...scope,completo:true,registros}});
+test("pagos parciales exactos no certifican liquidacion",()=>{const r=run([mov("1",800),mov("2",700)]);assert.equal(r.estado,"NO_EVALUABLE");assert.deepEqual(r.evidencia.diferencias,[]);});
+test("reversion reduce importe neto exacto",()=>{const r=run([mov("1",1500),mov("2",200,"SALIDA")]);assert.equal(r.evidencia.diferencias[0].diferenciaCentavos,"-20000");});
+test("un centavo de diferencia se conserva",()=>assert.equal(run([mov("1",1499.99)]).evidencia.diferencias[0].diferenciaCentavos,"-1"));
+test("fuente ausente queda pendiente",()=>assert.equal(run([mov("1",1500)],[]).evidencia.pendientes[0].codigo,"FUENTE_FUERA_DE_EVIDENCIA"));
+test("pago declarado sin movimiento no confirma perdida",()=>assert.equal(run([]).evidencia.pendientes[0].codigo,"SIN_MOVIMIENTO_EN_CUENTA_Y_PERIODO"));
+test("movimiento duplicado rechazado",()=>assert.equal(run([mov("1",800),mov("1",700)]).estado,"ERROR"));
+test("otra cuenta rechazada",()=>assert.equal(run([{...mov("1",1500),cuentaId:"otra"}]).estado,"ERROR"));
+test("gasto usa signo contrario a venta",()=>{const g={...venta,id:"g",origen:"Gasto"};const r=run([{...mov("1",1500,"SALIDA"),origenTipo:"GASTO",origenId:"g"}],[g]);assert.deepEqual(r.evidencia.diferencias,[]);});
