@@ -41,7 +41,7 @@ function crearCicloAuditoria({CuentaTesoreria,ejecutar=ejecutarAuditoriaFinancie
      };
      if(coordinar){const r=await coordinar({empresaId:String(c.empresaId),ejecutar:procesar});if(r.estado!=="COMPLETADO"){informes.push({cuentaId:String(c._id),estado:r.estado});bloqueado=true;continue;}}
      else await procesar();
-    }catch{informes.push({cuentaId:String(c._id),estado:"ERROR"});if(coordinar){bloqueado=true;}}}
+    }catch{informes.push({cuentaId:String(c._id),estado:"ERROR"});if(coordinar){bloqueado=true;}}
    }
    // Round-robin scan revisits blocked accounts after wrapping; no unbounded retry queue.
    cursor=cuentas.length===maxCuentas?cuentas[cuentas.length-1]._id:null;
