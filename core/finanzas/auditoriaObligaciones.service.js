@@ -30,7 +30,8 @@ function auditarObligaciones({scope,snapshot}={}){
   if(ids.has(id))return r("ERROR","IDENTIDAD_DUPLICADA");ids.add(id);
   if(v.origenTipo==="RECURRENTE"&&v.estadoPago!=="PROYECTADO")return r("ERROR","ESTADO_INVALIDO");
   if(v.origenTipo!=="RECURRENTE"&&!["pendiente","parcial","desconocido"].includes(v.estadoPago))return r("ERROR","ESTADO_INVALIDO");
-  if(v.cuantificable!==true){desconocidas++;continue;}
+  if(v.origenTipo==="GASTO"&&v.estadoPago==="parcial")return r("ERROR","ESTADO_INVALIDO");
+  if(v.estadoPago==="desconocido"||v.cuantificable!==true){desconocidas++;continue;}
   let monto;try{monto=cents(v.montoPendiente,"montoPendiente");if(monto<0n)throw Error();}catch{return r("ERROR","MONTO_INVALIDO");}
   if(fecha===null)sinFecha++;
   if(v.origenTipo==="RECURRENTE"){if(fecha!==null&&fecha<horizonte)proyectado+=monto;continue;}
