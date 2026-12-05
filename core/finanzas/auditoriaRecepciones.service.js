@@ -8,8 +8,14 @@ function prepararRecepcion(alerta,fecha){
  const confirmadoAt=fecha.toISOString(),eventoId=createHash("sha256").update(JSON.stringify(["ALERTA_CONFIRMADA",clave,confirmadoAt])).digest("hex");
  return {_id:eventoId.slice(0,24),empresaId:alerta.empresaId,sedeId:alerta.sedeId,tipoRegistro:"AUDITORIA_FINANCIERA",accion:"ALERTA_CONFIRMADA",metadata:{eventoId,clave,cuentaId:alerta.cuentaId,control:alerta.control,tipo:alerta.tipo,codigo:alerta.codigo,confirmadoAt,alcance:"CONFIRMACION_DE_UN_CLIENTE_NO_LECTURA_HUMANA"}};
 }
-async function registrarRecepcion(alerta,fecha,{Auditoria=require("../../intelligence/models/CerebroAuditoria")}={}){
+async function registrarRecepcion(alerta,fecha,{Auditoria=require("../../intelligence/models/CerebroAuditoria"),session=null}={}){
  const e=prepararRecepcion(alerta,fecha);
+ if(session){
+ if(!session.inTransaction())throw Error("TRANSACCION_REQUERIDA");
+ const previo=await Auditoria.findOne({_id:e._id,empresaId:e.empresaId,sedeId:e.sedeId,tipoRegistro:e.tipoRegistro,accion:e.accion,"metadata.eventoId":e.metadata.eventoId,deletedAt:null}).select("_id").session(session).maxTimeMS(5000).lean().exec();
+ if(previo)return {estado:"YA_REGISTRADO"};
+ await Auditoria.create([e],{session});return {estado:"REGISTRADO"};
+ }
  try{await Auditoria.create(e);return {estado:"REGISTRADO"};}catch(error){
  if(error?.code!==11000)throw error;
  const previo=await Auditoria.findOne({_id:e._id,empresaId:e.empresaId,sedeId:e.sedeId,tipoRegistro:e.tipoRegistro,accion:e.accion,"metadata.eventoId":e.metadata.eventoId,deletedAt:null}).select("_id").maxTimeMS(5000).lean().exec();
