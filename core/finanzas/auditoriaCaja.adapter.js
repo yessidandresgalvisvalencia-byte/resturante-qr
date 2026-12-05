@@ -16,7 +16,7 @@ function adaptarMovimientosCaja({scope, registros, completo}={}) {
     if(r.tipoAsiento==="REVERSION" && !r.movimientoOriginalId) return fail("REVERSION_SIN_ORIGEN");
     try {if(cents(r.monto)<=0n) return fail("IMPORTE_INVALIDO");} catch {return fail("IMPORTE_INVALIDO");}
     const tipo=r.tipoAsiento==="REVERSION"?(r.direccion==="ENTRADA"?"SALIDA":"ENTRADA"):r.direccion;
-    normalizados.push({...scope,id,tipo,monto:r.monto,origen:"movimientos_caja",referencia:id,movimientoOriginalId:r.movimientoOriginalId?String(r.movimientoOriginalId):null});
+    normalizados.push({...scope,id,tipo,monto:r.monto,origen:"movimientos_caja",referencia:id,origenTipo:r.origenTipo||null,origenId:r.origenId?String(r.origenId):null,movimientoOriginalId:r.movimientoOriginalId?String(r.movimientoOriginalId):null});
   }
   return {...scope,completo:true,registros:normalizados,alcance:"MOVIMIENTOS_REGISTRADOS_NO_CONCILIACION_BANCARIA"};
 }
