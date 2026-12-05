@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r212 — 4 de diciembre de 2026 (Colombia)
+## Corte vigente r213 — 4 de diciembre de 2026 (Colombia)
+
+HEAD4b9405b/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [RECORDATORIOS_OBSERVADOS_V81.md](RECORDATORIOS_OBSERVADOS_V81.md) conserva plan, aceptación, pruebas, límites y siguiente paso.
+
+Un bloque: GET avisos contrasta préstamo propio en snapshot y retira importes antiguos ante cambio/pago/fuente ausente, conservando originales; DTO mínimo/errores seguros. Socket retrasado pide recarga sin mostrar payload financiero.11 dirigidas aprobadas con DB/DOM simulados; módulo/ci:personal en informe. Fixture Mongo preparado/no ejecutado. Coincidencia con proyección no certifica cadena ni saldo bancario.
+
+Siguiente: ensayos Mongo/dispositivos/avisos y vigencia, cierre de solicitudes no aplicadas/recuperación posterior a cuarentena. CI exacta/Mongo autorizado/#407/custodia independiente/backup-RPO-RTO/históricos/seguridad/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+## Antecedente r212 — 4 de diciembre de 2026 (Colombia)
 
 HEAD7a65ef0/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [DIAGNOSTICO_RESPETA_CUARENTENA_V81.md](DIAGNOSTICO_RESPETA_CUARENTENA_V81.md) conserva plan, aceptación, pruebas, límites y siguiente paso.
 

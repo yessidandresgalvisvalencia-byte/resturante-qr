@@ -13,6 +13,12 @@ async function probarRecordatoriosOutboxAutorizados(){
  assert.equal(await N.countDocuments({usuarioId:u}),1);assert.equal(await O.countDocuments({usuarioId:u}),1);assert.equal((await S.registrarRecordatorio(String(u),String(p2._id),corte)).estado,"ENCOLADO");
  const legado=await crear(),viejo=await N.create({usuarioId:u,clave:"COBRO:"+String(legado._id)+":2026-12-04",tipo:"RECORDATORIO_COBRO",titulo:"Ensayo legacy",mensaje:"Sin recibo previo",payload:{prestamoId:String(legado._id)}}),antes=await N.findById(viejo._id).lean();assert.equal((await S.registrarRecordatorio(String(u),String(legado._id),corte)).estado,"LEGADO_REQUIERE_REVISION");assert.deepEqual(await N.findById(viejo._id).lean(),antes);assert.equal(await O.countDocuments({usuarioId:u}),2);
  assert.equal(await require("../../../modules/finanzas-personales/models/TransaccionPersonal").countDocuments({usuarioId:u}),0);assert.equal(await require("../../../modules/finanzas-personales/models/cuentaFinanciera.model").countDocuments({usuarioId:u}),0);
+ const lectura=require("../../../modules/finanzas-personales/services/consultaNotificacionesPersonal.service"),antesAvisos=await N.find({usuarioId:u}).sort({_id:1}).lean();
+ assert.equal((await lectura.listar(String(u),{ahora:corte})).notificaciones.find(x=>x._id===String(n._id)).verificacion,"COINCIDE_CON_PROYECCION");
+ // Cambio solo de la proyección sintética del ensayo; no representa un pago financiero.
+ await P.updateOne({_id:p._id,usuarioId:u},{$set:{saldoMinor:0,estado:"PAGADO"}});
+ const anterior=(await lectura.listar(String(u),{ahora:corte})).notificaciones.find(x=>x._id===String(n._id));assert.equal(anterior.verificacion,"OBSERVACION_ANTERIOR");assert.doesNotMatch(anterior.mensaje,/25000|25\.000|te debe/);assert.deepEqual(await N.find({usuarioId:u}).sort({_id:1}).lean(),antesAvisos);
+ console.log("FP_RECORDATORIO_OBSERVADO_V1: cambio sintético de proyección retira importe de respuesta y conserva aviso original");
  console.log("FP_RECORDATORIO_OUTBOX_ATOMICO_V1: carrera/replay conserva una notificación/evento; fallo Outbox revierte notificación; legacy intacto, sin caja/pagos nuevos");
 }
 module.exports={probarRecordatoriosOutboxAutorizados};

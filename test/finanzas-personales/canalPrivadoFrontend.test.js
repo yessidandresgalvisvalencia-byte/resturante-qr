@@ -17,3 +17,7 @@ test("fallo de red y rechazo no exponen detalles, y reconexión actualiza solo e
 test("callbacks tardíos de otra conexión, token o pantalla no alteran el estado vigente",()=>{
  const e=entorno(),viejo=e.conectar(),nuevo=e.conectar();nuevo.eventos.connect();const texto=e.$("canalPrivadoEstado").textContent;viejo.eventos.disconnect();viejo.eventos.connect_error();assert.equal(e.$("canalPrivadoEstado").textContent,texto);e.ctx.token="sesion-dos";nuevo.eventos.disconnect();assert.equal(e.$("canalPrivadoEstado").textContent,texto);e.ctx.token="sesion-uno";e.$("app").hidden=true;nuevo.eventos.disconnect();assert.equal(e.$("canalPrivadoEstado").textContent,texto);
 });
+test("recordatorio retrasado no presenta payload antiguo como deuda vigente y consulta servidor",()=>{
+ const e=entorno(),s=e.conectar();s.eventos["finanzas:evento"]({eventName:"RECORDATORIO_COBRO",payload:{estado:"VENCIDA",mensaje:"PRIVADO: te debe $900000"}});assert.match(e.$("live").textContent,/Verificando el préstamo/);assert.doesNotMatch(e.$("live").textContent,/PRIVADO|900000|te debe/);assert.equal(e.cargas(),1);
+ e.ctx.token="sesion-dos";const previo=e.$("live").textContent;s.eventos["finanzas:evento"]({eventName:"RECORDATORIO_COBRO",payload:{mensaje:"OTRO"}});assert.equal(e.$("live").textContent,previo);assert.equal(e.cargas(),1);
+});
