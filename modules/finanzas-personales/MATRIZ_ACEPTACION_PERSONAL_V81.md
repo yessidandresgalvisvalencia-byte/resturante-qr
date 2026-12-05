@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r214 — 4 de diciembre de 2026 (Colombia)
+## Corte vigente r215 — 4 de diciembre de 2026 (Colombia)
+
+HEAD5a1b102/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [AVISOS_INVALIDADOS_EN_CARGA_V81.md](AVISOS_INVALIDADOS_EN_CARGA_V81.md) conserva plan, aceptación, pruebas, límites y siguiente paso.
+
+Un bloque: carga del panel retira importes/cursor de avisos antes de await y mantiene no actualizado ante fallo; página tardía no repone observación anterior ni cruza token. Sin borrar fuentes/solicitudes.24 dirigidas aprobadas con load/visor reales y DOM/red simulados; módulo/ci:personal en informe. No es validación física de dispositivo ni vigencia continua.
+
+Siguiente: ensayos Mongo/dispositivos/actualización/cambio de sesión, cierre de solicitudes no aplicadas/recuperación posterior a cuarentena. CI exacta/Mongo autorizado/#407/custodia independiente/backup-RPO-RTO/históricos/seguridad/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+## Antecedente r214 — 4 de diciembre de 2026 (Colombia)
 
 HEAD5e176a1/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [AVISOS_NAVEGACION_PROPIA_V81.md](AVISOS_NAVEGACION_PROPIA_V81.md) conserva plan, aceptación, pruebas, límites y siguiente paso.
 

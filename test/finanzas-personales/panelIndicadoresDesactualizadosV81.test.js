@@ -150,3 +150,12 @@ test("Cambio de sesión también invalida semáforo, balance y explicación ante
  assert.match(bloque,/el\.dataset\.alert="false"/);
  assert.match(codigo,/function clearToken\(\)[\s\S]*?invalidarIndicadoresFinancieros\(\)/);
 });
+test("load real invalida visor de avisos antes de esperar y mantiene cifras retiradas ante fallo",async()=>{
+ const {crearVisorAvisosPersonal}=require("../../public/finanzas-personales-avisos");let rechazar;const espera=new Promise((_,j)=>rechazar=j),panel=panelSimulado(()=>espera),lista={hijos:[],replaceChildren(){this.hijos=[];},appendChild(x){this.hijos.push(x);}},mas={},estado={};
+ const visor=crearVisorAvisosPersonal({lista,mas,estado,documento:{createElement:()=>({textContent:""})},sesion:()=>({token:panel.contexto.token,revision:1,visible:!panel.$("app").hidden}),api:()=>espera});panel.contexto.visorAvisosPersonal=visor;
+ visor.recibir({version:"FP_NOTIFICACIONES_OBSERVADAS_V1",hayMas:true,cursorSiguiente:"111111111111111111111111",notificaciones:[{titulo:"Cobro",mensaje:"$25000"}]});assert.equal(lista.hijos.length,1);
+ const carga=panel.contexto.load();assert.equal(lista.hijos.length,0);assert.equal(mas.disabled,true);assert.match(estado.textContent,/Verificando/);rechazar(Error("Fallo de lectura"));await carga;assert.equal(lista.hijos.length,0);assert.equal(mas.disabled,true);assert.match(estado.textContent,/no actualizados/);
+});
+test("fallo tardío de panel de otra cuenta no invalida avisos nuevos",async()=>{
+ let rechazar;const espera=new Promise((_,j)=>rechazar=j),panel=panelSimulado(()=>espera);let fallos=0,pendientes=0;panel.contexto.visorAvisosPersonal={pendiente(){pendientes++;},fallar(){fallos++;}};const carga=panel.contexto.load();assert.equal(pendientes,1);panel.contexto.token="sesion-dos";rechazar(Error("ANTIGUA"));await carga;assert.equal(fallos,0);
+});
