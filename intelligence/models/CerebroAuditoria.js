@@ -34,8 +34,8 @@ const schema = new mongoose.Schema({
   accion: {
     type: String,
     required: true,
-    enum: ["APROBAR", "RECHAZAR", "SUPERAR", "HALLAZGO_DETECTADO"],
-    validate: function (v) { return this.tipoRegistro === "AUDITORIA_FINANCIERA" ? v === "HALLAZGO_DETECTADO" : v !== "HALLAZGO_DETECTADO"; }
+    enum: ["APROBAR", "RECHAZAR", "SUPERAR", "HALLAZGO_DETECTADO", "ALERTA_CONFIRMADA"],
+    validate: function (v) { return this.tipoRegistro === "AUDITORIA_FINANCIERA" ? ["HALLAZGO_DETECTADO","ALERTA_CONFIRMADA"].includes(v) : ["APROBAR","RECHAZAR","SUPERAR"].includes(v); }
   },
   usuarioId: {
     type: mongoose.Schema.Types.ObjectId,
