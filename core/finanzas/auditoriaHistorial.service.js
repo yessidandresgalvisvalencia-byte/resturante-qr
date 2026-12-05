@@ -1,5 +1,23 @@
 "use strict";
-const {createHash}=require("node:crypto");
+const {createHash,createHmac,timingSafeEqual}=require("node:crypto");
+// Dedicated key, never persisted. Optional until explicitly configured in staging.
+function claveAutenticidad(){
+ const valor=process.env.GRUK_AUDITORIA_HMAC_KEY;
+ if(valor===undefined)return null;
+ if(!/^[a-f0-9]{64}$/i.test(valor))throw Error("CLAVE_AUDITORIA_INVALIDA");
+ return Buffer.from(valor,"hex");
+}
+function firmaHallazgo(e,clave){
+ return createHmac("sha256",clave).update(JSON.stringify(["GRUK_HALLAZGO_HMAC_V1",huellaHallazgo(e)])).digest("hex");
+}
+function verificarAutenticidadHallazgo(e){
+ const clave=claveAutenticidad();
+ const firma=e?.metadata?.firmaHmacV1;
+ if(!firma)return "SIN_FIRMA";
+ if(!clave)return "CLAVE_NO_DISPONIBLE";
+ if(typeof firma!=="string"||! /^[a-f0-9]{64}$/.test(firma))return "FIRMA_INVALIDA";
+ return timingSafeEqual(Buffer.from(firma,"hex"),Buffer.from(firmaHallazgo(e,clave),"hex"))?"FIRMA_VALIDA":"FIRMA_INVALIDA";
+}
 // Unkeyed checksum detects inconsistent metadata, not malicious rewriting of both data and hash.
 function huellaHallazgo(e){
  const m=e.metadata;
@@ -19,6 +37,8 @@ function prepararEventoHallazgo({scope,control,identidadHallazgo,capturadoAt}={}
  const eventoId=createHash("sha256").update(JSON.stringify([identidad,fecha.toISOString(),control.codigo])).digest("hex");
  const evento={empresaId:scope.empresaId,sedeId:scope.sedeId,tipoRegistro:"AUDITORIA_FINANCIERA",accion:"HALLAZGO_DETECTADO",metadata:{eventoId,identidad,cuentaId:scope.cuentaId,periodo:scope.periodo,moneda:scope.moneda,control:control.control,version:control.version,codigo:control.codigo,capturadoAt:fecha.toISOString()}};
  evento.metadata.huellaV1=huellaHallazgo(evento);
+ const clave=claveAutenticidad();
+ if(clave)evento.metadata.firmaHmacV1=firmaHallazgo(evento,clave);
  return evento;
 }
 // Deterministic Mongo _id uses the existing unique primary index; no new collection or index.
@@ -59,4 +79,4 @@ async function recuperarObservaciones({empresaId,sedeId,cuentaId,despuesId,limit
  }
  return {registros,integridad,continuacion:filas.length>limite?String(pagina[pagina.length-1]._id):null,alcance:"OBSERVACIONES_HISTORICAS_NO_ESTADO_DE_RESOLUCION"};
 }
-module.exports={prepararEventoHallazgo,registrarHallazgo,recuperarObservaciones,verificarHuellaHallazgo};
+module.exports={prepararEventoHallazgo,registrarHallazgo,recuperarObservaciones,verificarHuellaHallazgo,verificarAutenticidadHallazgo};
