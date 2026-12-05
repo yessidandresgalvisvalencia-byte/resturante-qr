@@ -75,7 +75,10 @@ function iniciarCerebroJob({ io } = {}) {
         if(persistir){
           for(const alerta of pendientes){
             if(!confirmadas.has(alerta.clave))continue;
-            try{await registrarRecepcion(alerta,fechaRecepcion);}catch{confirmadas.delete(alerta.clave);erroresRecepcion++;}
+            try{
+              const r=await coordinar({empresaId:alerta.empresaId,ejecutar:({protegido})=>protegido(session=>registrarRecepcion(alerta,fechaRecepcion,{session}))});
+              if(r.estado!=="COMPLETADO"||!["REGISTRADO","YA_REGISTRADO"].includes(r.resultado?.estado))throw Error("RECEPCION_NO_PERSISTIDA");
+            }catch{confirmadas.delete(alerta.clave);erroresRecepcion++;}
           }
         }
         emisiones.registrar([...confirmadas]);
