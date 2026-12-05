@@ -75,4 +75,26 @@ function auditarConciliacionCaja({scope,cobros,caja}={}) {
   }
   return result(control,hallazgos.length?"HALLAZGO":"SATISFACTORIO",hallazgos.length?"DIFERENCIA_CAJA":"COBROS_CONCILIADOS",{scope,cobros:cobros.registros.length,caja:caja.registros.length,hallazgos});
 }
-module.exports = { auditarLedger, auditarEcuacionContable, auditarDuplicados, auditarConciliacionCaja };
+
+function auditarSaldo({scope,snapshot}={}) {
+  const control="AF-C004",error=validarLote(scope,snapshot);
+  if(error) return result(control,error==="EVIDENCIA_INSUFICIENTE"?"NO_EVALUABLE":"ERROR",error);
+  if(!scope.cuentaId || snapshot.cuentaId!==scope.cuentaId || snapshot.registros.some(r=>r.cuentaId!==scope.cuentaId)) return result(control,"ERROR","CUENTA_INCONSISTENTE");
+  if(snapshot.saldoInicial==null || snapshot.saldoFinal==null) return result(control,"NO_EVALUABLE","SALDOS_INSUFICIENTES");
+  try {
+    const inicial=cents(snapshot.saldoInicial), declarado=cents(snapshot.saldoFinal);
+    let calculado=inicial;
+    const ids=new Set();
+    for(const r of snapshot.registros) {
+      if(ids.has(r.id)) return result(control,"NO_EVALUABLE","MOVIMIENTO_AMBIGUO");
+      ids.add(r.id);
+      if(!["ENTRADA","SALIDA"].includes(r.tipo)) return result(control,"NO_EVALUABLE","CLASIFICACION_INSUFICIENTE");
+      const monto=cents(r.monto);
+      if(monto<0n) return result(control,"ERROR","IMPORTE_INVALIDO");
+      calculado+=r.tipo==="ENTRADA"?monto:-monto;
+    }
+    const diferencia=calculado-declarado;
+    return result(control,diferencia===0n?"SATISFACTORIO":"HALLAZGO",diferencia===0n?"SALDO_CUADRA":"SALDO_DESCUADRADO",{scope,saldoInicialCentavos:String(inicial),saldoCalculadoCentavos:String(calculado),saldoDeclaradoCentavos:String(declarado),diferenciaCentavos:String(diferencia),movimientos:ids.size,alcance:"CONSISTENCIA_ARITMETICA"});
+  } catch {return result(control,"ERROR","IMPORTE_INVALIDO");}
+}
+module.exports = { auditarLedger, auditarEcuacionContable, auditarDuplicados, auditarConciliacionCaja, auditarSaldo };
