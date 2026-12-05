@@ -75,9 +75,13 @@ async function registrarHallazgo(datos,{Auditoria=require("../../intelligence/mo
   const filtro={_id,empresaId:evento.empresaId,sedeId:evento.sedeId,tipoRegistro:evento.tipoRegistro,"metadata.eventoId":evento.metadata.eventoId,deletedAt:null};
   const previo=await Auditoria.findOne(filtro).select("_id").session(session).lean().exec();
   if(previo)return {estado:"YA_REGISTRADO",eventoId:evento.metadata.eventoId};
-  await Auditoria.create([{...evento,_id}],{session});
+  if(process.env.GRUK_AUDITORIA_CADENA==="true"){
+   const {anexarHallazgoCadena}=require("./auditoriaCadena.service");
+   await anexarHallazgoCadena({...evento,_id},{session,Auditoria,Empresa:Auditoria.db.model("Empresa")});
+  }else await Auditoria.create([{...evento,_id}],{session});
   return {estado:"REGISTRADO",eventoId:evento.metadata.eventoId};
  }
+ if(process.env.GRUK_AUDITORIA_CADENA==="true")throw Error("CADENA_TRANSACCION_REQUERIDA");
  try{
   await Auditoria.create({...evento,_id});
   return {estado:"REGISTRADO",eventoId:evento.metadata.eventoId};
