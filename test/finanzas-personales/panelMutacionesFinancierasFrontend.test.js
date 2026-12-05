@@ -35,7 +35,7 @@ test("fallo tardío de otra cuenta no invalida disponible de la cuenta actual",a
 });
 test("evaluación de compra iniciada antes de mutar no reaparece al terminar tarde",async()=>{
  const evaluacion=defer(),solicitada=defer();const f=entorno(async(p,o)=>{if(p==="/gastos/evaluar"){solicitada.resolve();return evaluacion.promise;}if(o.method==="PATCH")return respuesta({ok:true});});
- const a=src.indexOf('$("evaluarCompra").onclick=async()=>'),b=src.indexOf('$("refresh").onclick=',a);f.ctx.body=x=>({method:"POST",body:JSON.stringify(x)});vm.runInContext(src.slice(a,b),f.ctx);f.$("compraMonto").value="100";
+ const a=src.indexOf('$("evaluarCompra").onclick='),b=src.indexOf('$("refresh").onclick=',a);f.ctx.body=x=>({method:"POST",body:JSON.stringify(x)});vm.runInContext(src.slice(a,b),f.ctx);f.$("compraMonto").value="100";
  const consulta=f.$("evaluarCompra").onclick();await solicitada.promise;await f.ctx.api("/prestamos/p",patch("clave_original"));evaluacion.resolve(respuesta({ok:true,evaluacion:{estado:"CABE",mensaje:"Consejo anterior"}}));await consulta;assert.equal(f.$("compraRespuesta").hidden,true);assert.equal(f.$("compraRespuesta").textContent,"");assert.match(f.$("compraEstado").textContent,/No actualizado/);
 });
 
@@ -141,3 +141,14 @@ test("copilot respeta pagos inciertos y descarta consejo si cambian los datos du
 test("GET y asesoría en vuelo anteriores a recuperación se descartan sin crear mutaciones inciertas",async()=>{for(const ruta of ["/prestamos","/inversiones/inteligencia"]){const vieja=defer(),enviada=defer(),f=entorno(async p=>{if(p===ruta){enviada.resolve();return vieja.promise;}}),antes=JSON.stringify([...f.storage]),r=f.ctx.api(ruta,ruta==="/prestamos"?{}:{method:"POST",body:JSON.stringify({capitalMinor:100})});await enviada.promise;f.ctx.invalidarTrasRecuperarDiario();vieja.resolve(respuesta({ok:true,resultado:{respuesta:"Dato anterior"}}));await assert.rejects(r,e=>e.code==="LECTURA_ANTES_RECUPERACION");assert.equal(JSON.stringify([...f.storage]),antes);}});
 test("diario recuperado pendiente bloquea gasto e inversión antes de llamar al servidor",async()=>{let llamadas=0;const f=entorno(async()=>{llamadas++;return respuesta({ok:true});});f.ctx.diarioManualPersonal={tienePendientes:()=>true};for(const ruta of ["/gastos/evaluar","/inversiones/inteligencia"])await assert.rejects(f.ctx.api(ruta,{method:"POST",body:JSON.stringify({montoMinor:100})}),/pendientes/);assert.equal(llamadas,0);assert.equal(f.ctx.api.estadoFinanciero().bloqueada,true);});
 test("clasificar inversión como consulta no borra incertidumbres conservadas por versiones anteriores",async()=>{const storage=new Map([["gruk.fp.operacionesPendientes.v81:"+A,JSON.stringify([{id:"sin_clave_historica",huella:"d".repeat(64),tipo:"sin_clave"}])]]),antes=JSON.stringify([...storage]),f=entorno(async()=>assert.fail("Consulta bloqueada no debe enviarse"),storage);await assert.rejects(f.ctx.api("/inversiones/inteligencia",{method:"POST",body:JSON.stringify({capitalMinor:100})}),/pendientes/);assert.equal(JSON.stringify([...storage]),antes);assert.equal(f.ctx.api.estadoFinanciero().bloqueada,true);});
+
+test("invalidar panel y cancelar sesión retiran análisis y descartan compra pendiente con código real",async()=>{
+ for(const accion of ["invalidarAutorizacionDisponible","cancelarSolicitudes","load"]){
+  const espera=defer(),f=entorno(async p=>p==="/gastos/evaluar"?espera.promise:undefined);
+  const a=src.indexOf('$("evaluarCompra").onclick='),b=src.indexOf('function datosMovimientoManual',a);f.ctx.body=x=>({method:"POST",body:JSON.stringify(x)});vm.runInContext(src.slice(a,b),f.ctx);
+  f.$("compraMonto").value="100";const pendiente=f.$("evaluarCompra").onclick();const actualizacion=f.ctx[accion]();
+  assert.equal(f.$("evaluarCompra").disabled,false);assert.equal(f.$("compraRespuesta").hidden,true);
+  espera.resolve(respuesta({ok:true,evaluacion:{estado:"CABE",mensaje:"Anterior"}}));await pendiente;await actualizacion;
+  assert.equal(f.$("compraRespuesta").hidden,true);assert.equal(f.$("compraRespuesta").textContent,"");
+ }
+});

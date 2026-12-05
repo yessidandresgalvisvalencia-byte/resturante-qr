@@ -60,3 +60,42 @@ test("respuesta de compra tardía tras cambiar sesión no se muestra al otro due
  v.vm.runInContext('token="otro"',v.ctx);resolver({evaluacion:{estado:"GMF_POR_VERIFICAR",mensaje:"dato privado"}});await pendiente;
  assert.equal(v.nodes.compraRespuesta.textContent,"");assert.equal(v.nodes.compraRespuesta.hidden,true);assert.equal(v.nodes.evaluarCompra.disabled,false);
 });
+
+function diferidaCompra(){let resolve,reject;const p=new Promise((r,j)=>{resolve=r;reject=j;});return{p,resolve,reject};}
+test("editar precio retira consejo visible y descarta la respuesta anterior aunque vuelva al mismo monto",async()=>{
+ const espera=diferidaCompra(),v=ui(()=>espera.p);const pendiente=v.nodes.evaluarCompra.onclick();
+ v.nodes.compraMonto.value="100";v.nodes.compraMonto.oninput();
+ v.nodes.compraMonto.value="250000";v.nodes.compraMonto.oninput();
+ espera.resolve({evaluacion:{estado:"CABE",mensaje:"Precio anterior"}});await pendiente;
+ assert.equal(v.nodes.compraRespuesta.hidden,true);assert.equal(v.nodes.compraRespuesta.textContent,"");
+ assert.match(v.nodes.compraEstado.textContent,/precio cambió/);
+});
+test("consulta reemplazada no pinta ni libera el botón de la nueva y doble clic no duplica lectura",async()=>{
+ const a=diferidaCompra(),b=diferidaCompra(),llamadas=[],v=ui((ruta,op)=>{llamadas.push({ruta,datos:JSON.parse(op.body)});return llamadas.length===1?a.p:b.p;});
+ const primera=v.nodes.evaluarCompra.onclick();await v.nodes.evaluarCompra.onclick();assert.equal(llamadas.length,1);
+ v.nodes.compraMonto.value="100";v.nodes.compraMonto.oninput();const segunda=v.nodes.evaluarCompra.onclick();
+ a.resolve({evaluacion:{estado:"CABE",mensaje:"Anterior"}});await primera;
+ assert.equal(v.nodes.evaluarCompra.disabled,true);assert.equal(v.nodes.compraRespuesta.hidden,true);
+ b.resolve({evaluacion:{estado:"CABE",mensaje:"Actual <script>"}});await segunda;
+ assert.equal(llamadas.length,2);assert.equal(llamadas[1].datos.montoMinor,100);
+ assert.equal(v.nodes.compraRespuesta.textContent,"Actual <script>");assert.equal(v.nodes.compraRespuesta.innerHTML,undefined);assert.equal(v.nodes.evaluarCompra.disabled,false);
+ v.nodes.compraMonto.value="101";v.nodes.compraMonto.oninput();assert.equal(v.nodes.compraRespuesta.textContent,"");assert.equal(v.nodes.compraRespuesta.hidden,true);
+});
+test("fallo de consulta antigua no reemplaza resultado vigente ni divulga detalle del servidor",async()=>{
+ const a=diferidaCompra(),b=diferidaCompra();let n=0;const v=ui(()=>++n===1?a.p:b.p),primera=v.nodes.evaluarCompra.onclick();
+ v.nodes.compraMonto.value="100";v.nodes.compraMonto.oninput();const segunda=v.nodes.evaluarCompra.onclick();
+ b.resolve({evaluacion:{estado:"CABE",mensaje:"Actual"}});await segunda;a.reject(Error("TOKEN_PRIVADO"));await primera;
+ assert.equal(v.nodes.compraRespuesta.textContent,"Actual");assert.doesNotMatch(v.nodes.compraEstado.textContent,/TOKEN_PRIVADO/);
+});
+test("fallo vigente permite reintento sin cifras ni errores privados y entrada inválida no consulta",async()=>{
+ let n=0;const v=ui(async()=>{n++;if(n===1)throw Error("TOKEN_PRIVADO");return{evaluacion:{estado:"FALTAN_DATOS",mensaje:"Falta verificar"}};});
+ await v.nodes.evaluarCompra.onclick();assert.match(v.nodes.compraEstado.textContent,/No se pudo verificar/);assert.doesNotMatch(v.nodes.compraEstado.textContent,/TOKEN_PRIVADO/);assert.equal(v.nodes.evaluarCompra.disabled,false);
+ await v.nodes.evaluarCompra.onclick();assert.match(v.nodes.compraEstado.textContent,/no hay autorización/);
+ v.nodes.compraMonto.value="1.5";v.nodes.compraMonto.oninput();await v.nodes.evaluarCompra.onclick();assert.equal(n,2);assert.equal(v.nodes.compraRespuesta.hidden,true);
+});
+test("cambio programático sin evento o reapertura con mismo token no admite respuesta vieja",async()=>{
+ for(const cambio of [v=>{v.nodes.compraMonto.value="100";},v=>{v.ctx.revisionSesionPersonal++;}]){
+  const espera=diferidaCompra(),v=ui(()=>espera.p);v.ctx.revisionSesionPersonal=1;const pendiente=v.nodes.evaluarCompra.onclick();cambio(v);
+  espera.resolve({evaluacion:{estado:"CABE",mensaje:"Anterior"}});await pendiente;assert.equal(v.nodes.compraRespuesta.hidden,true);assert.equal(v.nodes.compraRespuesta.textContent,"");
+ }
+});

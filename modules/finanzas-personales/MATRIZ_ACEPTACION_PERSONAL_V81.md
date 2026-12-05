@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r215 — 4 de diciembre de 2026 (Colombia)
+## Corte vigente r216 — 4 de diciembre de 2026 (Colombia)
+
+HEADdf2cb7b/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [COMPRA_PRECIO_VIGENTE_V81.md](COMPRA_PRECIO_VIGENTE_V81.md) conserva plan, aceptación, evidencia, límites y siguiente paso.
+
+Un bloque: evaluación visual ligada a precio/revisión de consulta/sesión y control financiero; editar invalida incluso A→B→A, respuesta anterior no pinta ni libera botón nuevo. Invalidación/cancelación/load reales descartan análisis en vuelo.67 dirigidas aprobadas; módulo2312 aprobadas/9 omitidas y ci:personal349/4. Código real con DOM/red simulados, sin certificación física.
+
+Siguiente: ensayos de dispositivo/Mongo autorizado, cierre explícito de intenciones de ciclo no aplicadas y recuperación posterior a cuarentena. CI exacta sin runs/Mongo/#407/custodia/backup-RPO-RTO/históricos/seguridad/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+## Antecedente r215 — 4 de diciembre de 2026 (Colombia)
 
 HEAD5a1b102/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [AVISOS_INVALIDADOS_EN_CARGA_V81.md](AVISOS_INVALIDADOS_EN_CARGA_V81.md) conserva plan, aceptación, pruebas, límites y siguiente paso.
 
