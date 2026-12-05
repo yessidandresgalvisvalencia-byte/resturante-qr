@@ -7,16 +7,35 @@ function claveAutenticidad(){
  if(!/^[a-f0-9]{64}$/i.test(valor))throw Error("CLAVE_AUDITORIA_INVALIDA");
  return Buffer.from(valor,"hex");
 }
-function firmaHallazgo(e,clave){
- return createHmac("sha256",clave).update(JSON.stringify(["GRUK_HALLAZGO_HMAC_V1",huellaHallazgo(e)])).digest("hex");
+// Keyring is deployment configuration, never stored in MongoDB. V1 remains readable.
+function anilloClaves(){
+ const raw=process.env.GRUK_AUDITORIA_HMAC_KEYRING;
+ if(raw===undefined)return null;
+ const parsed=JSON.parse(raw);
+ if(!parsed||typeof parsed!=="object"||Array.isArray(parsed)||Object.keys(parsed).length>16)throw Error("ANILLO_INVALIDO");
+ const mapa=new Map();
+ for(const [id,valor] of Object.entries(parsed)){
+  if(!/^[A-Za-z0-9_-]{1,40}$/.test(id)||typeof valor!=="string"||! /^[a-f0-9]{64}$/i.test(valor))throw Error("ANILLO_INVALIDO");
+  mapa.set(id,Buffer.from(valor,"hex"));
+ }
+ const activa=process.env.GRUK_AUDITORIA_HMAC_ACTIVE_ID;
+ if(!mapa.has(activa))throw Error("CLAVE_ACTIVA_INVALIDA");
+ return {mapa,activa};
+}
+function firmaHallazgo(e,clave,id=null){
+ return createHmac("sha256",clave).update(JSON.stringify(id===null?["GRUK_HALLAZGO_HMAC_V1",huellaHallazgo(e)]:["GRUK_HALLAZGO_HMAC_V2",id,huellaHallazgo(e)])).digest("hex");
 }
 function verificarAutenticidadHallazgo(e){
- const clave=claveAutenticidad();
- const firma=e?.metadata?.firmaHmacV1;
- if(!firma)return "SIN_FIRMA";
- if(!clave)return "CLAVE_NO_DISPONIBLE";
+ const m=e?.metadata;
+ const v2=m?.firmaHmacV2!==undefined||m?.claveHmacId!==undefined;
+ const firma=v2?m.firmaHmacV2:m?.firmaHmacV1;
+ if(!firma)return v2?"FIRMA_INVALIDA":"SIN_FIRMA";
  if(typeof firma!=="string"||! /^[a-f0-9]{64}$/.test(firma))return "FIRMA_INVALIDA";
- return timingSafeEqual(Buffer.from(firma,"hex"),Buffer.from(firmaHallazgo(e,clave),"hex"))?"FIRMA_VALIDA":"FIRMA_INVALIDA";
+ const id=v2?m.claveHmacId:null;
+ if(v2&&(typeof id!=="string"||! /^[A-Za-z0-9_-]{1,40}$/.test(id)))return "FIRMA_INVALIDA";
+ const clave=v2?anilloClaves()?.mapa.get(id):claveAutenticidad();
+ if(!clave)return "CLAVE_NO_DISPONIBLE";
+ return timingSafeEqual(Buffer.from(firma,"hex"),Buffer.from(firmaHallazgo(e,clave,id),"hex"))?"FIRMA_VALIDA":"FIRMA_INVALIDA";
 }
 // Unkeyed checksum detects inconsistent metadata, not malicious rewriting of both data and hash.
 function huellaHallazgo(e){
@@ -37,8 +56,14 @@ function prepararEventoHallazgo({scope,control,identidadHallazgo,capturadoAt}={}
  const eventoId=createHash("sha256").update(JSON.stringify([identidad,fecha.toISOString(),control.codigo])).digest("hex");
  const evento={empresaId:scope.empresaId,sedeId:scope.sedeId,tipoRegistro:"AUDITORIA_FINANCIERA",accion:"HALLAZGO_DETECTADO",metadata:{eventoId,identidad,cuentaId:scope.cuentaId,periodo:scope.periodo,moneda:scope.moneda,control:control.control,version:control.version,codigo:control.codigo,capturadoAt:fecha.toISOString()}};
  evento.metadata.huellaV1=huellaHallazgo(evento);
- const clave=claveAutenticidad();
- if(clave)evento.metadata.firmaHmacV1=firmaHallazgo(evento,clave);
+ const anillo=anilloClaves();
+ if(anillo){
+  evento.metadata.claveHmacId=anillo.activa;
+  evento.metadata.firmaHmacV2=firmaHallazgo(evento,anillo.mapa.get(anillo.activa),anillo.activa);
+ }else{
+  const clave=claveAutenticidad();
+  if(clave)evento.metadata.firmaHmacV1=firmaHallazgo(evento,clave);
+ }
  return evento;
 }
 // Deterministic Mongo _id uses the existing unique primary index; no new collection or index.
