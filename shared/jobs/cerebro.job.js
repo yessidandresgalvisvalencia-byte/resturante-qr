@@ -67,7 +67,18 @@ function iniciarCerebroJob({ io } = {}) {
             const empresaId=String(empresa._id);
             try{
               const r=await auditarCadenaEmpresa({empresaId});
-              if(r.estado!=="SATISFACTORIO")console.warn("[GRUK AUDITORIA] integridad",{empresaId,estado:r.estado,codigo:r.codigo});
+              if(r.estado!=="SATISFACTORIO"){
+                console.warn("[GRUK AUDITORIA] integridad",{empresaId,estado:r.estado,codigo:r.codigo});
+                const {clasificarIncidenteCadena}=require("../../core/finanzas/auditoriaCadena.service");
+                const {entregarAlertasAuditoria}=require("../../core/finanzas/auditoriaSocket.service");
+                const diagnostico=clasificarIncidenteCadena(r);
+                // Company-wide integrity incident: only authenticated owners, never branch admins.
+                const sockets=io?.of("/")?.sockets;
+                const sedes=new Set();
+                if(sockets)for(const s of sockets.values())if(s.connected&&s.auth?.empresaId===empresaId&&s.auth.rol==="DUEÑO"&&typeof s.auth.sedeId==="string")sedes.add(s.auth.sedeId);
+                const alertas=[...sedes].map(sedeId=>({empresaId,sedeId,soloDueno:true,clave:require("node:crypto").createHash("sha256").update(JSON.stringify(["CADENA",empresaId,sedeId,r.codigo])).digest("hex"),control:"INTEGRIDAD_CADENA",tipo:"INCIDENTE_INTEGRIDAD",prioridad:diagnostico.nivel,codigo:r.codigo}));
+                await coordinar({empresaId,ejecutar:async({protegido})=>entregarAlertasAuditoria(io,alertas,{autorizarEmision:async()=>{try{return await protegido(async()=>true)===true;}catch{return false;}}})});
+              }
             }catch{console.error("[GRUK AUDITORIA] integridad no disponible",{empresaId});}
             cursorCadena=empresa._id;
           }
