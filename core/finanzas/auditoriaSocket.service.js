@@ -15,7 +15,7 @@ function crearRotacionDestinatarios(){
  };
 }
 const rotarDestinatarios=crearRotacionDestinatarios();
-async function entregarAlertasAuditoria(io,alertas,{verify=jwt.verify,validate=validarVersionSesion,maxIntentos=100}={}){
+async function entregarAlertasAuditoria(io,alertas,{verify=jwt.verify,validate=validarVersionSesion,maxIntentos=100,autorizarEmision=async()=>true}={}){
  if(!Number.isInteger(maxIntentos)||maxIntentos<1||maxIntentos>500)throw Error("LIMITE_INVALIDO");
  let entregas=0,intentos=0;
  const clavesEmitidas=new Set(),clavesConfirmadas=new Set();
@@ -50,6 +50,8 @@ async function entregarAlertasAuditoria(io,alertas,{verify=jwt.verify,validate=v
    try{
     if(!(await validate(p)))continue;
     const x=candidatas[ronda];
+    if(!socket.connected)continue;
+    if(!(await autorizarEmision(x)))return {entregas,clavesEmitidas:[...clavesEmitidas],clavesConfirmadas:[...clavesConfirmadas],interrumpida:true};
     if(!socket.connected)continue;
     intentos++;
     const payload={clave:x.clave,control:x.control,tipo:x.tipo,prioridad:x.prioridad,codigo:x.codigo};
