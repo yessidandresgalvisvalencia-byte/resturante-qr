@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r213 — 4 de diciembre de 2026 (Colombia)
+## Corte vigente r214 — 4 de diciembre de 2026 (Colombia)
+
+HEAD5e176a1/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [AVISOS_NAVEGACION_PROPIA_V81.md](AVISOS_NAVEGACION_PROPIA_V81.md) conserva plan, aceptación, pruebas, límites y siguiente paso.
+
+Un bloque: cursor de avisos por propietario, página acotada y visor siguientes/reintento/doble clic/texto seguro/descarte de otra sesión; no modifica avisos ni solicitudes.17 dirigidas aprobadas con DB/DOM simulados; módulo/ci:personal en informe. Fixture Mongo preparado/no ejecutado. Orden por referencia, snapshots por página; no historial global congelado ni saldo bancario certificado.
+
+Siguiente: ensayos Mongo/dispositivos/concurrencia/avisos, cierre de solicitudes no aplicadas/recuperación posterior a cuarentena. CI exacta/Mongo autorizado/#407/custodia independiente/backup-RPO-RTO/históricos/seguridad/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+## Antecedente r213 — 4 de diciembre de 2026 (Colombia)
 
 HEAD4b9405b/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [RECORDATORIOS_OBSERVADOS_V81.md](RECORDATORIOS_OBSERVADOS_V81.md) conserva plan, aceptación, pruebas, límites y siguiente paso.
 

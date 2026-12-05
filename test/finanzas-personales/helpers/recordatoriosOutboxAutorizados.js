@@ -19,6 +19,9 @@ async function probarRecordatoriosOutboxAutorizados(){
  await P.updateOne({_id:p._id,usuarioId:u},{$set:{saldoMinor:0,estado:"PAGADO"}});
  const anterior=(await lectura.listar(String(u),{ahora:corte})).notificaciones.find(x=>x._id===String(n._id));assert.equal(anterior.verificacion,"OBSERVACION_ANTERIOR");assert.doesNotMatch(anterior.mensaje,/25000|25\.000|te debe/);assert.deepEqual(await N.find({usuarioId:u}).sort({_id:1}).lean(),antesAvisos);
  console.log("FP_RECORDATORIO_OBSERVADO_V1: cambio sintético de proyección retira importe de respuesta y conserva aviso original");
+ const extras=Array.from({length:51},()=>{const id=new mongoose.Types.ObjectId();return{_id:id,usuarioId:u,clave:"PAGINACION_ENSAYO:"+id,tipo:"RECORDATORIO_COBRO",titulo:"Ensayo de lectura",mensaje:"Solo observación sintética",payload:{prestamoId:String(p._id)}};});await N.create(extras);
+ const primera=await lectura.listar(String(u),{ahora:corte});assert.equal(primera.hayMas,true);assert.equal(primera.notificaciones.length,50);const segunda=await lectura.listar(String(u),{ahora:corte,antes:primera.cursorSiguiente});assert.equal(segunda.hayMas,false);assert.equal(new Set([...primera.notificaciones,...segunda.notificaciones].map(x=>x._id)).size,await N.countDocuments({usuarioId:u,leidaEn:null}));
+ console.log("FP_AVISOS_CURSOR_PROPIO_V1: páginas por referencia del propietario sin duplicación, solo lecturas del visor");
  console.log("FP_RECORDATORIO_OUTBOX_ATOMICO_V1: carrera/replay conserva una notificación/evento; fallo Outbox revierte notificación; legacy intacto, sin caja/pagos nuevos");
 }
 module.exports={probarRecordatoriosOutboxAutorizados};
