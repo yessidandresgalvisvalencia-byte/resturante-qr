@@ -24,4 +24,12 @@ function crearFiltroAlertas({ttlMs=86400000,max=10000,ahora=Date.now}={}){
   return salida;
  };
 }
-module.exports={generarAlertasAuditoria,crearFiltroAlertas};
+function crearControlEmisiones({ttlMs=86400000,max=10000,ahora=Date.now}={}){
+ if(!Number.isSafeInteger(ttlMs)||ttlMs<1||!Number.isSafeInteger(max)||max<1)throw Error("CONFIGURACION_INVALIDA");
+ const emitidas=new Map();
+ return {
+  pendientes(alertas){const t=ahora(),vistas=new Set();for(const [k,v] of emitidas)if(t-v>=ttlMs)emitidas.delete(k);return alertas.filter(a=>{if(emitidas.has(a.clave)||vistas.has(a.clave))return false;vistas.add(a.clave);return true;});},
+  registrar(claves){for(const k of claves){if(typeof k!=="string"||!k)continue;emitidas.delete(k);if(emitidas.size>=max)emitidas.delete(emitidas.keys().next().value);emitidas.set(k,ahora());}}
+ };
+}
+module.exports={generarAlertasAuditoria,crearFiltroAlertas,crearControlEmisiones};
