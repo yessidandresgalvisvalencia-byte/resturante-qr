@@ -9,14 +9,16 @@ async function leerEvidenciaFinanciera({scope,desde,hasta,limite=2000}={},deps) 
  if(!(desde instanceof Date)||!(hasta instanceof Date)||!Number.isFinite(+desde)||!Number.isFinite(+hasta)||desde>=hasta||hasta-desde>32*86400000||!Number.isInteger(limite)||limite<1||limite>5000)return fail("PERIODO_O_LIMITE_INVALIDO");
  const periodo=desde.toISOString()+"/"+hasta.toISOString();
  const alcance={...scope,periodo};
- const {Venta,Gasto,MovimientoCaja,connection}=deps||{Venta:require("../../models/Venta"),Gasto:require("../../models/Gasto"),MovimientoCaja:require("./models/MovimientoCaja"),connection:require("mongoose").connection};
- if([Venta,Gasto,MovimientoCaja].some(m=>m.db!==connection))return fail("CONEXION_INCONSISTENTE");
+ const {Venta,Gasto,MovimientoCaja,CuentaTesoreria,connection}=deps||{Venta:require("../../models/Venta"),Gasto:require("../../models/Gasto"),MovimientoCaja:require("./models/MovimientoCaja"),CuentaTesoreria:require("./models/CuentaTesoreria"),connection:require("mongoose").connection};
+ if([Venta,Gasto,MovimientoCaja,CuentaTesoreria].some(m=>!m||m.db!==connection))return fail("CONEXION_INCONSISTENTE");
  let session;
  try {
   session=await connection.startSession();
   let salida;
   await session.withTransaction(async()=>{
    const base={empresaId:scope.empresaId,sedeId:scope.sedeId};
+   const cuenta=await CuentaTesoreria.findOne({...base,_id:scope.cuentaId,moneda:"COP",deletedAt:null}).select("_id").maxTimeMS(5000).session(session).lean().exec();
+   if(!cuenta){salida=fail("CUENTA_NO_DISPONIBLE");return;}
    const rango={$gte:desde,$lt:hasta};
    const leer=async(model,filtro,campos)=>model.find(filtro).select(campos).sort({_id:1}).limit(limite+1).maxTimeMS(5000).session(session).lean().exec();
    const ventas=await leer(Venta,{...base,fecha:rango},"_id empresaId sedeId estado total origen origenId fecha");
