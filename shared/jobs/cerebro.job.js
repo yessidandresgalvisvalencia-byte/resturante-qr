@@ -56,6 +56,25 @@ function iniciarCerebroJob({ io } = {}) {
     const {crearProveedorMongo}=require("../../core/finanzas/auditoriaCoordinacionMongo.service");
     const coordinar=crearCoordinacionAuditoria({proveedor:crearProveedorMongo({Empresa})});
     const ciclo = crearCicloAuditoria({ CuentaTesoreria, registrar: persistir ? registrarHallazgo : null, diferirSupresion: true, coordinar });
+    // Independent bounded integrity sweep; no accounting writes or new collections.
+    if(process.env.GRUK_AUDITORIA_CADENA==="true"){
+      const {auditarCadenaEmpresa}=require("../../core/finanzas/auditoriaCadena.service");
+      let cursorCadena=null;
+      cron.schedule("35 * * * *",async()=>{
+        try{
+          const empresas=await Empresa.find({estado:"activa",...(cursorCadena?{_id:{$gt:cursorCadena}}:{})}).select("_id").sort({_id:1}).limit(10).maxTimeMS(5000).lean();
+          for(const empresa of empresas){
+            const empresaId=String(empresa._id);
+            try{
+              const r=await auditarCadenaEmpresa({empresaId});
+              if(r.estado!=="SATISFACTORIO")console.warn("[GRUK AUDITORIA] integridad",{empresaId,estado:r.estado,codigo:r.codigo});
+            }catch{console.error("[GRUK AUDITORIA] integridad no disponible",{empresaId});}
+            cursorCadena=empresa._id;
+          }
+          if(empresas.length<10)cursorCadena=null;
+        }catch{console.error("[GRUK AUDITORIA] barrido integridad no disponible");}
+      },{noOverlap:true});
+    }
     const cursores = new Map();
     const reevaluar = process.env.GRUK_AUDITORIA_FINANCIERA_REEVALUAR === "true";
     cron.schedule("15 * * * *", async () => {
