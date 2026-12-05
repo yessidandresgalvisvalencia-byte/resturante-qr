@@ -48,7 +48,15 @@ async function recuperarObservaciones({empresaId,sedeId,cuentaId,despuesId,limit
  if(![empresaId,sedeId,cuentaId].every(valido)||(despuesId!==undefined&&!valido(despuesId))||!Number.isInteger(limite)||limite<1||limite>500)throw Error("CONSULTA_INVALIDA");
  const filtro={empresaId,sedeId,tipoRegistro:"AUDITORIA_FINANCIERA",accion:"HALLAZGO_DETECTADO","metadata.cuentaId":cuentaId,deletedAt:null,...(despuesId?{_id:{$gt:despuesId}}:{})};
  const filas=await Auditoria.find(filtro).select("_id empresaId sedeId metadata").sort({_id:1}).limit(limite+1).maxTimeMS(5000).lean().exec();
- const registros=filas.slice(0,limite);
- return {registros,continuacion:filas.length>limite?String(registros[registros.length-1]._id):null,alcance:"OBSERVACIONES_HISTORICAS_NO_ESTADO_DE_RESOLUCION"};
+ const pagina=filas.slice(0,limite);
+ const registros=[],integridad={coinciden:0,inconsistentes:0,sinHuella:0};
+ for(const fila of pagina){
+  let estado;
+  try{estado=verificarHuellaHallazgo(fila);}catch{estado="HUELLA_INCONSISTENTE";}
+  if(estado==="HUELLA_INCONSISTENTE"){integridad.inconsistentes++;continue;}
+  if(estado==="SIN_HUELLA_HISTORICA")integridad.sinHuella++;else integridad.coinciden++;
+  registros.push({...fila,integridad:estado});
+ }
+ return {registros,integridad,continuacion:filas.length>limite?String(pagina[pagina.length-1]._id):null,alcance:"OBSERVACIONES_HISTORICAS_NO_ESTADO_DE_RESOLUCION"};
 }
 module.exports={prepararEventoHallazgo,registrarHallazgo,recuperarObservaciones,verificarHuellaHallazgo};
