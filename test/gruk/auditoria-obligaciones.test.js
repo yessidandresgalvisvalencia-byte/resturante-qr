@@ -16,3 +16,6 @@ test("projection does not become accrued debt",()=>{const r=liquidez("1100");ass
 test("unknown obligations block liquidity conclusion",()=>assert.equal(liquidez("1000",{desconocidas:1}).codigo,"OBLIGACIONES_INCOMPLETAS"));
 test("missing treasury blocks conclusion",()=>assert.equal(auditarLiquidez({scope,obligaciones}).estado,"NO_EVALUABLE"));
 test("pending sales never certify receivables",()=>{const s={...scope,cuentaId:"c",periodo:"p"};const r=auditarCartera({scope:s,fuentes:{...s,completo:true,registros:[{...s,id:"v",origen:"Venta",estadoPago:"PENDIENTE",montoCentavos:"1001"}]}});assert.equal(r.estado,"NO_EVALUABLE");assert.equal(r.evidencia.totalDeclaradoCentavos,"1001");});
+
+test("unknown payment cannot be quantified even with amount",()=>{const r=run([row({origenTipo:"GASTO",estadoPago:"desconocido"})]);assert.equal(r.evidencia.desconocidas,1);assert.equal(r.evidencia.pendienteCentavos,"0");});
+test("unsupported partial expense is rejected",()=>assert.equal(run([row({origenTipo:"GASTO"})]).estado,"ERROR"));
