@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r216 — 4 de diciembre de 2026 (Colombia)
+## Corte vigente r217 — 5 de diciembre de 2026 (Colombia)
+
+HEAD3138dec/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [RETENCION_RECIBOS_TARJETA_V81.md](RETENCION_RECIBOS_TARJETA_V81.md) conserva plan, aceptación, evidencia, límites y siguiente paso.
+
+Un bloque: recibos de tarjeta rechazan TTL adicional/catálogo no verificable antes de sesión/fuentes, incluso con únicos correctos; alta/replay/lectura/ciclo y siete handlers reales fallan sin cifras parciales ni efectos.77 dirigidas aprobadas; módulo2317/9 omitidas; ci:personal349/4. Persistencia simulada; no certifica protección física contra TTL/administrador.
+
+Siguiente: cierre consentido de intenciones de ciclo de tarjeta no aplicadas, recuperación posterior a cuarentena y evidencias Mongo/dispositivos. CI exacta sin runs/Mongo/#407/custodia/backup-RPO-RTO/históricos/seguridad/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+## Antecedente r216 — 4 de diciembre de 2026 (Colombia)
 
 HEADdf2cb7b/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [COMPRA_PRECIO_VIGENTE_V81.md](COMPRA_PRECIO_VIGENTE_V81.md) conserva plan, aceptación, evidencia, límites y siguiente paso.
 

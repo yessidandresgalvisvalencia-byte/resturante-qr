@@ -6,7 +6,10 @@ const digest=v=>crypto.createHash("sha256").update(JSON.stringify(canon(v))).dig
 const campos=["usuarioId","solicitudId","tipo","solicitudHuella","solicitud","deudaId","transaccionId","deudaAntes","deudaDespues","cuentaAntes","cuentaDespues","transaccion","evento","fecha","auditoriaContexto"],hash=r=>digest(Object.fromEntries(campos.map(k=>[k,r[k]])));
 function identidad(u,k,t){if(!mongoose.isObjectIdOrHexString(u)||typeof k!=="string"||!/^tarjeta_[A-Za-z0-9_-]{8,80}$/.test(k)||!["COMPRA","PAGO"].includes(t))throw falla("Identidad, operación y clave estable de tarjeta requeridas",400);}
 function solicitud(u,t,s){if(!s||s.confirmacion!==true||typeof s.deudaId!=="string"||! /^[a-f0-9]{24}$/.test(s.deudaId)||typeof s.fecha!=="string"||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(s.fecha))throw falla("Confirma la operación y su fecha explícita",400);const {confirmacion,...d}=s;return Base.entrada(u,d,t==="PAGO");}
-async function exigirIndices(){let xs;try{xs=await R.collection.indexes();}catch{throw falla("Índices de recibos de tarjeta no disponibles",503);}if(!indiceExacto(xs,["usuarioId","solicitudId"])||!indiceExacto(xs,["usuarioId","transaccionId"]))throw falla("Índices de recibos de tarjeta no verificados",503);}
+async function exigirIndices(){let xs;try{xs=await R.collection.indexes();}catch{throw falla("Índices de recibos de tarjeta no disponibles",503);}// Un TTL adicional también puede caducar recibos, aunque los índices únicos sigan intactos.
+ if(!Array.isArray(xs)||xs.some(i=>!i||typeof i!=="object"||i.expireAfterSeconds!==undefined)||
+  !indiceExacto(xs,["usuarioId","solicitudId"])||!indiceExacto(xs,["usuarioId","transaccionId"]))
+  throw falla("Índices o retención de recibos de tarjeta no verificados",503);}
 async function leer(modelo,f,session,hint={_id:1}){
  let cursor;try{cursor=modelo.collection.find(f,{session,raw:true}).sort({_id:1}).hint(hint).limit(2).batchSize(1).maxTimeMS(5000);let out=null,n=0;for await(const raw of cursor){if(!Buffer.isBuffer(raw)||raw.length>MAX||++n>1)throw falla("Fuente de tarjeta fuera de capacidad o ambigua");out=mongoose.mongo.BSON.deserialize(raw);}return out;}catch(e){if(e.statusCode)throw e;throw falla("Fuente de tarjeta no disponible",503);}finally{if(cursor)try{await cursor.close();}catch{throw falla("No se pudo cerrar lectura de tarjeta",503);}}
 }
