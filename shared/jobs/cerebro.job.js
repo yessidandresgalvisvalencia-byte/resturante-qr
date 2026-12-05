@@ -77,7 +77,10 @@ function iniciarCerebroJob({ io } = {}) {
               const previas=persistir?new Set(await recuperarRecepciones(alertas,new Date())):new Set();
               const candidatas=alertas.filter(a=>!previas.has(a.clave));
               // Socket.IO is deliberately outside retryable Mongo transactions.
-              const lote=await entregarAlertasAuditoria(io,candidatas);
+              const lote=await entregarAlertasAuditoria(io,candidatas,{autorizarEmision:async alerta=>{
+                if(alerta.empresaId!==empresaId)return false;
+                try{return await protegido(async()=>true)===true;}catch{return false;}
+              }});
               entrega.entregas+=lote.entregas||0;
               const confirmadas=new Set(lote.clavesConfirmadas||[]);
               const fechaRecepcion=new Date();
