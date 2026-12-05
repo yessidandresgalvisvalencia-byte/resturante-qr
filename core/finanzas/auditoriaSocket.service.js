@@ -34,7 +34,7 @@ async function entregarAlertasAuditoria(io,alertas,{verify=jwt.verify,validate=v
   try{
    const a=socket.auth;
    if(!a||!["DUEÑO","ADMIN_SEDE"].includes(a.rol)||!a.identityType)continue;
-   const candidatas=indice.get(JSON.stringify([a.empresaId,a.sedeId]))||[];
+   const candidatas=(indice.get(JSON.stringify([a.empresaId,a.sedeId]))||[]).filter(x=>x.soloDueno!==true||a.rol==="DUEÑO");
    if(!candidatas.length)continue;
    const raw=socket.handshake?.auth?.token;
    if(typeof raw!=="string")continue;
