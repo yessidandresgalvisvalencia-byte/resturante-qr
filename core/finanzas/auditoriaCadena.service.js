@@ -77,4 +77,20 @@ function clasificarIncidenteCadena(resultado){
  };
  return Object.freeze({nivel:estado==="HALLAZGO"?"CRITICO":"ALTO",usarEvidencia:false,accion:Object.hasOwn(acciones,codigo)?acciones[codigo]:"PRESERVAR_EVIDENCIA_Y_REVISAR_INTEGRIDAD",requiereRevision:true});
 }
-module.exports={hashEslabon,verificarCadenaHallazgos,ZERO_HASH,anexarHallazgoCadena,auditarCadenaEmpresa,clasificarIncidenteCadena};
+// Pure incident lifecycle. Recovery is observed, not a certified closure.
+function evolucionarIncidenteCadena(previo,resultado,fecha){
+ if(typeof fecha!=="string"||!Number.isFinite(Date.parse(fecha)))throw Error("FECHA_INCIDENTE_INVALIDA");
+ const at=new Date(fecha).toISOString();
+ if(previo&&(!Number.isFinite(Date.parse(previo.ultimaRevision))||Date.parse(at)<=Date.parse(previo.ultimaRevision)))throw Error("REVISION_NO_POSTERIOR");
+ const d=clasificarIncidenteCadena(resultado);
+ if(d.usarEvidencia){
+  if(!previo)return null;
+  return Object.freeze({...previo,estado:"RECUPERACION_OBSERVADA",ultimaRevision:at,recuperacionObservadaAt:previo.estado==="RECUPERACION_OBSERVADA"?previo.recuperacionObservadaAt:at,cierreCertificado:false,notificar:false});
+ }
+ const codigo=typeof resultado?.codigo==="string"&&/^CADENA_[A-Z_]{1,80}$/.test(resultado.codigo)?resultado.codigo:"CADENA_VERIFICACION_FALLIDA";
+ const recurrente=previo?.estado==="ABIERTO"&&previo.codigo===codigo;
+ const observaciones=recurrente?previo.observaciones+1:1;
+ if(!Number.isSafeInteger(observaciones)||observaciones<1)throw Error("CONTADOR_INCIDENTE_INVALIDO");
+ return Object.freeze({estado:"ABIERTO",codigo,nivel:d.nivel,accion:d.accion,primeraDeteccion:recurrente?previo.primeraDeteccion:at,ultimaRevision:at,observaciones,cierreCertificado:false,notificar:!recurrente||previo.nivel!==d.nivel});
+}
+module.exports={hashEslabon,verificarCadenaHallazgos,ZERO_HASH,anexarHallazgoCadena,auditarCadenaEmpresa,clasificarIncidenteCadena,evolucionarIncidenteCadena};
