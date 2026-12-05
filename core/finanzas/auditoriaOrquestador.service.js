@@ -1,5 +1,6 @@
 "use strict";
 const {auditarLedger,auditarDuplicados,auditarConciliacionCaja,auditarSaldo,auditarEcuacionContable}=require("./auditoriaFinanciera.service");
+const {auditarReversiones}=require("./auditoriaReversiones.service");
 const {clasificarControl}=require("./auditoriaRiesgo.service");
 const {leerEvidenciaFinanciera}=require("./auditoriaLectura.service");
 const pendiente=(control,codigo)=>({control,version:"1.0.0",estado:"NO_EVALUABLE",codigo,evidencia:{}});
@@ -20,6 +21,7 @@ async function ejecutarAuditoriaFinanciera(args,leer=leerEvidenciaFinanciera){
    controles[2]={...resultado,evidencia:{...resultado.evidencia,alcance:"VENTAS_VIGENTES_DEL_PERIODO_Y_SEDE"}};
   }
  }
+ controles.push(auditarReversiones({scope:lectura.scope,snapshot:lectura.movimientos}));
  const resumen={SATISFACTORIO:0,HALLAZGO:0,NO_EVALUABLE:0,ERROR:0};
  for(const c of controles)resumen[c.estado]++;
  return {version:"1.0.0",scope:lectura.scope||null,capturadoAt:lectura.capturadoAt||null,cobertura:lectura.cobertura||lectura.codigo||"INSUFICIENTE",estado:resumen.ERROR?"ERROR":resumen.HALLAZGO?"HALLAZGOS":resumen.NO_EVALUABLE?"INCOMPLETA":"CONTROLES_SATISFACTORIOS",resumen,controles:controles.map(c=>({...c,clasificacion:clasificarControl(c)}))};
