@@ -4,8 +4,8 @@ const {claimsValidas}=require("../auth/jwtClaims.guard");
 const {validarVersionSesion}=require("../auth/sessionVersion.service");
 async function entregarAlertasAuditoria(io,alertas,{verify=jwt.verify,validate=validarVersionSesion}={}){
  let entregas=0;
- const clavesEmitidas=new Set();
- if(!io||!Array.isArray(alertas)||!process.env.JWT_SECRET)return {entregas,clavesEmitidas:[...clavesEmitidas]};
+ const clavesEmitidas=new Set(),clavesConfirmadas=new Set();
+ if(!io||!Array.isArray(alertas)||!process.env.JWT_SECRET)return {entregas,clavesEmitidas:[...clavesEmitidas],clavesConfirmadas:[...clavesConfirmadas]};
  // Local sockets only: no broad room broadcast or cross-instance delivery claim.
  for(const socket of io.of("/").sockets.values()){
   try{
@@ -19,11 +19,18 @@ async function entregarAlertasAuditoria(io,alertas,{verify=jwt.verify,validate=v
    if(!claimsValidas(p)||String(p.sub)!==a.usuarioId||String(p.empresaId)!==a.empresaId||String(p.sedeId)!==a.sedeId||p.rol!==a.rol||p.identityType!==a.identityType||!(await validate(p)))continue;
    for(const x of candidatas){
     if(!socket.connected)break;
-    socket.emit("gruk:auditoria:alerta",{clave:x.clave,control:x.control,tipo:x.tipo,prioridad:x.prioridad,codigo:x.codigo});
-    entregas++;clavesEmitidas.add(x.clave);
+    const payload={clave:x.clave,control:x.control,tipo:x.tipo,prioridad:x.prioridad,codigo:x.codigo};
+    if(typeof socket.timeout==="function"){
+     const respuesta=await new Promise(resolve=>socket.timeout(2000).emit("gruk:auditoria:alerta",payload,(error,ack)=>resolve(!error&&ack?.recibida===true&&ack.clave===x.clave)));
+     entregas++;clavesEmitidas.add(x.clave);
+     if(respuesta)clavesConfirmadas.add(x.clave);
+    }else{
+     socket.emit("gruk:auditoria:alerta",payload);
+     entregas++;clavesEmitidas.add(x.clave);
+    }
    }
   }catch{/* fail closed for this recipient */}
  }
- return {entregas,clavesEmitidas:[...clavesEmitidas]};
+ return {entregas,clavesEmitidas:[...clavesEmitidas],clavesConfirmadas:[...clavesConfirmadas]};
 }
 module.exports={entregarAlertasAuditoria};
