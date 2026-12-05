@@ -47,4 +47,4 @@ Siguiente: releer HEAD/base/instrucciones/CI. Completar ensayo autenticado y de 
 
 ## Publicación y checkpoint
 
-Pendiente registrar SHA/árbol del lote y observación de Actions exacta tras publicación con expected_sha y force:false. El checkpoint documental hijo conservará esa evidencia sin insertar su propio SHA; su identificador se obtiene del HEAD de #389. Alcance exclusivamente personal; sin merge feature/main, Empresarial/Blushéa, Render, datos reales ni costos nuevos.
+Código publicado 63ef42d601181ee983c9bdb2eb9d4f065bfb0b79, árbol4c3ac97b67d80b614ba9bf3b01fc39a78cedfbff, padre8f850bd747d47934cf7f71cc5181a5da6ec54e2c. Diez rutas personales; árbol remoto igual a git write-tree local. Publicación expected_sha/force:false. Actions REST del SHA de código sin filtro de evento, 5 de diciembre de2026 a las06:00:05 Colombia: total_count:0/workflow_runs:[]. No hay CI verde verificable; causa no demostrada. El checkpoint documental hijo conservará esa evidencia sin insertar su propio SHA; su identificador se obtiene del HEAD de #389. Alcance exclusivamente personal; sin merge feature/main, Empresarial/Blushéa, Render, datos reales ni costos nuevos.
