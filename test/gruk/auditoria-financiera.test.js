@@ -1,0 +1,15 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const {auditarLedger,auditarEcuacionContable}=require("../../core/finanzas/auditoriaFinanciera.service");
+const {ZERO_HASH}=require("../../core/ledger/appendLedger.service");
+const scope={empresaId:"e",sedeId:"s",cuentaId:"c"};
+const snapshot=()=>({completo:true,movements:[],head:{...scope,secuencia:0,balanceCentavos:"0",lastHash:ZERO_HASH}});
+test("AF-C001 verifies complete empty ledger",()=>assert.equal(auditarLedger({scope,snapshot:snapshot()}).estado,"SATISFACTORIO"));
+test("AF-C001 missing evidence is not evaluable",()=>assert.equal(auditarLedger({scope}).estado,"NO_EVALUABLE"));
+test("AF-C001 rejects cross-tenant snapshot",()=>{const s=snapshot();s.head.empresaId="other";assert.equal(auditarLedger({scope,snapshot:s}).codigo,"SCOPE_INCONSISTENTE");});
+test("AF-C001 detects altered head",()=>{const s=snapshot();s.head.balanceCentavos="1";assert.equal(auditarLedger({scope,snapshot:s}).estado,"HALLAZGO");});
+test("AF-C005 exact decimal equation",()=>assert.equal(auditarEcuacionContable({activos:"0.30",pasivos:"0.10",patrimonio:"0.20"}).estado,"SATISFACTORIO"));
+test("AF-C005 detects one cent discrepancy",()=>assert.equal(auditarEcuacionContable({activos:"0.31",pasivos:"0.10",patrimonio:"0.20"}).evidencia.diferenciaCentavos,"1"));
+test("AF-C005 rejects subcent amounts",()=>assert.equal(auditarEcuacionContable({activos:"0.301",pasivos:"0.10",patrimonio:"0.20"}).estado,"ERROR"));
+test("AF-C005 missing equity is not zero",()=>assert.equal(auditarEcuacionContable({activos:0,pasivos:0}).estado,"NO_EVALUABLE"));
