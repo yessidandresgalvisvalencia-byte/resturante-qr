@@ -149,4 +149,47 @@ async function restaurarEnEnsayo({uri,auth,archivo,clave}){
   throw problema("No se pudo completar la restauración; conservar destino en cuarentena");
  }finally{await cliente.close();}
 }
-module.exports={VERSION_ACTUAL,COLECCIONES,verificarCoberturaProtegida,crearRespaldo,restaurarEnEnsayo,validarDestino,cifrar,descifrar};
+// Revisión posterior, solo lectura. Contrasta una base de ensayo detenida con el
+// archivo autenticado; no promueve cuarentena ni certifica cadenas financieras.
+async function verificarEnsayoRestaurado({uri,auth,archivo,clave}){
+ const base=validarDestino(uri),original=Buffer.isBuffer(archivo)?Buffer.from(archivo):archivo,p=descifrar(original,clave),archivoHash=sha(original),t=performance.now();
+ const destinos=p.colecciones.map(c=>Politica.nombreDestino(p.version,c.nombre)),cuarentena=p.colecciones.filter(c=>Politica.nombreDestino(p.version,c.nombre)!==c.nombre).map(c=>({origen:c.nombre,destino:Politica.nombreDestino(p.version,c.nombre)})),nombres=["__gruk_restore_guard",...destinos];
+ const cliente=new MongoClient(uri,{auth,authSource:base,directConnection:true,serverSelectionTimeoutMS:5000});let session;
+ const texto=x=>BSON.EJSON.stringify(x,{relaxed:false});
+ async function catalogoDestino(db){
+  const rows=await db.listCollections({},{nameOnly:false,authorizedCollections:false,maxTimeMS:5000}).toArray();
+  if(!Array.isArray(rows)||rows.length!==nombres.length||new Set(rows.map(x=>x?.name)).size!==nombres.length||rows.some(x=>!x||!nombres.includes(x.name)||x.type!=="collection"||Object.keys(x.options||{}).length||!x.info?.uuid))throw Error();
+  return texto(rows.map(x=>({nombre:x.name,uuid:x.info.uuid})).sort((a,b)=>a.nombre.localeCompare(b.nombre)));
+ }
+ async function guardia(db,sesion){
+  const cursor=db.collection("__gruk_restore_guard").find({},{...(sesion?{session:sesion}:{}),raw:true,limit:2,maxTimeMS:5000}).sort({_id:1});let rows;
+  try{rows=await cursor.toArray();}finally{await cursor.close();}
+  if(!Array.isArray(rows)||rows.length!==1||!Buffer.isBuffer(rows[0]))throw Error();
+  const g=BSON.deserialize(rows[0]),campos=cuarentena.length?"_id,archivoHash,cuarentena,estado,habilitaProduccion,restauracionMs":"_id,archivoHash,estado,restauracionMs";
+  if(Object.keys(g).sort().join(",")!==campos||g._id!=="ensayo"||g.archivoHash!==archivoHash||g.estado!==(cuarentena.length?"VERIFICADO_EN_CUARENTENA":"VERIFICADO")||!Number.isSafeInteger(g.restauracionMs)||g.restauracionMs<0||cuarentena.length&&(g.habilitaProduccion!==false||texto(g.cuarentena)!==texto(cuarentena)))throw Error();
+  return rows[0].toString("base64");
+ }
+ try{
+  try{
+   await cliente.connect();const db=cliente.db(base),antes=await catalogoDestino(db),indices=[];
+   for(let i=0;i<destinos.length;i++){
+    const ix=indicesNormales(await db.collection(destinos[i]).listIndexes({maxTimeMS:5000}).toArray());
+    if(texto(ix)!==texto(p.colecciones[i].indices))throw Error();indices.push(texto(ix));
+   }
+   session=cliente.startSession();let guardiaOriginal,documentos;
+   await session.withTransaction(async()=>{
+    guardiaOriginal=await guardia(db,session);let bytes=0,total=0;
+    for(let i=0;i<destinos.length;i++){
+     const c=p.colecciones[i],cursor=db.collection(destinos[i]).find({},{session,raw:true,limit:MAX_DOCS+1,maxTimeMS:5000}).sort({_id:1}),h=crypto.createHash("sha256");let cantidad=0;
+     try{for await(const raw of cursor){if(!Buffer.isBuffer(raw)||++cantidad>MAX_DOCS||(bytes+=raw.length)>MAX_BYTES)throw Error();h.update(raw);}}finally{await cursor.close();}
+     if(cantidad!==c.documentos.length||h.digest("hex")!==c.hash)throw Error();total+=cantidad;
+    }
+    documentos=total;
+   },{readConcern:{level:"snapshot"},readPreference:"primary"});
+   if(guardiaOriginal!==await guardia(db)||antes!==await catalogoDestino(db))throw Error();
+   for(let i=0;i<destinos.length;i++)if(indices[i]!==texto(indicesNormales(await db.collection(destinos[i]).listIndexes({maxTimeMS:5000}).toArray())))throw Error();
+   return{version:"FP_VERIFICACION_ENSAYO_RESTAURADO_V1",estado:"COINCIDE_CON_ARCHIVO_EN_CUARENTENA",archivoHash,versionRespaldo:p.version,colecciones:destinos.length,documentos,verificacionMs:Math.ceil(performance.now()-t),edadRespaldoMs:Math.max(0,Date.now()-Date.parse(p.fin)),habilitaProduccion:false,certificaIntegridadFinanciera:false,certificaEstadoOperativo:false,certificaRpoProduccion:false,certificaCustodiaIndependiente:false};
+  }finally{try{if(session)await session.endSession();}finally{await cliente.close();}}
+ }catch{throw problema("Ensayo restaurado no verificable; conservar archivo y destino en cuarentena");}
+}
+module.exports={VERSION_ACTUAL,COLECCIONES,verificarCoberturaProtegida,crearRespaldo,restaurarEnEnsayo,verificarEnsayoRestaurado,validarDestino,cifrar,descifrar};

@@ -39,3 +39,5 @@ Se añadió `test/gruk/ledger-v81-mongo-idempotencia-real.test.js` para comproba
 ## Respaldo operativo personal (desarrollo, sin despliegue)
 
 [Operación de captura y verificación offline](OPERACION_RESPALDO_SOLO_LECTURA_V81.md): herramienta con credencial de lectura y llave por descriptor heredado. Conserva originales, exige archivo privado y no restaura ni borra. Custodia/retención independientes, Mongo autorizado, CI exacta y aceptación final continúan pendientes.
+
+[Reverificación posterior del ensayo restaurado](REVERIFICAR_RESTAURACION_CUARENTENA_V81.md): contrasta archivo autenticado y destino aislado mediante lectura snapshot, conserva cuarentena y no habilita producción. Ensayo físico y evidencias independientes pendientes.

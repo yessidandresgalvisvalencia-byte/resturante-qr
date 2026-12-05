@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r222 — 5 de diciembre de2026 (Colombia)
+## Corte vigente r223 — 5 de diciembre de2026 (Colombia)
+
+HEAD52a0b0e/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [REVERIFICAR_RESTAURACION_CUARENTENA_V81.md](REVERIFICAR_RESTAURACION_CUARENTENA_V81.md) conserva plan, aceptación, evidencia, límites y siguiente paso.
+
+Un bloque: reverificar ensayo restaurado contra archivo cifrado autenticado, BSON/índices/guardia y catálogo UUID antes/después, snapshot/primary y límites sin poda. No escribe ni promueve cuarentena. Compatibilidad V36/37/38 y regresión de fixture V37 corregida sin relajar validación.74 dirigidas; módulo2381/9 omitidas; ci:personal349/4. Mongo simulado; fixture con lector separado preparado, no ejecutado.
+
+Siguiente: ensayos Mongo/recuperación/dispositivos cuando el entorno lo permita y procedimiento posterior a cuarentena con revocación, derechos y Outbox. CI exacta sin runs/Mongo/#407/custodia/backup-RPO-RTO/históricos/seguridad/compatibilidad pendientes. Aplicación pública financiera no habilitada; sin merge ni Render; tarea activa.
+
+## Antecedente r222 — 5 de diciembre de2026 (Colombia)
 
 HEAD8f850bd/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [RECUPERAR_CONSTANCIA_CIERRE_TARJETA_V81.md](RECUPERAR_CONSTANCIA_CIERRE_TARJETA_V81.md) conserva plan, aceptación, evidencia, límites y siguiente paso.
 

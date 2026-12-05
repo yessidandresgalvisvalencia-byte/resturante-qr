@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict"),crypto=require("node:crypto"),fs=require("node:fs/promises"),os=require("node:os"),path=require("node:path");
 const {MongoClient,BSON}=require("mongoose").mongo;
-const {COLECCIONES,crearRespaldo,cifrar,descifrar,restaurarEnEnsayo}=require("../../../modules/finanzas-personales/services/respaldoFinancieroPersonal.service");
+const {COLECCIONES,crearRespaldo,cifrar,descifrar,restaurarEnEnsayo,verificarEnsayoRestaurado}=require("../../../modules/finanzas-personales/services/respaldoFinancieroPersonal.service");
 async function probarRespaldoFinancieroAutorizado({db,uri,password}){
  const reader=new MongoClient(uri,{auth:{username:"reader",password},authSource:db.databaseName,directConnection:true,serverSelectionTimeoutMS:5000});
  const clave=crypto.randomBytes(32),destino="gruk_v81_restore_test_"+crypto.randomBytes(8).toString("hex"),usuario="restore_"+crypto.randomBytes(5).toString("hex"),secreto=crypto.randomBytes(24).toString("hex");
@@ -40,6 +40,13 @@ async function probarRespaldoFinancieroAutorizado({db,uri,password}){
   assert.equal(resultado.certificaRpoProduccion,false);assert.equal(resultado.certificaCustodiaIndependiente,false);
   assert.ok(resultado.restauracionMs>=0);assert.ok(resultado.edadRespaldoMs>=0);
   const guard=await objetivo.collection("__gruk_restore_guard").findOne({_id:"ensayo"});assert.equal(guard.estado,"VERIFICADO_EN_CUARENTENA");assert.equal(resultado.habilitaProduccion,false);for(const c of resultado.cuarentena){assert.equal(await objetivo.collection(c.origen).countDocuments({}),0);const esperado=payload.colecciones.find(x=>x.nombre===c.origen).documentos;const actual=await objetivo.collection(c.destino).find({},{raw:true}).sort({_id:1}).toArray();assert.deepEqual(actual.map(b=>b.toString("base64")),esperado);}assert.equal(await objetivo.collection("fin_reset_tokens_personales").countDocuments({}),0);console.log("FP_RECUPERACION_CUARENTENA_V37: identidad/derechos/outbox aislados, tokens efímeros excluidos, sin habilitación de producción");
+  // Segunda conexión separada de restauración, con rol de lectura del ensayo.
+  const lectorVerificacion=usuario+"_verificar",secretoVerificacion=crypto.randomBytes(24).toString("hex");
+  await objetivo.command({createUser:lectorVerificacion,pwd:secretoVerificacion,roles:[{role:"read",db:destino}]});
+  const guardAntes=BSON.serialize(guard),reverificacion=await verificarEnsayoRestaurado({uri:"mongodb://127.0.0.1:27018/"+destino,auth:{username:lectorVerificacion,password:secretoVerificacion},archivo:respaldo.archivo,clave});
+  assert.equal(reverificacion.estado,"COINCIDE_CON_ARCHIVO_EN_CUARENTENA");assert.equal(reverificacion.documentos,respaldo.resumen.documentos);assert.equal(reverificacion.habilitaProduccion,false);assert.equal(reverificacion.certificaEstadoOperativo,false);
+  assert.deepEqual(BSON.serialize(await objetivo.collection("__gruk_restore_guard").findOne({_id:"ensayo"})),guardAntes);assert.deepEqual(await conteos(),antes.map(([n,c])=>[n,c+(n==="fin_cuentas_personales"?1:0)]));
+  console.log("FP_REVERIFICACION_RESTAURACION_V1: lector separado contrasta archivo/BSON/índices/guardia; conserva cuarentena, sin habilitación operativa");
   const antesReintento=await objetivo.collection("fin_transacciones_personales").countDocuments({});
   await assert.rejects(require("../../../modules/finanzas-personales/security/baseOperativaPersonal.service").exigirBaseOperativa(objetivo),e=>e.code==="BASE_RESTAURADA_EN_CUARENTENA");
   console.log("FP_ARRANQUE_CUARENTENA_V1: catálogo de restauración bloquea habilitación sin leer ni mutar sus documentos");
@@ -58,6 +65,7 @@ async function probarRespaldoFinancieroAutorizado({db,uri,password}){
   assert.equal((await dbParcial.collection("__gruk_restore_guard").findOne({_id:"ensayo"})).estado,"INCOMPLETO");
   await assert.rejects(require("../../../modules/finanzas-personales/security/baseOperativaPersonal.service").exigirBaseOperativa(dbParcial),e=>e.code==="BASE_RESTAURADA_EN_CUARENTENA");
   const cantidadParcial=await dbParcial.collection(COLECCIONES[0]).countDocuments({});
+  await assert.rejects(verificarEnsayoRestaurado(destinoParcial),e=>e.code==="RESPALDO_PERSONAL_RECHAZADO");
   await assert.rejects(restaurarEnEnsayo(destinoParcial),/completamente vacía/);
   assert.equal(await dbParcial.collection(COLECCIONES[0]).countDocuments({}),cantidadParcial);
   // Sin borrar origen, destino ni paquete: el contenedor y tmp son efímeros de CI.
