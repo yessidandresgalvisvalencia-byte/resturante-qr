@@ -1,5 +1,17 @@
 <section>
   <h1>Auditoría GRUK</h1>
   <p>Historial de aprobaciones y rechazos emitidos sobre órdenes del Cerebro.</p>
+  <div class="card">
+    <h2>Auditoría financiera</h2>
+    <p>Verificación de solo lectura. Un control no evaluable no equivale a un control satisfactorio.</p>
+    <form id="auditoriaFinancieraForm">
+      <label>Cuenta de tesorería <input name="cuentaId" required pattern="[a-fA-F0-9]{24}" maxlength="24"></label>
+      <label>Desde (fecha UTC) <input name="desde" type="date" required></label>
+      <label>Hasta (fecha UTC, inclusive) <input name="hasta" type="date" required></label>
+      <button type="submit">Ejecutar auditoría</button>
+    </form>
+    <div id="auditoriaFinancieraResultado" aria-live="polite"></div>
+  </div>
+  <h2>Historial de decisiones del Cerebro</h2>
   <div id="auditoriaGRUK"></div>
 </section>
