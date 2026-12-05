@@ -68,23 +68,19 @@ function iniciarCerebroJob({ io } = {}) {
             try{
               let r;
               try{r=await auditarCadenaEmpresa({empresaId});}catch{r={estado:"NO_EVALUABLE",codigo:"CADENA_VERIFICACION_FALLIDA"};}
-              const {persistirIncidenteCadena}=require("../../core/finanzas/auditoriaCadena.service");
-              const fecha=new Date().toISOString();
+              const {persistirIncidenteCadena,confirmarAlertaIncidente}=require("../../core/finanzas/auditoriaCadena.service");
+              const {entregarAlertasAuditoria}=require("../../core/finanzas/auditoriaSocket.service");
               await coordinar({empresaId,ejecutar:async({protegido})=>{
-                await protegido(session=>persistirIncidenteCadena({empresaId,resultado:r,fecha},{session,Empresa}));
-              }});
-              if(r.estado!=="SATISFACTORIO"){
-                console.warn("[GRUK AUDITORIA] integridad",{empresaId,estado:r.estado,codigo:r.codigo});
-                const {clasificarIncidenteCadena}=require("../../core/finanzas/auditoriaCadena.service");
-                const {entregarAlertasAuditoria}=require("../../core/finanzas/auditoriaSocket.service");
-                const diagnostico=clasificarIncidenteCadena(r);
-                // Company-wide integrity incident: only authenticated owners, never branch admins.
-                const sockets=io?.of("/")?.sockets;
+                const incidente=await protegido(session=>persistirIncidenteCadena({empresaId,resultado:r,fecha:new Date().toISOString()},{session,Empresa}));
+                if(!incidente?.alertaPendiente)return;
+                const clave=incidente.alertaPendiente.clave;
                 const sedes=new Set();
+                const sockets=io?.of("/")?.sockets;
                 if(sockets)for(const s of sockets.values())if(s.connected&&s.auth?.empresaId===empresaId&&s.auth.rol==="DUEÑO"&&typeof s.auth.sedeId==="string")sedes.add(s.auth.sedeId);
-                const alertas=[...sedes].map(sedeId=>({empresaId,sedeId,soloDueno:true,clave:require("node:crypto").createHash("sha256").update(JSON.stringify(["CADENA",empresaId,sedeId,r.codigo])).digest("hex"),control:"INTEGRIDAD_CADENA",tipo:"INCIDENTE_INTEGRIDAD",prioridad:diagnostico.nivel,codigo:r.codigo}));
-                await coordinar({empresaId,ejecutar:async({protegido})=>entregarAlertasAuditoria(io,alertas,{autorizarEmision:async()=>{try{return await protegido(async()=>true)===true;}catch{return false;}}})});
-              }
+                const alertas=[...sedes].map(sedeId=>({empresaId,sedeId,soloDueno:true,clave,control:"INTEGRIDAD_CADENA",tipo:"INCIDENTE_INTEGRIDAD",prioridad:incidente.nivel,codigo:incidente.codigo}));
+                const lote=await entregarAlertasAuditoria(io,alertas,{autorizarEmision:async()=>{try{return await protegido(async()=>true)===true;}catch{return false;}}});
+                if(lote.clavesConfirmadas.includes(clave))await protegido(session=>confirmarAlertaIncidente({empresaId,clave},{session,Empresa}));
+              }});
             }catch{console.error("[GRUK AUDITORIA] integridad no disponible",{empresaId});}
             cursorCadena=empresa._id;
           }
