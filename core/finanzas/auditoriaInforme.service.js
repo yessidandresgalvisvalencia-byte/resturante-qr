@@ -10,7 +10,7 @@ function generarInformeEjecutivo(informe){
   ids.add(c.control);resumen[c.estado]++;
   if(c.estado==="SATISFACTORIO")continue;
   const riesgo=clasificarControl(c);
-  acciones.push({titulo:titulos[Number(c.control.slice(-3))-1],estado:c.estado,prioridad:riesgo.prioridad,recomendacion:riesgo.accion,referencia:{control:c.control,version:c.version,codigo:c.codigo,periodo:informe.scope.periodo,capturadoAt:informe.capturadoAt},naturaleza:riesgo.prioridad==="INVESTIGAR_ANOMALIA"?"SENAL_NO_CONCLUYENTE":c.estado==="HALLAZGO"?"HALLAZGO_EN_ALCANCE":c.estado==="ERROR"?"LIMITACION_TECNICA":"EVIDENCIA_PENDIENTE"});
+  acciones.push({titulo:titulos[Number(c.control.slice(-3))-1],estado:c.estado,prioridad:riesgo.prioridad,recomendacion:riesgo.accion,materialidad:"NO_DETERMINADA",prioridadCualitativa:c.control==="AF-C001"&&c.estado==="HALLAZGO"?"ALTA":"NO_DETERMINADA",referencia:{control:c.control,version:c.version,codigo:c.codigo,periodo:informe.scope.periodo,capturadoAt:informe.capturadoAt},naturaleza:riesgo.prioridad==="INVESTIGAR_ANOMALIA"?"SENAL_NO_CONCLUYENTE":c.estado==="HALLAZGO"?"HALLAZGO_EN_ALCANCE":c.estado==="ERROR"?"LIMITACION_TECNICA":"EVIDENCIA_PENDIENTE"});
  }
  const orden={ALTA:0,REVISION_PRIORITARIA:1,REVISION_TECNICA:2,INVESTIGAR_ANOMALIA:3,OBTENER_EVIDENCIA:4};
  acciones.sort((a,b)=>(orden[a.prioridad]??5)-(orden[b.prioridad]??5)||a.referencia.control.localeCompare(b.referencia.control));
