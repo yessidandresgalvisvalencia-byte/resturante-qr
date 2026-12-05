@@ -4,7 +4,7 @@ const {ejecutarAuditoriaFinanciera}=require("../../core/finanzas/auditoriaOrques
 const scope={empresaId:"e",sedeId:"s",periodo:"p",moneda:"COP"};
 const row=(id)=>({...scope,id,origen:"Venta",estadoPago:"PAGADO_DECLARADO",referenciaOrigen:{tipo:"restaurante",id:"pedido"}});
 const run=registros=>ejecutarAuditoriaFinanciera({},async()=>({completo:true,scope,fuentes:{registros}}));
-test("orchestrator missing evidence never passes",async()=>{const r=await ejecutarAuditoriaFinanciera({},async()=>({completo:false,codigo:"LIMITE_EXCEDIDO"}));assert.equal(r.estado,"INCOMPLETA");assert.equal(r.resumen.NO_EVALUABLE,5);});
-test("orchestrator detects repeated sale origin",async()=>{const r=await run([row("1"),row("2")]);assert.equal(r.estado,"HALLAZGOS");assert.equal(r.resumen.HALLAZGO,1);assert.equal(r.resumen.NO_EVALUABLE,4);});
-test("orchestrator does not certify settlement or balance from paid sale",async()=>{const r=await run([row("1")]);assert.equal(r.estado,"INCOMPLETA");assert.equal(r.resumen.SATISFACTORIO,1);assert.equal(r.resumen.NO_EVALUABLE,4);});
-test("orchestrator missing origin prevents duplicate assurance",async()=>{const r=await run([{...row("1"),referenciaOrigen:null}]);assert.equal(r.resumen.NO_EVALUABLE,5);});
+test("orchestrator missing evidence never passes",async()=>{const r=await ejecutarAuditoriaFinanciera({},async()=>({completo:false,codigo:"LIMITE_EXCEDIDO"}));assert.equal(r.estado,"INCOMPLETA");assert.equal(r.resumen.NO_EVALUABLE,6);});
+test("orchestrator detects repeated sale origin",async()=>{const r=await run([row("1"),row("2")]);assert.equal(r.estado,"HALLAZGOS");assert.equal(r.resumen.HALLAZGO,1);assert.equal(r.resumen.NO_EVALUABLE,5);});
+test("orchestrator does not certify settlement or balance from paid sale",async()=>{const r=await run([row("1")]);assert.equal(r.estado,"INCOMPLETA");assert.equal(r.resumen.SATISFACTORIO,1);assert.equal(r.resumen.NO_EVALUABLE,5);});
+test("orchestrator missing origin prevents duplicate assurance",async()=>{const r=await run([{...row("1"),referenciaOrigen:null}]);assert.equal(r.resumen.NO_EVALUABLE,6);});
