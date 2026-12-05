@@ -1,0 +1,17 @@
+"use strict";
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const {adaptarMovimientosCaja}=require("../../core/finanzas/auditoriaCaja.adapter");
+const scope={empresaId:"e",sedeId:"s",cuentaId:"c",periodo:"2026-12",moneda:"COP"};
+const row=(extra={})=>({_id:"m",empresaId:"e",sedeId:"s",cuentaTesoreriaId:"c",periodo:"2026-12",moneda:"COP",deletedAt:null,estadoAsignacionCuenta:"ASIGNADA",direccion:"ENTRADA",tipoAsiento:"CONFIRMACION",monto:"1.01",...extra});
+const run=(registros,completo=true)=>adaptarMovimientosCaja({scope,registros,completo});
+test("cash adapter preserves confirmation direction",()=>assert.equal(run([row()]).registros[0].tipo,"ENTRADA"));
+test("cash adapter reverses original entry direction",()=>assert.equal(run([row({tipoAsiento:"REVERSION",movimientoOriginalId:"original"})]).registros[0].tipo,"SALIDA"));
+test("cash adapter reverses original exit direction",()=>assert.equal(run([row({direccion:"SALIDA",tipoAsiento:"REVERSION",movimientoOriginalId:"original"})]).registros[0].tipo,"ENTRADA"));
+test("cash adapter rejects reversal without original reference",()=>assert.equal(run([row({tipoAsiento:"REVERSION"})]).codigo,"REVERSION_SIN_ORIGEN"));
+test("cash adapter rejects cross-tenant data",()=>assert.equal(run([row({empresaId:"other"})]).codigo,"SCOPE_INCONSISTENTE"));
+test("cash adapter rejects wrong account",()=>assert.equal(run([row({cuentaTesoreriaId:"other"})]).codigo,"SCOPE_INCONSISTENTE"));
+test("cash adapter rejects incomplete data",()=>assert.equal(run([],false).codigo,"COBERTURA_INSUFICIENTE"));
+test("cash adapter rejects duplicate identity",()=>assert.equal(run([row(),row()]).codigo,"IDENTIDAD_AMBIGUA"));
+test("cash adapter rejects fractional cent",()=>assert.equal(run([row({monto:"1.001"})]).codigo,"IMPORTE_INVALIDO"));
+test("cash adapter rejects unassigned movement",()=>assert.equal(run([row({estadoAsignacionCuenta:"SIN_ASIGNAR"})]).codigo,"MOVIMIENTO_NO_EVALUABLE"));

@@ -1,0 +1,16 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {auditarInventario,auditarValoracion}=require("../../core/finanzas/auditoriaInventario.service");
+const scope={empresaId:"e",sedeId:"s",corte:"2026-12-04T12:00:00Z"};
+const row=(extra={})=>({...scope,id:"i",anulado:false,cantidad:2.5,costo:10.02,estado:"vigente",...extra});
+const args=registros=>({scope,snapshot:{...scope,completo:true,registros}});
+test("inventory rejects foreign tenant",()=>assert.equal(auditarInventario(args([row({empresaId:"x"})])).estado,"ERROR"));
+test("inventory rejects duplicate identity",()=>assert.equal(auditarInventario(args([row(),row()])).estado,"ERROR"));
+test("negative stock is a finding",()=>assert.equal(auditarInventario(args([row({cantidad:-1})])).estado,"HALLAZGO"));
+test("expired stock is a finding",()=>assert.equal(auditarInventario(args([row({fechaVencimiento:"2026-12-03"})])).estado,"HALLAZGO"));
+test("exhausted stock contradiction is a finding",()=>assert.equal(auditarInventario(args([row({estado:"agotado"})])).estado,"HALLAZGO"));
+test("registered stock cannot certify physical count",()=>assert.equal(auditarInventario(args([row()])).estado,"NO_EVALUABLE"));
+test("valuation computes exact hypothetical cents",()=>{const r=auditarValoracion(args([row()]));assert.equal(r.estado,"NO_EVALUABLE");assert.equal(r.evidencia.valorHipoteticoCentavos,"2505");});
+test("valuation flags missing cost",()=>assert.equal(auditarValoracion(args([row({costo:0})])).evidencia.pendientes.length,1));
+test("valuation refuses fractional cents",()=>assert.equal(auditarValoracion(args([row({cantidad:0.5,costo:0.01})])).evidencia.pendientes.length,1));
+test("valuation refuses foreign branch",()=>assert.equal(auditarValoracion(args([row({sedeId:"x"})])).codigo,"INVENTARIO_NO_VALIDADO"));

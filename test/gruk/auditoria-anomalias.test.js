@@ -1,0 +1,12 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {auditarAnomalias}=require("../../core/finanzas/auditoriaAnomalias.service");
+const scope={empresaId:"e",sedeId:"s",cuentaId:"c",periodo:"p",moneda:"COP"};
+const rows=Array.from({length:21},(_,i)=>({...scope,id:String(i),origen:"Gasto",estadoPago:"PAGADO_DECLARADO",montoCentavos:String(i===20?100000:100+i)}));
+const run=registros=>auditarAnomalias({scope,fuentes:{...scope,completo:true,registros}});
+test("extreme amount is a signal not fraud",()=>{const r=run(rows);assert.equal(r.evidencia.senales.length,1);assert.equal(r.evidencia.fraude,"NO_DETERMINADO");assert.equal(r.estado,"NO_EVALUABLE");});
+test("small sample not evaluated",()=>assert.equal(run(rows.slice(0,10)).evidencia.cobertura[0].estado,"MUESTRA_INSUFICIENTE"));
+test("constant sample not evaluated",()=>assert.equal(run(rows.map(v=>({...v,montoCentavos:"100"}))).evidencia.cobertura[0].estado,"DISPERSION_INSUFICIENTE"));
+test("foreign scope rejected",()=>assert.equal(run([{...rows[0],sedeId:"other"}]).estado,"ERROR"));
+test("duplicate identity rejected",()=>assert.equal(run([rows[0],rows[0]]).estado,"ERROR"));
+test("void excluded",()=>assert.equal(run(rows.map(v=>({...v,estadoPago:"ANULADO"}))).evidencia.senales.length,0));

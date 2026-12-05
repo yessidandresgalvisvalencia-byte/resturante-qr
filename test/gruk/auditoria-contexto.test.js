@@ -1,0 +1,12 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {interpretarContextoAuditoria}=require("../../intelligence/brain/auditoriaContexto.service");
+const auth={empresaId:"e",sedeId:"s",rol:"ADMIN_SEDE"};
+const informe={scope:{empresaId:"e",sedeId:"s",periodo:"p"},capturadoAt:"2026-12-04T00:00:00Z",controles:["AF-C016","AF-C019"].map(control=>({control,version:"1",codigo:"PENDIENTE",estado:"NO_EVALUABLE"}))};
+const run=(intencion,a=auth)=>interpretarContextoAuditoria({auth:a,informe,intencion});
+test("intent restricts references",()=>assert.deepEqual(run("FISCAL").referencias.map(r=>r.control),["AF-C019"]));
+test("unknown intent denied",()=>assert.equal(run("PAGAR").estado,"INTENCION_NO_ADMITIDA"));
+test("prototype intent denied",()=>assert.equal(run("constructor").estado,"INTENCION_NO_ADMITIDA"));
+test("foreign tenant denied",()=>assert.equal(run("RIESGOS",{...auth,empresaId:"x"}).estado,"EVIDENCIA_NO_DISPONIBLE"));
+test("no unsupported causal attribution",()=>assert.equal(run("RENTABILIDAD").conclusiones[0].causa,"NO_DETERMINADA"));
+test("no evidence is not a clean opinion",()=>assert.equal(run("CIERRE").estado,"SIN_CONCLUSION_ESPECIFICA"));

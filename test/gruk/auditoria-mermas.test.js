@@ -1,0 +1,12 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {auditarMermas}=require("../../core/finanzas/auditoriaMermas.service");
+const scope={empresaId:"e",sedeId:"s",periodo:"p",moneda:"COP"};
+const row=(extra={})=>({...scope,id:"1",tipo:"salida",motivo:"desperdicio",cantidad:2.5,stockAnterior:5,stockNuevo:2.5,costoUnitario:10.02,...extra});
+const run=registros=>auditarMermas({scope,snapshot:{...scope,completo:true,registros}});
+test("exact declared waste valuation",()=>assert.equal(run([row()]).evidencia.valorRegistradoCentavos,"2505"));
+test("inconsistent stock detected",()=>assert.equal(run([row({stockNuevo:3})]).estado,"HALLAZGO"));
+test("zero cost requires evidence",()=>assert.equal(run([row({costoUnitario:0})]).evidencia.pendientes[0].codigo,"COSTO_NO_ACREDITADO"));
+test("foreign branch rejected",()=>assert.equal(run([row({sedeId:"other"})]).estado,"ERROR"));
+test("duplicate movement rejected",()=>assert.equal(run([row(),row()]).estado,"ERROR"));
+test("fractional cent not rounded silently",()=>assert.equal(run([row({costoUnitario:10.01})]).evidencia.pendientes.length,1));

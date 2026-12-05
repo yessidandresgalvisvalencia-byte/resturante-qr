@@ -1,0 +1,14 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {auditarFiscal}=require("../../core/finanzas/auditoriaFiscal.service");
+const scope={empresaId:"e",sedeId:"s",periodo:"p",moneda:"COP"};
+const row=(extra={})=>({...scope,id:"1",ventaId:"v",tipoDocumento:"FACTURA_VENTA",estado:"VALIDADA",numero:"F1",cufe:"abc",proveedor:"FACTUS",...extra});
+const run=registros=>auditarFiscal({scope,snapshot:{...scope,completo:true,registros}});
+test("valid recorded document does not certify tax compliance",()=>assert.equal(run([row()]).estado,"NO_EVALUABLE"));
+test("missing CUFE detected",()=>assert.equal(run([row({cufe:null})]).evidencia.hallazgos[0].codigo,"FACTURA_VALIDADA_SIN_CUFE"));
+test("missing number detected",()=>assert.equal(run([row({numero:null})]).estado,"HALLAZGO"));
+test("duplicate CUFE detected",()=>assert.ok(run([row(),row({id:"2",ventaId:"v2"})]).evidencia.hallazgos.some(x=>x.codigo==="CUFE_REPETIDO_EN_ALCANCE")));
+test("duplicate origin detected",()=>assert.ok(run([row(),row({id:"2",cufe:"def"})]).evidencia.hallazgos.some(x=>x.codigo==="DOCUMENTO_ORIGEN_DUPLICADO")));
+test("rejected document requires review",()=>assert.equal(run([row({estado:"RECHAZADA"})]).evidencia.pendientes[0].codigo,"ESTADO_FISCAL_RECHAZADA"));
+test("foreign branch rejected",()=>assert.equal(run([row({sedeId:"x"})]).estado,"ERROR"));
+test("unconfigured provider not accredited",()=>assert.equal(run([row({proveedor:"NO_CONFIGURADO"})]).evidencia.pendientes[0].codigo,"PROVEEDOR_NO_ACREDITADO"));

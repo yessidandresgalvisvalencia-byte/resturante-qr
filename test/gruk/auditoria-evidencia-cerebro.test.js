@@ -1,0 +1,13 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {prepararEvidenciaAuditoria}=require("../../intelligence/brain/auditoriaEvidencia.service");
+const auth={empresaId:"e",sedeId:"s",rol:"ADMIN_SEDE"};
+const informe={scope:{empresaId:"e",sedeId:"s",periodo:"p"},capturadoAt:"2026-12-04T00:00:00Z",controles:[{control:"AF-C018",version:"1.0.0",codigo:"SENAL",estado:"NO_EVALUABLE",evidencia:{senales:[{id:"v"}]}}]};
+const run=(a=auth,i=informe)=>prepararEvidenciaAuditoria({auth:a,informe:i});
+test("authorized evidence retains reference and uncertainty",()=>{const r=run();assert.equal(r.referencias[0].control,"AF-C018");assert.equal(r.fraude,"NO_DETERMINADO");assert.equal(r.permiteEscritura,false);});
+test("foreign tenant denied",()=>assert.equal(run({...auth,empresaId:"x"}).estado,"EVIDENCIA_NO_DISPONIBLE"));
+test("foreign branch denied",()=>assert.equal(run({...auth,sedeId:"x"}).estado,"EVIDENCIA_NO_DISPONIBLE"));
+test("employee denied",()=>assert.equal(run({...auth,rol:"EMPLEADO"}).estado,"EVIDENCIA_NO_DISPONIBLE"));
+test("missing branch denied",()=>assert.equal(run({...auth,sedeId:null}).estado,"EVIDENCIA_NO_DISPONIBLE"));
+test("duplicate evidence rejected",()=>assert.equal(run(auth,{...informe,controles:[...informe.controles,...informe.controles]}).estado,"EVIDENCIA_NO_DISPONIBLE"));
+test("raw source identifiers not exported",()=>assert.equal(JSON.stringify(run()).includes('"id":"v"'),false));

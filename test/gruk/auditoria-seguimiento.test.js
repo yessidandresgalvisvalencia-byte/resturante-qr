@@ -1,0 +1,13 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {evaluarSeguimiento}=require("../../core/finanzas/auditoriaSeguimiento.service");
+const anterior={empresaId:"e",sedeId:"s",cuentaId:"c",periodo:"p",moneda:"COP",control:"AF-C006",version:"1.0.0",identidadHallazgo:"h",estado:"HALLAZGO",capturadoAt:"2026-12-01T00:00:00Z"};
+const actual={...anterior,estado:"SATISFACTORIO",capturadoAt:"2026-12-02T00:00:00Z",coberturaCompleta:true,verificacionEspecifica:true,referenciaEvidencia:"ref"};
+test("resolucion requiere evidencia posterior especifica",()=>assert.equal(evaluarSeguimiento(anterior,actual).estado,"RESOLUCION_VERIFICADA_EN_ALCANCE"));
+test("hallazgo reiterado persiste",()=>assert.equal(evaluarSeguimiento(anterior,{...actual,estado:"HALLAZGO"}).estado,"PERSISTE"));
+test("ausencia no resuelve",()=>assert.equal(evaluarSeguimiento(anterior,null).estado,"PENDIENTE_VERIFICACION"));
+test("periodo diferente no resuelve",()=>assert.equal(evaluarSeguimiento(anterior,{...actual,periodo:"otro"}).codigo,"EVIDENCIA_NO_COMPARABLE"));
+test("otra empresa no resuelve",()=>assert.equal(evaluarSeguimiento(anterior,{...actual,empresaId:"otra"}).codigo,"EVIDENCIA_NO_COMPARABLE"));
+test("evidencia anterior no resuelve",()=>assert.equal(evaluarSeguimiento(anterior,{...actual,capturadoAt:anterior.capturadoAt}).codigo,"EVIDENCIA_NO_POSTERIOR"));
+test("cobertura incompleta no resuelve",()=>assert.equal(evaluarSeguimiento(anterior,{...actual,coberturaCompleta:false}).codigo,"RESOLUCION_NO_ACREDITADA"));
+test("sin referencia o verificacion especifica no resuelve",()=>{for(const cambio of [{referenciaEvidencia:""},{verificacionEspecifica:false}])assert.equal(evaluarSeguimiento(anterior,{...actual,...cambio}).estado,"PENDIENTE_VERIFICACION");});

@@ -1,0 +1,12 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {auditarCierre}=require("../../core/finanzas/auditoriaCierre.service");
+const scope={periodo:"2026-11-01T00:00:00Z/2026-12-01T00:00:00Z"};
+const c={control:"AF-C001",estado:"SATISFACTORIO",codigo:"OK"};
+const run=controles=>auditarCierre({scope,controles,capturadoAt:"2026-12-04T00:00:00Z"});
+test("findings block readiness",()=>assert.equal(run([{...c,estado:"HALLAZGO"}]).evidencia.estadoPreparacion,"REQUIERE_CORRECCION"));
+test("missing controls listed",()=>assert.equal(run([c]).evidencia.faltantes.length,18));
+test("duplicate control rejected",()=>assert.equal(run([c,c]).estado,"ERROR"));
+test("no accounting closure executed",()=>assert.equal(run([c]).evidencia.cierreEjecutado,false));
+test("all satisfactory controls still do not certify closure",()=>assert.equal(run(Array.from({length:19},(_,i)=>({...c,control:"AF-C"+String(i+1).padStart(3,"0")}))).estado,"NO_EVALUABLE"));
+test("missing evidence not evaluable",()=>assert.equal(auditarCierre().estado,"NO_EVALUABLE"));

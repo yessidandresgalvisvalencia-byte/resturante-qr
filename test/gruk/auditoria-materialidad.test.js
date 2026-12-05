@@ -1,0 +1,14 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {evaluarMaterialidadHallazgo}=require("../../core/finanzas/auditoriaMaterialidad.service");
+const scope={empresaId:"e",sedeId:"s",periodo:"p",moneda:"COP"};
+const politica={...scope,autorizada:true,referencia:"policy-1",baseTipo:"INGRESOS",baseCentavos:"1000000",umbralPuntosBasicos:100};
+const hallazgo={...scope,estado:"HALLAZGO",control:"AF-C001",referenciaEvidencia:"ev-1",baseTipo:"INGRESOS",diferenciaCentavos:"10000"};
+const run=(h=hallazgo,p=politica)=>evaluarMaterialidadHallazgo({scope,hallazgo:h,politica:p});
+test("exact threshold inclusive",()=>assert.equal(run().estado,"SUPERA_O_IGUALA_UMBRAL"));
+test("below threshold retains integrity priority",()=>{const r=run({...hallazgo,diferenciaCentavos:"9999"});assert.equal(r.estado,"BAJO_UMBRAL_CUANTITATIVO");assert.equal(r.prioridadCualitativa,"ALTA");assert.equal(r.permiteCerrarHallazgo,false);});
+test("negative discrepancy uses magnitude",()=>assert.equal(run({...hallazgo,diferenciaCentavos:"-10000"}).estado,"SUPERA_O_IGUALA_UMBRAL"));
+test("foreign policy rejected",()=>assert.equal(run(hallazgo,{...politica,empresaId:"x"}).estado,"NO_DETERMINADA"));
+test("unauthorized policy rejected",()=>assert.equal(run(hallazgo,{...politica,autorizada:false}).estado,"NO_DETERMINADA"));
+test("missing evidence rejected",()=>assert.equal(run({...hallazgo,referenciaEvidencia:""}).estado,"NO_DETERMINADA"));
+test("incompatible base rejected",()=>assert.equal(run({...hallazgo,baseTipo:"ACTIVOS"}).estado,"NO_DETERMINADA"));

@@ -9,6 +9,7 @@ const {
 const {
   ultimaDecision,
   auditoriaCerebro,
+  auditoriaFinanciera,
   planesPagoDecision,
   confirmarItemPlan,
   aprobarOrden,
@@ -32,6 +33,12 @@ router.get(
   "/auditoria",
   ...seguridad,
   auditoriaCerebro
+);
+
+router.get(
+  "/auditoria/financiera",
+  ...seguridad,
+  auditoriaFinanciera
 );
 
 router.get(
