@@ -14,6 +14,7 @@ const {auditarFiscal}=require('./auditoriaFiscal.service');
 const {auditarCierre}=require('./auditoriaCierre.service');
 const {generarInformeEjecutivo}=require("./auditoriaInforme.service");
 const {generarDiagnostico}=require("./auditoriaDiagnostico.service");
+const {evaluarMaterialidadHallazgo}=require("./auditoriaMaterialidad.service");
 const {clasificarControl}=require("./auditoriaRiesgo.service");
 const {leerEvidenciaFinanciera}=require("./auditoriaLectura.service");
 const pendiente=(control,codigo)=>({control,version:"1.0.0",estado:"NO_EVALUABLE",codigo,evidencia:{}});
@@ -51,7 +52,7 @@ async function ejecutarAuditoriaFinanciera(args,leer=leerEvidenciaFinanciera){
  controles.push(auditarCierre({scope:lectura.scope,controles,capturadoAt:lectura.capturadoAt}));
  const resumen={SATISFACTORIO:0,HALLAZGO:0,NO_EVALUABLE:0,ERROR:0};
  for(const c of controles)resumen[c.estado]++;
- const informe={version:"1.0.0",scope:lectura.scope||null,capturadoAt:lectura.capturadoAt||null,cobertura:lectura.cobertura||lectura.codigo||"INSUFICIENTE",estado:resumen.ERROR?"ERROR":resumen.HALLAZGO?"HALLAZGOS":resumen.NO_EVALUABLE?"INCOMPLETA":"CONTROLES_SATISFACTORIOS",resumen,controles:controles.map(c=>({...c,clasificacion:clasificarControl(c)}))};
+ const informe={version:"1.0.0",scope:lectura.scope||null,capturadoAt:lectura.capturadoAt||null,cobertura:lectura.cobertura||lectura.codigo||"INSUFICIENTE",estado:resumen.ERROR?"ERROR":resumen.HALLAZGO?"HALLAZGOS":resumen.NO_EVALUABLE?"INCOMPLETA":"CONTROLES_SATISFACTORIOS",resumen,controles:controles.map(c=>({...c,clasificacion:clasificarControl(c),materialidad:evaluarMaterialidadHallazgo({scope:lectura.scope,hallazgo:c})}))};
  return {...informe,diagnostico:generarDiagnostico(informe),informeEjecutivo:generarInformeEjecutivo(informe)};
 }
 module.exports={ejecutarAuditoriaFinanciera};
