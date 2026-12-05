@@ -2,13 +2,26 @@
 const jwt=require("jsonwebtoken");
 const {claimsValidas}=require("../auth/jwtClaims.guard");
 const {validarVersionSesion}=require("../auth/sessionVersion.service");
+// Process-local round robin by tenant, then by connection.
+function crearRotacionDestinatarios(){
+ let turno=0;
+ return sockets=>{
+  const grupos=new Map();
+  for(const s of sockets){const a=s.auth;if(!a||!["DUEÑO","ADMIN_SEDE"].includes(a.rol)||!a.identityType||!s.connected)continue;const k=String(a.empresaId);if(!grupos.has(k))grupos.set(k,[]);grupos.get(k).push(s);}
+  const rotar=xs=>{if(!xs.length)return xs;const n=turno%xs.length;return xs.slice(n).concat(xs.slice(0,n));};
+  const colas=rotar([...grupos.keys()].sort()).map(k=>rotar(grupos.get(k)));
+  const salida=[];for(let i=0;colas.some(q=>i<q.length);i++)for(const q of colas)if(i<q.length)salida.push(q[i]);
+  turno=(turno+1)%Number.MAX_SAFE_INTEGER;return salida;
+ };
+}
+const rotarDestinatarios=crearRotacionDestinatarios();
 async function entregarAlertasAuditoria(io,alertas,{verify=jwt.verify,validate=validarVersionSesion,maxIntentos=100}={}){
  if(!Number.isInteger(maxIntentos)||maxIntentos<1||maxIntentos>500)throw Error("LIMITE_INVALIDO");
  let entregas=0,intentos=0;
  const clavesEmitidas=new Set(),clavesConfirmadas=new Set();
  if(!io||!Array.isArray(alertas)||!process.env.JWT_SECRET)return {entregas,clavesEmitidas:[...clavesEmitidas],clavesConfirmadas:[...clavesConfirmadas]};
  // Local sockets only: no broad room broadcast or cross-instance delivery claim.
- for(const socket of io.of("/").sockets.values()){
+ for(const socket of rotarDestinatarios(io.of("/").sockets.values())){
   if(intentos>=maxIntentos)break;
   try{
    const a=socket.auth;
@@ -36,4 +49,4 @@ async function entregarAlertasAuditoria(io,alertas,{verify=jwt.verify,validate=v
  }
  return {entregas,clavesEmitidas:[...clavesEmitidas],clavesConfirmadas:[...clavesConfirmadas]};
 }
-module.exports={entregarAlertasAuditoria};
+module.exports={entregarAlertasAuditoria,crearRotacionDestinatarios};
