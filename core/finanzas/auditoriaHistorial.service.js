@@ -1,5 +1,14 @@
 "use strict";
 const {createHash}=require("node:crypto");
+// Unkeyed checksum detects inconsistent metadata, not malicious rewriting of both data and hash.
+function huellaHallazgo(e){
+ const m=e.metadata;
+ return createHash("sha256").update(JSON.stringify(["GRUK_HALLAZGO_V1",String(e.empresaId),String(e.sedeId),m.eventoId,m.identidad,m.cuentaId,m.periodo,m.moneda,m.control,m.version,m.codigo,m.capturadoAt])).digest("hex");
+}
+function verificarHuellaHallazgo(e){
+ if(!e?.metadata?.huellaV1)return "SIN_HUELLA_HISTORICA";
+ return e.metadata.huellaV1===huellaHallazgo(e)&&String(e._id)===e.metadata.eventoId.slice(0,24)?"HUELLA_COINCIDE":"HUELLA_INCONSISTENTE";
+}
 function prepararEventoHallazgo({scope,control,identidadHallazgo,capturadoAt}={}){
  const keys=["empresaId","sedeId","cuentaId"];
  if(!scope||keys.some(k=>typeof scope[k]!=="string"||! /^[a-f0-9]{24}$/i.test(scope[k]))||scope.moneda!=="COP"||typeof scope.periodo!=="string"||!scope.periodo||scope.periodo.length>100)throw Error("SCOPE_INVALIDO");
@@ -8,7 +17,9 @@ function prepararEventoHallazgo({scope,control,identidadHallazgo,capturadoAt}={}
  if(typeof capturadoAt!=="string"||!Number.isFinite(+fecha))throw Error("FECHA_INVALIDA");
  const identidad=createHash("sha256").update(JSON.stringify([...keys.map(k=>scope[k]),scope.moneda,scope.periodo,control.control,control.version,identidadHallazgo])).digest("hex");
  const eventoId=createHash("sha256").update(JSON.stringify([identidad,fecha.toISOString(),control.codigo])).digest("hex");
- return {empresaId:scope.empresaId,sedeId:scope.sedeId,tipoRegistro:"AUDITORIA_FINANCIERA",accion:"HALLAZGO_DETECTADO",metadata:{eventoId,identidad,cuentaId:scope.cuentaId,periodo:scope.periodo,moneda:scope.moneda,control:control.control,version:control.version,codigo:control.codigo,capturadoAt:fecha.toISOString()}};
+ const evento={empresaId:scope.empresaId,sedeId:scope.sedeId,tipoRegistro:"AUDITORIA_FINANCIERA",accion:"HALLAZGO_DETECTADO",metadata:{eventoId,identidad,cuentaId:scope.cuentaId,periodo:scope.periodo,moneda:scope.moneda,control:control.control,version:control.version,codigo:control.codigo,capturadoAt:fecha.toISOString()}};
+ evento.metadata.huellaV1=huellaHallazgo(evento);
+ return evento;
 }
 // Deterministic Mongo _id uses the existing unique primary index; no new collection or index.
 async function registrarHallazgo(datos,{Auditoria=require("../../intelligence/models/CerebroAuditoria"),session=null}={}){
@@ -40,4 +51,4 @@ async function recuperarObservaciones({empresaId,sedeId,cuentaId,despuesId,limit
  const registros=filas.slice(0,limite);
  return {registros,continuacion:filas.length>limite?String(registros[registros.length-1]._id):null,alcance:"OBSERVACIONES_HISTORICAS_NO_ESTADO_DE_RESOLUCION"};
 }
-module.exports={prepararEventoHallazgo,registrarHallazgo,recuperarObservaciones};
+module.exports={prepararEventoHallazgo,registrarHallazgo,recuperarObservaciones,verificarHuellaHallazgo};
