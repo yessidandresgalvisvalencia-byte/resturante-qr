@@ -63,4 +63,18 @@ async function auditarCadenaEmpresa({empresaId,limite=5000}={}, {Empresa=require
  },{readPreference:"primary",readConcern:{level:"snapshot"}});}
  finally{await session.endSession();}
 }
-module.exports={hashEslabon,verificarCadenaHallazgos,ZERO_HASH,anexarHallazgoCadena,auditarCadenaEmpresa};
+// Native deterministic incident classification; never infer fraud or repair accounting data.
+function clasificarIncidenteCadena(resultado){
+ const estado=resultado?.estado,codigo=resultado?.codigo;
+ if(estado==="SATISFACTORIO"&&resultado.valida===true)return Object.freeze({nivel:"INFORMATIVO",usarEvidencia:true,accion:"CONTINUAR_MONITOREO"});
+ const acciones={
+ CADENA_REGISTRO_ELIMINADO:"PRESERVAR_EVIDENCIA_Y_REVISAR_RESPALDOS",
+ CADENA_CABECERA_AUSENTE:"PRESERVAR_EVIDENCIA_Y_REVISAR_CABECERA",
+ CADENA_CABECERA_INCONSISTENTE:"CONTRASTAR_CABECERA_CON_RESPALDO_CONFIABLE",
+ CADENA_EVIDENCIA_NO_AUTENTICADA:"REVISAR_FIRMAS_Y_DISPONIBILIDAD_DE_CLAVES",
+ CADENA_SUPERA_LIMITE:"VERIFICAR_MEDIANTE_SEGMENTOS",
+ CADENA_NO_INICIADA:"VERIFICAR_CONFIGURACION_DE_CADENA"
+ };
+ return Object.freeze({nivel:estado==="HALLAZGO"?"CRITICO":"ALTO",usarEvidencia:false,accion:Object.hasOwn(acciones,codigo)?acciones[codigo]:"PRESERVAR_EVIDENCIA_Y_REVISAR_INTEGRIDAD",requiereRevision:true});
+}
+module.exports={hashEslabon,verificarCadenaHallazgos,ZERO_HASH,anexarHallazgoCadena,auditarCadenaEmpresa,clasificarIncidenteCadena};
