@@ -52,7 +52,10 @@ function iniciarCerebroJob({ io } = {}) {
     const persistir = process.env.GRUK_AUDITORIA_FINANCIERA_HISTORIAL === "true";
     const { crearControlEmisiones } = require('../../core/finanzas/auditoriaAlertas.service');
     const emisiones = crearControlEmisiones();
-    const ciclo = crearCicloAuditoria({ CuentaTesoreria, registrar: persistir ? registrarHallazgo : null, diferirSupresion: true });
+    const {crearCoordinacionAuditoria}=require("../../core/finanzas/auditoriaCoordinacion.service");
+    const {crearProveedorMongo}=require("../../core/finanzas/auditoriaCoordinacionMongo.service");
+    const coordinar=crearCoordinacionAuditoria({proveedor:crearProveedorMongo({Empresa})});
+    const ciclo = crearCicloAuditoria({ CuentaTesoreria, registrar: persistir ? registrarHallazgo : null, diferirSupresion: true, coordinar });
     const cursores = new Map();
     const reevaluar = process.env.GRUK_AUDITORIA_FINANCIERA_REEVALUAR === "true";
     cron.schedule("15 * * * *", async () => {
