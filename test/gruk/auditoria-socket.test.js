@@ -43,3 +43,20 @@ test("financial alert queue rejects expiry, revocation and changed identity duri
  }
  }finally{if(anterior===undefined)delete process.env.JWT_SECRET;else process.env.JWT_SECRET=anterior;}
 });
+
+test("actual HS256 JWT rejects expired and forged signatures and limits integrity alerts to owners",async()=>{
+ const jwt=require("jsonwebtoken"),anterior=process.env.JWT_SECRET;process.env.JWT_SECRET="test-only-audit-secret";
+ try{
+ const p={sub:"u1",empresaId:"e1",sedeId:"s1",rol:"DUEÑO",identityType:"ADMIN",tokenVersion:1};
+ const alerta={empresaId:"e1",sedeId:"s1",soloDueno:true,clave:"k",control:"INTEGRIDAD_CADENA",tipo:"INCIDENTE_INTEGRIDAD",prioridad:"CRITICO",codigo:"CADENA_HASH_INVALIDO"};
+ for(const modo of ["valido","vencido","falsificado","admin"]){
+  const claims={...p,...(modo==="admin"?{rol:"ADMIN_SEDE"}:{})};
+  const token=jwt.sign(claims,modo==="falsificado"?"wrong-test-secret":process.env.JWT_SECRET,{algorithm:"HS256",expiresIn:modo==="vencido"?-10:60});
+  const eventos=[],socket={auth:{usuarioId:p.sub,...claims},handshake:{auth:{token}},connected:true,emit:(...args)=>eventos.push(args)};
+  const io={of:()=>({sockets:new Map([["u1",socket]])})};
+  const r=await entregarAlertasAuditoria(io,[alerta],{validate:async()=>true});
+  assert.equal(r.entregas,modo==="valido"?1:0,modo);
+  assert.equal(eventos.length,modo==="valido"?1:0,modo);
+ }
+ }finally{if(anterior===undefined)delete process.env.JWT_SECRET;else process.env.JWT_SECRET=anterior;}
+});
