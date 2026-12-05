@@ -52,6 +52,19 @@ async function leerEvidenciaFinanciera({scope,desde,hasta,limite=2000,incluirMul
      obligaciones={...obligacionesScope,completo:true,alcance:"COMPRAS_Y_GASTOS_REGISTRADOS_NO_INCLUYE_PROYECCIONES",registros:[...compras.map(r=>adaptar(r,"COMPRA")),...pendientes.map(r=>adaptar(r,"GASTO"))]};
     }
    }
+   if(obligaciones){
+    const Recurrente=deps?.ObligacionRecurrente||(!deps?require("./models/ObligacionRecurrente"):null);
+    if(Recurrente?.db===connection){
+     const {generarVencimientos}=require("./obligacionesRecurrentes.service");
+     const inicio=new Date(obligacionesScope.corte);inicio.setUTCHours(0,0,0,0);
+     const fin=new Date(+inicio+8*86400000);
+     const recurrentes=await leer(Recurrente,{...base,estado:"activa",deletedAt:null,proximoVencimiento:{$lt:fin}},"_id empresaId sedeId monto frecuencia proximoVencimiento fechaFin");
+     if(recurrentes.length<=limite&&recurrentes.every(r=>String(r.empresaId)===base.empresaId&&String(r.sedeId)===base.sedeId&&Number.isFinite(+new Date(r.proximoVencimiento))&&+new Date(r.proximoVencimiento)>=+inicio-90*86400000&&["SEMANAL","QUINCENAL","MENSUAL","BIMESTRAL","TRIMESTRAL","SEMESTRAL","ANUAL"].includes(r.frecuencia))){
+      const proyecciones=recurrentes.flatMap(r=>generarVencimientos({obligacion:r,desde:inicio,hasta:fin}).map(v=>({...obligacionesScope,...v,origenId:String(r._id),sedeId:String(r.sedeId)})));
+      if(proyecciones.length+obligaciones.registros.length<=limite){obligaciones.registros.push(...proyecciones);obligaciones.alcance="COMPRAS_GASTOS_Y_PROYECCIONES_REGISTRADAS";}
+     }
+    }
+   }
    salida={obligaciones,obligacionesScope,multicuenta,completo:fuentes.completo&&movimientos.completo,scope:alcance,fuentes,movimientos,cobertura:"REGISTROS_CON_FECHA_EN_PERIODO_NO_CERTIFICA_LIQUIDACION_NI_SALDOS",capturadoAt:new Date().toISOString()};
   },{readConcern:{level:"snapshot"},readPreference:"primary"});
   return salida||fail("LECTURA_INCOMPLETA");
