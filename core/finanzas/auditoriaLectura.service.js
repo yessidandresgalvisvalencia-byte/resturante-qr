@@ -107,7 +107,13 @@ async function leerEvidenciaFinanciera({scope,desde,hasta,limite=2000,incluirMul
     }
    }
    const rentabilidad={...alcance,completo:true,registros:ventas.map(v=>({...v,...alcance,id:String(v._id),empresaId:String(v.empresaId),sedeId:String(v.sedeId)}))};
-   salida={rentabilidad,recetas,recetasScope,inventario,inventarioScope,tesoreria,obligacionesLiquidez,obligaciones,obligacionesScope,multicuenta,completo:fuentes.completo&&movimientos.completo,scope:alcance,fuentes,movimientos,cobertura:"REGISTROS_CON_FECHA_EN_PERIODO_NO_CERTIFICA_LIQUIDACION_NI_SALDOS",capturadoAt:new Date().toISOString()};
+   let mermas=null;
+   const MovimientoInventario=deps?.MovimientoInventario||(!deps?require("../../models/MovimientoInventario"):null);
+   if(MovimientoInventario?.db===connection){
+    const rows=await leer(MovimientoInventario,{...base,fecha:rango},"_id empresaId sedeId tipo motivo cantidad stockAnterior stockNuevo costoUnitario");
+    if(rows.length<=limite)mermas={...alcance,completo:true,registros:rows.map(v=>({...v,...alcance,id:String(v._id),empresaId:String(v.empresaId),sedeId:String(v.sedeId)}))};
+   }
+   salida={mermas,rentabilidad,recetas,recetasScope,inventario,inventarioScope,tesoreria,obligacionesLiquidez,obligaciones,obligacionesScope,multicuenta,completo:fuentes.completo&&movimientos.completo,scope:alcance,fuentes,movimientos,cobertura:"REGISTROS_CON_FECHA_EN_PERIODO_NO_CERTIFICA_LIQUIDACION_NI_SALDOS",capturadoAt:new Date().toISOString()};
   },{readConcern:{level:"snapshot"},readPreference:"primary"});
   return salida||fail("LECTURA_INCOMPLETA");
  }catch{return fail("LECTURA_CONSISTENTE_NO_DISPONIBLE");}
