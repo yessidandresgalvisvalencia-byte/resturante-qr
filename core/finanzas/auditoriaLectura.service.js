@@ -3,7 +3,30 @@ const {adaptarFuentesFinancieras}=require("./auditoriaFuentes.adapter");
 const {adaptarMovimientosCaja}=require("./auditoriaCaja.adapter");
 // Internal reader: scope must come from authorized server context, never directly from HTTP input.
 // Reuses existing models and connection. Snapshot transaction is read-only.
-async function leerEvidenciaFinanciera({scope,desde,hasta,limite=2000,incluirMulticuenta=false}={},deps) {
+// Process-local admission control: bounded FIFO, no database session while waiting.
+const MAX_ACTIVAS=10,MAX_ESPERA=100,ESPERA_MS=15000;
+let activas=0;
+const pendientes=[];
+function admitir(){
+ if(activas<MAX_ACTIVAS){activas++;return Promise.resolve(true);}
+ if(pendientes.length>=MAX_ESPERA)return Promise.resolve(false);
+ return new Promise(resolve=>{
+  const item={resolve,timer:null};
+  item.timer=setTimeout(()=>{const i=pendientes.indexOf(item);if(i>=0){pendientes.splice(i,1);resolve(false);}},ESPERA_MS);
+  pendientes.push(item);
+ });
+}
+function liberar(){
+ const siguiente=pendientes.shift();
+ if(siguiente){clearTimeout(siguiente.timer);siguiente.resolve(true);}
+ else activas--;
+}
+async function leerEvidenciaFinanciera(args,deps){
+ if(!await admitir())return {completo:false,codigo:"CAPACIDAD_AUDITORIA_AGOTADA"};
+ try{return await leerSnapshotFinanciero(args,deps);}
+ finally{liberar();}
+}
+async function leerSnapshotFinanciero({scope,desde,hasta,limite=2000,incluirMulticuenta=false}={},deps) {
  const fail=codigo=>({completo:false,codigo});
  if(!scope||!["empresaId","sedeId","cuentaId"].every(k=>typeof scope[k]==="string"&&/^[a-f0-9]{24}$/i.test(scope[k]))||scope.moneda!=="COP")return fail("SCOPE_INVALIDO");
  if(!(desde instanceof Date)||!(hasta instanceof Date)||!Number.isFinite(+desde)||!Number.isFinite(+hasta)||desde>=hasta||hasta-desde>32*86400000||!Number.isInteger(limite)||limite<1||limite>5000)return fail("PERIODO_O_LIMITE_INVALIDO");
