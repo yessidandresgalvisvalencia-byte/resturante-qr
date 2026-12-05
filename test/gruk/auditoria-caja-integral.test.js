@@ -1,0 +1,13 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {ejecutarAuditoriaFinanciera}=require("../../core/finanzas/auditoriaOrquestador.service");
+const scope={empresaId:"a".repeat(24),sedeId:"b".repeat(24),cuentaId:"c".repeat(24),periodo:"p",moneda:"COP"};
+const venta={...scope,id:"v",origen:"Venta",montoCentavos:"150000",estadoPago:"PAGADO_DECLARADO",referenciaOrigen:{tipo:"restaurante",id:"p1"}};
+const mov=(id,monto,tipo="ENTRADA",movimientoOriginalId=null)=>({...scope,id,monto,tipo,movimientoOriginalId,origenTipo:"VENTA",origenId:"v"});
+const run=registros=>ejecutarAuditoriaFinanciera({incluirMulticuenta:true},async()=>({scope,completo:true,fuentes:{...scope,completo:true,registros:[venta]},movimientos:{...scope,completo:true,registros}}));
+const c=(r,id)=>r.controles.find(x=>x.control===id);
+test("exact split receipts do not certify external settlement",async()=>{const r=await run([mov("1",800),mov("2",700)]);assert.deepEqual(c(r,"AF-C007").evidencia.diferencias,[]);assert.equal(c(r,"AF-C002").estado,"NO_EVALUABLE");});
+test("valid reversal preserves exact net cash difference",async()=>{const r=await run([mov("1",1500),mov("2",1500,"SALIDA","1")]);assert.equal(c(r,"AF-C006").estado,"SATISFACTORIO");assert.equal(c(r,"AF-C007").evidencia.diferencias[0].diferenciaCentavos,"-150000");});
+test("one cent reversal mismatch produces finding",async()=>{const r=await run([mov("1",1500),mov("2",1499.99,"SALIDA","1")]);assert.equal(c(r,"AF-C006").estado,"HALLAZGO");});
+test("duplicate movement prevents reconciliation assurance",async()=>{const r=await run([mov("1",800),mov("1",700)]);assert.equal(c(r,"AF-C007").estado,"ERROR");});
+test("foreign account movement is rejected",async()=>{const r=await run([{...mov("1",1500),cuentaId:"d".repeat(24)}]);assert.equal(c(r,"AF-C007").estado,"ERROR");assert.equal(r.estado,"ERROR");});
