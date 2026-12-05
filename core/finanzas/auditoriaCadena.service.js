@@ -25,4 +25,25 @@ function verificarCadenaHallazgos({registros,head}={}){
  if(head.secuencia!==secuencia||head.lastHash!==lastHash)throw Error("CADENA_CABECERA_INCONSISTENTE");
  return Object.freeze({valida:true,secuencia,lastHash,alcance:"CONSISTENCIA_CON_CABECERA_SUMINISTRADA"});
 }
-module.exports={hashEslabon,verificarCadenaHallazgos,ZERO_HASH};
+// Must be called inside the existing fenced transaction. The head is internal,
+ // not an independent anchor against privileged database tampering.
+async function anexarHallazgoCadena(evento,{session,Empresa,Auditoria}={}){
+ if(!session?.inTransaction()||!Empresa||!Auditoria||Empresa.db!==Auditoria.db)throw Error("CADENA_TRANSACCION_REQUERIDA");
+ const empresaId=String(evento.empresaId),m=evento.metadata;
+ if(!id(empresaId)||verificarHuellaHallazgo(evento)!=="HUELLA_COINCIDE"||verificarAutenticidadHallazgo(evento)!=="FIRMA_VALIDA")throw Error("CADENA_EVIDENCIA_NO_AUTENTICADA");
+ const oid=new (require("mongoose").Types.ObjectId)(empresaId);
+ const campo="auditoriaCadenaHead";
+ const doc=await Empresa.collection.findOne({_id:oid,estado:"activa"},{session,projection:{[campo]:1}});
+ if(!doc)throw Error("CADENA_EMPRESA_NO_DISPONIBLE");
+ const previo=doc[campo];
+ const head=previo===undefined?{secuencia:0,lastHash:ZERO_HASH}:previo;
+ if(!Number.isSafeInteger(head?.secuencia)||head.secuencia<0||head.secuencia>=Number.MAX_SAFE_INTEGER||!hex(head.lastHash))throw Error("CADENA_CABECERA_INVALIDA");
+ const secuencia=head.secuencia+1,hashAnterior=head.lastHash;
+ const hash=hashEslabon({empresaId,secuencia,hashAnterior,eventoId:m.eventoId,huella:m.huellaV1,firma:m.firmaHmacV2||m.firmaHmacV1});
+ const filtro={_id:oid,estado:"activa",...(previo===undefined?{[campo]:{$exists:false}}:{[campo+".secuencia"]:head.secuencia,[campo+".lastHash"]:head.lastHash})};
+ const r=await Empresa.collection.updateOne(filtro,{$set:{[campo]:{secuencia,lastHash:hash}}},{session});
+ if(r.matchedCount!==1)throw Error("CADENA_CONFLICTO_CABECERA");
+ await Auditoria.create([{...evento,metadata:{...m,secuenciaCadena:secuencia,hashAnteriorCadena:hashAnterior,hashCadena:hash}}],{session});
+ return {secuencia,lastHash:hash};
+}
+module.exports={hashEslabon,verificarCadenaHallazgos,ZERO_HASH,anexarHallazgoCadena};
