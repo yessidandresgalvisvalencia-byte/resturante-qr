@@ -44,6 +44,12 @@ No se añaden índices: comprobar plan físico de _id con filtro usuario/leidaEn
 
 Persisten CI exacta sin ejecuciones y Mongo autorizado bloqueado según evidencias/MONGO_ARRANQUE_LOCAL_R172.json (Operation not permitted; sin repetir/eludir). #407/custodio/anclas/auditoría independientes, backup durable/retención/acceso/llaves/restauración aislada-RPO/RTO reales, roles/índices físicos, históricos/migración/seguridad/concurrencia/dispositivos/carga y compatibilidad Node20/Render pendientes. Gates intactos, sin certificación externa.
 
+## Publicación y CI del SHA
+
+Código publicado `712e5d4c948143b702988d0f6e46cf05a62a7f75`, árbol `6ad90c3932515ad7ef71bb9d4f0471180f477738`, padre `5e176a1cd5d903207a1b9ff7206185bbf2c36b6b`. Diez rutas personales; árbol remoto igual a git write-tree local, diff/sintaxis aprobados. Actualización con expected_sha y force:false, base intacta.
+
+Actions REST del SHA de código sin filtro de evento, 4 de diciembre de 2026 a las 21:53:05 Colombia: total_count:0/workflow_runs:[]. No hay CI verde verificable del SHA publicado; causa no demostrada. Este checkpoint documental hijo conserva plan/evidencia/siguiente paso; su SHA se obtiene del HEAD de #389, sin insertar su propio hash. Consultar CI exacta al retomar. Publicado en GitHub; sin integración a feature ni despliegue Render.
+
 ## Siguiente paso recuperable
 
 Validar navegador/dispositivo y Mongo con páginas/avisos concurrentes, lectura tras pago/corrección y cambio de sesión; revisar vigencia contra fuentes protegidas cuando corresponda. Completar cierre explícito de solicitudes de ciclo no aplicadas y plan de recuperación posterior a cuarentena. Obtener CI exacta y evidencia independiente #407 antes de aceptación/integración/despliegue; verificar HEAD/base/pendientes al retomar.
