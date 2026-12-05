@@ -13,10 +13,13 @@ function crearCicloAuditoria({CuentaTesoreria,ejecutar=ejecutarAuditoriaFinancie
    const hasta=ahora(),desde=new Date(+hasta-86400000);
    const filtro={deletedAt:null,estado:"activa",moneda:"COP",sedeId:{$ne:null},...(cursor?{_id:{$gt:cursor}}:{})};
    const cuentas=await CuentaTesoreria.find(filtro).select("_id empresaId sedeId moneda").sort({_id:1}).limit(maxCuentas).maxTimeMS(5000).lean().exec();
-   const informes=[];
+   const informes=[],sedes=new Set();
    for(const c of cuentas){
     try{
-     const informe=await ejecutar({scope:{empresaId:String(c.empresaId),sedeId:String(c.sedeId),cuentaId:String(c._id),moneda:c.moneda},desde,hasta});
+     const claveSede=JSON.stringify([String(c.empresaId),String(c.sedeId)]);
+     const incluirMulticuenta=!sedes.has(claveSede);
+     const informe=await ejecutar({incluirMulticuenta,scope:{empresaId:String(c.empresaId),sedeId:String(c.sedeId),cuentaId:String(c._id),moneda:c.moneda},desde,hasta});
+     if(informe.controles?.some(x=>x.control==="AF-C008"&&x.evidencia?.cuentas>0))sedes.add(claveSede);
      informes.push({cuentaId:String(c._id),informe});
     }catch{informes.push({cuentaId:String(c._id),estado:"ERROR"});}
    }
