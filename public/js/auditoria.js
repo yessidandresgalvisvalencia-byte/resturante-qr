@@ -76,6 +76,22 @@ function inicializarAuditoriaFinancieraGRUK(){
    add(out,"h3","Resultado: "+informe.estado);
    add(out,"p","Cobertura: "+informe.cobertura);
    for(const estado of ["SATISFACTORIO","HALLAZGO","NO_EVALUABLE","ERROR"])add(out,"p",estado+": "+(informe.resumen?.[estado]??"No disponible"));
+   const diagnostico=informe.diagnostico;
+   if(Array.isArray(diagnostico?.conclusiones)){
+    const panel=add(out,"section","");panel.className="card";
+    add(panel,"h3","Diagnóstico financiero");
+    add(panel,"p","Conclusiones limitadas a la evidencia disponible. No constituye una opinión de auditoría.");
+    const etiquetas={IRREGULARIDAD_EN_ALCANCE:"Irregularidad detectada",LIMITACION_TECNICA:"Limitación técnica",EVIDENCIA_PENDIENTE:"Evidencia pendiente",CONTROL_SATISFACTORIO_EN_ALCANCE:"Control satisfactorio en alcance"};
+    for(const c of diagnostico.conclusiones){
+     const item=add(panel,"section","");
+     add(item,"h4",c.control+" · "+(etiquetas[c.naturaleza]||"Sin clasificación"));
+     add(item,"p","Código: "+c.codigo);
+     add(item,"p","Prioridad: "+(c.clasificacion?.prioridad||"No determinada"));
+     add(item,"p","Recomendación: "+(c.clasificacion?.accion||"Consultar evidencia del control"));
+     add(item,"p","Período: "+(c.referencia?.periodo||"No disponible"));
+     add(item,"p","Fraude y materialidad: no determinados.");
+    }
+   }
    for(const c of informe.controles){
     const card=add(out,"section","");card.className="card";
     add(card,"h4",c.control+" · "+c.estado);
