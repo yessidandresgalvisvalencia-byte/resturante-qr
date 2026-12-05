@@ -6,6 +6,7 @@ const {auditarMulticuenta}=require("./auditoriaMulticuenta.service");
 const {auditarIngresosGastos}=require("./auditoriaIngresosGastos.service");
 const {auditarCartera,auditarObligaciones,auditarLiquidez}=require("./auditoriaObligaciones.service");
 const {auditarInventario,auditarValoracion}=require("./auditoriaInventario.service");
+const {auditarRecetas}=require("./auditoriaRecetas.service");
 const {generarDiagnostico}=require("./auditoriaDiagnostico.service");
 const {clasificarControl}=require("./auditoriaRiesgo.service");
 const {leerEvidenciaFinanciera}=require("./auditoriaLectura.service");
@@ -36,6 +37,7 @@ async function ejecutarAuditoriaFinanciera(args,leer=leerEvidenciaFinanciera){
  controles.push(auditarLiquidez({scope:lectura.obligacionesScope,obligaciones:lectura.obligacionesLiquidez,tesoreria:lectura.tesoreria}));
  controles.push(auditarInventario({scope:lectura.inventarioScope,snapshot:lectura.inventario}));
  controles.push(auditarValoracion({scope:lectura.inventarioScope,snapshot:lectura.inventario}));
+ controles.push(auditarRecetas({scope:lectura.recetasScope,snapshot:lectura.recetas}));
  const resumen={SATISFACTORIO:0,HALLAZGO:0,NO_EVALUABLE:0,ERROR:0};
  for(const c of controles)resumen[c.estado]++;
  const informe={version:"1.0.0",scope:lectura.scope||null,capturadoAt:lectura.capturadoAt||null,cobertura:lectura.cobertura||lectura.codigo||"INSUFICIENTE",estado:resumen.ERROR?"ERROR":resumen.HALLAZGO?"HALLAZGOS":resumen.NO_EVALUABLE?"INCOMPLETA":"CONTROLES_SATISFACTORIOS",resumen,controles:controles.map(c=>({...c,clasificacion:clasificarControl(c)}))};
