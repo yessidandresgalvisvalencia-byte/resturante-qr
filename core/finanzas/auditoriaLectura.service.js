@@ -3,7 +3,7 @@ const {adaptarFuentesFinancieras}=require("./auditoriaFuentes.adapter");
 const {adaptarMovimientosCaja}=require("./auditoriaCaja.adapter");
 // Internal reader: scope must come from authorized server context, never directly from HTTP input.
 // Reuses existing models and connection. Snapshot transaction is read-only.
-async function leerEvidenciaFinanciera({scope,desde,hasta,limite=2000}={},deps) {
+async function leerEvidenciaFinanciera({scope,desde,hasta,limite=2000,incluirMulticuenta=false}={},deps) {
  const fail=codigo=>({completo:false,codigo});
  if(!scope||!["empresaId","sedeId","cuentaId"].every(k=>typeof scope[k]==="string"&&/^[a-f0-9]{24}$/i.test(scope[k]))||scope.moneda!=="COP")return fail("SCOPE_INVALIDO");
  if(!(desde instanceof Date)||!(hasta instanceof Date)||!Number.isFinite(+desde)||!Number.isFinite(+hasta)||desde>=hasta||hasta-desde>32*86400000||!Number.isInteger(limite)||limite<1||limite>5000)return fail("PERIODO_O_LIMITE_INVALIDO");
@@ -28,7 +28,20 @@ async function leerEvidenciaFinanciera({scope,desde,hasta,limite=2000}={},deps) 
    const etiquetar=rows=>rows.map(r=>({...r,periodo}));
    const fuentes=adaptarFuentesFinancieras({scope:alcance,ventas:etiquetar(ventas),gastos:etiquetar(gastos),completo:true});
    const movimientos=adaptarMovimientosCaja({scope:alcance,registros:etiquetar(caja),completo:true});
-   salida={completo:fuentes.completo&&movimientos.completo,scope:alcance,fuentes,movimientos,cobertura:"REGISTROS_CON_FECHA_EN_PERIODO_NO_CERTIFICA_LIQUIDACION_NI_SALDOS",capturadoAt:new Date().toISOString()};
+   // Optional multicuenta evidence shares the same snapshot transaction.
+   let multicuenta=null;
+   if(incluirMulticuenta===true){
+    const cuentas=await CuentaTesoreria.find({...base,moneda:"COP",deletedAt:null}).select("_id").sort({_id:1}).limit(101).maxTimeMS(5000).session(session).lean().exec();
+    if(cuentas.length>0&&cuentas.length<=100){
+     const ids=cuentas.map(c=>String(c._id));
+     const todos=await leer(MovimientoCaja,{...base,cuentaTesoreriaId:{$in:ids},confirmadoAt:rango,deletedAt:null},"_id empresaId sedeId cuentaTesoreriaId moneda direccion monto tipoAsiento movimientoOriginalId estadoAsignacionCuenta deletedAt confirmadoAt origenTipo origenId");
+     if(todos.length<=limite){
+      const snapshots=ids.map(cuentaId=>adaptarMovimientosCaja({scope:{...alcance,cuentaId},registros:etiquetar(todos.filter(r=>String(r.cuentaTesoreriaId)===cuentaId)),completo:true}));
+      multicuenta={cuentas:ids,snapshots};
+     }
+    }
+   }
+   salida={multicuenta,completo:fuentes.completo&&movimientos.completo,scope:alcance,fuentes,movimientos,cobertura:"REGISTROS_CON_FECHA_EN_PERIODO_NO_CERTIFICA_LIQUIDACION_NI_SALDOS",capturadoAt:new Date().toISOString()};
   },{readConcern:{level:"snapshot"},readPreference:"primary"});
   return salida||fail("LECTURA_INCOMPLETA");
  }catch{return fail("LECTURA_CONSISTENTE_NO_DISPONIBLE");}
