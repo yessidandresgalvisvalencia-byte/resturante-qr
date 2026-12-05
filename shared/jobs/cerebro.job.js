@@ -42,6 +42,26 @@ function iniciarCerebroJob() {
     void ejecutarCiclosActivos();
   });
 
+  // Opt-in until distributed coordination and production gates are verified.
+  if (process.env.GRUK_AUDITORIA_FINANCIERA_AUTO === "true" &&
+      process.env.NODE_ENV !== "production") {
+    const { crearCicloAuditoria } = require("../../core/finanzas/auditoriaAutomatica.service");
+    const CuentaTesoreria = require("../../core/finanzas/models/CuentaTesoreria");
+    const ciclo = crearCicloAuditoria({ CuentaTesoreria });
+    cron.schedule("15 * * * *", async () => {
+      try {
+        const resultado = await ciclo();
+        console.info("[GRUK AUDITORIA] ciclo", {
+          estado: resultado.estado,
+          cuentas: resultado.informes.length,
+          continuacion: Boolean(resultado.continuacion)
+        });
+      } catch {
+        console.error("[GRUK AUDITORIA] ciclo no disponible");
+      }
+    }, { noOverlap: true });
+  }
+
   // Tras un despliegue no se obliga al dueño a esperar hasta el próximo bloque de 3 horas.
   setImmediate(() => {
     void ejecutarCiclosActivos();
