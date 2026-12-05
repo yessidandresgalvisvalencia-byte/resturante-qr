@@ -1,17 +1,18 @@
 "use strict";
 const mongoose=require("mongoose"),crypto=require("node:crypto"),S=require("./operacionTarjetaRecuperablePersonal.service"),Contrato=require("./contratoCompensacionTarjetaPersonal.service"),Core=require("./eventoCompensatorioPersonal.service"),Estado=require("./estadoCompensadoPersonal.service"),Reg=require("./registradorCompensacionPersonal.service"),Plan=require("./planAnulacionTarjetaPersonal.service"),Aud=require("../security/contextoAuditoriaCompensacionPersonal.service"),{copiarSolicitudCaja}=require("./copiaSolicitudCajaPersonal.service"),{serializarEscrituraFuente}=require("./proteccionOriginalCompensadoPersonal.service"),{indiceExacto}=require("../security/auditoriaIndicesMongoV81.service"),R=require("../models/reciboOperacionTarjetaPersonal.model"),D=require("../models/DeudaPersonal"),C=require("../models/cuentaFinanciera.model"),O=require("../models/outboxPersonal.model");
+const Cierre=require("./cierreCicloTarjetaPersonal.service");
 const registrar=Reg.crearRegistrador(),MAX=1024*1024,hex=v=>typeof v==="string"&&/^[a-f0-9]{64}$/.test(v),falla=(m,c=409)=>Object.assign(Error(m),{statusCode:c}),oid=v=>new mongoose.Types.ObjectId(v),sha=v=>crypto.createHash("sha256").update(JSON.stringify(S.canon(v))).digest("hex"),igual=(a,b)=>sha(a)===sha(b);
 function identidad(u,original,t){if(typeof u!=="string"||!/^[a-f0-9]{24}$/.test(u)||typeof original!=="string"||!/^tarjeta_[A-Za-z0-9_-]{8,80}$/.test(original)||!["COMPRA","PAGO"].includes(t))throw falla("Propietario y referencia original de tarjeta requeridos",400);}
 function clave(k){if(typeof k!=="string"||!/^ciclo_tarjeta_[A-Za-z0-9_-]{8,80}$/.test(k))throw falla("Clave estable del ciclo de tarjeta requerida",400);}
 function solicitudValida(s,tipo){const keys=tipo==="RESTAURACION"?"anulacionHash,confirmacion,motivo,versionContexto":"confirmacion,motivo,versionContexto";if(!["ANULACION","RESTAURACION"].includes(tipo)||!s||Object.getPrototypeOf(s)!==Object.prototype||Object.keys(s).sort().join(",")!==keys||s.confirmacion!==true||typeof s.motivo!=="string"||s.motivo!==s.motivo.trim()||s.motivo.length<8||s.motivo.length>240||/[\x00-\x1f\x7f]/.test(s.motivo)||!hex(s.versionContexto)||tipo==="RESTAURACION"&&!hex(s.anulacionHash))throw falla("Confirma motivo, versión y anulación exacta del ciclo",400);}
 const eventoId=(u,k)=>"FP_CICLO_TARJETA_"+sha({usuarioId:u,solicitudId:k}),huellaSolicitud=(u,original,t,tipo,s)=>sha({usuarioId:u,originalSolicitudId:original,tipoOperacion:t,tipo,solicitud:s});
-async function indices(){await S.exigirIndices();await Reg.exigirIndices();let xs;try{xs=await O.collection.indexes();}catch{throw falla("Índice de recibos de auditoría no disponible",503);}if(!indiceExacto(xs,["eventId"])||xs.some(i=>i.expireAfterSeconds!==undefined))throw falla("Índice único o retención sin TTL de auditoría no verificados",503);}
+async function indices(){await S.exigirIndices();await Cierre.indices();await Reg.exigirIndices();let xs;try{xs=await O.collection.indexes();}catch{throw falla("Índice de recibos de auditoría no disponible",503);}if(!indiceExacto(xs,["eventId"])||xs.some(i=>i.expireAfterSeconds!==undefined))throw falla("Índice único o retención sin TTL de auditoría no verificados",503);}
 async function cargar(u,original,t,session){
  const r=await S.leer(R,{usuarioId:oid(u),solicitudId:original},session,{usuarioId:1,solicitudId:1});if(!r||r.tipo!==t)throw falla("Recibo original propio no disponible",404);await S.verificarFuentes(r,session);
  if(r.transaccion.estado!=="ACTIVA"||r.transaccion.prestamoId||r.transaccion.recurrente||r.transaccion.recurrenteOrigenId)throw falla("Original requiere revisión específica");
  const {cadena,cursor}=await Reg.leerCadenaVerificada(u,{session}),historial=cadena.filter(e=>e.movimientoId===String(r.transaccionId)),tarjeta=Contrato.desdeRecibo(r),fuente=Core.originalDesdeFuente(r.transaccion);
  for(const e of historial){if(!e.tarjeta||!igual(e.tarjeta,tarjeta)||!hex(e.solicitudTarjetaHuella)||!hex(e.ejecucionTarjetaHuella))throw falla("Ciclo histórico sin recibo completo; requiere revisión");Contrato.verificarFuente(e,r.transaccion);}
- const estado=Estado.vigente(fuente,historial);if(!cursor||cursor._id!==u||!Number.isSafeInteger(cursor.revisionCompatibilidad)||cursor.revisionCompatibilidad<1)throw falla("Control de fuentes no verificable");return{r,cadena,cursor,historial,tarjeta,fuente,estado};
+ const estado=Estado.vigente(fuente,historial);if(!cursor||cursor._id!==u||!Number.isSafeInteger(cursor.revisionCompatibilidad)||cursor.revisionCompatibilidad<1)throw falla("Control de fuentes no verificable");const c={r,cadena,cursor,historial,tarjeta,fuente,estado};c.cierres=await Cierre.leer(u,c,session);return c;
 }
 const fuente=(M,id,u,s)=>S.leer(M,{_id:oid(String(id)),usuarioId:oid(u)},s);
 const version=(u,original,t,r,tarjeta,deuda,cuenta,cursor)=>sha({version:"FP_CICLO_TARJETA_CONTEXTO_V1",usuarioId:u,originalSolicitudId:original,tipoOperacion:t,reciboHash:r.hashActual,tarjeta,deuda,cuenta,cursor});
@@ -37,13 +38,14 @@ async function estado(usuarioId,originalSolicitudId,tipoOperacion){
  return enSesion(async session=>{const c=await cargar(u,original,t,session),deuda=await fuente(D,c.r.deudaId,u,session),cuenta=c.tarjeta.cuentaId?await fuente(C,c.tarjeta.cuentaId,u,session):null,tipo=c.estado.anulado?"RESTAURACION":"ANULACION",base={soloLectura:true,aplicacionPublicaHabilitada:false,usuarioId:u,originalSolicitudId:original,tipoOperacion:t,anulada:c.estado.anulado,ultimaSolicitudId:c.historial.at(-1)?.idempotencyKey??null,anulacionHash:c.estado.anulado?c.historial.at(-1).hashActual:null,siguienteTipo:tipo,versionContexto:version(u,original,t,c.r,c.tarjeta,deuda,cuenta,c.cursor)};try{return{...base,estadoPlan:"CALCULADO",...plan(c.r,c.tarjeta,tipo,deuda,cuenta)};}catch(e){if(e.statusCode!==409)throw e;return{...base,estadoPlan:"NO_APLICABLE",requiereRevision:true,motivoPlan:e.message};}});
 }
 async function consultar(usuarioId,originalSolicitudId,tipoOperacion,solicitudId){
- const copia=copiarSolicitudCaja(usuarioId,{originalSolicitudId,tipoOperacion,solicitudId}),u=String(copia.usuarioId),{originalSolicitudId:original,tipoOperacion:t,solicitudId:k}=copia.input;identidad(u,original,t);clave(k);await indices();return enSesion(async session=>{const c=await cargar(u,original,t,session),e=c.cadena.find(e=>e.idempotencyKey===k);if(!e)throw falla("Sin recibo verificable del ciclo; conserva la clave",404);return recibo(e,c,u,original,t,session);});
+ const copia=copiarSolicitudCaja(usuarioId,{originalSolicitudId,tipoOperacion,solicitudId}),u=String(copia.usuarioId),{originalSolicitudId:original,tipoOperacion:t,solicitudId:k}=copia.input;identidad(u,original,t);clave(k);await indices();return enSesion(async session=>{const c=await cargar(u,original,t,session),e=c.cadena.find(e=>e.idempotencyKey===k);if(!e){const cierre=c.cierres.find(x=>x.solicitudId===k);if(!cierre)throw falla("Sin recibo verificable del ciclo; conserva la clave",404);if(cierre.originalSolicitudId!==original||cierre.tipoOperacion!==t)throw falla("Clave de cierre usada para otro original");return Cierre.resumen(cierre);}return recibo(e,c,u,original,t,session);});
 }
 async function aplicar(entrada,opciones={}){
  const d=copiarSolicitudCaja(null,entrada).input;if(Object.keys(d).sort().join(",")!=="originalSolicitudId,solicitud,solicitudId,tipo,tipoOperacion,usuarioId")throw falla("Solicitud del ciclo no válida",400);
  const {usuarioId:u,originalSolicitudId:original,tipoOperacion:t,tipo,solicitudId:k,solicitud:s}=d;identidad(u,original,t);clave(k);solicitudValida(s,tipo);const h=huellaSolicitud(u,original,t,tipo,s),capturar=Aud.resolver(u,opciones);await indices();
  try{return await enSesion(async session=>{
   const c=await cargar(u,original,t,session),previo=c.cadena.find(e=>e.idempotencyKey===k);
+  if(c.cierres.some(x=>x.solicitudId===k))throw falla("Solicitud cerrada sin aplicar; consulta su recibo y conserva originales");
   if(previo){if(previo.solicitudTarjetaHuella!==h||previo.tipo!==tipo)throw falla("Clave idempotente del ciclo usada con otros datos");return{duplicado:true,recibo:await recibo(previo,c,u,original,t,session)};}
   if(tipo==="ANULACION"&&c.estado.anulado||tipo==="RESTAURACION"&&(!c.estado.anulado||c.historial.at(-1)?.hashActual!==s.anulacionHash))throw falla("El ciclo cambió; consulta su estado antes de confirmar");
   const deuda=await fuente(D,c.r.deudaId,u,session),cuenta=c.tarjeta.cuentaId?await fuente(C,c.tarjeta.cuentaId,u,session):null;
@@ -82,4 +84,17 @@ async function listar(usuarioId,originalSolicitudId,tipoOperacion,cursorTexto=""
   return{version:"FP_HISTORIAL_CICLO_TARJETA_V1",soloLectura:true,certificaEstadoActual:false,instantaneaEntrePaginas:false,usuarioId:u,originalSolicitudId:original,tipoOperacion:t,transaccionId:String(c.r.transaccionId),deudaId:String(c.r.deudaId),reciboOriginalHash:c.r.hashActual,montoMinor:c.r.solicitud.montoMinor,orden:"SECUENCIA_ASC",limite:{secuencia:limite,hash:limiteHash},despues,filas,siguiente};
  });
 }
-module.exports={aplicar,consultar,estado,listar,indices,eventoId,huellaSolicitud,verificarEjecucion};
+async function cerrar(usuarioId,originalSolicitudId,tipoOperacion,solicitudId,body,opciones={}){
+ const copia=copiarSolicitudCaja(usuarioId,{originalSolicitudId,tipoOperacion,solicitudId,body}),u=String(copia.usuarioId),{originalSolicitudId:original,tipoOperacion:t,solicitudId:k,body:b}=copia.input;
+ identidad(u,original,t);clave(k);Cierre.decision(b);const capturar=Aud.resolver(u,opciones),h=huellaSolicitud(u,original,t,b.solicitud.tipo,b.solicitud.body);await indices();
+ try{return await enSesion(async session=>{
+  const c=await cargar(u,original,t,session),e=c.cadena.find(x=>x.idempotencyKey===k),previo=c.cierres.find(x=>x.solicitudId===k);
+  if(e){if(e.solicitudTarjetaHuella!==h||e.tipo!==b.solicitud.tipo)throw falla("La clave corresponde a otra aplicación");return{duplicado:true,recibo:await recibo(e,c,u,original,t,session)};}
+  if(previo){if(!Cierre.coincide(previo,original,t,b.solicitud)||!igual(previo.decision,{confirmacionCierre:true,motivoCierre:b.motivoCierre}))throw falla("Cierre con otra solicitud o decisión");return{duplicado:true,recibo:Cierre.resumen(previo)};}
+  const ctx=capturar();if(ctx.origen!=="HTTP_SOCKET")throw falla("Contexto HTTP de cierre requerido",503);
+  await serializarEscrituraFuente(u,session);const r=await Cierre.registrar(u,k,b,c,session,ctx),final=await cargar(u,original,t,session),guardado=final.cierres.find(x=>x.solicitudId===k);
+  if(!guardado||guardado.hashActual!==r.hashActual)throw falla("Cierre persistido no recuperable");return{duplicado:false,recibo:Cierre.resumen(guardado)};
+ },true);}catch(e){if(e.code===11000)throw falla("Cierre concurrente; conserva la misma clave");throw e;}
+}
+
+module.exports={cerrar,aplicar,consultar,estado,listar,indices,eventoId,huellaSolicitud,verificarEjecucion};

@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r218 — 5 de diciembre de 2026 (Colombia)
+## Corte vigente r219 — 5 de diciembre de2026 (Colombia)
+
+HEADfb39fae/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [CIERRE_CICLO_TARJETA_BACKEND_V81.md](CIERRE_CICLO_TARJETA_BACKEND_V81.md) conserva plan, aceptación de backend, evidencia, límites y siguiente paso.
+
+Un bloque de backend: cierre consentido de intención no aplicada con recibo INSERT-only/cadena/cabeza por usuario, transacción compartida con aplicación, GET/replay y endpoint JWT; no altera caja ni fuentes. RespaldoV38/68 colecciones incluye cierres y conserva V37.61 dirigidas; módulo2336/9 omitidas; ci:personal349/4. Mongo/destino simulados; fixture físico ampliado pero no ejecutado.
+
+Siguiente prioritario: integrar recibo de cierre al diario/interfaz y copia/importación conservando solicitud/decisión/acuse; la UI sigue bloqueada y no se declara flujo global completo. CI exacta sin runs/Mongo/#407/custodia/backup-RPO-RTO/históricos/seguridad/dispositivos/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+## Antecedente r218 — 5 de diciembre de 2026 (Colombia)
 
 HEAD061ab6a/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [RETIRO_SOLICITUD_ESTABLE_V81.md](RETIRO_SOLICITUD_ESTABLE_V81.md) conserva plan, aceptación, evidencia, límites y siguiente paso.
 
