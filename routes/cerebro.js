@@ -38,6 +38,11 @@ router.get(
 router.get(
   "/auditoria/financiera",
   ...seguridad,
+  (req,res,next)=>{
+    res.set("Cache-Control","no-store");
+    if(!["ADMIN","PERSONAL","RESTAURANTE","USUARIO"].includes(req.auth?.identityType)) return res.status(401).json({ok:false,error:"SESION_VERIFICABLE_REQUERIDA"});
+    return next();
+  },
   auditoriaFinanciera
 );
 
