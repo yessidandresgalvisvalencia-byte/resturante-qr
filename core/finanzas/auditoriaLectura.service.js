@@ -21,7 +21,7 @@ async function leerEvidenciaFinanciera({scope,desde,hasta,limite=2000,incluirMul
    if(!cuenta){salida=fail("CUENTA_NO_DISPONIBLE");return;}
    const rango={$gte:desde,$lt:hasta};
    const leer=async(model,filtro,campos)=>model.find(filtro).select(campos).sort({_id:1}).limit(limite+1).maxTimeMS(5000).session(session).lean().exec();
-   const ventas=await leer(Venta,{...base,fecha:rango},"_id empresaId sedeId estado total origen origenId fecha");
+   const ventas=await leer(Venta,{...base,fecha:rango},"_id empresaId sedeId estado total origen origenId fecha precioUnitario costoUnitario cantidad costoTotal utilidadBruta margenBruto");
    const gastos=await leer(Gasto,{...base,fecha:rango},"_id empresaId sedeId estado estadoPago monto fecha");
    const caja=await leer(MovimientoCaja,{...base,cuentaTesoreriaId:scope.cuentaId,confirmadoAt:rango,deletedAt:null},"_id empresaId sedeId cuentaTesoreriaId moneda direccion monto tipoAsiento movimientoOriginalId estadoAsignacionCuenta deletedAt confirmadoAt origenTipo origenId");
    if([ventas,gastos,caja].some(a=>a.length>limite)){salida=fail("LIMITE_EXCEDIDO");return;}
@@ -106,7 +106,8 @@ async function leerEvidenciaFinanciera({scope,desde,hasta,limite=2000,incluirMul
      }
     }
    }
-   salida={recetas,recetasScope,inventario,inventarioScope,tesoreria,obligacionesLiquidez,obligaciones,obligacionesScope,multicuenta,completo:fuentes.completo&&movimientos.completo,scope:alcance,fuentes,movimientos,cobertura:"REGISTROS_CON_FECHA_EN_PERIODO_NO_CERTIFICA_LIQUIDACION_NI_SALDOS",capturadoAt:new Date().toISOString()};
+   const rentabilidad={...alcance,completo:true,registros:ventas.map(v=>({...v,...alcance,id:String(v._id),empresaId:String(v.empresaId),sedeId:String(v.sedeId)}))};
+   salida={rentabilidad,recetas,recetasScope,inventario,inventarioScope,tesoreria,obligacionesLiquidez,obligaciones,obligacionesScope,multicuenta,completo:fuentes.completo&&movimientos.completo,scope:alcance,fuentes,movimientos,cobertura:"REGISTROS_CON_FECHA_EN_PERIODO_NO_CERTIFICA_LIQUIDACION_NI_SALDOS",capturadoAt:new Date().toISOString()};
   },{readConcern:{level:"snapshot"},readPreference:"primary"});
   return salida||fail("LECTURA_INCOMPLETA");
  }catch{return fail("LECTURA_CONSISTENTE_NO_DISPONIBLE");}
