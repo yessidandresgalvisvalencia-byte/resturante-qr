@@ -1,0 +1,12 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {auditarIngresosGastos}=require("../../core/finanzas/auditoriaIngresosGastos.service");
+const scope={empresaId:"e",sedeId:"s",cuentaId:"c",periodo:"p",moneda:"COP"};
+const row=(id,montoCentavos,extra={})=>({...scope,id,montoCentavos,origen:"Venta",estadoPago:"PAGADO_DECLARADO",...extra});
+const run=registros=>auditarIngresosGastos({scope,fuentes:{...scope,completo:true,registros}});
+test("exact totals and no accrual assurance",()=>{const r=run([row("1","9007199254740993"),row("2","1")]);assert.equal(r.estado,"NO_EVALUABLE");assert.equal(r.evidencia.totalesCentavos["Venta:PAGADO_DECLARADO"],"9007199254740994");});
+test("separate void and pending",()=>{const r=run([row("1","10",{estadoPago:"ANULADO"}),row("2","20",{origen:"Gasto",estadoPago:"PENDIENTE"})]);assert.deepEqual(r.evidencia.totalesCentavos,{"Venta:ANULADO":"10","Gasto:PENDIENTE":"20"});});
+test("reject duplicate",()=>assert.equal(run([row("1","1"),row("1","2")]).codigo,"IDENTIDAD_DUPLICADA"));
+test("reject foreign tenant",()=>assert.equal(run([row("1","1",{empresaId:"otra"})]).estado,"ERROR"));
+test("reject fractional cents",()=>assert.equal(run([row("1","1.5")]).estado,"ERROR"));
+test("missing evidence never passes",()=>assert.equal(auditarIngresosGastos({scope}).estado,"NO_EVALUABLE"));
