@@ -36,6 +36,8 @@ async function anexarHallazgoCadena(evento,{session,Empresa,Auditoria}={}){
  const doc=await Empresa.collection.findOne({_id:oid,estado:"activa"},{session,projection:{[campo]:1}});
  if(!doc)throw Error("CADENA_EMPRESA_NO_DISPONIBLE");
  const previo=doc[campo];
+ // A missing head must not silently restart an existing chain.
+ if(previo===undefined&&await Auditoria.exists({empresaId,tipoRegistro:"AUDITORIA_FINANCIERA","metadata.secuenciaCadena":{$exists:true}}).session(session))throw Error("CADENA_CABECERA_AUSENTE");
  const head=previo===undefined?{secuencia:0,lastHash:ZERO_HASH}:previo;
  if(!Number.isSafeInteger(head?.secuencia)||head.secuencia<0||head.secuencia>=Number.MAX_SAFE_INTEGER||!hex(head.lastHash))throw Error("CADENA_CABECERA_INVALIDA");
  const secuencia=head.secuencia+1,hashAnterior=head.lastHash;
