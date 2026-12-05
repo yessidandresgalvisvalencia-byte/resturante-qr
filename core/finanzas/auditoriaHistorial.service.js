@@ -24,4 +24,12 @@ async function registrarHallazgo(datos,{Auditoria=require("../../intelligence/mo
   return {estado:"YA_REGISTRADO",eventoId:evento.metadata.eventoId};
  }
 }
-module.exports={prepararEventoHallazgo,registrarHallazgo};
+async function recuperarObservaciones({empresaId,sedeId,cuentaId,despuesId,limite=100}={}, {Auditoria=require("../../intelligence/models/CerebroAuditoria")}={}){
+ const valido=v=>typeof v==="string"&&/^[a-f0-9]{24}$/i.test(v);
+ if(![empresaId,sedeId,cuentaId].every(valido)||(despuesId!==undefined&&!valido(despuesId))||!Number.isInteger(limite)||limite<1||limite>500)throw Error("CONSULTA_INVALIDA");
+ const filtro={empresaId,sedeId,tipoRegistro:"AUDITORIA_FINANCIERA",accion:"HALLAZGO_DETECTADO","metadata.cuentaId":cuentaId,deletedAt:null,...(despuesId?{_id:{$gt:despuesId}}:{})};
+ const filas=await Auditoria.find(filtro).select("_id empresaId sedeId metadata").sort({_id:1}).limit(limite+1).maxTimeMS(5000).lean().exec();
+ const registros=filas.slice(0,limite);
+ return {registros,continuacion:filas.length>limite?String(registros[registros.length-1]._id):null,alcance:"OBSERVACIONES_HISTORICAS_NO_ESTADO_DE_RESOLUCION"};
+}
+module.exports={prepararEventoHallazgo,registrarHallazgo,recuperarObservaciones};
