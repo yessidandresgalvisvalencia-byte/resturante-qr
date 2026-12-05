@@ -140,7 +140,8 @@ function pipelineConfirmacionesActivas({
   empresaId,
   cuentaTesoreriaId = null,
   sedeId = null,
-  desde = null
+  desde = null,
+  hasta = null
 }) {
   const match = {
     empresaId:
@@ -175,6 +176,8 @@ function pipelineConfirmacionesActivas({
     };
   }
 
+  if (hasta) match.confirmadoAt = {...match.confirmadoAt, $lte: hasta};
+
   return [
     { $match: match },
     {
@@ -192,6 +195,7 @@ function pipelineConfirmacionesActivas({
             $match: {
               $expr: {
                 $and: [
+                  ...(hasta ? [{ $lte: ["$confirmadoAt", hasta] }] : []),
                   {
                     $eq: [
                       "$empresaId",
@@ -237,8 +241,10 @@ function pipelineConfirmacionesActivas({
 
 async function calcularSaldoCuenta(
   cuenta,
-  session = null
+  session = null,
+  {hasta = null, modelo = MovimientoCaja} = {}
 ) {
+  if (hasta !== null && (!(hasta instanceof Date) || !Number.isFinite(+hasta) || +hasta < +new Date(cuenta.saldoInicialAt))) throw new Error("CORTE_TESORERIA_INVALIDO");
   const pipeline = [
     ...pipelineConfirmacionesActivas({
       empresaId:
@@ -246,7 +252,8 @@ async function calcularSaldoCuenta(
       cuentaTesoreriaId:
         cuenta._id,
       desde:
-        cuenta.saldoInicialAt
+        cuenta.saldoInicialAt,
+      hasta
     }),
     {
       $group: {
@@ -284,7 +291,7 @@ async function calcularSaldoCuenta(
   ];
 
   let aggregate =
-    MovimientoCaja.aggregate(
+    modelo.aggregate(
       pipeline
     );
 
