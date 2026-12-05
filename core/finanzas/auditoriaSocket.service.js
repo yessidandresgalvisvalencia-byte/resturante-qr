@@ -48,11 +48,16 @@ async function entregarAlertasAuditoria(io,alertas,{verify=jwt.verify,validate=v
    if(intentos>=maxIntentos)break;
    if(ronda>=candidatas.length||!socket.connected)continue;
    try{
-    if(!(await validate(p)))continue;
+    // Reverify expiration and signature before each delivery, not just when building the queue.
+    const raw=socket.handshake?.auth?.token;
+    if(typeof raw!=="string")continue;
+    const actual=verify(raw.trim().replace(/^Bearer\s+/i,""),process.env.JWT_SECRET,{algorithms:["HS256"]});
+    if(!claimsValidas(actual)||["sub","empresaId","sedeId","rol","identityType","tokenVersion"].some(k=>actual[k]!==p[k])||!(await validate(actual)))continue;
     const x=candidatas[ronda];
     if(!socket.connected)continue;
     if(!(await autorizarEmision(x)))return {entregas,clavesEmitidas:[...clavesEmitidas],clavesConfirmadas:[...clavesConfirmadas],interrumpida:true};
-    if(!socket.connected)continue;
+    if(!socket.connected||!(await validate(actual)))continue;
+    if(typeof actual.exp==="number"&&actual.exp<=Date.now()/1000)continue;
     intentos++;
     const payload={clave:x.clave,control:x.control,tipo:x.tipo,prioridad:x.prioridad,codigo:x.codigo};
     if(typeof socket.timeout==="function"){
