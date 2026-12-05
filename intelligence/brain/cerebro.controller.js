@@ -128,7 +128,8 @@ async function auditoriaFinanciera(req,res) {
     const {ejecutarAuditoriaFinanciera}=require("../../core/finanzas/auditoriaOrquestador.service");
     const informe=await ejecutarAuditoriaFinanciera({scope:{empresaId:auth.empresaId,sedeId:auth.sedeId,cuentaId:q.cuentaId,moneda:"COP"},desde,hasta});
     if(informe.cobertura==="CUENTA_NO_DISPONIBLE") return res.status(404).json({ok:false,error:"CUENTA_NO_DISPONIBLE"});
-    return res.json({ok:true,informe});
+    const {prepararEvidenciaAuditoria}=require("./auditoriaEvidencia.service");
+    return res.json({ok:true,informe,evidenciaCerebro:prepararEvidenciaAuditoria({auth,informe})});
   } catch {return res.status(500).json({ok:false,error:"AUDITORIA_NO_DISPONIBLE"});}
 }
 
