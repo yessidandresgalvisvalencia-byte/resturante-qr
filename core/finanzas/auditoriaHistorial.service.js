@@ -10,4 +10,18 @@ function prepararEventoHallazgo({scope,control,identidadHallazgo,capturadoAt}={}
  const eventoId=createHash("sha256").update(JSON.stringify([identidad,fecha.toISOString(),control.codigo])).digest("hex");
  return {empresaId:scope.empresaId,sedeId:scope.sedeId,tipoRegistro:"AUDITORIA_FINANCIERA",accion:"HALLAZGO_DETECTADO",metadata:{eventoId,identidad,cuentaId:scope.cuentaId,periodo:scope.periodo,moneda:scope.moneda,control:control.control,version:control.version,codigo:control.codigo,capturadoAt:fecha.toISOString()}};
 }
-module.exports={prepararEventoHallazgo};
+// Deterministic Mongo _id uses the existing unique primary index; no new collection or index.
+async function registrarHallazgo(datos,{Auditoria=require("../../intelligence/models/CerebroAuditoria")}={}){
+ const evento=prepararEventoHallazgo(datos);
+ const _id=evento.metadata.eventoId.slice(0,24);
+ try{
+  await Auditoria.create({...evento,_id});
+  return {estado:"REGISTRADO",eventoId:evento.metadata.eventoId};
+ }catch(e){
+  if(e?.code!==11000)throw e;
+  const previo=await Auditoria.findOne({_id,empresaId:evento.empresaId,sedeId:evento.sedeId,tipoRegistro:evento.tipoRegistro,"metadata.eventoId":evento.metadata.eventoId,deletedAt:null}).select("_id").lean().exec();
+  if(!previo)throw Error("COLISION_O_EVENTO_NO_DISPONIBLE");
+  return {estado:"YA_REGISTRADO",eventoId:evento.metadata.eventoId};
+ }
+}
+module.exports={prepararEventoHallazgo,registrarHallazgo};
