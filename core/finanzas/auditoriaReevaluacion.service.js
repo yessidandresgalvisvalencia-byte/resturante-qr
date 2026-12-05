@@ -15,9 +15,10 @@ async function reevaluarObservaciones({empresaId,sedeId,cuentaId,despuesId,limit
    const informe=cache.get(m.periodo);
    const comparable=informe.scope&&["empresaId","sedeId","cuentaId"].every(k=>informe.scope[k]===({empresaId,sedeId,cuentaId})[k])&&informe.scope.periodo===m.periodo&&informe.scope.moneda==="COP"&&Date.parse(informe.capturadoAt)>Date.parse(m.capturadoAt);
    const control=comparable&&informe.controles?.find(c=>c.control===m.control&&c.version===m.version);
-   resultados.push({...base,codigo:control?.estado==="HALLAZGO"?"CONTROL_CON_HALLAZGOS_REITERADOS":"RESOLUCION_INDIVIDUAL_NO_ACREDITADA",estadoControl:control?.estado||null});
+   resultados.push({...base,codigo:!comparable?"EVIDENCIA_NO_COMPARABLE":control?.estado==="HALLAZGO"?"CONTROL_CON_HALLAZGOS_REITERADOS":"RESOLUCION_INDIVIDUAL_NO_ACREDITADA",estadoControl:control?.estado||null,referencia:control?{control:control.control,version:control.version,periodo:m.periodo,capturadoAt:informe.capturadoAt}:null});
   }catch{resultados.push({...base,codigo:"REEVALUACION_NO_DISPONIBLE"});}
  }
- return {resultados,continuacion:pagina.continuacion,periodosEvaluados:cache.size};
+ const resumen={observaciones:resultados.length,controlesConHallazgosReiterados:resultados.filter(r=>r.codigo==="CONTROL_CON_HALLAZGOS_REITERADOS").length,pendientesVerificacion:resultados.length,resolucionesAcreditadas:0,limitaciones:resultados.filter(r=>["SCOPE_INCONSISTENTE","PERIODO_INVALIDO","EVIDENCIA_NO_COMPARABLE","REEVALUACION_NO_DISPONIBLE"].includes(r.codigo)).length};
+ return {resultados,resumen,alcance:"PAGINA_DE_OBSERVACIONES_NO_CERTIFICA_RESOLUCION_INDIVIDUAL",continuacion:pagina.continuacion,periodosEvaluados:cache.size};
 }
 module.exports={reevaluarObservaciones};
