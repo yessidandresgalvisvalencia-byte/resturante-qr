@@ -50,14 +50,18 @@ function iniciarCerebroJob({ io } = {}) {
     const { registrarHallazgo } = require("../../core/finanzas/auditoriaHistorial.service");
     const { reevaluarObservaciones } = require("../../core/finanzas/auditoriaReevaluacion.service");
     const persistir = process.env.GRUK_AUDITORIA_FINANCIERA_HISTORIAL === "true";
-    const ciclo = crearCicloAuditoria({ CuentaTesoreria, registrar: persistir ? registrarHallazgo : null });
+    const { crearControlEmisiones } = require('../../core/finanzas/auditoriaAlertas.service');
+    const emisiones = crearControlEmisiones();
+    const ciclo = crearCicloAuditoria({ CuentaTesoreria, registrar: persistir ? registrarHallazgo : null, diferirSupresion: true });
     const cursores = new Map();
     const reevaluar = process.env.GRUK_AUDITORIA_FINANCIERA_REEVALUAR === "true";
     cron.schedule("15 * * * *", async () => {
       try {
         const resultado = await ciclo();
         const { entregarAlertasAuditoria } = require('../../core/finanzas/auditoriaSocket.service');
-        const entrega = await entregarAlertasAuditoria(io, resultado.alertas || []);
+        const pendientes = emisiones.pendientes(resultado.alertas || []);
+        const entrega = await entregarAlertasAuditoria(io, pendientes);
+        emisiones.registrar(entrega.clavesEmitidas || []);
         let revisadas=0, erroresRevision=0;
         if(reevaluar){
           for(const item of resultado.informes.slice(0,2)){
