@@ -15,27 +15,34 @@ const schema = new mongoose.Schema({
     default: null,
     index: true
   },
+  tipoRegistro: {
+    type: String,
+    enum: ["DECISION_CEREBRO", "AUDITORIA_FINANCIERA"],
+    default: "DECISION_CEREBRO",
+    immutable: true
+  },
   decisionId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "CerebroDecision",
-    required: true,
+    required: function () { return this.tipoRegistro !== "AUDITORIA_FINANCIERA"; },
     index: true
   },
   ordenId: {
     type: mongoose.Schema.Types.ObjectId,
-    required: true
+    required: function () { return this.tipoRegistro !== "AUDITORIA_FINANCIERA"; }
   },
   accion: {
     type: String,
     required: true,
-    enum: ["APROBAR", "RECHAZAR", "SUPERAR"]
+    enum: ["APROBAR", "RECHAZAR", "SUPERAR", "HALLAZGO_DETECTADO"],
+    validate: function (v) { return this.tipoRegistro === "AUDITORIA_FINANCIERA" ? v === "HALLAZGO_DETECTADO" : v !== "HALLAZGO_DETECTADO"; }
   },
   usuarioId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "Usuario",
     default: null,
     required: function requiredUsuario() {
-      return this.accion !== "SUPERAR";
+      return this.tipoRegistro !== "AUDITORIA_FINANCIERA" && this.accion !== "SUPERAR";
     }
   },
   metadata: {
