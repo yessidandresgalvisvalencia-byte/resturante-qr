@@ -1,0 +1,10 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {crearControlEmisiones}=require("../../core/finanzas/auditoriaAlertas.service");
+const a={clave:"a"},b={clave:"b"};
+test("unemitted alerts remain eligible",()=>{const c=crearControlEmisiones();assert.deepEqual(c.pendientes([a]),[a]);assert.deepEqual(c.pendientes([a]),[a]);});
+test("only emitted keys suppressed",()=>{const c=crearControlEmisiones();c.registrar(["a"]);assert.deepEqual(c.pendientes([a,b]),[b]);});
+test("duplicate candidates collapsed",()=>assert.deepEqual(crearControlEmisiones().pendientes([a,a,b]),[a,b]));
+test("suppression expires at TTL",()=>{let t=0;const c=crearControlEmisiones({ttlMs:10,ahora:()=>t});c.registrar(["a"]);t=9;assert.deepEqual(c.pendientes([a]),[]);t=10;assert.deepEqual(c.pendientes([a]),[a]);});
+test("bounded memory evicts oldest key",()=>{const c=crearControlEmisiones({max:1});c.registrar(["a","b"]);assert.deepEqual(c.pendientes([a,b]),[a]);});
+test("invalid configuration rejected",()=>assert.throws(()=>crearControlEmisiones({max:0})));
