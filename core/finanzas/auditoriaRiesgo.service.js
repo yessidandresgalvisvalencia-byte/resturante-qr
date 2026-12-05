@@ -12,4 +12,14 @@ function clasificarControl(control){
  const estado=control.estado;
  return {riesgo:regla.riesgo,prioridad:estado==="HALLAZGO"?(control.control==="AF-C001"?"ALTA":"REVISION_PRIORITARIA"):estado==="ERROR"?"REVISION_TECNICA":estado==="NO_EVALUABLE"?"OBTENER_EVIDENCIA":"SIN_HALLAZGO_EN_ALCANCE",materialidad:"NO_DETERMINADA",fraude:"NO_DETERMINADO",accion:estado==="SATISFACTORIO"?"Conservar evidencia y alcance de la verificacion.":regla.accion};
 }
-module.exports={clasificarControl};
+// Policy supplied by authorized accounting configuration, not inferred from sales.
+function evaluarMaterialidad({diferenciaCentavos,baseCentavos,umbralPuntosBasicos}={}){
+ const no=()=>({estado:"NO_DETERMINADA"});
+ if(typeof diferenciaCentavos!=="string"||! /^-?\d{1,30}$/.test(diferenciaCentavos)||typeof baseCentavos!=="string"||! /^\d{1,30}$/.test(baseCentavos)||!Number.isInteger(umbralPuntosBasicos)||umbralPuntosBasicos<1||umbralPuntosBasicos>10000)return no();
+ const base=BigInt(baseCentavos),d=BigInt(diferenciaCentavos);
+ if(base<=0n)return no();
+ const absoluto=d<0n?-d:d;
+ const umbral=BigInt(umbralPuntosBasicos);
+ return {estado:absoluto*10000n>=base*umbral?"SUPERA_O_IGUALA_UMBRAL":"BAJO_UMBRAL_CUANTITATIVO",diferenciaAbsolutaCentavos:String(absoluto),baseCentavos:String(base),umbralPuntosBasicos,alcance:"SOLO_CRITERIO_CUANTITATIVO_NO_DESCARTA_RIESGO_CUALITATIVO"};
+}
+module.exports={clasificarControl,evaluarMaterialidad};
