@@ -4,6 +4,7 @@ const reglas=Object.freeze({
  AF_C002:{riesgo:"LIQUIDEZ",accion:"Contrastar cobros y movimientos con soportes independientes."},
  AF_C003:{riesgo:"DUPLICIDAD",accion:"Revisar referencias originales y determinar si existe doble registro."},
  AF_C004:{riesgo:"SALDOS",accion:"Contrastar saldo reconstruido con saldo independiente."},
+ AF_C008:{riesgo:"CONCILIACION_MULTICUENTA",accion:"Contrastar cobertura de cuentas y soportes independientes antes de concluir."},
  AF_C007:{riesgo:"CONCILIACION_INTERNA",accion:"Contrastar diferencias con todas las cuentas, periodos y soportes de liquidacion."},
  AF_C006:{riesgo:"INTEGRIDAD_CAJA",accion:"Contrastar reversiones con sus movimientos originales y soportes."},
  AF_C005:{riesgo:"CONTABILIDAD",accion:"Revisar estados contables y ajustes del periodo."}
