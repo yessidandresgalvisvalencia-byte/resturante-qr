@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r219 — 5 de diciembre de2026 (Colombia)
+## Corte vigente r220 — 5 de diciembre de2026 (Colombia)
+
+HEADb6c05a3/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [CIERRE_CICLO_TARJETA_DIARIO_INTERFAZ_V81.md](CIERRE_CICLO_TARJETA_DIARIO_INTERFAZ_V81.md) conserva plan, aceptación, evidencia, límites y siguiente paso.
+
+Un bloque: UI consulta GET primero, pide cierre explícito y conserva decisión/clave antes de POST; transporte verifica diario y acuse propio se guarda antes de resolver. Originales intactos; pérdida de respuesta recuperable, copia cifrada de decisión/cierre y GET obligatorio del terminal importado.53 dirigidas; módulo2347/9 omitidas; ci:personal349/4. DOM/Mongo simulados; pruebas físicas pendientes.
+
+Siguiente: historial propio de cierres del servidor accesible sin diario local; ensayos Mongo/dispositivos. CI exacta sin runs/Mongo/#407/custodia/backup-RPO-RTO/históricos/seguridad/compatibilidad pendientes. Aplicación pública financiera no habilitada; sin merge ni Render; tarea activa.
+
+## Antecedente r219 — 5 de diciembre de2026 (Colombia)
 
 HEADfb39fae/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [CIERRE_CICLO_TARJETA_BACKEND_V81.md](CIERRE_CICLO_TARJETA_BACKEND_V81.md) conserva plan, aceptación de backend, evidencia, límites y siguiente paso.
 

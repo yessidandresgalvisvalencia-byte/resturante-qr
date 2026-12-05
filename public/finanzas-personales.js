@@ -36,9 +36,18 @@ const persist=()=>document.getElementById("keepSession")?.checked===true;functio
  const consultaSoloLectura=["/consulta","/copilot","/gastos/evaluar","/inversiones/inteligencia"].includes(path)&&String(o.method||"GET").toUpperCase()==="POST";let controlConsulta=null;
  const comprobarSesion=()=>{if(tokenSolicitud!==token){const err=new Error("La sesión cambió durante la solicitud");err.code="SESION_CAMBIADA";throw err;}if(comprobarRevisionDiario&&revisionDiarioAlSolicitar!==(typeof revisionRecuperacionDiario==="number"?revisionRecuperacionDiario:0)){const err=new Error("El diario fue recuperado durante la lectura. Actualiza tus datos con conexión antes de usar esta respuesta.");err.code="LECTURA_ANTES_RECUPERACION";throw err;}if(controller.signal.aborted){const err=new Error("Solicitud cancelada");err.name="AbortError";throw err;}if(controlConsulta){const actual=api.estadoFinanciero();if(actual.bloqueada||actual.usuario!==controlConsulta.usuario||actual.revision!==controlConsulta.revision){const err=new Error("Los datos cambiaron durante la consulta. Verifica las operaciones pendientes y consulta de nuevo.");err.code="CONSULTA_FINANCIERA_DESACTUALIZADA";throw err;}}};
  try{
+  const rutaCierreCiclo=/^\/tarjetas\/(compras|pagos)\/ciclo\/tarjeta_[A-Za-z0-9_-]{8,80}\/cerrar-solicitud$/.test(path)&&String(o.method||"GET").toUpperCase()==="POST";
+  if(o.confirmarCierreCicloTarjeta!==undefined&&!rutaCierreCiclo)throw Error("Confirmación de cierre fuera de su ruta");
+  if(rutaCierreCiclo){
+   const {confirmarCierreCicloTarjeta,...opciones}=o,id=Object.entries(opciones.headers||{}).find(([k])=>k.toLowerCase()==="idempotency-key")?.[1];
+   if(confirmarCierreCicloTarjeta!==true||!tokenSolicitud||typeof diarioCiclosTarjeta!=="function")throw Error("Decisión de cierre requerida");
+   const cuerpo=JSON.parse(opciones.body);o={...opciones,headers:{...opciones.headers},body:JSON.stringify(cuerpo)};
+   await diarioCiclosTarjeta().verificarCierre(tokenSolicitud,id,path,cuerpo,()=>tokenSolicitud===token&&!controller.signal.aborted);
+   if(typeof invalidarAutorizacionDisponible==="function")invalidarAutorizacionDisponible();
+  }
   if(consultaSoloLectura){controlConsulta=api.estadoFinanciero();if(controlConsulta.bloqueada)throw Error("Hay operaciones financieras pendientes o sin verificar. Confirma su resultado antes de consultar recomendaciones.");}
   const soloLectura=String(o.method||"GET").toUpperCase()==="GET";
-  if(!soloLectura&&!consultaSoloLectura&&tokenSolicitud&&!path.startsWith("/auth/")&&controlFinancieroPersonal().esMutacion(path,o,tokenSolicitud)){
+  if(!soloLectura&&!consultaSoloLectura&&!rutaCierreCiclo&&tokenSolicitud&&!path.startsWith("/auth/")&&controlFinancieroPersonal().esMutacion(path,o,tokenSolicitud)){
    if(typeof invalidarAutorizacionDisponible==="function")invalidarAutorizacionDisponible();
    operacion=/^\/transferencias\/[a-f0-9-]{36}\/cerrar-solicitud$/.test(path)?await controlFinancieroPersonal().iniciarCierreTransferencia(tokenSolicitud,path,o,o.confirmarCierreTransferencia===true,()=>tokenSolicitud===token&&!controller.signal.aborted):/^\/prestamos\/[a-f0-9]{24}\/retiros\/cerrar-solicitud$/.test(path)?await controlFinancieroPersonal().iniciarCierreRetiroDeuda(tokenSolicitud,path,o,o.confirmarCierreRetiro===true,()=>tokenSolicitud===token&&!controller.signal.aborted):controlFinancieroPersonal().cierreRevisionOrigenRuta(path)?await controlFinancieroPersonal().iniciarCierreRevisionOrigen(tokenSolicitud,path,o,o.confirmarCierreRevision===true,()=>tokenSolicitud===token&&!controller.signal.aborted):await controlFinancieroPersonal().iniciar(tokenSolicitud,path,o,()=>tokenSolicitud===token&&!controller.signal.aborted);o=operacion.opciones;
   }
