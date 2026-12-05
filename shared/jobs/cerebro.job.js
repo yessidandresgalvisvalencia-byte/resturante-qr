@@ -59,9 +59,23 @@ function iniciarCerebroJob({ io } = {}) {
       try {
         const resultado = await ciclo();
         const { entregarAlertasAuditoria } = require('../../core/finanzas/auditoriaSocket.service');
-        const pendientes = emisiones.pendientes(resultado.alertas || []);
+        let pendientes = emisiones.pendientes(resultado.alertas || []);
+        const {registrarRecepcion,recuperarRecepciones}=require("../../core/finanzas/auditoriaRecepciones.service");
+        if(persistir){
+          const previas=new Set(await recuperarRecepciones(pendientes,new Date()));
+          pendientes=pendientes.filter(a=>!previas.has(a.clave));
+        }
         const entrega = await entregarAlertasAuditoria(io, pendientes);
-        emisiones.registrar(entrega.clavesConfirmadas || []);
+        const confirmadas=new Set(entrega.clavesConfirmadas || []);
+        const fechaRecepcion=new Date();
+        let erroresRecepcion=0;
+        if(persistir){
+          for(const alerta of pendientes){
+            if(!confirmadas.has(alerta.clave))continue;
+            try{await registrarRecepcion(alerta,fechaRecepcion);}catch{confirmadas.delete(alerta.clave);erroresRecepcion++;}
+          }
+        }
+        emisiones.registrar([...confirmadas]);
         let revisadas=0, erroresRevision=0;
         if(reevaluar){
           for(const item of resultado.informes.slice(0,2)){
@@ -84,6 +98,7 @@ function iniciarCerebroJob({ io } = {}) {
           cuentas: resultado.informes.length,
           emisiones: entrega.entregas,
           clavesConfirmadas: entrega.clavesConfirmadas?.length || 0,
+          erroresRecepcion,
           continuacion: Boolean(resultado.continuacion)
         });
       } catch {
