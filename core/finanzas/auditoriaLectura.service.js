@@ -41,7 +41,18 @@ async function leerEvidenciaFinanciera({scope,desde,hasta,limite=2000,incluirMul
      }
     }
    }
-   salida={multicuenta,completo:fuentes.completo&&movimientos.completo,scope:alcance,fuentes,movimientos,cobertura:"REGISTROS_CON_FECHA_EN_PERIODO_NO_CERTIFICA_LIQUIDACION_NI_SALDOS",capturadoAt:new Date().toISOString()};
+   let obligaciones=null,obligacionesScope=null;
+   const Compra=deps?.Compra||(!deps?require("../../models/Compra"):null);
+   if(Compra?.db===connection){
+    obligacionesScope={...base,moneda:"COP",corte:new Date().toISOString()};
+    const compras=await leer(Compra,{...base,estado:"registrada",estadoPago:{$in:["pendiente","parcial"]}},"_id empresaId sedeId total saldoPendientePago estadoPago fechaVencimientoPago");
+    const pendientes=await leer(Gasto,{...base,estado:"registrado",estadoPago:{$in:["pendiente","desconocido"]}},"_id empresaId sedeId monto estadoPago fechaVencimientoPago");
+    if(compras.length<=limite&&pendientes.length<=limite){
+     const adaptar=(r,tipo)=>{const monto=tipo==="COMPRA"?(r.estadoPago==="parcial"?r.saldoPendientePago:r.total):r.monto;return {...obligacionesScope,empresaId:String(r.empresaId),sedeId:String(r.sedeId),origenTipo:tipo,origenId:String(r._id),estadoPago:r.estadoPago,fechaVencimiento:r.fechaVencimientoPago??null,cuantificable:r.estadoPago!=="desconocido"&&typeof monto==="number"&&Number.isFinite(monto),montoPendiente:monto};};
+     obligaciones={...obligacionesScope,completo:true,alcance:"COMPRAS_Y_GASTOS_REGISTRADOS_NO_INCLUYE_PROYECCIONES",registros:[...compras.map(r=>adaptar(r,"COMPRA")),...pendientes.map(r=>adaptar(r,"GASTO"))]};
+    }
+   }
+   salida={obligaciones,obligacionesScope,multicuenta,completo:fuentes.completo&&movimientos.completo,scope:alcance,fuentes,movimientos,cobertura:"REGISTROS_CON_FECHA_EN_PERIODO_NO_CERTIFICA_LIQUIDACION_NI_SALDOS",capturadoAt:new Date().toISOString()};
   },{readConcern:{level:"snapshot"},readPreference:"primary"});
   return salida||fail("LECTURA_INCOMPLETA");
  }catch{return fail("LECTURA_CONSISTENTE_NO_DISPONIBLE");}
