@@ -45,7 +45,7 @@ jobs:
       - name: Real MongoDB financial tests
         env:
           TEST_MONGO_URI: mongodb://127.0.0.1:27017/?replicaSet=rs0&directConnection=true
-        run: node --test test/gruk/caja.test.js test/gruk/tesoreria.test.js
+        run: node --test test/gruk/caja.test.js test/gruk/tesoreria.test.js test/gruk/caja-mixta-mongo.test.js
       - name: Existing repository gate
         env:
           TEST_MONGO_URI: mongodb://127.0.0.1:27017/?replicaSet=rs0&directConnection=true
