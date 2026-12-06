@@ -52,6 +52,38 @@ async function registrar(auth,body){
  if(post){try{emitirVentaCompletada(post);}catch(e){console.error("[CAJA] evento posterior pendiente de conciliación");}}
  return result;
 }
+// Internal entry point only: do not expose until mixed refunds and history are certified.
+async function registrarMixto(auth,body){
+ const s=await scope(auth);
+ if(!body||typeof body!=="object"||Array.isArray(body)||Object.keys(body).some(k=>!["operacionId","cliente","descripcion","total","componentes"].includes(k)))throw error(400,"Datos de pago mixto inválidos");
+ const b=validar({operacionId:body.operacionId,cliente:body.cliente,descripcion:body.descripcion,total:body.total,metodo:"otro"});
+ const {validarComponentesPago}=require("./pagoMixto.validacion");
+ const partes=validarComponentesPago(body.total,body.componentes);
+ const componentes=partes.map(p=>({...p,monto:String(p.monto)}));
+ const origenId=new mongoose.Types.ObjectId(crypto.createHash("sha256").update(s.empresaId+":"+s.sedeId+":"+b.operacionId).digest("hex").slice(0,24));
+ const filtro={...s,origen:"caja_manual",origenId};
+ const huella=crypto.createHash("sha256").update(JSON.stringify({cliente:b.cliente,descripcion:b.descripcion,total:b.total,metodo:"mixto",componentes})).digest("hex");
+ const {confirmarPagoMixtoEnTransaccion}=require("./caja.service");
+ const session=await mongoose.startSession();let resultado,post;
+ async function ejecutar(){
+  post=null;
+  let venta=await Venta.findOne(filtro).session(session);
+  const repetido=!!venta;
+  if(venta){
+   if(venta.estado!=="pagada"||venta.metodoPago!=="mixto"||venta.metadata?.huellaCaja!==huella)throw error(409,"La operación ya existe con otros datos");
+   const previos=await Movimiento.find({...s,origenTipo:"VENTA",origenId:venta._id,tipoAsiento:"CONFIRMACION",deletedAt:null}).session(session).lean();
+   if(previos.length!==componentes.length||await Movimiento.exists({...s,origenTipo:"VENTA",origenId:venta._id,tipoAsiento:"REVERSION",deletedAt:null}).session(session))throw error(409,"El pago mixto requiere conciliación");
+  }else{
+   [venta]=await Venta.create([{...filtro,concepto:b.descripcion,cantidad:1,precioUnitario:b.total,total:b.total,metodoPago:"mixto",estado:"pagada",metadata:{huellaCaja:huella,clienteCaja:b.cliente,componentesPago:componentes,usuarioCaja:auth.usuarioId,costoCongelado:false,costoFuente:"NO_CONFIGURADO"}}],{session});
+   post=venta;
+  }
+  const movimientos=await confirmarPagoMixtoEnTransaccion({venta,componentes,usuarioId:auth.usuarioId,session});
+  resultado={pago:{...presentar(venta,null),asignacion:movimientos.every(m=>m.estadoAsignacionCuenta==="ASIGNADA")?"ASIGNADA":"SIN_ASIGNAR",componentes:movimientos.map(m=>({id:String(m._id),metodo:m.metodoPago,monto:m.monto,cuentaId:m.cuentaTesoreriaId||null,asignacion:m.estadoAsignacionCuenta}))},repetido};
+ }
+ try{try{await session.withTransaction(ejecutar);}catch(e){if(e.code!==11000)throw e;await session.withTransaction(ejecutar);}}finally{await session.endSession();}
+ if(post){try{emitirVentaCompletada(post);}catch{console.error("[CAJA] evento mixto pendiente de conciliación");}}
+ return resultado;
+}
 async function historial(auth){
  const s=await scope(auth);
  const ventas=await Venta.find({...s,origen:"caja_manual"}).sort({fecha:-1,_id:-1}).limit(100).lean();
@@ -130,4 +162,4 @@ async function devolver(auth,ventaId,{motivo,monto=null,operacionId=null}={}){
  return resultado;
 }
 async function anular(auth,ventaId,motivo){return devolver(auth,ventaId,{motivo});}
-module.exports={registrar,historial,scope,validar,asignar,anular,devolver};
+module.exports={registrar,registrarMixto,historial,scope,validar,asignar,anular,devolver};
