@@ -11,6 +11,8 @@ function getAdminNombreGRUK() {
 }
 
 async function inicializarMensajesGRUK() {
+  window.pintarAvisosOperativosGRUK?.();
+  void window.inicializarAvisosOperativosGRUK?.();
   const restaurantId = getRestaurantIdMensajesGRUK();
 
   socketMensajesAdminGRUK.emit("laboral:unirse", restaurantId);
@@ -129,3 +131,66 @@ function pintarMensajesLaboralGRUK() {
 }
 
 window.enviarMensajeLaboralGRUK = enviarMensajeLaboralGRUK;
+
+ // Existing messages module: operational alerts never enter the employee chat.
+(function(){
+ "use strict";
+ let canal=null,token=null,alertas=new Map(),enabled=false,loading=null;
+ const valid=a=>a&&/^[a-f0-9]{64}$/.test(a.clave)&&/^AO-C0(?:3[3-9]|40)$/.test(a.control)&&["REVISION","REVISION_PRIORITARIA"].includes(a.prioridad)&&["NUEVO","PERSISTENTE","ESCALADO","REINCIDENTE","RESUELTO_OBSERVADO"].includes(a.tipo)&&["titulo","mensaje","recomendacion","verificacion"].every(k=>typeof a[k]==="string"&&a[k].length<=1000);
+ const current=()=>token&&token===localStorage.getItem("grukAuthToken");
+ function limpiar(){if(canal)canal.disconnect();canal=null;alertas.clear();enabled=false;token=null;pintar();}
+ function pintar(){
+  const root=document.getElementById("grukAlertasOperativas"),button=document.getElementById("grukAvisosCerebro");
+  if(button){button.hidden=!enabled;button.textContent="Avisos del Cerebro ("+alertas.size+")";}
+  if(!root)return;
+  root.replaceChildren();root.hidden=!enabled;
+  if(!enabled)return;
+  const h=document.createElement("h2");h.textContent="Avisos automáticos del Cerebro";root.appendChild(h);
+  if(!alertas.size){const p=document.createElement("p");p.textContent="No hay alertas registradas en la consulta actual.";root.appendChild(p);}
+  for(const a of [...alertas.values()].reverse()){
+   const item=document.createElement("article");item.className="card";
+   for(const [tag,text] of [["h3",a.titulo],["p",a.prioridad+" · "+a.tipo],["p",a.mensaje],["p","Recomendación: "+a.recomendacion],["p","Verificación: "+a.verificacion],["small","Referencia: "+a.control]]){
+    const n=document.createElement(tag);n.textContent=text;item.appendChild(n);
+   }
+   root.appendChild(item);
+  }
+ }
+ function incorporar(a){if(!valid(a))return false;if(!alertas.has(a.clave)&&alertas.size>=50)alertas.delete(alertas.keys().next().value);alertas.set(a.clave,a);return true;}
+ async function recuperar(){
+  if(!current())return false;
+  const captured=token;
+  try{
+   const res=await grukFetch("/api/cerebro/auditoria/operativa/alertas",{cache:"no-store",redirect:"error"});
+   if(token!==captured||!current())return false;
+   if(!res.ok){if(res.status===401||res.status===403||res.status===404)limpiar();return false;}
+   const data=await res.json();if(token!==captured||!current()||!data.ok||!Array.isArray(data.alertas))return false;
+   for(const a of data.alertas.slice(0,50).reverse())incorporar(a);
+   enabled=true;pintar();return true;
+  }catch{return false;}
+ }
+ async function iniciar(){
+  if(loading)return loading;
+  if(canal&&current()){pintar();return;}
+  limpiar();token=localStorage.getItem("grukAuthToken");if(!token)return;
+  loading=(async()=>{
+   if(!await recuperar()||!current()||typeof window.io!=="function")return;
+   const captured=token;
+   canal=window.io({auth:{token:captured},forceNew:true});
+   canal.on("connect",()=>{void recuperar();});
+   canal.on("gruk:auditoria:operativa:alerta",(a,ack)=>{
+    if(token!==captured||!current()||!valid(a)){if(!current())limpiar();return;}
+    const nueva=!alertas.has(a.clave);
+    incorporar(a);enabled=true;pintar();
+    if(nueva&&typeof mostrarToast==="function")mostrarToast("GRUK: "+a.titulo+" — "+a.mensaje,"info");
+    if(typeof ack==="function")ack({recibida:true,clave:a.clave});
+   });
+  })().finally(()=>{loading=null;});
+  return loading;
+ }
+ window.inicializarAvisosOperativosGRUK=iniciar;
+ window.pintarAvisosOperativosGRUK=pintar;
+ window.addEventListener("storage",e=>{if(e.key==="grukAuthToken"&&!current())limpiar();});
+ window.addEventListener("pagehide",limpiar);
+ document.getElementById("gruk-logout")?.addEventListener("click",limpiar);
+ document.getElementById("grukAvisosCerebro")?.addEventListener("click",()=>{if(current()&&typeof cargarModuloGRUK==="function")void cargarModuloGRUK("mensajes");});
+})();
