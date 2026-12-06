@@ -647,6 +647,47 @@ async function confirmarVentaEnTransaccion({venta,cuentaId=null,usuarioId,sessio
   return mov.toObject();
 }
 
+// Mixed receipts use the same ledger and caller-owned transaction as single receipts.
+// No public route should call this until component-level refunds and history are ready.
+async function confirmarPagoMixtoEnTransaccion({venta,componentes,usuarioId,session}) {
+  if(!session?.inTransaction())throw Error("CAJA_TRANSACCION_REQUERIDA");
+  if(!idValido(venta._id)||!idValido(venta.empresaId)||!idValido(venta.sedeId)||!idValido(usuarioId)||venta.estado!=="pagada"||venta.metodoPago!=="mixto"||venta.origen!=="caja_manual")throw Error("CAJA_VENTA_INVALIDA");
+  const {validarComponentesPago}=require("./pagoMixto.validacion");
+  const partes=validarComponentesPago(String(venta.total),componentes);
+  const Cuenta=require("./models/CuentaTesoreria");
+  const filtro={empresaId:venta.empresaId,sedeId:venta.sedeId,origenTipo:"VENTA",origenId:venta._id,tipoAsiento:"CONFIRMACION",deletedAt:null};
+  const existentes=await MovimientoCaja.find(filtro).session(session).lean();
+  if(existentes.length){
+    // Never append to a partial or differently allocated existing receipt.
+    const conflicto=()=>Object.assign(Error("El pago mixto requiere conciliación"),{statusCode:409});
+    if(existentes.length!==partes.length)throw conflicto();
+    const ordenados=[];
+    for(let i=0;i<partes.length;i++){
+      const p=partes[i],m=existentes.find(x=>x.claveIdempotencia==="CAJA_MIXTO:"+venta._id+":"+i);
+      if(!m||cents(m.monto)!==cents(p.monto)||m.metodoPago!==p.metodo||String(m.metadata?.cuentaSolicitada||"")!==String(p.cuentaId||""))throw conflicto();
+      ordenados.push(m);
+    }
+    return ordenados;
+  }
+  const docs=[];
+  for(let i=0;i<partes.length;i++){
+    const p=partes[i];
+    const scope={empresaId:venta.empresaId,sedeId:venta.sedeId,estado:"activa",deletedAt:null,moneda:"COP",metodosPagoAsociados:p.metodo,saldoInicialAt:{$lte:venta.fecha}};
+    let cuenta=null;
+    if(p.cuentaId){
+      cuenta=await Cuenta.findOne({...scope,_id:p.cuentaId}).session(session).lean();
+      if(!cuenta)throw Object.assign(Error("Cuenta no autorizada para este componente"),{statusCode:409});
+    }else{
+      const candidatas=await Cuenta.find(scope).limit(2).session(session).lean();
+      if(candidatas.length>1)throw Object.assign(Error("Elige la cuenta de cada componente"),{statusCode:409});
+      cuenta=candidatas[0]||null;
+    }
+    docs.push({...filtro,cuentaTesoreriaId:cuenta?._id||null,estadoAsignacionCuenta:cuenta?"ASIGNADA":"SIN_ASIGNAR",direccion:"ENTRADA",monto:p.monto,moneda:"COP",concepto:venta.concepto,metodoPago:p.metodo,claveIdempotencia:"CAJA_MIXTO:"+venta._id+":"+i,confirmadoAt:venta.fecha,createdBy:usuarioId,metadata:{registroCentral:true,componentePago:i,cuentaSolicitada:p.cuentaId}});
+  }
+  const movimientos=await MovimientoCaja.insertMany(docs,{session,ordered:true});
+  return movimientos.map(m=>m.toObject());
+}
+
 async function obtenerResumenCaja({
   empresaId,
   sedeId = null,
@@ -1047,6 +1088,7 @@ async function reconciliarPeriodoCaja({
 
 module.exports = {
   confirmarVentaEnTransaccion,
+  confirmarPagoMixtoEnTransaccion,
   TIPOS_SOPORTADOS,
   construirCandidatoDesdeEvento,
   registrarMovimientoDesdeEvento,
