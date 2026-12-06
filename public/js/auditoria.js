@@ -62,19 +62,21 @@ function inicializarAuditoriaFinancieraGRUK(){
  inicio.setUTCDate(inicio.getUTCDate()-7);ayer.setUTCDate(ayer.getUTCDate()-1);
  const primeros=inicio.toISOString().slice(0,10),ultimos=ayer.toISOString().slice(0,10);
  form.elements.desde.value=primeros;form.elements.hasta.value=ultimos;
- let cuentas=[],ocupado=false;
+ let cuentas=[],ocupado=false,claims=null,cargadas=false;
+ const configurar=document.getElementById("auditoriaConfigurarDinero");
+ configurar?.addEventListener("click",async()=>{if(typeof cargarModuloGRUK!=="function")return;await cargarModuloGRUK("finanzas");const campo=document.getElementById("tesoreriaNombreCuenta");if(!campo)return;const grupo=campo.closest("[data-finance-group]")?.dataset.financeGroup;for(const tab of document.querySelectorAll("[data-finance-tab]"))if(tab.dataset.financeTab===grupo)tab.click();campo.scrollIntoView({block:"center"});campo.focus();});
  const add=(parent,tag,value)=>{const el=document.createElement(tag);el.textContent=String(value??"");parent.appendChild(el);return el;};
  const estados={SATISFACTORIO:"Sin problemas detectados en lo revisado",HALLAZGO:"Hay un problema por revisar",NO_EVALUABLE:"Falta información para comprobarlo",ERROR:"No se pudo comprobar este punto",HALLAZGOS:"Hay situaciones por revisar",INCOMPLETA:"Falta información para terminar la revisión",CONTROLES_SATISFACTORIOS:"Sin problemas detectados en los puntos revisados",INSUFICIENTE:"Información insuficiente"};
  const etiqueta=v=>estados[v]||"Consulta el detalle de la revisión";
  const temas={"AF-C001":"Registros de dinero","AF-C002":"Pagos recibidos","AF-C003":"Movimientos repetidos","AF-C004":"Dinero registrado y saldo real","AF-C005":"Información contable","AF-C006":"Movimientos anulados o devueltos","AF-C007":"Comprobar que el dinero cuadre"};
  const prioridad=v=>({CRITICA:"Revisar cuanto antes",ALTA:"Revisar pronto",MEDIA:"Requiere atención",BAJA:"Revisar cuando puedas",REVISION:"Requiere atención",REVISION_PRIORITARIA:"Revisar pronto"})[v]||"Consultar el detalle";
- const botones=()=>{general.disabled=ocupado||!cuentas.length;boton.disabled=ocupado||!cuentas.length;cuenta.disabled=ocupado||!cuentas.length;};
+ const botones=()=>{general.disabled=ocupado||!cargadas;boton.disabled=ocupado||!cargadas;cuenta.disabled=ocupado||!cuentas.length;};
  (async()=>{
   try{
    const parte=token?.split(".")[1];if(!parte)throw Error("sesion");
    const base=parte.replace(/-/g,"+").replace(/_/g,"/");
-   const claims=JSON.parse(atob(base.padEnd(Math.ceil(base.length/4)*4,"=")));
-   if(typeof claims.sedeId!=="string"||!/^[a-f0-9]{24}$/i.test(claims.sedeId))throw Error("sede");
+   claims=JSON.parse(atob(base.padEnd(Math.ceil(base.length/4)*4,"=")));
+   if(![claims.sedeId,claims.empresaId].every(v=>typeof v==="string"&&/^[a-f0-9]{24}$/i.test(v)))throw Error("sede");
    const res=await grukFetch("/api/tesoreria/cuentas?sedeId="+encodeURIComponent(claims.sedeId),{cache:"no-store"});
    const body=await res.json();if(!vigente())return;
    if(!res.ok||!body.ok||!Array.isArray(body.cuentas))throw Error("cuentas");
@@ -83,7 +85,8 @@ function inicializarAuditoriaFinancieraGRUK(){
    cuentas=[...unicas.values()];
    cuenta.replaceChildren(new Option("Selecciona dónde tienes tu dinero",""));
    for(const x of cuentas)cuenta.add(new Option(x.nombre,x.id));
-   if(!cuentas.length){estadoCuenta.textContent="Todavía no encontramos dinero registrado en esta sede. En la sección Tesorería puedes registrar la caja del negocio, una cuenta bancaria o una billetera digital. No significa que tu negocio no tenga dinero.";return;}
+   cargadas=true;
+   if(!cuentas.length){estadoCuenta.textContent="Aún no has registrado dónde guardas tu dinero. Puedes revisar tus ventas y gastos ahora; para comprobar saldos, agrega tu caja, banco o billetera digital.";cuenta.replaceChildren(new Option("Ventas y gastos registrados",""));if(configurar)configurar.hidden=false;boton.textContent="Revisar ventas y gastos de estas fechas";botones();return;}
    if(cuentas.length===1)cuenta.value=cuentas[0].id;
    estadoCuenta.textContent="Encontramos "+cuentas.length+" lugar(es) donde tienes dinero registrado. Puedes revisarlos todos sin elegir uno por uno.";
    botones();
@@ -114,7 +117,7 @@ function inicializarAuditoriaFinancieraGRUK(){
   add(card,"small","Estos resultados solo se refieren a los registros disponibles. No garantizan que todo el dinero esté correcto ni representan una certificación contable.");
  }
  async function revisar(lista,primero,ultimo){
-  if(ocupado||!vigente()||!lista.length)return;
+  if(ocupado||!vigente()||!cargadas)return;
   const desde=new Date(primero+"T00:00:00Z"),hasta=new Date(ultimo+"T00:00:00Z");
   hasta.setUTCDate(hasta.getUTCDate()+1);
   if(!Number.isFinite(+desde)||!Number.isFinite(+hasta)||desde>=hasta||hasta-desde>32*86400000){out.textContent="Elige fechas válidas: máximo 32 días y la fecha final no puede ser anterior a la inicial.";return;}
@@ -124,6 +127,19 @@ function inicializarAuditoriaFinancieraGRUK(){
   const progreso=add(out,"p","Comenzando la revisión…"),resultados=add(out,"div","");
   let revisadas=0,fallidas=0,problemas=0,sinComprobar=0;
   try{
+   if(!lista.length){
+    try{
+     const params=new URLSearchParams({sedeId:claims.sedeId,desde:primero,hasta:ultimo,precision:"exact",cobertura:"1"});
+     const res=await grukFetch("/api/finanzas/resumen/"+encodeURIComponent(claims.empresaId)+"?"+params,{cache:"no-store"}),body=await res.json();
+     if(!vigente())return;
+     const r=body.resumenExacto;
+     if(!res.ok||!body.ok||r?.unidad!=="COP"||![r.ingresos,r.gastos].every(v=>typeof v==="string"&&/^\\d+\\.\\d{2}$/.test(v)))throw Error("resumen");
+     progreso.textContent="Consulta de ventas y gastos registrados (no es una auditoría completa).";
+     add(resultados,"p","Ventas pagadas registradas: "+r.ingresos+" COP");add(resultados,"p","Gastos registrados: "+r.gastos+" COP");
+     add(resultados,"p","Aún no podemos comprobar cuánto dinero tienes disponible ni si los saldos cuadran. Registra dónde guardas tu dinero para completar la revisión.");
+    }catch{if(vigente())progreso.textContent="No pudimos consultar tus ventas y gastos. Intenta nuevamente.";}
+    return;
+   }
    // Sequential requests reuse the existing scoped audit endpoint, avoiding a burst or a new backend.
    for(const x of lista){
     if(!vigente())return;
@@ -142,7 +158,7 @@ function inicializarAuditoriaFinancieraGRUK(){
   }finally{ocupado=false;if(vigente())botones();}
  }
  general.addEventListener("click",()=>revisar(cuentas.slice(),primeros,ultimos));
- form.addEventListener("submit",event=>{event.preventDefault();const seleccion=cuentas.find(x=>x.id===cuenta.value);if(seleccion)void revisar([seleccion],form.elements.desde.value,form.elements.hasta.value);});
+ form.addEventListener("submit",event=>{event.preventDefault();const seleccion=cuentas.find(x=>x.id===cuenta.value);if(seleccion||!cuentas.length)void revisar(seleccion?[seleccion]:[],form.elements.desde.value,form.elements.hasta.value);});
 }
 
 function inicializarAlertasAuditoriaGRUK(){

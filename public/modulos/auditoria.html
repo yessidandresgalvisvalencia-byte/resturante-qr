@@ -5,8 +5,9 @@
     <h2>Salud financiera de tu negocio</h2>
     <p>GRUK revisa los registros de efectivo, bancos y otras cuentas de dinero de esta sede sin mover ni modificar tu dinero.</p>
     <button id="auditoriaGeneral" type="button" disabled>Revisar todo mi dinero</button>
+    <button id="auditoriaConfigurarDinero" type="button" hidden>Agregar dónde tengo mi dinero</button>
     <p id="auditoriaCuentaEstado" role="status">Buscando dónde tienes registrado el dinero de tu negocio…</p>
-    <p>La revisión general consulta los últimos siete días completos. Si falta información, GRUK te lo dirá.</p>
+    <p>La revisión general consulta los últimos siete días completos. Si aún no registraste tus cuentas, podrás consultar las ventas y gastos registrados.</p>
     <details>
       <summary>Quiero revisar una cuenta o unas fechas específicas</summary>
       <form id="auditoriaFinancieraForm">
@@ -15,7 +16,7 @@
         <small>Por ejemplo, la caja del negocio, tu cuenta bancaria o una billetera digital registrada.</small>
         <label>Primer día que quieres revisar <input name="desde" type="date" required></label>
         <label>Último día que quieres revisar <input name="hasta" type="date" required></label>
-        <small>Máximo 32 días. Las fechas se cuentan en hora universal; en Colombia cada día de consulta empieza a las 7 p. m. del día anterior.</small>
+        <small>Máximo 32 días. Las fechas corresponden a los días de registro del sistema.</small>
         <button type="submit" disabled>Revisar el dinero seleccionado</button>
       </form>
     </details>
