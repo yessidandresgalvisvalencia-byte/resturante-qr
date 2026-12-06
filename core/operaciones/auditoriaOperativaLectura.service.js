@@ -1,0 +1,62 @@
+"use strict";
+const {evaluarOperaciones}=require("./auditoriaOperativa.service");
+const SOURCES=Object.freeze({
+ Inventario:Object.freeze({campos:"_id empresaId sedeId anulado cantidad estado fechaVencimiento",actual:true}),
+ MovimientoInventario:Object.freeze({campos:"_id empresaId sedeId fecha tipo motivo cantidad stockAnterior stockNuevo"}),
+ Venta:Object.freeze({campos:"_id empresaId sedeId fecha estado"}),
+ Compra:Object.freeze({campos:"_id empresaId sedeId fecha estado proveedor numeroDocumento"})
+});
+const oid=v=>typeof v==="string"&&/^[a-f0-9]{24}$/.test(v);
+const MAX_ACTIVAS=5;
+let activas=0;
+function models(){
+ return {connection:require("mongoose").connection,Sede:require("../../models/sede"),Inventario:require("../../models/Inventario"),MovimientoInventario:require("../../models/MovimientoInventario"),Venta:require("../../models/Venta"),Compra:require("../../models/Compra")};
+}
+function iso(v){return v instanceof Date&&Number.isFinite(+v)?v.toISOString():null;}
+function scopeFrom({auth,desde,hasta,limite},now){
+ if(!auth||!oid(auth.empresaId)||!oid(auth.sedeId)||!["DUEÑO","ADMIN_SEDE"].includes(auth.rol)||!["ADMIN","PERSONAL","RESTAURANTE","USUARIO"].includes(auth.identityType))return null;
+ if(!iso(desde)||!iso(hasta)||!iso(now)||desde>=hasta||hasta>now||hasta-desde>32*86400000||!Number.isInteger(limite)||limite<1||limite>5000)return null;
+ return {empresaId:auth.empresaId,sedeId:auth.sedeId,desde:iso(desde),hasta:iso(hasta),corte:iso(now)};
+}
+// Internal service only. auth must be populated by existing authenticated middleware.
+async function leerEvidenciaOperativa({auth,desde,hasta,limite=2000}={},deps,clock=()=>new Date()){
+ const scope=scopeFrom({auth,desde,hasta,limite},clock());
+ const fail=codigo=>({completo:false,codigo,snapshots:{}});
+ if(!scope)return fail("ALCANCE_NO_AUTORIZADO_O_INVALIDO");
+ if(activas>=MAX_ACTIVAS)return fail("CAPACIDAD_OPERATIVA_AGOTADA");
+ activas++;
+ let session;
+ try{
+  const d=deps||models(),connection=d.connection;
+  if(!connection||[d.Sede,...Object.keys(SOURCES).map(k=>d[k])].some(m=>!m||m.db!==connection))return fail("CONEXION_INCONSISTENTE");
+  session=await connection.startSession();
+  let resultado;
+  await session.withTransaction(async()=>{
+   const base={empresaId:scope.empresaId,sedeId:scope.sedeId};
+   const sede=await d.Sede.findOne({_id:base.sedeId,empresaId:base.empresaId}).select("_id").maxTimeMS(5000).session(session).lean().exec();
+   if(!sede){resultado=fail("SEDE_NO_DISPONIBLE");return;}
+   const snapshots={};
+   for(const [nombre,config] of Object.entries(SOURCES)){
+    const filtro=config.actual?{...base,anulado:false}:{...base,fecha:{$gte:desde,$lt:hasta}};
+    const rows=await d[nombre].find(filtro).select(config.campos).sort({_id:1}).limit(limite+1).maxTimeMS(5000).session(session).lean().exec();
+    if(rows.length>limite){snapshots[nombre]={...scope,completo:false,codigo:"LIMITE_EXCEDIDO"};continue;}
+    const registros=rows.map(v=>{
+     const {_id,empresaId,sedeId,fecha,fechaVencimiento,...campos}=v;
+     return {...campos,id:String(_id),empresaId:String(empresaId),sedeId:String(sedeId),...(config.actual?{fechaVencimiento:fechaVencimiento==null?null:iso(fechaVencimiento)||"INVALIDA"}:{fecha:iso(fecha)||"INVALIDA"})};
+    });
+    if(registros.some(v=>v.empresaId!==scope.empresaId||v.sedeId!==scope.sedeId)){resultado=fail("EVIDENCIA_FUERA_ALCANCE");return;}
+    snapshots[nombre]={...scope,completo:true,registros};
+   }
+   resultado={scope,snapshots,completo:Object.values(snapshots).every(s=>s.completo),codigo:"LECTURA_OPERATIVA_REGISTRADA",alcance:"FUENTES_INTERNAS_NO_CERTIFICACION_FISICA"};
+  },{readConcern:{level:"snapshot"},readPreference:"primary"});
+  return resultado||fail("LECTURA_INCOMPLETA");
+ }catch{return fail("LECTURA_OPERATIVA_NO_DISPONIBLE");}
+ finally{try{if(session)await session.endSession();}finally{activas--;}}
+}
+async function ejecutarAuditoriaOperativa(args,deps,clock){
+ const evidencia=await leerEvidenciaOperativa(args,deps,clock);
+ if(!evidencia.scope)return {completo:false,codigo:evidencia.codigo,controles:[]};
+ const controles=evaluarOperaciones(evidencia);
+ return {scope:evidencia.scope,completo:evidencia.completo,codigo:evidencia.codigo,controles,fuentes:Object.fromEntries(Object.entries(evidencia.snapshots).map(([k,v])=>[k,{completo:v.completo,codigo:v.codigo||"REGISTROS_LEIDOS"}]))};
+}
+module.exports={leerEvidenciaOperativa,ejecutarAuditoriaOperativa};
