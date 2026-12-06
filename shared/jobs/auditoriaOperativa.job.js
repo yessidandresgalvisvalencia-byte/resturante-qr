@@ -27,7 +27,8 @@ function iniciarAuditoriaOperativaJob({io}={}){
  const {registrarMejoras}=require("../../core/operaciones/auditoriaOperativaMejoras.service");
  const Intervencion=require("../../models/AuditoriaOperativaIntervencion");
  const seguir=(informe,{session})=>registrarSeguimiento(informe,{Seguimiento,Outbox,session});
- const cerrar=async(informe,{session})=>{const n=await seguir(informe,{session});return n+await registrarMejoras(informe,Outbox,{session,Historico,Intervencion});};
+ // Closed calendar periods are not interchangeable with rolling 24h lifecycle observations.
+ const cerrar=(informe,{session})=>registrarMejoras(informe,Outbox,{session,Historico,Intervencion});
  const {entregarOperativas}=require("../../core/operaciones/auditoriaOperativaSocket.service");
  async function indicesValidos(){
   if(!iniciarAutoOperativa())return false;
