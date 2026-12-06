@@ -14,7 +14,7 @@ on:
       - 'public/modulos/auditoria.html'
       - '.github/workflows/auditoria-session-mongo.yml'
   push:
-    branches: [test/auditoria-sesion-mongo-real, test/auditoria-http-informe-real, test/auditoria-browser-real]
+    branches: [test/auditoria-sesion-mongo-real, test/auditoria-http-informe-real, test/auditoria-browser-real, test/auditoria-socket-real]
 permissions:
   contents: read
 jobs:
@@ -33,7 +33,7 @@ jobs:
       - run: npm ci --include=dev
       - name: Install isolated browser test dependency
         run: |
-          npm install --no-save --package-lock=false playwright@1.56.1
+          npm install --no-save --package-lock=false playwright@1.56.1 socket.io-client@4.8.3
           npx playwright install --with-deps chromium
       - name: Start isolated MongoDB replica set
         run: |
@@ -54,7 +54,8 @@ jobs:
           set -euo pipefail
           node --test --test-reporter=tap test/gruk/auditoria-sesion-mongodb-real.integration.test.js | tee audit-session.tap
           grep -Fq 'AUDIT_BROWSER_REAL_PASS' audit-session.tap
-          grep -Eq '^# pass 3$' audit-session.tap
+          grep -Fq 'AUDIT_SOCKET_REAL_PASS' audit-session.tap
+          grep -Eq '^# pass 4$' audit-session.tap
           grep -Eq '^# skipped 0$' audit-session.tap
           grep -Eq '^# fail 0$' audit-session.tap
       - uses: actions/upload-artifact@v4

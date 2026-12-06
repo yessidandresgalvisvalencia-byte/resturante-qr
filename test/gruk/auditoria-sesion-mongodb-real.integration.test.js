@@ -198,3 +198,73 @@ test("real MongoDB HTTP audit: financial report and scoped Cerebro evidence", {s
   }finally{await mongoose.disconnect();if(previous===undefined)delete process.env.JWT_SECRET;else process.env.JWT_SECRET=previous;}
  }
 });
+
+test("real Socket.IO and MongoDB: audit delivery, acknowledgement, isolation and revocation", {skip: !enabled, timeout: 90000}, async()=>{
+ const http=require("node:http"),jwt=require("jsonwebtoken"),{Server}=require("socket.io");
+ const {io:client}=require("socket.io-client");
+ const {createSocketAuthMiddleware}=require("../../core/auth/socketAuth.middleware");
+ const {entregarAlertasAuditoria}=require("../../core/finanzas/auditoriaSocket.service");
+ const {crearControlEmisiones}=require("../../core/finanzas/auditoriaAlertas.service");
+ const dbName="gruk_audit_socket_ci_"+randomUUID().replace(/-/g,"");
+ const previous=process.env.JWT_SECRET,secret=randomUUID()+randomUUID();
+ const clients=[];let io,server;
+ try{
+  process.env.JWT_SECRET=secret;
+  await mongoose.connect(uri,{dbName,serverSelectionTimeoutMS:5000});
+  assert.equal(mongoose.connection.name,dbName);
+  server=http.createServer();io=new Server(server);
+  io.use(createSocketAuthMiddleware());
+  await new Promise((resolve,reject)=>{server.once("error",reject);server.listen(0,"127.0.0.1",resolve);});
+  const url="http://127.0.0.1:"+server.address().port;
+  const oid=()=>String(new mongoose.Types.ObjectId());
+  const empresaId=oid(),sedeId=oid(),otra=oid(),otraSede=oid();
+  async function identity(overrides={}){
+   const nonce=randomUUID();
+   const admin=await Admin.create({restaurantId:nonce,usuario:nonce,password:"fixture-only"});
+   const claims={sub:String(admin._id),empresaId,sedeId,rol:"ADMIN_SEDE",identityType:"ADMIN",tokenVersion:0,...overrides};
+   return {admin,claims};
+  }
+  const sign=(claims)=>jwt.sign(claims,secret,{algorithm:"HS256"});
+  async function connect(token,expectSuccess=true){
+   const socket=client(url,{auth:{token},transports:["websocket"],forceNew:true,reconnection:false,autoConnect:false,timeout:5000});
+   clients.push(socket);
+   const events=[];
+   socket.on("gruk:auditoria:alerta",(a,ack)=>{events.push(a);if(typeof ack==="function")ack({clave:a.clave,recibida:true});});
+   await new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>reject(Error("socket connection timeout")),6000);
+    socket.once("connect",()=>{clearTimeout(timer);expectSuccess?resolve():reject(Error("unexpected authorized connection"));});
+    socket.once("connect_error",e=>{clearTimeout(timer);expectSuccess?reject(e):resolve();});
+    socket.connect();
+   });
+   return {socket,events};
+  }
+  const a=await identity(),owner=await identity({rol:"DUEÑO"}),b=await identity({empresaId:otra}),c=await identity({sedeId:otraSede}),employee=await identity({rol:"EMPLEADO"});
+  const A=await connect(sign(a.claims)),O=await connect(sign(owner.claims)),B=await connect(sign(b.claims)),C=await connect(sign(c.claims)),E=await connect(sign(employee.claims));
+  await connect("invalid",false);
+  const alert={empresaId,sedeId,clave:"fixture-alert-1",control:"AF-C003",tipo:"HALLAZGO_FINANCIERO",prioridad:"ALTA",codigo:"DUPLICADO",evidencia:{privado:123}};
+  const expected={clave:alert.clave,control:alert.control,tipo:alert.tipo,prioridad:alert.prioridad,codigo:alert.codigo};
+  const filter=crearControlEmisiones();
+  const first=await entregarAlertasAuditoria(io,filter.pendientes([alert,alert]));
+  assert.equal(first.entregas,2);assert.deepEqual(first.clavesConfirmadas,[alert.clave]);
+  assert.deepEqual(A.events,[expected]);assert.deepEqual(O.events,[expected]);
+  for(const excluded of [B,C,E])assert.deepEqual(excluded.events,[]);
+  filter.registrar(first.clavesConfirmadas);assert.deepEqual(filter.pendientes([alert]),[]);
+  const restricted={...alert,clave:"owner-only",soloDueno:true};
+  const second=await entregarAlertasAuditoria(io,[restricted]);assert.equal(second.entregas,1);assert.equal(O.events.length,2);assert.equal(A.events.length,1);
+  assert.equal(await revocarIdentidad({identityType:"ADMIN",usuarioId:a.admin._id}),true);
+  const third=await entregarAlertasAuditoria(io,[{...alert,clave:"after-revoke"}]);assert.equal(third.entregas,1);assert.equal(A.events.length,1);assert.equal(O.events.length,3);
+  A.socket.disconnect();
+  await connect(sign(a.claims),false);
+  const renewed=await connect(sign({...a.claims,tokenVersion:1}));
+  const fourth=await entregarAlertasAuditoria(io,[{...alert,clave:"renewed"}]);assert.equal(fourth.entregas,2);assert.equal(renewed.events.length,1);
+  for(const excluded of [B,C,E])assert.deepEqual(excluded.events,[]);
+  console.log("AUDIT_SOCKET_REAL_PASS");
+ }finally{
+  try{
+   for(const s of clients)s.disconnect();
+   if(io)await new Promise(resolve=>io.close(resolve));
+   else if(server?.listening)await new Promise(resolve=>server.close(resolve));
+   if(mongoose.connection.readyState===1&&mongoose.connection.name===dbName)await mongoose.connection.dropDatabase();
+  }finally{await mongoose.disconnect();if(previous===undefined)delete process.env.JWT_SECRET;else process.env.JWT_SECRET=previous;}
+ }
+});
