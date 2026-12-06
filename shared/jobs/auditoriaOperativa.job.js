@@ -10,14 +10,16 @@ function iniciarAuditoriaOperativaJob({io}={}){
  const coordinar=crearCoordinacionOperativa({Empresa});
  const Outbox=require("../../models/AuditoriaOperativaOutbox");
  const Seguimiento=require("../../models/AuditoriaOperativaSeguimiento");
+ const Checkpoint=require("../../models/AuditoriaOperativaReconciliacion");
+ const {crearReconciliacionOperativa}=require("../../core/operaciones/auditoriaOperativaReconciliacion.service");
  const {registrarSeguimiento}=require("../../core/operaciones/auditoriaOperativaSeguimiento.service");
  const {registrarMejoras}=require("../../core/operaciones/auditoriaOperativaMejoras.service");
  const seguir=async(informe,{session})=>{const n=await registrarSeguimiento(informe,{Seguimiento,Outbox,session});return n+await registrarMejoras(informe,Outbox,{session});};
  const {entregarOperativas}=require("../../core/operaciones/auditoriaOperativaSocket.service");
  async function indicesValidos(){
-  const [h,o,s]=await Promise.all([Historico.collection.indexes(),Outbox.collection.indexes(),Seguimiento.collection.indexes()]);
+  const [h,o,s,r]=await Promise.all([Historico.collection.indexes(),Outbox.collection.indexes(),Seguimiento.collection.indexes(),Checkpoint.collection.indexes()]);
   const valid=(list,name,key)=>list.some(i=>i.name===name&&i.unique&&!i.sparse&&!i.partialFilterExpression&&JSON.stringify(i.key)===JSON.stringify(key));
-  return valid(h,"uniq_operativa_periodo_v1",{empresaId:1,sedeId:1,desde:1,hasta:1,version:1})&&valid(o,"uniq_operativa_alerta",{empresaId:1,sedeId:1,clave:1})&&valid(s,"uniq_operativa_seguimiento",{empresaId:1,sedeId:1,control:1});
+  return valid(h,"uniq_operativa_periodo_v1",{empresaId:1,sedeId:1,desde:1,hasta:1,version:1})&&valid(o,"uniq_operativa_alerta",{empresaId:1,sedeId:1,clave:1})&&valid(s,"uniq_operativa_seguimiento",{empresaId:1,sedeId:1,control:1})&&valid(r,"uniq_operativa_reconciliacion",{empresaId:1,sedeId:1});
  }
  const ciclo=crearCicloOperativo({Sede,Empresa,Historico,coordinar,encolar:seguir});
  const {crearVigilanciaOperativa}=require("../../core/operaciones/auditoriaOperativaVigilancia.service");
@@ -26,6 +28,8 @@ function iniciarAuditoriaOperativaJob({io}={}){
  const {crearObservadorOperativo}=require("../../core/operaciones/auditoriaOperativaObservador.service");
  const observador=crearObservadorOperativo({modelos:{Inventario:require("../../models/Inventario"),MovimientoInventario:require("../../models/MovimientoInventario"),Venta:require("../../models/Venta"),Compra:require("../../models/Compra"),AsistenciaLaboral:require("../../models/AsistenciaLaboral"),Pedido:require("../../models/pedido")},avisar:vigilancia.avisar,onError:()=>console.warn("[GRUK OPERATIVA] fuente de eventos interrumpida")});
  cron.schedule("*/1 * * * *",()=>{observador.iniciar();return vigilancia.revisar().catch(()=>console.warn("[GRUK OPERATIVA] vigilancia no disponible"));},{noOverlap:true,timezone:"America/Bogota"});
+ const reconciliar=crearReconciliacionOperativa({Sede,Empresa,Checkpoint,coordinar,seguir,indicesValidos});
+ cron.schedule("*/2 * * * *",async()=>{try{console.info("[GRUK OPERATIVA] reconciliacion",await reconciliar());}catch{console.warn("[GRUK OPERATIVA] reconciliacion no disponible");}},{noOverlap:true,timezone:"America/Bogota"});
  let cursor=null;
  if(io)deliveryTask=cron.schedule("*/5 * * * *",async()=>{
   try{
