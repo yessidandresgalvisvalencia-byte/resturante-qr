@@ -1,0 +1,62 @@
+"use strict";
+const mongoose=require("mongoose");
+const crypto=require("node:crypto");
+const Venta=require("../../models/Venta");
+const Sede=require("../../models/sede");
+const Movimiento=require("./models/MovimientoCaja");
+const Cuenta=require("./models/CuentaTesoreria");
+const {cents,safeCents}=require("./dineroExacto");
+const {confirmarVentaEnTransaccion}=require("./caja.service");
+const {emitirVentaCompletada}=require("../../services/ventas.service");
+const error=(statusCode,message)=>Object.assign(Error(message),{statusCode});
+const oid=v=>typeof v==="string"&&/^[a-f0-9]{24}$/i.test(v);
+const metodos=new Set(["efectivo","transferencia","tarjeta","nequi","daviplata","otro"]);
+async function scope(auth){
+ if(!auth||!["DUEÑO","ADMIN_SEDE"].includes(auth.rol)||!["ADMIN","RESTAURANTE","USUARIO","PERSONAL"].includes(auth.identityType)||![auth.empresaId,auth.sedeId,auth.usuarioId].every(oid))throw error(403,"Vuelve a iniciar sesión con una sede autorizada");
+ if(!await Sede.exists({_id:auth.sedeId,empresaId:auth.empresaId}))throw error(403,"Sede no autorizada");
+ return {empresaId:auth.empresaId,sedeId:auth.sedeId};
+}
+function validar(b){
+ if(!b||typeof b!=="object"||Array.isArray(b)||Object.keys(b).some(k=>!["operacionId","cliente","descripcion","total","metodo","cuentaId","recibido"].includes(k)))throw error(400,"Datos de pago inválidos");
+ if(typeof b.operacionId!=="string"||!/^[a-f0-9-]{36}$/i.test(b.operacionId)||!metodos.has(b.metodo)||typeof b.cliente!=="string"||b.cliente.trim().length>120||typeof b.descripcion!=="string"||!b.descripcion.trim()||b.descripcion.trim().length>500||b.cuentaId!=null&&!oid(b.cuentaId))throw error(400,"Completa los datos del pago");
+ let total,recibido;
+ try{if(typeof b.total!=="string"||b.total.length>20)throw Error();total=cents(b.total);recibido=b.metodo==="efectivo"&&typeof b.recibido==="string"&&b.recibido.length<=20?cents(b.recibido):b.metodo==="efectivo"?0n:total;if(total<=0n||recibido<total)throw Error();}catch{throw error(400,"Revisa el valor y el dinero recibido");}
+ return {operacionId:b.operacionId,cliente:b.cliente.trim(),descripcion:b.descripcion.trim(),total:safeCents(total),metodo:b.metodo,cuentaId:b.cuentaId||null,recibido:safeCents(recibido),cambio:safeCents(recibido-total)};
+}
+function presentar(v,m){return {id:String(v._id),fecha:v.fecha,cliente:v.metadata?.clienteCaja||"",descripcion:v.concepto,total:v.total,metodo:v.metodoPago,recibido:v.metadata?.recibido,cambio:v.metadata?.cambio,estado:v.estado,cuentaId:m?.cuentaTesoreriaId||null,asignacion:m?.estadoAsignacionCuenta||"SIN_ASIGNAR",tipoVenta:"manual"};}
+async function registrar(auth,body){
+ const s=await scope(auth),b=validar(body);
+ const origenId=new mongoose.Types.ObjectId(crypto.createHash("sha256").update(s.empresaId+":"+s.sedeId+":"+b.operacionId).digest("hex").slice(0,24));
+ const filtro={...s,origen:"caja_manual",origenId};
+ const huella=crypto.createHash("sha256").update(JSON.stringify(b)).digest("hex");
+ const session=await mongoose.startSession();let result,post;
+ async function ejecutar(){
+  post=null;
+  let venta=await Venta.findOne(filtro).session(session);
+  if(venta){
+   if(venta.metadata?.huellaCaja!==huella||venta.estado!=="pagada")throw error(409,"Este pago ya existe con otros datos o fue anulado");
+   const m=await Movimiento.findOne({...s,origenTipo:"VENTA",origenId:venta._id,tipoAsiento:"CONFIRMACION",deletedAt:null}).session(session).lean();
+   if(!m||await Movimiento.exists({...s,movimientoOriginalId:m._id,tipoAsiento:"REVERSION",deletedAt:null}).session(session))throw error(409,"El pago necesita revisión antes de confirmarlo");
+   result={pago:presentar(venta,m),repetido:true};return;
+  }
+  // The server chooses only a unique configured branch account; never guess.
+  let cuentaId=b.cuentaId;
+  if(!cuentaId){const cuentas=await Cuenta.find({...s,estado:"activa",deletedAt:null,moneda:"COP",metodosPagoAsociados:b.metodo}).select("_id").limit(2).session(session).lean();if(cuentas.length>1)throw error(409,"Elige dónde recibiste el pago");if(cuentas.length===1)cuentaId=String(cuentas[0]._id);}
+  [venta]=await Venta.create([{...filtro,concepto:b.descripcion,cantidad:1,precioUnitario:b.total,total:b.total,metodoPago:b.metodo,estado:"pagada",metadata:{huellaCaja:huella,clienteCaja:b.cliente,recibido:b.recibido,cambio:b.cambio,usuarioCaja:auth.usuarioId,costoCongelado:false,costoFuente:"NO_CONFIGURADO"}}],{session});
+  const m=await confirmarVentaEnTransaccion({venta,cuentaId,usuarioId:auth.usuarioId,session});
+  result={pago:presentar(venta,m),repetido:false};post=venta;
+ }
+ try{
+  try{await session.withTransaction(ejecutar);}catch(e){if(e.code!==11000)throw e;await session.withTransaction(ejecutar);}
+ }finally{await session.endSession();}
+ if(post){try{emitirVentaCompletada(post);}catch(e){console.error("[CAJA] evento posterior pendiente de conciliación");}}
+ return result;
+}
+async function historial(auth){
+ const s=await scope(auth);
+ const ventas=await Venta.find({...s,origen:"caja_manual"}).sort({fecha:-1,_id:-1}).limit(100).lean();
+ const movimientos=await Movimiento.find({...s,origenTipo:"VENTA",origenId:{$in:ventas.map(v=>v._id)},tipoAsiento:"CONFIRMACION",deletedAt:null}).lean();
+ const mapa=new Map(movimientos.map(m=>[String(m.origenId),m]));
+ return ventas.map(v=>presentar(v,mapa.get(String(v._id))));
+}
+module.exports={registrar,historial,scope,validar};
