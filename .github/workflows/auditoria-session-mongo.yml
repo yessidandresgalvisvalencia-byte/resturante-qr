@@ -81,7 +81,7 @@ jobs:
           set -euo pipefail
           git rev-parse HEAD > regression-commit.txt
           # Local disposable database only; do not use deployment secrets.
-          export GRUK_TEST_MONGO_URI='mongodb://127.0.0.1:27017/gruk_regression_test?replicaSet=rs0'
+          export GRUK_TEST_MONGO_URI='mongodb://127.0.0.1:27017/gruk_offline_test?replicaSet=rs0'
           export GRUK_TEST_MONGO_DISPOSABLE=1
           # Serialize database-sharing fixtures in this additional run.
           npm run check:syntax
@@ -93,7 +93,12 @@ jobs:
           grep -E '# SKIP|# TODO' gruk-regression.tap > regression-exceptions.txt || true
           # Separate database-less URI required by disposable P0-04 fixtures.
           export GRUK_TEST_MONGO_URI='mongodb://127.0.0.1:27017/?replicaSet=rs0'
-          node --test --test-concurrency=1 --test-reporter=tap test/gruk/*.test.js | tee gruk-disposable.tap
+          # Only P0-04 fixtures: offline tests require the named URI above.
+          # Discover exact files by the original test titles, not by broad glob.
+          mapfile -t disposable < <(grep -lE 'P0-04: real MongoDB enforces tenant and branch-scoped catalog reads|P0-04: disposable Mongo real paid order|P0-04 MongoDB integration configuration is explicit and safe|P0-04 MongoDB: origin uniqueness' test/gruk/*.test.js)
+          test "${#disposable[@]}" -gt 0
+          printf '%s\n' "${disposable[@]}" > regression-disposable-files.txt
+          node --test --test-concurrency=1 --test-reporter=tap "${disposable[@]}" | tee gruk-disposable.tap
           grep -Eq '^# fail 0$' gruk-disposable.tap
           grep -Eq '^# cancelled 0$' gruk-disposable.tap
           grep -E '# SKIP|# TODO' gruk-disposable.tap > regression-disposable-exceptions.txt || true
@@ -111,6 +116,7 @@ jobs:
             regression-exceptions.txt
             gruk-disposable.tap
             regression-disposable-exceptions.txt
+            regression-disposable-files.txt
       - name: Cleanup
         if: always()
         run: docker rm -f audit-session-mongo || true
