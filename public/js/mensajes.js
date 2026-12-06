@@ -136,7 +136,7 @@ window.enviarMensajeLaboralGRUK = enviarMensajeLaboralGRUK;
 (function(){
  "use strict";
  let canal=null,token=null,alertas=new Map(),enabled=false,loading=null;
- const valid=a=>a&&/^[a-f0-9]{64}$/.test(a.clave)&&/^AO-C0(?:3[3-9]|40)$/.test(a.control)&&["REVISION","REVISION_PRIORITARIA"].includes(a.prioridad)&&["NUEVO","PERSISTENTE","ESCALADO","REINCIDENTE","RESUELTO_OBSERVADO"].includes(a.tipo)&&["titulo","mensaje","recomendacion","verificacion"].every(k=>typeof a[k]==="string"&&a[k].length<=1000);
+ const valid=a=>a&&/^[a-f0-9]{64}$/.test(a.clave)&&/^AO-C0(?:3[3-9]|40)$/.test(a.control)&&["REVISION","REVISION_PRIORITARIA"].includes(a.prioridad)&&["NUEVO","PERSISTENTE","ESCALADO","REINCIDENTE","RESUELTO_OBSERVADO","MEJORA_OBSERVADA"].includes(a.tipo)&&["titulo","mensaje","recomendacion","verificacion"].every(k=>typeof a[k]==="string"&&a[k].length<=1000);
  const current=()=>token&&token===localStorage.getItem("grukAuthToken");
  function limpiar(){if(canal)canal.disconnect();canal=null;alertas.clear();enabled=false;token=null;pintar();}
  function pintar(){
@@ -149,7 +149,7 @@ window.enviarMensajeLaboralGRUK = enviarMensajeLaboralGRUK;
   if(!alertas.size){const p=document.createElement("p");p.textContent="No hay alertas registradas en la consulta actual.";root.appendChild(p);}
   for(const a of [...alertas.values()].reverse()){
    const item=document.createElement("article");item.className="card";
-   for(const [tag,text] of [["h3",a.titulo],["p",a.prioridad+" · "+a.tipo],["p","Área responsable: "+(a.areaResponsable||"Dirección")],["p",a.mensaje],["p","Recomendación: "+a.recomendacion],["p","Verificación: "+a.verificacion],["small","Referencia: "+a.control]]){
+   for(const [tag,text] of [["h3",a.titulo],["p",a.tipo==="MEJORA_OBSERVADA"?"Resultado favorable":a.prioridad+" · "+a.tipo],["p","Área responsable: "+(a.areaResponsable||"Dirección")],["p",a.mensaje],["p","Recomendación: "+a.recomendacion],["p","Verificación: "+a.verificacion],["small","Referencia: "+a.control]]){
     const n=document.createElement(tag);n.textContent=text;item.appendChild(n);
    }
    root.appendChild(item);
