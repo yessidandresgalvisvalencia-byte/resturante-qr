@@ -6,8 +6,49 @@ const moneda=v=>Number(v).toLocaleString("es-CO",{style:"currency",currency:"COP
 const estado=t=>$c("resultadoCaja").textContent=t;
 const api=async(url,options={})=>{const r=await grukFetch(url,{cache:"no-store",...options});const d=await r.json();if(!r.ok||!d.ok){const e=Error(d.error||"No pudimos consultar GRUK");e.status=r.status;throw e;}return d;};
 function par(root,txt){const p=document.createElement("p");p.textContent=txt;root.appendChild(p);return p;}
+function instalarPagoMixto(){
+ if(!contextoCaja?.pagosMixtosHabilitados)return;
+ const selector=$c("metodoPagoCaja");
+ if(![...selector.options].some(o=>o.value==="mixto"))selector.add(new Option("Pago mixto","mixto"));
+ const panel=document.createElement("section");panel.id="componentesCaja";panel.hidden=true;
+ const titulo=document.createElement("h4");titulo.textContent="Distribución del pago";panel.appendChild(titulo);
+ const filas=document.createElement("div");filas.id="filasMixtasCaja";panel.appendChild(filas);
+ const agregar=document.createElement("button");agregar.type="button";agregar.textContent="Agregar método de pago";agregar.addEventListener("click",()=>{if(vigente()&&!pendiente&&!ocupado&&filas.children.length<20)agregarComponenteCaja();});panel.appendChild(agregar);
+ const info=par(panel,"");info.id="totalMixtoCaja";info.setAttribute("role","status");
+ $c("estadoCuentaCaja").after(panel);
+ agregarComponenteCaja();agregarComponenteCaja();
+ $c("totalCaja").addEventListener("input",actualizarTotalMixtoCaja);
+}
+function agregarComponenteCaja(){
+ const filas=$c("filasMixtasCaja"),fila=document.createElement("div");fila.className="card";
+ const metodo=document.createElement("select");metodo.dataset.campo="metodo";metodo.setAttribute("aria-label","Método del componente");
+ for(const o of $c("metodoPagoCaja").options)if(o.value!=="mixto")metodo.add(new Option(o.text,o.value));
+ const monto=document.createElement("input");monto.dataset.campo="monto";monto.inputMode="decimal";monto.placeholder="Importe recibido";monto.setAttribute("aria-label","Importe del componente");
+ const cuenta=document.createElement("select");cuenta.dataset.campo="cuenta";cuenta.setAttribute("aria-label","Cuenta del componente");
+ const cuentas=()=>{const disponibles=cuentasCaja.filter(x=>x.metodosPagoAsociados?.includes(metodo.value));cuenta.replaceChildren(new Option(disponibles.length?"Elige cuenta":"Sin cuenta configurada",""));for(const a of disponibles)cuenta.add(new Option(a.nombre,a._id));if(disponibles.length===1)cuenta.value=disponibles[0]._id;};
+ metodo.addEventListener("change",cuentas);monto.addEventListener("input",actualizarTotalMixtoCaja);
+ const quitar=document.createElement("button");quitar.type="button";quitar.textContent="Quitar componente";quitar.addEventListener("click",()=>{if(!pendiente&&!ocupado&&filas.children.length>2){fila.remove();actualizarTotalMixtoCaja();}});
+ fila.append(metodo,monto,cuenta,quitar);filas.appendChild(fila);cuentas();actualizarTotalMixtoCaja();
+}
+function centavosCaja(valor){
+ if(typeof valor!=="string"||valor.length>20||!/^\d+(\.\d{1,2})?$/.test(valor))throw Error("Ingresa un importe válido");
+ const [a,b=""]=valor.split(".");return BigInt(a)*100n+BigInt((b+"00").slice(0,2));
+}
+function componentesCaja(){
+ const filas=[...$c("filasMixtasCaja").children];
+ return filas.map(f=>{const metodo=f.querySelector('[data-campo="metodo"]').value,monto=f.querySelector('[data-campo="monto"]').value,cuenta=f.querySelector('[data-campo="cuenta"]');if(centavosCaja(monto)<=0n)throw Error("Cada componente debe ser positivo");if(!cuenta.value&&cuenta.options.length>1)throw Error("Elige la cuenta de cada componente");return {metodo,monto,cuentaId:cuenta.value||null};});
+}
+function actualizarTotalMixtoCaja(){
+ const info=$c("totalMixtoCaja");if(!info)return;
+ try{const total=centavosCaja($c("totalCaja").value),suma=componentesCaja().reduce((a,p)=>a+centavosCaja(p.monto),0n);info.textContent=suma===total&&total>0n?"Distribución completa.":"Distribuye exactamente el total de la venta.";}catch{info.textContent="Completa los importes y cuentas de cada componente.";}
+}
 function actualizarCuentas(){
  const select=$c("cuentaCaja"),metodo=$c("metodoPagoCaja").value;
+ const panel=$c("componentesCaja"),mixto=metodo==="mixto";
+ if(panel)panel.hidden=!mixto;
+ $c("dineroRecibidoCaja").hidden=mixto;
+ select.hidden=mixto;
+ if(mixto){select.replaceChildren(new Option("Distribución por componente",""));select.disabled=true;$c("estadoCuentaCaja").textContent="Registra el importe neto recibido en cada método.";actualizarTotalMixtoCaja();return;}
  const opciones=cuentasCaja.filter(c=>Array.isArray(c.metodosPagoAsociados)&&c.metodosPagoAsociados.includes(metodo));
  select.replaceChildren(new Option(opciones.length?"Elige dónde recibiste el pago":"Sin cuenta configurada",""));
  for(const c of opciones)select.add(new Option(c.nombre,c._id));
@@ -18,6 +59,7 @@ function actualizarCuentas(){
 function bloquear(){
  for(const id of ["clienteCaja","descripcionCaja","tipoVentaCaja","totalCaja","metodoPagoCaja","dineroRecibidoCaja"])$c(id).disabled=!!pendiente||ocupado;
  $c("cuentaCaja").disabled=!!pendiente||ocupado||$c("cuentaCaja").options.length===1;
+ const panel=$c("componentesCaja");if(panel)for(const el of panel.querySelectorAll("input,select,button"))el.disabled=!!pendiente||ocupado;
  $c("guardarCaja").disabled=!vigente()||ocupado;
  $c("guardarCaja").textContent=pendiente?"Reintentar el mismo pago":"Guardar pago";
  const p=$c("pendienteCaja");p.replaceChildren();
@@ -34,7 +76,7 @@ function historicos(){
  if(n)par(root,"Estos pagos no se suman automáticamente: primero hay que comprobar si ya existen en GRUK.");
 }
 async function cargarHistorialCaja(){
- try{const d=await api("/api/facturacion/caja/pagos");if(!vigente())return;const root=$c("historialCaja");root.replaceChildren();for(const p of d.pagos){const card=document.createElement("article");card.className="card";par(card,p.cliente||"Cliente no indicado");par(card,p.descripcion);par(card,moneda(p.total)+" · "+p.metodo+" · "+new Date(p.fecha).toLocaleString("es-CO"));par(card,p.estado==="anulada"?"Anulado":p.asignacion==="ASIGNADA"?"Pago registrado en su cuenta":"Pago registrado; falta asignar cuenta");if(p.estado==="pagada"&&p.asignacion==="SIN_ASIGNAR"){
+ try{const d=await api("/api/facturacion/caja/pagos");if(!vigente())return;const root=$c("historialCaja");root.replaceChildren();for(const p of d.pagos){const card=document.createElement("article");card.className="card";par(card,p.cliente||"Cliente no indicado");par(card,p.descripcion);par(card,moneda(p.total)+" · "+p.metodo+" · "+new Date(p.fecha).toLocaleString("es-CO"));par(card,p.estado==="anulada"?"Anulado":p.asignacion==="ASIGNADA"?"Pago registrado en su cuenta":"Pago registrado; falta asignar cuenta");if(p.metodo!=="mixto"&&p.estado==="pagada"&&p.asignacion==="SIN_ASIGNAR"){
  const select=document.createElement("select");select.setAttribute("aria-label","¿Dónde recibiste el pago?");select.add(new Option("Elige dónde recibiste el pago",""));
  for(const c of cuentasCaja.filter(c=>c.metodosPagoAsociados?.includes(p.metodo)))select.add(new Option(c.nombre,c._id));
  const btn=document.createElement("button");btn.type="button";btn.textContent="Asignar dinero a una cuenta";btn.disabled=true;
@@ -42,7 +84,10 @@ async function cargarHistorialCaja(){
  btn.addEventListener("click",async()=>{if(!vigente()||!select.value)return;btn.disabled=true;try{await api("/api/facturacion/caja/pagos/"+encodeURIComponent(p.id)+"/asignar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({cuentaId:select.value})});if(vigente()){estado("El dinero ya aparece en tu cuenta.");await cargarHistorialCaja();}}catch(e){if(vigente())estado(e.message);btn.disabled=false;}});
  if(select.options.length>1){card.append(select,btn);}else{par(card,"Primero registra una cuenta para este método de pago en Finanzas.");const link=document.createElement("a");link.href="/admin.html";link.textContent="Ir al panel de GRUK";card.appendChild(link);}
  }
- if(p.tipoVenta==="manual"){
+ if(p.metodo==="mixto"){
+  for(const parte of p.componentes||[]){const nombre=cuentasCaja.find(x=>String(x._id)===String(parte.cuentaId))?.nombre||"Sin cuenta asignada";par(card,parte.metodo+" · "+nombre+" · "+moneda(parte.monto)+" · Devuelto: "+moneda(parte.totalDevuelto)+" · Restante: "+moneda(parte.saldoPorDevolver));}
+  par(card,"Devuelto en total: "+moneda(p.totalDevuelto)+" · Restante: "+moneda(p.saldoPorDevolver));
+ }else if(p.tipoVenta==="manual"){
  const restante=p.saldoPorDevolver;
  if(Number.isFinite(p.totalDevuelto)&&Number.isFinite(restante)){
   par(card,"Devuelto: "+moneda(p.totalDevuelto)+" · Pendiente por devolver: "+moneda(restante));
@@ -81,7 +126,7 @@ async function iniciarCajaGRUK(){
   const raw=localStorage.getItem(clavePendiente);if(raw){pendiente=JSON.parse(raw);if(!pendiente||typeof pendiente.operacionId!=="string")throw Error("Revisa el pago pendiente");}
   const data=await api("/api/tesoreria/cuentas?sedeId="+encodeURIComponent(d.sedeId));
   if(!vigente())return;cuentasCaja=data.cuentas.filter(c=>String(c.sedeId)===d.sedeId);
-  actualizarCuentas();bloquear();historicos();await cargarHistorialCaja();
+  instalarPagoMixto();actualizarCuentas();bloquear();historicos();await cargarHistorialCaja();
  }catch(e){estado(e.message||"No pudimos abrir Caja. Vuelve a iniciar sesión.");}
 }
 function calcularCaja(){
@@ -94,15 +139,25 @@ function calcularCaja(){
 async function guardarPagoCaja(){
  if(!vigente()||ocupado)return;
  if(!pendiente){
+  if($c("metodoPagoCaja").value==="mixto"){
+   if(!contextoCaja.pagosMixtosHabilitados)return;
+   try{
+    const total=$c("totalCaja").value,descripcion=$c("descripcionCaja").value.trim(),componentes=componentesCaja();
+    if(!descripcion||centavosCaja(total)<=0n||componentes.reduce((a,p)=>a+centavosCaja(p.monto),0n)!==centavosCaja(total))throw Error("Distribuye exactamente el total de la venta");
+    const b={operacionId:crypto.randomUUID(),cliente:$c("clienteCaja").value.trim(),descripcion,total,componentes};
+    localStorage.setItem(clavePendiente,JSON.stringify(b));pendiente=b;
+   }catch(e){estado(e.message);return;}
+  }else{
   const cuentaId=$c("cuentaCaja").value||null;
   if(!cuentaId&&$c("cuentaCaja").options.length>1){estado("Elige dónde recibiste el pago.");return;}
   const b={operacionId:crypto.randomUUID(),cliente:$c("clienteCaja").value.trim(),descripcion:$c("descripcionCaja").value.trim(),total:$c("totalCaja").value,metodo:$c("metodoPagoCaja").value,cuentaId,recibido:$c("dineroRecibidoCaja").value};
   if(!b.descripcion||!/^\d+(\.\d{1,2})?$/.test(b.total)||Number(b.total)<=0||b.metodo==="efectivo"&&Number(b.recibido)<Number(b.total)){estado("Completa la descripción, el valor y el dinero recibido.");return;}
   try{localStorage.setItem(clavePendiente,JSON.stringify(b));pendiente=b;}catch{estado("No pudimos conservar el identificador de reintento. No se envió el pago.");return;}
+  }
  }
  ocupado=true;bloquear();estado("Guardando en GRUK…");
  try{
-  const d=await api("/api/facturacion/caja/pagos",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(pendiente)});
+  const d=await api(Array.isArray(pendiente.componentes)?"/api/facturacion/caja/pagos-mixtos":"/api/facturacion/caja/pagos",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(pendiente)});
   if(!vigente())return;
   if(!d.pago?.id||d.pago.estado!=="pagada")throw Error("Respuesta sin confirmación");
   localStorage.removeItem(clavePendiente);pendiente=null;ultimoPagoCaja=d.pago;
