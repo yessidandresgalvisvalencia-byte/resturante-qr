@@ -1,354 +1,86 @@
-const paramsCaja = new URLSearchParams(window.location.search);
-
-let restaurantIdCaja = null;
-let contextoCaja = null;
-let claveCaja = null;
-let tokenCaja = null;
-function escaparCaja(valor) { return String(valor ?? "").replace(/[&<>"\']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","\'":"&#39;"}[c])); }
-async function iniciarCajaGRUK() {
-  try {
-    const contexto = await cargarContextoEmpresaGRUK();
-    if (paramsCaja.has("restaurantId") && paramsCaja.get("restaurantId") !== contexto.restaurantId) throw new Error("Contexto incorrecto");
-    tokenCaja = localStorage.getItem("grukAuthToken");
-    contextoCaja = contexto;
-    restaurantIdCaja = contexto.restaurantId;
-    claveCaja = restaurantIdCaja ? "pagos_caja_" + restaurantIdCaja : "pagos_caja_empresa_" + contexto.empresaId + "_sede_" + contexto.sedeId;
-    if (!restaurantIdCaja) document.querySelector('#tipoVentaCaja option[value="qr"]').disabled = true;
-    cargarHistorialCaja();
-  } catch (error) {
-    document.getElementById("resultadoCaja").textContent = "Caja requiere una sesión empresarial autorizada.";
-  }
+"use strict";
+const $c=id=>document.getElementById(id);
+let contextoCaja=null,tokenCaja=null,cuentasCaja=[],pendiente=null,ultimoPagoCaja=null,ocupado=false,clavePendiente=null;
+const vigente=()=>contextoCaja&&tokenCaja===localStorage.getItem("grukAuthToken");
+const moneda=v=>Number(v).toLocaleString("es-CO",{style:"currency",currency:"COP",minimumFractionDigits:2});
+const estado=t=>$c("resultadoCaja").textContent=t;
+const api=async(url,options={})=>{const r=await grukFetch(url,{cache:"no-store",...options});const d=await r.json();if(!r.ok||!d.ok){const e=Error(d.error||"No pudimos consultar GRUK");e.status=r.status;throw e;}return d;};
+function par(root,txt){const p=document.createElement("p");p.textContent=txt;root.appendChild(p);return p;}
+function actualizarCuentas(){
+ const select=$c("cuentaCaja"),metodo=$c("metodoPagoCaja").value;
+ const opciones=cuentasCaja.filter(c=>Array.isArray(c.metodosPagoAsociados)&&c.metodosPagoAsociados.includes(metodo));
+ select.replaceChildren(new Option(opciones.length?"Elige dónde recibiste el pago":"Sin cuenta configurada",""));
+ for(const c of opciones)select.add(new Option(c.nombre,c._id));
+ if(opciones.length===1)select.value=opciones[0]._id;
+ select.disabled=!opciones.length||!!pendiente;
+ $c("estadoCuentaCaja").textContent=!opciones.length?"Puedes guardar el pago en GRUK; quedará pendiente de asignar a una cuenta. No se sumará a un saldo hasta resolverlo.":opciones.length>1?"Elige una de tus cuentas.":"Encontramos la cuenta configurada para este método.";
 }
-function cajaAutorizada() {
-  if (claveCaja && contextoCaja && tokenCaja && tokenCaja === localStorage.getItem("grukAuthToken")) return true;
-  alert("Caja requiere una sesión empresarial autorizada.");
-  return false;
+function bloquear(){
+ for(const id of ["clienteCaja","descripcionCaja","tipoVentaCaja","totalCaja","metodoPagoCaja","dineroRecibidoCaja"])$c(id).disabled=!!pendiente||ocupado;
+ $c("cuentaCaja").disabled=!!pendiente||ocupado||$c("cuentaCaja").options.length===1;
+ $c("guardarCaja").disabled=!vigente()||ocupado;
+ $c("guardarCaja").textContent=pendiente?"Reintentar el mismo pago":"Guardar pago";
+ const p=$c("pendienteCaja");p.replaceChildren();
+ if(pendiente)par(p,"Pago pendiente de confirmación: "+moneda(pendiente.total)+" · "+pendiente.descripcion+". No registres nuevamente esta venta.");
 }
-
-let ultimoPagoCaja = null;
-
-function formatoCOPCaja(valor) {
-return "$" + Math.round(Number(valor || 0)).toLocaleString("es-CO");
+function historicos(){
+ const root=$c("historicoLocalCaja");root.replaceChildren();
+ const keys=["pagos_caja_empresa_"+contextoCaja.empresaId+"_sede_"+contextoCaja.sedeId];
+ if(contextoCaja.restaurantId)keys.push("pagos_caja_"+contextoCaja.restaurantId);
+ let n=0,otros=0;
+ for(const k of keys){try{const rows=JSON.parse(localStorage.getItem(k)||"[]");if(!Array.isArray(rows))continue;for(const x of rows){if(!x||String(x.empresaId)!==contextoCaja.empresaId||String(x.sedeId)!==contextoCaja.sedeId){otros++;continue;}n++;par(root,String(x.fecha||"Fecha sin verificar")+" · "+String(x.descripcion||"Pago anterior")+" · "+moneda(x.total)+" · Pendiente de conciliación");}}catch{par(root,"Hay un archivo local que no pudimos leer. Se conserva sin cambios.");}}
+ if(!n)par(root,"No encontramos pagos anteriores de esta sede en este dispositivo.");
+ if(otros)par(root,"Hay registros locales sin empresa o sede verificable. Se conservan sin importar.");
+ if(n)par(root,"Estos pagos no se suman automáticamente: primero hay que comprobar si ya existen en GRUK.");
 }
-
-function calcularCaja() {
-if (!cajaAutorizada()) return;
-const total = Number(document.getElementById("totalCaja").value || 0);
-const recibido = Number(document.getElementById("dineroRecibidoCaja").value || 0);
-const metodo = document.getElementById("metodoPagoCaja").value;
-
-if (!Number.isFinite(total) || total <= 0) { alert("Ingresa un total válido"); return; }
-let cambio = 0;
-
-if (metodo === "Efectivo") {
-cambio = recibido - total;
-
-if (!Number.isFinite(recibido) || recibido < total) {
-alert("El dinero recibido es menor al total a pagar");
-return;
+async function cargarHistorialCaja(){
+ try{const d=await api("/api/facturacion/caja/pagos");if(!vigente())return;const root=$c("historialCaja");root.replaceChildren();for(const p of d.pagos){const card=document.createElement("article");card.className="card";par(card,p.cliente||"Cliente no indicado");par(card,p.descripcion);par(card,moneda(p.total)+" · "+p.metodo+" · "+new Date(p.fecha).toLocaleString("es-CO"));par(card,p.estado==="anulada"?"Anulado":p.asignacion==="ASIGNADA"?"Pago registrado en su cuenta":"Pago registrado; falta asignar cuenta");root.appendChild(card);}if(!d.pagos.length)par(root,"Todavía no hay pagos manuales registrados.");ultimoPagoCaja=d.pagos.find(p=>p.estado==="pagada")||null;}catch{if(vigente())$c("historialCaja").textContent="No pudimos cargar el historial. No significa que no haya pagos.";}
 }
+async function iniciarCajaGRUK(){
+ try{
+  const t=localStorage.getItem("grukAuthToken"),d=await api("/api/facturacion/caja/contexto");
+  if(!t||t!==localStorage.getItem("grukAuthToken"))throw Error("Sesión no válida");
+  const r=new URLSearchParams(location.search).get("restaurantId");if(r&&r!==d.restaurantId)throw Error("Negocio no autorizado");
+  contextoCaja=d;tokenCaja=t;clavePendiente="gruk_caja_pendiente_"+d.empresaId+"_"+d.sedeId;
+  const raw=localStorage.getItem(clavePendiente);if(raw){pendiente=JSON.parse(raw);if(!pendiente||typeof pendiente.operacionId!=="string")throw Error("Revisa el pago pendiente");}
+  const data=await api("/api/tesoreria/cuentas?sedeId="+encodeURIComponent(d.sedeId));
+  if(!vigente())return;cuentasCaja=data.cuentas.filter(c=>String(c.sedeId)===d.sedeId);
+  actualizarCuentas();bloquear();historicos();await cargarHistorialCaja();
+ }catch(e){estado(e.message||"No pudimos abrir Caja. Vuelve a iniciar sesión.");}
 }
-
-document.getElementById("resultadoCaja").innerHTML = `
-<div class="card">
-<h3>Resultado de caja</h3>
-
-<p><strong>Total a pagar:</strong> ${formatoCOPCaja(total)}</p>
-<p><strong>Método de pago:</strong> ${metodo}</p>
-
-${
-metodo === "Efectivo"
-? `
-<p><strong>Dinero recibido:</strong> ${formatoCOPCaja(recibido)}</p>
-<p><strong>Cambio / devuelta:</strong> ${formatoCOPCaja(cambio)}</p>
-`
-: `
-<p><strong>Pago registrado:</strong> No requiere cálculo de cambio.</p>
-`
+function calcularCaja(){
+ if(!vigente())return;const total=Number($c("totalCaja").value),r=Number($c("dineroRecibidoCaja").value);
+ if(!Number.isFinite(total)||total<=0){estado("Ingresa un valor válido");return;}
+ if($c("metodoPagoCaja").value!=="efectivo"){estado("Este método no requiere devuelta.");return;}
+ if(!Number.isFinite(r)||r<total){estado("El dinero recibido es menor al total.");return;}
+ estado("Devuelta: "+moneda(r-total));
 }
-</div>
-`;
+async function guardarPagoCaja(){
+ if(!vigente()||ocupado)return;
+ if(!pendiente){
+  const cuentaId=$c("cuentaCaja").value||null;
+  if(!cuentaId&&$c("cuentaCaja").options.length>1){estado("Elige dónde recibiste el pago.");return;}
+  const b={operacionId:crypto.randomUUID(),cliente:$c("clienteCaja").value.trim(),descripcion:$c("descripcionCaja").value.trim(),total:$c("totalCaja").value,metodo:$c("metodoPagoCaja").value,cuentaId,recibido:$c("dineroRecibidoCaja").value};
+  if(!b.descripcion||!/^\d+(\.\d{1,2})?$/.test(b.total)||Number(b.total)<=0||b.metodo==="efectivo"&&Number(b.recibido)<Number(b.total)){estado("Completa la descripción, el valor y el dinero recibido.");return;}
+  try{localStorage.setItem(clavePendiente,JSON.stringify(b));pendiente=b;}catch{estado("No pudimos conservar el identificador de reintento. No se envió el pago.");return;}
+ }
+ ocupado=true;bloquear();estado("Guardando en GRUK…");
+ try{
+  const d=await api("/api/facturacion/caja/pagos",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(pendiente)});
+  if(!vigente())return;
+  if(!d.pago?.id||d.pago.estado!=="pagada")throw Error("Respuesta sin confirmación");
+  localStorage.removeItem(clavePendiente);pendiente=null;ultimoPagoCaja=d.pago;
+  for(const id of ["clienteCaja","descripcionCaja","totalCaja","dineroRecibidoCaja"])$c(id).value="";
+  estado(d.pago.asignacion==="ASIGNADA"?"Pago guardado. El dinero ya aparece en tu cuenta.":"Pago guardado en GRUK. Falta indicar dónde recibiste el dinero.");
+  await cargarHistorialCaja();
+ }catch(e){if(vigente()){if([400,403,409].includes(e.status))estado(e.message+" · Conservamos el pago pendiente para revisarlo, sin crear otro.");else estado("No pudimos confirmar el pago. Reintenta el mismo pago.");}}
+ finally{ocupado=false;if(vigente()){actualizarCuentas();bloquear();}}
 }
-
-function guardarPagoCaja() {
-  if (!cajaAutorizada()) return;
-  const cliente = document.getElementById("clienteCaja").value.trim();
-  const descripcion = document.getElementById("descripcionCaja").value.trim();
-  const total = Number(document.getElementById("totalCaja").value || 0);
-  const metodo = document.getElementById("metodoPagoCaja").value;
-  const tipoVenta = document.getElementById("tipoVentaCaja").value;
-  const recibido = Number(document.getElementById("dineroRecibidoCaja").value || 0);
-
-  const documentoCliente =
-  document.getElementById("documentoClienteCaja")?.value.trim() || "";
-
-const correoCliente =
-  document.getElementById("correoClienteCaja")?.value.trim() || "";
-
-  if (!cliente || !descripcion || !Number.isFinite(total) || total <= 0 || (!restaurantIdCaja && tipoVenta !== "manual")) {
-    alert("Completa cliente/mesa, descripción y total");
-    return;
-  }
-
-  let cambio = 0;
-
-  if (metodo === "Efectivo") {
-    if (!Number.isFinite(recibido) || recibido < total) {
-      alert("El dinero recibido es menor al total");
-      return;
-    }
-    cambio = recibido - total;
-  }
-
-  const pago = {
-    id: Date.now(),
-    numeroInternoGruk: Date.now(),
-    restaurantId: restaurantIdCaja,
-    empresaId: contextoCaja.empresaId,
-    sedeId: contextoCaja.sedeId,
-
-    tipoVenta,
-
-    cliente,
-documentoCliente,
-correoCliente,
-descripcion,
-
-
-    total,
-    metodo,
-    recibido,
-    cambio,
-
-    facturaElectronica: {
-      enviadaDIAN: false,
-      estado: "pendiente",
-      numeroDIAN: null,
-      cufe: null,
-      pdfUrl: null,
-      xmlUrl: null,
-      mensaje: "Factura interna GRUK. Pendiente de validación DIAN."
-    },
-
-    fecha: new Date().toISOString()
-  };
-
-  const pagos =
-    JSON.parse(localStorage.getItem(claveCaja)) || [];
-
-  pagos.push(pago);
-
-  localStorage.setItem(
-    claveCaja,
-    JSON.stringify(pagos)
-  );
-
-  ultimoPagoCaja = pago;
-  if (restaurantIdCaja) facturarPagoCaja(pago);
-
-  alert("Pago guardado en este dispositivo. No implica registro contable centralizado.");
-
-  cargarHistorialCaja();
+function imprimirFacturaCaja(){
+ if(!vigente()||!ultimoPagoCaja)return;
+ const p=ultimoPagoCaja,w=window.open("","_blank");if(!w){estado("Permite abrir la ventana de impresión.");return;}
+ const doc=w.document;doc.title="Comprobante interno GRUK";const root=doc.body;
+ for(const line of ["GRUK · Comprobante interno (no es factura electrónica DIAN)","Pago "+p.id,p.cliente||"Cliente no indicado",p.descripcion,moneda(p.total),p.metodo,new Date(p.fecha).toLocaleString("es-CO")]){const e=doc.createElement("p");e.textContent=line;root.appendChild(e);}w.print();
 }
-async function facturarPagoCaja(pago) {
-  try {
-    const res = await grukFetch("/api/facturacion/caja", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(pago),
-    });
-
-    const data = await res.json();
-
-    console.log("Respuesta facturación:", data);
-
-    if (data.ok && data.factura) {
-      pago.facturaElectronica.estado = data.factura.estado || "simulada";
-      pago.facturaElectronica.mensaje = data.factura.mensaje || "";
-      pago.facturaElectronica.numeroDIAN = data.factura.reference_code || null;
-
-      const pagos =
-        JSON.parse(localStorage.getItem(claveCaja)) || [];
-
-      const pagosActualizados = pagos.map((p) =>
-        p.id === pago.id ? pago : p
-      );
-
-      localStorage.setItem(
-        claveCaja,
-        JSON.stringify(pagosActualizados)
-      );
-
-      ultimoPagoCaja = pago;
-    }
-  } catch (error) {
-    console.error("Error enviando factura a backend:", error);
-  }
-}
-function cargarHistorialCaja() {
-const pagos =
-JSON.parse(localStorage.getItem(claveCaja)) || [];
-
-const contenedor =
-document.getElementById("historialCaja");
-
-contenedor.innerHTML = "";
-
-pagos
-.slice()
-.reverse()
-.forEach(pago => {
-contenedor.innerHTML += `
-<div class="card">
-<h3>${escaparCaja(pago.cliente)}</h3>
-<p><strong>Total:</strong> ${formatoCOPCaja(pago.total)}</p>
-<p><strong>Método:</strong> ${escaparCaja(pago.metodo)}</p>
-<p>
-<strong>Origen:</strong>
-${
-pago.tipoVenta === "manual"
-? "💵 Venta manual"
-: "📲 Pedido QR"
-}
-</p>
-<p><strong>Recibido:</strong> ${formatoCOPCaja(pago.recibido)}</p>
-<p><strong>Cambio:</strong> ${formatoCOPCaja(pago.cambio)}</p>
-<p><strong>Fecha:</strong> ${new Date(pago.fecha).toLocaleString("es-CO")}</p>
-<p><strong>Pedido:</strong><br>${escaparCaja(pago.descripcion)}</p>
-</div>
-`;
-});
-}
-
-function imprimirFacturaCaja() {
-  if (!cajaAutorizada()) return;
-  if (!ultimoPagoCaja) {
-    const pagos =
-      JSON.parse(localStorage.getItem(claveCaja)) || [];
-
-    ultimoPagoCaja = pagos[pagos.length - 1];
-  }
-
-  if (!ultimoPagoCaja) {
-    alert("Primero guarda un pago");
-    return;
-  }
-
-  const pago = ultimoPagoCaja;
-
-  const factura = `
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<title>Factura interna GRUK</title>
-
-<style>
-body{
-font-family:Arial, sans-serif;
-padding:30px;
-color:#111;
-}
-
-.factura{
-max-width:380px;
-margin:auto;
-border:1px solid #ddd;
-padding:20px;
-border-radius:12px;
-}
-
-h1,h2{
-text-align:center;
-margin:6px 0;
-}
-
-hr{
-border:none;
-border-top:1px dashed #999;
-margin:14px 0;
-}
-
-p{
-font-size:14px;
-margin:6px 0;
-}
-
-.total{
-font-size:20px;
-font-weight:bold;
-}
-
-.estado-dian{
-background:#f3f3f3;
-padding:8px;
-border-radius:8px;
-margin:10px 0;
-}
-</style>
-</head>
-
-<body>
-
-<div class="factura">
-<h1>GRUK</h1>
-<h2>Factura interna de venta</h2>
-
-<hr>
-
-<p><strong>Empresa / Restaurante ID:</strong> ${escaparCaja(pago.restaurantId || pago.empresaId)}</p>
-<p><strong>Cliente / Mesa:</strong> ${escaparCaja(pago.cliente)}</p>
-<p><strong>Fecha:</strong> ${new Date(pago.fecha).toLocaleString("es-CO")}</p>
-<p><strong>N° interno GRUK:</strong> ${pago.numeroInternoGruk || pago.id}</p>
-
-<div class="estado-dian">
-<p><strong>Estado DIAN:</strong> ${pago.facturaElectronica?.estado || "pendiente"}</p>
-<p><strong>N° DIAN:</strong> ${pago.facturaElectronica?.numeroDIAN || "Pendiente"}</p>
-<p><strong>CUFE:</strong> ${pago.facturaElectronica?.cufe || "Pendiente"}</p>
-</div>
-
-<hr>
-
-<p><strong>Pedido:</strong></p>
-<p>${escaparCaja(pago.descripcion)}</p>
-
-<hr>
-
-<p class="total">Total: ${formatoCOPCaja(pago.total)}</p>
-<p><strong>Método:</strong> ${escaparCaja(pago.metodo)}</p>
-<p>
-<strong>Origen:</strong>
-${
-  pago.tipoVenta === "manual"
-    ? "💵 Venta manual"
-    : "📲 Pedido QR"
-}
-</p>
-<p><strong>Recibido:</strong> ${formatoCOPCaja(pago.recibido)}</p>
-<p><strong>Cambio:</strong> ${formatoCOPCaja(pago.cambio)}</p>
-
-<hr>
-
-<p style="text-align:center;">
-Gracias por tu compra.
-</p>
-</div>
-
-<script>
-window.print();
-</script>
-
-</body>
-</html>
-`;
-
-  const ventana = window.open("", "_blank");
-
-  ventana.document.open();
-  ventana.document.write(factura);
-  ventana.document.close();
-}
-
+$c("metodoPagoCaja").addEventListener("change",actualizarCuentas);
 iniciarCajaGRUK();
