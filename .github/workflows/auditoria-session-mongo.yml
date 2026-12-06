@@ -16,13 +16,13 @@ on:
       - 'public/modulos/auditoria.html'
       - '.github/workflows/auditoria-session-mongo.yml'
   push:
-    branches: [test/auditoria-sesion-mongo-real, test/auditoria-http-informe-real, test/auditoria-browser-real, test/auditoria-socket-real, test/auditoria-trust-gate, feature/gruk-auditoria-financiera]
+    branches: [test/auditoria-sesion-mongo-real, test/auditoria-http-informe-real, test/auditoria-browser-real, test/auditoria-socket-real, test/auditoria-trust-gate, test/auditoria-regresion-final, feature/gruk-auditoria-financiera]
 permissions:
   contents: read
 jobs:
   session-certification:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 40
     env:
       AUDIT_BROWSER_REQUIRED: '1'
       NODE_ENV: test
@@ -75,6 +75,53 @@ jobs:
           for expected in 'real Mongo fenced audit chain append' 'real Mongo audit fencing across independent connections' 'real Mongo emission guard stops after lease loss' 'real Mongo abandoned lease recovery' 'real Mongo incident pending alert survives' 'authenticated audit chain detects' 'HMAC rejects forged checksum' 'audit key rotation preserves' 'all twenty financial controls' 'AUDIT_BROWSER_REAL_PASS' 'AUDIT_SOCKET_REAL_PASS'; do
             grep -Fq "$expected" audit-trust.tap
           done
+      - name: Execute full GRUK regression gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD > regression-commit.txt
+          # Local disposable database only; do not use deployment secrets.
+          export GRUK_TEST_MONGO_URI='mongodb://127.0.0.1:27017/gruk_offline_test?replicaSet=rs0'
+          export GRUK_TEST_MONGO_DISPOSABLE=1
+          # Serialize database-sharing fixtures in this additional run.
+          npm run check:syntax
+          node --test --test-concurrency=1 --test-reporter=tap test/gruk/*.test.js | tee gruk-regression.tap
+          grep -Eq '^# fail 0$' gruk-regression.tap
+          grep -Eq '^# cancelled 0$' gruk-regression.tap
+          grep -Eq '^# todo 0$' gruk-regression.tap
+          grep -Eq '^# tests [1-9][0-9]*$' gruk-regression.tap
+          grep -E '^# (tests|pass|fail|cancelled|skipped|todo) ' gruk-regression.tap > regression-summary.txt
+          grep -E '# SKIP|# TODO' gruk-regression.tap > regression-exceptions.txt || true
+          # Separate database-less URI required by disposable P0-04 fixtures.
+          export GRUK_TEST_MONGO_URI='mongodb://127.0.0.1:27017/'
+          export GRUK_P004_TEST_MONGO_URI='mongodb://127.0.0.1:27017/'
+          export GRUK_P004_TEST_DB='gruk_p004_isolated_test'
+          # Only P0-04 fixtures: offline tests require the named URI above.
+          # Discover exact files by the original test titles, not by broad glob.
+          mapfile -t disposable < <(grep -lE 'P0-04: real MongoDB enforces tenant and branch-scoped catalog reads|P0-04: disposable Mongo real paid order|P0-04 MongoDB integration configuration is explicit and safe|P0-04 MongoDB: origin uniqueness' test/gruk/*.test.js)
+          test "${#disposable[@]}" -gt 0
+          printf '%s\n' "${disposable[@]}" > regression-disposable-files.txt
+          # Exact loopback URI without query parameters is required by both guards.
+          grep -nE 'process\.env\.|[Ss]kip\(|[Dd]isposable|[Ll]oopback|[Rr]eplicaSet' "${disposable[@]}" > regression-disposable-guards.txt
+          cat regression-disposable-guards.txt
+          node --test --test-concurrency=1 --test-reporter=tap "${disposable[@]}" | tee gruk-disposable.tap
+          grep -Eq '^# skipped 0$' gruk-disposable.tap
+          grep -Eq '^# pass 5$' gruk-disposable.tap
+          grep -Eq '^# skipped 4$' gruk-regression.tap
+          node - <<'NODE'
+          const fs = require('node:fs'), assert = require('node:assert/strict');
+          const lines = p => fs.readFileSync(p, 'utf8').split('\n');
+          const omitted = lines('gruk-regression.tap').filter(l => /^ok \d+ - .* # SKIP/.test(l)).map(l => l.replace(/^ok \d+ - /,'').split(' # SKIP')[0]);
+          const passed = new Set(lines('gruk-disposable.tap').filter(l => /^ok \d+ - /.test(l) && !/ # (SKIP|TODO)/.test(l)).map(l => l.replace(/^ok \d+ - /,'')));
+          assert.equal(omitted.length,4);
+          assert.equal(new Set(omitted).size,4);
+          for (const name of omitted) assert.ok(passed.has(name), 'Uncertified: '+name);
+          console.log('REGRESSION_COVERAGE_COMPLETE: all four omitted tests passed in isolated supplemental run');
+          NODE
+          grep -Eq '^# todo 0$' gruk-disposable.tap
+          grep -Eq '^# fail 0$' gruk-disposable.tap
+          grep -Eq '^# cancelled 0$' gruk-disposable.tap
+          grep -E '# SKIP|# TODO' gruk-disposable.tap > regression-disposable-exceptions.txt || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -83,6 +130,14 @@ jobs:
             audit-session.tap
             audit-trust.tap
             audit-trust-files.txt
+            gruk-regression.tap
+            regression-commit.txt
+            regression-summary.txt
+            regression-exceptions.txt
+            gruk-disposable.tap
+            regression-disposable-exceptions.txt
+            regression-disposable-files.txt
+            regression-disposable-guards.txt
       - name: Cleanup
         if: always()
         run: docker rm -f audit-session-mongo || true
