@@ -10,7 +10,8 @@ function periodoCerrado(now){
  const end=Math.floor((+now-5*3600000)/DAY)*DAY+5*3600000;
  return {desde:new Date(end-DAY),hasta:new Date(end)};
 }
-function crearCicloOperativo({Sede,Empresa,Historico,auditar=ejecutarAuditoriaOperativa,persistir=guardarHistorico,coordinar,clock=()=>new Date(),limite=10}={}){
+function crearCicloOperativo({Sede,Empresa,Historico,auditar=ejecutarAuditoriaOperativa,persistir=guardarHistorico,coordinar,encolar,clock=()=>new Date(),limite=10}={}){
+ if(encolar&&typeof coordinar!=="function")throw Error("COORDINACION_REQUERIDA");
  if(!Sede||!Empresa||!Historico||!Number.isInteger(limite)||limite<1||limite>25)throw Error("CONFIGURACION_INVALIDA");
  let ocupado=false,cursor=null;
  return async function ciclo(){
@@ -33,7 +34,12 @@ function crearCicloOperativo({Sede,Empresa,Historico,auditar=ejecutarAuditoriaOp
      // Trusted internal job context; not accepted from an HTTP request.
      const informe=await auditar({auth:{empresaId,sedeId,rol:"DUEÑO",identityType:"ADMIN"},desde,hasta});
      if(!informe?.completo||informe.scope?.empresaId!==empresaId||informe.scope?.sedeId!==sedeId||informe.scope?.desde!==desde.toISOString()||informe.scope?.hasta!==hasta.toISOString()||!Array.isArray(informe.controles)||informe.controles.some(c=>c.estado==="ERROR"))return "INCOMPLETO";
-     const r=protegido?await protegido(session=>persistir(informe,Historico,{session})):await persistir(informe,Historico);
+     const r=protegido?await protegido(async session=>{
+      const guardado=await persistir(informe,Historico,{session});
+      // Only enqueue on the initial successful close, in the very same transaction.
+      if(guardado.estado==="GUARDADO"&&encolar)await encolar(informe,{session});
+      return guardado;
+     }):await persistir(informe,Historico);
      return r.estado;
      };
      const resultado=coordinar?await coordinar(empresaId,trabajo):{estado:"COMPLETADO",resultado:await trabajo()};
