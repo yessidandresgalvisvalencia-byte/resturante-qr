@@ -98,7 +98,12 @@ jobs:
           mapfile -t disposable < <(grep -lE 'P0-04: real MongoDB enforces tenant and branch-scoped catalog reads|P0-04: disposable Mongo real paid order|P0-04 MongoDB integration configuration is explicit and safe|P0-04 MongoDB: origin uniqueness' test/gruk/*.test.js)
           test "${#disposable[@]}" -gt 0
           printf '%s\n' "${disposable[@]}" > regression-disposable-files.txt
+          # Capture fixture guard requirements before changing any configuration.
+          grep -nE 'process\.env\.|[Ss]kip\(|[Dd]isposable|[Ll]oopback|[Rr]eplicaSet' "${disposable[@]}" > regression-disposable-guards.txt
+          cat regression-disposable-guards.txt
           node --test --test-concurrency=1 --test-reporter=tap "${disposable[@]}" | tee gruk-disposable.tap
+          grep -Eq '^# skipped 0$' gruk-disposable.tap
+          grep -Eq '^# todo 0$' gruk-disposable.tap
           grep -Eq '^# fail 0$' gruk-disposable.tap
           grep -Eq '^# cancelled 0$' gruk-disposable.tap
           grep -E '# SKIP|# TODO' gruk-disposable.tap > regression-disposable-exceptions.txt || true
@@ -117,6 +122,7 @@ jobs:
             gruk-disposable.tap
             regression-disposable-exceptions.txt
             regression-disposable-files.txt
+            regression-disposable-guards.txt
       - name: Cleanup
         if: always()
         run: docker rm -f audit-session-mongo || true
