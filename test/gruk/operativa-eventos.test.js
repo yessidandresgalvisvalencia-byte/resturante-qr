@@ -1,0 +1,11 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {crearTraza,prepararTransicion}=require("../../core/operaciones/auditoriaOperativaEventos.service");
+const empresaId="a".repeat(24),sedeId="b".repeat(24),ahora=new Date("2026-12-01T12:00:00Z");
+const pedido=()=>({empresaId,sedeId,estado:"pendiente",trazaOperativa:crearTraza({empresaId,sedeId,plazoMinutos:15,ahora})});
+const trans=(p,estado,fecha=new Date(+ahora+60000))=>prepararTransicion({pedido:p,empresaId,sedeId,estado,ahora:fecha});
+test("operational event creation records only valid tenant and server date",()=>{const p=pedido();assert.equal(p.trazaOperativa.eventos[0].plazoMs,900000);assert.equal(crearTraza({empresaId,sedeId:"bad",ahora}),null);assert.equal(crearTraza({empresaId,sedeId,ahora,plazoMinutos:NaN}).eventos[0].plazoMs,null);});
+test("operational event transition uses atomic compare and append",()=>{const p=pedido(),r=trans(p,"preparando");assert.equal(r.modo,"CAPTURAR");assert.equal(r.filtro.estado,"pendiente");assert.equal(r.filtro["trazaOperativa.eventos.id"],p.trazaOperativa.eventos[0].id);assert.equal(r.update.$push["trazaOperativa.eventos"].secuencia,1);assert.equal(p.trazaOperativa.eventos.length,1);});
+test("operational event retries and legacy orders never fabricate history",()=>{const p=pedido();assert.equal(trans(p,"pendiente").modo,"REPETIDO");delete p.trazaOperativa;assert.equal(trans(p,"preparando").modo,"SIN_TRAZA");});
+test("operational event skips and backwards clock invalidate completeness",()=>{const p=pedido();for(const r of [trans(p,"listo"),trans(p,"preparando",new Date(+ahora-1))]){assert.equal(r.modo,"INVALIDAR");assert.equal(r.update.$set["trazaOperativa.completa"],false);}});
+test("operational event tenant mismatch and corrupted history fail closed",()=>{const p=pedido();p.empresaId="c".repeat(24);assert.equal(trans(p,"preparando").modo,"DENEGADO");const q=pedido();q.trazaOperativa.eventos[0].secuencia=7;assert.equal(trans(q,"preparando").modo,"TRAZA_INVALIDA");});
