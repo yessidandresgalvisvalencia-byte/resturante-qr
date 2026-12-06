@@ -62,3 +62,59 @@ test("real MongoDB: revocation persists for all four identity models", {
     } finally { await mongoose.disconnect(); }
   }
 });
+
+test("real MongoDB HTTP audit: revoked and unauthorized sessions are denied", {
+  skip: !enabled, timeout: 90000
+}, async () => {
+  const express = require("express"), jwt = require("jsonwebtoken");
+  const nonce = randomUUID().replace(/-/g, "");
+  const dbName = "gruk_audit_http_ci_" + nonce;
+  const secret = randomUUID() + randomUUID();
+  const previous = process.env.JWT_SECRET;
+  let server;
+  try {
+    process.env.JWT_SECRET = secret;
+    await mongoose.connect(uri, { dbName, serverSelectionTimeoutMS: 5000 });
+    assert.equal(mongoose.connection.name, dbName);
+    const admin = await Admin.create({ restaurantId: nonce, usuario: nonce, password: "fixture-only" });
+    const app = express();
+    app.use("/api/cerebro", require("../../routes/cerebro"));
+    server = await new Promise((resolve, reject) => {
+      const s = app.listen(0, "127.0.0.1", () => resolve(s));
+      s.once("error", reject);
+    });
+    const url = "http://127.0.0.1:" + server.address().port + "/api/cerebro/auditoria/financiera";
+    const base = { sub: String(admin._id), empresaId: String(new mongoose.Types.ObjectId()), sedeId: String(new mongoose.Types.ObjectId()), rol: "ADMIN_SEDE", identityType: "ADMIN", tokenVersion: 0 };
+    const sign = (payload, key = secret) => jwt.sign(payload, key, { algorithm: "HS256" });
+    async function check(token, status) {
+      const response = await fetch(url, { headers: token ? { Authorization: "Bearer " + token } : {}, signal: AbortSignal.timeout(10000) });
+      assert.equal(response.status, status);
+      const body = await response.json();
+      assert.equal(body.ok, false);
+      assert.equal(body.informe, undefined);
+    }
+    const old = sign(base);
+    await check(old, 400); // Authenticated; missing financial query parameters.
+    await check(null, 401);
+    await check(sign({...base, exp: 1}), 401);
+    await check(sign(base, "invalid-" + secret), 401);
+    const legacy = {...base}; delete legacy.identityType;
+    await check(sign(legacy), 401);
+    await check(sign({...base, rol: "EMPLEADO"}), 403);
+    await check(sign({...base, sub: String(new mongoose.Types.ObjectId())}), 401);
+    assert.equal(await revocarIdentidad({identityType: "ADMIN", usuarioId: admin._id}), true);
+    await check(old, 401);
+    await check(sign({...base, tokenVersion: 1}), 400);
+    await check(sign({...base, tokenVersion: 1, rol: "EMPLEADO"}), 403);
+  } finally {
+    try {
+      if (server) { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); }
+      if (mongoose.connection.readyState === 1 && mongoose.connection.name === dbName)
+        await mongoose.connection.dropDatabase();
+    } finally {
+      await mongoose.disconnect();
+      if (previous === undefined) delete process.env.JWT_SECRET;
+      else process.env.JWT_SECRET = previous;
+    }
+  }
+});
