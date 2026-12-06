@@ -29,5 +29,27 @@ jobs:
           node --check public/caja.js
       - name: Financial regression tests
         run: node --test test/gruk/dinero-exacto-roundtrip.test.js test/gruk/caja-pago-mixto-validacion.test.js
+      - name: Start isolated MongoDB replica set
+        run: |
+          docker run -d --name gruk-caja-test-mongo -p 127.0.0.1:27017:27017 mongo:7.0 --replSet rs0 --bind_ip_all
+          for i in $(seq 1 60); do
+            if docker exec gruk-caja-test-mongo mongosh --quiet --eval 'db.adminCommand({ping:1}).ok' 2>/dev/null | grep -qx 1; then break; fi
+            sleep 2
+          done
+          docker exec gruk-caja-test-mongo mongosh --quiet --eval 'rs.initiate({_id:"rs0",members:[{_id:0,host:"localhost:27017"}]})'
+          for i in $(seq 1 60); do
+            if docker exec gruk-caja-test-mongo mongosh --quiet --eval 'db.hello().isWritablePrimary' 2>/dev/null | grep -qx true; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - name: Real MongoDB financial tests
+        env:
+          TEST_MONGO_URI: mongodb://127.0.0.1:27017/?replicaSet=rs0&directConnection=true
+        run: node --test test/gruk/caja.test.js test/gruk/tesoreria.test.js
       - name: Existing repository gate
+        env:
+          TEST_MONGO_URI: mongodb://127.0.0.1:27017/?replicaSet=rs0&directConnection=true
         run: npm run gate
+      - name: Remove isolated MongoDB
+        if: always()
+        run: docker rm -f gruk-caja-test-mongo || true
