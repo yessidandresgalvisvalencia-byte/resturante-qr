@@ -179,7 +179,7 @@ async function iniciarAplicacion() {
 
     iniciarJobSuscripciones();
     iniciarCajaJob();
-    iniciarCerebroJob();
+    iniciarCerebroJob({ io });
     iniciarMemoriaJob();
 
     server.listen(PORT, "0.0.0.0", () => {

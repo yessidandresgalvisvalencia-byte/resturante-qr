@@ -282,7 +282,15 @@ async function analyze(empresaId) {
   return reporte.toObject();
 }
 
+// Read-only scoped audit interpretation; deliberately separate from the
+// company-wide KPI report, which must not aggregate branch/account findings.
+function interpretarAuditoria({auth,informe}={}){
+  const {prepararEvidenciaAuditoria}=require("../brain/auditoriaEvidencia.service");
+  return prepararEvidenciaAuditoria({auth,informe});
+}
+
 module.exports = {
+  interpretarAuditoria,
   getRequiredEvents,
   analyze
 };

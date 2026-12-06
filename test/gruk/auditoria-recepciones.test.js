@@ -1,0 +1,14 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {generarAlertasAuditoria}=require("../../core/finanzas/auditoriaAlertas.service");
+const {prepararRecepcion,registrarRecepcion,recuperarRecepciones}=require("../../core/finanzas/auditoriaRecepciones.service");
+const scope={empresaId:"a".repeat(24),sedeId:"b".repeat(24),cuentaId:"c".repeat(24),periodo:"p"};
+const fecha=new Date("2026-12-04T12:00:00Z");
+const [a]=generarAlertasAuditoria({scope,controles:[{control:"AF-C019",estado:"HALLAZGO",codigo:"FALTA"}]});
+test("receipt deterministic for same alert and timestamp",()=>assert.deepEqual(prepararRecepcion(a,fecha),prepararRecepcion(a,fecha)));
+test("tampered tenant invalidates key",()=>assert.throws(()=>prepararRecepcion({...a,empresaId:"d".repeat(24)},fecha),/CLAVE_INCONSISTENTE/));
+test("receipt does not claim human reading",()=>assert.equal(prepararRecepcion(a,fecha).metadata.alcance,"CONFIRMACION_DE_UN_CLIENTE_NO_LECTURA_HUMANA"));
+test("persist uses existing model dependency",async()=>{let saved;const r=await registrarRecepcion(a,fecha,{Auditoria:{create:async e=>{saved=e;}}});assert.equal(r.estado,"REGISTRADO");assert.equal(saved.accion,"ALERTA_CONFIRMADA");});
+test("duplicate without matching record rejected",async()=>{const Auditoria={create:async()=>{throw Object.assign(Error(),{code:11000});},findOne:()=>({select(){return this;},maxTimeMS(){return this;},lean(){return this;},exec:async()=>null})};await assert.rejects(registrarRecepcion(a,fecha,{Auditoria}),/COLISION/);});
+test("recovery scoped and bounded by receipt timestamp",async()=>{let filtro;const Auditoria={distinct:(field,f)=>{assert.equal(field,"metadata.clave");filtro=f;return {maxTimeMS(){return this;},exec:async()=>[a.clave,"foreign"]};}};assert.deepEqual(await recuperarRecepciones([a],fecha,{Auditoria}),[a.clave]);assert.equal(filtro.empresaId,scope.empresaId);assert.equal(filtro.sedeId,scope.sedeId);assert.equal(filtro["metadata.cuentaId"],scope.cuentaId);assert.deepEqual(filtro["metadata.confirmadoAt"],{$gt:"2026-12-03T12:00:00.000Z",$lte:fecha.toISOString()});});
+test("empty recovery performs no query",async()=>assert.deepEqual(await recuperarRecepciones([],fecha,{Auditoria:{}}),[]));

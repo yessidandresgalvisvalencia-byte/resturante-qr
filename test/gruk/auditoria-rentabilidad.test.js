@@ -1,0 +1,14 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {auditarRentabilidad}=require("../../core/finanzas/auditoriaRentabilidad.service");
+const scope={empresaId:"e",sedeId:"s",periodo:"p",moneda:"COP"};
+const row=(extra={})=>({...scope,id:"v",estado:"pagada",precioUnitario:50,total:50,costoUnitario:60,cantidad:1,costoTotal:60,utilidadBruta:-10,margenBruto:-20,...extra});
+const run=registros=>auditarRentabilidad({scope,snapshot:{...scope,completo:true,registros}});
+test("sale below recorded cost",()=>assert.equal(run([row()]).evidencia.hallazgos.find(x=>x.codigo==="VENTA_BAJO_COSTO_REGISTRADO").diferenciaCentavos,"1000"));
+test("incorrect gross profit",()=>assert.ok(run([row({utilidadBruta:10})]).evidencia.hallazgos.some(x=>x.codigo==="UTILIDAD_INCONSISTENTE")));
+test("incorrect gross margin",()=>assert.ok(run([row({margenBruto:20})]).evidencia.hallazgos.some(x=>x.codigo==="MARGEN_DIFIERE_CONTRATO_ACTUAL")));
+test("incorrect recorded cost",()=>assert.ok(run([row({costoTotal:40})]).evidencia.hallazgos.some(x=>x.codigo==="COSTO_TOTAL_INCONSISTENTE")));
+test("void sales excluded",()=>assert.equal(run([row({estado:"anulada"})]).estado,"NO_EVALUABLE"));
+test("zero cost is unverified",()=>assert.ok(run([row({costoUnitario:0,costoTotal:0,utilidadBruta:50,margenBruto:100})]).evidencia.pendientes.some(x=>x.codigo==="COSTO_CERO_NO_ACREDITADO")));
+test("foreign tenant rejected",()=>assert.equal(run([row({empresaId:"x"})]).estado,"ERROR"));
+test("duplicate sale rejected",()=>assert.equal(run([row(),row()]).estado,"ERROR"));

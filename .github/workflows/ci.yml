@@ -12,7 +12,7 @@ concurrency:
 jobs:
   test:
     name: Syntax and unit tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       NODE_ENV: test
@@ -26,6 +26,10 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci
+      - name: Install mandatory Audit integration test tools
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1 socket.io-client@4.8.3
+          npx playwright install --with-deps chromium
       - name: Audit production dependency vulnerabilities
         run: npm audit --omit=dev --audit-level=high
       - name: Start isolated MongoDB replica set

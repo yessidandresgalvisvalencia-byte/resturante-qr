@@ -1,0 +1,11 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {ejecutarAuditoriaFinanciera}=require("../../core/finanzas/auditoriaOrquestador.service");
+const scope={empresaId:"a".repeat(24),sedeId:"b".repeat(24),cuentaId:"c".repeat(24),periodo:"2026-11-01T00:00:00Z/2026-12-01T00:00:00Z",moneda:"COP"};
+const rows=Array.from({length:21},(_,i)=>({...scope,id:String(i),origen:"Gasto",estadoPago:"PAGADO_DECLARADO",montoCentavos:String(i===20?100000:100+i)}));
+const doc={...scope,id:"1",ventaId:"v",tipoDocumento:"FACTURA_VENTA",estado:"VALIDADA",numero:"F1",cufe:null,proveedor:"FACTUS"};
+const run=registros=>ejecutarAuditoriaFinanciera({incluirMulticuenta:true},async()=>({scope,completo:true,capturadoAt:"2026-12-04T00:00:00Z",fuentes:{...scope,completo:true,registros:rows},fiscal:{...scope,completo:true,registros}}));
+const c=(r,id)=>r.controles.find(x=>x.control===id);
+test("native statistical anomaly is not a fraud determination",async()=>{const r=await run([doc]);assert.equal(c(r,"AF-C018").evidencia.senales.length,1);assert.equal(c(r,"AF-C018").evidencia.fraude,"NO_DETERMINADO");assert.equal(c(r,"AF-C018").estado,"NO_EVALUABLE");});
+test("missing fiscal CUFE prevents closing readiness",async()=>{const r=await run([doc]);assert.equal(c(r,"AF-C019").estado,"HALLAZGO");assert.equal(c(r,"AF-C020").evidencia.estadoPreparacion,"REQUIERE_CORRECCION");assert.equal(c(r,"AF-C020").evidencia.cierreEjecutado,false);});
+test("recorded fiscal document never certifies independent compliance or ledger integrity",async()=>{const r=await run([{...doc,cufe:"abc"}]);assert.equal(c(r,"AF-C019").estado,"NO_EVALUABLE");assert.equal(c(r,"AF-C001").estado,"NO_EVALUABLE");assert.equal(c(r,"AF-C020").evidencia.cierreEjecutado,false);});

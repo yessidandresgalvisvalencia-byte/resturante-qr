@@ -1,0 +1,21 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {auditarCartera,auditarObligaciones,auditarLiquidez}=require("../../core/finanzas/auditoriaObligaciones.service");
+const scope={empresaId:"e",sedeId:"s",moneda:"COP",corte:"2026-12-04T12:00:00Z"};
+const row=(extra={})=>({...scope,origenTipo:"COMPRA",origenId:"1",estadoPago:"parcial",cuantificable:true,montoPendiente:10.01,fechaVencimiento:"2026-12-03T00:00:00Z",...extra});
+const run=registros=>auditarObligaciones({scope,snapshot:{...scope,completo:true,registros}});
+test("overdue declared payable uses exact cents",()=>{const r=run([row()]);assert.equal(r.estado,"HALLAZGO");assert.equal(r.evidencia.exigible7DiasCentavos,"1001");});
+test("recurring projections remain separate",()=>{const r=run([row(),row({origenTipo:"RECURRENTE",estadoPago:"PROYECTADO",fechaVencimiento:"2026-12-05T00:00:00Z"})]);assert.equal(r.evidencia.proyectado7DiasCentavos,"1001");assert.equal(r.evidencia.pendienteCentavos,"1001");});
+test("reject foreign branch",()=>assert.equal(run([row({sedeId:"otra"})]).estado,"ERROR"));
+test("reject repeated payable",()=>assert.equal(run([row(),row()]).codigo,"IDENTIDAD_DUPLICADA"));
+test("reject subcent amount",()=>assert.equal(run([row({montoPendiente:1.001})]).estado,"ERROR"));
+const obligaciones={...scope,completo:true,desconocidas:0,sinFecha:0,exigible7DiasCentavos:"1001",proyectado7DiasCentavos:"200"};
+const liquidez=(saldo,extra={})=>auditarLiquidez({scope,obligaciones:{...obligaciones,...extra},tesoreria:{...scope,completo:true,saldoCentavos:saldo}});
+test("one cent liquidity deficit",()=>{const r=liquidez("1000");assert.equal(r.estado,"HALLAZGO");assert.equal(r.evidencia.brechaCentavos,"-1");});
+test("projection does not become accrued debt",()=>{const r=liquidez("1100");assert.equal(r.estado,"NO_EVALUABLE");assert.equal(r.evidencia.escenarioProyectadoCentavos,"-101");});
+test("unknown obligations block liquidity conclusion",()=>assert.equal(liquidez("1000",{desconocidas:1}).codigo,"OBLIGACIONES_INCOMPLETAS"));
+test("missing treasury blocks conclusion",()=>assert.equal(auditarLiquidez({scope,obligaciones}).estado,"NO_EVALUABLE"));
+test("pending sales never certify receivables",()=>{const s={...scope,cuentaId:"c",periodo:"p"};const r=auditarCartera({scope:s,fuentes:{...s,completo:true,registros:[{...s,id:"v",origen:"Venta",estadoPago:"PENDIENTE",montoCentavos:"1001"}]}});assert.equal(r.estado,"NO_EVALUABLE");assert.equal(r.evidencia.totalDeclaradoCentavos,"1001");});
+
+test("unknown payment cannot be quantified even with amount",()=>{const r=run([row({origenTipo:"GASTO",estadoPago:"desconocido"})]);assert.equal(r.evidencia.desconocidas,1);assert.equal(r.evidencia.pendienteCentavos,"0");});
+test("unsupported partial expense is rejected",()=>assert.equal(run([row({origenTipo:"GASTO"})]).estado,"ERROR"));

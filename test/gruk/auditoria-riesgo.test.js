@@ -1,0 +1,13 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {clasificarControl,evaluarMaterialidad}=require("../../core/finanzas/auditoriaRiesgo.service");
+test("integrity finding receives high priority without fraud attribution",()=>{const r=clasificarControl({control:"AF-C001",estado:"HALLAZGO"});assert.equal(r.prioridad,"ALTA");assert.equal(r.fraude,"NO_DETERMINADO");});
+test("missing evidence requires evidence not assurance",()=>assert.equal(clasificarControl({control:"AF-C002",estado:"NO_EVALUABLE"}).prioridad,"OBTENER_EVIDENCIA"));
+test("technical error is not a financial finding",()=>assert.equal(clasificarControl({control:"AF-C004",estado:"ERROR"}).prioridad,"REVISION_TECNICA"));
+const policy={baseCentavos:"100000",umbralPuntosBasicos:100};
+test("exact threshold inclusive",()=>assert.equal(evaluarMaterialidad({...policy,diferenciaCentavos:"1000"}).estado,"SUPERA_O_IGUALA_UMBRAL"));
+test("one cent below threshold",()=>assert.equal(evaluarMaterialidad({...policy,diferenciaCentavos:"999"}).estado,"BAJO_UMBRAL_CUANTITATIVO"));
+test("negative discrepancy uses absolute magnitude",()=>assert.equal(evaluarMaterialidad({...policy,diferenciaCentavos:"-1000"}).estado,"SUPERA_O_IGUALA_UMBRAL"));
+test("missing policy is not determined",()=>assert.equal(evaluarMaterialidad({diferenciaCentavos:"1000"}).estado,"NO_DETERMINADA"));
+test("zero base rejected",()=>assert.equal(evaluarMaterialidad({...policy,baseCentavos:"0",diferenciaCentavos:"1"}).estado,"NO_DETERMINADA"));
+test("large amounts retain exact precision",()=>assert.equal(evaluarMaterialidad({baseCentavos:"100000000000000000000",diferenciaCentavos:"999999999999999999",umbralPuntosBasicos:100}).estado,"BAJO_UMBRAL_CUANTITATIVO"));

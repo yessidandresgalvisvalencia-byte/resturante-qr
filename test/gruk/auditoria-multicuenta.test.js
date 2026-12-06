@@ -1,0 +1,14 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {auditarMulticuenta}=require("../../core/finanzas/auditoriaMulticuenta.service");
+const scope={empresaId:"e",sedeId:"s",periodo:"p",moneda:"COP"};
+const fuentes={...scope,completo:true,registros:[{...scope,id:"v",origen:"Venta",montoCentavos:"200000",estadoPago:"PAGADO_DECLARADO"}]};
+const snap=(cuentaId,id,monto)=>({...scope,cuentaId,completo:true,registros:[{...scope,cuentaId,id,monto,tipo:"ENTRADA",origenTipo:"VENTA",origenId:"v"}]});
+const run=(snapshots,cuentas=["a","b"])=>auditarMulticuenta({scope,fuentes,cuentas,snapshots});
+test("consolida pagos distribuidos sin duplicar fuente",()=>{const r=run([snap("a","1",500),snap("b","2",1500)]);assert.equal(r.estado,"NO_EVALUABLE");assert.deepEqual(r.evidencia.diferencias,[]);assert.equal(r.evidencia.cuentas,2);});
+test("conserva diferencia exacta",()=>assert.equal(run([snap("a","1",500),snap("b","2",1499.99)]).evidencia.diferencias[0].diferenciaCentavos,"-1"));
+test("rechaza cuenta ausente",()=>assert.equal(run([snap("a","1",500)]).codigo,"CUENTAS_INCONSISTENTES"));
+test("rechaza cuenta repetida",()=>assert.equal(run([snap("a","1",500),snap("a","2",1500)]).codigo,"SNAPSHOT_INCONSISTENTE"));
+test("rechaza movimiento repetido entre cuentas",()=>assert.equal(run([snap("a","1",500),snap("b","1",1500)]).codigo,"MOVIMIENTO_INCONSISTENTE"));
+test("rechaza snapshot de otra empresa",()=>assert.equal(run([snap("a","1",500),{...snap("b","2",1500),empresaId:"otra"}]).codigo,"SNAPSHOT_INCONSISTENTE"));
+test("rechaza periodo distinto",()=>assert.equal(run([snap("a","1",500),{...snap("b","2",1500),periodo:"otro"}]).codigo,"SNAPSHOT_INCONSISTENTE"));

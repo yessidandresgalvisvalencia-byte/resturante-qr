@@ -1,0 +1,16 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {adaptarFuentesFinancieras}=require("../../core/finanzas/auditoriaFuentes.adapter");
+const scope={empresaId:"e",sedeId:"s",periodo:"2026-12",moneda:"COP"};
+const venta=(extra={})=>({...scope,_id:"v",total:"1.01",estado:"pagada",...extra});
+const gasto=(extra={})=>({...scope,_id:"g",monto:"0.20",estado:"registrado",estadoPago:"desconocido",...extra});
+const run=(ventas=[],gastos=[],completo=true)=>adaptarFuentesFinancieras({scope,ventas,gastos,completo});
+test("paid sale is declared paid not settled cash",()=>assert.equal(run([venta()]).registros[0].estadoPago,"PAGADO_DECLARADO"));
+test("pending sale remains pending",()=>assert.equal(run([venta({estado:"pendiente"})]).registros[0].estadoPago,"PENDIENTE"));
+test("unknown expense payment remains unknown",()=>assert.equal(run([],[gasto()]).registros[0].estadoPago,"DESCONOCIDO"));
+test("void expense overrides paid state",()=>assert.equal(run([],[gasto({estado:"anulado",estadoPago:"pagado"})]).registros[0].estadoPago,"ANULADO"));
+test("source adapter exact cents",()=>assert.equal(run([venta()]).registros[0].montoCentavos,"101"));
+test("source adapter rejects foreign tenant",()=>assert.equal(run([venta({empresaId:"other"})]).codigo,"SCOPE_INCONSISTENTE"));
+test("source adapter rejects fractional cents",()=>assert.equal(run([venta({total:"1.001"})]).codigo,"IMPORTE_INVALIDO"));
+test("source adapter rejects incomplete snapshot",()=>assert.equal(run([],[],false).codigo,"COBERTURA_INSUFICIENTE"));
+test("source adapter rejects duplicate identity",()=>assert.equal(run([venta(),venta()]).codigo,"IDENTIDAD_AMBIGUA"));
