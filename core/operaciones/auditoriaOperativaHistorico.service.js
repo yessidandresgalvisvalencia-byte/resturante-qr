@@ -27,9 +27,15 @@ function recuperarHistorico(doc){
  return r;
 }
 // Internal trusted report only. Insert, never overwrite an existing period.
-async function guardarHistorico(report,Model){
+async function guardarHistorico(report,Model,{session}={}){
  const p=prepararHistorico(report);
  const M=Model||require("../../models/AuditoriaOperativaHistorico");
+ if(session){
+  if(!session.inTransaction())throw Error("TRANSACCION_REQUERIDA");
+  const old=await M.findOne({empresaId:p.empresaId,sedeId:p.sedeId,desde:p.desde,hasta:p.hasta,version:1}).session(session).lean();
+  if(old){recuperarHistorico(old);return {estado:old.hash===p.hash?"REPETIDO":"PERIODO_YA_CERRADO",hash:old.hash};}
+  await M.create([p],{session});return {estado:"GUARDADO",hash:p.hash};
+ }
  try{await M.create(p);return {estado:"GUARDADO",hash:p.hash};}
  catch(e){if(e?.code!==11000)throw e;const old=await M.findOne({empresaId:p.empresaId,sedeId:p.sedeId,desde:p.desde,hasta:p.hasta,version:1}).lean();recuperarHistorico(old);return {estado:old.hash===p.hash?"REPETIDO":"PERIODO_YA_CERRADO",hash:old.hash};}
 }
