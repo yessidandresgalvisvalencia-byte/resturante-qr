@@ -2,9 +2,11 @@
 const {createHash}=require("node:crypto");
 const oid=v=>typeof v==="string"&&/^[a-f0-9]{24}$/.test(v);
 const iso=v=>typeof v==="string"&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString()===v;
-function construirAlertas(informe){
+function construirAlertas(informe,{bucket}={}){
  const s=informe?.scope;
  if(!s||!oid(s.empresaId)||!oid(s.sedeId)||!iso(s.hasta)||!Array.isArray(informe.controles)||informe.controles.length!==60||new Set(informe.controles.map(c=>c?.control)).size!==60)throw Error("INFORME_INVALIDO");
+ const cierre=bucket===undefined?new Date(s.hasta):bucket;
+ if(!(cierre instanceof Date)||!Number.isFinite(+cierre)||+cierre<Date.parse(s.hasta)||+cierre-Date.parse(s.hasta)>86400000)throw Error("BUCKET_INVALIDO");
  const agenda=informe.controles.find(c=>c.control==="AO-C058");
  if(agenda?.estado!=="OBSERVACION")return [];
  const hs=agenda.evidencia?.hallazgos;
@@ -15,13 +17,13 @@ function construirAlertas(informe){
   seen.add(h.control);
   const c=informe.controles.find(x=>x.control===h.control);
   if(c?.estado!=="OBSERVACION"||c.codigo!=="HIPOTESIS_REQUIERE_VERIFICACION"||c.evidencia?.prioridad!==h.prioridad)throw Error("HALLAZGO_NO_ACREDITADO");
-  const clave=createHash("sha256").update(JSON.stringify([s.empresaId,s.sedeId,s.hasta,h.control])).digest("hex");
-  return {empresaId:s.empresaId,sedeId:s.sedeId,clave,control:h.control,prioridad:h.prioridad,hasta:new Date(s.hasta),estado:"PENDIENTE"};
+  const clave=createHash("sha256").update(JSON.stringify([s.empresaId,s.sedeId,cierre.toISOString(),h.control])).digest("hex");
+  return {empresaId:s.empresaId,sedeId:s.sedeId,clave,control:h.control,prioridad:h.prioridad,hasta:cierre,estado:"PENDIENTE"};
  });
 }
-async function registrarAlertas(informe,Model,{session}={}){
+async function registrarAlertas(informe,Model,{session,bucket}={}){
  if(!session?.inTransaction())throw Error("TRANSACCION_REQUERIDA");
- const alertas=construirAlertas(informe);
+ const alertas=construirAlertas(informe,{bucket});
  for(const a of alertas)await Model.updateOne({empresaId:a.empresaId,sedeId:a.sedeId,clave:a.clave},{$setOnInsert:a},{upsert:true,session,setDefaultsOnInsert:true});
  return alertas.length;
 }
