@@ -16,7 +16,7 @@ function auth(raw){try{const p=jwt.verify(raw,secret,{algorithms:["HS256"]});ret
 const pending=[];
 const row={_id:"e".repeat(24),empresaId,sedeId,clave:"1".repeat(64),control:"AO-C034",prioridad:"REVISION",tipo:"NUEVO",medicion:{registros:120,observados:18},estado:"PENDIENTE"};
 const chain=rows=>({select(){return this;},sort(){return this;},limit(){return this;},maxTimeMS(){return this;},lean:async()=>rows});
-const Model={find:f=>chain(pending.filter(r=>r.empresaId===f.empresaId&&r.estado===f.estado)),updateOne:async(f)=>{const r=pending.find(x=>x._id===f._id&&x.empresaId===f.empresaId&&x.sedeId===f.sedeId&&x.clave===f.clave&&x.estado===f.estado);if(r)r.estado="RECIBIDA";return {modifiedCount:Number(!!r)};}};
+const Model={find:f=>chain(pending.filter(r=>r.empresaId===f.empresaId&&r.estado===f.estado)),updateOne:async(f,u)=>{const r=pending.find(x=>x._id===f._id&&x.empresaId===f.empresaId&&x.sedeId===f.sedeId&&x.clave===f.clave&&x.estado===f.estado);if(r){if(u.$currentDate?.ultimoIntento)r.ultimoIntento=new Date();else if(u.$set?.estado==="RECIBIDA")r.estado="RECIBIDA";else throw Error("UNEXPECTED_WRITE");}return {matchedCount:Number(!!r),modifiedCount:Number(!!r)};}};
 const Usuario={find:f=>chain(f.sedeId===sedeId?[{_id:usuarioId,empresaId,sedeId,rol:"admin_sede",estado:"activo"}]:[])};
 const protectedCall=fn=>fn({inTransaction:()=>true});
 async function main(){
