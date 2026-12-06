@@ -1,8 +1,32 @@
 let centrosCostoGRUK = [];
 let costosGRUK = [];
 
+// Keep legacy restaurant records intact; use isolated company/branch storage for other businesses.
 function getRestaurantIdCostosGRUK() {
+  const ctx = typeof contextoEmpresaGRUK !== "undefined" ? contextoEmpresaGRUK : null;
+  if (ctx) {
+    if (!ctx.empresaId || !ctx.sedeId) throw new Error("Costos requiere una sede autenticada");
+    return ctx.tipoNegocio === "restaurante" && ctx.restaurantId
+      ? ctx.restaurantId
+      : "empresa_" + ctx.empresaId + "_sede_" + ctx.sedeId;
+  }
   return getRestaurantId();
+}
+function identidadCostoGRUK() {
+  const ctx = typeof contextoEmpresaGRUK !== "undefined" ? contextoEmpresaGRUK : null;
+  return ctx ? {empresaId:ctx.empresaId,sedeId:ctx.sedeId,...(ctx.tipoNegocio==="restaurante"&&ctx.restaurantId?{restaurantId:ctx.restaurantId}:{})} : {restaurantId:getRestaurantIdCostosGRUK()};
+}
+function centrosInicialesCostosGRUK() {
+  const ctx = typeof contextoEmpresaGRUK !== "undefined" ? contextoEmpresaGRUK : null;
+  return ctx && ctx.tipoNegocio !== "restaurante" ? [
+    {codigo:"10",nombre:"Operaciones"}, {codigo:"20",nombre:"Comercial"},
+    {codigo:"30",nombre:"Comunicaciones"}, {codigo:"50",nombre:"Administración"},
+    {codigo:"60",nombre:"Mantenimiento"}
+  ] : [
+    {codigo:"10",nombre:"Alimentos y bebidas"}, {codigo:"20",nombre:"Lavandería"},
+    {codigo:"30",nombre:"Comunicaciones"}, {codigo:"50",nombre:"Administración"},
+    {codigo:"60",nombre:"Mantenimiento"}
+  ];
 }
 
 function formatoCOPCostos(valor) {
@@ -21,13 +45,7 @@ function cargarCentrosCostoGRUK() {
   const restaurantId = getRestaurantIdCostosGRUK();
 
   centrosCostoGRUK =
-    JSON.parse(sessionStorage.getItem(`centrosCosto_GRUK_${restaurantId}`)) || [
-      { codigo: "10", nombre: "Alimentos y bebidas" },
-      { codigo: "20", nombre: "Lavandería" },
-      { codigo: "30", nombre: "Comunicaciones" },
-      { codigo: "50", nombre: "Administración" },
-      { codigo: "60", nombre: "Mantenimiento" }
-    ];
+    JSON.parse(sessionStorage.getItem(`centrosCosto_GRUK_${restaurantId}`)) || centrosInicialesCostosGRUK();
 }
 
 function guardarCentrosCostoGRUK() {
@@ -164,7 +182,7 @@ function guardarCostoGRUK() {
 
   const costo = {
     id: Date.now(),
-    restaurantId: getRestaurantIdCostosGRUK(),
+    ...identidadCostoGRUK(),
     concepto,
     tipo,
     valor,
@@ -433,7 +451,7 @@ function calcularAlimentacionEmpleadosGRUK() {
 function registrarCostoCalculadoGRUK(concepto, tipo, valor, departamento, metodo) {
   costosGRUK.push({
     id: Date.now(),
-    restaurantId: getRestaurantIdCostosGRUK(),
+    ...identidadCostoGRUK(),
     concepto,
     tipo,
     valor: Number(valor || 0),
