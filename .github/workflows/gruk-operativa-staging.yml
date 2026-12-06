@@ -36,6 +36,12 @@ jobs:
           GRUK_OPERATIVA_STAGING_DISPOSABLE: "1"
           TEST_MONGO_URI: mongodb://127.0.0.1:27017/?replicaSet=rs0
         run: node test/e2e/operativa-staging-real.cjs
+      - name: Verify BSON backup and restore into isolated database
+        env:
+          CI: "true"
+          GRUK_OPERATIVA_STAGING_DISPOSABLE: "1"
+          TEST_MONGO_URI: mongodb://127.0.0.1:27017/?replicaSet=rs0
+        run: node test/e2e/operativa-backup-restore.cjs
       - name: Remove disposable database
         if: always()
         run: docker rm -f gruk-operativa-staging || true
