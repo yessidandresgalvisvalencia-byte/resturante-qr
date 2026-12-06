@@ -75,6 +75,42 @@ function historicos(){
  if(otros)par(root,"Hay registros locales sin empresa o sede verificable. Se conservan sin importar.");
  if(n)par(root,"Estos pagos no se suman automáticamente: primero hay que comprobar si ya existen en GRUK.");
 }
+function controlesComponenteCaja(root,p,parte){
+ const base="/api/facturacion/caja/pagos-mixtos/"+encodeURIComponent(p.id)+"/componentes/"+encodeURIComponent(parte.id);
+ const key="gruk_caja_devolucion_mixta_"+contextoCaja.empresaId+"_"+contextoCaja.sedeId+"_"+p.id+"_"+parte.id;
+ let solicitud=null;
+ try{const raw=localStorage.getItem(key);if(raw){solicitud=JSON.parse(raw);if(!solicitud||typeof solicitud.operacionId!=="string"||typeof solicitud.monto!=="string"||typeof solicitud.motivo!=="string")throw Error();}}catch{par(root,"Solicitud pendiente requiere revisión.");return;}
+ if(!solicitud&&p.estado==="pagada"&&parte.asignacion==="SIN_ASIGNAR"&&parte.totalDevuelto===0){
+  const select=document.createElement("select");select.setAttribute("aria-label","Cuenta del componente");select.add(new Option("Elige cuenta",""));
+  for(const a of cuentasCaja.filter(x=>x.metodosPagoAsociados?.includes(parte.metodo)))select.add(new Option(a.nombre,a._id));
+  const btn=document.createElement("button");btn.type="button";btn.textContent="Asignar componente";btn.disabled=true;
+  let enviando=false;
+  select.addEventListener("change",()=>btn.disabled=enviando||!select.value);
+  btn.addEventListener("click",async()=>{if(!vigente()||enviando||!select.value)return;enviando=true;btn.disabled=select.disabled=true;
+   try{const d=await api(base+"/asignar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({cuentaId:select.value})});if(!vigente())return;if(d.componente?.id!==parte.id||d.componente.asignacion!=="ASIGNADA")throw Error("Respuesta sin confirmación");estado("Componente asignado.");await cargarHistorialCaja();}
+   catch(e){if(vigente())estado(e.message);}finally{enviando=false;select.disabled=false;btn.disabled=!select.value;}
+  });
+  if(select.options.length>1)root.append(select,btn);else par(root,"Configura una cuenta compatible en Finanzas.");
+ }
+ if(!solicitud&&(p.estado!=="pagada"||!Number.isFinite(parte.saldoPorDevolver)||parte.saldoPorDevolver<=0))return;
+ if(!solicitud&&parte.asignacion!=="ASIGNADA"){par(root,"Asigna la cuenta antes de devolver este componente.");return;}
+ const monto=document.createElement("input");monto.inputMode="decimal";monto.setAttribute("aria-label","Importe de devolución del componente");monto.value=solicitud?.monto||String(parte.saldoPorDevolver);
+ const motivo=document.createElement("textarea");motivo.maxLength=300;motivo.placeholder="Motivo de devolución";motivo.setAttribute("aria-label","Motivo de devolución del componente");motivo.value=solicitud?.motivo||"";
+ const btn=document.createElement("button");btn.type="button";let enviando=false;
+ const valido=()=>{try{const x=centavosCaja(monto.value);return x>0n&&x<=centavosCaja(String(parte.saldoPorDevolver))&&motivo.value.trim().length>=10;}catch{return false;}};
+ const sync=()=>{monto.disabled=motivo.disabled=!!solicitud||enviando;btn.disabled=enviando||(!solicitud&&!valido());btn.textContent=solicitud?"Reintentar devolución del componente":"Registrar devolución del componente";};
+ monto.addEventListener("input",sync);motivo.addEventListener("input",sync);
+ btn.addEventListener("click",async()=>{
+  if(!vigente()||enviando)return;
+  if(!solicitud){if(!valido()||!confirm("¿Confirmas que devolviste "+moneda(monto.value)+" desde esta cuenta? GRUK no transfiere dinero."))return;
+   try{if(localStorage.getItem(key)){await cargarHistorialCaja();return;}const b={operacionId:crypto.randomUUID(),monto:monto.value,motivo:motivo.value.trim()};localStorage.setItem(key,JSON.stringify(b));solicitud=b;}catch{estado("No se pudo conservar la solicitud; no se envió.");return;}
+  }
+  enviando=true;sync();
+  try{const d=await api(base+"/devolver",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(solicitud)});if(!vigente())return;if(d.pago?.id!==p.id||!d.pago.componentes?.some(x=>x.id===parte.id&&Number.isFinite(x.saldoPorDevolver)))throw Error("Respuesta sin confirmación");localStorage.removeItem(key);solicitud=null;estado("Devolución confirmada.");await cargarHistorialCaja();}
+  catch(e){if(vigente())estado(e.message+" · Se conserva la misma solicitud.");}finally{enviando=false;sync();}
+ });
+ root.append(monto,motivo,btn);sync();
+}
 async function cargarHistorialCaja(){
  try{const d=await api("/api/facturacion/caja/pagos");if(!vigente())return;const root=$c("historialCaja");root.replaceChildren();for(const p of d.pagos){const card=document.createElement("article");card.className="card";par(card,p.cliente||"Cliente no indicado");par(card,p.descripcion);par(card,moneda(p.total)+" · "+p.metodo+" · "+new Date(p.fecha).toLocaleString("es-CO"));par(card,p.estado==="anulada"?"Anulado":p.asignacion==="ASIGNADA"?"Pago registrado en su cuenta":"Pago registrado; falta asignar cuenta");if(p.metodo!=="mixto"&&p.estado==="pagada"&&p.asignacion==="SIN_ASIGNAR"){
  const select=document.createElement("select");select.setAttribute("aria-label","¿Dónde recibiste el pago?");select.add(new Option("Elige dónde recibiste el pago",""));
@@ -85,7 +121,13 @@ async function cargarHistorialCaja(){
  if(select.options.length>1){card.append(select,btn);}else{par(card,"Primero registra una cuenta para este método de pago en Finanzas.");const link=document.createElement("a");link.href="/admin.html";link.textContent="Ir al panel de GRUK";card.appendChild(link);}
  }
  if(p.metodo==="mixto"){
-  for(const parte of p.componentes||[]){const nombre=cuentasCaja.find(x=>String(x._id)===String(parte.cuentaId))?.nombre||"Sin cuenta asignada";par(card,parte.metodo+" · "+nombre+" · "+moneda(parte.monto)+" · Devuelto: "+moneda(parte.totalDevuelto)+" · Restante: "+moneda(parte.saldoPorDevolver));}
+  for(const parte of p.componentes||[]){
+   const bloque=document.createElement("section");bloque.className="card";
+   const nombre=cuentasCaja.find(x=>String(x._id)===String(parte.cuentaId))?.nombre||(parte.cuentaId?"Cuenta registrada":"Sin cuenta asignada");
+   par(bloque,parte.metodo+" · "+nombre+" · "+moneda(parte.monto)+" · Devuelto: "+moneda(parte.totalDevuelto)+" · Restante: "+moneda(parte.saldoPorDevolver));
+   if(contextoCaja.pagosMixtosHabilitados)controlesComponenteCaja(bloque,p,parte);
+   card.appendChild(bloque);
+  }
   par(card,"Devuelto en total: "+moneda(p.totalDevuelto)+" · Restante: "+moneda(p.saldoPorDevolver));
  }else if(p.tipoVenta==="manual"){
  const restante=p.saldoPorDevolver;
