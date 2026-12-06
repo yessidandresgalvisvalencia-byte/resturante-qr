@@ -163,7 +163,7 @@ async function alertasOperativas(req,res){
   const Sede=require("../../models/sede"),Outbox=require("../../models/AuditoriaOperativaOutbox");
   const {mensajeOperativo}=require("../../core/operaciones/auditoriaOperativaMensaje.service");
   if(!await Sede.exists({_id:a.sedeId,empresaId:a.empresaId}).maxTimeMS(5000))return res.status(404).json({ok:false,error:"SEDE_NO_DISPONIBLE"});
-  const rows=await Outbox.find({empresaId:a.empresaId,sedeId:a.sedeId}).select("clave control prioridad tipo estado createdAt").sort({_id:-1}).limit(50).maxTimeMS(5000).lean();
+  const rows=await Outbox.find({empresaId:a.empresaId,sedeId:a.sedeId}).select("clave control prioridad tipo medicion estado createdAt").sort({_id:-1}).limit(50).maxTimeMS(5000).lean();
   return res.json({ok:true,alertas:rows.map(x=>({clave:x.clave,control:x.control,prioridad:x.prioridad,tipo:x.tipo||"NUEVO",estado:x.estado,fecha:x.createdAt,...mensajeOperativo(x)}))});
  }catch{return res.status(503).json({ok:false,error:"ALERTAS_NO_DISPONIBLES"});}
 }
