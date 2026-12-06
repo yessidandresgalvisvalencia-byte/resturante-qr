@@ -123,7 +123,7 @@ test("real MongoDB HTTP audit: financial report and scoped Cerebro evidence", {s
  const express=require("express"),jwt=require("jsonwebtoken");
  const dbName="gruk_audit_report_ci_"+randomUUID().replace(/-/g,"");
  const secret=randomUUID()+randomUUID(),previous=process.env.JWT_SECRET;
- let server;
+ let server, browser;
  try{
   process.env.JWT_SECRET=secret;
   await mongoose.connect(uri,{dbName,serverSelectionTimeoutMS:5000});
@@ -139,6 +139,10 @@ test("real MongoDB HTTP audit: financial report and scoped Cerebro evidence", {s
   await Gasto.collection.insertOne({empresaId,sedeId,fecha,estado:"registrado",estadoPago:"pagado",monto:200.01});
   await Caja.collection.insertOne({empresaId,sedeId,cuentaTesoreriaId:cuentaId,moneda:"COP",direccion:"ENTRADA",monto:1500.01,tipoAsiento:"CONFIRMACION",estadoAsignacionCuenta:"ASIGNADA",deletedAt:null,confirmadoAt:fecha,origenTipo:"VENTA",origenId:ventaId,claveIdempotencia:randomUUID()});
   const app=express();app.use("/api/cerebro",require("../../routes/cerebro"));
+  const fs=require("node:fs"),path=require("node:path");
+  const root=path.resolve(__dirname,"../..");
+  app.get("/audit-fixture",(_req,res)=>res.type("html").send("<!doctype html><html><body>"+fs.readFileSync(path.join(root,"public/modulos/auditoria.html"),"utf8")+"<script src=\"/audit-ui.js\"></script><script>window.grukFetch=(url)=>fetch(url,{headers:{Authorization:\"Bearer \"+localStorage.getItem(\"grukAuthToken\")}});inicializarAuditoriaFinancieraGRUK();</script></body></html>"));
+  app.get("/audit-ui.js",(_req,res)=>res.sendFile(path.join(root,"public/js/auditoria.js")));
   server=await new Promise((resolve,reject)=>{const s=app.listen(0,"127.0.0.1",()=>resolve(s));s.once("error",reject);});
   const url="http://127.0.0.1:"+server.address().port+"/api/cerebro/auditoria/financiera";
   const token=jwt.sign({sub:String(admin._id),empresaId:String(empresaId),sedeId:String(sedeId),rol:"ADMIN_SEDE",identityType:"ADMIN",tokenVersion:0},secret,{algorithm:"HS256"});
@@ -155,8 +159,41 @@ test("real MongoDB HTTP audit: financial report and scoped Cerebro evidence", {s
   assert.equal(evidenciaCerebro.opinion,"NO_EMITIDA");assert.equal(interpretacion.accionesFinancierasEjecutadas,0);
   const denied=await request(otraCuenta);assert.equal(denied.status,404);assert.equal((await denied.json()).informe,undefined);
   assert.equal(await Venta.countDocuments(),3);assert.equal(await Caja.countDocuments(),1);
+  if(process.env.AUDIT_BROWSER_REQUIRED==="1"){
+   const {chromium}=require("playwright");
+   browser=await chromium.launch({headless:true});
+   const page=await browser.newPage();
+   const origin=new URL(url).origin;
+   await page.addInitScript(value=>localStorage.setItem("grukAuthToken",value),token);
+   await page.goto(origin+"/audit-fixture");
+   const form=page.locator("#auditoriaFinancieraForm"),out=page.locator("#auditoriaFinancieraResultado");
+   await form.locator('[name="cuentaId"]').fill(String(cuentaId));
+   await form.locator('[name="desde"]').fill("2026-11-01");
+   await form.locator('[name="hasta"]').fill("2026-11-30");
+   const submit=()=>form.locator("button").click();
+   await submit();
+   await out.getByText("Resultado: "+informe.estado,{exact:true}).waitFor();
+   assert.equal(await out.locator("details").count(),informe.controles.length);
+   assert.equal(await out.locator("details").count(),19);
+   await out.getByText("AF-C001 · NO_EVALUABLE",{exact:true}).waitFor();
+   await out.getByText("Diagnóstico financiero",{exact:true}).waitFor();
+   assert.match(await out.textContent(),/150001/);
+   assert.doesNotMatch(await out.textContent(),/9999900|8888800/);
+   await form.locator('[name="cuentaId"]').fill(String(otraCuenta));
+   await submit();
+   await out.getByText("No fue posible completar la auditoría.",{exact:false}).waitFor();
+   assert.equal(await out.locator("details").count(),0);
+   await form.locator('[name="cuentaId"]').fill(String(cuentaId));
+   await revocarIdentidad({identityType:"ADMIN",usuarioId:admin._id});
+   await submit();
+   await page.waitForFunction(()=>!document.querySelector("#auditoriaFinancieraForm button").disabled);
+   assert.match(await out.textContent(),/No fue posible completar la auditoría/);
+   assert.equal(await out.locator("details").count(),0);
+   console.log("AUDIT_BROWSER_REAL_PASS");
+  }
+
  }finally{
-  try{if(server){server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
+  try{if(browser)await browser.close();if(server){server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
    if(mongoose.connection.readyState===1&&mongoose.connection.name===dbName)await mongoose.connection.dropDatabase();
   }finally{await mongoose.disconnect();if(previous===undefined)delete process.env.JWT_SECRET;else process.env.JWT_SECRET=previous;}
  }
