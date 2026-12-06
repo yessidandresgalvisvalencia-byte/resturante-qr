@@ -7,10 +7,12 @@ on:
       - 'core/auth/**'
       - 'routes/cerebro.js'
       - 'intelligence/brain/**'
+      - 'core/finanzas/**'
+      - 'intelligence/neurons/**'
       - 'models/**'
       - '.github/workflows/auditoria-session-mongo.yml'
   push:
-    branches: [test/auditoria-sesion-mongo-real]
+    branches: [test/auditoria-sesion-mongo-real, test/auditoria-http-informe-real]
 permissions:
   contents: read
 jobs:
@@ -44,7 +46,7 @@ jobs:
         run: |
           set -euo pipefail
           node --test --test-reporter=tap test/gruk/auditoria-sesion-mongodb-real.integration.test.js | tee audit-session.tap
-          grep -Eq '^# pass 2$' audit-session.tap
+          grep -Eq '^# pass 3$' audit-session.tap
           grep -Eq '^# skipped 0$' audit-session.tap
           grep -Eq '^# fail 0$' audit-session.tap
       - uses: actions/upload-artifact@v4

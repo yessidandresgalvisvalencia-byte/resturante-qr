@@ -118,3 +118,46 @@ test("real MongoDB HTTP audit: revoked and unauthorized sessions are denied", {
     }
   }
 });
+
+test("real MongoDB HTTP audit: financial report and scoped Cerebro evidence", {skip: !enabled, timeout: 90000}, async()=>{
+ const express=require("express"),jwt=require("jsonwebtoken");
+ const dbName="gruk_audit_report_ci_"+randomUUID().replace(/-/g,"");
+ const secret=randomUUID()+randomUUID(),previous=process.env.JWT_SECRET;
+ let server;
+ try{
+  process.env.JWT_SECRET=secret;
+  await mongoose.connect(uri,{dbName,serverSelectionTimeoutMS:5000});
+  assert.equal(mongoose.connection.name,dbName);
+  const Venta=require("../../models/Venta"),Gasto=require("../../models/Gasto");
+  const Caja=require("../../core/finanzas/models/MovimientoCaja"),Cuenta=require("../../core/finanzas/models/CuentaTesoreria");
+  const oid=()=>new mongoose.Types.ObjectId();
+  const empresaId=oid(),sedeId=oid(),cuentaId=oid(),otra=oid(),otraSede=oid(),otraCuenta=oid(),ventaId=oid(),fecha=new Date("2026-11-15T12:00:00Z");
+  const admin=await Admin.create({restaurantId:randomUUID(),usuario:randomUUID(),password:"fixture-only"});
+  await Promise.all([Venta,Gasto,Caja,Cuenta].map(m=>m.init()));
+  await Cuenta.collection.insertMany([{_id:cuentaId,empresaId,sedeId,moneda:"COP",deletedAt:null},{_id:otraCuenta,empresaId:otra,sedeId:otraSede,moneda:"COP",deletedAt:null}]);
+  await Venta.collection.insertMany([{_id:ventaId,empresaId,sedeId,fecha,estado:"pagada",total:1500.01,origen:"restaurante",origenId:oid()},{empresaId:otra,sedeId:otraSede,fecha,estado:"pagada",total:99999,origen:"restaurante",origenId:oid()},{empresaId,sedeId:otraSede,fecha,estado:"pagada",total:88888,origen:"restaurante",origenId:oid()}]);
+  await Gasto.collection.insertOne({empresaId,sedeId,fecha,estado:"registrado",estadoPago:"pagado",monto:200.01});
+  await Caja.collection.insertOne({empresaId,sedeId,cuentaTesoreriaId:cuentaId,moneda:"COP",direccion:"ENTRADA",monto:1500.01,tipoAsiento:"CONFIRMACION",estadoAsignacionCuenta:"ASIGNADA",deletedAt:null,confirmadoAt:fecha,origenTipo:"VENTA",origenId:ventaId,claveIdempotencia:randomUUID()});
+  const app=express();app.use("/api/cerebro",require("../../routes/cerebro"));
+  server=await new Promise((resolve,reject)=>{const s=app.listen(0,"127.0.0.1",()=>resolve(s));s.once("error",reject);});
+  const url="http://127.0.0.1:"+server.address().port+"/api/cerebro/auditoria/financiera";
+  const token=jwt.sign({sub:String(admin._id),empresaId:String(empresaId),sedeId:String(sedeId),rol:"ADMIN_SEDE",identityType:"ADMIN",tokenVersion:0},secret,{algorithm:"HS256"});
+  const query=id=>new URLSearchParams({cuentaId:String(id),desde:"2026-11-01T00:00:00Z",hasta:"2026-12-01T00:00:00Z",intencion:"RIESGOS"});
+  const request=id=>fetch(url+"?"+query(id),{headers:{Authorization:"Bearer "+token},signal:AbortSignal.timeout(30000)});
+  const response=await request(cuentaId);assert.equal(response.status,200);assert.equal(response.headers.get("cache-control"),"no-store");
+  const body=await response.json();assert.equal(body.ok,true);
+  const {informe,evidenciaCerebro,interpretacion}=body;
+  assert.equal(informe.scope.empresaId,String(empresaId));assert.equal(informe.scope.sedeId,String(sedeId));assert.equal(informe.scope.cuentaId,String(cuentaId));
+  assert.deepEqual(informe.controles.find(x=>x.control==="AF-C009").evidencia.totalesCentavos,{"Venta:PAGADO_DECLARADO":"150001","Gasto:PAGADO_DECLARADO":"20001"});
+  assert.equal(informe.controles.find(x=>x.control==="AF-C001").estado,"NO_EVALUABLE");
+  assert.notEqual(informe.estado,"CONTROLES_SATISFACTORIOS");
+  assert.equal(evidenciaCerebro.estado,"EVIDENCIA_LIMITADA");assert.equal(evidenciaCerebro.permiteEscritura,false);
+  assert.equal(evidenciaCerebro.opinion,"NO_EMITIDA");assert.equal(interpretacion.accionesFinancierasEjecutadas,0);
+  const denied=await request(otraCuenta);assert.equal(denied.status,404);assert.equal((await denied.json()).informe,undefined);
+  assert.equal(await Venta.countDocuments(),3);assert.equal(await Caja.countDocuments(),1);
+ }finally{
+  try{if(server){server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
+   if(mongoose.connection.readyState===1&&mongoose.connection.name===dbName)await mongoose.connection.dropDatabase();
+  }finally{await mongoose.disconnect();if(previous===undefined)delete process.env.JWT_SECRET;else process.env.JWT_SECRET=previous;}
+ }
+});
