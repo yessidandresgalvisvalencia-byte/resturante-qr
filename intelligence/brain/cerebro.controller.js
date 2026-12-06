@@ -139,7 +139,7 @@ async function auditoriaFinanciera(req,res) {
 async function auditoriaOperativa(req,res){
  res.set("Cache-Control","no-store");
  const a=req.auth,q=req.query||{};
- if(process.env.GRUK_AUDITORIA_OPERATIVA_API!=="true"||process.env.NODE_ENV==="production")return res.status(404).json({ok:false,error:"AUDITORIA_OPERATIVA_NO_HABILITADA"});
+ if(!require("../../core/operaciones/auditoriaOperativaActivacion.service").permiteOperativa("API",req.auth?.empresaId))return res.status(404).json({ok:false,error:"AUDITORIA_OPERATIVA_NO_HABILITADA"});
  if(!a||!["DUEÑO","ADMIN_SEDE"].includes(a.rol)||!["ADMIN","PERSONAL","RESTAURANTE","USUARIO"].includes(a.identityType)||![a.empresaId,a.sedeId].every(v=>typeof v==="string"&&/^[a-f0-9]{24}$/.test(v)))return res.status(403).json({ok:false,error:"ALCANCE_NO_AUTORIZADO"});
  const {intents,interpretarOperativa}=require("./auditoriaOperativaContexto.service");
  if(Object.keys(q).some(k=>!["desde","hasta","intencion"].includes(k))||!Object.hasOwn(intents,q.intencion??"RESUMEN")||![q.desde,q.hasta].every(v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(v)))return res.status(400).json({ok:false,error:"PARAMETROS_INVALIDOS"});
@@ -155,7 +155,7 @@ async function auditoriaOperativa(req,res){
 
 async function alertasOperativas(req,res){
  res.set("Cache-Control","no-store");
- if(process.env.GRUK_AUDITORIA_OPERATIVA_API!=="true"||process.env.NODE_ENV==="production")return res.status(404).json({ok:false,error:"AUDITORIA_OPERATIVA_NO_HABILITADA"});
+ if(!require("../../core/operaciones/auditoriaOperativaActivacion.service").permiteOperativa("API",req.auth?.empresaId))return res.status(404).json({ok:false,error:"AUDITORIA_OPERATIVA_NO_HABILITADA"});
  const a=req.auth;
  if(!a||!["DUEÑO","ADMIN_SEDE"].includes(a.rol)||!["ADMIN","PERSONAL","RESTAURANTE","USUARIO"].includes(a.identityType)||![a.empresaId,a.sedeId].every(v=>typeof v==="string"&&/^[a-f0-9]{24}$/.test(v)))return res.status(403).json({ok:false,error:"ALCANCE_NO_AUTORIZADO"});
  if(Object.keys(req.query||{}).length)return res.status(400).json({ok:false,error:"PARAMETROS_INVALIDOS"});
