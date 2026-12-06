@@ -41,6 +41,13 @@ async function cargarHistorialCaja(){
  select.addEventListener("change",()=>btn.disabled=!select.value);
  btn.addEventListener("click",async()=>{if(!vigente()||!select.value)return;btn.disabled=true;try{await api("/api/facturacion/caja/pagos/"+encodeURIComponent(p.id)+"/asignar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({cuentaId:select.value})});if(vigente()){estado("El dinero ya aparece en tu cuenta.");await cargarHistorialCaja();}}catch(e){if(vigente())estado(e.message);btn.disabled=false;}});
  if(select.options.length>1){card.append(select,btn);}else{par(card,"Primero registra una cuenta para este método de pago en Finanzas.");const link=document.createElement("a");link.href="/admin.html";link.textContent="Ir al panel de GRUK";card.appendChild(link);}
+ }
+ if(p.estado==="pagada"&&p.tipoVenta==="manual"){
+ const motivo=document.createElement("textarea");motivo.placeholder="Motivo de devolución (mínimo 10 caracteres)";motivo.maxLength=300;motivo.setAttribute("aria-label","Motivo de devolución");
+ const btn=document.createElement("button");btn.type="button";btn.textContent="Registrar devolución total";btn.disabled=true;
+ motivo.addEventListener("input",()=>btn.disabled=motivo.value.trim().length<10);
+ btn.addEventListener("click",async()=>{if(!vigente()||motivo.value.trim().length<10)return;if(!confirm("¿Confirmas que devolviste "+moneda(p.total)+" al cliente? GRUK registrará la devolución; no enviará dinero al banco."))return;btn.disabled=true;try{const d=await api("/api/facturacion/caja/pagos/"+encodeURIComponent(p.id)+"/anular",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({motivo:motivo.value.trim()})});if(vigente()&&d.pago?.estado==="anulada"){estado("Devolución registrada. El pago original permanece en el historial.");await cargarHistorialCaja();}}catch(e){if(vigente())estado(e.message);btn.disabled=false;}});
+ card.append(motivo,btn);
  }root.appendChild(card);}if(!d.pagos.length)par(root,"Todavía no hay pagos manuales registrados.");ultimoPagoCaja=d.pagos.find(p=>p.estado==="pagada")||null;}catch{if(vigente())$c("historialCaja").textContent="No pudimos cargar el historial. No significa que no haya pagos.";}
 }
 async function iniciarCajaGRUK(){
