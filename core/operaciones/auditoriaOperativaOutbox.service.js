@@ -29,7 +29,13 @@ async function registrarAlertas(informe,Model,{session,bucket}={}){
 }
 async function leerPendientes(empresaId,Model){
  if(!oid(empresaId))throw Error("ALCANCE_INVALIDO");
- return Model.find({empresaId,estado:"PENDIENTE"}).select("_id empresaId sedeId clave control prioridad tipo medicion mejora").sort({_id:1}).limit(25).maxTimeMS(5000).lean();
+ return Model.find({empresaId,estado:"PENDIENTE"}).select("_id empresaId sedeId clave control prioridad tipo medicion mejora").sort({ultimoIntento:1,_id:1}).limit(25).maxTimeMS(5000).lean();
+}
+async function registrarIntento(a,Model,{session}={}){
+ if(!session?.inTransaction())throw Error("TRANSACCION_REQUERIDA");
+ if(!oid(String(a?.empresaId))||!oid(String(a?.sedeId))||!oid(String(a?._id))||!/^[a-f0-9]{64}$/.test(a?.clave))throw Error("ALERTA_INVALIDA");
+ const r=await Model.updateOne({_id:a._id,empresaId:a.empresaId,sedeId:a.sedeId,clave:a.clave,estado:"PENDIENTE"},{$currentDate:{ultimoIntento:true}},{session});
+ return r.matchedCount===1;
 }
 async function confirmarRecepcion(a,Model,{session}={}){
  if(!session?.inTransaction())throw Error("TRANSACCION_REQUERIDA");
@@ -37,4 +43,4 @@ async function confirmarRecepcion(a,Model,{session}={}){
  const r=await Model.updateOne({_id:a._id,empresaId:a.empresaId,sedeId:a.sedeId,clave:a.clave,estado:"PENDIENTE"},{$set:{estado:"RECIBIDA",recibidaEn:new Date()}},{session});
  return r.modifiedCount===1;
 }
-module.exports={construirAlertas,registrarAlertas,leerPendientes,confirmarRecepcion};
+module.exports={construirAlertas,registrarAlertas,leerPendientes,registrarIntento,confirmarRecepcion};
