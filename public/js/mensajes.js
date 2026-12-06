@@ -147,17 +147,18 @@ window.enviarMensajeLaboralGRUK = enviarMensajeLaboralGRUK;
  // Existing messages module: operational alerts never enter the employee chat.
 (function(){
  "use strict";
- let canal=null,token=null,alertas=new Map(),enabled=false,loading=null;
+ let canal=null,token=null,alertas=new Map(),enabled=false,loading=null,estado="pendiente";
  const valid=a=>a&&/^[a-f0-9]{64}$/.test(a.clave)&&/^AO-C0(?:3[3-9]|40)$/.test(a.control)&&["REVISION","REVISION_PRIORITARIA"].includes(a.prioridad)&&["NUEVO","PERSISTENTE","ESCALADO","REINCIDENTE","RESUELTO_OBSERVADO","MEJORA_OBSERVADA"].includes(a.tipo)&&["titulo","mensaje","recomendacion","verificacion"].every(k=>typeof a[k]==="string"&&a[k].length<=1000);
  const current=()=>token&&token===localStorage.getItem("grukAuthToken");
- function limpiar(){if(canal)canal.disconnect();canal=null;alertas.clear();enabled=false;token=null;pintar();}
+ function limpiar(){if(canal)canal.disconnect();canal=null;alertas.clear();enabled=false;estado="pendiente";token=null;pintar();}
  function pintar(){
   const root=document.getElementById("grukAlertasOperativas"),button=document.getElementById("grukAvisosCerebro");
-  if(button){button.hidden=!enabled;button.textContent="Avisos del Cerebro ("+alertas.size+")";}
+  if(button){button.hidden=!current();button.textContent=enabled?"Avisos del Cerebro ("+alertas.size+")":"Avisos del Cerebro";}
   if(!root)return;
-  root.replaceChildren();root.hidden=!enabled;
-  if(!enabled)return;
+  root.replaceChildren();root.hidden=!current();
+  if(!current())return;
   const h=document.createElement("h2");h.textContent="Avisos automáticos del Cerebro";root.appendChild(h);
+  if(!enabled){const p=document.createElement("p");p.textContent=estado==="sesion"?"Para consultar los avisos, cierra sesión y vuelve a entrar. Si continúa, revisa que tu negocio tenga una sede vinculada.":estado==="error"?"No pudimos consultar los avisos. Puedes volver a intentarlo.":"Consultando tus avisos…";root.appendChild(p);const b=document.createElement("button");b.type="button";b.textContent="Volver a consultar";b.addEventListener("click",()=>void iniciar());root.appendChild(b);return;}
   if(!alertas.size){const p=document.createElement("p");p.textContent="Por ahora no hay avisos operativos registrados. Esto no significa que todos los procesos estén libres de problemas.";root.appendChild(p);}
   for(const a of [...alertas.values()].reverse()){
    const item=document.createElement("article");item.className="card";
@@ -174,16 +175,16 @@ window.enviarMensajeLaboralGRUK = enviarMensajeLaboralGRUK;
   try{
    const res=await grukFetch("/api/cerebro/auditoria/operativa/alertas",{cache:"no-store",redirect:"error"});
    if(token!==captured||!current())return false;
-   if(!res.ok){if(res.status===401||res.status===403||res.status===404)limpiar();return false;}
-   const data=await res.json();if(token!==captured||!current()||!data.ok||!Array.isArray(data.alertas))return false;
+   if(!res.ok){alertas.clear();enabled=false;estado=[401,403,404].includes(res.status)?"sesion":"error";pintar();return false;}
+   const data=await res.json();if(token!==captured||!current())return false;if(!data.ok||!Array.isArray(data.alertas)){enabled=false;estado="error";pintar();return false;}
    for(const a of data.alertas.slice(0,50).reverse())incorporar(a);
    enabled=true;pintar();return true;
-  }catch{return false;}
+  }catch{if(token===captured&&current()){enabled=false;estado="error";pintar();}return false;}
  }
  async function iniciar(){
   if(loading)return loading;
-  if(canal&&current()){pintar();return;}
-  limpiar();token=localStorage.getItem("grukAuthToken");if(!token)return;
+  if(canal&&current()){pintar();return recuperar();}
+  limpiar();token=localStorage.getItem("grukAuthToken");if(!token)return;pintar();
   loading=(async()=>{
    if(!await recuperar()||!current()||typeof window.io!=="function")return;
    const captured=token;
