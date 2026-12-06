@@ -3,6 +3,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const mongoose = require("mongoose");
+const Venta = require("../../models/Venta");
 
 const CuentaTesoreria = require("../../core/finanzas/models/CuentaTesoreria");
 const TransferenciaTesoreria = require("../../core/finanzas/models/TransferenciaTesoreria");
@@ -39,7 +40,8 @@ test.beforeEach(async () => {
   await Promise.all([
     CuentaTesoreria.deleteMany({}),
     TransferenciaTesoreria.deleteMany({}),
-    MovimientoCaja.deleteMany({})
+    MovimientoCaja.deleteMany({}),
+    Venta.deleteMany({ empresaId: EMPRESA_ID })
   ]);
 });
 
@@ -63,6 +65,12 @@ test("venta se asigna a la unica cuenta compatible y actualiza saldo", async () 
     saldoInicialAt: "2026-09-25T12:00:00.000Z",
     metodosPagoAsociados: ["efectivo"],
     createdBy: USUARIO_ID
+  });
+
+  await Venta.create({
+    _id: "507f1f77bcf86cd799439111", empresaId: EMPRESA_ID, sedeId: SEDE_ID,
+    concepto: "Venta de prueba", precioUnitario: 100000, total: 100000,
+    estado: "pagada", metodoPago: "efectivo", fecha: "2026-09-25T13:00:00.000Z"
   });
 
   await registrarMovimientoDesdeEvento(
@@ -114,6 +122,12 @@ test("metodo ambiguo deja movimiento sin asignar y tesoreria PARCIAL", async () 
       createdBy: USUARIO_ID
     });
   }
+
+  await Venta.create({
+    _id: "507f1f77bcf86cd799439112", empresaId: EMPRESA_ID, sedeId: SEDE_ID,
+    concepto: "Venta de prueba", precioUnitario: 80000, total: 80000,
+    estado: "pagada", metodoPago: "efectivo", fecha: "2026-09-25T13:30:00.000Z"
+  });
 
   await registrarMovimientoDesdeEvento(
     {
