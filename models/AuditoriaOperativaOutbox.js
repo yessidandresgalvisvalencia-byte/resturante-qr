@@ -11,8 +11,10 @@ const schema=new mongoose.Schema({
  medicion:{registros:{type:Number,immutable:true},observados:{type:Number,immutable:true}},
  estado:{type:String,required:true,enum:["PENDIENTE","RECIBIDA"],default:"PENDIENTE"},
  hasta:{type:Date,required:true,immutable:true},
+ ultimoIntento:{type:Date,default:null},
  recibidaEn:{type:Date,default:null}
 },{timestamps:true,versionKey:false});
 schema.index({empresaId:1,sedeId:1,clave:1},{unique:true,name:"uniq_operativa_alerta"});
 schema.index({empresaId:1,estado:1,_id:1},{name:"operativa_alertas_pendientes"});
+schema.index({empresaId:1,estado:1,ultimoIntento:1,_id:1},{name:"operativa_alertas_rotacion"});
 module.exports=mongoose.model("AuditoriaOperativaOutbox",schema);
