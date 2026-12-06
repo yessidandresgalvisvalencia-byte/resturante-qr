@@ -3,31 +3,45 @@ const cron=require("node-cron");
 const {crearCicloOperativo}=require("../../core/operaciones/auditoriaOperativaAutomatica.service");
 let task=null;let deliveryTask=null;
 function iniciarAuditoriaOperativaJob({io}={}){
- if(process.env.NODE_ENV==="production"||process.env.GRUK_AUDITORIA_OPERATIVA_AUTO!=="true")return null;
+ const {iniciarAutoOperativa,permiteOperativa}=require("../../core/operaciones/auditoriaOperativaActivacion.service");
+ if(!iniciarAutoOperativa())return null;
  if(task)return task;
  const Sede=require("../../models/sede"),Empresa=require("../../models/Empresa"),Historico=require("../../models/AuditoriaOperativaHistorico");
  const {crearCoordinacionOperativa}=require("../../core/operaciones/auditoriaOperativaCoordinacion.service");
- const coordinar=crearCoordinacionOperativa({Empresa});
+ const coordinarBase=crearCoordinacionOperativa({Empresa});
+ const coordinar=(empresaId,trabajo)=>{
+  if(!permiteOperativa("AUTO",empresaId))return Promise.resolve({estado:"NO_AUTORIZADO"});
+  return coordinarBase(empresaId,({protegido,fence})=>{
+   if(!permiteOperativa("AUTO",empresaId))return false;
+   return trabajo({fence,protegido:efecto=>protegido(session=>{
+    if(!permiteOperativa("AUTO",empresaId))throw Error("OPERATIVA_DESACTIVADA");
+    return efecto(session);
+   })});
+  });
+ };
  const Outbox=require("../../models/AuditoriaOperativaOutbox");
  const Seguimiento=require("../../models/AuditoriaOperativaSeguimiento");
  const Checkpoint=require("../../models/AuditoriaOperativaReconciliacion");
  const {crearReconciliacionOperativa}=require("../../core/operaciones/auditoriaOperativaReconciliacion.service");
  const {registrarSeguimiento}=require("../../core/operaciones/auditoriaOperativaSeguimiento.service");
  const {registrarMejoras}=require("../../core/operaciones/auditoriaOperativaMejoras.service");
- const seguir=async(informe,{session})=>{const n=await registrarSeguimiento(informe,{Seguimiento,Outbox,session});return n+await registrarMejoras(informe,Outbox,{session});};
+ const seguir=(informe,{session})=>registrarSeguimiento(informe,{Seguimiento,Outbox,session});
+ const cerrar=async(informe,{session})=>{const n=await seguir(informe,{session});return n+await registrarMejoras(informe,Outbox,{session});};
  const {entregarOperativas}=require("../../core/operaciones/auditoriaOperativaSocket.service");
  async function indicesValidos(){
+  if(!iniciarAutoOperativa())return false;
   const [h,o,s,r]=await Promise.all([Historico.collection.indexes(),Outbox.collection.indexes(),Seguimiento.collection.indexes(),Checkpoint.collection.indexes()]);
   const valid=(list,name,key)=>list.some(i=>i.name===name&&i.unique&&!i.sparse&&!i.partialFilterExpression&&JSON.stringify(i.key)===JSON.stringify(key));
   return valid(h,"uniq_operativa_periodo_v1",{empresaId:1,sedeId:1,desde:1,hasta:1,version:1})&&valid(o,"uniq_operativa_alerta",{empresaId:1,sedeId:1,clave:1})&&valid(s,"uniq_operativa_seguimiento",{empresaId:1,sedeId:1,control:1})&&valid(r,"uniq_operativa_reconciliacion",{empresaId:1,sedeId:1});
  }
- const ciclo=crearCicloOperativo({Sede,Empresa,Historico,coordinar,encolar:seguir});
+ const ciclo=crearCicloOperativo({Sede,Empresa,Historico,coordinar,encolar:cerrar});
  const {crearVigilanciaOperativa}=require("../../core/operaciones/auditoriaOperativaVigilancia.service");
  const vigilancia=crearVigilanciaOperativa({coordinar,Outbox,indicesValidos,seguir,entregar:io?(empresaId,protegido)=>entregarOperativas({io,empresaId,Model:Outbox,protegido,maxIntentos:5}):null});
- require("../../core/eventos/eventBus").on("OPERATIVA_PEDIDO_CONFIRMADO",vigilancia.avisar);
+ const avisar=evento=>permiteOperativa("AUTO",evento?.payload?.empresaId)&&vigilancia.avisar(evento);
+ require("../../core/eventos/eventBus").on("OPERATIVA_PEDIDO_CONFIRMADO",avisar);
  const {crearObservadorOperativo}=require("../../core/operaciones/auditoriaOperativaObservador.service");
- const observador=crearObservadorOperativo({modelos:{Inventario:require("../../models/Inventario"),MovimientoInventario:require("../../models/MovimientoInventario"),Venta:require("../../models/Venta"),Compra:require("../../models/Compra"),AsistenciaLaboral:require("../../models/AsistenciaLaboral"),Pedido:require("../../models/pedido")},avisar:vigilancia.avisar,onError:()=>console.warn("[GRUK OPERATIVA] fuente de eventos interrumpida")});
- cron.schedule("*/1 * * * *",()=>{observador.iniciar();return vigilancia.revisar().catch(()=>console.warn("[GRUK OPERATIVA] vigilancia no disponible"));},{noOverlap:true,timezone:"America/Bogota"});
+ const observador=crearObservadorOperativo({modelos:{Inventario:require("../../models/Inventario"),MovimientoInventario:require("../../models/MovimientoInventario"),Venta:require("../../models/Venta"),Compra:require("../../models/Compra"),AsistenciaLaboral:require("../../models/AsistenciaLaboral"),Pedido:require("../../models/pedido")},avisar,onError:()=>console.warn("[GRUK OPERATIVA] fuente de eventos interrumpida")});
+ cron.schedule("*/1 * * * *",()=>{if(!iniciarAutoOperativa())return;observador.iniciar();return vigilancia.revisar().catch(()=>console.warn("[GRUK OPERATIVA] vigilancia no disponible"));},{noOverlap:true,timezone:"America/Bogota"});
  const reconciliar=crearReconciliacionOperativa({Sede,Empresa,Checkpoint,coordinar,seguir,indicesValidos});
  cron.schedule("*/2 * * * *",async()=>{try{console.info("[GRUK OPERATIVA] reconciliacion",await reconciliar());}catch{console.warn("[GRUK OPERATIVA] reconciliacion no disponible");}},{noOverlap:true,timezone:"America/Bogota"});
  let cursor=null;
