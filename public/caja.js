@@ -42,12 +42,34 @@ async function cargarHistorialCaja(){
  btn.addEventListener("click",async()=>{if(!vigente()||!select.value)return;btn.disabled=true;try{await api("/api/facturacion/caja/pagos/"+encodeURIComponent(p.id)+"/asignar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({cuentaId:select.value})});if(vigente()){estado("El dinero ya aparece en tu cuenta.");await cargarHistorialCaja();}}catch(e){if(vigente())estado(e.message);btn.disabled=false;}});
  if(select.options.length>1){card.append(select,btn);}else{par(card,"Primero registra una cuenta para este método de pago en Finanzas.");const link=document.createElement("a");link.href="/admin.html";link.textContent="Ir al panel de GRUK";card.appendChild(link);}
  }
- if(p.estado==="pagada"&&p.tipoVenta==="manual"){
- const motivo=document.createElement("textarea");motivo.placeholder="Motivo de devolución (mínimo 10 caracteres)";motivo.maxLength=300;motivo.setAttribute("aria-label","Motivo de devolución");
- const btn=document.createElement("button");btn.type="button";btn.textContent="Registrar devolución total";btn.disabled=true;
- motivo.addEventListener("input",()=>btn.disabled=motivo.value.trim().length<10);
- btn.addEventListener("click",async()=>{if(!vigente()||motivo.value.trim().length<10)return;if(!confirm("¿Confirmas que devolviste "+moneda(p.total)+" al cliente? GRUK registrará la devolución; no enviará dinero al banco."))return;btn.disabled=true;try{const d=await api("/api/facturacion/caja/pagos/"+encodeURIComponent(p.id)+"/anular",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({motivo:motivo.value.trim()})});if(vigente()&&d.pago?.estado==="anulada"){estado("Devolución registrada. El pago original permanece en el historial.");await cargarHistorialCaja();}}catch(e){if(vigente())estado(e.message);btn.disabled=false;}});
- card.append(motivo,btn);
+ if(p.tipoVenta==="manual"){
+ const restante=p.saldoPorDevolver;
+ if(Number.isFinite(p.totalDevuelto)&&Number.isFinite(restante)){
+  par(card,"Devuelto: "+moneda(p.totalDevuelto)+" · Pendiente por devolver: "+moneda(restante));
+  const key="gruk_caja_devolucion_"+contextoCaja.empresaId+"_"+contextoCaja.sedeId+"_"+p.id;
+  let solicitud=null,lecturaSegura=true,enviando=false;
+  try{const raw=localStorage.getItem(key);if(raw){solicitud=JSON.parse(raw);if(!solicitud||typeof solicitud.operacionId!=="string"||typeof solicitud.monto!=="string"||typeof solicitud.motivo!=="string")throw Error();}}catch{lecturaSegura=false;par(card,"Hay una devolución pendiente que requiere revisión. No se creará otra.");}
+  if(lecturaSegura&&(solicitud||(p.estado==="pagada"&&restante>0))){
+   const monto=document.createElement("input");monto.type="text";monto.inputMode="decimal";monto.setAttribute("aria-label","Importe de devolución");monto.placeholder="Importe a devolver";monto.value=solicitud?.monto||String(restante);
+   const motivo=document.createElement("textarea");motivo.placeholder="Motivo de devolución (mínimo 10 caracteres)";motivo.maxLength=300;motivo.setAttribute("aria-label","Motivo de devolución");motivo.value=solicitud?.motivo||"";
+   const btn=document.createElement("button");btn.type="button";
+   const valido=()=>/^\d+(\.\d{1,2})?$/.test(monto.value)&&Number(monto.value)>0&&Number(monto.value)<=restante&&motivo.value.trim().length>=10;
+   const sync=()=>{monto.disabled=motivo.disabled=!!solicitud||enviando;btn.disabled=enviando||(!solicitud&&!valido());btn.textContent=solicitud?"Reintentar la misma devolución":"Registrar devolución";};
+   monto.addEventListener("input",sync);motivo.addEventListener("input",sync);
+   btn.addEventListener("click",async()=>{
+    if(!vigente()||enviando)return;
+    if(!solicitud){
+     if(!valido()||!confirm("¿Confirmas que devolviste "+moneda(monto.value)+" al cliente? GRUK registra la devolución; no transfiere dinero."))return;
+     try{const existente=localStorage.getItem(key);if(existente){estado("Existe una devolución pendiente. Actualiza el historial.");await cargarHistorialCaja();return;}const b={operacionId:crypto.randomUUID(),monto:monto.value,motivo:motivo.value.trim()};localStorage.setItem(key,JSON.stringify(b));solicitud=b;}catch{estado("No pudimos guardar el identificador de devolución. No se envió.");return;}
+    }
+    enviando=true;sync();
+    try{const d=await api("/api/facturacion/caja/pagos/"+encodeURIComponent(p.id)+"/devolver",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(solicitud)});if(!vigente())return;if(d.pago?.id!==p.id||!Number.isFinite(d.pago.totalDevuelto))throw Error("Respuesta sin confirmación");localStorage.removeItem(key);solicitud=null;estado("Devolución confirmada por GRUK.");await cargarHistorialCaja();}
+    catch(e){if(vigente())estado(e.message+" · Conservamos la misma solicitud para revisión o reintento.");}
+    finally{enviando=false;sync();}
+   });
+   card.append(monto,motivo,btn);sync();
+  }
+ }else par(card,"No se pudo verificar el saldo por devolver. Consulta nuevamente.");
  }root.appendChild(card);}if(!d.pagos.length)par(root,"Todavía no hay pagos manuales registrados.");ultimoPagoCaja=d.pagos.find(p=>p.estado==="pagada")||null;}catch{if(vigente())$c("historialCaja").textContent="No pudimos cargar el historial. No significa que no haya pagos.";}
 }
 async function iniciarCajaGRUK(){
