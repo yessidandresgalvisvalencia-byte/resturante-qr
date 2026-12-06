@@ -20,6 +20,10 @@ router.post("/caja/pagos/:id/asignar",...permisos,async(req,res)=>{
  res.set("Cache-Control","no-store");
  try{if(!req.body||Object.keys(req.body).length!==1)return res.status(400).json({ok:false,error:"Selecciona una cuenta"});return res.json({ok:true,pago:await cajaCentral.asignar(req.auth,req.params.id,req.body.cuentaId)});}catch(e){return errorCaja(res,e);}
 });
+router.post("/caja/pagos/:id/anular",...permisos,async(req,res)=>{
+ res.set("Cache-Control","no-store");
+ try{if(!req.body||Object.keys(req.body).length!==1||typeof req.body.motivo!=="string")return res.status(400).json({ok:false,error:"Indica el motivo de devolución"});return res.json({ok:true,pago:await cajaCentral.anular(req.auth,req.params.id,req.body.motivo)});}catch(e){return errorCaja(res,e);}
+});
 router.get("/caja/contexto",...permisos,async(req,res)=>{
  res.set("Cache-Control","no-store");
  try{const s=await cajaCentral.scope(req.auth);return res.json({ok:true,...s,restaurantId:req.auth.restaurantId||null});}catch(e){return errorCaja(res,e);}
