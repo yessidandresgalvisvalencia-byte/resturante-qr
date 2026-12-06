@@ -38,3 +38,16 @@ test("operational staging preserves explicit opt in and emergency override",()=>
  assert.equal(iniciarAutoOperativa({...staging,GRUK_OPERATIVA_EMERGENCIA:"true"}),false);
  assert.equal(permiteOperativa("API",a,{NODE_ENV:"test"}),false);
 });
+
+test("enterprise rollout requires explicit mode, release and valid tenant scope; emergency wins",()=>{
+ const global={...env,GRUK_OPERATIVA_EMPRESAS:"",GRUK_OPERATIVA_ALCANCE:"EMPRESARIAL"};
+ assert.equal(iniciarAutoOperativa(global),true);
+ for(const nivel of ["API","AUTO","EVENTOS"]){
+  assert.equal(permiteOperativa(nivel,c,global),true);
+  assert.equal(permiteOperativa(nivel,"*",global),false);
+  assert.equal(permiteOperativa(nivel,c,{...global,GRUK_OPERATIVA_RELEASE:"false"}),false);
+  assert.equal(permiteOperativa(nivel,c,{...global,GRUK_OPERATIVA_EMERGENCIA:"true"}),false);
+  assert.equal(permiteOperativa(nivel,c,{...global,GRUK_OPERATIVA_EMPRESAS:"*"}),false);
+  assert.equal(permiteOperativa(nivel,c,{...global,GRUK_OPERATIVA_EMPRESAS:a}),false);
+ }
+});
