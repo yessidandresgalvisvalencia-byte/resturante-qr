@@ -785,7 +785,10 @@ async function obtenerResumenCaja({
                         null
                       ]
                     },
-                    { $lt: ["$confirmadoAt", hasta] }
+                    { $or: [
+                      { $ne: ["$metadata.registroCentral", true] },
+                      { $lt: ["$confirmadoAt", hasta] }
+                    ] }
                   ]
                 }
               }
