@@ -1,6 +1,6 @@
 <div class="card">
   <h1>Inventario GRUK</h1>
-  <p>Administra materias primas, fechas de vencimiento, proveedores y valor del inventario.</p>
+  <p>Administra productos, mercancías, insumos, proveedores y valor del inventario.</p>
 </div>
 
 <div class="card">
@@ -10,18 +10,9 @@
   <input id="inventarioNombre" type="text">
 
   <label>Categoría</label>
-  <select id="inventarioCategoria">
-    <option value="Carnes">Carnes</option>
-    <option value="Lácteos">Lácteos</option>
-    <option value="Verduras">Verduras</option>
-    <option value="Frutas">Frutas</option>
-    <option value="Bebidas">Bebidas</option>
-    <option value="Salsas">Salsas</option>
-    <option value="Congelados">Congelados</option>
-    <option value="Abarrotes">Abarrotes</option>
-    <option value="Empaques">Empaques</option>
-    <option value="Limpieza">Limpieza</option>
-  </select>
+  <input id="inventarioCategoria" type="text" list="inventarioCategoriasSugeridas" maxlength="80" required placeholder="Selecciona o escribe una categoría" autocomplete="off">
+  <datalist id="inventarioCategoriasSugeridas"></datalist>
+  <small>Selecciona una sugerencia o escribe una categoría propia de tu negocio.</small>
 
   <label>Cantidad</label>
   <input id="inventarioCantidad" type="number">
@@ -72,7 +63,7 @@
     </div>
 
     <div class="accion">
-      <h3>Riesgo de sobreproducción</h3>
+      <h3>Riesgo de exceso de inventario</h3>
       <p>Identifica inventario excesivo o de baja rotación.</p>
       <button onclick="analizarSobreProduccionGRUK()">Analizar</button>
     </div>
@@ -135,19 +126,7 @@
 
         <div class="accion">
           <label>Categoría</label>
-          <select id="inventarioFiltroCategoria">
-            <option value="">Todas</option>
-            <option value="Carnes">Carnes</option>
-            <option value="Lácteos">Lácteos</option>
-            <option value="Verduras">Verduras</option>
-            <option value="Frutas">Frutas</option>
-            <option value="Bebidas">Bebidas</option>
-            <option value="Salsas">Salsas</option>
-            <option value="Congelados">Congelados</option>
-            <option value="Abarrotes">Abarrotes</option>
-            <option value="Empaques">Empaques</option>
-            <option value="Limpieza">Limpieza</option>
-          </select>
+          <input id="inventarioFiltroCategoria" type="text" list="inventarioCategoriasSugeridas" maxlength="80" placeholder="Todas las categorías" autocomplete="off">
         </div>
 
         <div class="accion">

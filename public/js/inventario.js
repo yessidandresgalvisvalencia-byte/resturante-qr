@@ -1,3 +1,24 @@
+// Categories are suggestions, not restrictions. Existing categories are never renamed.
+function categoriasInventarioGRUK(tipo) {
+  const comunes = ["Insumos", "Herramientas", "Repuestos", "Equipos", "Consumibles", "Empaques", "Limpieza", "Otros"];
+  const sector = {
+    restaurante: ["Carnes","Lácteos","Verduras","Frutas","Bebidas","Salsas","Congelados","Abarrotes"],
+    retail: ["Mercancía","Ferretería","Electricidad","Plomería","Tecnología","Ropa y accesorios","Hogar","Papelería","Alimentos y bebidas"],
+    servicios: ["Materiales de servicio","Suministros de oficina","Materiales técnicos"],
+    otro: ["Mercancía","Materias primas","Materiales","Productos terminados","Suministros"]
+  };
+  return [...new Set([...(sector[tipo] || sector.otro),...comunes])];
+}
+function configurarCategoriasInventarioGRUK() {
+  const ctx = typeof contextoEmpresaGRUK !== "undefined" ? contextoEmpresaGRUK : null;
+  const tipo = ctx?.tipoNegocio || (!ctx && restaurantInventarioGRUK() ? "restaurante" : "otro");
+  const lista = document.getElementById("inventarioCategoriasSugeridas");
+  if (lista) {
+    lista.replaceChildren(...categoriasInventarioGRUK(tipo).map(valor => {
+      const option = document.createElement("option"); option.value = valor; return option;
+    }));
+  }
+}
 function restaurantInventarioGRUK() {
   return typeof contextoEmpresaGRUK !== "undefined" && contextoEmpresaGRUK ? contextoEmpresaGRUK.restaurantId : getRestaurantId();
 }
@@ -12,7 +33,7 @@ async function guardarInventario() {
     const body = {
       restaurantId,
       nombre: document.getElementById("inventarioNombre").value,
-      categoria: document.getElementById("inventarioCategoria").value,
+      categoria: document.getElementById("inventarioCategoria").value.trim(),
       cantidad: Number(document.getElementById("inventarioCantidad").value),
       costo: Number(document.getElementById("inventarioCosto").value || 0),
       unidad: document.getElementById("inventarioUnidad").value,
@@ -21,6 +42,7 @@ async function guardarInventario() {
       fechaVencimiento: document.getElementById("inventarioVencimiento").value || null
     };
 
+    if (!body.categoria || body.categoria.length > 80) { alert("Escribe o selecciona una categoría de hasta 80 caracteres."); return; }
     const res = await grukFetch("/api/inventario", {
       method: "POST",
       headers: {
@@ -31,8 +53,8 @@ async function guardarInventario() {
 
     const data = await res.json();
 
-    if (!data.ok) {
-      alert("Error guardando");
+    if (!res.ok || !data.ok) {
+      alert(data.error || "Error guardando");
       return;
     }
 
@@ -293,6 +315,7 @@ async function anularInventario(id) {
 }
 
 async function inicializarInventarioGRUK() {
+  configurarCategoriasInventarioGRUK();
   registrarFiltrosInventarioGRUK();
   await cargarInventario();
 }
@@ -484,7 +507,7 @@ async function diagnosticoInventarioGRUK() {
   const totalProductos = productos.length;
 
   const vencidos = productos.filter(p => p.estado === "vencido");
-  const proximos = productos.filter(p => p.estado === "proximo" || Number(p.diasRestantes || 0) <= 7);
+  const proximos = productos.filter(p => p.estado === "proximo" || (p.diasRestantes != null && Number(p.diasRestantes) <= 7));
   const sinStock = productos.filter(p => Number(p.cantidad || 0) <= 0);
 
   const valorInventario = productos.reduce((acc, p) => {
@@ -508,11 +531,11 @@ async function diagnosticoInventarioGRUK() {
     .slice(0, 5);
 
   const noComprar = productos
-    .filter(p => p.estado === "vencido" || p.estado === "proximo" || Number(p.diasRestantes || 0) <= 10)
+    .filter(p => p.estado === "vencido" || p.estado === "proximo" || (p.diasRestantes != null && Number(p.diasRestantes) <= 10))
     .slice(0, 5);
 
   const usarPrimero = productos
-    .filter(p => p.estado === "proximo" || Number(p.diasRestantes || 0) <= 7)
+    .filter(p => p.estado === "proximo" || (p.diasRestantes != null && Number(p.diasRestantes) <= 7))
     .slice(0, 5);
 
   const saludo = obtenerSaludoInventarioGRUK();
@@ -526,7 +549,7 @@ async function diagnosticoInventarioGRUK() {
 <p>
   He analizado el estado actual de tu inventario y preparé las siguientes
   recomendaciones para ayudarte a reducir pérdidas, optimizar tus compras
-  y mejorar la rentabilidad del restaurante.
+  y mejorar la rentabilidad de tu empresa.
 </p>
 
       <h3>Inventario saludable: ${salud}%</h3>
@@ -573,7 +596,7 @@ async function diagnosticoInventarioGRUK() {
       <p>
         Prioriza productos próximos a vencer, evita comprar más de los productos con baja salida
         y revisa las compras del próximo mes con base en stock real y vencimientos.
-        Cuando conectemos el módulo de recetas, este diagnóstico podrá calcular consumo real por venta.
+        El consumo real debe verificarse con los movimientos de inventario y ventas.
       </p>
     </div>
   `;
