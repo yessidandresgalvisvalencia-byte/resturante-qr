@@ -20,7 +20,9 @@ test("Centro de Control usa saldos actuales y ventas de sede, no la decisión hi
  assert.match(f.root.innerHTML,/100[.,]000/);
  assert.match(f.root.innerHTML,/>2<\/strong>/);
  assert.equal(f.calls.length,2);
- assert.ok(f.calls.every(x=>x.url.includes("sedeId=sede")&&x.options.cache==="no-store"));
+ assert.equal(f.calls[0].url,"/api/tesoreria/resumen");
+ assert.ok(f.calls[1].url.includes("sedeId=sede"));
+ assert.ok(f.calls.every(x=>x.options.cache==="no-store"));
 });
 test("Centro de Control conserva saldo parcial y no inventa caja operativa",async()=>{
  const f=fixture({tes:{ok:true,resumen:{estadoConfiabilidad:"PARCIAL",saldoDisponible:50000,movimientosSinAsignar:{entradas:{monto:12000}},advertencia:"Pendiente de conciliación"},proyeccion:{saldoLibreOperativo:null}},fin:new Error("sin red")});
