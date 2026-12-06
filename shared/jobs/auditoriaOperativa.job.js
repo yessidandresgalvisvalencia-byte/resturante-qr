@@ -1,19 +1,40 @@
 "use strict";
 const cron=require("node-cron");
 const {crearCicloOperativo}=require("../../core/operaciones/auditoriaOperativaAutomatica.service");
-let task=null;
-function iniciarAuditoriaOperativaJob(){
+let task=null;let deliveryTask=null;
+function iniciarAuditoriaOperativaJob({io}={}){
  if(process.env.NODE_ENV==="production"||process.env.GRUK_AUDITORIA_OPERATIVA_AUTO!=="true")return null;
  if(task)return task;
  const Sede=require("../../models/sede"),Empresa=require("../../models/Empresa"),Historico=require("../../models/AuditoriaOperativaHistorico");
  const {crearCoordinacionOperativa}=require("../../core/operaciones/auditoriaOperativaCoordinacion.service");
- const ciclo=crearCicloOperativo({Sede,Empresa,Historico,coordinar:crearCoordinacionOperativa({Empresa})});
+ const coordinar=crearCoordinacionOperativa({Empresa});
+ const Outbox=require("../../models/AuditoriaOperativaOutbox");
+ const {registrarAlertas}=require("../../core/operaciones/auditoriaOperativaOutbox.service");
+ const {entregarOperativas}=require("../../core/operaciones/auditoriaOperativaSocket.service");
+ async function indicesValidos(){
+  const [h,o]=await Promise.all([Historico.collection.indexes(),Outbox.collection.indexes()]);
+  const valid=(list,name,key)=>list.some(i=>i.name===name&&i.unique&&!i.sparse&&!i.partialFilterExpression&&JSON.stringify(i.key)===JSON.stringify(key));
+  return valid(h,"uniq_operativa_periodo_v1",{empresaId:1,sedeId:1,desde:1,hasta:1,version:1})&&valid(o,"uniq_operativa_alerta",{empresaId:1,sedeId:1,clave:1});
+ }
+ const ciclo=crearCicloOperativo({Sede,Empresa,Historico,coordinar,encolar:(informe,opts)=>registrarAlertas(informe,Outbox,opts)});
+ let cursor=null;
+ if(io)deliveryTask=cron.schedule("*/5 * * * *",async()=>{
+  try{
+   if(!await indicesValidos())return;
+   const empresas=await Empresa.find({estado:"activa",...(cursor?{_id:{$gt:cursor}}:{})}).select("_id").sort({_id:1}).limit(5).maxTimeMS(5000).lean();
+   for(const e of empresas){
+    const empresaId=String(e._id);
+    try{await coordinar(empresaId,({protegido})=>entregarOperativas({io,empresaId,Model:Outbox,protegido,maxIntentos:5}));}
+    catch{console.warn("[GRUK OPERATIVA] entrega pendiente");}
+    finally{cursor=e._id;}
+   }
+   if(empresas.length<5)cursor=null;
+  }catch{console.error("[GRUK OPERATIVA] entrega no disponible");}
+ },{noOverlap:true,timezone:"America/Bogota"});
  task=cron.schedule("25 * * * *",async()=>{
   try{
    // Never run without the database uniqueness guarantee.
-   const indexes=await Historico.collection.indexes();
-   const index=indexes.find(i=>i.name==="uniq_operativa_periodo_v1");
-   if(!index?.unique||index.sparse||index.partialFilterExpression||JSON.stringify(index.key)!==JSON.stringify({empresaId:1,sedeId:1,desde:1,hasta:1,version:1})){console.warn("[GRUK OPERATIVA] indice requerido no disponible");return;}
+   if(!await indicesValidos()){console.warn("[GRUK OPERATIVA] indices requeridos no disponibles");return;}
    console.info("[GRUK OPERATIVA] ciclo",await ciclo());
   }catch{console.error("[GRUK OPERATIVA] ciclo no disponible");}
  },{noOverlap:true,timezone:"America/Bogota"});
