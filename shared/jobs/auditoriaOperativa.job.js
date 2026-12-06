@@ -17,6 +17,10 @@ function iniciarAuditoriaOperativaJob({io}={}){
   return valid(h,"uniq_operativa_periodo_v1",{empresaId:1,sedeId:1,desde:1,hasta:1,version:1})&&valid(o,"uniq_operativa_alerta",{empresaId:1,sedeId:1,clave:1});
  }
  const ciclo=crearCicloOperativo({Sede,Empresa,Historico,coordinar,encolar:(informe,opts)=>registrarAlertas(informe,Outbox,opts)});
+ const {crearVigilanciaOperativa}=require("../../core/operaciones/auditoriaOperativaVigilancia.service");
+ const vigilancia=crearVigilanciaOperativa({coordinar,Outbox,indicesValidos,entregar:io?(empresaId,protegido)=>entregarOperativas({io,empresaId,Model:Outbox,protegido,maxIntentos:5}):null});
+ require("../../core/eventos/eventBus").on("OPERATIVA_PEDIDO_CONFIRMADO",vigilancia.avisar);
+ cron.schedule("*/1 * * * *",()=>vigilancia.revisar().catch(()=>console.warn("[GRUK OPERATIVA] vigilancia no disponible")),{noOverlap:true,timezone:"America/Bogota"});
  let cursor=null;
  if(io)deliveryTask=cron.schedule("*/5 * * * *",async()=>{
   try{
