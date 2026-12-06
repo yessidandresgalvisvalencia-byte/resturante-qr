@@ -37,7 +37,7 @@ async function ejecutarCiclosActivos() {
 function iniciarCerebroJob({ io } = {}) {
   if (iniciado) return;
   iniciado = true;
-  require("./auditoriaOperativa.job")();
+  require("./auditoriaOperativa.job")({io});
 
   cron.schedule("0 */3 * * *", () => {
     void ejecutarCiclosActivos();
