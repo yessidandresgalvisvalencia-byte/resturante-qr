@@ -333,40 +333,40 @@ socket.on("llamado:actualizado", (llamado) => {
 });
 
 document.addEventListener("DOMContentLoaded", async () => {
-  const adminRestaurantId =
-    localStorage.getItem("adminRestaurantId");
-
-  const restaurantIdUrl =
-    new URLSearchParams(window.location.search).get("restaurantId");
-
-  const grukAuthToken =
-    localStorage.getItem("grukAuthToken");
-
-  if (grukAuthToken && sessionStorage.getItem("grukEnterpriseToken")) {
-    try {
-      contextoEmpresaGRUK = await cargarContextoEmpresaGRUK();
-      if (restaurantIdUrl && restaurantIdUrl !== contextoEmpresaGRUK.restaurantId) throw new Error("Contexto incorrecto");
-      document.getElementById("gruk-tenant").textContent = contextoEmpresaGRUK.empresaNombre;
-      for (const button of document.querySelectorAll("#menuAdminGRUK button")) {
-        const action = button.getAttribute("onclick") || "";
-        const match = action.match(/cargarModuloGRUK\('([^']+)'\)/);
-        if (match && !GRUKModuleRegistry.enabled(match[1], contextoEmpresaGRUK)) button.style.display = "none";
-      }
-    } catch (error) {
-      document.getElementById("contenidoPrincipalGRUK").textContent = "No fue posible validar la sesión empresarial. Revisa tu conexión o inicia sesión nuevamente.";
-      return;
-    }
-  }
-
-  if (
-    (!contextoEmpresaGRUK && !adminRestaurantId) ||
-    !grukAuthToken ||
-    (!contextoEmpresaGRUK && restaurantIdUrl && restaurantIdUrl !== adminRestaurantId)
-  ) {
+  const token = localStorage.getItem("grukAuthToken");
+  const restaurantIdUrl = new URLSearchParams(window.location.search).get("restaurantId");
+  if (!token) {
     window.location.href = "/login.html";
     return;
   }
-
+  try {
+    // Every administrative session must resolve its scope from the authenticated API.
+    // A local flag or restaurant ID must never select a different administrative mode.
+    const contexto = await cargarContextoEmpresaGRUK();
+    if (token !== localStorage.getItem("grukAuthToken")) throw new Error("Sesión modificada");
+    if (restaurantIdUrl && restaurantIdUrl !== contexto.restaurantId) throw new Error("Contexto incorrecto");
+    if (!["DUEÑO","ADMIN_SEDE"].includes(contexto.rol)) throw new Error("Rol administrativo requerido");
+    contextoEmpresaGRUK = contexto;
+    const tenant = document.getElementById("gruk-tenant");
+    if (tenant) tenant.textContent = contexto.empresaNombre;
+    for (const button of document.querySelectorAll("#menuAdminGRUK button")) {
+      const action = button.getAttribute("onclick") || "";
+      const match = action.match(/cargarModuloGRUK\('([^']+)'\)/);
+      if (match) button.style.display = GRUKModuleRegistry.enabled(match[1], contexto) ? "" : "none";
+    }
+  } catch (error) {
+    adminReadyGRUK = false;
+    contextoEmpresaGRUK = null;
+    const root = document.getElementById("contenidoPrincipalGRUK");
+    if (root) {
+      root.textContent = "No fue posible validar una empresa y sede autorizadas. Revisa tu conexión o inicia sesión nuevamente.";
+      const link = document.createElement("a");
+      link.href = "/login.html";
+      link.textContent = "Iniciar sesión";
+      root.appendChild(link);
+    }
+    return;
+  }
   adminReadyGRUK = true;
   void window.inicializarAvisosOperativosGRUK?.();
   await cargarModuloGRUK("centro-control");
