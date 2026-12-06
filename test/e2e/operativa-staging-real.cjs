@@ -30,7 +30,7 @@ async function main(){
  const s=await Sede.create({empresaId:e._id,nombreSede:"Sede sintética",codigoSede:randomUUID()}),s2=await Sede.create({empresaId:e._id,nombreSede:"Sede aislada",codigoSede:randomUUID()});
  const u=await Usuario.create({empresaId:e._id,sedeId:s._id,nombre:"Administrador sintético",usuario:randomUUID(),password:"fixture-not-a-real-password",rol:"admin_sede",estado:"activo"});
  const u2=await Usuario.create({empresaId:e._id,sedeId:s2._id,nombre:"Otro administrador",usuario:randomUUID(),password:"fixture-not-a-real-password",rol:"admin_sede",estado:"activo"});
- const firmar=(user,sede,rol="ADMIN_SEDE")=>jwt.sign({sub:String(user._id),empresaId:String(e._id),sedeId:String(sede._id),rol,identityType:"USUARIO",tokenVersion:0},secret,{algorithm:"HS256",expiresIn:600});
+ const firmar=(user,sede,rol="ADMIN_SEDE")=>jwt.sign({sub:String(user._id),empresaId:String(e._id),sedeId:String(sede._id),rol,identityType:"USUARIO",tokenVersion:0},secret,{algorithm:"HS256",expiresIn:1200});
  const token=firmar(u,s),otro=firmar(u2,s2),empleado=firmar(u,s,"EMPLEADO");
  const scope={empresaId:e._id,sedeId:s._id};
  let base=await arrancar();
@@ -54,6 +54,34 @@ async function main(){
  await parar();base=await arrancar();
  const despues=(await (await inbox(token)).json()).alertas.filter(a=>a.clave===alerta.clave);
  assert.equal(despues.length,1);assert.equal(despues[0].estado,"RECIBIDA");
+ // Controlled sustained HTTP load against the isolated application only.
+ // 10 concurrent reads per batch, 60 batches spaced by one second.
+ // This is a regression budget, not a production capacity estimate.
+ const latencias=[];let exitos=0;
+ const inicioCarga=Date.now();
+ for(let lote=0;lote<60;lote++){
+  const inicioLote=Date.now();
+  await Promise.all(Array.from({length:10},async(_,i)=>{
+   const inicio=performance.now();
+   const tok=i<7?token:i<9?otro:empleado;
+   const res=await fetch(base+"/api/cerebro/auditoria/operativa/alertas",{headers:{Authorization:"Bearer "+tok},signal:AbortSignal.timeout(5000)});
+   assert.equal(res.status,i===9?403:200);
+   if(i<9){
+    const body=await res.json();assert.equal(body.ok,true);
+    assert.ok(Array.isArray(body.alertas));
+    if(i<7){const match=body.alertas.filter(a=>a.clave===alerta.clave);assert.equal(match.length,1);assert.equal(match[0].estado,"RECIBIDA");}
+    else assert.equal(body.alertas.length,0);
+   }else await res.text();
+   latencias.push(performance.now()-inicio);exitos++;
+  }));
+  const restante=1000-(Date.now()-inicioLote);if(restante>0)await sleep(restante);
+ }
+ latencias.sort((a,b)=>a-b);
+ const percentile=p=>latencias[Math.ceil(latencias.length*p)-1];
+ const carga={solicitudes:exitos,duracionMs:Date.now()-inicioCarga,p50Ms:Math.round(percentile(.5)),p95Ms:Math.round(percentile(.95)),p99Ms:Math.round(percentile(.99)),maxMs:Math.round(latencias.at(-1))};
+ assert.equal(exitos,600);assert.ok(carga.p95Ms<=2000,"STAGING_LOAD_P95_BUDGET");
+ assert.equal(await Outbox.countDocuments({...scope,clave:alerta.clave}),1);
+ console.log("PASS operational sustained load "+JSON.stringify(carga));
  await Usuario.updateOne({_id:u._id},{$inc:{tokenVersion:1}});
  assert.equal((await inbox(token)).status,401);
  console.log("PASS isolated staging: actual app.js, real Mongo replica set, automatic audit scheduler, authenticated HTTP and Socket.IO, receipt, restart and session revocation");
