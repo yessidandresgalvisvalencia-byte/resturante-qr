@@ -25,7 +25,7 @@ async function entregarOperativas({io,empresaId,Model,protegido,verify=jwt.verif
     if(!s.connected||s.handshake?.auth?.token!==raw||!await validate(p)||typeof p.exp!=="number"||p.exp<=Date.now()/1000)continue;
     intentos++;
     // External effects outside retryable transactions; clients deduplicate by clave.
-    const ack=await new Promise(resolve=>s.timeout(2000).emit("gruk:auditoria:operativa:alerta",{clave:a.clave,control:a.control,prioridad:a.prioridad,...mensajeOperativo(a)},(err,res)=>resolve(!err&&res?.recibida===true&&res.clave===a.clave)));
+    const ack=await new Promise(resolve=>s.timeout(2000).emit("gruk:auditoria:operativa:alerta",{clave:a.clave,control:a.control,prioridad:a.prioridad,tipo:a.tipo||"NUEVO",...mensajeOperativo(a)},(err,res)=>resolve(!err&&res?.recibida===true&&res.clave===a.clave)));
     entregas++;
     if(ack){if(await protegido(session=>confirmarRecepcion(a,Model,{session})))confirmadas++;break;}
    }catch(e){if(e?.message==="FENCE_OBSOLETO")throw e;}
