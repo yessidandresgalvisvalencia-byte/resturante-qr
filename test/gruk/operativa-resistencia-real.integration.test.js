@@ -9,7 +9,7 @@ function informe(empresaId,sedeId,corte,observado=true){
  const controles=Array.from({length:60},(_,i)=>({control:"AO-C"+String(i+1).padStart(3,"0"),estado:"NO_EVALUABLE",evidencia:{}}));
  Object.assign(controles[3],{estado:observado?"OBSERVACION":"MEDIDO",codigo:observado?"CONDICION_REGISTRADA":"SIN_CONDICION_REGISTRADA",evidencia:{registros:120,observados:observado?18:0}});
  Object.assign(controles[33],{estado:observado?"OBSERVACION":"MEDIDO",codigo:observado?"HIPOTESIS_REQUIERE_VERIFICACION":"SIN_DISPARADOR_REGISTRADO",evidencia:{prioridad:"REVISION"}});
- return {scope:{empresaId,sedeId,corte},controles};
+ return {scope:{empresaId,sedeId,corte},completo:true,controles};
 }
 test("real Mongo operational lifecycle survives reconnect, concurrent replay and transaction rollback",{skip:!(process.env.NODE_ENV==="test"&&process.env.TEST_MONGO_URI===URI),timeout:90000},async()=>{
  const dbName="gruk_op_resistencia_"+randomUUID().replace(/-/g,"");
@@ -43,6 +43,9 @@ test("real Mongo operational lifecycle survives reconnect, concurrent replay and
   await d.coordinar(empresaId,({protegido})=>protegido(session=>confirmarRecepcion(pendientes[0],d.Outbox,{session})));
   const f2=informe(empresaId,sedeId,"2026-11-03T06:00:00.000Z");
   await ejecutar(f2);assert.equal(await d.Outbox.countDocuments({tipo:"PERSISTENTE"}),1);
+  await ejecutar({...informe(empresaId,sedeId,"2026-11-04T05:00:00.000Z",false),completo:false});
+  assert.equal(await d.Outbox.countDocuments({tipo:"RESUELTO_OBSERVADO"}),0);
+  assert.equal((await d.Seguimiento.findOne().lean()).estado,"ABIERTO");
   await ejecutar(informe(empresaId,sedeId,"2026-11-04T06:00:00.000Z",false));
   assert.equal(await d.Outbox.countDocuments({tipo:"RESUELTO_OBSERVADO"}),1);
   await ejecutar(informe(empresaId,sedeId,"2026-11-05T06:00:00.000Z"));
