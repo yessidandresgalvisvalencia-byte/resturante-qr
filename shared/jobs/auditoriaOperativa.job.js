@@ -20,7 +20,9 @@ function iniciarAuditoriaOperativaJob({io}={}){
  const {crearVigilanciaOperativa}=require("../../core/operaciones/auditoriaOperativaVigilancia.service");
  const vigilancia=crearVigilanciaOperativa({coordinar,Outbox,indicesValidos,entregar:io?(empresaId,protegido)=>entregarOperativas({io,empresaId,Model:Outbox,protegido,maxIntentos:5}):null});
  require("../../core/eventos/eventBus").on("OPERATIVA_PEDIDO_CONFIRMADO",vigilancia.avisar);
- cron.schedule("*/1 * * * *",()=>vigilancia.revisar().catch(()=>console.warn("[GRUK OPERATIVA] vigilancia no disponible")),{noOverlap:true,timezone:"America/Bogota"});
+ const {crearObservadorOperativo}=require("../../core/operaciones/auditoriaOperativaObservador.service");
+ const observador=crearObservadorOperativo({modelos:{Inventario:require("../../models/Inventario"),MovimientoInventario:require("../../models/MovimientoInventario"),Venta:require("../../models/Venta"),Compra:require("../../models/Compra"),AsistenciaLaboral:require("../../models/AsistenciaLaboral"),Pedido:require("../../models/pedido")},avisar:vigilancia.avisar,onError:()=>console.warn("[GRUK OPERATIVA] fuente de eventos interrumpida")});
+ cron.schedule("*/1 * * * *",()=>{observador.iniciar();return vigilancia.revisar().catch(()=>console.warn("[GRUK OPERATIVA] vigilancia no disponible"));},{noOverlap:true,timezone:"America/Bogota"});
  let cursor=null;
  if(io)deliveryTask=cron.schedule("*/5 * * * *",async()=>{
   try{
