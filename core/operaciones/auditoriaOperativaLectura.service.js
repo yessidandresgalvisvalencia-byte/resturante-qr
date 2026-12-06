@@ -2,9 +2,9 @@
 const {evaluarOperaciones}=require("./auditoriaOperativa.service");
 const SOURCES=Object.freeze({
  Inventario:Object.freeze({campos:"_id empresaId sedeId anulado cantidad estado fechaVencimiento",actual:true}),
- MovimientoInventario:Object.freeze({campos:"_id empresaId sedeId fecha tipo motivo cantidad stockAnterior stockNuevo"}),
- Venta:Object.freeze({campos:"_id empresaId sedeId fecha estado"}),
- Compra:Object.freeze({campos:"_id empresaId sedeId fecha estado proveedor numeroDocumento"})
+ MovimientoInventario:Object.freeze({campos:"_id empresaId sedeId fecha tipo motivo cantidad stockAnterior stockNuevo costoUnitario"}),
+ Venta:Object.freeze({campos:"_id empresaId sedeId fecha estado total"}),
+ Compra:Object.freeze({campos:"_id empresaId sedeId fecha estado proveedor numeroDocumento subtotal impuestos total"})
 });
 const oid=v=>typeof v==="string"&&/^[a-f0-9]{24}$/.test(v);
 const MAX_ACTIVAS=5;
