@@ -88,14 +88,30 @@ async function historial(auth){
  const s=await scope(auth);
  const ventas=await Venta.find({...s,origen:"caja_manual"}).sort({fecha:-1,_id:-1}).limit(100).lean();
  const movimientos=await Movimiento.find({...s,origenTipo:"VENTA",origenId:{$in:ventas.map(v=>v._id)},tipoAsiento:"CONFIRMACION",deletedAt:null}).lean();
- const mapa=new Map(movimientos.map(m=>[String(m.origenId),m]));
+ const mapa=new Map(),porId=new Map();
+ for(const m of movimientos){
+  const id=String(m.origenId),lista=mapa.get(id)||[];
+  lista.push(m);mapa.set(id,lista);porId.set(String(m._id),m);
+ }
  const reversos=await Movimiento.find({...s,origenTipo:"VENTA",origenId:{$in:ventas.map(v=>v._id)},tipoAsiento:"REVERSION",deletedAt:null}).lean();
  const acumulados=new Map();
- for(const rev of reversos){const id=String(rev.movimientoOriginalId);acumulados.set(id,(acumulados.get(id)||0n)+cents(rev.monto));}
+ for(const rev of reversos){
+  const id=String(rev.movimientoOriginalId),m=porId.get(id),valor=cents(rev.monto);
+  if(!m||String(m.origenId)!==String(rev.origenId)||valor<=0n||m.direccion!==rev.direccion||String(m.cuentaTesoreriaId||"")!==String(rev.cuentaTesoreriaId||""))throw error(409,"El historial contiene devoluciones inconsistentes");
+  acumulados.set(id,(acumulados.get(id)||0n)+valor);
+ }
  return ventas.map(v=>{
-  const m=mapa.get(String(v._id)),devuelto=acumulados.get(String(m?._id))||0n,total=cents(v.total);
-  if(devuelto<0n||devuelto>total)throw error(409,"El historial contiene devoluciones inconsistentes");
-  return {...presentar(v,m),totalDevuelto:safeCents(devuelto),saldoPorDevolver:safeCents(total-devuelto)};
+  const partes=mapa.get(String(v._id))||[],total=cents(v.total),mixto=v.metodoPago==="mixto";
+  if((mixto?partes.length<2:partes.length!==1)||partes.reduce((a,m)=>a+cents(m.monto),0n)!==total)throw error(409,"El historial contiene pagos pendientes de conciliación");
+  let devuelto=0n;
+  const componentes=partes.map(m=>{
+   const monto=cents(m.monto),d=acumulados.get(String(m._id))||0n;
+   if(monto<=0n||d<0n||d>monto||m.direccion!=="ENTRADA")throw error(409,"El historial contiene componentes inconsistentes");
+   devuelto+=d;
+   return {id:String(m._id),metodo:m.metodoPago,monto:m.monto,cuentaId:m.cuentaTesoreriaId||null,asignacion:m.estadoAsignacionCuenta,totalDevuelto:safeCents(d),saldoPorDevolver:safeCents(monto-d)};
+  });
+  if((v.estado==="anulada"&&devuelto!==total)||(v.estado==="pagada"&&devuelto===total))throw error(409,"Estado de devolución inconsistente");
+  return {...presentar(v,mixto?null:partes[0]),...(mixto?{componentes,asignacion:componentes.every(x=>x.asignacion==="ASIGNADA")?"ASIGNADA":"SIN_ASIGNAR"}:{}),totalDevuelto:safeCents(devuelto),saldoPorDevolver:safeCents(total-devuelto)};
  });
 }
 // Resolve a recorded receipt, without creating a second sale or changing its amount.
