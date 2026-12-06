@@ -1,6 +1,7 @@
 "use strict";
 const {evaluarOperaciones}=require("./auditoriaOperativa.service");
 const {evaluarLaboral}=require("./auditoriaOperativaLaboral.service");
+const {evaluarProcesos}=require("./auditoriaOperativaProcesos.service");
 const SOURCES=Object.freeze({
  Inventario:Object.freeze({campos:"_id empresaId sedeId anulado cantidad estado fechaVencimiento",actual:true}),
  MovimientoInventario:Object.freeze({campos:"_id empresaId sedeId fecha tipo motivo cantidad stockAnterior stockNuevo costoUnitario"}),
@@ -59,7 +60,7 @@ async function leerEvidenciaOperativa({auth,desde,hasta,limite=2000}={},deps,clo
 async function ejecutarAuditoriaOperativa(args,deps,clock){
  const evidencia=await leerEvidenciaOperativa(args,deps,clock);
  if(!evidencia.scope)return {completo:false,codigo:evidencia.codigo,controles:[]};
- const controles=[...evaluarOperaciones(evidencia),...evaluarLaboral(evidencia)];
+ const controles=[...evaluarOperaciones(evidencia),...evaluarLaboral(evidencia),...evaluarProcesos(evidencia)];
  return {scope:evidencia.scope,completo:evidencia.completo,codigo:evidencia.codigo,controles,fuentes:Object.fromEntries(Object.entries(evidencia.snapshots).map(([k,v])=>[k,{completo:v.completo,codigo:v.codigo||"REGISTROS_LEIDOS"}]))};
 }
 module.exports={leerEvidenciaOperativa,ejecutarAuditoriaOperativa};
