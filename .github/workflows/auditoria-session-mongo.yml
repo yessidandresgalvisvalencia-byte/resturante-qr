@@ -80,12 +80,23 @@ jobs:
         run: |
           set -euo pipefail
           git rev-parse HEAD > regression-commit.txt
+          # Local disposable database only; do not use deployment secrets.
+          export GRUK_TEST_MONGO_URI='mongodb://127.0.0.1:27017/gruk_regression_test?replicaSet=rs0'
+          export GRUK_TEST_MONGO_DISPOSABLE=1
+          # Serialize database-sharing fixtures in this additional run.
+          export NODE_OPTIONS="${NODE_OPTIONS:-} --test-concurrency=1"
           npm run gate | tee gruk-regression.tap
           grep -Eq '^# fail 0$' gruk-regression.tap
           grep -Eq '^# cancelled 0$' gruk-regression.tap
           grep -Eq '^# tests [1-9][0-9]*$' gruk-regression.tap
           grep -E '^# (tests|pass|fail|cancelled|skipped|todo) ' gruk-regression.tap > regression-summary.txt
           grep -E '# SKIP|# TODO' gruk-regression.tap > regression-exceptions.txt || true
+          # Separate database-less URI required by disposable P0-04 fixtures.
+          export GRUK_TEST_MONGO_URI='mongodb://127.0.0.1:27017/?replicaSet=rs0'
+          node --test --test-concurrency=1 --test-reporter=tap test/gruk/*.test.js | tee gruk-disposable.tap
+          grep -Eq '^# fail 0$' gruk-disposable.tap
+          grep -Eq '^# cancelled 0$' gruk-disposable.tap
+          grep -E '# SKIP|# TODO' gruk-disposable.tap > regression-disposable-exceptions.txt || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -98,6 +109,8 @@ jobs:
             regression-commit.txt
             regression-summary.txt
             regression-exceptions.txt
+            gruk-disposable.tap
+            regression-disposable-exceptions.txt
       - name: Cleanup
         if: always()
         run: docker rm -f audit-session-mongo || true
