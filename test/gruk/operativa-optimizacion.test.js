@@ -1,0 +1,14 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {CATALOG_OPT,evaluarOptimizacion}=require("../../core/operaciones/auditoriaOperativaOptimizacion.service");
+const scope={empresaId:"a".repeat(24),sedeId:"b".repeat(24),desde:"2026-11-01T00:00:00.000Z",hasta:"2026-12-01T00:00:00.000Z",corte:"2026-12-02T00:00:00.000Z"};
+const control=(id,evidencia,estado="MEDIDO")=>({control:id,version:"1.0.0",estado,evidencia:{alcance:"REGISTRADO",...evidencia}});
+const waste=(v="10001")=>control("AO-C009",{costoParcialCentavos:v,registrosSinCostoAcreditado:0,alcanceMonetario:"CANTIDAD_POR_COSTO_REGISTRADO_NO_PERDIDA_CONTABLE"});
+const get=(controles,id)=>evaluarOptimizacion({scope,controles}).find(c=>c.control===id);
+test("optimization scenarios preserve integer cents and never promise savings",()=>{assert.equal(CATALOG_OPT.length,6);const r=get([waste()],"AO-C041");assert.equal(r.estado,"MEDIDO");assert.deepEqual(r.evidencia.escenarios.map(x=>x.reduccionHipotetica),["500","1000","2000"]);assert.equal(r.evidencia.escenarios[0].remanente,"9501");assert.equal(r.evidencia.noSumarEntreControles,true);assert.equal(r.evidencia.ejecucionAutomatica,false);});
+test("optimization refuses partial or invalid monetary evidence",()=>{const c=waste();c.evidencia.registrosSinCostoAcreditado=1;assert.equal(get([c],"AO-C041").estado,"NO_EVALUABLE");assert.equal(get([waste("1.1")],"AO-C041").estado,"NO_EVALUABLE");assert.equal(get([waste("-1")],"AO-C041").estado,"NO_EVALUABLE");});
+test("optimization supports large integer values without float conversion",()=>{const v="900719925474099999";const r=get([waste(v)],"AO-C041");assert.equal(r.evidencia.escenarios[1].reduccionHipotetica,"90071992547409999");});
+test("optimization time scenario needs complete comparable cohort",()=>{const c=control("AO-C018",{sumaMs:"600000",completos:5,incompletos:0,invalidos:0,fuera:0});assert.equal(get([c],"AO-C043").evidencia.escenarios[2].reduccionHipotetica,"120000");c.evidencia.incompletos=1;assert.equal(get([c],"AO-C043").estado,"NO_EVALUABLE");});
+test("optimization diversification is not a financial saving",()=>{const c=control("AO-C010",{mayorProveedorCentavos:"8000",totalCentavos:"10000",proveedoresDeclarados:2});assert.equal(get([c],"AO-C046").evidencia.alcance,"REDISTRIBUCION_HIPOTETICA_NO_AHORRO");c.evidencia.proveedoresDeclarados=1;assert.equal(get([c],"AO-C046").estado,"NO_EVALUABLE");});
+test("optimization canceled sales scenario is not recoverable income",()=>{const c=control("AO-C011",{importeAnuladoCentavos:"10000",alcanceMonetario:"IMPORTE_REGISTRADO_NO_INGRESO_PERDIDO"});assert.equal(get([c],"AO-C042").evidencia.alcance,"IMPORTE_ANULADO_NO_INGRESO_RECUPERABLE");});
+test("optimization rejects duplicates and absent evidence",()=>{assert.ok(evaluarOptimizacion({scope,controles:[waste(),waste()]}).every(c=>c.estado==="ERROR"));assert.ok(evaluarOptimizacion({scope,controles:[]}).every(c=>c.estado==="NO_EVALUABLE"));});
