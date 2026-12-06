@@ -1,6 +1,5 @@
 "use strict";
-// Staging-only scheduler foundation. Distributed deduplication of persisted
-// periods is provided by the unique historical index, not an execution lease.
+// Staging-only scheduler. Production wiring requires distributed fencing.
 const {ejecutarAuditoriaOperativa}=require("./auditoriaOperativaLectura.service");
 const {guardarHistorico}=require("./auditoriaOperativaHistorico.service");
 const DAY=86400000;
@@ -11,13 +10,13 @@ function periodoCerrado(now){
  const end=Math.floor((+now-5*3600000)/DAY)*DAY+5*3600000;
  return {desde:new Date(end-DAY),hasta:new Date(end)};
 }
-function crearCicloOperativo({Sede,Empresa,Historico,auditar=ejecutarAuditoriaOperativa,persistir=guardarHistorico,clock=()=>new Date(),limite=10}={}){
+function crearCicloOperativo({Sede,Empresa,Historico,auditar=ejecutarAuditoriaOperativa,persistir=guardarHistorico,coordinar,clock=()=>new Date(),limite=10}={}){
  if(!Sede||!Empresa||!Historico||!Number.isInteger(limite)||limite<1||limite>25)throw Error("CONFIGURACION_INVALIDA");
  let ocupado=false,cursor=null;
  return async function ciclo(){
   if(ocupado)return {estado:"OCUPADO"};
   ocupado=true;
-  const resumen={estado:"COMPLETADO",consultadas:0,guardadas:0,repetidas:0,incompletas:0,errores:0,omitidas:0,continuacion:false};
+  const resumen={estado:"COMPLETADO",consultadas:0,guardadas:0,repetidas:0,ocupadas:0,incompletas:0,errores:0,omitidas:0,continuacion:false};
   try{
    const {desde,hasta}=periodoCerrado(clock());
    // Do not close another day's cohort if the sweep crosses midnight.
@@ -28,13 +27,17 @@ function crearCicloOperativo({Sede,Empresa,Historico,auditar=ejecutarAuditoriaOp
     resumen.consultadas++;
     try{
      if(!oid(empresaId)||!oid(sedeId)||!await Empresa.exists({_id:empresaId,estado:"activa"}).maxTimeMS(5000)){resumen.omitidas++;continue;}
+     const trabajo=async({protegido}={})=>{
      const existing=await Historico.exists({empresaId,sedeId,desde,hasta,version:1}).maxTimeMS(5000);
-     if(existing){resumen.repetidas++;continue;}
+     if(existing)return "REPETIDO";
      // Trusted internal job context; not accepted from an HTTP request.
      const informe=await auditar({auth:{empresaId,sedeId,rol:"DUEÑO",identityType:"ADMIN"},desde,hasta});
-     if(!informe?.completo||informe.scope?.empresaId!==empresaId||informe.scope?.sedeId!==sedeId||informe.scope?.desde!==desde.toISOString()||informe.scope?.hasta!==hasta.toISOString()||!Array.isArray(informe.controles)||informe.controles.some(c=>c.estado==="ERROR")){resumen.incompletas++;continue;}
-     const r=await persistir(informe,Historico);
-     if(r.estado==="GUARDADO")resumen.guardadas++;else if(["REPETIDO","PERIODO_YA_CERRADO"].includes(r.estado))resumen.repetidas++;else resumen.errores++;
+     if(!informe?.completo||informe.scope?.empresaId!==empresaId||informe.scope?.sedeId!==sedeId||informe.scope?.desde!==desde.toISOString()||informe.scope?.hasta!==hasta.toISOString()||!Array.isArray(informe.controles)||informe.controles.some(c=>c.estado==="ERROR"))return "INCOMPLETO";
+     const r=protegido?await protegido(session=>persistir(informe,Historico,{session})):await persistir(informe,Historico);
+     return r.estado;
+     };
+     const resultado=coordinar?await coordinar(empresaId,trabajo):{estado:"COMPLETADO",resultado:await trabajo()};
+     if(resultado.estado==="OCUPADO")resumen.ocupadas++;else if(resultado.resultado==="GUARDADO")resumen.guardadas++;else if(["REPETIDO","PERIODO_YA_CERRADO"].includes(resultado.resultado))resumen.repetidas++;else if(resultado.resultado==="INCOMPLETO")resumen.incompletas++;else resumen.errores++;
     }catch{resumen.errores++;}
     finally{cursor=sede._id;}
    }
