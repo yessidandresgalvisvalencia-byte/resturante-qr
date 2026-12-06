@@ -54,34 +54,44 @@ async function main(){
  await parar();base=await arrancar();
  const despues=(await (await inbox(token)).json()).alertas.filter(a=>a.clave===alerta.clave);
  assert.equal(despues.length,1);assert.equal(despues[0].estado,"RECIBIDA");
- // Controlled sustained HTTP load against the isolated application only.
- // 10 concurrent reads per batch, 60 batches spaced by one second.
- // This is a regression budget, not a production capacity estimate.
+ // Sustain 120 requests/minute from one IP, below the actual 180/minute
+ // security budget. Then deliberately exceed the budget and require 429.
  const latencias=[];let exitos=0;
  const inicioCarga=Date.now();
- for(let lote=0;lote<60;lote++){
+ for(let lote=0;lote<30;lote++){
   const inicioLote=Date.now();
-  await Promise.all(Array.from({length:10},async(_,i)=>{
-   const inicio=performance.now();
-   const tok=i<7?token:i<9?otro:empleado;
+  await Promise.all(Array.from({length:4},async(_,i)=>{
+   const inicio=performance.now(),tok=i<2?token:i===2?otro:empleado;
    const res=await fetch(base+"/api/cerebro/auditoria/operativa/alertas",{headers:{Authorization:"Bearer "+tok},signal:AbortSignal.timeout(5000)});
-   assert.equal(res.status,i===9?403:200);
-   if(i<9){
+   assert.equal(res.status,i===3?403:200);
+   if(i<3){
     const body=await res.json();assert.equal(body.ok,true);
-    assert.ok(Array.isArray(body.alertas));
-    if(i<7){const match=body.alertas.filter(a=>a.clave===alerta.clave);assert.equal(match.length,1);assert.equal(match[0].estado,"RECIBIDA");}
+    if(i<2){const match=body.alertas.filter(a=>a.clave===alerta.clave);assert.equal(match.length,1);assert.equal(match[0].estado,"RECIBIDA");}
     else assert.equal(body.alertas.length,0);
    }else await res.text();
    latencias.push(performance.now()-inicio);exitos++;
   }));
-  const restante=1000-(Date.now()-inicioLote);if(restante>0)await sleep(restante);
+  const restante=2000-(Date.now()-inicioLote);if(restante>0)await sleep(restante);
  }
  latencias.sort((a,b)=>a-b);
  const percentile=p=>latencias[Math.ceil(latencias.length*p)-1];
  const carga={solicitudes:exitos,duracionMs:Date.now()-inicioCarga,p50Ms:Math.round(percentile(.5)),p95Ms:Math.round(percentile(.95)),p99Ms:Math.round(percentile(.99)),maxMs:Math.round(latencias.at(-1))};
- assert.equal(exitos,600);assert.ok(carga.p95Ms<=2000,"STAGING_LOAD_P95_BUDGET");
+ assert.equal(exitos,120);assert.ok(carga.p95Ms<=2000,"STAGING_LOAD_P95_BUDGET");
  assert.equal(await Outbox.countDocuments({...scope,clave:alerta.clave}),1);
  console.log("PASS operational sustained load "+JSON.stringify(carga));
+ // Use the real limiter: no spoofed proxy IPs or configuration overrides.
+ let limitados=0,retry=0,aceptados=0;
+ for(let lote=0;lote<22;lote++){
+  await Promise.all(Array.from({length:10},async()=>{
+   const res=await inbox(token);
+   if(res.status===429){limitados++;const n=Number(res.headers.get("retry-after"));assert.ok(Number.isInteger(n)&&n>=1&&n<=60);retry=Math.max(retry,n);await res.text();}
+   else{assert.equal(res.status,200);aceptados++;const data=await res.json();assert.equal(data.alertas.filter(a=>a.clave===alerta.clave).length,1);}
+  }));
+ }
+ assert.ok(limitados>0,"RATE_LIMIT_NOT_ENFORCED");
+ console.log("PASS operational overload protection "+JSON.stringify({aceptados,limitados,retryAfter:retry}));
+ await sleep((retry+1)*1000);
+ assert.equal((await inbox(token)).status,200);
  await Usuario.updateOne({_id:u._id},{$inc:{tokenVersion:1}});
  assert.equal((await inbox(token)).status,401);
  console.log("PASS isolated staging: actual app.js, real Mongo replica set, automatic audit scheduler, authenticated HTTP and Socket.IO, receipt, restart and session revocation");
