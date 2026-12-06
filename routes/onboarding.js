@@ -41,6 +41,19 @@ router.post("/login",async(req,res)=>{
   return res.status(500).json({ok:false,error:"No fue posible iniciar sesión"});}
 });
 router.get("/me",authMiddleware,async(req,res)=>{
+ res.set("Cache-Control","no-store");
+ // Legacy owners are admitted only with a verified identity and unique linked branch.
+ if (["ADMIN","RESTAURANTE"].includes(req.auth.identityType)) {
+  if (req.auth.rol!=="DUEÑO" || !req.auth.restaurantId || !mongoose.Types.ObjectId.isValid(req.auth.empresaId) || !mongoose.Types.ObjectId.isValid(req.auth.sedeId)) return res.status(403).json({ok:false,error:"Cuenta antigua requiere vinculación empresarial verificada"});
+  const Restaurante=require("../models/restaurante");
+  const restaurante=await Restaurante.findOne({restaurantId:req.auth.restaurantId,empresaId:req.auth.empresaId}).select("_id restaurantId nombreRestaurante usuarioAdmin").lean();
+  if (!restaurante) return res.status(403).json({ok:false,error:"Restaurante no autorizado"});
+  const actor=req.auth.identityType==="ADMIN" ? await require("../models/admin").findOne({_id:req.auth.usuarioId,restaurantId:req.auth.restaurantId}).select("_id usuario").lean() : String(restaurante._id)===req.auth.usuarioId ? {_id:restaurante._id,usuario:restaurante.usuarioAdmin} : null;
+  const sedes=await Sede.find({empresaId:req.auth.empresaId,restauranteId:req.auth.restaurantId}).select("_id").limit(2).lean();
+  const empresa=await Empresa.findById(req.auth.empresaId).select("nombre tipoNegocio estado modulos").lean();
+  if (!actor || sedes.length!==1 || String(sedes[0]._id)!==req.auth.sedeId || empresa?.estado!=="activa" || empresa.tipoNegocio!=="restaurante") return res.status(403).json({ok:false,error:"Vinculación empresarial antigua no verificable"});
+  return res.json({ok:true,usuario:actor.usuario,rol:req.auth.rol,empresaId:req.auth.empresaId,sedeId:req.auth.sedeId,empresaNombre:empresa.nombre,tipoNegocio:empresa.tipoNegocio,restaurantId:req.auth.restaurantId,gratis:accesoEmpresarialGratis(),modulos:{restaurante:empresa.modulos?.restaurante===true,inventario:empresa.modulos?.inventario===true,finanzas:empresa.modulos?.finanzas===true,inteligencia:empresa.modulos?.inteligencia===true}});
+ }
  if(req.auth.identityType!=="USUARIO")return res.status(403).json({ok:false,error:"Acceso de empresa requerido"});
  const identity=await Usuario.findOne({_id:req.auth.usuarioId,empresaId:req.auth.empresaId,estado:"activo"})
   .select("_id empresaId sedeId restauranteId nombre usuario rol").lean();
