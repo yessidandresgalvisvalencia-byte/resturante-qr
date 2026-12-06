@@ -17,7 +17,7 @@ test("operational observer subscribes once per collection and discards unscoped 
  await o.cerrar();assert.equal(o.activas(),0);o.iniciar();assert.equal(streams.length,7);
 });
 test("operational proactive messages use closed diagnostic rules and make no causal claim",()=>{
- for(const r of RULES){const m=mensajeOperativo({control:r.id,prioridad:"REVISION_PRIORITARIA"});assert.equal(m.recomendacion,r.accion);assert.deepEqual(m.referencias,[r.principal]);assert.match(m.alcance,/NO_CAUSA/);}
+ for(const r of RULES){const m=mensajeOperativo({control:r.id,prioridad:"REVISION_PRIORITARIA"});assert.ok(m.recomendacion.startsWith(r.accion+" Plan de solución: "));assert.ok(m.recomendacion.length>r.accion.length+20);assert.match(m.mensaje,/Impacto posible:/);assert.ok(m.verificacion.length>10);assert.deepEqual(m.referencias,[r.principal]);assert.match(m.alcance,/NO_CAUSA/);}
  assert.throws(()=>mensajeOperativo({control:"AO-C999",prioridad:"REVISION"}),/ALERTA_INVALIDA/);
 });
 function report(hasta){
