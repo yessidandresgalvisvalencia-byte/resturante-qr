@@ -5,6 +5,7 @@ const {evaluarProcesos}=require("./auditoriaOperativaProcesos.service");
 const {evaluarAnalitica}=require("./auditoriaOperativaAnalitica.service");
 const {diagnosticarOperaciones}=require("./auditoriaOperativaDiagnostico.service");
 const {evaluarOptimizacion}=require("./auditoriaOperativaOptimizacion.service");
+const {evaluarConfianza}=require("./auditoriaOperativaConfianza.service");
 const SOURCES=Object.freeze({
  Inventario:Object.freeze({campos:"_id empresaId sedeId anulado cantidad estado fechaVencimiento",actual:true}),
  MovimientoInventario:Object.freeze({campos:"_id empresaId sedeId fecha tipo motivo cantidad stockAnterior stockNuevo costoUnitario"}),
@@ -80,6 +81,8 @@ async function ejecutarAuditoriaOperativa(args,deps,clock){
  controles.push(...analitica);
  controles.push(...diagnosticarOperaciones({scope:evidencia.scope,controles}));
  controles.push(...evaluarOptimizacion({scope:evidencia.scope,controles}));
- return {scope:evidencia.scope,completo:evidencia.completo,codigo:evidencia.codigo,controles,fuentes:Object.fromEntries(Object.entries(evidencia.snapshots).map(([k,v])=>[k,{completo:v.completo,codigo:v.codigo||"REGISTROS_LEIDOS"}]))};
+ const fuentes=Object.fromEntries(Object.entries(evidencia.snapshots).map(([k,v])=>[k,{completo:v.completo,codigo:v.codigo||"REGISTROS_LEIDOS"}]));
+ controles.push(...evaluarConfianza({scope:evidencia.scope,controles,fuentes}));
+ return {scope:evidencia.scope,completo:evidencia.completo,codigo:evidencia.codigo,controles,fuentes};
 }
 module.exports={leerEvidenciaOperativa,ejecutarAuditoriaOperativa};
