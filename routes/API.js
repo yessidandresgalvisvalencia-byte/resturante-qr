@@ -1653,6 +1653,19 @@ router.put("/pedido/:id/pago", authMiddleware, roleCheck(ROLES_GRUK.DUENO, ROLES
         emitirEvento: false
       });
 
+      // The QR order, sale, inventory and receipt must commit together.
+      const {normalizarMetodoPago}=require("../core/finanzas/tesoreria.service");
+      const {confirmarVentaEnTransaccion}=require("../core/finanzas/caja.service");
+      const venta=resultadoVenta.venta;
+      const metodo=normalizarMetodoPago(venta.metodoPago);
+      const Cuenta=require("../core/finanzas/models/CuentaTesoreria");
+      let cuentaId=req.body?.cuentaId||null;
+      if(cuentaId&&(!/^[a-f0-9]{24}$/i.test(String(cuentaId))||typeof cuentaId!=="string")){const e=Error("CUENTA_INVALIDA");e.statusCode=400;throw e;}
+      if(!cuentaId&&String(venta.metodoPago||"").trim()){
+        const cuentas=await Cuenta.find({empresaId:restaurante.empresaId,sedeId:sedeObjectId,estado:"activa",deletedAt:null,moneda:"COP",metodosPagoAsociados:metodo}).select("_id").limit(2).session(session).lean();
+        if(cuentas.length===1)cuentaId=String(cuentas[0]._id);
+      }
+      if(Number(venta.total)>0)await confirmarVentaEnTransaccion({venta,cuentaId,usuarioId:req.auth.usuarioId,session,metodoCuenta:metodo});
       pedido.estadoPago = "pagado";
       await pedido.save({ session });
       pedidoFinal = pedido;
