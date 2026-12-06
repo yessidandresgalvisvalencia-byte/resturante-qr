@@ -13,7 +13,7 @@ const oid=v=>typeof v==="string"&&/^[a-f0-9]{24}$/.test(v);
 const MAX_ACTIVAS=5;
 let activas=0;
 function models(){
- return {connection:require("mongoose").connection,Sede:require("../../models/sede"),Inventario:require("../../models/Inventario"),MovimientoInventario:require("../../models/MovimientoInventario"),Venta:require("../../models/Venta"),Compra:require("../../models/Compra"),AsistenciaLaboral:require("../../models/AsistenciaLaboral")};
+ return {connection:require("mongoose").connection,Sede:require("../../models/sede"),Inventario:require("../../models/Inventario"),MovimientoInventario:require("../../models/MovimientoInventario"),Venta:require("../../models/Venta"),Compra:require("../../models/Compra"),AsistenciaLaboral:require("../../models/AsistenciaLaboral"),Pedido:require("../../models/pedido")};
 }
 function iso(v){return v instanceof Date&&Number.isFinite(+v)?v.toISOString():null;}
 function scopeFrom({auth,desde,hasta,limite},now){
@@ -31,7 +31,7 @@ async function leerEvidenciaOperativa({auth,desde,hasta,limite=2000}={},deps,clo
  let session;
  try{
   const d=deps||models(),connection=d.connection;
-  if(!connection||[d.Sede,...Object.keys(SOURCES).filter(k=>k!=="AsistenciaLaboral"||d[k]).map(k=>d[k])].some(m=>!m||m.db!==connection))return fail("CONEXION_INCONSISTENTE");
+  if(!connection||(d.Pedido&&d.Pedido.db!==connection)||[d.Sede,...Object.keys(SOURCES).filter(k=>k!=="AsistenciaLaboral"||d[k]).map(k=>d[k])].some(m=>!m||m.db!==connection))return fail("CONEXION_INCONSISTENTE");
   session=await connection.startSession();
   let resultado;
   await session.withTransaction(async()=>{
@@ -50,6 +50,18 @@ async function leerEvidenciaOperativa({auth,desde,hasta,limite=2000}={},deps,clo
     });
     if(registros.some(v=>v.empresaId!==scope.empresaId||v.sedeId!==scope.sedeId)){resultado=fail("EVIDENCIA_FUERA_ALCANCE");return;}
     snapshots[nombre]={...scope,completo:true,registros};
+   }
+   if(d.Pedido){
+    const pedidos=await d.Pedido.find({empresaId:base.empresaId,sedeId:base.sedeId,"trazaOperativa.version":1,"trazaOperativa.eventos.0.fecha":{$gte:scope.desde,$lt:scope.hasta}}).select("_id empresaId sedeId estado +trazaOperativa").sort({_id:1}).limit(limite+1).maxTimeMS(5000).session(session).lean().exec();
+    const eventos=[];
+    let valido=pedidos.length<=limite;
+    if(valido)for(const p of pedidos){
+     const t=p.trazaOperativa;
+     if(String(p.empresaId)!==base.empresaId||String(p.sedeId)!==base.sedeId||t?.empresaId!==base.empresaId||t?.sedeId!==base.sedeId||t?.completa!==true||!Array.isArray(t.eventos)||t.eventos.length<1||t.eventos.length>4||["pendiente","preparando","listo","entregado"][t.eventos.length-1]!==p.estado){valido=false;break;}
+     for(const e of t.eventos)eventos.push({...e,empresaId:base.empresaId,sedeId:base.sedeId,casoId:String(p._id)});
+     if(eventos.length>limite){valido=false;break;}
+    }
+    snapshots.EventosProceso=valido?{...scope,completo:true,registros:eventos,alcance:"SOLO_PEDIDOS_CON_TRAZA_CAPTURADA"}:{...scope,completo:false,codigo:"TRAZA_INCOMPLETA_O_LIMITE_EXCEDIDO"};
    }
    resultado={scope,snapshots,completo:Object.values(snapshots).every(s=>s.completo),codigo:"LECTURA_OPERATIVA_REGISTRADA",alcance:"FUENTES_INTERNAS_NO_CERTIFICACION_FISICA"};
   },{readConcern:{level:"snapshot"},readPreference:"primary"});
