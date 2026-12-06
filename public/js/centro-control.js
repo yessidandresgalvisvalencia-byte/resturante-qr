@@ -26,7 +26,8 @@ async function cargarIndicadoresActualesGRUK() {
     return data;
   };
   const [t,f] = await Promise.allSettled([
-    consultar("/api/tesoreria/resumen?sedeId="+sede),
+    // Match Finanzas: server enforces owner company scope or admin authorized branch.
+    consultar("/api/tesoreria/resumen"),
     consultar("/api/finanzas/resumen/"+encodeURIComponent(ctx.empresaId)+"?sedeId="+sede+"&precision=exact&cobertura=1")
   ]);
   if (!vigente()) return;
@@ -35,9 +36,9 @@ async function cargarIndicadoresActualesGRUK() {
   const fin = f.status === "fulfilled" ? f.value : null;
   const monto = v => typeof v === "number" && Number.isFinite(v) ? v.toLocaleString("es-CO",{style:"currency",currency:"COP",minimumFractionDigits:2}) : "No verificable";
   const exacto = v => typeof v === "string" && /^\d+\.\d{2}$/.test(v) ? v.replace(/\B(?=(\d{3})+\.)/g,".").replace(/\.(\d{2})$/,",$1")+" COP" : "No verificable";
-  const estado = tes?.estadoConfiabilidad === "COMPLETO" ? "Saldo registrado en GRUK" : tes?.estadoConfiabilidad === "PARCIAL" ? "Saldo parcial: requiere conciliación" : tes?.estadoConfiabilidad === "SIN_CONFIGURAR" ? "No hay cuentas en esta sede" : "Consulta no disponible";
+  const estado = tes?.estadoConfiabilidad === "COMPLETO" ? "Saldo registrado · alcance autorizado" : tes?.estadoConfiabilidad === "PARCIAL" ? "Saldo parcial: requiere conciliación" : tes?.estadoConfiabilidad === "SIN_CONFIGURAR" ? "No hay cuentas en el alcance autorizado" : "Consulta no disponible";
   const indicadores = [
-    ["Tesorería",monto(tes?.saldoDisponible),estado],
+    ["Tesorería · alcance autorizado",monto(tes?.saldoDisponible),estado],
     ["Caja operativa libre",monto(pro?.saldoLibreOperativo),"Descontadas las reservas; requiere saldo completo"],
     ["Ventas pagadas",exacto(fin?.resumenExacto?.ingresos),"Acumulado de la sede; no equivale a saldo"],
     ["Ventas registradas",Number.isSafeInteger(fin?.cobertura?.ventasTotales)?String(fin.cobertura.ventasTotales):"No verificable","Ventas pagadas de la sede"],
@@ -46,7 +47,7 @@ async function cargarIndicadoresActualesGRUK() {
     ["Obligaciones exigibles · 7 días",monto(pro?.obligaciones?.proximos7d?.monto),"Incluye vencidas; monto cuantificado"],
     ["Cobros previstos · 7 días",monto(pro?.cobrosEsperados?.proximos7d?.monto),"Proyección, no saldo disponible"]
   ];
-  root.innerHTML = '<section class="gruk-kpis" aria-label="Indicadores financieros actuales">'+indicadores.map(([label,value,note])=>'<article class="gruk-kpi"><span>'+escaparGRUK(label)+'</span><strong>'+escaparGRUK(value)+'</strong><small>'+escaparGRUK(note)+'</small></article>').join("")+'</section>';
+  root.innerHTML = '<p>Tesorería y obligaciones: mismo alcance autorizado de Finanzas. Ventas y gastos: sede seleccionada.</p><section class="gruk-kpis" aria-label="Indicadores financieros actuales">'+indicadores.map(([label,value,note])=>'<article class="gruk-kpi"><span>'+escaparGRUK(label)+'</span><strong>'+escaparGRUK(value)+'</strong><small>'+escaparGRUK(note)+'</small></article>').join("")+'</section>';
   if (tes?.advertencia) { const p=document.createElement("p");p.textContent=tes.advertencia;root.appendChild(p); }
   const btn=document.createElement("button");btn.type="button";btn.textContent="Actualizar saldos";btn.addEventListener("click",()=>{btn.disabled=true;cargarIndicadoresActualesGRUK().catch(()=>{btn.disabled=false;});});root.appendChild(btn);
 }
