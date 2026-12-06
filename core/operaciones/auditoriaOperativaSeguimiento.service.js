@@ -4,7 +4,7 @@ const {evidenciaCuantificada}=require("./auditoriaOperativaMensaje.service");
 const {RULES}=require("./auditoriaOperativaDiagnostico.service");
 const oid=v=>typeof v==="string"&&/^[a-f0-9]{24}$/.test(v);
 const DAY=86400000;
-function decidirSeguimiento(prev,c,corte,principal){
+function decidirSeguimiento(prev,c,corte,principal,{completo=false}={}){
  if(!(corte instanceof Date)||!Number.isFinite(+corte))throw Error("CORTE_INVALIDO");
  if(prev&&+new Date(prev.ultimoCorte)>=+corte)return null;
  if(!c||!RULES.some(r=>r.id===c.control))return null;
@@ -15,7 +15,7 @@ function decidirSeguimiento(prev,c,corte,principal){
  }
  // Missing evidence, lower priority and a diagnosis with no usable trigger
  // are not sufficient to claim a problem resolved.
- if(prev?.estado==="ABIERTO"&&c.estado==="MEDIDO"&&c.codigo==="SIN_DISPARADOR_REGISTRADO"&&principal?.estado==="MEDIDO"&&principal.codigo==="SIN_CONDICION_REGISTRADA"&&Number.isSafeInteger(principal.evidencia?.registros)&&principal.evidencia.registros>0&&principal.evidencia.observados===0){
+ if(completo===true&&prev?.estado==="ABIERTO"&&c.estado==="MEDIDO"&&c.codigo==="SIN_DISPARADOR_REGISTRADO"&&principal?.estado==="MEDIDO"&&principal.codigo==="SIN_CONDICION_REGISTRADA"&&Number.isSafeInteger(principal.evidencia?.registros)&&principal.evidencia.registros>0&&principal.evidencia.observados===0){
   return {estado:"RESUELTO_OBSERVADO",prioridad:prev.prioridad,episodio:prev.episodio,ultimoCorte:corte,ultimaNotificacion:corte,tipo:"RESUELTO_OBSERVADO"};
  }
  return null;
@@ -32,7 +32,7 @@ async function registrarSeguimiento(informe,{Seguimiento,Outbox,session}={}){
   const c=informe.controles.find(x=>x.control===rule.id),principal=informe.controles.find(x=>x.control===rule.principal);
   const filtro={...scope,control:rule.id};
   const prev=await Seguimiento.findOne(filtro).session(session).lean();
-  const next=decidirSeguimiento(prev,c,corte,principal);
+  const next=decidirSeguimiento(prev,c,corte,principal,{completo:informe.completo===true});
   if(!next)continue;
   const {tipo,...estado}=next;
   await Seguimiento.updateOne(filtro,{$set:estado,$setOnInsert:filtro},{upsert:true,session});
