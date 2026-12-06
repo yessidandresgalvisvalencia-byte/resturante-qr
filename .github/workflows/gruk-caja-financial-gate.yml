@@ -1,0 +1,33 @@
+name: GRUK Caja Financial Gate
+on:
+  push:
+    branches: [fix/caja-central-integrada]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  financial-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Financial module syntax
+        run: |
+          node --check core/finanzas/caja.service.js
+          node --check core/finanzas/tesoreria.service.js
+          node --check core/finanzas/pagoCajaManual.service.js
+          node --check core/finanzas/pagoMixto.validacion.js
+          node --check public/caja.js
+      - name: Financial regression tests
+        run: node --test test/gruk/dinero-exacto-roundtrip.test.js test/gruk/caja-pago-mixto-validacion.test.js
+      - name: Existing repository gate
+        run: npm run gate
