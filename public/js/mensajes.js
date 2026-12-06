@@ -13,6 +13,18 @@ function getAdminNombreGRUK() {
 async function inicializarMensajesGRUK() {
   window.pintarAvisosOperativosGRUK?.();
   void window.inicializarAvisosOperativosGRUK?.();
+  const chat=document.getElementById("grukChatLaboral");
+  const nota=document.getElementById("grukChatEstado");
+  // Corporate tenants do not necessarily have a restaurant identifier. Alerts are independently scoped by JWT.
+  if(typeof contextoEmpresaGRUK!=="undefined" && contextoEmpresaGRUK && !contextoEmpresaGRUK.restaurantId){
+    socketMensajesAdminGRUK.off("laboral:mensaje:nuevo");
+    mensajesLaboralGRUK=[];
+    if(chat)chat.hidden=true;
+    if(nota)nota.textContent="Aquí puedes consultar los avisos del Cerebro. El chat laboral de restaurantes no aplica a esta sede.";
+    return;
+  }
+  if(chat)chat.hidden=false;
+  if(nota)nota.textContent="";
   const restaurantId = getRestaurantIdMensajesGRUK();
 
   socketMensajesAdminGRUK.emit("laboral:unirse", restaurantId);
@@ -146,7 +158,7 @@ window.enviarMensajeLaboralGRUK = enviarMensajeLaboralGRUK;
   root.replaceChildren();root.hidden=!enabled;
   if(!enabled)return;
   const h=document.createElement("h2");h.textContent="Avisos automáticos del Cerebro";root.appendChild(h);
-  if(!alertas.size){const p=document.createElement("p");p.textContent="No hay alertas registradas en la consulta actual.";root.appendChild(p);}
+  if(!alertas.size){const p=document.createElement("p");p.textContent="Por ahora no hay avisos operativos registrados. Esto no significa que todos los procesos estén libres de problemas.";root.appendChild(p);}
   for(const a of [...alertas.values()].reverse()){
    const item=document.createElement("article");item.className="card";
    for(const [tag,text] of [["h3",a.titulo],["p",a.tipo==="MEJORA_OBSERVADA"?"Resultado favorable":a.prioridad+" · "+a.tipo],["p","Área responsable: "+(a.areaResponsable||"Dirección")],["p",a.mensaje],["p","Recomendación: "+a.recomendacion],["p","Verificación: "+a.verificacion],["small","Referencia: "+a.control]]){
