@@ -136,7 +136,25 @@ async function auditoriaFinanciera(req,res) {
   } catch {return res.status(500).json({ok:false,error:"AUDITORIA_NO_DISPONIBLE"});}
 }
 
+async function auditoriaOperativa(req,res){
+ res.set("Cache-Control","no-store");
+ const a=req.auth,q=req.query||{};
+ if(process.env.GRUK_AUDITORIA_OPERATIVA_API!=="true"||process.env.NODE_ENV==="production")return res.status(404).json({ok:false,error:"AUDITORIA_OPERATIVA_NO_HABILITADA"});
+ if(!a||!["DUEÑO","ADMIN_SEDE"].includes(a.rol)||!["ADMIN","PERSONAL","RESTAURANTE","USUARIO"].includes(a.identityType)||![a.empresaId,a.sedeId].every(v=>typeof v==="string"&&/^[a-f0-9]{24}$/.test(v)))return res.status(403).json({ok:false,error:"ALCANCE_NO_AUTORIZADO"});
+ const {intents,interpretarOperativa}=require("./auditoriaOperativaContexto.service");
+ if(Object.keys(q).some(k=>!["desde","hasta","intencion"].includes(k))||!Object.hasOwn(intents,q.intencion??"RESUMEN")||![q.desde,q.hasta].every(v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(v)))return res.status(400).json({ok:false,error:"PARAMETROS_INVALIDOS"});
+ const desde=new Date(q.desde),hasta=new Date(q.hasta);
+ if(!Number.isFinite(+desde)||!Number.isFinite(+hasta)||desde.toISOString().replace(".000Z","Z")!==q.desde||hasta.toISOString().replace(".000Z","Z")!==q.hasta||desde>=hasta||hasta>new Date()||hasta-desde>32*86400000)return res.status(400).json({ok:false,error:"PERIODO_INVALIDO"});
+ try{
+  const {ejecutarAuditoriaOperativa}=require("../../core/operaciones/auditoriaOperativaLectura.service");
+  const informe=await ejecutarAuditoriaOperativa({auth:a,desde,hasta});
+  if(!informe.scope)return res.status(informe.codigo==="SEDE_NO_DISPONIBLE"?404:503).json({ok:false,error:"AUDITORIA_OPERATIVA_NO_DISPONIBLE"});
+  return res.json({ok:true,interpretacion:interpretarOperativa({auth:a,informe,intencion:q.intencion??"RESUMEN"})});
+ }catch{return res.status(503).json({ok:false,error:"AUDITORIA_OPERATIVA_NO_DISPONIBLE"});}
+}
+
 module.exports = {
+  auditoriaOperativa,
   auditoriaFinanciera,
   ultimaDecision,
   auditoriaCerebro,
