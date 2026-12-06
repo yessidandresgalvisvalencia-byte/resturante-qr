@@ -29,7 +29,7 @@ async function registrarAlertas(informe,Model,{session,bucket}={}){
 }
 async function leerPendientes(empresaId,Model){
  if(!oid(empresaId))throw Error("ALCANCE_INVALIDO");
- return Model.find({empresaId,estado:"PENDIENTE"}).select("_id empresaId sedeId clave control prioridad tipo").sort({_id:1}).limit(25).maxTimeMS(5000).lean();
+ return Model.find({empresaId,estado:"PENDIENTE"}).select("_id empresaId sedeId clave control prioridad tipo medicion").sort({_id:1}).limit(25).maxTimeMS(5000).lean();
 }
 async function confirmarRecepcion(a,Model,{session}={}){
  if(!session?.inTransaction())throw Error("TRANSACCION_REQUERIDA");
