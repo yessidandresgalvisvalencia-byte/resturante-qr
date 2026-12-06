@@ -21,8 +21,10 @@ test("operational lifecycle refuses missing evidence as resolution",()=>{
  const a=decidirSeguimiento(null,obs(),t);
  assert.equal(decidirSeguimiento(a,{...clear,estado:"NO_EVALUABLE"},at(day),evidence),null);
  assert.equal(decidirSeguimiento(a,clear,at(day)),null);
- assert.equal(decidirSeguimiento(a,clear,at(day),{...evidence,evidencia:{registros:0,observados:0}}),null);
- const b=decidirSeguimiento(a,clear,at(day),evidence);assert.equal(b.tipo,"RESUELTO_OBSERVADO");
+ assert.equal(decidirSeguimiento(a,clear,at(day),{...evidence,evidencia:{registros:0,observados:0}},{completo:true}),null);
+ assert.equal(decidirSeguimiento(a,clear,at(day),evidence),null);
+ assert.equal(decidirSeguimiento(a,clear,at(day),evidence,{completo:false}),null);
+ const b=decidirSeguimiento(a,clear,at(day),evidence,{completo:true});assert.equal(b.tipo,"RESUELTO_OBSERVADO");
  assert.equal(decidirSeguimiento(b,obs(),at(day+1000)).tipo,"REINCIDENTE");
  assert.equal(decidirSeguimiento(b,obs(),at(day+1000)).episodio,2);
 });
