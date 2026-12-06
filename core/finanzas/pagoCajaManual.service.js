@@ -84,4 +84,24 @@ async function asignar(auth,ventaId,cuentaId){
  });}finally{await session.endSession();}
  return resultado;
 }
-module.exports={registrar,historial,scope,validar,asignar};
+// Full reversal only for manual receipts, never QR inventory sales.
+async function anular(auth,ventaId,motivo){
+ const s=await scope(auth);
+ if(!oid(ventaId)||typeof motivo!=="string"||motivo.trim().length<10||motivo.length>300)throw error(400,"Explica por qué se devuelve el pago");
+ const session=await mongoose.startSession();let resultado;
+ try{await session.withTransaction(async()=>{
+  const v=await Venta.findOne({...s,_id:ventaId,origen:"caja_manual"}).session(session);
+  if(!v)throw error(404,"Pago manual no encontrado");
+  const m=await Movimiento.findOne({...s,origenTipo:"VENTA",origenId:v._id,tipoAsiento:"CONFIRMACION",deletedAt:null}).session(session).lean();
+  if(!m||cents(m.monto)!==cents(v.total))throw error(409,"Este pago requiere revisión");
+  const previo=await Movimiento.findOne({...s,movimientoOriginalId:m._id,tipoAsiento:"REVERSION",deletedAt:null}).session(session).lean();
+  if(v.estado==="anulada"&&previo){resultado=presentar(v,m);return;}
+  if(v.estado!=="pagada"||previo)throw error(409,"Estado del pago inconsistente");
+  // A reversal is a new immutable ledger entry, not deletion of the receipt.
+  await Movimiento.create([{...s,origenTipo:"VENTA",origenId:v._id,tipoAsiento:"REVERSION",movimientoOriginalId:m._id,cuentaTesoreriaId:m.cuentaTesoreriaId,estadoAsignacionCuenta:m.estadoAsignacionCuenta,direccion:m.direccion,monto:m.monto,moneda:"COP",concepto:"Devolución: "+motivo.trim(),metodoPago:m.metodoPago,claveIdempotencia:"CAJA_MANUAL_REVERSION:"+v._id,confirmadoAt:new Date(),createdBy:auth.usuarioId,deletedAt:null,metadata:{motivo:motivo.trim(),registroCentral:true}}],{session});
+  v.estado="anulada";v.set("metadata.anulacionCaja",{motivo:motivo.trim(),usuarioId:auth.usuarioId,fecha:new Date()});await v.save({session});
+  resultado=presentar(v,m);
+ });}finally{await session.endSession();}
+ return resultado;
+}
+module.exports={registrar,historial,scope,validar,asignar,anular};
