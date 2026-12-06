@@ -6,6 +6,7 @@ const schema=new mongoose.Schema({
  clave:{type:String,required:true,immutable:true,match:/^[a-f0-9]{64}$/},
  control:{type:String,required:true,immutable:true,match:/^AO-C0[3-4][0-9]$/},
  prioridad:{type:String,required:true,immutable:true,enum:["REVISION","REVISION_PRIORITARIA"]},
+ tipo:{type:String,immutable:true,enum:["NUEVO","PERSISTENTE","ESCALADO","REINCIDENTE","RESUELTO_OBSERVADO"],default:"NUEVO"},
  estado:{type:String,required:true,enum:["PENDIENTE","RECIBIDA"],default:"PENDIENTE"},
  hasta:{type:Date,required:true,immutable:true},
  recibidaEn:{type:Date,default:null}
