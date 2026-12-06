@@ -25,7 +25,10 @@ function decimalParts(value, label = "monto") {
 
 function safeCents(cents, label = "monto") {
   if (cents < -MAX || cents > MAX) throw new Error("DINERO_RANGO_" + label);
-  return Number(cents) / 100;
+  const result = Number(cents) / 100;
+  // A safe integer in cents is not necessarily round-trippable as pesos.
+  if (decimalParts(result, label) !== cents) throw new Error("DINERO_PRECISION_" + label);
+  return result;
 }
 
 function cents(value, label = "monto") {
