@@ -803,10 +803,15 @@ async function obtenerResumenCaja({
           ] }
         }
       },
+      // Count economic origins, not payment components.
+      { $group: {
+        _id: { tipo: "$origenTipo", origen: "$origenId" },
+        monto: { $sum: "$monto" }
+      } },
       { $match: { monto: { $ne: 0 } } },
       {
         $group: {
-          _id: "$origenTipo",
+          _id: "$_id.tipo",
           cantidad: {
             $sum: 1
           },
