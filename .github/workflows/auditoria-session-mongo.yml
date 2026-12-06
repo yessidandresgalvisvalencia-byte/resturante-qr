@@ -84,8 +84,8 @@ jobs:
           export GRUK_TEST_MONGO_URI='mongodb://127.0.0.1:27017/gruk_regression_test?replicaSet=rs0'
           export GRUK_TEST_MONGO_DISPOSABLE=1
           # Serialize database-sharing fixtures in this additional run.
-          export NODE_OPTIONS="${NODE_OPTIONS:-} --test-concurrency=1"
-          npm run gate | tee gruk-regression.tap
+          npm run check:syntax
+          node --test --test-concurrency=1 --test-reporter=tap test/gruk/*.test.js | tee gruk-regression.tap
           grep -Eq '^# fail 0$' gruk-regression.tap
           grep -Eq '^# cancelled 0$' gruk-regression.tap
           grep -Eq '^# tests [1-9][0-9]*$' gruk-regression.tap
