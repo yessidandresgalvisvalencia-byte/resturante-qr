@@ -12,13 +12,13 @@ const error=(statusCode,message)=>Object.assign(Error(message),{statusCode});
 const oid=v=>typeof v==="string"&&/^[a-f0-9]{24}$/i.test(v);
 const metodos=new Set(["efectivo","transferencia","tarjeta","nequi","daviplata","otro"]);
 async function scope(auth){
- if(!auth||!["DUEÑO","ADMIN_SEDE"].includes(auth.rol)||!["ADMIN","RESTAURANTE","USUARIO","PERSONAL"].includes(auth.identityType)||![auth.empresaId,auth.sedeId,auth.usuarioId].every(oid))throw error(403,"Vuelve a iniciar sesión con una sede autorizada");
+ if(!auth||!["DUEÑO","ADMIN_SEDE"].includes(auth.rol)||!["ADMIN","RESTAURANTE","USUARIO"].includes(auth.identityType)||![auth.empresaId,auth.sedeId,auth.usuarioId].every(oid))throw error(403,"Vuelve a iniciar sesión con una sede autorizada");
  if(!await Sede.exists({_id:auth.sedeId,empresaId:auth.empresaId}))throw error(403,"Sede no autorizada");
  return {empresaId:auth.empresaId,sedeId:auth.sedeId};
 }
 function validar(b){
  if(!b||typeof b!=="object"||Array.isArray(b)||Object.keys(b).some(k=>!["operacionId","cliente","descripcion","total","metodo","cuentaId","recibido"].includes(k)))throw error(400,"Datos de pago inválidos");
- if(typeof b.operacionId!=="string"||!/^[a-f0-9-]{36}$/i.test(b.operacionId)||!metodos.has(b.metodo)||typeof b.cliente!=="string"||b.cliente.trim().length>120||typeof b.descripcion!=="string"||!b.descripcion.trim()||b.descripcion.trim().length>500||b.cuentaId!=null&&!oid(b.cuentaId))throw error(400,"Completa los datos del pago");
+ if(typeof b.operacionId!=="string"||!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(b.operacionId)||!metodos.has(b.metodo)||typeof b.cliente!=="string"||b.cliente.trim().length>120||typeof b.descripcion!=="string"||!b.descripcion.trim()||b.descripcion.trim().length>500||b.cuentaId!=null&&!oid(b.cuentaId))throw error(400,"Completa los datos del pago");
  let total,recibido;
  try{if(typeof b.total!=="string"||b.total.length>20)throw Error();total=cents(b.total);recibido=b.metodo==="efectivo"&&typeof b.recibido==="string"&&b.recibido.length<=20?cents(b.recibido):b.metodo==="efectivo"?0n:total;if(total<=0n||recibido<total)throw Error();}catch{throw error(400,"Revisa el valor y el dinero recibido");}
  return {operacionId:b.operacionId,cliente:b.cliente.trim(),descripcion:b.descripcion.trim(),total:safeCents(total),metodo:b.metodo,cuentaId:b.cuentaId||null,recibido:safeCents(recibido),cambio:safeCents(recibido-total)};
@@ -59,4 +59,29 @@ async function historial(auth){
  const mapa=new Map(movimientos.map(m=>[String(m.origenId),m]));
  return ventas.map(v=>presentar(v,mapa.get(String(v._id))));
 }
-module.exports={registrar,historial,scope,validar};
+// Resolve a recorded receipt, without creating a second sale or changing its amount.
+// CAS on the original ledger row makes retries and simultaneous assignments safe.
+async function asignar(auth,ventaId,cuentaId){
+ const s=await scope(auth);
+ if(!oid(ventaId)||!oid(cuentaId))throw error(400,"Selecciona un pago y una cuenta válidos");
+ const session=await mongoose.startSession();let resultado;
+ try{await session.withTransaction(async()=>{
+  const v=await Venta.findOne({...s,_id:ventaId,estado:"pagada"}).session(session).lean();
+  if(!v)throw error(404,"Pago no encontrado");
+  const m=await Movimiento.findOne({...s,origenTipo:"VENTA",origenId:v._id,tipoAsiento:"CONFIRMACION",deletedAt:null}).session(session).lean();
+  if(!m||cents(m.monto)!==cents(v.total))throw error(409,"Este pago requiere revisión");
+  if(await Movimiento.exists({...s,movimientoOriginalId:m._id,tipoAsiento:"REVERSION",deletedAt:null}).session(session))throw error(409,"Este pago fue revertido");
+  if(m.estadoAsignacionCuenta==="ASIGNADA"){
+   if(String(m.cuentaTesoreriaId)!==cuentaId)throw error(409,"El pago ya pertenece a otra cuenta");
+   resultado=presentar(v,m);return;
+  }
+  const metodo=require("./tesoreria.service").normalizarMetodoPago(m.metodoPago);
+  const cuenta=await Cuenta.findOne({...s,_id:cuentaId,estado:"activa",deletedAt:null,moneda:"COP",metodosPagoAsociados:metodo}).session(session).lean();
+  if(!cuenta||+new Date(cuenta.saldoInicialAt)>+new Date(m.confirmadoAt))throw error(409,"La cuenta no admite este pago por su método o fecha de apertura");
+  const r=await Movimiento.updateOne({...s,_id:m._id,estadoAsignacionCuenta:"SIN_ASIGNAR",cuentaTesoreriaId:null},{$set:{cuentaTesoreriaId:cuenta._id,estadoAsignacionCuenta:"ASIGNADA","metadata.asignacionPosterior":{usuarioId:auth.usuarioId,fecha:new Date(),estadoAnterior:"SIN_ASIGNAR"}}},{session});
+  if(r.modifiedCount!==1)throw error(409,"El pago cambió. Consulta nuevamente");
+  resultado=presentar(v,{...m,cuentaTesoreriaId:cuenta._id,estadoAsignacionCuenta:"ASIGNADA"});
+ });}finally{await session.endSession();}
+ return resultado;
+}
+module.exports={registrar,historial,scope,validar,asignar};
