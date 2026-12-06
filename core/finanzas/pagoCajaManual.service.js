@@ -57,7 +57,14 @@ async function historial(auth){
  const ventas=await Venta.find({...s,origen:"caja_manual"}).sort({fecha:-1,_id:-1}).limit(100).lean();
  const movimientos=await Movimiento.find({...s,origenTipo:"VENTA",origenId:{$in:ventas.map(v=>v._id)},tipoAsiento:"CONFIRMACION",deletedAt:null}).lean();
  const mapa=new Map(movimientos.map(m=>[String(m.origenId),m]));
- return ventas.map(v=>presentar(v,mapa.get(String(v._id))));
+ const reversos=await Movimiento.find({...s,origenTipo:"VENTA",origenId:{$in:ventas.map(v=>v._id)},tipoAsiento:"REVERSION",deletedAt:null}).lean();
+ const acumulados=new Map();
+ for(const rev of reversos){const id=String(rev.movimientoOriginalId);acumulados.set(id,(acumulados.get(id)||0n)+cents(rev.monto));}
+ return ventas.map(v=>{
+  const m=mapa.get(String(v._id)),devuelto=acumulados.get(String(m?._id))||0n,total=cents(v.total);
+  if(devuelto<0n||devuelto>total)throw error(409,"El historial contiene devoluciones inconsistentes");
+  return {...presentar(v,m),totalDevuelto:safeCents(devuelto),saldoPorDevolver:safeCents(total-devuelto)};
+ });
 }
 // Resolve a recorded receipt, without creating a second sale or changing its amount.
 // CAS on the original ledger row makes retries and simultaneous assignments safe.
