@@ -1,16 +1,18 @@
 "use strict";
 const {evaluarOperaciones}=require("./auditoriaOperativa.service");
+const {evaluarLaboral}=require("./auditoriaOperativaLaboral.service");
 const SOURCES=Object.freeze({
  Inventario:Object.freeze({campos:"_id empresaId sedeId anulado cantidad estado fechaVencimiento",actual:true}),
  MovimientoInventario:Object.freeze({campos:"_id empresaId sedeId fecha tipo motivo cantidad stockAnterior stockNuevo costoUnitario"}),
  Venta:Object.freeze({campos:"_id empresaId sedeId fecha estado total"}),
- Compra:Object.freeze({campos:"_id empresaId sedeId fecha estado proveedor numeroDocumento subtotal impuestos total"})
+ Compra:Object.freeze({campos:"_id empresaId sedeId fecha estado proveedor numeroDocumento subtotal impuestos total"}),
+ AsistenciaLaboral:Object.freeze({campos:"_id empresaId sedeId empleadoId entradaReal salidaReal",laboral:true})
 });
 const oid=v=>typeof v==="string"&&/^[a-f0-9]{24}$/.test(v);
 const MAX_ACTIVAS=5;
 let activas=0;
 function models(){
- return {connection:require("mongoose").connection,Sede:require("../../models/sede"),Inventario:require("../../models/Inventario"),MovimientoInventario:require("../../models/MovimientoInventario"),Venta:require("../../models/Venta"),Compra:require("../../models/Compra")};
+ return {connection:require("mongoose").connection,Sede:require("../../models/sede"),Inventario:require("../../models/Inventario"),MovimientoInventario:require("../../models/MovimientoInventario"),Venta:require("../../models/Venta"),Compra:require("../../models/Compra"),AsistenciaLaboral:require("../../models/AsistenciaLaboral")};
 }
 function iso(v){return v instanceof Date&&Number.isFinite(+v)?v.toISOString():null;}
 function scopeFrom({auth,desde,hasta,limite},now){
@@ -28,7 +30,7 @@ async function leerEvidenciaOperativa({auth,desde,hasta,limite=2000}={},deps,clo
  let session;
  try{
   const d=deps||models(),connection=d.connection;
-  if(!connection||[d.Sede,...Object.keys(SOURCES).map(k=>d[k])].some(m=>!m||m.db!==connection))return fail("CONEXION_INCONSISTENTE");
+  if(!connection||[d.Sede,...Object.keys(SOURCES).filter(k=>k!=="AsistenciaLaboral"||d[k]).map(k=>d[k])].some(m=>!m||m.db!==connection))return fail("CONEXION_INCONSISTENTE");
   session=await connection.startSession();
   let resultado;
   await session.withTransaction(async()=>{
@@ -37,12 +39,13 @@ async function leerEvidenciaOperativa({auth,desde,hasta,limite=2000}={},deps,clo
    if(!sede){resultado=fail("SEDE_NO_DISPONIBLE");return;}
    const snapshots={};
    for(const [nombre,config] of Object.entries(SOURCES)){
-    const filtro=config.actual?{...base,anulado:false}:{...base,fecha:{$gte:desde,$lt:hasta}};
+    if(config.laboral&&!d[nombre]){snapshots[nombre]={...scope,completo:false,codigo:"FUENTE_NO_DISPONIBLE"};continue;}
+    const filtro=config.laboral?{...base,$or:[{entradaReal:{$gte:scope.desde,$lt:scope.hasta}},{entradaReal:{$lt:scope.desde},salidaReal:{$gt:scope.desde}},{entradaReal:{$lt:scope.desde},salidaReal:{$in:[null,""]}}]}:config.actual?{...base,anulado:false}:{...base,fecha:{$gte:desde,$lt:hasta}};
     const rows=await d[nombre].find(filtro).select(config.campos).sort({_id:1}).limit(limite+1).maxTimeMS(5000).session(session).lean().exec();
     if(rows.length>limite){snapshots[nombre]={...scope,completo:false,codigo:"LIMITE_EXCEDIDO"};continue;}
     const registros=rows.map(v=>{
      const {_id,empresaId,sedeId,fecha,fechaVencimiento,...campos}=v;
-     return {...campos,id:String(_id),empresaId:String(empresaId),sedeId:String(sedeId),...(config.actual?{fechaVencimiento:fechaVencimiento==null?null:iso(fechaVencimiento)||"INVALIDA"}:{fecha:iso(fecha)||"INVALIDA"})};
+     return {...campos,id:String(_id),empresaId:String(empresaId),sedeId:String(sedeId),...(config.laboral?{}:config.actual?{fechaVencimiento:fechaVencimiento==null?null:iso(fechaVencimiento)||"INVALIDA"}:{fecha:iso(fecha)||"INVALIDA"})};
     });
     if(registros.some(v=>v.empresaId!==scope.empresaId||v.sedeId!==scope.sedeId)){resultado=fail("EVIDENCIA_FUERA_ALCANCE");return;}
     snapshots[nombre]={...scope,completo:true,registros};
@@ -56,7 +59,7 @@ async function leerEvidenciaOperativa({auth,desde,hasta,limite=2000}={},deps,clo
 async function ejecutarAuditoriaOperativa(args,deps,clock){
  const evidencia=await leerEvidenciaOperativa(args,deps,clock);
  if(!evidencia.scope)return {completo:false,codigo:evidencia.codigo,controles:[]};
- const controles=evaluarOperaciones(evidencia);
+ const controles=[...evaluarOperaciones(evidencia),...evaluarLaboral(evidencia)];
  return {scope:evidencia.scope,completo:evidencia.completo,codigo:evidencia.codigo,controles,fuentes:Object.fromEntries(Object.entries(evidencia.snapshots).map(([k,v])=>[k,{completo:v.completo,codigo:v.codigo||"REGISTROS_LEIDOS"}]))};
 }
 module.exports={leerEvidenciaOperativa,ejecutarAuditoriaOperativa};
