@@ -1,17 +1,28 @@
 <section>
-  <h1>Auditoría GRUK</h1>
-  <p>Historial de aprobaciones y rechazos emitidos sobre órdenes del Cerebro.</p>
+  <h1>Revisión de tu negocio</h1>
+  <p>Descubre qué está pasando con tu dinero, qué debes revisar y cómo puedes mejorarlo.</p>
   <div class="card">
-    <h2>Auditoría financiera</h2>
-    <p>Verificación de solo lectura. Un control no evaluable no equivale a un control satisfactorio.</p>
-    <form id="auditoriaFinancieraForm">
-      <label>Cuenta de tesorería <input name="cuentaId" required pattern="[a-fA-F0-9]{24}" maxlength="24"></label>
-      <label>Desde (fecha UTC) <input name="desde" type="date" required></label>
-      <label>Hasta (fecha UTC, inclusive) <input name="hasta" type="date" required></label>
-      <button type="submit">Ejecutar auditoría</button>
-    </form>
+    <h2>Salud financiera de tu negocio</h2>
+    <p>GRUK revisa los registros de efectivo, bancos y otras cuentas de dinero de esta sede sin mover ni modificar tu dinero.</p>
+    <button id="auditoriaGeneral" type="button" disabled>Revisar todo mi dinero</button>
+    <p id="auditoriaCuentaEstado" role="status">Buscando dónde tienes registrado el dinero de tu negocio…</p>
+    <p>La revisión general consulta los últimos siete días completos. Si falta información, GRUK te lo dirá.</p>
+    <details>
+      <summary>Quiero revisar una cuenta o unas fechas específicas</summary>
+      <form id="auditoriaFinancieraForm">
+        <label for="auditoriaCuenta">¿Dónde tienes el dinero que quieres revisar?</label>
+        <select id="auditoriaCuenta" name="cuentaId" required disabled><option value="">Cargando…</option></select>
+        <small>Por ejemplo, la caja del negocio, tu cuenta bancaria o una billetera digital registrada.</small>
+        <label>Primer día que quieres revisar <input name="desde" type="date" required></label>
+        <label>Último día que quieres revisar <input name="hasta" type="date" required></label>
+        <small>Máximo 32 días. Las fechas se cuentan en hora universal; en Colombia cada día de consulta empieza a las 7 p. m. del día anterior.</small>
+        <button type="submit" disabled>Revisar el dinero seleccionado</button>
+      </form>
+    </details>
     <div id="auditoriaFinancieraResultado" aria-live="polite"></div>
   </div>
-  <h2>Historial de decisiones del Cerebro</h2>
-  <div id="auditoriaGRUK"></div>
+  <details>
+    <summary>Ver revisiones y decisiones anteriores de GRUK</summary>
+    <div id="auditoriaGRUK"></div>
+  </details>
 </section>
