@@ -3,7 +3,9 @@ on:
   pull_request:
     branches: [feature/gruk-auditoria-financiera, main]
     paths:
-      - 'test/gruk/auditoria-sesion-mongodb-real.integration.test.js'
+      - 'test/gruk/auditoria*.test.js'
+      - 'intelligence/models/CerebroAuditoria.js'
+      - 'shared/jobs/cerebro.job.js'
       - 'core/auth/**'
       - 'routes/cerebro.js'
       - 'intelligence/brain/**'
@@ -14,13 +16,13 @@ on:
       - 'public/modulos/auditoria.html'
       - '.github/workflows/auditoria-session-mongo.yml'
   push:
-    branches: [test/auditoria-sesion-mongo-real, test/auditoria-http-informe-real, test/auditoria-browser-real, test/auditoria-socket-real]
+    branches: [test/auditoria-sesion-mongo-real, test/auditoria-http-informe-real, test/auditoria-browser-real, test/auditoria-socket-real, test/auditoria-trust-gate, feature/gruk-auditoria-financiera]
 permissions:
   contents: read
 jobs:
   session-certification:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     env:
       AUDIT_BROWSER_REQUIRED: '1'
       NODE_ENV: test
@@ -58,11 +60,29 @@ jobs:
           grep -Eq '^# pass 4$' audit-session.tap
           grep -Eq '^# skipped 0$' audit-session.tap
           grep -Eq '^# fail 0$' audit-session.tap
+      - name: Execute mandatory Audit Trust Engine suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          files=(test/gruk/auditoria*.test.js)
+          test "${#files[@]}" -ge 65
+          printf '%s\n' "${files[@]}" > audit-trust-files.txt
+          node --test --test-concurrency=1 --test-reporter=tap "${files[@]}" | tee audit-trust.tap
+          grep -Eq '^# skipped 0$' audit-trust.tap
+          grep -Eq '^# fail 0$' audit-trust.tap
+          grep -Eq '^# cancelled 0$' audit-trust.tap
+          grep -Eq '^# todo 0$' audit-trust.tap
+          for expected in 'real Mongo fenced audit chain append' 'real Mongo audit fencing across independent connections' 'real Mongo emission guard stops after lease loss' 'real Mongo abandoned lease recovery' 'real Mongo incident pending alert survives' 'authenticated audit chain detects' 'HMAC rejects forged checksum' 'audit key rotation preserves' 'all twenty financial controls' 'AUDIT_BROWSER_REAL_PASS' 'AUDIT_SOCKET_REAL_PASS'; do
+            grep -Fq "$expected" audit-trust.tap
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: audit-session-evidence
-          path: audit-session.tap
+          path: |
+            audit-session.tap
+            audit-trust.tap
+            audit-trust-files.txt
       - name: Cleanup
         if: always()
         run: docker rm -f audit-session-mongo || true
