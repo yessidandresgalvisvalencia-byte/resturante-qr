@@ -14,16 +14,44 @@ test("operational improvement explains measured before and after and avoids caus
 test("operational improvement rejects fabricated or contradictory quantitative evidence",()=>{
  for(const patch of [{delta:1},{despues:1600},{antes:0},{referencias:[]},{ajusteAutomatico:true},{unidad:"MILISEGUNDOS"}])assert.equal(resultadoAcreditado({...control,evidencia:{...evidencia,...patch}}),null);
 });
-test("operational improvement outbox uses stable tenant-scoped idempotency keys",async()=>{
- const controles=Array.from({length:60},(_,i)=>({control:"AO-C"+String(i+1).padStart(3,"0")}));controles[47]=control;
- const report={scope:{empresaId:"d".repeat(24),sedeId:"e".repeat(24),corte:"2026-12-06T15:00:00.000Z"},controles};
- const keys=new Set(),session={inTransaction:()=>true};
- const Outbox={updateOne:async(f,u,o)=>{assert.equal(o.session,session);assert.equal(u.$setOnInsert.tipo,"MEJORA_OBSERVADA");assert.equal(f.empresaId,report.scope.empresaId);const newKey=!keys.has(f.clave);keys.add(f.clave);return {upsertedCount:Number(newKey)};}};
- assert.equal(await registrarMejoras(report,Outbox,{session}),1);
- assert.equal(await registrarMejoras(report,Outbox,{session}),0);
- report.scope.empresaId="f".repeat(24);
- assert.equal(await registrarMejoras(report,Outbox,{session}),1);
- await assert.rejects(()=>registrarMejoras(report,Outbox),/TRANSACCION_REQUERIDA/);
+const {prepararHistorico}=require("../../core/operaciones/auditoriaOperativaHistorico.service");
+const {evaluarIntervencion}=require("../../core/operaciones/auditoriaOperativaAprendizaje.service");
+function fixture(empresaId="d".repeat(24)){
+ const sedeId="e".repeat(24),scope={empresaId,sedeId},id="a".repeat(24);
+ const report=(desde,hasta,corte,observados)=>({scope:{...scope,desde,hasta,corte},completo:true,controles:Array.from({length:60},(_,i)=>({control:"AO-C"+String(i+1).padStart(3,"0"),version:"1.0.0",estado:"NO_EVALUABLE",evidencia:{}})).map(x=>x.control==="AO-C004"?{...x,estado:"OBSERVACION",evidencia:{registros:100,observados,tasaPuntosBase:observados*100,alcance:"MOVIMIENTOS_REGISTRADOS_NO_CAUSALIDAD_NI_COSTO"}}:x)});
+ const base=prepararHistorico(report("2026-12-01T05:00:00.000Z","2026-12-02T05:00:00.000Z","2026-12-02T06:00:00.000Z",15));
+ const actual=report("2026-12-03T05:00:00.000Z","2026-12-04T05:00:00.000Z","2026-12-04T06:00:00.000Z",6);
+ const post=prepararHistorico(actual);
+ const intervencion={id,...scope,area:"DESPERDICIO",fecha:"2026-12-02T12:00:00.000Z",estado:"IMPLEMENTADA"};
+ actual.controles[47]=evaluarIntervencion({antes:base,despues:post,intervencion}).find(x=>x.control==="AO-C048");
+ assert.ok(resultadoAcreditado(actual.controles[47]));
+ const db={},session={inTransaction:()=>true},keys=new Set();
+ const state={base,post,intervencion:{...intervencion,_id:id,fecha:new Date(intervencion.fecha),baseHash:base.hash,periodoMs:86400000},writes:0};
+ const query=value=>({session(s){assert.equal(s,session);return this;},lean:async()=>value});
+ const Historico={db,findOne(f){assert.equal(f.empresaId,empresaId);assert.equal(f.sedeId,sedeId);assert.equal(f.version,1);return query([state.base,state.post].find(x=>x?.hash===f.hash)||null);}};
+ const Intervencion={db,findOne(f){assert.equal(f.empresaId,empresaId);assert.equal(f.sedeId,sedeId);assert.equal(f._id,id);return query(state.intervencion);}};
+ const Outbox={db,updateOne:async(f,u,o)=>{assert.equal(o.session,session);assert.equal(u.$setOnInsert.tipo,"MEJORA_OBSERVADA");assert.equal(f.empresaId,empresaId);state.writes++;const newKey=!keys.has(f.clave);keys.add(f.clave);return {upsertedCount:Number(newKey)};}};
+ return {actual,Outbox,options:{session,Historico,Intervencion},state,keys};
+}
+test("operational improvement outbox uses persisted before after and intervention with stable tenant scoped idempotency",async()=>{
+ const f=fixture(),g=fixture("f".repeat(24));
+ assert.equal(await registrarMejoras(f.actual,f.Outbox,f.options),1);
+ assert.equal(await registrarMejoras(f.actual,f.Outbox,f.options),0);
+ assert.equal(await registrarMejoras(g.actual,g.Outbox,g.options),1);
+ assert.notEqual([...f.keys][0],[...g.keys][0]);
+ await assert.rejects(()=>registrarMejoras(f.actual,f.Outbox),/TRANSACCION_REQUERIDA/);
+});
+test("operational improvements suppress missing or modified history, foreign intervention and falsified metrics",async()=>{
+ for(const corrupt of [
+  f=>{f.state.base=null;},f=>{f.state.post=null;},f=>{f.state.intervencion=null;},
+  f=>{f.state.base={...f.state.base,payload:f.state.base.payload+" "};},
+  f=>{f.state.intervencion.empresaId="b".repeat(24);},
+  f=>{f.state.intervencion.baseHash="0".repeat(64);},
+  f=>{f.actual.controles[47].evidencia.despues=500;f.actual.controles[47].evidencia.delta=-1000;},
+  f=>{f.actual.completo=false;},f=>{f.options.Historico.db={};}
+ ]){
+  const f=fixture();corrupt(f);assert.equal(await registrarMejoras(f.actual,f.Outbox,f.options),0);assert.equal(f.state.writes,0);
+ }
 });
 test("operational diagnostic explains problem and concrete corrective plan",()=>{
  const m=mensajeOperativo({control:"AO-C034",prioridad:"REVISION",medicion:{registros:120,observados:18}});
