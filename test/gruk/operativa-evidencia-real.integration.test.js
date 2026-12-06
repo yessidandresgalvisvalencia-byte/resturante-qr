@@ -20,7 +20,7 @@ test("real MongoDB operational snapshot isolates tenants and branches, bounds ev
  try{
  await connection.asPromise();
  const d={connection};
- for(const [k,path] of Object.entries({Sede:"../../models/sede",Inventario:"../../models/Inventario",MovimientoInventario:"../../models/MovimientoInventario",Venta:"../../models/Venta",Compra:"../../models/Compra"})){
+ for(const [k,path] of Object.entries({Sede:"../../models/sede",Inventario:"../../models/Inventario",MovimientoInventario:"../../models/MovimientoInventario",Venta:"../../models/Venta",Compra:"../../models/Compra",AsistenciaLaboral:"../../models/AsistenciaLaboral"})){
   const m=require(path);d[k]=connection.model(m.modelName,m.schema,m.collection.name);
  }
  await Promise.all(Object.keys(d).filter(k=>k!=="connection").map(k=>d[k].init()));
@@ -31,10 +31,11 @@ test("real MongoDB operational snapshot isolates tenants and branches, bounds ev
  await d.Venta.collection.insertMany([{...base,fecha,estado:"anulada"},{...base,fecha:hasta,estado:"pagada"},{...base,sedeId:otraSede,fecha,estado:"pagada"}]);
  await d.Compra.collection.insertOne({...base,fecha,estado:"registrada",proveedor:"",numeroDocumento:""});
  await d.MovimientoInventario.collection.insertOne({...base,fecha,tipo:"salida",motivo:"desperdicio",cantidad:2,stockAnterior:3,stockNuevo:1});
+ await d.AsistenciaLaboral.collection.insertMany([{...base,empleadoId:String(oid()),entradaReal:"2026-11-15T08:00:00.000Z",salidaReal:"2026-11-15T16:00:00.000Z"},{...base,sedeId:otraSede,empleadoId:String(oid()),entradaReal:"2026-11-15T08:00:00.000Z",salidaReal:"2026-11-15T18:00:00.000Z"}]);
  const a={...auth,empresaId:String(empresa),sedeId:String(sede)};
  const before=await Promise.all([d.Inventario,d.Venta,d.Compra,d.MovimientoInventario].map(m=>m.countDocuments()));
  const r=await ejecutarAuditoriaOperativa({auth:a,desde,hasta},d,clock);
- assert.equal(r.completo,true);assert.equal(r.controles.length,12);assert.equal(r.controles.find(c=>c.control==="AO-C001").evidencia.observados,1);assert.equal(r.controles.find(c=>c.control==="AO-C006").evidencia.registros,1);
+ assert.equal(r.completo,true);assert.equal(r.controles.find(c=>c.control==="AO-C014").evidencia.milisegundosPresenciaParcial,"28800000");assert.equal(r.controles.length,16);assert.equal(r.controles.find(c=>c.control==="AO-C001").evidencia.observados,1);assert.equal(r.controles.find(c=>c.control==="AO-C006").evidencia.registros,1);
  assert.equal(r.controles.find(c=>c.control==="AO-C004").evidencia.observados,1);
  assert.equal((await leerEvidenciaOperativa({auth:{...a,sedeId:String(sedeAjena)},desde,hasta},d,clock)).codigo,"SEDE_NO_DISPONIBLE");
  const after=await Promise.all([d.Inventario,d.Venta,d.Compra,d.MovimientoInventario].map(m=>m.countDocuments()));assert.deepEqual(after,before);
