@@ -11,8 +11,46 @@ function textoEjecutivoGRUK(valor) {
   return String(valor ?? "").replace(/\p{Extended_Pictographic}(?:[\uFE0E\uFE0F]|\p{Emoji_Modifier})?(?:\u200D\p{Extended_Pictographic}(?:[\uFE0E\uFE0F]|\p{Emoji_Modifier})?)*|\p{Regional_Indicator}|[0-9#*]\uFE0F?\u20E3/gu, "").trim();
 }
 
+// Read current authorized financial data independently of historical decisions.
+async function cargarIndicadoresActualesGRUK() {
+  const root = document.getElementById("indicadoresActualesGRUK");
+  const ctx = typeof contextoEmpresaGRUK !== "undefined" ? contextoEmpresaGRUK : null;
+  if (!root) return;
+  const vigente = () => root.isConnected && contextoEmpresaGRUK === ctx;
+  if (!ctx?.empresaId || !ctx?.sedeId) { root.textContent = "Selecciona una sede autorizada."; return; }
+  const sede = encodeURIComponent(ctx.sedeId);
+  const consultar = async url => {
+    const res = await grukFetch(url, {cache:"no-store"});
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw Error("Consulta financiera no disponible");
+    return data;
+  };
+  const [t,f] = await Promise.allSettled([
+    consultar("/api/tesoreria/resumen?sedeId="+sede),
+    consultar("/api/finanzas/resumen/"+encodeURIComponent(ctx.empresaId)+"?sedeId="+sede+"&precision=exact&cobertura=1")
+  ]);
+  if (!vigente()) return;
+  const tes = t.status === "fulfilled" ? t.value.resumen : null;
+  const pro = t.status === "fulfilled" ? t.value.proyeccion : null;
+  const fin = f.status === "fulfilled" ? f.value : null;
+  const monto = v => typeof v === "number" && Number.isFinite(v) ? v.toLocaleString("es-CO",{style:"currency",currency:"COP",minimumFractionDigits:2}) : "No verificable";
+  const exacto = v => typeof v === "string" && /^\d+\.\d{2}$/.test(v) ? v.replace(/\B(?=(\d{3})+\.)/g,".").replace(/\.(\d{2})$/,",$1")+" COP" : "No verificable";
+  const estado = tes?.estadoConfiabilidad === "COMPLETO" ? "Saldo registrado en GRUK" : tes?.estadoConfiabilidad === "PARCIAL" ? "Saldo parcial: requiere conciliación" : tes?.estadoConfiabilidad === "SIN_CONFIGURAR" ? "No hay cuentas en esta sede" : "Consulta no disponible";
+  const indicadores = [
+    ["Tesorería",monto(tes?.saldoDisponible),estado],
+    ["Caja operativa libre",monto(pro?.saldoLibreOperativo),"Descontadas las reservas; requiere saldo completo"],
+    ["Ventas pagadas",exacto(fin?.resumenExacto?.ingresos),"Acumulado de la sede; no equivale a saldo"],
+    ["Ventas registradas",Number.isSafeInteger(fin?.cobertura?.ventasTotales)?String(fin.cobertura.ventasTotales):"No verificable","Ventas pagadas de la sede"],
+    ["Cobros sin asignar",monto(tes?.movimientosSinAsignar?.entradas?.monto),"No incluidos en cuentas asignadas"],
+    ["Gastos registrados",exacto(fin?.resumenExacto?.gastos),"Acumulado de la sede"]
+  ];
+  root.innerHTML = '<section class="gruk-kpis" aria-label="Indicadores financieros actuales">'+indicadores.map(([label,value,note])=>'<article class="gruk-kpi"><span>'+escaparGRUK(label)+'</span><strong>'+escaparGRUK(value)+'</strong><small>'+escaparGRUK(note)+'</small></article>').join("")+'</section>';
+  if (tes?.advertencia) { const p=document.createElement("p");p.textContent=tes.advertencia;root.appendChild(p); }
+  const btn=document.createElement("button");btn.type="button";btn.textContent="Actualizar saldos";btn.addEventListener("click",()=>{btn.disabled=true;cargarIndicadoresActualesGRUK().catch(()=>{btn.disabled=false;});});root.appendChild(btn);
+}
+
 async function inicializarCentroControlGRUK() {
-  await cargarDecisionCerebroGRUK();
+  await Promise.allSettled([cargarIndicadoresActualesGRUK(),cargarDecisionCerebroGRUK()]);
 }
 
 async function cargarPlanesPagoDecisionGRUK(
@@ -294,7 +332,7 @@ async function cargarDecisionCerebroGRUK() {
       ["Cobros previstos · 7 días", financiero?.cobros7d]
     ];
     const monto = v => typeof v === "number" && Number.isFinite(v) ? formatoCOP(v) : "No disponible";
-    const kpis = '<section class="gruk-kpis" aria-label="Indicadores de la última decisión">' + metricas.map(([label,v],i) => '<article class="gruk-kpi"><span>'+icono(iconos[i])+escaparGRUK(label)+'</span><strong>'+escaparGRUK(monto(v))+'</strong><small>Última decisión registrada</small></article>').join("") + '</section>';
+    const kpis = '<section class="gruk-kpis" aria-label="Indicadores históricos de la última decisión">' + metricas.map(([label,v],i) => '<article class="gruk-kpi"><span>'+icono(iconos[i])+escaparGRUK(label)+'</span><strong>'+escaparGRUK(monto(v))+'</strong><small>Última decisión registrada</small></article>').join("") + '</section>';
     const values = metricas.slice(1).filter(([,v])=>typeof v==="number"&&Number.isFinite(v)&&v>=0);
     const max = Math.max(1,...values.map(([,v])=>v));
     const chart = '<section class="card gruk-chart"><p class="gruk-eyebrow">TESORERÍA</p><h2>Panorama de liquidez</h2>'+ (values.length?values.map(([label,v])=>'<div class="gruk-bar-row"><span>'+escaparGRUK(label)+'</span><strong>'+escaparGRUK(monto(v))+'</strong><div class="gruk-bar-track"><div style="width:'+ (v/max*100) +'%"></div></div></div>').join(""):'<p>Sin datos verificables para graficar.</p>')+'</section>';
