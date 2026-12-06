@@ -224,18 +224,20 @@ function pipelineConfirmacionesActivas({
               }
             }
           },
-          { $limit: 1 }
+          { $group: { _id: null, monto: { $sum: { $toDecimal: "$monto" } } } }
         ],
         as: "reversiones"
       }
     },
     {
-      $match: {
-        "reversiones.0": {
-          $exists: false
-        }
+      $set: {
+        monto: { $subtract: [
+          { $toDecimal: "$monto" },
+          { $ifNull: [{ $arrayElemAt: ["$reversiones.monto", 0] }, { $toDecimal: "0" }] }
+        ] }
       }
-    }
+    },
+    { $match: { monto: { $ne: 0 } } }
   ];
 }
 
@@ -504,9 +506,7 @@ async function resumenNoAsignados({
     tipoAsiento:
       "CONFIRMACION",
     deletedAt: null,
-    confirmadoAt: {
-      $gte: desde
-    }
+    ...(desde ? { confirmadoAt: { $gte: desde } } : {})
   };
 
   if (sedeId) {
@@ -654,18 +654,13 @@ async function obtenerResumenTesoreria({
         "SIN_CONFIGURAR",
       saldoDisponible: null,
       cuentas: [],
-      movimientosSinAsignar: {
-        entradas: {
-          cantidad: 0,
-          monto: 0
-        },
-        salidas: {
-          cantidad: 0,
-          monto: 0
-        }
-      },
+      movimientosSinAsignar: await resumenNoAsignados({
+        empresaId,
+        sedeId,
+        desde: null
+      }),
       advertencia:
-        "No existen cuentas de tesoreria configuradas."
+        "No existen cuentas de tesoreria configuradas. Los movimientos confirmados sin cuenta requieren conciliacion."
     };
   }
 

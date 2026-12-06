@@ -3,6 +3,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const mongoose = require("mongoose");
+const Venta = require("../../models/Venta");
 
 const MovimientoCaja = require(
   "../../core/finanzas/models/MovimientoCaja"
@@ -41,11 +42,13 @@ test.before(async () => {
 
 test.after(async () => {
   await MovimientoCaja.deleteMany({});
+  await Venta.deleteMany({ empresaId: EMPRESA_ID });
   await mongoose.disconnect();
 });
 
 test.beforeEach(async () => {
   await MovimientoCaja.deleteMany({});
+  await Venta.deleteMany({ empresaId: EMPRESA_ID });
 });
 
 test("venta pagada crea una entrada canonica", () => {
@@ -173,6 +176,12 @@ test("repetir el mismo evento no duplica caja", async () => {
         "2026-09-25T17:00:00Z"
     }
   };
+
+  await Venta.create({
+    _id: event.payload.ventaId, empresaId: EMPRESA_ID, sedeId: SEDE_ID,
+    concepto: "Venta de prueba", precioUnitario: 100000, total: 100000,
+    estado: "pagada", metodoPago: "transferencia", fecha: event.payload.fecha
+  });
 
   const primero =
     await registrarMovimientoDesdeEvento(
@@ -480,4 +489,16 @@ test("reversion posterior elimina el efecto del periodo original sin simular ree
     septiembre.flujoConfirmadoParcial,
     0
   );
+});
+
+test("un evento de venta sin documento de origen no crea dinero", async () => {
+  const result = await registrarMovimientoDesdeEvento({
+    eventName: "VENTA_COMPLETADA",
+    occurredAt: new Date("2026-09-25T17:00:00Z"),
+    payload: { ventaId: "507f1f77bcf86cd799439099", empresaId: EMPRESA_ID, sedeId: SEDE_ID,
+      total: 100000, metodoPago: "efectivo", fecha: "2026-09-25T17:00:00Z",
+      sourceUpdatedAt: "2026-09-25T17:00:00Z" }
+  }, { emitirEvento: false });
+  assert.equal(result.creado, false);
+  assert.equal(await MovimientoCaja.countDocuments({}), 0);
 });
