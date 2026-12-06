@@ -5,6 +5,22 @@ const { ROLES_GRUK, roleCheck } = require("../core/auth/roleCheck.middleware");
 
 const { generarFacturaElectronica } = require("../services/factusService");
 
+const cajaCentral=require("../core/finanzas/pagoCajaManual.service");
+const permisos=[auth,roleCheck(ROLES_GRUK.DUENO,ROLES_GRUK.ADMIN_SEDE)];
+function errorCaja(res,e){return res.status(e.statusCode||503).json({ok:false,error:e.statusCode?e.message:"No pudimos confirmar el pago. Intenta nuevamente con la misma operación."});}
+router.get("/caja/pagos",...permisos,async(req,res)=>{
+ res.set("Cache-Control","no-store");
+ try{return res.json({ok:true,pagos:await cajaCentral.historial(req.auth)});}catch(e){return errorCaja(res,e);}
+});
+router.post("/caja/pagos",...permisos,async(req,res)=>{
+ res.set("Cache-Control","no-store");
+ try{const r=await cajaCentral.registrar(req.auth,req.body);return res.status(r.repetido?200:201).json({ok:true,...r});}catch(e){return errorCaja(res,e);}
+});
+router.get("/caja/contexto",...permisos,async(req,res)=>{
+ res.set("Cache-Control","no-store");
+ try{const s=await cajaCentral.scope(req.auth);return res.json({ok:true,...s,restaurantId:req.auth.restaurantId||null});}catch(e){return errorCaja(res,e);}
+});
+
 router.post("/caja", auth, roleCheck(ROLES_GRUK.DUENO, ROLES_GRUK.ADMIN_SEDE), async (req, res) => {
   try {
     const pago = req.body;
