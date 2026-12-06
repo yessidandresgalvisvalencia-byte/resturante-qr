@@ -161,5 +161,53 @@ async function devolver(auth,ventaId,{motivo,monto=null,operacionId=null}={}){
  });}finally{await session.endSession();}
  return resultado;
 }
+// Internal mixed refund: one explicit source component per operation.
+async function devolverMixto(auth,ventaId,body){
+ const s=await scope(auth);
+ if(!body||typeof body!=="object"||Array.isArray(body)||Object.keys(body).some(k=>!["componenteId","monto","motivo","operacionId"].includes(k)))throw error(400,"Datos de devolución inválidos");
+ const {componenteId,monto,motivo,operacionId}=body;
+ if(!oid(ventaId)||!oid(componenteId)||typeof monto!=="string"||monto.length>20||typeof motivo!=="string"||motivo.trim().length<10||motivo.length>300||typeof operacionId!=="string"||!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(operacionId))throw error(400,"Datos de devolución inválidos");
+ let importe;
+ try{importe=cents(monto);if(importe<=0n)throw Error();safeCents(importe);}catch{throw error(400,"Monto de devolución inválido");}
+ const session=await mongoose.startSession();let resultado;
+ try{await session.withTransaction(async()=>{
+  const v=await Venta.findOne({...s,_id:ventaId,origen:"caja_manual",metodoPago:"mixto"}).session(session);
+  if(!v)throw error(404,"Pago mixto no encontrado");
+  // All component refunds write the same sale, preventing write skew.
+  const lock=await Venta.updateOne({...s,_id:v._id},{$inc:{"metadata.versionDevolucionMixta":1}},{session});
+  if(lock.modifiedCount!==1)throw error(409,"No se pudo bloquear el pago");
+  const filtro={...s,origenTipo:"VENTA",origenId:v._id,deletedAt:null};
+  const originales=await Movimiento.find({...filtro,tipoAsiento:"CONFIRMACION"}).session(session).lean();
+  const total=cents(v.total);
+  if(originales.length<2||originales.some(x=>x.direccion!=="ENTRADA"||cents(x.monto)<=0n)||originales.reduce((sum,x)=>sum+cents(x.monto),0n)!==total)throw error(409,"El pago mixto requiere conciliación");
+  const m=originales.find(x=>String(x._id)===componenteId.toLowerCase());
+  if(!m)throw error(404,"Componente no encontrado");
+  const bloqueo=await Movimiento.updateOne({...filtro,_id:m._id,tipoAsiento:"CONFIRMACION"},{$inc:{"metadata.versionDevolucion":1}},{session});
+  if(bloqueo.modifiedCount!==1)throw error(409,"No se pudo bloquear el componente");
+  const reversos=await Movimiento.find({...filtro,tipoAsiento:"REVERSION"}).session(session).lean();
+  const saldos=new Map(originales.map(x=>[String(x._id),cents(x.monto)]));
+  for(const rev of reversos){
+   const id=String(rev.movimientoOriginalId),original=originales.find(x=>String(x._id)===id),valor=cents(rev.monto);
+   if(!original||valor<=0n||rev.direccion!==original.direccion||String(rev.cuentaTesoreriaId||"")!==String(original.cuentaTesoreriaId||"")||saldos.get(id)<valor)throw error(409,"Devoluciones inconsistentes");
+   saldos.set(id,saldos.get(id)-valor);
+  }
+  const clave="CAJA_MIXTO_REVERSION:"+v._id+":"+operacionId.toLowerCase();
+  const previo=reversos.find(x=>x.claveIdempotencia===clave);
+  if(previo){
+   if(String(previo.movimientoOriginalId)!==String(m._id)||cents(previo.monto)!==importe||previo.metadata?.motivo!==motivo.trim())throw error(409,"La devolución ya existe con otros datos");
+  }else{
+   if(v.estado!=="pagada"||importe>saldos.get(String(m._id)))throw error(409,"La devolución supera el saldo del componente");
+   await Movimiento.create([{...filtro,tipoAsiento:"REVERSION",movimientoOriginalId:m._id,cuentaTesoreriaId:m.cuentaTesoreriaId,estadoAsignacionCuenta:m.estadoAsignacionCuenta,direccion:m.direccion,monto:safeCents(importe),moneda:"COP",concepto:"Devolución: "+motivo.trim(),metodoPago:m.metodoPago,claveIdempotencia:clave,confirmadoAt:new Date(),createdBy:auth.usuarioId,metadata:{motivo:motivo.trim(),registroCentral:true}}],{session});
+   saldos.set(String(m._id),saldos.get(String(m._id))-importe);
+   const restante=[...saldos.values()].reduce((a,b)=>a+b,0n);
+   v.set("metadata.totalDevueltoCaja",safeCents(total-restante));
+   if(restante===0n){v.estado="anulada";v.set("metadata.anulacionCaja",{motivo:motivo.trim(),usuarioId:auth.usuarioId,fecha:new Date()});}
+   await v.save({session});
+  }
+  const restante=[...saldos.values()].reduce((a,b)=>a+b,0n);
+  resultado={...presentar(v,null),totalDevuelto:safeCents(total-restante),saldoPorDevolver:safeCents(restante),componentes:originales.map(x=>({id:String(x._id),metodo:x.metodoPago,cuentaId:x.cuentaTesoreriaId||null,monto:x.monto,saldoPorDevolver:safeCents(saldos.get(String(x._id)))}))};
+ });}finally{await session.endSession();}
+ return resultado;
+}
 async function anular(auth,ventaId,motivo){return devolver(auth,ventaId,{motivo});}
-module.exports={registrar,registrarMixto,historial,scope,validar,asignar,anular,devolver};
+module.exports={registrar,registrarMixto,historial,scope,validar,asignar,anular,devolver,devolverMixto};
