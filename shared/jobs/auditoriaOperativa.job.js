@@ -11,7 +11,8 @@ function iniciarAuditoriaOperativaJob({io}={}){
  const Outbox=require("../../models/AuditoriaOperativaOutbox");
  const Seguimiento=require("../../models/AuditoriaOperativaSeguimiento");
  const {registrarSeguimiento}=require("../../core/operaciones/auditoriaOperativaSeguimiento.service");
- const seguir=(informe,{session})=>registrarSeguimiento(informe,{Seguimiento,Outbox,session});
+ const {registrarMejoras}=require("../../core/operaciones/auditoriaOperativaMejoras.service");
+ const seguir=async(informe,{session})=>{const n=await registrarSeguimiento(informe,{Seguimiento,Outbox,session});return n+await registrarMejoras(informe,Outbox,{session});};
  const {entregarOperativas}=require("../../core/operaciones/auditoriaOperativaSocket.service");
  async function indicesValidos(){
   const [h,o,s]=await Promise.all([Historico.collection.indexes(),Outbox.collection.indexes(),Seguimiento.collection.indexes()]);
