@@ -184,7 +184,15 @@ window.enviarMensajeLaboralGRUK = enviarMensajeLaboralGRUK;
  async function iniciar(){
   if(loading)return loading;
   if(canal&&current()){pintar();return recuperar();}
-  limpiar();token=localStorage.getItem("grukAuthToken");if(!token)return;pintar();
+  limpiar();
+  const candidato=localStorage.getItem("grukAuthToken");if(!candidato)return;
+  // Presentation only: HTTP and Socket.IO still independently verify the signed JWT and tenant.
+  try{
+   const parte=candidato.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");
+   const claims=JSON.parse(atob(parte.padEnd(Math.ceil(parte.length/4)*4,"=")));
+   if(!["DUEÑO","ADMIN_SEDE"].includes(claims.rol))return;
+  }catch{return;}
+  token=candidato;pintar();
   loading=(async()=>{
    if(!await recuperar()||!current()||typeof window.io!=="function")return;
    const captured=token;
