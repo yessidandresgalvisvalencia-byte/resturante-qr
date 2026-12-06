@@ -599,7 +599,7 @@ async function registrarMovimientoDesdeEvento(
 }
 
 // Atomic sale receipt: caller must own the transaction that writes Venta.
-async function confirmarVentaEnTransaccion({venta,cuentaId=null,usuarioId,session}) {
+async function confirmarVentaEnTransaccion({venta,cuentaId=null,usuarioId,session,metodoCuenta=venta.metodoPago}) {
   if(!session?.inTransaction())throw Error("CAJA_TRANSACCION_REQUERIDA");
   const candidato=construirCandidatoDesdeEvento({eventName:"VENTA_COMPLETADA",payload:{
     ventaId:venta._id,empresaId:venta.empresaId,sedeId:venta.sedeId,total:venta.total,
@@ -616,7 +616,7 @@ async function confirmarVentaEnTransaccion({venta,cuentaId=null,usuarioId,sessio
   let cuenta=null;
   if(cuentaId){
     const Cuenta=require("./models/CuentaTesoreria");
-    cuenta=await Cuenta.findOne({_id:cuentaId,empresaId:venta.empresaId,sedeId:venta.sedeId,estado:"activa",deletedAt:null,moneda:"COP",metodosPagoAsociados:venta.metodoPago}).session(session).lean();
+    cuenta=await Cuenta.findOne({_id:cuentaId,empresaId:venta.empresaId,sedeId:venta.sedeId,estado:"activa",deletedAt:null,moneda:"COP",metodosPagoAsociados:metodoCuenta}).session(session).lean();
     if(!cuenta||+new Date(cuenta.saldoInicialAt)>+new Date(venta.fecha)){const e=Error("La cuenta no está disponible para este método o fecha");e.statusCode=409;throw e;}
   }
   const [mov]=await MovimientoCaja.create([{...filtro,cuentaTesoreriaId:cuenta?._id||null,estadoAsignacionCuenta:cuenta?"ASIGNADA":"SIN_ASIGNAR",direccion:"ENTRADA",monto:candidato.monto,moneda:"COP",concepto:candidato.concepto,metodoPago:candidato.metodoPago,claveIdempotencia:candidato.claveIdempotencia,confirmadoAt:candidato.confirmadoAt,metadata:{...candidato.metadata,registroCentral:true},createdBy:usuarioId}],{session});
