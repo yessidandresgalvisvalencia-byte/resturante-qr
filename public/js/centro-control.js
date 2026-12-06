@@ -42,7 +42,9 @@ async function cargarIndicadoresActualesGRUK() {
     ["Ventas pagadas",exacto(fin?.resumenExacto?.ingresos),"Acumulado de la sede; no equivale a saldo"],
     ["Ventas registradas",Number.isSafeInteger(fin?.cobertura?.ventasTotales)?String(fin.cobertura.ventasTotales):"No verificable","Ventas pagadas de la sede"],
     ["Cobros sin asignar",monto(tes?.movimientosSinAsignar?.entradas?.monto),"No incluidos en cuentas asignadas"],
-    ["Gastos registrados",exacto(fin?.resumenExacto?.gastos),"Acumulado de la sede"]
+    ["Gastos registrados",exacto(fin?.resumenExacto?.gastos),"Acumulado de la sede"],
+    ["Obligaciones exigibles · 7 días",monto(pro?.obligaciones?.proximos7d?.monto),"Incluye vencidas; monto cuantificado"],
+    ["Cobros previstos · 7 días",monto(pro?.cobrosEsperados?.proximos7d?.monto),"Proyección, no saldo disponible"]
   ];
   root.innerHTML = '<section class="gruk-kpis" aria-label="Indicadores financieros actuales">'+indicadores.map(([label,value,note])=>'<article class="gruk-kpi"><span>'+escaparGRUK(label)+'</span><strong>'+escaparGRUK(value)+'</strong><small>'+escaparGRUK(note)+'</small></article>').join("")+'</section>';
   if (tes?.advertencia) { const p=document.createElement("p");p.textContent=tes.advertencia;root.appendChild(p); }
