@@ -1,0 +1,14 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {evaluarLaboral,CATALOG_LABORAL}=require("../../core/operaciones/auditoriaOperativaLaboral.service");
+const scope={empresaId:"a".repeat(24),sedeId:"b".repeat(24),desde:"2026-11-01T00:00:00.000Z",hasta:"2026-12-01T00:00:00.000Z",corte:"2026-12-02T00:00:00.000Z"};
+const row=(n,v)=>({empresaId:scope.empresaId,sedeId:scope.sedeId,id:n.toString(16).padStart(24,"0"),empleadoId:"c".repeat(24),...v});
+const snap=registros=>({...scope,completo:true,registros});
+const fixture=()=>({scope,snapshots:{AsistenciaLaboral:snap([row(1,{entradaReal:"2026-11-15T08:00:00.000Z",salidaReal:"2026-11-15T16:00:00.000Z"})]),Venta:snap([row(2,{fecha:"2026-11-15T10:00:00.000Z",estado:"pagada"})])}});
+const get=(f,id)=>evaluarLaboral(f).find(c=>c.control===id);
+test("operational attendance computes exact presence and descriptive sales rate",()=>{const f=fixture();assert.equal(CATALOG_LABORAL.length,4);assert.equal(get(f,"AO-C014").evidencia.milisegundosPresenciaParcial,"28800000");assert.equal(get(f,"AO-C016").evidencia.ventasPorHoraMilesimas,"125");assert.doesNotMatch(JSON.stringify(evaluarLaboral(f)),/c{24}/);});
+test("operational attendance unions overlaps and refuses productivity inference",()=>{const f=fixture();f.snapshots.AsistenciaLaboral.registros.push(row(3,{entradaReal:"2026-11-15T12:00:00.000Z",salidaReal:"2026-11-15T20:00:00.000Z"}));assert.equal(get(f,"AO-C014").evidencia.milisegundosPresenciaParcial,"43200000");assert.equal(get(f,"AO-C015").estado,"OBSERVACION");assert.equal(get(f,"AO-C016").estado,"NO_EVALUABLE");});
+test("operational attendance clips overnight intervals at boundaries",()=>{const f=fixture();f.snapshots.AsistenciaLaboral.registros=[row(1,{entradaReal:"2026-10-31T22:00:00.000Z",salidaReal:"2026-11-01T02:00:00.000Z"})];assert.equal(get(f,"AO-C014").evidencia.milisegundosPresenciaParcial,"7200000");});
+test("operational attendance refuses open or invalid marks",()=>{const f=fixture();f.snapshots.AsistenciaLaboral.registros[0].salidaReal=null;assert.equal(get(f,"AO-C013").estado,"OBSERVACION");assert.equal(get(f,"AO-C014").estado,"NO_EVALUABLE");f.snapshots.AsistenciaLaboral.registros[0].salidaReal="2026-11-15T01:00:00.000Z";assert.equal(get(f,"AO-C014").evidencia.invalidas,1);});
+test("operational attendance rejects foreign branch and duplicate sales evidence",()=>{const f=fixture();f.snapshots.AsistenciaLaboral.registros[0].sedeId="d".repeat(24);assert.ok(evaluarLaboral(f).every(c=>c.estado==="ERROR"));const g=fixture();g.snapshots.Venta.registros.push(g.snapshots.Venta.registros[0]);assert.equal(get(g,"AO-C016").estado,"ERROR");});
+test("operational attendance cannot measure missing source or zero hours",()=>{const f=fixture();delete f.snapshots.AsistenciaLaboral;assert.ok(evaluarLaboral(f).every(c=>c.estado==="NO_EVALUABLE"));});
