@@ -719,7 +719,8 @@ async function obtenerResumenCaja({
                         "$deletedAt",
                         null
                       ]
-                    }
+                    },
+                    { $lt: ["$confirmadoAt", hasta] }
                   ]
                 }
               }
