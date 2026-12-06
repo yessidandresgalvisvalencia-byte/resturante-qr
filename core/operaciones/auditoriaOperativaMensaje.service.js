@@ -1,5 +1,6 @@
 "use strict";
 const {areaResponsable}=require("./auditoriaOperativaResponsables.service");
+const {MAP,resultadoAcreditado}=require("./auditoriaOperativaMejoras.service");
 const {RULES}=require("./auditoriaOperativaDiagnostico.service");
 const PLANES=Object.freeze({
  "AO-C033":["Disponibilidad de inventario","Hay existencias registradas en cero.","Puede interrumpir ventas o producción.","Identificar referencias agotadas; contrastar el conteo físico y pedidos pendientes; calcular la reposición según demanda y plazo de entrega; solicitar aprobación de compra.","Comprobar que las referencias necesarias recuperen disponibilidad."],
@@ -16,9 +17,17 @@ function evidenciaCuantificada(c){
  if(!e||!Number.isSafeInteger(e.registros)||e.registros<=0||!Number.isSafeInteger(e.observados)||e.observados<0||e.observados>e.registros)return null;
  return {registros:e.registros,observados:e.observados};
 }
-function mensajeOperativo({control,prioridad,tipo="NUEVO",medicion}={}){
+function mensajeOperativo({control,prioridad,tipo="NUEVO",medicion,mejora}={}){
  const r=RULES.find(x=>x.id===control),p=PLANES[control];
  if(!r||!p||!["REVISION","REVISION_PRIORITARIA"].includes(prioridad))throw Error("ALERTA_INVALIDA");
+ if(tipo==="MEJORA_OBSERVADA"){
+  const e=mejora;
+  const valid=resultadoAcreditado({control:e?.controlAprendizaje,estado:"MEDIDO",codigo:"CAMBIO_OBSERVADO",evidencia:{...e,delta:e?.despues-e?.antes,resultado:"MEJORA_OBSERVADA",alcance:"ASOCIACION_TEMPORAL_NO_EFECTO_CAUSAL",ajusteAutomatico:false}});
+  if(!valid||MAP[e.controlAprendizaje]!==control)throw Error("MEJORA_NO_ACREDITADA");
+  const fmt=n=>e.unidad==="PUNTOS_BASE"?(n/100).toFixed(2)+" %":(n/60000).toFixed(2)+" min";
+  const relativa=(Number(BigInt(e.antes-e.despues)*10000n/BigInt(e.antes))/100).toFixed(2);
+  return {areaResponsable:areaResponsable(control),titulo:"Mejora observada: "+p[0],mensaje:"El indicador pasó de "+fmt(e.antes)+" a "+fmt(e.despues)+", una reducción relativa de "+relativa+" %. La comparación se realizó con periodos compatibles posteriores a una intervención registrada. No demuestra causalidad ni ahorro económico.",recomendacion:"Mantener la acción autorizada; comprobar que el cambio se sostenga; revisar efectos secundarios sobre calidad, demanda y capacidad antes de extenderlo.",verificacion:p[4],referencias:[e.controlAprendizaje,...e.referencias],alcance:"ASOCIACION_TEMPORAL_NO_EFECTO_CAUSAL"};
+ }
  const m=evidenciaCuantificada({evidencia:medicion});
  const cifra=m?" Registros observados: "+m.observados+" de "+m.registros+".":" No hay un conteo agregado acreditado para este aviso.";
  if(tipo==="RESUELTO_OBSERVADO")return {areaResponsable:areaResponsable(control),titulo:"Condición no observada: "+p[0],mensaje:"La reevaluación no encontró la condición registrada anteriormente."+cifra+" Esto no certifica una corrección física ni demuestra causalidad.",recomendacion:"Mantener la vigilancia.",verificacion:r.verificacion,referencias:[r.principal],alcance:"RESOLUCION_OBSERVADA_NO_CERTIFICACION"};
