@@ -25,8 +25,9 @@ function iniciarAuditoriaOperativaJob({io}={}){
  const {crearReconciliacionOperativa}=require("../../core/operaciones/auditoriaOperativaReconciliacion.service");
  const {registrarSeguimiento}=require("../../core/operaciones/auditoriaOperativaSeguimiento.service");
  const {registrarMejoras}=require("../../core/operaciones/auditoriaOperativaMejoras.service");
+ const Intervencion=require("../../models/AuditoriaOperativaIntervencion");
  const seguir=(informe,{session})=>registrarSeguimiento(informe,{Seguimiento,Outbox,session});
- const cerrar=async(informe,{session})=>{const n=await seguir(informe,{session});return n+await registrarMejoras(informe,Outbox,{session});};
+ const cerrar=async(informe,{session})=>{const n=await seguir(informe,{session});return n+await registrarMejoras(informe,Outbox,{session,Historico,Intervencion});};
  const {entregarOperativas}=require("../../core/operaciones/auditoriaOperativaSocket.service");
  async function indicesValidos(){
   if(!iniciarAutoOperativa())return false;
