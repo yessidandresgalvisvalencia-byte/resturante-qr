@@ -4,7 +4,7 @@ const {resolverResponsable}=require("./auditoriaOperativaResponsables.service");
 const {mensajeOperativo}=require("./auditoriaOperativaMensaje.service");
 const {claimsValidas}=require("../auth/jwtClaims.guard");
 const {validarVersionSesion}=require("../auth/sessionVersion.service");
-const {leerPendientes,confirmarRecepcion}=require("./auditoriaOperativaOutbox.service");
+const {leerPendientes,registrarIntento,confirmarRecepcion}=require("./auditoriaOperativaOutbox.service");
 async function entregarOperativas({io,empresaId,Model,protegido,verify=jwt.verify,validate=validarVersionSesion,secret=process.env.JWT_SECRET,Usuario,maxIntentos=25}={}){
  if(!io||!secret||typeof protegido!=="function")return {entregas:0,confirmadas:0};
  if(!/^[a-f0-9]{24}$/.test(empresaId)||!Number.isInteger(maxIntentos)||maxIntentos<1||maxIntentos>50)throw Error("ALCANCE_INVALIDO");
@@ -13,7 +13,11 @@ async function entregarOperativas({io,empresaId,Model,protegido,verify=jwt.verif
  const sockets=io.of("/").sockets;
  for(const a of rows){
   if(String(a.empresaId)!==empresaId)throw Error("ALERTA_FUERA_ALCANCE");
-  const responsable=await resolverResponsable({empresaId,sedeId:String(a.sedeId),control:a.control},Usuario||require("../../models/usuario"));
+  if(intentos>=maxIntentos)return {entregas,confirmadas};
+  // Rotate even offline rows, preserving pending state and bounded scan size.
+  if(!await protegido(session=>registrarIntento(a,Model,{session})))continue;
+  let responsable;
+  try{responsable=await resolverResponsable({empresaId,sedeId:String(a.sedeId),control:a.control},Usuario||require("../../models/usuario"));}catch{continue;}
   // Prefer the verified branch administrator, while retaining owner access via inbox.
   const orden=[...sockets.values()].sort((x,y)=>Number(y.auth?.identityType==="USUARIO"&&y.auth?.usuarioId===responsable.usuarioId)-Number(x.auth?.identityType==="USUARIO"&&x.auth?.usuarioId===responsable.usuarioId));
   for(const s of orden){
