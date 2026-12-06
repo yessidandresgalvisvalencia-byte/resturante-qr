@@ -1,23 +1,28 @@
 <section>
-  <h1>Revisión de tu negocio (Auditoría GRUK)</h1>
-  <p>Consulta cómo están las finanzas de tu negocio y qué situaciones ha revisado el Cerebro GRUK.</p>
+  <h1>Revisión de tu negocio</h1>
+  <p>Descubre qué está pasando con tu dinero, qué debes revisar y cómo puedes mejorarlo.</p>
   <div class="card">
-    <h2>Revisión financiera</h2>
-    <p>Revisa los movimientos de dinero de tu negocio sin modificarlos. Si falta información, GRUK te indicará que no pudo comprobar ese punto.</p>
-    <h3>Consultar un período específico</h3>
-    <p>Esta consulta es manual y no activa ni desactiva las revisiones automáticas.</p>
-    <form id="auditoriaFinancieraForm">
-      <label for="auditoriaCuenta">¿Qué cuenta de dinero quieres revisar?</label>
-      <select id="auditoriaCuenta" name="cuentaId" required disabled><option value="">Cargando tus cuentas…</option></select>
-      <small>Elige por nombre la caja o cuenta bancaria que tienes registrada.</small>
-      <p id="auditoriaCuentaEstado" role="status"></p>
-      <label>Fecha inicial <input name="desde" type="date" required></label>
-      <label>Fecha final (incluye ese día) <input name="hasta" type="date" required></label>
-      <small>Puedes consultar hasta 32 días por revisión. Las fechas se interpretan en hora universal (UTC): en Colombia el día de consulta comienza a las 7:00 p. m. del día anterior.</small>
-      <button type="submit" disabled>Revisar mis finanzas</button>
-    </form>
+    <h2>Salud financiera de tu negocio</h2>
+    <p>GRUK revisa los registros de efectivo, bancos y otras cuentas de dinero de esta sede sin mover ni modificar tu dinero.</p>
+    <button id="auditoriaGeneral" type="button" disabled>Revisar todo mi dinero</button>
+    <p id="auditoriaCuentaEstado" role="status">Buscando dónde tienes registrado el dinero de tu negocio…</p>
+    <p>La revisión general consulta los últimos siete días completos. Si falta información, GRUK te lo dirá.</p>
+    <details>
+      <summary>Quiero revisar una cuenta o unas fechas específicas</summary>
+      <form id="auditoriaFinancieraForm">
+        <label for="auditoriaCuenta">¿Dónde tienes el dinero que quieres revisar?</label>
+        <select id="auditoriaCuenta" name="cuentaId" required disabled><option value="">Cargando…</option></select>
+        <small>Por ejemplo, la caja del negocio, tu cuenta bancaria o una billetera digital registrada.</small>
+        <label>Primer día que quieres revisar <input name="desde" type="date" required></label>
+        <label>Último día que quieres revisar <input name="hasta" type="date" required></label>
+        <small>Máximo 32 días. Las fechas se cuentan en hora universal; en Colombia cada día de consulta empieza a las 7 p. m. del día anterior.</small>
+        <button type="submit" disabled>Revisar el dinero seleccionado</button>
+      </form>
+    </details>
     <div id="auditoriaFinancieraResultado" aria-live="polite"></div>
   </div>
-  <h2>Historial de revisiones y decisiones de GRUK</h2>
-  <div id="auditoriaGRUK"></div>
+  <details>
+    <summary>Ver revisiones y decisiones anteriores de GRUK</summary>
+    <div id="auditoriaGRUK"></div>
+  </details>
 </section>
