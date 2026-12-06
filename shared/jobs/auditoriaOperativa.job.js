@@ -34,7 +34,8 @@ function iniciarAuditoriaOperativaJob({io}={}){
   if(!iniciarAutoOperativa())return false;
   const [h,o,s,r]=await Promise.all([Historico.collection.indexes(),Outbox.collection.indexes(),Seguimiento.collection.indexes(),Checkpoint.collection.indexes()]);
   const valid=(list,name,key)=>list.some(i=>i.name===name&&i.unique&&!i.sparse&&!i.partialFilterExpression&&JSON.stringify(i.key)===JSON.stringify(key));
-  return valid(h,"uniq_operativa_periodo_v1",{empresaId:1,sedeId:1,desde:1,hasta:1,version:1})&&valid(o,"uniq_operativa_alerta",{empresaId:1,sedeId:1,clave:1})&&valid(s,"uniq_operativa_seguimiento",{empresaId:1,sedeId:1,control:1})&&valid(r,"uniq_operativa_reconciliacion",{empresaId:1,sedeId:1});
+  const rotacion=o.some(i=>i.name==="operativa_alertas_rotacion"&&!i.sparse&&!i.partialFilterExpression&&JSON.stringify(i.key)===JSON.stringify({empresaId:1,estado:1,ultimoIntento:1,_id:1}));
+  return rotacion&&valid(h,"uniq_operativa_periodo_v1",{empresaId:1,sedeId:1,desde:1,hasta:1,version:1})&&valid(o,"uniq_operativa_alerta",{empresaId:1,sedeId:1,clave:1})&&valid(s,"uniq_operativa_seguimiento",{empresaId:1,sedeId:1,control:1})&&valid(r,"uniq_operativa_reconciliacion",{empresaId:1,sedeId:1});
  }
  const ciclo=crearCicloOperativo({Sede,Empresa,Historico,coordinar,encolar:cerrar});
  const {crearVigilanciaOperativa}=require("../../core/operaciones/auditoriaOperativaVigilancia.service");
