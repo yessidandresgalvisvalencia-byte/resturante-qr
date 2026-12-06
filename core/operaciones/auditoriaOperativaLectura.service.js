@@ -6,6 +6,9 @@ const {evaluarAnalitica}=require("./auditoriaOperativaAnalitica.service");
 const {diagnosticarOperaciones}=require("./auditoriaOperativaDiagnostico.service");
 const {evaluarOptimizacion}=require("./auditoriaOperativaOptimizacion.service");
 const {evaluarConfianza}=require("./auditoriaOperativaConfianza.service");
+const {evaluarIntervencion}=require("./auditoriaOperativaAprendizaje.service");
+const {evaluarEjecutivo}=require("./auditoriaOperativaEjecutivo.service");
+const {leerHistoricos}=require("./auditoriaOperativaHistorico.service");
 const SOURCES=Object.freeze({
  Inventario:Object.freeze({campos:"_id empresaId sedeId anulado cantidad estado fechaVencimiento",actual:true}),
  MovimientoInventario:Object.freeze({campos:"_id empresaId sedeId fecha tipo motivo cantidad stockAnterior stockNuevo costoUnitario"}),
@@ -77,12 +80,22 @@ async function ejecutarAuditoriaOperativa(args,deps,clock){
  const evidencia=await leerEvidenciaOperativa(args,deps,clock);
  if(!evidencia.scope)return {completo:false,codigo:evidencia.codigo,controles:[]};
  const controles=[...evaluarOperaciones(evidencia),...evaluarLaboral(evidencia),...evaluarProcesos(evidencia)];
- const analitica=evaluarAnalitica({actual:{scope:evidencia.scope,completo:evidencia.completo,controles},historicos:[]});
+ // Only load trusted internal history, never accept client-provided reports.
+ let historicos=[];
+ let historicoCodigo="FUENTE_NO_DISPONIBLE";
+ if(!deps||deps.AuditoriaOperativaHistorico){
+  try{historicos=await leerHistoricos(evidencia.scope,deps?.AuditoriaOperativaHistorico);historicoCodigo="HISTORICO_LEIDO";}catch{historicoCodigo="HISTORICO_NO_ACREDITADO";}
+ }
+ const analitica=evaluarAnalitica({actual:{scope:evidencia.scope,completo:evidencia.completo,controles},historicos});
  controles.push(...analitica);
  controles.push(...diagnosticarOperaciones({scope:evidencia.scope,controles}));
  controles.push(...evaluarOptimizacion({scope:evidencia.scope,controles}));
  const fuentes=Object.fromEntries(Object.entries(evidencia.snapshots).map(([k,v])=>[k,{completo:v.completo,codigo:v.codigo||"REGISTROS_LEIDOS"}]));
+ // No intervention registry yet: explicitly report unavailable learning evidence.
+ controles.push(...evaluarIntervencion());
  controles.push(...evaluarConfianza({scope:evidencia.scope,controles,fuentes}));
+ controles.push(...evaluarEjecutivo({scope:evidencia.scope,controles}));
+ fuentes.Historico={completo:historicoCodigo==="HISTORICO_LEIDO",codigo:historicoCodigo};
  return {scope:evidencia.scope,completo:evidencia.completo,codigo:evidencia.codigo,controles,fuentes};
 }
 module.exports={leerEvidenciaOperativa,ejecutarAuditoriaOperativa};
