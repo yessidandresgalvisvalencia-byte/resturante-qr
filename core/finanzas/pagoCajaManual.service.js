@@ -139,6 +139,35 @@ async function asignar(auth,ventaId,cuentaId){
  });}finally{await session.endSession();}
  return resultado;
 }
+// Assign an existing mixed receipt component without creating another income.
+async function asignarComponente(auth,ventaId,componenteId,cuentaId){
+ const s=await scope(auth);
+ if(![ventaId,componenteId,cuentaId].every(oid))throw error(400,"Selecciona un componente y una cuenta válidos");
+ const session=await mongoose.startSession();let resultado;
+ try{await session.withTransaction(async()=>{
+  const v=await Venta.findOne({...s,_id:ventaId,origen:"caja_manual",metodoPago:"mixto",estado:"pagada"}).session(session).lean();
+  if(!v)throw error(404,"Pago mixto no encontrado");
+  const filtro={...s,origenTipo:"VENTA",origenId:v._id,tipoAsiento:"CONFIRMACION",deletedAt:null};
+  const partes=await Movimiento.find(filtro).session(session).lean();
+  if(partes.length<2||partes.some(x=>x.direccion!=="ENTRADA"||cents(x.monto)<=0n)||partes.reduce((a,x)=>a+cents(x.monto),0n)!==cents(v.total))throw error(409,"El pago requiere conciliación");
+  const m=partes.find(x=>String(x._id)===componenteId.toLowerCase());
+  if(!m)throw error(404,"Componente no encontrado");
+  const respuesta=()=>({id:String(m._id),ventaId:String(v._id),metodo:m.metodoPago,monto:m.monto,cuentaId:cuentaId.toLowerCase(),asignacion:"ASIGNADA"});
+  if(m.estadoAsignacionCuenta==="ASIGNADA"){
+   if(String(m.cuentaTesoreriaId)!==cuentaId.toLowerCase())throw error(409,"El componente ya pertenece a otra cuenta");
+   resultado=respuesta();return;
+  }
+  if(m.estadoAsignacionCuenta!=="SIN_ASIGNAR"||m.cuentaTesoreriaId)throw error(409,"El componente requiere conciliación");
+  if(await Movimiento.exists({...s,origenTipo:"VENTA",origenId:v._id,movimientoOriginalId:m._id,tipoAsiento:"REVERSION",deletedAt:null}).session(session))throw error(409,"El componente tiene devoluciones; requiere conciliación");
+  const cuenta=await Cuenta.findOne({...s,_id:cuentaId,estado:"activa",deletedAt:null,moneda:"COP",metodosPagoAsociados:m.metodoPago,saldoInicialAt:{$lte:m.confirmadoAt}}).session(session).lean();
+  if(!cuenta)throw error(409,"La cuenta no admite el componente por método o fecha");
+  // Refunds also write this same original row, so concurrent changes conflict.
+  const cambio=await Movimiento.updateOne({...filtro,_id:m._id,estadoAsignacionCuenta:"SIN_ASIGNAR",cuentaTesoreriaId:null},{$set:{cuentaTesoreriaId:cuenta._id,estadoAsignacionCuenta:"ASIGNADA","metadata.asignacionPosterior":{usuarioId:auth.usuarioId,fecha:new Date(),estadoAnterior:"SIN_ASIGNAR"}}},{session});
+  if(cambio.modifiedCount!==1)throw error(409,"El componente cambió. Consulta nuevamente");
+  resultado=respuesta();
+ });}finally{await session.endSession();}
+ return resultado;
+}
 // Manual receipts only. Serialize refunds on the original ledger row so
 // concurrent refunds and account assignments cannot spend the same receipt.
 async function devolver(auth,ventaId,{motivo,monto=null,operacionId=null}={}){
@@ -226,4 +255,4 @@ async function devolverMixto(auth,ventaId,body){
  return resultado;
 }
 async function anular(auth,ventaId,motivo){return devolver(auth,ventaId,{motivo});}
-module.exports={registrar,registrarMixto,historial,scope,validar,asignar,anular,devolver,devolverMixto};
+module.exports={registrar,registrarMixto,historial,scope,validar,asignar,asignarComponente,anular,devolver,devolverMixto};
