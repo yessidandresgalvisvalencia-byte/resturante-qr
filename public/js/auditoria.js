@@ -76,7 +76,7 @@ function inicializarAuditoriaFinancieraGRUK(){
    const parte=token?.split(".")[1];if(!parte)throw Error("sesion");
    const base=parte.replace(/-/g,"+").replace(/_/g,"/");
    claims=JSON.parse(atob(base.padEnd(Math.ceil(base.length/4)*4,"=")));
-   if(![claims.sedeId,claims.empresaId].every(v=>typeof v==="string"&&/^[a-f0-9]{24}$/i.test(v)))throw Error("sede");
+   if(![claims.sedeId,claims.empresaId].every(v=>typeof v==="string"&&/^[a-f0-9]{24}$/i.test(v))){estadoCuenta.textContent="Para revisar el dinero de tu negocio, cierra sesión y vuelve a entrar. Si sigue apareciendo este aviso, tu negocio necesita tener una sede vinculada.";return;}
    const res=await grukFetch("/api/tesoreria/cuentas?sedeId="+encodeURIComponent(claims.sedeId),{cache:"no-store"});
    const body=await res.json();if(!vigente())return;
    if(!res.ok||!body.ok||!Array.isArray(body.cuentas))throw Error("cuentas");
