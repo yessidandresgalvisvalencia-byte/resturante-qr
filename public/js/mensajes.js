@@ -149,7 +149,7 @@ window.enviarMensajeLaboralGRUK = enviarMensajeLaboralGRUK;
   if(!alertas.size){const p=document.createElement("p");p.textContent="No hay alertas registradas en la consulta actual.";root.appendChild(p);}
   for(const a of [...alertas.values()].reverse()){
    const item=document.createElement("article");item.className="card";
-   for(const [tag,text] of [["h3",a.titulo],["p",a.prioridad+" · "+a.tipo],["p",a.mensaje],["p","Recomendación: "+a.recomendacion],["p","Verificación: "+a.verificacion],["small","Referencia: "+a.control]]){
+   for(const [tag,text] of [["h3",a.titulo],["p",a.prioridad+" · "+a.tipo],["p","Área responsable: "+(a.areaResponsable||"Dirección")],["p",a.mensaje],["p","Recomendación: "+a.recomendacion],["p","Verificación: "+a.verificacion],["small","Referencia: "+a.control]]){
     const n=document.createElement(tag);n.textContent=text;item.appendChild(n);
    }
    root.appendChild(item);
