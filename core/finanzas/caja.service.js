@@ -385,6 +385,30 @@ async function crearIdempotente(documento) {
 }
 
 async function confirmarMovimiento(candidato) {
+  // A manual receipt is written atomically with its sale. A delayed or
+  // replayed completion event must never recreate a reversed receipt.
+  if (candidato.origenTipo === "VENTA") {
+    const venta = await Venta.findOne({
+      _id: candidato.origenId,
+      empresaId: candidato.empresaId,
+      sedeId: candidato.sedeId
+    }).select("estado origen").lean();
+    if (!venta || venta.estado !== "pagada") {
+      return { movimiento: null, creado: false, deduplicado: true };
+    }
+    if (venta.origen === "caja_manual") {
+      const original = await MovimientoCaja.findOne({
+        empresaId: candidato.empresaId,
+        sedeId: candidato.sedeId,
+        origenTipo: "VENTA",
+        origenId: candidato.origenId,
+        tipoAsiento: "CONFIRMACION",
+        deletedAt: null
+      }).lean();
+      if (!original) throw Error("CAJA_MANUAL_REQUIERE_CONCILIACION");
+      return { movimiento: original, creado: false, deduplicado: true };
+    }
+  }
   const existente =
     await buscarConfirmacionActiva({
       empresaId:
