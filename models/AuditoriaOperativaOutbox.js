@@ -1,0 +1,15 @@
+"use strict";
+const mongoose=require("mongoose");
+const schema=new mongoose.Schema({
+ empresaId:{type:mongoose.Schema.Types.ObjectId,required:true,immutable:true},
+ sedeId:{type:mongoose.Schema.Types.ObjectId,required:true,immutable:true},
+ clave:{type:String,required:true,immutable:true,match:/^[a-f0-9]{64}$/},
+ control:{type:String,required:true,immutable:true,match:/^AO-C0[3-4][0-9]$/},
+ prioridad:{type:String,required:true,immutable:true,enum:["REVISION","REVISION_PRIORITARIA"]},
+ estado:{type:String,required:true,enum:["PENDIENTE","RECIBIDA"],default:"PENDIENTE"},
+ hasta:{type:Date,required:true,immutable:true},
+ recibidaEn:{type:Date,default:null}
+},{timestamps:true,versionKey:false});
+schema.index({empresaId:1,sedeId:1,clave:1},{unique:true,name:"uniq_operativa_alerta"});
+schema.index({empresaId:1,estado:1,_id:1},{name:"operativa_alertas_pendientes"});
+module.exports=mongoose.model("AuditoriaOperativaOutbox",schema);
