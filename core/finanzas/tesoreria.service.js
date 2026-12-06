@@ -224,18 +224,20 @@ function pipelineConfirmacionesActivas({
               }
             }
           },
-          { $limit: 1 }
+          { $group: { _id: null, monto: { $sum: { $toDecimal: "$monto" } } } }
         ],
         as: "reversiones"
       }
     },
     {
-      $match: {
-        "reversiones.0": {
-          $exists: false
-        }
+      $set: {
+        monto: { $subtract: [
+          { $toDecimal: "$monto" },
+          { $ifNull: [{ $arrayElemAt: ["$reversiones.monto", 0] }, { $toDecimal: "0" }] }
+        ] }
       }
-    }
+    },
+    { $match: { monto: { $ne: 0 } } }
   ];
 }
 
