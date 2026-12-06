@@ -10,6 +10,7 @@ const {
   ultimaDecision,
   auditoriaCerebro,
   auditoriaFinanciera,
+  auditoriaOperativa,
   planesPagoDecision,
   confirmarItemPlan,
   aprobarOrden,
@@ -45,6 +46,8 @@ router.get(
   },
   auditoriaFinanciera
 );
+
+router.get("/auditoria/operativa", ...seguridad, auditoriaOperativa);
 
 router.get(
   "/decisiones/:decisionId/planes-pago",
