@@ -1,0 +1,38 @@
+"use strict";
+const {createHash}=require("node:crypto");
+const oid=v=>typeof v==="string"&&/^[a-f0-9]{24}$/.test(v);
+const iso=v=>typeof v==="string"&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString()===v;
+function construirAlertas(informe){
+ const s=informe?.scope;
+ if(!s||!oid(s.empresaId)||!oid(s.sedeId)||!iso(s.hasta)||!Array.isArray(informe.controles)||informe.controles.length!==60||new Set(informe.controles.map(c=>c?.control)).size!==60)throw Error("INFORME_INVALIDO");
+ const agenda=informe.controles.find(c=>c.control==="AO-C058");
+ if(agenda?.estado!=="OBSERVACION")return [];
+ const hs=agenda.evidencia?.hallazgos;
+ if(!Array.isArray(hs)||hs.length>8)throw Error("AGENDA_INVALIDA");
+ const seen=new Set();
+ return hs.map(h=>{
+  if(!/^AO-C0(?:3[3-9]|40)$/.test(h?.control)||seen.has(h.control)||!["REVISION","REVISION_PRIORITARIA"].includes(h.prioridad))throw Error("HALLAZGO_INVALIDO");
+  seen.add(h.control);
+  const c=informe.controles.find(x=>x.control===h.control);
+  if(c?.estado!=="OBSERVACION"||c.codigo!=="HIPOTESIS_REQUIERE_VERIFICACION"||c.evidencia?.prioridad!==h.prioridad)throw Error("HALLAZGO_NO_ACREDITADO");
+  const clave=createHash("sha256").update(JSON.stringify([s.empresaId,s.sedeId,s.hasta,h.control])).digest("hex");
+  return {empresaId:s.empresaId,sedeId:s.sedeId,clave,control:h.control,prioridad:h.prioridad,hasta:new Date(s.hasta),estado:"PENDIENTE"};
+ });
+}
+async function registrarAlertas(informe,Model,{session}={}){
+ if(!session?.inTransaction())throw Error("TRANSACCION_REQUERIDA");
+ const alertas=construirAlertas(informe);
+ for(const a of alertas)await Model.updateOne({empresaId:a.empresaId,sedeId:a.sedeId,clave:a.clave},{$setOnInsert:a},{upsert:true,session,setDefaultsOnInsert:true});
+ return alertas.length;
+}
+async function leerPendientes(empresaId,Model){
+ if(!oid(empresaId))throw Error("ALCANCE_INVALIDO");
+ return Model.find({empresaId,estado:"PENDIENTE"}).select("_id empresaId sedeId clave control prioridad").sort({_id:1}).limit(25).maxTimeMS(5000).lean();
+}
+async function confirmarRecepcion(a,Model,{session}={}){
+ if(!session?.inTransaction())throw Error("TRANSACCION_REQUERIDA");
+ if(!oid(String(a?.empresaId))||!oid(String(a?.sedeId))||!oid(String(a?._id))||!/^[a-f0-9]{64}$/.test(a?.clave))throw Error("ALERTA_INVALIDA");
+ const r=await Model.updateOne({_id:a._id,empresaId:a.empresaId,sedeId:a.sedeId,clave:a.clave,estado:"PENDIENTE"},{$set:{estado:"RECIBIDA",recibidaEn:new Date()}},{session});
+ return r.modifiedCount===1;
+}
+module.exports={construirAlertas,registrarAlertas,leerPendientes,confirmarRecepcion};
