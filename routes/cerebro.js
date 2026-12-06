@@ -11,6 +11,7 @@ const {
   auditoriaCerebro,
   auditoriaFinanciera,
   auditoriaOperativa,
+  alertasOperativas,
   planesPagoDecision,
   confirmarItemPlan,
   aprobarOrden,
@@ -48,6 +49,7 @@ router.get(
 );
 
 router.get("/auditoria/operativa", ...seguridad, auditoriaOperativa);
+router.get("/auditoria/operativa/alertas", ...seguridad, alertasOperativas);
 
 router.get(
   "/decisiones/:decisionId/planes-pago",
