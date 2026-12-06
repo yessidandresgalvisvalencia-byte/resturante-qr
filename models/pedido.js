@@ -1,6 +1,21 @@
 const mongoose = require("mongoose")
 
+const eventoOperativoSchema = new mongoose.Schema({
+ id:{type:String,required:true,match:/^[a-f0-9]{24}$/},
+ secuencia:{type:Number,required:true,min:0,max:3},
+ etapa:{type:String,required:true,enum:["CREADO","PREPARANDO","LISTO","ENTREGADO"]},
+ fecha:{type:String,required:true},
+ plazoMs:{type:Number,default:undefined}
+},{_id:false});
+const trazaOperativaSchema = new mongoose.Schema({
+ version:{type:Number,required:true,enum:[1]},
+ empresaId:{type:String,required:true,match:/^[a-f0-9]{24}$/},
+ sedeId:{type:String,required:true,match:/^[a-f0-9]{24}$/},
+ completa:{type:Boolean,required:true},
+ eventos:{type:[eventoOperativoSchema],validate:v=>v.length>=1&&v.length<=4}
+},{_id:false});
 const pedidoSchema = new mongoose.Schema({
+    trazaOperativa:{type:trazaOperativaSchema,default:undefined,select:false},
     // Optional for legacy orders; mandatory for future offline-created orders.
     empresaId: { type: mongoose.Schema.Types.ObjectId, ref: "Empresa", default: null, index: true },
     offlineEventId: { type: String, default: undefined },

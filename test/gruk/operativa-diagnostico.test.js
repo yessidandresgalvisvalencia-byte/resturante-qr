@@ -1,0 +1,12 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {RULES,diagnosticarOperaciones}=require("../../core/operaciones/auditoriaOperativaDiagnostico.service");
+const scope={empresaId:"a".repeat(24),sedeId:"b".repeat(24),desde:"2026-11-01T00:00:00.000Z",hasta:"2026-12-01T00:00:00.000Z",corte:"2026-12-02T00:00:00.000Z"};
+const control=(id,estado="OBSERVACION",evidencia={})=>({control:id,version:"1.0.0",estado,evidencia});
+const get=(controles,id)=>diagnosticarOperaciones({scope,controles}).find(c=>c.control===id);
+test("diagnostic engine generates only bounded evidence-linked hypotheses",()=>{assert.equal(RULES.length,8);const r=get([control("AO-C004"),control("AO-C002")],"AO-C034");assert.equal(r.estado,"OBSERVACION");assert.equal(r.evidencia.prioridad,"REVISION_PRIORITARIA");assert.equal(r.evidencia.referencias.length,2);assert.equal(r.evidencia.ejecucionAutomatica,false);assert.match(r.evidencia.alcance,/NO_CAUSA_DEMOSTRADA/);});
+test("diagnostic engine does not infer causes or savings from missing context",()=>{const r=get([control("AO-C004"),control("AO-C002","NO_EVALUABLE")],"AO-C034");assert.equal(r.evidencia.prioridad,"REVISION");assert.equal(r.evidencia.contextoDisponible,false);assert.equal(r.evidencia.referencias.length,1);assert.equal(r.evidencia.ahorro,undefined);});
+test("diagnostic engine refuses missing or erroneous primary control",()=>{for(const cs of [[],[control("AO-C004","ERROR")]])assert.equal(get(cs,"AO-C034").estado,"NO_EVALUABLE");});
+test("diagnostic engine does not turn measured absence into a finding",()=>{assert.equal(get([control("AO-C004","MEDIDO"),control("AO-C002")],"AO-C034").codigo,"SIN_DISPARADOR_REGISTRADO");});
+test("diagnostic engine distinguishes downward anomaly from deterioration",()=>{assert.equal(get([control("AO-C026","OBSERVACION",{puntuacionRobusta:-5})],"AO-C040").estado,"MEDIDO");assert.equal(get([control("AO-C026","OBSERVACION",{puntuacionRobusta:5})],"AO-C040").estado,"OBSERVACION");});
+test("diagnostic engine rejects duplicates and invalid scope without evidence",()=>{assert.ok(diagnosticarOperaciones({scope,controles:[control("AO-C004"),control("AO-C004")]}).every(c=>c.estado==="ERROR"));assert.ok(diagnosticarOperaciones({scope:{...scope,sedeId:"x"},controles:[]}).every(c=>c.estado==="ERROR"&&Object.keys(c.evidencia).length===0));});

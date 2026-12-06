@@ -368,5 +368,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   adminReadyGRUK = true;
+  void window.inicializarAvisosOperativosGRUK?.();
   await cargarModuloGRUK("centro-control");
 });

@@ -20,6 +20,7 @@ const { aplicarResultadoSuscripcion } = require("../services/suscripciones.servi
 const { revocarIdentidad } = require("../core/auth/sessionRevocation.service");
 
 const Pedido = require("../models/pedido.js");
+const {crearTraza,prepararTransicion}=require("../core/operaciones/auditoriaOperativaEventos.service");
 const Llamado = require("../models/llamado");
 const Restaurante = require("../models/restaurante");
 const Usuario = require("../models/usuario");
@@ -1377,13 +1378,25 @@ router.post("/pedido", async (req, res) => {
     // Vertical Restaurante Ã¢â€ â€ Identidad econÃƒÂ³mica CORE
     // =====================================================
 
+    // Opt-in until the operational audit is certified. Never infer ambiguous legacy scope.
+    let trazaOperativa;
+    let sedeCanonica;
+    if(require("../core/operaciones/auditoriaOperativaActivacion.service").permiteOperativa("EVENTOS",String(restaurante.empresaId)) && typeof sedeId==="string" && sedeId.trim()){
+      const ref=sedeId.trim();
+      const sedes=await Sede.find({empresaId:restaurante.empresaId,restauranteId:restaurantId,$or:[{codigoSede:ref},{_id:mongoose.Types.ObjectId.isValid(ref)?ref:null}]}).select("_id").limit(2).lean();
+      if(sedes.length===1){
+        sedeCanonica=String(sedes[0]._id);
+        trazaOperativa=crearTraza({empresaId:String(restaurante.empresaId),sedeId:sedeCanonica,plazoMinutos:Number(menuItem.tiempoBase||15)});
+      }
+    }
     const pedido = new Pedido({
+      ...(trazaOperativa?{empresaId:restaurante.empresaId,trazaOperativa}:{}),
       restaurantId,
 
-      sedeId:
+      sedeId: sedeCanonica || (
         typeof sedeId === "string"
           ? sedeId.trim()
-          : "",
+          : ""),
 
       menuItemId: menuItem._id,
 
@@ -1430,6 +1443,11 @@ router.post("/pedido", async (req, res) => {
     });
 
     await pedido.save();
+    if(trazaOperativa&&require("../core/operaciones/auditoriaOperativaActivacion.service").permiteOperativa("AUTO",String(restaurante.empresaId))){
+      try{require("../core/eventos/eventBus").emit("OPERATIVA_PEDIDO_CONFIRMADO",{empresaId:String(restaurante.empresaId),sedeId:sedeCanonica});}catch{/* audit hints never interrupt a committed order */}
+    }
+    // select:false does not redact newly constructed documents.
+    const pedidoPublico=pedido.toObject();delete pedidoPublico.trazaOperativa;
 
     // =====================================================
     // GRUK REALTIME
@@ -1441,7 +1459,7 @@ router.post("/pedido", async (req, res) => {
     if (io) {
       io.emit(
         "pedido:nuevo",
-        pedido
+        pedidoPublico
       );
     }
 
@@ -1473,7 +1491,7 @@ router.post("/pedido", async (req, res) => {
 
     return res.status(201).json({
       ok: true,
-      pedido
+      pedido:pedidoPublico
     });
 
   } catch (error) {
@@ -1534,7 +1552,7 @@ router.put("/pedido/:id/estado", authMiddleware, roleCheck(ROLES_GRUK.DUENO, ROL
   try {
     const { estado, tiempoEstimado } = req.body;
     if (!["pendiente","preparando","listo","entregado"].includes(String(estado))) return res.status(400).json({ok:false,error:"Estado de pedido inválido"});
-    const actual = await Pedido.findById(req.params.id).select("restaurantId empresaId sedeId").lean();
+    const actual = await Pedido.findById(req.params.id).select("restaurantId empresaId sedeId estado +trazaOperativa").lean();
     if (!actual) return res.status(404).json({ok:false,error:"Pedido no encontrado"});
     const tenant = await Restaurante.findOne({restaurantId:actual.restaurantId,empresaId:req.auth.empresaId}).select("_id empresaId restaurantId").lean();
     if (!tenant) return res.status(403).json({ok:false,error:"Pedido fuera del tenant autorizado"});
@@ -1544,6 +1562,10 @@ router.put("/pedido/:id/estado", authMiddleware, roleCheck(ROLES_GRUK.DUENO, ROL
       return res.status(403).json({ ok: false, error: "Pedido fuera de la sede autorizada" });
     }
 
+    const habilitada=require("../core/operaciones/auditoriaOperativaActivacion.service").permiteOperativa("EVENTOS",String(req.auth.empresaId));
+    // Paused evidence capture must not fabricate missing stages or block a normal order.
+    const captura=habilitada?prepararTransicion({pedido:actual,empresaId:String(req.auth.empresaId),sedeId:String(estadoSedeId||""),estado}):actual.trazaOperativa?.completa===true&&actual.estado!==estado?{modo:"INVALIDAR",filtro:{estado:actual.estado,"trazaOperativa.completa":true},update:{$set:{"trazaOperativa.completa":false}}}:{modo:"SIN_TRAZA"};
+    if(["DENEGADO","TRAZA_INVALIDA"].includes(captura.modo))return res.status(409).json({ok:false,error:"Traza operativa inconsistente"});
     const update = { estado };
     if (tiempoEstimado) {
       update.tiempoEstimado = Number(tiempoEstimado);
@@ -1557,9 +1579,11 @@ router.put("/pedido/:id/estado", authMiddleware, roleCheck(ROLES_GRUK.DUENO, ROL
         _id: req.params.id,
         restaurantId: actual.restaurantId,
         empresaId: actual.empresaId == null ? null : req.auth.empresaId,
-        sedeId: actual.sedeId == null ? null : actual.sedeId
+        sedeId: actual.sedeId == null ? null : actual.sedeId,
+        ...(captura.filtro||{}),
+        ...(captura.modo==="REPETIDO"?{estado:actual.estado,"trazaOperativa.completa":true}:{})
       },
-      update,
+      {$set:{...update,...(captura.update?.$set||{})},...(captura.update?.$push?{$push:captura.update.$push}:{})},
       { new: true }
     );
     if (!pedido) return res.status(409).json({
@@ -1567,6 +1591,9 @@ router.put("/pedido/:id/estado", authMiddleware, roleCheck(ROLES_GRUK.DUENO, ROL
       error: "Pedido cambió de empresa o sede durante la operación"
     });
 
+    if(captura.modo==="CAPTURAR"&&require("../core/operaciones/auditoriaOperativaActivacion.service").permiteOperativa("AUTO",String(req.auth.empresaId))){
+      try{require("../core/eventos/eventBus").emit("OPERATIVA_PEDIDO_CONFIRMADO",{empresaId:String(req.auth.empresaId),sedeId:String(estadoSedeId)});}catch{/* committed order remains successful */}
+    }
     const io = req.app.get("io");
     io.to(`empresa-${req.auth.empresaId}`)
       .to(`empresa-${req.auth.empresaId}-sede-${req.auth.sedeId || estadoSedeId}`).emit("pedido:actualizado", pedido);
