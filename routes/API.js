@@ -2167,11 +2167,16 @@ router.post("/admin/login", async (req, res) => {
         });
       }
 
+      // Resolve only the unique branch linked to this authenticated restaurant and company.
+      const sedesVinculadas = await require("../models/sede").find({
+        empresaId: restaurante.empresaId, restauranteId: String(restaurantId)
+      }).select("_id").limit(2).maxTimeMS(5000).lean();
+      const sedeAutorizada = sedesVinculadas.length === 1 ? String(sedesVinculadas[0]._id) : null;
       token = jwt.sign(
         {
           empresaId: String(restaurante.empresaId),
           restaurantId: String(restaurantId),
-          sedeId: null,
+          sedeId: sedeAutorizada,
           rol: "DUEÑO",
           identityType,
           tokenVersion
