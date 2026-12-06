@@ -24,6 +24,14 @@ router.post("/caja/pagos/:id/anular",...permisos,async(req,res)=>{
  res.set("Cache-Control","no-store");
  try{if(!req.body||Object.keys(req.body).length!==1||typeof req.body.motivo!=="string")return res.status(400).json({ok:false,error:"Indica el motivo de devolución"});return res.json({ok:true,pago:await cajaCentral.anular(req.auth,req.params.id,req.body.motivo)});}catch(e){return errorCaja(res,e);}
 });
+router.post("/caja/pagos/:id/devolver",...permisos,async(req,res)=>{
+ res.set("Cache-Control","no-store");
+ try{
+  const b=req.body;
+  if(!b||typeof b!=="object"||Array.isArray(b)||Object.keys(b).length!==3||!["motivo","monto","operacionId"].every(k=>typeof b[k]==="string"))return res.status(400).json({ok:false,error:"Indica el monto, motivo e identificador de devolución"});
+  return res.json({ok:true,pago:await cajaCentral.devolver(req.auth,req.params.id,b)});
+ }catch(e){return errorCaja(res,e);}
+});
 router.get("/caja/contexto",...permisos,async(req,res)=>{
  res.set("Cache-Control","no-store");
  try{const s=await cajaCentral.scope(req.auth);return res.json({ok:true,...s,restaurantId:req.auth.restaurantId||null});}catch(e){return errorCaja(res,e);}
