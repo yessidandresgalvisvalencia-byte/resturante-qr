@@ -1,5 +1,6 @@
 "use strict";
 const {createHash}=require("node:crypto");
+const {evidenciaCuantificada}=require("./auditoriaOperativaMensaje.service");
 const {RULES}=require("./auditoriaOperativaDiagnostico.service");
 const oid=v=>typeof v==="string"&&/^[a-f0-9]{24}$/.test(v);
 const DAY=86400000;
@@ -37,7 +38,7 @@ async function registrarSeguimiento(informe,{Seguimiento,Outbox,session}={}){
   await Seguimiento.updateOne(filtro,{$set:estado,$setOnInsert:filtro},{upsert:true,session});
   if(!tipo)continue;
   const clave=createHash("sha256").update(JSON.stringify([s.empresaId,s.sedeId,rule.id,next.episodio,tipo,corte.toISOString()])).digest("hex");
-  const a={...scope,control:rule.id,clave,prioridad:next.prioridad,tipo,hasta:corte,estado:"PENDIENTE"};
+  const a={...scope,control:rule.id,clave,prioridad:next.prioridad,tipo,medicion:evidenciaCuantificada(principal),hasta:corte,estado:"PENDIENTE"};
   await Outbox.updateOne({...scope,clave},{$setOnInsert:a},{upsert:true,session,setDefaultsOnInsert:true});
   alertas++;
  }
