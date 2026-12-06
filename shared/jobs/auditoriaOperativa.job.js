@@ -6,7 +6,8 @@ function iniciarAuditoriaOperativaJob(){
  if(process.env.NODE_ENV==="production"||process.env.GRUK_AUDITORIA_OPERATIVA_AUTO!=="true")return null;
  if(task)return task;
  const Sede=require("../../models/sede"),Empresa=require("../../models/Empresa"),Historico=require("../../models/AuditoriaOperativaHistorico");
- const ciclo=crearCicloOperativo({Sede,Empresa,Historico});
+ const {crearCoordinacionOperativa}=require("../../core/operaciones/auditoriaOperativaCoordinacion.service");
+ const ciclo=crearCicloOperativo({Sede,Empresa,Historico,coordinar:crearCoordinacionOperativa({Empresa})});
  task=cron.schedule("25 * * * *",async()=>{
   try{
    // Never run without the database uniqueness guarantee.
