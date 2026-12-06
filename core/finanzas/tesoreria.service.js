@@ -504,9 +504,7 @@ async function resumenNoAsignados({
     tipoAsiento:
       "CONFIRMACION",
     deletedAt: null,
-    confirmadoAt: {
-      $gte: desde
-    }
+    ...(desde ? { confirmadoAt: { $gte: desde } } : {})
   };
 
   if (sedeId) {
@@ -654,18 +652,13 @@ async function obtenerResumenTesoreria({
         "SIN_CONFIGURAR",
       saldoDisponible: null,
       cuentas: [],
-      movimientosSinAsignar: {
-        entradas: {
-          cantidad: 0,
-          monto: 0
-        },
-        salidas: {
-          cantidad: 0,
-          monto: 0
-        }
-      },
+      movimientosSinAsignar: await resumenNoAsignados({
+        empresaId,
+        sedeId,
+        desde: null
+      }),
       advertencia:
-        "No existen cuentas de tesoreria configuradas."
+        "No existen cuentas de tesoreria configuradas. Los movimientos confirmados sin cuenta requieren conciliacion."
     };
   }
 
