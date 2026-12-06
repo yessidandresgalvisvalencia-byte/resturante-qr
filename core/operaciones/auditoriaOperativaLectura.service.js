@@ -7,6 +7,7 @@ const {diagnosticarOperaciones}=require("./auditoriaOperativaDiagnostico.service
 const {evaluarOptimizacion}=require("./auditoriaOperativaOptimizacion.service");
 const {evaluarConfianza}=require("./auditoriaOperativaConfianza.service");
 const {evaluarIntervencion}=require("./auditoriaOperativaAprendizaje.service");
+const {evaluarIntervencionesRegistradas}=require("./auditoriaOperativaIntervencion.service");
 const {evaluarEjecutivo}=require("./auditoriaOperativaEjecutivo.service");
 const {leerHistoricos}=require("./auditoriaOperativaHistorico.service");
 const SOURCES=Object.freeze({
@@ -91,8 +92,19 @@ async function ejecutarAuditoriaOperativa(args,deps,clock){
  controles.push(...diagnosticarOperaciones({scope:evidencia.scope,controles}));
  controles.push(...evaluarOptimizacion({scope:evidencia.scope,controles}));
  const fuentes=Object.fromEntries(Object.entries(evidencia.snapshots).map(([k,v])=>[k,{completo:v.completo,codigo:v.codigo||"REGISTROS_LEIDOS"}]));
- // No intervention registry yet: explicitly report unavailable learning evidence.
- controles.push(...evaluarIntervencion());
+ // Trusted database sources only, no HTTP-supplied historical or intervention records.
+ let aprendizaje=evaluarIntervencion(),intervencionesCodigo="FUENTE_NO_DISPONIBLE";
+ if(!deps||(deps.AuditoriaOperativaIntervencion&&deps.AuditoriaOperativaHistorico)){
+  try{
+   const Intervencion=deps?.AuditoriaOperativaIntervencion||require("../../models/AuditoriaOperativaIntervencion");
+   const Historico=deps?.AuditoriaOperativaHistorico||require("../../models/AuditoriaOperativaHistorico");
+   if(deps&&(Intervencion.db!==deps.connection||Historico.db!==deps.connection))throw Error("CONEXION_INCONSISTENTE");
+   aprendizaje=await evaluarIntervencionesRegistradas({scope:evidencia.scope,completo:evidencia.completo,controles},{Intervencion,Historico});
+   intervencionesCodigo="CONSULTA_INTERVENCIONES_REALIZADA";
+  }catch{intervencionesCodigo="INTERVENCIONES_NO_ACREDITADAS";}
+ }
+ controles.push(...aprendizaje);
+ fuentes.Intervenciones={completo:intervencionesCodigo==="CONSULTA_INTERVENCIONES_REALIZADA",codigo:intervencionesCodigo};
  controles.push(...evaluarConfianza({scope:evidencia.scope,controles,fuentes}));
  controles.push(...evaluarEjecutivo({scope:evidencia.scope,controles}));
  fuentes.Historico={completo:historicoCodigo==="HISTORICO_LEIDO",codigo:historicoCodigo};
