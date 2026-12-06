@@ -1,0 +1,41 @@
+name: GRUK Operational Isolated Staging
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  isolated-staging:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm ci
+      - run: npm install --no-save --package-lock=false socket.io-client@4.8.3
+      - name: Start disposable loopback MongoDB replica set
+        run: |
+          docker run -d --name gruk-operativa-staging -p 127.0.0.1:27017:27017 mongo:7.0 --replSet rs0 --bind_ip_all
+          for i in {1..30}; do
+            if docker exec gruk-operativa-staging mongosh --quiet --eval 'db.adminCommand("ping").ok' | grep -q 1; then break; fi
+            sleep 1
+          done
+          docker exec gruk-operativa-staging mongosh --quiet --eval 'rs.initiate({_id:"rs0",members:[{_id:0,host:"127.0.0.1:27017"}]})'
+          for i in {1..30}; do
+            if docker exec gruk-operativa-staging mongosh --quiet --eval 'db.hello().isWritablePrimary' | grep -q true; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - name: Validate actual application and automatic alerts
+        env:
+          CI: "true"
+          GRUK_OPERATIVA_STAGING_DISPOSABLE: "1"
+          TEST_MONGO_URI: mongodb://127.0.0.1:27017/?replicaSet=rs0
+        run: node test/e2e/operativa-staging-real.cjs
+      - name: Remove disposable database
+        if: always()
+        run: docker rm -f gruk-operativa-staging || true
