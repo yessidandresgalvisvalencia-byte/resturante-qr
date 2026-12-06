@@ -34,7 +34,14 @@ function historicos(){
  if(n)par(root,"Estos pagos no se suman automáticamente: primero hay que comprobar si ya existen en GRUK.");
 }
 async function cargarHistorialCaja(){
- try{const d=await api("/api/facturacion/caja/pagos");if(!vigente())return;const root=$c("historialCaja");root.replaceChildren();for(const p of d.pagos){const card=document.createElement("article");card.className="card";par(card,p.cliente||"Cliente no indicado");par(card,p.descripcion);par(card,moneda(p.total)+" · "+p.metodo+" · "+new Date(p.fecha).toLocaleString("es-CO"));par(card,p.estado==="anulada"?"Anulado":p.asignacion==="ASIGNADA"?"Pago registrado en su cuenta":"Pago registrado; falta asignar cuenta");root.appendChild(card);}if(!d.pagos.length)par(root,"Todavía no hay pagos manuales registrados.");ultimoPagoCaja=d.pagos.find(p=>p.estado==="pagada")||null;}catch{if(vigente())$c("historialCaja").textContent="No pudimos cargar el historial. No significa que no haya pagos.";}
+ try{const d=await api("/api/facturacion/caja/pagos");if(!vigente())return;const root=$c("historialCaja");root.replaceChildren();for(const p of d.pagos){const card=document.createElement("article");card.className="card";par(card,p.cliente||"Cliente no indicado");par(card,p.descripcion);par(card,moneda(p.total)+" · "+p.metodo+" · "+new Date(p.fecha).toLocaleString("es-CO"));par(card,p.estado==="anulada"?"Anulado":p.asignacion==="ASIGNADA"?"Pago registrado en su cuenta":"Pago registrado; falta asignar cuenta");if(p.estado==="pagada"&&p.asignacion==="SIN_ASIGNAR"){
+ const select=document.createElement("select");select.setAttribute("aria-label","¿Dónde recibiste el pago?");select.add(new Option("Elige dónde recibiste el pago",""));
+ for(const c of cuentasCaja.filter(c=>c.metodosPagoAsociados?.includes(p.metodo)))select.add(new Option(c.nombre,c._id));
+ const btn=document.createElement("button");btn.type="button";btn.textContent="Asignar dinero a una cuenta";btn.disabled=true;
+ select.addEventListener("change",()=>btn.disabled=!select.value);
+ btn.addEventListener("click",async()=>{if(!vigente()||!select.value)return;btn.disabled=true;try{await api("/api/facturacion/caja/pagos/"+encodeURIComponent(p.id)+"/asignar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({cuentaId:select.value})});if(vigente()){estado("El dinero ya aparece en tu cuenta.");await cargarHistorialCaja();}}catch(e){if(vigente())estado(e.message);btn.disabled=false;}});
+ if(select.options.length>1){card.append(select,btn);}else{par(card,"Primero registra una cuenta para este método de pago en Finanzas.");const link=document.createElement("a");link.href="/admin.html";link.textContent="Ir al panel de GRUK";card.appendChild(link);}
+ }root.appendChild(card);}if(!d.pagos.length)par(root,"Todavía no hay pagos manuales registrados.");ultimoPagoCaja=d.pagos.find(p=>p.estado==="pagada")||null;}catch{if(vigente())$c("historialCaja").textContent="No pudimos cargar el historial. No significa que no haya pagos.";}
 }
 async function iniciarCajaGRUK(){
  try{
