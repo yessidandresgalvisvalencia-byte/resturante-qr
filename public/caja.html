@@ -14,16 +14,10 @@
 
 <div class="card">
 <h3>Registrar pago</h3>
-<p>Los pagos se guardan en este dispositivo. No constituyen un registro contable centralizado.</p>
+<p>Guarda tus pagos en GRUK. Solo se consideran confirmados cuando el servidor responde.</p>
 
 <label>Nombre del cliente / mesa (si aplica)</label>
 <input id="clienteCaja" type="text" placeholder="Ej: Cliente o mesa 4">
-
-<label>Documento cliente</label>
-<input type="text" id="documentoClienteCaja">
-
-<label>Correo cliente</label>
-<input type="email" id="correoClienteCaja">
 
 <label>Descripción de la venta o servicio</label>
 <textarea id="descripcionCaja" placeholder="Ej: Productos o servicios vendidos"></textarea>
@@ -35,9 +29,7 @@
 Venta manual (fuera del QR)
 </option>
 
-<option value="qr">
-Pedido QR / Tiempo real
-</option>
+<option value="qr" disabled>Pedido QR: confirma desde el pedido original</option>
 
 </select>
 
@@ -50,28 +42,35 @@ Seleccione "Venta manual" cuando el pedido no fue registrado mediante GRUK en ti
 
 <label>Método de pago</label>
 <select id="metodoPagoCaja">
-<option value="Efectivo">Efectivo</option>
-<option value="Transferencia">Transferencia</option>
-<option value="Tarjeta">Tarjeta</option>
-<option value="PSE">PSE</option>
+<option value="efectivo">Efectivo</option>
+<option value="transferencia">Transferencia</option>
+<option value="tarjeta">Tarjeta</option>
+<option value="nequi">Nequi</option>
+<option value="daviplata">Daviplata</option>
+<option value="otro">Otro</option>
 </select>
 
-<label>Dinero recibido</label>
+<label for="cuentaCaja">¿Dónde recibiste el pago?</label>
+<select id="cuentaCaja" disabled><option value="">Cargando cuentas…</option></select>
+<p id="estadoCuentaCaja" role="status"></p>
+<label>Dinero recibido (solo efectivo)</label>
 <input id="dineroRecibidoCaja" type="number" placeholder="Ej: 60000">
 
 <button onclick="calcularCaja()">Calcular cambio</button>
-<button onclick="guardarPagoCaja()">Guardar pago</button>
+<button id="guardarCaja" disabled onclick="guardarPagoCaja()">Guardar pago</button>
 <button onclick="imprimirFacturaCaja()">Imprimir factura</button>
 
 <div id="resultadoCaja"></div>
 </div>
 
-<h2>Pagos registrados</h2>
+<section id="pendienteCaja" aria-live="polite"></section>
+<h2>Pagos anteriores de este dispositivo</h2><div id="historicoLocalCaja"></div>
+<h2>Pagos registrados en GRUK</h2>
 <div id="historialCaja" class="grid"></div>
 
 </div>
 
 <script src="/js/gruk-api.js"></script>
-<script src="caja.js?v=enterprise-1"></script>
+<script src="caja.js?v=central-1"></script>
 </body>
 </html>
