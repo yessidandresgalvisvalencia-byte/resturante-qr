@@ -35,7 +35,7 @@ test("real MongoDB operational snapshot isolates tenants and branches, bounds ev
  const a={...auth,empresaId:String(empresa),sedeId:String(sede)};
  const before=await Promise.all([d.Inventario,d.Venta,d.Compra,d.MovimientoInventario].map(m=>m.countDocuments()));
  const r=await ejecutarAuditoriaOperativa({auth:a,desde,hasta},d,clock);
- assert.equal(r.completo,true);assert.equal(r.controles.find(c=>c.control==="AO-C014").evidencia.milisegundosPresenciaParcial,"28800000");assert.equal(r.controles.length,46);assert.equal(r.controles.find(c=>c.control==="AO-C017").estado,"NO_EVALUABLE");assert.equal(r.controles.find(c=>c.control==="AO-C001").evidencia.observados,1);assert.equal(r.controles.find(c=>c.control==="AO-C006").evidencia.registros,1);
+ assert.equal(r.completo,true);assert.equal(r.controles.find(c=>c.control==="AO-C014").evidencia.milisegundosPresenciaParcial,"28800000");assert.equal(r.controles.length,52);assert.equal(r.controles.find(c=>c.control==="AO-C052").estado,"NO_EVALUABLE");assert.equal(r.controles.find(c=>c.control==="AO-C017").estado,"NO_EVALUABLE");assert.equal(r.controles.find(c=>c.control==="AO-C001").evidencia.observados,1);assert.equal(r.controles.find(c=>c.control==="AO-C006").evidencia.registros,1);
  assert.equal(r.controles.find(c=>c.control==="AO-C004").evidencia.observados,1);
  assert.equal((await leerEvidenciaOperativa({auth:{...a,sedeId:String(sedeAjena)},desde,hasta},d,clock)).codigo,"SEDE_NO_DISPONIBLE");
  const after=await Promise.all([d.Inventario,d.Venta,d.Compra,d.MovimientoInventario].map(m=>m.countDocuments()));assert.deepEqual(after,before);
