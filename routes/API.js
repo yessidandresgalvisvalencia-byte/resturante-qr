@@ -1443,6 +1443,9 @@ router.post("/pedido", async (req, res) => {
     });
 
     await pedido.save();
+    if(trazaOperativa&&process.env.NODE_ENV!=="production"&&process.env.GRUK_AUDITORIA_OPERATIVA_AUTO==="true"){
+      try{require("../core/eventos/eventBus").emit("OPERATIVA_PEDIDO_CONFIRMADO",{empresaId:String(restaurante.empresaId),sedeId:sedeCanonica});}catch{/* audit hints never interrupt a committed order */}
+    }
     // select:false does not redact newly constructed documents.
     const pedidoPublico=pedido.toObject();delete pedidoPublico.trazaOperativa;
 
@@ -1586,6 +1589,9 @@ router.put("/pedido/:id/estado", authMiddleware, roleCheck(ROLES_GRUK.DUENO, ROL
       error: "Pedido cambió de empresa o sede durante la operación"
     });
 
+    if(captura.modo==="CAPTURAR"&&process.env.NODE_ENV!=="production"&&process.env.GRUK_AUDITORIA_OPERATIVA_AUTO==="true"){
+      try{require("../core/eventos/eventBus").emit("OPERATIVA_PEDIDO_CONFIRMADO",{empresaId:String(req.auth.empresaId),sedeId:String(estadoSedeId)});}catch{/* committed order remains successful */}
+    }
     const io = req.app.get("io");
     io.to(`empresa-${req.auth.empresaId}`)
       .to(`empresa-${req.auth.empresaId}-sede-${req.auth.sedeId || estadoSedeId}`).emit("pedido:actualizado", pedido);
