@@ -54,18 +54,7 @@ jobs:
           set -euo pipefail
           node --test --test-reporter=tap test/gruk/auditoria-sesion-mongodb-real.integration.test.js | tee audit-session.tap
           grep -Fq 'AUDIT_BROWSER_REAL_PASS' audit-session.tap
-          grep -Eq '^# pass 3
-          grep -Eq '^# skipped 0$' audit-session.tap
-          grep -Eq '^# fail 0$' audit-session.tap
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: audit-session-evidence
-          path: audit-session.tap
-      - name: Cleanup
-        if: always()
-        run: docker rm -f audit-session-mongo || true
- audit-session.tap
+          grep -Eq '^# pass 3$' audit-session.tap
           grep -Eq '^# skipped 0$' audit-session.tap
           grep -Eq '^# fail 0$' audit-session.tap
       - uses: actions/upload-artifact@v4
