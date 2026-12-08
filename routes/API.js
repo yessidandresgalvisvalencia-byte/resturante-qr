@@ -4,6 +4,11 @@ const QRCode = require("qrcode");
 const axios = require("axios");
 const crypto = require("crypto");
 const bcrypt = require("bcrypt");
+const {
+  passwordCompatible,
+  validateNewPassword,
+  joiBcryptPassword
+} = require("../core/auth/passwordPolicy");
 const jwt = require("jsonwebtoken");
 const Joi = require("joi");
 const authMiddleware = require("../core/auth/auth.middleware");
@@ -48,7 +53,7 @@ const crearUsuarioSchema = Joi.object({
   sedeId: Joi.string().hex().length(24).allow(null, ""),
   nombre: Joi.string().trim().min(1).max(120).required(),
   usuario: Joi.string().trim().min(3).max(120).required(),
-  password: Joi.string().min(8).max(200).required(),
+  password: Joi.string().min(8).max(200).custom(joiBcryptPassword).required(),
   rol: Joi.string().valid("admin_sede", "mesero").required()
 }).required();
 
@@ -1986,9 +1991,9 @@ router.post("/admin/registro", authMiddleware, roleCheck(ROLES_GRUK.DUENO), asyn
   try {
     const restaurantId = String(req.body?.restaurantId || "").trim();
     const usuario = String(req.body?.usuario || "").trim();
-    const password = String(req.body?.password || "");
+    const password = req.body?.password;
 
-    if (!restaurantId || !usuario || password.length < 8) {
+    if (!restaurantId || !usuario || !validateNewPassword(req.body?.password, 8)) {
       return res.status(400).json({
         ok: false,
         error: "Datos de administrador inválidos"
@@ -2049,9 +2054,9 @@ router.post("/admin/registro", authMiddleware, roleCheck(ROLES_GRUK.DUENO), asyn
 router.post("/admin/login", async (req, res) => {
   try {
     const usuario = String(req.body?.usuario || "").trim();
-    const password = String(req.body?.password || "");
+    const password = req.body?.password;
 
-    if (!usuario || !password) {
+    if (!usuario || !passwordCompatible(password)) {
       return res.status(400).json({
         ok: false,
         error: "Faltan usuario o contraseÃƒÂ±a"
@@ -2326,7 +2331,7 @@ router.post(
       password
     } = req.body;
 
-    if (!restaurantId || !nombre || !cargo || !usuario || !password) {
+    if (!restaurantId || !nombre || !cargo || !usuario || !passwordCompatible(password)) {
       return res.status(400).json({
         ok: false,
         error: "Faltan datos obligatorios"
@@ -2653,7 +2658,7 @@ router.post("/mesero/login", async (req, res) => {
       password
     } = req.body;
 
-    if (!usuario || !password) {
+    if (!usuario || !passwordCompatible(password)) {
       return res.status(400).json({
         ok: false,
         error: "Faltan usuario o contraseÃƒÂ±a"
@@ -2752,7 +2757,7 @@ router.post("/restaurante/registro", async (req, res) => {
       aceptaPlan
     } = req.body;
 
-    if (!restaurantId || !nombreRestaurante || !correo || !usuarioAdmin || !passwordAdmin) {
+    if (!restaurantId || !nombreRestaurante || !correo || !usuarioAdmin || !passwordCompatible(passwordAdmin)) {
       return res.status(400).json({
         ok: false,
         error: "Faltan datos obligatorios"
@@ -3011,7 +3016,7 @@ router.post("/registro-y-fuente-pago", suspenderCobroSuscripcion, async (req, re
     const wompiPublicKey = process.env.WOMPI_PUBLIC_KEY;
     const wompiPrivateKey = process.env.WOMPI_PRIVATE_KEY;
 
-    if (!nombre || !correo || !usuario || !password) {
+    if (!nombre || !correo || !usuario || !passwordCompatible(password)) {
       return res.status(400).json({ ok: false, error: "Faltan datos" });
     }
 
@@ -3281,7 +3286,16 @@ router.post("/usuarios/crear", authMiddleware, roleCheck(ROLES_GRUK.DUENO, ROLES
 
     res.json({
       ok: true,
-      usuario: nuevoUsuario
+      usuario: {
+        _id: nuevoUsuario._id,
+        empresaId: nuevoUsuario.empresaId,
+        restauranteId: nuevoUsuario.restauranteId,
+        sedeId: nuevoUsuario.sedeId,
+        nombre: nuevoUsuario.nombre,
+        usuario: nuevoUsuario.usuario,
+        rol: nuevoUsuario.rol,
+        estado: nuevoUsuario.estado
+      }
     });
 
   } catch (error) {
@@ -3296,9 +3310,9 @@ router.post("/usuarios/crear", authMiddleware, roleCheck(ROLES_GRUK.DUENO, ROLES
 router.post("/usuarios/login", async (req, res) => {
   try {
     const usuario = String(req.body?.usuario || "").trim();
-    const password = String(req.body?.password || "");
+    const password = req.body?.password;
 
-    if (!usuario || !password) {
+    if (!usuario || !passwordCompatible(password)) {
       return res.status(400).json({
         ok: false,
         error: "Faltan usuario o contraseña"
@@ -3353,12 +3367,30 @@ router.post("/usuarios/login", async (req, res) => {
           ? ROLES_GRUK.ADMIN_SEDE
           : ROLES_GRUK.EMPLEADO;
 
+    // GRUK V2000-P0-01AG-R1
+    const tokenVersion = user.tokenVersion ?? 0;
+
+    if (
+      !Number.isSafeInteger(tokenVersion) ||
+      tokenVersion < 0 ||
+      !user.sedeId?._id ||
+      String(user.sedeId.empresaId || "") !==
+        String(user.empresaId)
+    ) {
+      return res.status(403).json({
+        ok: false,
+        error: "Contexto empresarial no verificable"
+      });
+    }
+
     const token = jwt.sign(
       {
         empresaId: String(user.empresaId),
-        restaurantId: String(user.restauranteId || ""),
-        sedeId: user.sedeId ? String(user.sedeId._id) : null,
-        rol: rolJwt
+        restaurantId: user.restauranteId || null,
+        sedeId: String(user.sedeId._id),
+        rol: rolJwt,
+        identityType: "USUARIO",
+        tokenVersion
       },
       jwtSecret,
       {

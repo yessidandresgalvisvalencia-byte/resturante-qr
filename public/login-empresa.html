@@ -16,14 +16,8 @@ document.getElementById("login").addEventListener("submit",async event=>{
   let response=await fetch("/api/onboarding/login",{method:"POST",headers:{"Content-Type":"application/json"},
    body:JSON.stringify({usuario:document.getElementById("usuario").value.trim(),password:document.getElementById("password").value})});
   let data=await response.json();
-  // Only attempt the existing legacy login when enterprise authentication rejects credentials.
-  // A successful legacy login still requires a server-verified enterprise and branch.
-  if(response.status===401){
-   response=await fetch("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({usuario:document.getElementById("usuario").value.trim(),password:document.getElementById("password").value})});
-   data=await response.json();
-   if(response.ok&&data.ok&&!data.token)throw Error("Cuenta antigua requiere vinculación empresarial verificada.");
-  }
+  // GRUK V2000-P0-01AK-R2.
+  // La identidad se valida en el servidor.
   if(!response.ok||!data.ok||!data.token)throw new Error(data.error||"No se pudo iniciar sesión");
   const verificacion=await fetch("/api/onboarding/me",{headers:{Authorization:"Bearer "+data.token},cache:"no-store",redirect:"error"});
   const contexto=await verificacion.json();

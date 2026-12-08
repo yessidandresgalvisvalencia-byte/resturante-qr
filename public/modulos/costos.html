@@ -1,3 +1,156 @@
+
+<!-- GRUK V2000-P0-01U -->
+
+<section id="grukCostosAdminActions"
+         style="margin:20px 0;padding:20px;border:1px solid #dbe3ec;border-radius:16px;background:var(--card-bg,#fff);color:var(--text-color,#172033);">
+
+  <small>GESTIÓN EMPRESARIAL</small>
+
+  <h2>Administración centralizada de costos</h2>
+
+  <p>
+    Gestiona centros y asignaciones sin duplicar
+    los movimientos financieros originales.
+  </p>
+
+  <button type="button"
+          data-gruk-cost-admin="load">
+    Cargar información empresarial
+  </button>
+
+  <p data-gruk-cost-admin-status
+     role="status"
+     aria-live="polite">
+    Consulta los registros para iniciar.
+  </p>
+
+  <div data-gruk-cost-admin-body></div>
+
+  <div data-gruk-cost-admin-history
+       style="overflow:auto;"></div>
+
+</section>
+
+
+
+<!-- GRUK V2000: Costos empresariales centralizados -->
+
+<section
+  id="grukCostosEnterprisePanel"
+  aria-labelledby="grukCostosEnterpriseTitle"
+  style="margin:20px 0;padding:20px;border:1px solid #dbe3ec;border-radius:16px;background:var(--card-bg,#fff);color:var(--text-color,#172033);"
+>
+
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+
+    <div>
+
+      <small style="color:#64748b;letter-spacing:1px;">
+        GRUK EMPRESARIAL
+      </small>
+
+      <h2 id="grukCostosEnterpriseTitle"
+          style="margin:8px 0;">
+        Control centralizado de costos
+      </h2>
+
+      <p style="color:#64748b;">
+        Consulta los registros confirmados por el servidor.
+      </p>
+
+    </div>
+
+    <button type="button"
+            data-gruk-costos-action="refresh"
+            style="padding:11px 18px;border:0;border-radius:9px;background:#173b75;color:white;cursor:pointer;">
+      Consultar registros
+    </button>
+
+  </div>
+
+  <p id="grukCostosEnterpriseStatus"
+     role="status"
+     aria-live="polite"
+     style="padding:12px;border-radius:8px;background:#eef2f7;color:#334155;">
+
+    Pendiente de consulta al servidor.
+
+  </p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0;">
+
+    <div style="padding:16px;border:1px solid #dbe3ec;border-radius:12px;">
+
+      <small>Centros activos</small>
+
+      <h2 id="grukCostosEnterpriseCentersCount">
+        —
+      </h2>
+
+    </div>
+
+    <div style="padding:16px;border:1px solid #dbe3ec;border-radius:12px;">
+
+      <small>Gastos elegibles</small>
+
+      <h2 id="grukCostosEnterpriseEligibleCount">
+        —
+      </h2>
+
+    </div>
+
+    <div style="padding:16px;border:1px solid #dbe3ec;border-radius:12px;">
+
+      <small>Distribuciones conciliadas</small>
+
+      <h2 id="grukCostosEnterpriseReconciledCount">
+        —
+      </h2>
+
+    </div>
+
+  </div>
+
+  <h3>Centros de costo registrados</h3>
+
+  <div id="grukCostosEnterpriseCenters"
+       style="overflow:auto;">
+  </div>
+
+  <h3>Gastos disponibles para distribución</h3>
+
+  <div id="grukCostosEnterpriseEligible"
+       style="overflow:auto;">
+  </div>
+
+  <h3>Distribuciones empresariales</h3>
+
+  <div id="grukCostosEnterpriseDistributions"
+       style="overflow:auto;">
+  </div>
+
+  <p style="font-size:13px;color:#64748b;">
+
+    Los indicadores corresponden a los registros
+    consultados. Las distribuciones no representan
+    nuevas salidas de dinero.
+
+  </p>
+
+</section>
+
+<p style="padding:14px;border:1px solid #e9c56a;border-radius:10px;background:#fffbeb;color:#854d0e;">
+
+  <strong>Registros y herramientas locales:</strong>
+
+  Las herramientas históricas que aparecen a
+  continuación conservan su funcionamiento.
+  Sus registros locales no equivalen a una
+  contabilización centralizada.
+
+</p>
+
+
 <div class="card">
   <h1>Costos GRUK</h1>
   <p>
@@ -152,3 +305,7 @@
 
 <div class="card">
   <h2>Asesor Empresarial de Costos GRUK</h2
+
+<div id="listaCostosGRUK" aria-live="polite"></div>
+<div id="resumenCostosGRUK" aria-live="polite"></div>
+<div id="resultadoDiagnosticoCostosGRUK" aria-live="polite"></div>

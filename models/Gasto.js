@@ -80,6 +80,32 @@ const gastoSchema = new mongoose.Schema(
       default: "manual"
     },
 
+    _grukCostosVersionPago: {
+      type: new mongoose.Schema({
+        origenAt: {
+          type: Date,
+          required: true
+        },
+        pagoAt: {
+          type: Date,
+          required: true
+        }
+      }, {
+        _id: false,
+        strict: "throw"
+      }),
+      select: false
+    },
+
+    _grukCostosFence: {
+      type: Number,
+      select: false,
+      validate: function (value) {
+        return Number.isSafeInteger(value) &&
+          value >= 0;
+      }
+    },
+
     metadata: {
       type: mongoose.Schema.Types.Mixed,
       default: {}
@@ -89,6 +115,14 @@ const gastoSchema = new mongoose.Schema(
     timestamps: true
   }
 );
+
+gastoSchema.set("toJSON", {
+  transform: function (doc, ret) {
+    delete ret._grukCostosFence;
+    delete ret._grukCostosVersionPago;
+    return ret;
+  }
+});
 
 gastoSchema.index({ empresaId: 1, fecha: -1 });
 gastoSchema.index({ empresaId: 1, sedeId: 1, fecha: -1 });

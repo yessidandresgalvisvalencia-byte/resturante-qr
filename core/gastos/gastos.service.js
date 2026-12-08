@@ -3,6 +3,10 @@
 const Gasto = require("../../models/Gasto");
 const eventBus = require("../eventos/eventBus");
 
+const {
+  nextPaymentVersion
+} = require("../costos/costos.expense.version");
+
 async function registrarGasto({
   empresaId,
   sedeId = null,
@@ -83,9 +87,9 @@ async function actualizarEstadoPagoGasto({
     filtro.sedeId = sedeId;
   }
 
-  const gasto = await Gasto.findOne(
+  let gasto = await Gasto.findOne(
     filtro
-  );
+  ).select("+_grukCostosVersionPago");
 
   if (!gasto) {
     const error = new Error(
@@ -103,8 +107,68 @@ async function actualizarEstadoPagoGasto({
     return gasto;
   }
 
-  gasto.estadoPago = estadoPago;
-  await gasto.save();
+  const version = nextPaymentVersion(
+    gasto
+  );
+
+  const estadoAnterior =
+    gasto.estadoPago;
+
+  const filtroConcurrente = {
+    ...filtro,
+    updatedAt: gasto.updatedAt,
+    monto: gasto.monto,
+    sedeId: gasto.sedeId ?? null
+  };
+
+  if (estadoAnterior === "desconocido") {
+
+    filtroConcurrente.$or = [
+      { estadoPago: "desconocido" },
+      { estadoPago: { $exists: false } }
+    ];
+
+  } else {
+
+    filtroConcurrente.estadoPago =
+      estadoAnterior;
+  }
+
+  gasto = await Gasto.findOneAndUpdate(
+
+    filtroConcurrente,
+
+    {
+      $set: {
+
+        estadoPago,
+
+        updatedAt: version.updatedAt,
+
+        _grukCostosVersionPago:
+          version.marker
+
+      }
+    },
+
+    {
+      returnDocument: "after",
+      runValidators: true,
+      timestamps: false
+    }
+
+  );
+
+  if (!gasto) {
+
+    const error = new Error(
+      "GASTO_MODIFICADO_CONCURRENTEMENTE"
+    );
+
+    error.statusCode = 409;
+
+    throw error;
+  }
 
   try {
     eventBus.emit(
