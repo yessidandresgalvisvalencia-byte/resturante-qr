@@ -215,3 +215,60 @@ test("instalador no abre conexion automaticamente", async () => {
     0
   );
 });
+test("AZ infraestructura disponible permite continuar", async () => {
+  const { infrastructureGuard } =
+    require("../../core/costos/costos.mount");
+
+  let continued = 0;
+
+  await infrastructureGuard(async () => true)(
+    {},
+    {
+      set(key, value) {
+        assert.equal(key, "Cache-Control");
+        assert.equal(value, "private, no-store");
+      }
+    },
+    () => { continued++; }
+  );
+
+  assert.equal(continued, 1);
+});
+
+test("AZ infraestructura fallida bloquea operaciones", async () => {
+  const { infrastructureGuard } =
+    require("../../core/costos/costos.mount");
+
+  for (const verify of [
+    async () => false,
+    async () => undefined,
+    async () => { throw Error("PRIVATE_INTERNAL_ERROR"); }
+  ]) {
+    let continued = 0;
+    let status = 0;
+    let body;
+
+    await infrastructureGuard(verify)(
+      {},
+      {
+        set() {},
+        status(value) {
+          status = value;
+          return this;
+        },
+        json(value) {
+          body = value;
+          return this;
+        }
+      },
+      () => { continued++; }
+    );
+
+    assert.equal(continued, 0);
+    assert.equal(status, 503);
+    assert.deepEqual(body, {
+      ok: false,
+      codigo: "COSTOS_INFRAESTRUCTURA_NO_DISPONIBLE"
+    });
+  }
+});

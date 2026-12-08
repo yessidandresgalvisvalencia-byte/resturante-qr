@@ -13,6 +13,28 @@ function costsEnabled(env = process.env) {
     "true";
 }
 
+function infrastructureGuard(
+  verify = () => require("./costos.provision")
+    .assertCostInfrastructure()
+) {
+  return async function costInfrastructureGuard(req, res, next) {
+    res.set("Cache-Control", "private, no-store");
+
+    try {
+      if (await verify() !== true) {
+        throw Error("COSTOS_INFRAESTRUCTURA_NO_ACREDITADA");
+      }
+    } catch {
+      return res.status(503).json({
+        ok: false,
+        codigo: "COSTOS_INFRAESTRUCTURA_NO_DISPONIBLE"
+      });
+    }
+
+    return next();
+  };
+}
+
 function mountEnterpriseCosts(app, env = process.env) {
 
   if (!costsEnabled(env)) {
@@ -29,6 +51,9 @@ function mountEnterpriseCosts(app, env = process.env) {
   const express = require("express");
 
   const router = express.Router();
+
+  router.use(require("../auth/auth.middleware"));
+  router.use(infrastructureGuard());
 
   router.use(
     require("../../routes/costos-empresarial")
@@ -47,6 +72,7 @@ module.exports = Object.freeze({
 
   costsEnabled,
 
-  mountEnterpriseCosts
+  mountEnterpriseCosts,
+  infrastructureGuard
 
 });
