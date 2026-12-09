@@ -1,0 +1,30 @@
+# GRUK Secure Vault C++ V1
+
+Status: experimental candidate; real key custody disabled.
+
+## Cryptographic format
+
+- Magic: GRUKSV, version byte 1, reserved byte 0.
+- Salt: 16 bytes.
+- Nonce: 24 bytes.
+- Header: 48 bytes, authenticated as associated data.
+- KDF: Argon2id v1.3, operations 3, memory 256 MiB.
+- Encryption: XChaCha20-Poly1305, 32-byte key.
+- Authentication tag: 16 bytes.
+- Maximum plaintext: 16384 bytes.
+
+The application must not expose passwords or plaintext
+through arguments, logs, environment variables or databases.
+
+The existing AGE recovery identity remains unchanged.
+
+Native compilation requires C++17 and libsodium.
+The native test requires GRUK_CPP_TEST_BINARY.
+
+Real credential custody is not approved.
+Independent recovery, cross-platform compatibility,
+memory hardening and operational security review remain
+required before production activation.
+
+No runtime route, new service or database collection
+is introduced by this component.

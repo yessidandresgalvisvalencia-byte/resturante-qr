@@ -1,0 +1,128 @@
+'use strict';
+
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {randomBytes}=require('node:crypto');
+const {seal,open}=require(
+ '../../scripts/gruk/secure-vault-bridge'
+);
+
+const binary=process.env.GRUK_CPP_TEST_BINARY;
+
+test('GRUK Secure Vault rejects invalid input',async()=>{
+ await assert.rejects(seal({
+  binary:'/invalid/gruk-vault',
+  password:Buffer.from('short'),
+  payload:Buffer.alloc(1)
+ }));
+});
+
+test('GRUK Secure Vault native cryptographic contract',{
+ skip:!binary
+},async t=>{
+ const password=randomBytes(32);
+ const fixture=randomBytes(256);
+ const wrong=randomBytes(32);
+
+ let encrypted;
+
+ try{
+  await t.test('authenticated encryption',async()=>{
+   encrypted=await seal({
+    binary,password,payload:fixture
+   });
+   assert.equal(
+    encrypted.subarray(0,8).toString('hex'),
+    '4752554b53560100'
+   );
+   assert.equal(encrypted.length,fixture.length+64);
+  });
+
+  assert.ok(encrypted);
+
+  await t.test('exact recovery',async()=>{
+   const recovered=await open({
+    binary,password,payload:encrypted
+   });
+   try{
+    assert.deepEqual(recovered,fixture);
+   }finally{
+    recovered.fill(0);
+   }
+  });
+
+  await t.test('randomized encryption',async()=>{
+   const another=await seal({
+    binary,password,payload:fixture
+   });
+   assert.notDeepEqual(another,encrypted);
+  });
+
+  await t.test('wrong password rejected',async()=>{
+   await assert.rejects(open({
+    binary,password:wrong,payload:encrypted
+   }));
+  });
+
+  await t.test('tampered header rejected',async()=>{
+   for(const offset of [0,8,24]){
+    const damaged=Buffer.from(encrypted);
+    damaged[offset]^=1;
+    await assert.rejects(open({
+     binary,password,payload:damaged
+    }));
+   }
+  });
+
+  await t.test('tampered ciphertext rejected',async()=>{
+   const damaged=Buffer.from(encrypted);
+   damaged[damaged.length-1]^=1;
+   await assert.rejects(open({
+    binary,password,payload:damaged
+   }));
+  });
+
+  await t.test('truncated data rejected',async()=>{
+   for(const length of [7,48,encrypted.length-1]){
+    await assert.rejects(open({
+     binary,password,
+     payload:encrypted.subarray(0,length)
+    }));
+   }
+  });
+
+  await t.test('maximum payload boundary',async()=>{
+   const data=Buffer.alloc(16384,42);
+   const sealed=await seal({
+    binary,password,payload:data
+   });
+   const recovered=await open({
+    binary,password,payload:sealed
+   });
+   try{
+    assert.deepEqual(recovered,data);
+   }finally{
+    data.fill(0);
+    recovered.fill(0);
+   }
+  });
+
+  await t.test('oversized payload rejected',async()=>{
+   await assert.rejects(seal({
+    binary,password,payload:Buffer.alloc(16385)
+   }));
+  });
+
+  await t.test('missing native engine rejected',async()=>{
+   await assert.rejects(seal({
+    binary:'/invalid/gruk-vault',
+    password,payload:fixture
+   }));
+  });
+
+ }finally{
+  password.fill(0);
+  wrong.fill(0);
+  fixture.fill(0);
+ }
+});
