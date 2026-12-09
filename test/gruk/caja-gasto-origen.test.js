@@ -40,6 +40,34 @@ const payload = {
   fecha: version
 };
 
+function simularSesion(t) {
+  const session = {
+    inTransaction: () => true,
+    withTransaction: async fn => fn(),
+    endSession: async () => {}
+  };
+
+  t.mock.method(mongoose, "startSession",
+    async () => session);
+
+  t.mock.method(Gasto.collection, "updateOne",
+    async (filter, update, options) => {
+      assert.equal(options.session, session);
+      return { matchedCount: 1, modifiedCount: 1 };
+    });
+}
+
+function consultaSimulada(value) {
+  return {
+    session() { return this; },
+    sort() { return this; },
+    lean: async () => value,
+    then(resolve, reject) {
+      return Promise.resolve(value).then(resolve, reject);
+    }
+  };
+}
+
 async function ejecutar(datos) {
   return registrarMovimientoDesdeEvento({
     eventName: "GASTO_PAGO_ACTUALIZADO",
@@ -50,9 +78,8 @@ async function ejecutar(datos) {
 
 test("BS rechaza origen inexistente sin consultar caja",
 async t => {
-  t.mock.method(Gasto, "findOne", () => ({
-    lean: async () => null
-  }));
+  simularSesion(t);
+  t.mock.method(Gasto, "findOne", () => consultaSimulada(null));
 
   t.mock.method(MovimientoCaja, "find", () => {
     assert.fail("No debe consultar movimientos");
@@ -68,9 +95,8 @@ async t => {
 
 test("BS rechaza importe adulterado",
 async t => {
-  t.mock.method(Gasto, "findOne", () => ({
-    lean: async () => gasto
-  }));
+  simularSesion(t);
+  t.mock.method(Gasto, "findOne", () => consultaSimulada(gasto));
 
   const resultado = await ejecutar({
     monto: 1000.26
@@ -82,6 +108,7 @@ async t => {
 
 test("BS origen legitimo alcanza conciliacion",
 async t => {
+  simularSesion(t);
   const existente = {
     _id: "444444444444444444444444",
     empresaId,
@@ -97,17 +124,13 @@ async t => {
     assert.equal(filtro._id, gastoId);
     assert.equal(+filtro.updatedAt, +version);
 
-    return { lean: async () => gasto };
+    return consultaSimulada(gasto);
   });
 
-  t.mock.method(MovimientoCaja, "find", () => ({
-    sort: () => ({
-      lean: async () => [existente]
-    })
-  }));
+  t.mock.method(MovimientoCaja, "find", () => consultaSimulada([existente]));
 
   t.mock.method(MovimientoCaja, "exists",
-    async () => null);
+    () => consultaSimulada(null));
 
   t.mock.method(MovimientoCaja, "create", () => {
     assert.fail("No debe duplicar movimientos");

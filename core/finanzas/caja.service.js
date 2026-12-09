@@ -268,12 +268,17 @@ function construirCandidatoDesdeEvento(event) {
   };
 }
 
+function consultaCajaConSesion(query, session) {
+  return session ? query.session(session) : query;
+}
+
 async function buscarConfirmacionActiva({
   empresaId,
   origenTipo,
   origenId,
   referenciaEconomica: referencia = null,
-  direccion = null
+  direccion = null,
+  session = null
 }) {
   const filtroOrigen = {
     empresaId,
@@ -284,24 +289,24 @@ async function buscarConfirmacionActiva({
   };
 
   const confirmaciones =
-    await MovimientoCaja.find(
+    await consultaCajaConSesion(MovimientoCaja.find(
       filtroOrigen
     )
       .sort({
         confirmadoAt: -1,
         createdAt: -1
       })
-      .lean();
+      , session).lean();
 
   for (const confirmacion of confirmaciones) {
     const reversada =
-      await MovimientoCaja.exists({
+      await consultaCajaConSesion(MovimientoCaja.exists({
         empresaId,
         tipoAsiento: "REVERSION",
         movimientoOriginalId:
           confirmacion._id,
         deletedAt: null
-      });
+      }), session);
 
     if (!reversada) {
       return confirmacion;
@@ -313,7 +318,7 @@ async function buscarConfirmacionActiva({
   }
 
   const candidatasReferencia =
-    await MovimientoCaja.find({
+    await consultaCajaConSesion(MovimientoCaja.find({
       empresaId,
       referenciaEconomica:
         referencia,
@@ -327,20 +332,20 @@ async function buscarConfirmacionActiva({
         confirmadoAt: -1,
         createdAt: -1
       })
-      .lean();
+      , session).lean();
 
   for (
     const confirmacion of
     candidatasReferencia
   ) {
     const reversada =
-      await MovimientoCaja.exists({
+      await consultaCajaConSesion(MovimientoCaja.exists({
         empresaId,
         tipoAsiento: "REVERSION",
         movimientoOriginalId:
           confirmacion._id,
         deletedAt: null
-      });
+      }), session);
 
     if (!reversada) {
       return confirmacion;
@@ -350,7 +355,17 @@ async function buscarConfirmacionActiva({
   return null;
 }
 
-async function crearIdempotente(documento) {
+async function crearIdempotente(documento, session = null) {
+  if (session) {
+    const [creado] = await MovimientoCaja.create(
+      [documento], { session }
+    );
+    return {
+      movimiento: creado.toObject(),
+      creado: true
+    };
+  }
+
   try {
     const creado =
       await MovimientoCaja.create(
@@ -384,7 +399,7 @@ async function crearIdempotente(documento) {
   }
 }
 
-async function confirmarMovimiento(candidato) {
+async function confirmarMovimiento(candidato, session = null) {
   // A manual receipt is written atomically with its sale. A delayed or
   // replayed completion event must never recreate a reversed receipt.
   if (candidato.origenTipo === "VENTA") {
@@ -411,6 +426,7 @@ async function confirmarMovimiento(candidato) {
   }
   const existente =
     await buscarConfirmacionActiva({
+      session,
       empresaId:
         candidato.empresaId,
       origenTipo:
@@ -433,6 +449,7 @@ async function confirmarMovimiento(candidato) {
 
   const cuentaTesoreriaId =
     await resolverCuentaPorMetodo({
+      session,
       empresaId:
         candidato.empresaId,
       sedeId:
@@ -477,12 +494,13 @@ async function confirmarMovimiento(candidato) {
       candidato.metadata,
     createdBy: null,
     deletedAt: null
-  });
+  }, session);
 }
 
-async function reversarMovimiento(candidato) {
+async function reversarMovimiento(candidato, session = null) {
   const original =
     await buscarConfirmacionActiva({
+      session,
       empresaId:
         candidato.empresaId,
       origenTipo:
@@ -547,11 +565,11 @@ async function reversarMovimiento(candidato) {
     },
     createdBy: null,
     deletedAt: null
-  });
+  }, session);
 }
 
 
-async function acreditarOrigenGasto(event) {
+async function acreditarOrigenGasto(event, session) {
   const payload = event?.payload || {};
 
   if (
@@ -570,18 +588,18 @@ async function acreditarOrigenGasto(event) {
     return false;
   }
 
-  const gasto = await Gasto.findOne({
+  const gasto = await consultaCajaConSesion(Gasto.findOne({
     _id: payload.gastoId,
     empresaId: payload.empresaId,
     sedeId: payload.sedeId || null,
     estado: "registrado",
     updatedAt: version
-  }).lean();
+  }), session).lean();
 
   if (!gasto) return false;
 
   try {
-    return (
+    const valido = (
       cents(gasto.monto) === cents(payload.monto) &&
       cents(gasto.monto) > 0n &&
       (gasto.estadoPago || "desconocido") ===
@@ -591,6 +609,7 @@ async function acreditarOrigenGasto(event) {
       String(gasto.metadata?.cajaReferencia || "") ===
         String(payload.cajaReferencia || "")
     );
+    return valido ? gasto : false;
   } catch {
     return false;
   }
@@ -616,26 +635,98 @@ async function registrarMovimientoDesdeEvento(
     };
   }
 
-  if (
-    candidato.origenTipo === "GASTO" &&
-    !(await acreditarOrigenGasto(event))
-  ) {
-    return {
-      movimiento: null,
-      creado: false,
-      ignorado: true,
-      motivo: "GASTO_ORIGEN_NO_ACREDITADO"
-    };
-  }
+  let resultado;
 
-  const resultado =
-    candidato.accion === "REVERSAR"
-      ? await reversarMovimiento(
-          candidato
-        )
-      : await confirmarMovimiento(
-          candidato
-        );
+  if (candidato.origenTipo === "GASTO") {
+    const session = await mongoose.startSession();
+
+    try {
+      resultado = await session.withTransaction(async () => {
+        const gasto = await acreditarOrigenGasto(event, session);
+
+        if (!gasto) {
+          return {
+            movimiento: null,
+            creado: false,
+            ignorado: true,
+            motivo: "GASTO_ORIGEN_NO_ACREDITADO"
+          };
+        }
+
+        const fence = await Gasto.collection.updateOne({
+          _id: gasto._id,
+          empresaId: gasto.empresaId,
+          sedeId: gasto.sedeId ?? null,
+          estado: "registrado",
+          updatedAt: gasto.updatedAt,
+          monto: gasto.monto,
+
+        $expr: {
+          $cond: [
+            {
+              $eq: [
+                { $type: "$_grukCostosFence" },
+                "missing"
+              ]
+            },
+            true,
+            {
+              $cond: [
+                { $isNumber: "$_grukCostosFence" },
+                {
+                  $and: [
+                    { $gte: ["$_grukCostosFence", 0] },
+                    { $lt: [
+                        "$_grukCostosFence",
+                        Number.MAX_SAFE_INTEGER
+                    ]},
+                    { $eq: [
+                        "$_grukCostosFence",
+                        { $trunc: "$_grukCostosFence" }
+                    ]}
+                  ]
+                },
+                false
+              ]
+            }
+          ]
+        },
+
+          $or: [
+            { _grukCostosFence: { $exists: false } },
+            { _grukCostosFence: {
+                $type: "number",
+                $gte: 0,
+                $lt: Number.MAX_SAFE_INTEGER
+            }}
+          ]
+        }, {
+          $inc: { _grukCostosFence: 1 }
+        }, { session });
+
+        if (fence.matchedCount !== 1 ||
+            fence.modifiedCount !== 1) {
+          throw Error("CAJA_ORIGEN_MODIFICADO");
+        }
+
+        return candidato.accion === "REVERSAR"
+          ? reversarMovimiento(candidato, session)
+          : confirmarMovimiento(candidato, session);
+      }, {
+        readConcern: { level: "snapshot" },
+        writeConcern: { w: "majority" },
+        readPreference: "primary"
+      });
+    } finally {
+      await session.endSession();
+    }
+
+    if (resultado.ignorado) return resultado;
+  } else {
+    resultado = candidato.accion === "REVERSAR"
+      ? await reversarMovimiento(candidato)
+      : await confirmarMovimiento(candidato);
+  }
 
   if (
     emitirEvento &&

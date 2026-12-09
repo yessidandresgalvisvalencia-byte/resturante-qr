@@ -111,6 +111,38 @@ async function guardExpense(scope, expense, session) {
     {
       ...filter,
 
+        $expr: {
+          $cond: [
+            {
+              $eq: [
+                { $type: "$_grukCostosFence" },
+                "missing"
+              ]
+            },
+            true,
+            {
+              $cond: [
+                { $isNumber: "$_grukCostosFence" },
+                {
+                  $and: [
+                    { $gte: ["$_grukCostosFence", 0] },
+                    { $lt: [
+                        "$_grukCostosFence",
+                        Number.MAX_SAFE_INTEGER
+                    ]},
+                    { $eq: [
+                        "$_grukCostosFence",
+                        { $trunc: "$_grukCostosFence" }
+                    ]}
+                  ]
+                },
+                false
+              ]
+            }
+          ]
+        },
+
+
       $or: [
 
         {

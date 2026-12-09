@@ -848,3 +848,218 @@ async () => {
 
   assert.equal(resumen.gastosPagados.monto, 0);
 });
+
+
+async function clSnapshot() {
+  return Gasto.collection.findOne({
+    _id: new mongoose.Types.ObjectId(bxId)
+  });
+}
+
+test("CL rollback de confirmacion fallida", async t => {
+  await bxPreparar();
+
+  const antes = await clSnapshot();
+
+  const mock = t.mock.method(
+    MovimientoCaja, "create",
+    async (docs, options) => {
+      assert.ok(options.session.inTransaction());
+      throw Error("CL_FALLO_ESCRITURA");
+    }
+  );
+
+  await assert.rejects(
+    () => bxEjecutar(),
+    /CL_FALLO_ESCRITURA/
+  );
+
+  assert.equal(mock.mock.callCount(), 1);
+  assert.deepEqual(await clSnapshot(), antes);
+  assert.equal(await MovimientoCaja.countDocuments({}), 0);
+
+  mock.mock.restore();
+
+  const resultado = await bxEjecutar();
+  assert.equal(resultado.creado, true);
+  assert.equal(await MovimientoCaja.countDocuments({}), 1);
+});
+
+test("CL gasto empresarial sin sede", async () => {
+  await bxPreparar();
+
+  await Gasto.collection.updateOne({
+    _id: new mongoose.Types.ObjectId(bxId)
+  }, {
+    $set: { sedeId: null }
+  });
+
+  const resultado = await bxEjecutar(
+    bxEvento({ sedeId: null })
+  );
+
+  assert.equal(resultado.creado, true);
+  assert.equal(resultado.movimiento.sedeId, null);
+  assert.equal(resultado.movimiento.monto, 1500.25);
+  assert.equal(await MovimientoCaja.countDocuments({}), 1);
+});
+
+test("CL rollback de reversion fallida", async t => {
+  await bxPreparar();
+
+  assert.equal((await bxEjecutar()).creado, true);
+
+  const version = "2026-12-08T13:00:00Z";
+
+  await prepararGastoCaja({
+    gastoId: bxId,
+    monto: 1500.25,
+    fecha: bxFecha,
+    version,
+    estadoPago: "pendiente"
+  });
+
+  const evento = {
+    ...bxEvento({
+      estadoPagoAnterior: "pagado",
+      estadoPago: "pendiente",
+      sourceUpdatedAt: version
+    }),
+    eventName: "GASTO_PAGO_ACTUALIZADO"
+  };
+
+  const antes = await clSnapshot();
+  const movimientosAntes =
+    await MovimientoCaja.find({}).lean();
+
+  const mock = t.mock.method(
+    MovimientoCaja, "create",
+    async (docs, options) => {
+      assert.ok(options.session.inTransaction());
+      throw Error("CL_FALLO_REVERSION");
+    }
+  );
+
+  await assert.rejects(
+    () => bxEjecutar(evento),
+    /CL_FALLO_REVERSION/
+  );
+
+  assert.deepEqual(await clSnapshot(), antes);
+  assert.deepEqual(
+    await MovimientoCaja.find({}).lean(),
+    movimientosAntes
+  );
+
+  mock.mock.restore();
+
+  assert.equal(
+    (await bxEjecutar(evento)).creado, true
+  );
+
+  assert.equal(await MovimientoCaja.countDocuments({}), 2);
+});
+
+
+test("CN cambio concurrente invalida confirmacion antigua",
+async t => {
+  await bxPreparar();
+
+  const updateOriginal =
+    Gasto.collection.updateOne.bind(Gasto.collection);
+
+  let interceptado = false;
+
+  t.mock.method(Gasto.collection, "updateOne",
+    async (filter, update, options) => {
+      if (options?.session && !interceptado) {
+        interceptado = true;
+
+        const cambio = await updateOriginal({
+          _id: new mongoose.Types.ObjectId(bxId)
+        }, {
+          $set: {
+            estadoPago: "pendiente",
+            updatedAt: new Date(
+              "2026-12-08T13:00:00Z"
+            )
+          }
+        });
+
+        assert.equal(cambio.modifiedCount, 1);
+      }
+
+      return updateOriginal(filter, update, options);
+    });
+
+  const resultado = await bxEjecutar();
+
+  assert.equal(interceptado, true);
+  assert.equal(resultado.creado, false);
+  assert.equal(resultado.ignorado, true);
+
+  assert.equal(
+    await MovimientoCaja.countDocuments({}), 0
+  );
+
+  const gasto = await clSnapshot();
+
+  assert.equal(gasto.estadoPago, "pendiente");
+  assert.equal(gasto._grukCostosFence, undefined);
+});
+
+test("CN contador tecnico corrupto bloquea escritura",
+async () => {
+  await bxPreparar();
+
+  await Gasto.collection.updateOne({
+    _id: new mongoose.Types.ObjectId(bxId)
+  }, {
+    $set: { _grukCostosFence: -1 }
+  });
+
+  const antes = await clSnapshot();
+
+  await assert.rejects(
+    () => bxEjecutar(),
+    /CAJA_ORIGEN_MODIFICADO/
+  );
+
+  assert.deepEqual(await clSnapshot(), antes);
+
+  assert.equal(
+    await MovimientoCaja.countDocuments({}), 0
+  );
+});
+
+
+for (const [nombre, valor] of [
+  ["fraccionario", 0.5],
+  ["texto", "1"],
+  ["nulo", null],
+  ["limite excedido", Number.MAX_SAFE_INTEGER],
+  ["booleano", true]
+]) {
+  test("CO contador corrupto: " + nombre,
+  async () => {
+    await bxPreparar();
+
+    await Gasto.collection.updateOne({
+      _id: new mongoose.Types.ObjectId(bxId)
+    }, {
+      $set: { _grukCostosFence: valor }
+    });
+
+    const antes = await clSnapshot();
+
+    await assert.rejects(
+      () => bxEjecutar(),
+      /CAJA_ORIGEN_MODIFICADO/
+    );
+
+    assert.deepEqual(await clSnapshot(), antes);
+    assert.equal(
+      await MovimientoCaja.countDocuments({}), 0
+    );
+  });
+}
