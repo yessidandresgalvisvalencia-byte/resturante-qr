@@ -40,6 +40,22 @@ function periodoMesActualUTC() {
   };
 }
 
+
+function periodoRecuperacionCajaUTC(ahora = new Date()) {
+  if (!(ahora instanceof Date) ||
+      !Number.isFinite(ahora.getTime())) {
+    throw Error("CAJA_FECHA_RECUPERACION_INVALIDA");
+  }
+
+  const anio = ahora.getUTCFullYear();
+  const mes = ahora.getUTCMonth();
+
+  return {
+    desde: new Date(Date.UTC(anio, mes - 1, 1)),
+    hasta: new Date(Date.UTC(anio, mes + 1, 1))
+  };
+}
+
 async function reconciliarCajaActiva() {
   if (enCurso) return;
 
@@ -56,7 +72,7 @@ async function reconciliarCajaActiva() {
     const {
       desde,
       hasta
-    } = periodoMesActualUTC();
+    } = periodoRecuperacionCajaUTC();
 
     for (const empresa of empresas) {
       try {
@@ -131,7 +147,7 @@ function iniciarCajaJob() {
     }
   );
 
-  // Al desplegar, reconstruye el mes actual
+  // Al desplegar, revisa el mes actual y el anterior
   // sin esperar al siguiente ciclo horario.
   setImmediate(() => {
     void reconciliarCajaActiva();
@@ -146,3 +162,6 @@ module.exports.reconciliarCajaActiva =
 
 module.exports.periodoMesActualUTC =
   periodoMesActualUTC;
+
+module.exports.periodoRecuperacionCajaUTC =
+  periodoRecuperacionCajaUTC;

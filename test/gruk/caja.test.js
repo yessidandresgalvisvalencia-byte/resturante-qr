@@ -753,3 +753,98 @@ async () => {
     tipoAsiento: "CONFIRMACION"
   }), 1);
 });
+
+
+const { reconciliarPeriodoCaja } =
+  require("../../core/finanzas/caja.service");
+
+async function cfReconciliar() {
+  return reconciliarPeriodoCaja({
+    empresaId: EMPRESA_ID,
+    desde: new Date("2026-12-01T00:00:00Z"),
+    hasta: new Date("2027-01-01T00:00:00Z")
+  });
+}
+
+test("CF recuperacion de gasto sin evento emitido",
+async () => {
+  await bxPreparar();
+
+  assert.equal(await MovimientoCaja.countDocuments({}), 0);
+
+  const resultado = await cfReconciliar();
+
+  assert.equal(resultado.creados, 1);
+
+  const movimiento = await MovimientoCaja.findOne({
+    empresaId: EMPRESA_ID,
+    sedeId: SEDE_ID,
+    origenId: bxId,
+    origenTipo: "GASTO"
+  }).lean();
+
+  assert.ok(movimiento);
+  assert.equal(movimiento.monto, 1500.25);
+  assert.equal(movimiento.direccion, "SALIDA");
+  assert.equal(movimiento.tipoAsiento, "CONFIRMACION");
+});
+
+test("CF recuperacion repetida no duplica movimientos",
+async () => {
+  await bxPreparar();
+
+  assert.equal((await cfReconciliar()).creados, 1);
+
+  for (let i = 0; i < 3; i++) {
+    assert.equal((await cfReconciliar()).creados, 0);
+  }
+
+  assert.equal(await MovimientoCaja.countDocuments({}), 1);
+});
+
+test("CF recuperacion de reversion sin evento emitido",
+async () => {
+  await bxPreparar();
+  await cfReconciliar();
+
+  await prepararGastoCaja({
+    gastoId: bxId,
+    monto: 1500.25,
+    fecha: bxFecha,
+    version: "2026-12-08T13:00:00Z",
+    estadoPago: "pendiente"
+  });
+
+  assert.equal((await cfReconciliar()).creados, 1);
+  assert.equal((await cfReconciliar()).creados, 0);
+
+  const movimientos = await MovimientoCaja.find({
+    empresaId: EMPRESA_ID,
+    sedeId: SEDE_ID,
+    origenId: bxId
+  }).lean();
+
+  assert.equal(movimientos.length, 2);
+
+  const original = movimientos.find(
+    m => m.tipoAsiento === "CONFIRMACION"
+  );
+
+  const reversado = movimientos.find(
+    m => m.tipoAsiento === "REVERSION"
+  );
+
+  assert.ok(original && reversado);
+  assert.equal(String(reversado.movimientoOriginalId),
+    String(original._id));
+  assert.equal(reversado.monto, original.monto);
+
+  const resumen = await obtenerResumenCaja({
+    empresaId: EMPRESA_ID,
+    sedeId: SEDE_ID,
+    desde: new Date("2026-12-01T00:00:00Z"),
+    hasta: new Date("2027-01-01T00:00:00Z")
+  });
+
+  assert.equal(resumen.gastosPagados.monto, 0);
+});
