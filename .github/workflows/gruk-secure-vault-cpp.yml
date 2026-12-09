@@ -54,12 +54,13 @@ jobs:
         run: |
           set -euo pipefail
           export GRUK_CPP_TEST_BINARY="$RUNNER_TEMP/gruk-secure-vault"
+          export GRUK_CPP_TEST_SHA256="$(sha256sum "$GRUK_CPP_TEST_BINARY" | cut -d' ' -f1)"
           test -x "$GRUK_CPP_TEST_BINARY"
           node --test --test-reporter=tap \
-            test/gruk/secure-vault-native.test.js \
+            test/gruk/secure-vault-native.test.js test/gruk/secure-vault-integrity.test.js \
             | tee "$RUNNER_TEMP/gruk-crypto.tap"
-          grep -qx '# tests 12' "$RUNNER_TEMP/gruk-crypto.tap"
-          grep -qx '# pass 12' "$RUNNER_TEMP/gruk-crypto.tap"
+          grep -qx '# tests 20' "$RUNNER_TEMP/gruk-crypto.tap"
+          grep -qx '# pass 20' "$RUNNER_TEMP/gruk-crypto.tap"
           grep -qx '# fail 0' "$RUNNER_TEMP/gruk-crypto.tap"
           grep -qx '# skipped 0' "$RUNNER_TEMP/gruk-crypto.tap"
           grep -qx '# cancelled 0' "$RUNNER_TEMP/gruk-crypto.tap"

@@ -3,6 +3,7 @@
 const {spawn}=require('node:child_process');
 const path=require('node:path');
 const fs=require('node:fs');
+const {verifyEngine}=require('./secure-vault-integrity');
 
 const MAX=16384;
 const HEADER=48;
@@ -11,7 +12,7 @@ const MAGIC=Buffer.from('4752554b53560100','hex');
 
 let busy=false;
 
-async function invoke({binary,mode,password,payload}){
+async function invoke({binary,expectedSha256,mode,password,payload}){
  if(typeof binary!=='string'||
     !path.isAbsolute(binary)||
     !['seal','open'].includes(mode)||
@@ -43,6 +44,8 @@ async function invoke({binary,mode,password,payload}){
  fs.accessSync(binary,fs.constants.X_OK);
 
  if(busy)throw Error('GRUK_VAULT_BUSY');
+
+ verifyEngine({binary,expectedSha256});
 
  busy=true;
 

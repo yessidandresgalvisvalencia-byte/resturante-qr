@@ -84,6 +84,8 @@ jobs:
           g++ -std=c++17 -O2 -Wall -Wextra -Werror -fstack-protector-strong scripts/gruk/secure-vault.cpp -lsodium -o "$RUNNER_TEMP/gruk-secure-vault"
           test -x "$RUNNER_TEMP/gruk-secure-vault"
           echo "GRUK_CPP_TEST_BINARY=$RUNNER_TEMP/gruk-secure-vault" >> "$GITHUB_ENV"
+          digest="$(sha256sum "$RUNNER_TEMP/gruk-secure-vault" | cut -d' ' -f1)"
+          echo "GRUK_CPP_TEST_SHA256=$digest" >> "$GITHUB_ENV"
       - name: Execute full GRUK regression gate
         shell: bash
         run: |

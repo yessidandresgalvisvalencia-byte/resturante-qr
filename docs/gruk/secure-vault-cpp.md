@@ -47,3 +47,18 @@ These controls do not establish executable authenticity,
 global concurrency isolation or complete process-memory
 protection. Trusted executable provisioning and independent
 recovery remain mandatory before real credential custody.
+
+
+## Executable integrity verification
+
+The bridge requires an externally supplied expected SHA-256.
+An absent or mismatched digest rejects execution.
+
+The CI build calculates its digest from the freshly
+compiled synthetic-test executable.
+
+Real custody requires a separately trusted release digest,
+protected executable directories and trusted dependencies.
+
+Hash verification does not eliminate the verification-to-
+execution race or protect against a compromised host.

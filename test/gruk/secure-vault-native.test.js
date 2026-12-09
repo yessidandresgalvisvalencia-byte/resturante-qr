@@ -9,6 +9,8 @@ const {seal,open}=require(
 );
 
 const binary=process.env.GRUK_CPP_TEST_BINARY;
+const expectedSha256=process.env.GRUK_CPP_TEST_SHA256;
+
 
 test('GRUK Secure Vault rejects invalid input',async()=>{
  await assert.rejects(seal({
@@ -31,12 +33,12 @@ test('GRUK Secure Vault native cryptographic contract',{
   await t.test('authenticated encryption',async()=>{
 
    const pending=seal({
-    binary,password,payload:fixture
+    binary,expectedSha256,password,payload:fixture
    });
 
    try{
     await assert.rejects(
-     seal({binary,password,payload:fixture}),
+     seal({binary,expectedSha256,password,payload:fixture}),
      /GRUK_VAULT_BUSY/
     );
    }finally{
@@ -51,9 +53,19 @@ test('GRUK Secure Vault native cryptographic contract',{
 
   assert.ok(encrypted);
 
+  await assert.rejects(seal({
+   binary,password,payload:fixture,
+   expectedSha256:'0'.repeat(64)
+  }),/GRUK_ENGINE_HASH_MISMATCH/);
+
+  await assert.rejects(seal({
+   binary,password,payload:fixture
+  }),/GRUK_ENGINE_CONFIG_INVALID/);
+
+
   await t.test('exact recovery',async()=>{
    const recovered=await open({
-    binary,password,payload:encrypted
+    binary,expectedSha256,password,payload:encrypted
    });
    try{
     assert.deepEqual(recovered,fixture);
@@ -64,7 +76,7 @@ test('GRUK Secure Vault native cryptographic contract',{
 
   await t.test('randomized encryption',async()=>{
    const another=await seal({
-    binary,password,payload:fixture
+    binary,expectedSha256,password,payload:fixture
    });
    assert.notDeepEqual(another,encrypted);
   });
@@ -80,7 +92,7 @@ test('GRUK Secure Vault native cryptographic contract',{
     const damaged=Buffer.from(encrypted);
     damaged[offset]^=1;
     await assert.rejects(open({
-     binary,password,payload:damaged
+     binary,expectedSha256,password,payload:damaged
     }));
    }
   });
@@ -89,14 +101,14 @@ test('GRUK Secure Vault native cryptographic contract',{
    const damaged=Buffer.from(encrypted);
    damaged[damaged.length-1]^=1;
    await assert.rejects(open({
-    binary,password,payload:damaged
+    binary,expectedSha256,password,payload:damaged
    }));
   });
 
   await t.test('truncated data rejected',async()=>{
    for(const length of [7,48,encrypted.length-1]){
     await assert.rejects(open({
-     binary,password,
+     binary,expectedSha256,password,
      payload:encrypted.subarray(0,length)
     }));
    }
@@ -105,10 +117,10 @@ test('GRUK Secure Vault native cryptographic contract',{
   await t.test('maximum payload boundary',async()=>{
    const data=Buffer.alloc(16384,42);
    const sealed=await seal({
-    binary,password,payload:data
+    binary,expectedSha256,password,payload:data
    });
    const recovered=await open({
-    binary,password,payload:sealed
+    binary,expectedSha256,password,payload:sealed
    });
    try{
     assert.deepEqual(recovered,data);
@@ -120,7 +132,7 @@ test('GRUK Secure Vault native cryptographic contract',{
 
   await t.test('oversized payload rejected',async()=>{
    await assert.rejects(seal({
-    binary,password,payload:Buffer.alloc(16385)
+    binary,expectedSha256,password,payload:Buffer.alloc(16385)
    }));
   });
 
@@ -131,7 +143,7 @@ test('GRUK Secure Vault native cryptographic contract',{
     fs.chmodSync(binary,0o777);
 
     await assert.rejects(
-     seal({binary,password,payload:fixture}),
+     seal({binary,expectedSha256,password,payload:fixture}),
      /GRUK_VAULT_ENGINE_INVALID/
     );
    }finally{
@@ -139,7 +151,7 @@ test('GRUK Secure Vault native cryptographic contract',{
    }
 
    await assert.rejects(open({
-    binary,password,payload:Buffer.alloc(65)
+    binary,expectedSha256,password,payload:Buffer.alloc(65)
    }),/GRUK_VAULT_FORMAT_INVALID/);
 
 
