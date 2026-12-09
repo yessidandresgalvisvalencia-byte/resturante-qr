@@ -2613,7 +2613,7 @@ function obtenerSaludoCostosGRUK() {
 
           panel,
 
-          "Información central no disponible. No se habilitarán operaciones."
+          "El servicio central de costos no está disponible. No se habilitarán operaciones financieras. Verifica tu conexión o consulta nuevamente. Las herramientas locales permanecen independientes."
 
         );
       }
