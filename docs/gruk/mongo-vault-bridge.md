@@ -1,6 +1,6 @@
 # Temporary cloud vault bridge
 Founder decision: use the existing independent GRUKStorage MongoDB cluster temporarily while acquiring customers; own hardware is deferred. No paid resources, Google Drive or production data operations are authorized by this code.
-The provisional adapter uses a separate database gruk_storage_vault, collections archives, archive_chunks and vault_quota. Signed encrypted archives only, 256 KiB chunks, conservative 32 MiB aggregate accounting cap (not actual cluster free space). Atomic publication and quota reservation require a replica-set transaction. No deletion or overwrite API. The cap is an internal design choice, not proof of available Atlas quota. No second independent copy is claimed.
+The provisional adapter uses a separate database gruk_storage_vault, collections archives, archive_chunks and vault_quota. Signed encrypted archives only, 256 KiB chunks, conservative 256 MiB aggregate accounting cap (not actual cluster free space). Atomic publication and quota reservation require a replica-set transaction. No deletion or overwrite API. The cap is an internal design choice, not proof of available Atlas quota. No second independent copy is claimed.
 Before enabling: verify keyring contract, real synthetic transaction and retrieval on disposable replica, measured cluster capacity, provision dedicated least-privilege vault identity and collections, verify connectivity and restore, approve any real backup separately. Existing catalog worker is not authorized for these collections. Do not change operational databases or runtime release guards. Migration to independent persistent infrastructure remains required for full disaster recovery.
 
 ## Provisioning boundary
@@ -13,3 +13,7 @@ After reviewed merge, provisioning, and temporary narrowly scoped network author
 
 ## Phase 2 readiness gate
 The source preflight requires a separate `gruk_enterprise_backup_reader` Atlas user with exactly `read` on `restaurante`, the explicit source hostname, distinct vault hostname and TLS. It checks authenticated roles and dbStats and the internal vault quota without reading business documents or writing data. It never enables backups. Its size estimate is conservative screening only; verify actual Atlas physical space and exact encrypted archive size independently. The manual workflow defaults to disabled and requires narrow network access, secrets and explicit authorization. Real backup remains blocked until durable recovery keys, capacity, network, isolated restore and separate approval are verified. Never reuse operational credentials.
+
+## Capacity expansion candidate
+
+The 256 MiB application limit is not a physical capacity guarantee. Production activation remains blocked pending capacity, durability and isolated restore verification. Historical evidence remains unchanged.

@@ -1,7 +1,7 @@
 'use strict';
 // Temporary bounded cloud vault. No source database access, no automatic deletion.
 const {createHash}=require('node:crypto');
-const CAP=32*1024*1024, CHUNK=256*1024;
+const CAP=256*1024*1024, CHUNK=256*1024;
 const NAME=/^gruk-restaurante-[0-9]{1,32}-[0-9]{1,16}\.archive\.age$/;
 const HEADER=Buffer.from('age-encryption.org/v1\n');
 function createMongoVault({db,client,keyring}){
