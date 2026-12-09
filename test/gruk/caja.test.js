@@ -1236,3 +1236,160 @@ async t => {
     await csMovimientos(gasto), movimientos
   );
 });
+
+
+const cwCuenta = require(
+  "../../core/finanzas/models/CuentaTesoreria"
+);
+const cwTesoreria = require(
+  "../../core/finanzas/tesoreria.service"
+);
+const cwBus = require("../../core/eventos/eventBus");
+
+async function cwPreparar(t) {
+  await csPreparar();
+  assert.equal(mongoose.connection.name, "gruk_test_caja");
+  await cwCuenta.init();
+
+  const ids = [];
+  t.after(async () => {
+    await cwCuenta.deleteMany({_id: {$in: ids}});
+  });
+
+  return async (overrides = {}) => {
+    const cuenta = await cwCuenta.create({
+      empresaId: EMPRESA_ID,
+      sedeId: SEDE_ID,
+      nombre: "CW " + new mongoose.Types.ObjectId(),
+      tipo: "BANCO",
+      saldoInicial: 10000.50,
+      saldoInicialAt: new Date("2020-01-01"),
+      metodosPagoAsociados: ["transferencia"],
+      createdBy: new mongoose.Types.ObjectId(),
+      ...overrides
+    });
+    ids.push(cuenta._id);
+    return cuenta;
+  };
+}
+
+async function cwGasto() {
+  return csGastos.registrarGasto({
+    empresaId: EMPRESA_ID,
+    sedeId: SEDE_ID,
+    concepto: "Certificacion CW",
+    categoria: "operativo",
+    monto: 1500.25,
+    metodoPago: "transferencia",
+    estadoPago: "pagado"
+  });
+}
+
+test("CW tesoreria descuenta saldo exacto", async t => {
+  const crear = await cwPreparar(t);
+  const cuenta = await crear();
+  const gasto = await cwGasto();
+  const [m] = await csMovimientos(gasto);
+
+  assert.equal(String(m.cuentaTesoreriaId), String(cuenta._id));
+  assert.equal(m.estadoAsignacionCuenta, "ASIGNADA");
+
+  const saldo = await cwTesoreria.calcularSaldoCuenta(cuenta);
+  assert.equal(saldo.salidas, 1500.25);
+  assert.equal(saldo.saldoDisponible, 8500.25);
+});
+
+test("CW tesoreria recupera saldo tras reversion", async t => {
+  const crear = await cwPreparar(t);
+  const cuenta = await crear();
+  const gasto = await cwGasto();
+
+  await csPago(gasto, "pendiente");
+
+  const saldo = await cwTesoreria.calcularSaldoCuenta(cuenta);
+  assert.equal(saldo.salidas, 0);
+  assert.equal(saldo.saldoDisponible, 10000.50);
+});
+
+test("CW tesoreria protege otras empresas y sedes", async t => {
+  const crear = await cwPreparar(t);
+  const ajena = await crear({
+    empresaId: new mongoose.Types.ObjectId()
+  });
+  const otraSede = await crear({
+    sedeId: new mongoose.Types.ObjectId()
+  });
+
+  const gasto = await cwGasto();
+  const [m] = await csMovimientos(gasto);
+
+  assert.equal(m.cuentaTesoreriaId, null);
+  assert.equal(m.estadoAsignacionCuenta, "SIN_ASIGNAR");
+
+  for (const cuenta of [ajena, otraSede]) {
+    assert.equal(
+      (await cwTesoreria.calcularSaldoCuenta(cuenta))
+        .saldoDisponible, 10000.50
+    );
+  }
+});
+
+test("CW tesoreria asigna cuenta empresarial global", async t => {
+  const crear = await cwPreparar(t);
+  const cuenta = await crear({sedeId: null});
+  const gasto = await cwGasto();
+  const [m] = await csMovimientos(gasto);
+
+  assert.equal(String(m.cuentaTesoreriaId), String(cuenta._id));
+  assert.equal(
+    (await cwTesoreria.calcularSaldoCuenta(cuenta))
+      .saldoDisponible, 8500.25
+  );
+});
+
+test("CW tesoreria evita asignacion ambigua", async t => {
+  const crear = await cwPreparar(t);
+  const cuentas = [await crear(), await crear()];
+  const gasto = await cwGasto();
+  const [m] = await csMovimientos(gasto);
+
+  assert.equal(m.cuentaTesoreriaId, null);
+  assert.equal(m.estadoAsignacionCuenta, "SIN_ASIGNAR");
+
+  for (const cuenta of cuentas) {
+    assert.equal(
+      (await cwTesoreria.calcularSaldoCuenta(cuenta))
+        .saldoDisponible, 10000.50
+    );
+  }
+
+  const resumen = await cwTesoreria.obtenerResumenTesoreria({
+    empresaId: EMPRESA_ID
+  });
+  assert.equal(resumen.estadoConfiabilidad, "PARCIAL");
+  assert.equal(resumen.movimientosSinAsignar.salidas.monto, 1500.25);
+});
+
+test("CW tesoreria notifica despues del commit", async t => {
+  const crear = await cwPreparar(t);
+  await crear();
+
+  const consultas = [];
+  const listener = event => {
+    const p = event.payload;
+    consultas.push(Promise.all([
+      Gasto.exists({_id: p.origenId}),
+      MovimientoCaja.exists({_id: p.movimientoId})
+    ]));
+  };
+
+  cwBus.on("CAJA_MOVIMIENTO_REGISTRADO", listener);
+  t.after(() => cwBus.off("CAJA_MOVIMIENTO_REGISTRADO", listener));
+
+  await cwGasto();
+
+  assert.equal(consultas.length, 1);
+  const [gasto, movimiento] = await consultas[0];
+  assert.ok(gasto);
+  assert.ok(movimiento);
+});
