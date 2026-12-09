@@ -1,7 +1,7 @@
 
 #include <sodium.h>
 #include <array>
-#include <vector>
+#include <sys/resource.h>
 #include <iostream>
 #include <stdexcept>
 #include <string>
@@ -29,17 +29,35 @@ void require(bool v){
 }
 
 struct SecureBuffer {
- std::vector<B> b;
- explicit SecureBuffer(size_t n):b(n){}
+ B* ptr;
+ size_t count;
+
+ explicit SecureBuffer(size_t n)
+  :ptr(static_cast<B*>(sodium_malloc(n))),count(n){
+  if(!ptr)throw std::runtime_error("MEMORY_UNAVAILABLE");
+  if(sodium_mlock(ptr,count)!=0){
+   sodium_free(ptr);
+   throw std::runtime_error("MEMORY_LOCK_FAILED");
+  }
+  sodium_memzero(ptr,count);
+ }
+
  SecureBuffer(const SecureBuffer&)=delete;
  SecureBuffer& operator=(const SecureBuffer&)=delete;
+
+ B* data(){return ptr;}
+ size_t size()const{return count;}
+
  ~SecureBuffer(){
-  sodium_memzero(b.data(),b.size());
+  sodium_memzero(ptr,count);
+  sodium_free(ptr);
  }
 };
 
 int main(int argc,char** argv){
  try{
+  const struct rlimit coreLimit={0,0};
+  require(setrlimit(RLIMIT_CORE,&coreLimit)==0);
   require(sodium_init()>=0);
   require(argc==2);
 
@@ -57,19 +75,19 @@ int main(int argc,char** argv){
   SecureBuffer password(plen),key(K);
 
   require(bool(std::cin.read(
-   reinterpret_cast<char*>(password.b.data()),plen
+   reinterpret_cast<char*>(password.data()),plen
   )));
 
   SecureBuffer input(MAX+HEADER+T+1);
 
   std::cin.read(
-   reinterpret_cast<char*>(input.b.data()),
-   input.b.size()
+   reinterpret_cast<char*>(input.data()),
+   input.size()
   );
 
   size_t size=std::cin.gcount();
   require(std::cin.eof());
-  require(size>0&&size<input.b.size());
+  require(size>0&&size<input.size());
 
   std::array<B,HEADER> header{};
 
@@ -81,7 +99,7 @@ int main(int argc,char** argv){
   }else{
    require(size>HEADER+T);
    require(size<=MAX+HEADER+T);
-   std::copy_n(input.b.data(),HEADER,header.data());
+   std::copy_n(input.data(),HEADER,header.data());
    require(sodium_memcmp(
     header.data(),MAGIC.data(),MAGIC.size()
    )==0);
@@ -91,8 +109,8 @@ int main(int argc,char** argv){
   const B* nonce=salt+S;
 
   require(crypto_pwhash(
-   key.b.data(),K,
-   reinterpret_cast<const char*>(password.b.data()),
+   key.data(),K,
+   reinterpret_cast<const char*>(password.data()),
    plen,salt,
    3ULL,
    size_t(268435456),
@@ -101,15 +119,17 @@ int main(int argc,char** argv){
 
   SecureBuffer output(MAX+HEADER+T);
   unsigned long long length=0;
+  sodium_memzero(password.data(),password.size());
 
   if(mode=="seal"){
    require(crypto_aead_xchacha20poly1305_ietf_encrypt(
-    output.b.data(),&length,
-    input.b.data(),size,
+    output.data(),&length,
+    input.data(),size,
     header.data(),HEADER,nullptr,
-    nonce,key.b.data()
+    nonce,key.data()
    )==0);
 
+   require(length==size+T);
    std::cout.write(
     reinterpret_cast<const char*>(header.data()),
     HEADER
@@ -117,18 +137,23 @@ int main(int argc,char** argv){
 
   }else{
    require(crypto_aead_xchacha20poly1305_ietf_decrypt(
-    output.b.data(),&length,nullptr,
-    input.b.data()+HEADER,size-HEADER,
+    output.data(),&length,nullptr,
+    input.data()+HEADER,size-HEADER,
     header.data(),HEADER,
-    nonce,key.b.data()
+    nonce,key.data()
    )==0);
   }
 
+  if(mode=="open")require(length==size-HEADER-T);
+  sodium_memzero(key.data(),key.size());
+  sodium_memzero(input.data(),input.size());
+
   std::cout.write(
-   reinterpret_cast<const char*>(output.b.data()),
+   reinterpret_cast<const char*>(output.data()),
    length
   );
 
+  std::cout.flush();
   require(bool(std::cout));
   return 0;
 

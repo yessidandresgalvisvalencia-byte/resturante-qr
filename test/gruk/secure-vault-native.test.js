@@ -3,6 +3,7 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const {randomBytes}=require('node:crypto');
+const fs=require('node:fs');
 const {seal,open}=require(
  '../../scripts/gruk/secure-vault-bridge'
 );
@@ -28,9 +29,19 @@ test('GRUK Secure Vault native cryptographic contract',{
 
  try{
   await t.test('authenticated encryption',async()=>{
-   encrypted=await seal({
+
+   const pending=seal({
     binary,password,payload:fixture
    });
+
+   try{
+    await assert.rejects(
+     seal({binary,password,payload:fixture}),
+     /GRUK_VAULT_BUSY/
+    );
+   }finally{
+    encrypted=await pending;
+   }
    assert.equal(
     encrypted.subarray(0,8).toString('hex'),
     '4752554b53560100'
@@ -114,6 +125,24 @@ test('GRUK Secure Vault native cryptographic contract',{
   });
 
   await t.test('missing native engine rejected',async()=>{
+   const permissions=fs.statSync(binary).mode&0o777;
+
+   try{
+    fs.chmodSync(binary,0o777);
+
+    await assert.rejects(
+     seal({binary,password,payload:fixture}),
+     /GRUK_VAULT_ENGINE_INVALID/
+    );
+   }finally{
+    fs.chmodSync(binary,permissions);
+   }
+
+   await assert.rejects(open({
+    binary,password,payload:Buffer.alloc(65)
+   }),/GRUK_VAULT_FORMAT_INVALID/);
+
+
    await assert.rejects(seal({
     binary:'/invalid/gruk-vault',
     password,payload:fixture

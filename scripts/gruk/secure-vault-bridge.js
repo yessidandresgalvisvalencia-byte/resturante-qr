@@ -2,14 +2,16 @@
 
 const {spawn}=require('node:child_process');
 const path=require('node:path');
+const fs=require('node:fs');
 
 const MAX=16384;
 const HEADER=48;
 const TAG=16;
+const MAGIC=Buffer.from('4752554b53560100','hex');
 
-async function invoke({
- binary,mode,password,payload
-}){
+let busy=false;
+
+async function invoke({binary,mode,password,payload}){
  if(typeof binary!=='string'||
     !path.isAbsolute(binary)||
     !['seal','open'].includes(mode)||
@@ -18,77 +20,119 @@ async function invoke({
     password.length>1024||
     !Buffer.isBuffer(payload)||
     payload.length===0||
-    payload.length>(
-     mode==='seal'?MAX:MAX+HEADER+TAG
-    )){
+    payload.length>(mode==='seal'?MAX:MAX+HEADER+TAG)){
   throw Error('GRUK_VAULT_INPUT_INVALID');
  }
 
- const prefix=Buffer.alloc(2);
- prefix.writeUInt16BE(password.length);
+ if(mode==='open'&&(
+    payload.length<=HEADER+TAG||
+    !payload.subarray(0,8).equals(MAGIC))){
+  throw Error('GRUK_VAULT_FORMAT_INVALID');
+ }
 
- const input=Buffer.concat([
-  prefix,password,payload
- ]);
+ const stat=fs.lstatSync(binary);
 
- return new Promise((resolve,reject)=>{
-  let settled=false;
-  let size=0;
-  const chunks=[];
+ if(!stat.isFile()||
+    stat.isSymbolicLink()||
+    (stat.mode&0o022)!==0||
+    (typeof process.getuid==='function'&&
+     stat.uid!==process.getuid())){
+  throw Error('GRUK_VAULT_ENGINE_INVALID');
+ }
 
-  const child=spawn(binary,[mode],{
-   stdio:['pipe','pipe','ignore'],
-   env:{PATH:'/usr/bin:/bin'}
-  });
+ fs.accessSync(binary,fs.constants.X_OK);
 
-  const timer=setTimeout(()=>{
-   child.kill('SIGKILL');
-   finish(false);
-  },60000);
+ if(busy)throw Error('GRUK_VAULT_BUSY');
 
-  function finish(ok,result){
-   if(settled)return;
-   settled=true;
-   clearTimeout(timer);
-   input.fill(0);
-   for(const chunk of chunks)chunk.fill(0);
+ busy=true;
 
-   if(ok)resolve(result);
-   else reject(Error('GRUK_VAULT_REJECTED'));
-  }
+ let input;
 
-  child.on('error',()=>finish(false));
+ try{
+  const expected=mode==='seal'
+   ?payload.length+HEADER+TAG
+   :payload.length-HEADER-TAG;
 
-  child.stdout.on('data',chunk=>{
-   if(settled){
-    chunk.fill(0);
-    return;
-   }
-   size+=chunk.length;
-   if(size>MAX+HEADER+TAG){
-    chunk.fill(0);
+  input=Buffer.alloc(2+password.length+payload.length);
+  input.writeUInt16BE(password.length);
+  password.copy(input,2);
+  payload.copy(input,2+password.length);
+
+  return await new Promise((resolve,reject)=>{
+   let size=0;
+   let failed=false;
+   let timer;
+   const chunks=[];
+
+   const child=spawn(binary,[mode],{
+    stdio:['pipe','pipe','ignore'],
+    shell:false,
+    env:{PATH:'/usr/bin:/bin'}
+   });
+
+   function abort(){
+    failed=true;
     child.kill('SIGKILL');
-    finish(false);
-    return;
+    child.stdin.destroy();
    }
-   chunks.push(chunk);
+
+   timer=setTimeout(abort,60000);
+
+   child.on('error',abort);
+   child.stdin.on('error',abort);
+   child.stdout.on('error',abort);
+
+   child.stdout.on('data',chunk=>{
+    if(failed){
+     chunk.fill(0);
+     return;
+    }
+
+    size+=chunk.length;
+
+    if(size>expected){
+     chunk.fill(0);
+     abort();
+     return;
+    }
+
+    chunks.push(chunk);
+   });
+
+   child.on('close',code=>{
+    clearTimeout(timer);
+
+    let result;
+
+    try{
+     if(failed||code!==0||size!==expected){
+      throw Error('GRUK_VAULT_REJECTED');
+     }
+
+     result=Buffer.concat(chunks,size);
+
+     if(mode==='seal'&&!result.subarray(0,8).equals(MAGIC)){
+      throw Error('GRUK_VAULT_OUTPUT_INVALID');
+     }
+
+     resolve(result);
+
+    }catch(e){
+     if(result)result.fill(0);
+     reject(e);
+
+    }finally{
+     for(const chunk of chunks)chunk.fill(0);
+    }
+   });
+
+   child.stdin.end(input,()=>input.fill(0));
   });
 
-  child.stdin.on('error',()=>{
-   child.kill('SIGKILL');
-   finish(false);
-  });
-
-  child.on('close',code=>{
-   if(code!==0||size===0){
-    finish(false);
-    return;
-   }
-   finish(true,Buffer.concat(chunks,size));
-  });
-
-  child.stdin.end(input);
- });
+ }finally{
+  if(input)input.fill(0);
+  busy=false;
+ }
 }
 
 module.exports={

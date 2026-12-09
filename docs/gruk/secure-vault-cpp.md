@@ -28,3 +28,22 @@ required before production activation.
 
 No runtime route, new service or database collection
 is introduced by this component.
+
+
+## Native memory and bridge hardening
+
+- Guarded allocations using sodium_malloc.
+- Mandatory memory locking for controlled native buffers.
+- Explicit native buffer zeroization.
+- Core dumps disabled in the native process.
+- Exact encrypted and decrypted output lengths.
+- Single concurrent invocation per Node.js process.
+- Executable ownership and permission validation.
+- Invalid envelope headers rejected before decryption.
+
+The V1 cryptographic format is unchanged.
+
+These controls do not establish executable authenticity,
+global concurrency isolation or complete process-memory
+protection. Trusted executable provisioning and independent
+recovery remain mandatory before real credential custody.
