@@ -1,11 +1,89 @@
 ﻿"use strict";
 
+const mongoose = require("mongoose");
 const Gasto = require("../../models/Gasto");
+const {
+  registrarMovimientoDesdeEvento,
+  construirCandidatoDesdeEvento
+} = require("../finanzas/caja.service");
 const eventBus = require("../eventos/eventBus");
 
 const {
   nextPaymentVersion
 } = require("../costos/costos.expense.version");
+
+
+async function transaccionGasto(fn) {
+  const session = await mongoose.startSession();
+
+  try {
+    return await session.withTransaction(
+      () => fn(session),
+      {
+        readConcern: { level: "snapshot" },
+        writeConcern: { w: "majority" },
+        readPreference: "primary"
+      }
+    );
+  } finally {
+    await session.endSession();
+  }
+}
+
+async function contabilizarGasto(eventName, payload, session) {
+  const event = {
+    eventName,
+    payload,
+    occurredAt: new Date()
+  };
+
+  const candidato = construirCandidatoDesdeEvento(event);
+
+  if (!candidato && payload.estadoPago === "pagado") {
+    throw Error("GASTO_CONTABILIZACION_NO_ACREDITADA");
+  }
+
+  const resultado = await registrarMovimientoDesdeEvento(
+    event, { session, emitirEvento: false }
+  );
+
+  if (candidato && resultado.ignorado) {
+    throw Error("GASTO_CONTABILIZACION_NO_ACREDITADA");
+  }
+
+  return resultado;
+}
+
+function notificarGasto(eventName, payload, resultado) {
+  if (!payload) return;
+
+  if (resultado?.creado && resultado.movimiento) {
+    const m = resultado.movimiento;
+    try {
+      eventBus.emit("CAJA_MOVIMIENTO_REGISTRADO", {
+        empresaId: m.empresaId,
+        sedeId: m.sedeId,
+        movimientoId: m._id,
+        origenTipo: m.origenTipo,
+        origenId: m.origenId,
+        direccion: m.direccion,
+        tipoAsiento: m.tipoAsiento,
+        monto: m.monto,
+        fecha: m.confirmadoAt
+      });
+    } catch (error) {
+      console.error("GRUK CAJA: fallo de notificacion",
+        error.message);
+    }
+  }
+
+  try {
+    eventBus.emit(eventName, payload);
+  } catch (error) {
+    console.error("GRUK Gastos: fallo de notificacion",
+      error.message);
+  }
+}
 
 async function registrarGasto({
   empresaId,
@@ -26,7 +104,9 @@ async function registrarGasto({
    * primero Mongo confirma la persistencia.
    * Solo después existe GASTO_REGISTRADO.
    */
-  const gasto = await Gasto.create({
+  const operacion = await transaccionGasto(
+    async session => {
+  const [gasto] = await Gasto.create([{
     empresaId,
     sedeId: sedeId || null,
     concepto,
@@ -40,10 +120,9 @@ async function registrarGasto({
     fecha,
     origen,
     metadata
-  });
+  }], { session });
 
-  try {
-    eventBus.emit("GASTO_REGISTRADO", {
+  const payload = {
       gastoId: gasto._id,
       empresaId: gasto.empresaId,
       sedeId: gasto.sedeId,
@@ -60,15 +139,19 @@ async function registrarGasto({
       sourceUpdatedAt: gasto.updatedAt,
       cajaReferencia:
         gasto.metadata?.cajaReferencia || null
-    });
-  } catch (error) {
-    console.error(
-      "GRUK Gastos: gasto persistido, fallo al emitir GASTO_REGISTRADO:",
-      error
-    );
-  }
+  };
 
-  return gasto;
+  const resultado = await contabilizarGasto(
+    "GASTO_REGISTRADO", payload, session
+  );
+
+  return { gasto, payload, resultado };
+  });
+
+  notificarGasto("GASTO_REGISTRADO",
+    operacion.payload, operacion.resultado);
+
+  return operacion.gasto;
 }
 
 async function actualizarEstadoPagoGasto({
@@ -77,6 +160,7 @@ async function actualizarEstadoPagoGasto({
   sedeId = null,
   estadoPago
 }) {
+  const operacion = await transaccionGasto(async session => {
   const filtro = {
     _id: gastoId,
     empresaId,
@@ -89,7 +173,7 @@ async function actualizarEstadoPagoGasto({
 
   let gasto = await Gasto.findOne(
     filtro
-  ).select("+_grukCostosVersionPago");
+  ).select("+_grukCostosVersionPago").session(session);
 
   if (!gasto) {
     const error = new Error(
@@ -104,7 +188,7 @@ async function actualizarEstadoPagoGasto({
     "desconocido";
 
   if (anterior === estadoPago) {
-    return gasto;
+    return { gasto };
   }
 
   const version = nextPaymentVersion(
@@ -112,7 +196,7 @@ async function actualizarEstadoPagoGasto({
   );
 
   const estadoAnterior =
-    gasto.estadoPago;
+    gasto.estadoPago || "desconocido";
 
   const filtroConcurrente = {
     ...filtro,
@@ -152,6 +236,7 @@ async function actualizarEstadoPagoGasto({
     },
 
     {
+      session,
       returnDocument: "after",
       runValidators: true,
       timestamps: false
@@ -170,10 +255,7 @@ async function actualizarEstadoPagoGasto({
     throw error;
   }
 
-  try {
-    eventBus.emit(
-      "GASTO_PAGO_ACTUALIZADO",
-      {
+  const payload = {
         gastoId: gasto._id,
         empresaId: gasto.empresaId,
         sedeId: gasto.sedeId,
@@ -192,16 +274,19 @@ async function actualizarEstadoPagoGasto({
           gasto.updatedAt,
         cajaReferencia:
           gasto.metadata?.cajaReferencia || null
-      }
-    );
-  } catch (error) {
-    console.error(
-      "GRUK Gastos: estado de pago persistido, fallo al emitir GASTO_PAGO_ACTUALIZADO:",
-      error
-    );
-  }
+      };
 
-  return gasto;
+  const resultado = await contabilizarGasto(
+    "GASTO_PAGO_ACTUALIZADO", payload, session
+  );
+
+  return { gasto, payload, resultado };
+  });
+
+  notificarGasto("GASTO_PAGO_ACTUALIZADO",
+    operacion.payload, operacion.resultado);
+
+  return operacion.gasto;
 }
 
 module.exports = {

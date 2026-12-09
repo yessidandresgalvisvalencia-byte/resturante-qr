@@ -1063,3 +1063,176 @@ for (const [nombre, valor] of [
     );
   });
 }
+
+
+const csGastos = require(
+  "../../core/gastos/gastos.service"
+);
+
+async function csPreparar() {
+  await bxPreparar();
+  await Gasto.deleteMany({
+    empresaId: EMPRESA_ID
+  });
+}
+
+async function csCrear(estadoPago = "pendiente") {
+  return csGastos.registrarGasto({
+    empresaId: EMPRESA_ID,
+    sedeId: SEDE_ID,
+    concepto: "Certificacion financiera CS",
+    categoria: "operativo",
+    monto: 1500.25,
+    estadoPago,
+    fecha: new Date(),
+    metodoPago: ""
+  });
+}
+
+async function csPago(gasto, estadoPago) {
+  return csGastos.actualizarEstadoPagoGasto({
+    gastoId: gasto._id,
+    empresaId: EMPRESA_ID,
+    sedeId: SEDE_ID,
+    estadoPago
+  });
+}
+
+async function csMovimientos(gasto) {
+  return MovimientoCaja.find({
+    empresaId: EMPRESA_ID,
+    origenTipo: "GASTO",
+    origenId: gasto._id
+  }).lean();
+}
+
+test("CS atomicidad: gasto pendiente sin salida",
+async () => {
+  await csPreparar();
+  const gasto = await csCrear();
+
+  assert.equal(gasto.estadoPago, "pendiente");
+  assert.ok(await Gasto.exists({_id: gasto._id}));
+  assert.equal((await csMovimientos(gasto)).length, 0);
+});
+
+test("CS atomicidad: gasto pagado contabilizado",
+async () => {
+  await csPreparar();
+  const gasto = await csCrear("pagado");
+
+  const movimientos = await csMovimientos(gasto);
+
+  assert.equal(movimientos.length, 1);
+  assert.equal(movimientos[0].monto, 1500.25);
+  assert.equal(movimientos[0].direccion, "SALIDA");
+  assert.equal(movimientos[0].tipoAsiento, "CONFIRMACION");
+});
+
+test("CS atomicidad: cambio de pago y reversion",
+async () => {
+  await csPreparar();
+  const gasto = await csCrear();
+
+  await csPago(gasto, "pagado");
+  assert.equal((await csMovimientos(gasto)).length, 1);
+
+  await csPago(gasto, "pagado");
+  assert.equal((await csMovimientos(gasto)).length, 1);
+
+  await csPago(gasto, "pendiente");
+
+  const movimientos = await csMovimientos(gasto);
+
+  assert.equal(movimientos.length, 2);
+  assert.ok(movimientos.some(
+    m => m.tipoAsiento === "REVERSION"
+  ));
+
+  assert.equal(
+    (await Gasto.findById(gasto._id)).estadoPago,
+    "pendiente"
+  );
+});
+
+test("CS atomicidad: fallo revierte gasto nuevo",
+async t => {
+  await csPreparar();
+
+  const antes = await Gasto.countDocuments({
+    empresaId: EMPRESA_ID
+  });
+
+  t.mock.method(MovimientoCaja, "create",
+    async (docs, options) => {
+      assert.ok(options.session.inTransaction());
+      throw Error("CS_FALLO_CONFIRMACION");
+    });
+
+  await assert.rejects(
+    () => csCrear("pagado"),
+    /CS_FALLO_CONFIRMACION/
+  );
+
+  assert.equal(await Gasto.countDocuments({
+    empresaId: EMPRESA_ID
+  }), antes);
+
+  assert.equal(await MovimientoCaja.countDocuments({}), 0);
+});
+
+test("CS atomicidad: fallo revierte cambio de pago",
+async t => {
+  await csPreparar();
+  const gasto = await csCrear();
+
+  const antes = await Gasto.collection.findOne({
+    _id: gasto._id
+  });
+
+  t.mock.method(MovimientoCaja, "create",
+    async () => {
+      throw Error("CS_FALLO_PAGO");
+    });
+
+  await assert.rejects(
+    () => csPago(gasto, "pagado"),
+    /CS_FALLO_PAGO/
+  );
+
+  assert.deepEqual(await Gasto.collection.findOne({
+    _id: gasto._id
+  }), antes);
+
+  assert.equal((await csMovimientos(gasto)).length, 0);
+});
+
+test("CS atomicidad: fallo revierte cambio a pendiente",
+async t => {
+  await csPreparar();
+  const gasto = await csCrear("pagado");
+
+  const antes = await Gasto.collection.findOne({
+    _id: gasto._id
+  });
+
+  const movimientos = await csMovimientos(gasto);
+
+  t.mock.method(MovimientoCaja, "create",
+    async () => {
+      throw Error("CS_FALLO_REVERSION");
+    });
+
+  await assert.rejects(
+    () => csPago(gasto, "pendiente"),
+    /CS_FALLO_REVERSION/
+  );
+
+  assert.deepEqual(await Gasto.collection.findOne({
+    _id: gasto._id
+  }), antes);
+
+  assert.deepEqual(
+    await csMovimientos(gasto), movimientos
+  );
+});

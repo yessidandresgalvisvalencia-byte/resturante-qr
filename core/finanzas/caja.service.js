@@ -620,7 +620,8 @@ async function registrarMovimientoDesdeEvento(
   opciones = {}
 ) {
   const {
-    emitirEvento = true
+    emitirEvento = true,
+    session: externa = null
   } = opciones;
   const candidato =
     construirCandidatoDesdeEvento(
@@ -637,11 +638,19 @@ async function registrarMovimientoDesdeEvento(
 
   let resultado;
 
+  if (externa && (
+    !externa.inTransaction() ||
+    emitirEvento ||
+    candidato.origenTipo !== "GASTO"
+  )) {
+    throw Error("CAJA_SESION_EXTERNA_INVALIDA");
+  }
+
   if (candidato.origenTipo === "GASTO") {
-    const session = await mongoose.startSession();
+    const session = externa || await mongoose.startSession();
 
     try {
-      resultado = await session.withTransaction(async () => {
+      const procesar = async () => {
         const gasto = await acreditarOrigenGasto(event, session);
 
         if (!gasto) {
@@ -712,13 +721,17 @@ async function registrarMovimientoDesdeEvento(
         return candidato.accion === "REVERSAR"
           ? reversarMovimiento(candidato, session)
           : confirmarMovimiento(candidato, session);
-      }, {
-        readConcern: { level: "snapshot" },
-        writeConcern: { w: "majority" },
-        readPreference: "primary"
-      });
+      };
+
+      resultado = externa
+        ? await procesar()
+        : await session.withTransaction(procesar, {
+            readConcern: { level: "snapshot" },
+            writeConcern: { w: "majority" },
+            readPreference: "primary"
+          });
     } finally {
-      await session.endSession();
+      if (!externa) await session.endSession();
     }
 
     if (resultado.ignorado) return resultado;
