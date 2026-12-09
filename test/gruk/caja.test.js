@@ -4,6 +4,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const mongoose = require("mongoose");
 const Venta = require("../../models/Venta");
+const Gasto = require("../../models/Gasto");
 
 const MovimientoCaja = require(
   "../../core/finanzas/models/MovimientoCaja"
@@ -18,6 +19,40 @@ const EMPRESA_ID =
   "507f1f77bcf86cd799439001";
 const SEDE_ID =
   "507f1f77bcf86cd799439002";
+
+async function prepararGastoCaja({
+  gastoId, monto, fecha, version,
+  estadoPago = "pagado", referencia = null
+}) {
+  const filtro = {
+    _id: new mongoose.Types.ObjectId(gastoId),
+    empresaId: new mongoose.Types.ObjectId(EMPRESA_ID),
+    sedeId: new mongoose.Types.ObjectId(SEDE_ID)
+  };
+
+  await Gasto.collection.updateOne(
+    filtro,
+    {
+      $set: {
+        concepto: "Gasto sintetico de prueba",
+        categoria: "otros",
+        monto,
+        estado: "registrado",
+        estadoPago,
+        metodoPago: "",
+        fecha: new Date(fecha),
+        updatedAt: new Date(version),
+        metadata: referencia
+          ? { cajaReferencia: referencia }
+          : {}
+      },
+      $setOnInsert: {
+        createdAt: new Date(fecha)
+      }
+    },
+    { upsert: true }
+  );
+}
 
 test.before(async () => {
   const uri =
@@ -43,12 +78,14 @@ test.before(async () => {
 test.after(async () => {
   await MovimientoCaja.deleteMany({});
   await Venta.deleteMany({ empresaId: EMPRESA_ID });
+  await Gasto.deleteMany({ empresaId: EMPRESA_ID });
   await mongoose.disconnect();
 });
 
 test.beforeEach(async () => {
   await MovimientoCaja.deleteMany({});
   await Venta.deleteMany({ empresaId: EMPRESA_ID });
+  await Gasto.deleteMany({ empresaId: EMPRESA_ID });
 });
 
 test("venta pagada crea una entrada canonica", () => {
@@ -215,6 +252,12 @@ test("pasar de pagado a pendiente crea reversion y elimina el efecto neto", asyn
   const gastoId =
     "507f1f77bcf86cd799439015";
 
+  await prepararGastoCaja({
+    gastoId, monto: 50000,
+    fecha: "2026-09-25T18:00:00Z",
+    version: "2026-09-25T18:00:00Z"
+  });
+
   await registrarMovimientoDesdeEvento(
     {
       eventName:
@@ -240,6 +283,13 @@ test("pasar de pagado a pendiente crea reversion y elimina el efecto neto", asyn
     },
     { emitirEvento: false }
   );
+
+  await prepararGastoCaja({
+    gastoId, monto: 50000,
+    fecha: "2026-09-25T18:00:00Z",
+    version: "2026-09-25T19:00:00Z",
+    estadoPago: "pendiente"
+  });
 
   await registrarMovimientoDesdeEvento(
     {
@@ -317,6 +367,14 @@ test("referencia economica explicita evita doble conteo entre documentos distint
       referencia
   };
 
+  await prepararGastoCaja({
+    gastoId: "507f1f77bcf86cd799439016",
+    monto: 70000,
+    fecha: "2026-09-25T20:00:00Z",
+    version: "2026-09-25T20:00:00Z",
+    referencia
+  });
+
   await registrarMovimientoDesdeEvento(
     {
       eventName:
@@ -389,6 +447,12 @@ test("reversion posterior elimina el efecto del periodo original sin simular ree
   const gastoId =
     "507f1f77bcf86cd799439018";
 
+  await prepararGastoCaja({
+    gastoId, monto: 90000,
+    fecha: "2026-08-10T12:00:00Z",
+    version: "2026-08-10T12:00:00Z"
+  });
+
   await registrarMovimientoDesdeEvento(
     {
       eventName:
@@ -414,6 +478,13 @@ test("reversion posterior elimina el efecto del periodo original sin simular ree
     },
     { emitirEvento: false }
   );
+
+  await prepararGastoCaja({
+    gastoId, monto: 90000,
+    fecha: "2026-08-10T12:00:00Z",
+    version: "2026-09-25T12:00:00Z",
+    estadoPago: "pendiente"
+  });
 
   await registrarMovimientoDesdeEvento(
     {
@@ -501,4 +572,184 @@ test("un evento de venta sin documento de origen no crea dinero", async () => {
   }, { emitirEvento: false });
   assert.equal(result.creado, false);
   assert.equal(await MovimientoCaja.countDocuments({}), 0);
+});
+
+
+const bwVersion = "2026-12-08T12:00:00Z";
+const bwGastoId = "507f1f77bcf86cd799439091";
+
+for (const [nombre, cambios] of [
+  ["inexistente", {
+    gastoId: "507f1f77bcf86cd799439092"
+  }],
+  ["otra empresa", {
+    empresaId: "507f1f77bcf86cd799439093"
+  }],
+  ["otra sede", {
+    sedeId: "507f1f77bcf86cd799439094"
+  }],
+  ["importe adulterado", {
+    monto: 1000.26
+  }],
+  ["version antigua", {
+    sourceUpdatedAt: "2026-12-08T11:00:00Z"
+  }],
+  ["referencia adulterada", {
+    cajaReferencia: "REFERENCIA-INCORRECTA"
+  }]
+]) {
+  test("BW origen financiero real: " + nombre,
+  async () => {
+    await prepararGastoCaja({
+      gastoId: bwGastoId,
+      monto: 1000.25,
+      fecha: bwVersion,
+      version: bwVersion
+    });
+
+    const antes = await MovimientoCaja.countDocuments({});
+    const gastoAntes = await Gasto.findById(bwGastoId).lean();
+
+    const resultado = await registrarMovimientoDesdeEvento({
+      eventName: "GASTO_REGISTRADO",
+      occurredAt: new Date(bwVersion),
+      payload: {
+        gastoId: bwGastoId,
+        empresaId: EMPRESA_ID,
+        sedeId: SEDE_ID,
+        monto: 1000.25,
+        estadoPago: "pagado",
+        metodoPago: "",
+        fecha: bwVersion,
+        sourceUpdatedAt: bwVersion,
+        ...cambios
+      }
+    }, { emitirEvento: false });
+
+    assert.equal(resultado.creado, false);
+    assert.equal(resultado.ignorado, true);
+    assert.equal(resultado.movimiento, null);
+    assert.equal(resultado.motivo,
+      "GASTO_ORIGEN_NO_ACREDITADO");
+
+    assert.equal(
+      await MovimientoCaja.countDocuments({}),
+      antes
+    );
+
+    assert.deepEqual(
+      await Gasto.findById(bwGastoId).lean(),
+      gastoAntes
+    );
+  });
+}
+
+
+const bxId = "507f1f77bcf86cd799439095";
+const bxFecha = "2026-12-08T12:00:00Z";
+
+function bxEvento(cambios = {}) {
+  return {
+    eventName: "GASTO_REGISTRADO",
+    occurredAt: new Date(bxFecha),
+    payload: {
+      gastoId: bxId,
+      empresaId: EMPRESA_ID,
+      sedeId: SEDE_ID,
+      monto: 1500.25,
+      estadoPago: "pagado",
+      metodoPago: "",
+      fecha: bxFecha,
+      sourceUpdatedAt: bxFecha,
+      ...cambios
+    }
+  };
+}
+
+async function bxPreparar() {
+  await prepararGastoCaja({
+    gastoId: bxId,
+    monto: 1500.25,
+    fecha: bxFecha,
+    version: bxFecha
+  });
+}
+
+async function bxEjecutar(evento = bxEvento()) {
+  return registrarMovimientoDesdeEvento(
+    evento, { emitirEvento: false }
+  );
+}
+
+test("BX confirmacion legitima conserva centavos",
+async () => {
+  await bxPreparar();
+
+  const resultado = await bxEjecutar();
+
+  assert.equal(resultado.creado, true);
+  assert.equal(resultado.movimiento.monto, 1500.25);
+  assert.equal(resultado.movimiento.direccion, "SALIDA");
+  assert.equal(await MovimientoCaja.countDocuments({}), 1);
+});
+
+test("BX evento repetido no duplica dinero", async () => {
+  await bxPreparar();
+
+  assert.equal((await bxEjecutar()).creado, true);
+  assert.equal((await bxEjecutar()).creado, false);
+
+  assert.equal(await MovimientoCaja.countDocuments({}), 1);
+});
+
+test("BX evento antiguo no reactiva gasto revertido",
+async () => {
+  await bxPreparar();
+  assert.equal((await bxEjecutar()).creado, true);
+
+  const version = "2026-12-08T13:00:00Z";
+
+  await prepararGastoCaja({
+    gastoId: bxId,
+    monto: 1500.25,
+    fecha: bxFecha,
+    version,
+    estadoPago: "pendiente"
+  });
+
+  const reversado = await bxEjecutar({
+    ...bxEvento({
+      estadoPagoAnterior: "pagado",
+      estadoPago: "pendiente",
+      sourceUpdatedAt: version
+    }),
+    eventName: "GASTO_PAGO_ACTUALIZADO"
+  });
+
+  assert.equal(reversado.creado, true);
+
+  const antiguo = await bxEjecutar();
+
+  assert.equal(antiguo.creado, false);
+  assert.equal(antiguo.ignorado, true);
+  assert.equal(await MovimientoCaja.countDocuments({}), 2);
+});
+
+test("BX concurrencia del mismo evento no duplica caja",
+async () => {
+  await bxPreparar();
+
+  await MovimientoCaja.init();
+
+  const resultados = await Promise.all(
+    Array.from({length: 8}, () => bxEjecutar())
+  );
+
+  assert.equal(resultados.filter(r => r.creado).length, 1);
+
+  assert.equal(await MovimientoCaja.countDocuments({
+    origenId: bxId,
+    empresaId: EMPRESA_ID,
+    tipoAsiento: "CONFIRMACION"
+  }), 1);
 });

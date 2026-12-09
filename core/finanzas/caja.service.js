@@ -550,6 +550,52 @@ async function reversarMovimiento(candidato) {
   });
 }
 
+
+async function acreditarOrigenGasto(event) {
+  const payload = event?.payload || {};
+
+  if (
+    !idValido(payload.gastoId) ||
+    !idValido(payload.empresaId) ||
+    (payload.sedeId != null && !idValido(payload.sedeId))
+  ) {
+    return false;
+  }
+
+  if (!payload.sourceUpdatedAt) return false;
+
+  const version = new Date(payload.sourceUpdatedAt);
+
+  if (!Number.isFinite(version.getTime())) {
+    return false;
+  }
+
+  const gasto = await Gasto.findOne({
+    _id: payload.gastoId,
+    empresaId: payload.empresaId,
+    sedeId: payload.sedeId || null,
+    estado: "registrado",
+    updatedAt: version
+  }).lean();
+
+  if (!gasto) return false;
+
+  try {
+    return (
+      cents(gasto.monto) === cents(payload.monto) &&
+      cents(gasto.monto) > 0n &&
+      (gasto.estadoPago || "desconocido") ===
+        (payload.estadoPago || "desconocido") &&
+      String(gasto.metodoPago || "") ===
+        String(payload.metodoPago || "") &&
+      String(gasto.metadata?.cajaReferencia || "") ===
+        String(payload.cajaReferencia || "")
+    );
+  } catch {
+    return false;
+  }
+}
+
 async function registrarMovimientoDesdeEvento(
   event,
   opciones = {}
@@ -567,6 +613,18 @@ async function registrarMovimientoDesdeEvento(
       movimiento: null,
       creado: false,
       ignorado: true
+    };
+  }
+
+  if (
+    candidato.origenTipo === "GASTO" &&
+    !(await acreditarOrigenGasto(event))
+  ) {
+    return {
+      movimiento: null,
+      creado: false,
+      ignorado: true,
+      motivo: "GASTO_ORIGEN_NO_ACREDITADO"
     };
   }
 
