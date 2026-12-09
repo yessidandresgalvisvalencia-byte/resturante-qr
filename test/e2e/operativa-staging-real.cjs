@@ -11,14 +11,14 @@ const dbName="gruk_operativa_staging_"+randomUUID().replace(/-/g,""),secret=rand
 const Empresa=require("../../models/Empresa"),Sede=require("../../models/sede"),Usuario=require("../../models/usuario"),Movimiento=require("../../models/MovimientoInventario"),Outbox=require("../../models/AuditoriaOperativaOutbox"),Seguimiento=require("../../models/AuditoriaOperativaSeguimiento"),Checkpoint=require("../../models/AuditoriaOperativaReconciliacion"),Historico=require("../../models/AuditoriaOperativaHistorico");
 let child,client,logs=[];
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function until(fn,ms=180000){const end=Date.now()+ms;while(Date.now()<end){const r=await fn();if(r)return r;await sleep(500);}throw Error("STAGING_TIMEOUT");}
+async function until(fn,ms=180000,phase="UNKNOWN"){const end=Date.now()+ms;while(Date.now()<end){const r=await fn();if(r)return r;await sleep(500);}throw Error("STAGING_TIMEOUT_"+phase);}
 async function portLibre(){const s=net.createServer();await new Promise(r=>s.listen(0,"127.0.0.1",r));const p=s.address().port;await new Promise(r=>s.close(r));return p;}
 async function arrancar(politica={}){
  const port=await portLibre(),base="http://127.0.0.1:"+port;
  logs=[];
  child=spawn(process.execPath,["app.js"],{env:{PATH:process.env.PATH,HOME:process.env.HOME,NODE_ENV:"test",PORT:String(port),MONGO_URI:URI,MONGO_DB:dbName,JWT_SECRET:secret,GRUK_AUDITORIA_OPERATIVA_AUTO:"true",GRUK_AUDITORIA_OPERATIVA_API:"true",GRUK_AUDITORIA_FINANCIERA_AUTO:"false",...politica},stdio:["ignore","pipe","pipe"]});
  for(const stream of [child.stdout,child.stderr])stream.on("data",v=>{logs.push(String(v).slice(0,2000));if(logs.length>60)logs.shift();});
- await until(async()=>{if(child.exitCode!==null)throw Error("APP_EXIT_"+child.exitCode);try{const r=await fetch(base+"/ready");return r.ok&&(await r.json()).ready===true;}catch{return false;}},60000);
+ await until(async()=>{if(child.exitCode!==null)throw Error("APP_EXIT_"+child.exitCode);try{const r=await fetch(base+"/ready");return r.ok&&(await r.json()).ready===true;}catch{return false;}},60000,"APPLICATION_READINESS");
  return base;
 }
 async function parar(){if(client){client.disconnect();client=null;}if(child&&child.exitCode===null){const c=child;const exited=new Promise(r=>c.once("exit",r));c.kill("SIGTERM");await Promise.race([exited,sleep(3000)]);if(c.exitCode===null&&c.signalCode===null){c.kill("SIGKILL");await exited;}}child=null;}
@@ -47,17 +47,17 @@ async function main(){
  let recibido=null;
  client=io(base,{auth:{token},forceNew:true,reconnection:false});
  client.on("gruk:auditoria:operativa:alerta",(a,ack)=>{if(a.control==="AO-C034")recibido=a;ack({recibida:true,clave:a.clave});});
- await until(()=>client.connected,15000);
+ await until(()=>client.connected,15000,"SOCKET_CONNECTION");
  await Movimiento.create({...scope,tipo:"salida",motivo:"desperdicio",cantidad:2,stockAnterior:5,stockNuevo:3,costoUnitario:1000,fecha:new Date()});
  await Movimiento.create({empresaId:externa._id,sedeId:sedeExterna._id,tipo:"salida",motivo:"desperdicio",cantidad:2,stockAnterior:5,stockNuevo:3,costoUnitario:1000,fecha:new Date()});
  // No invocation of the audit service from the test. Real cron/change streams drive it.
- await until(async()=>Outbox.exists({...scope,control:"AO-C034"}),180000);
+ await until(async()=>Outbox.exists({...scope,control:"AO-C034"}),180000,"ALERT_CREATION");
  const historial=await inbox(token);assert.equal(historial.status,200);
  const alerta=(await historial.json()).alertas.find(a=>a.control==="AO-C034");
  assert.ok(alerta);assert.match(alerta.mensaje,/1 de 1/);assert.match(alerta.recomendacion,/Plan de solución/);
  assert.equal((await (await inbox(otro)).json()).alertas.length,0);
- await until(()=>recibido,330000);assert.equal(recibido.clave,alerta.clave);
- await until(()=>Outbox.exists({...scope,clave:alerta.clave,estado:"RECIBIDA"}),20000);
+ await until(()=>recibido,330000,"SOCKET_DELIVERY");assert.equal(recibido.clave,alerta.clave);
+ await until(()=>Outbox.exists({...scope,clave:alerta.clave,estado:"RECIBIDA"}),20000,"RECEIPT_PERSISTENCE");
  await parar();base=await arrancar(piloto);
  const despues=(await (await inbox(token)).json()).alertas.filter(a=>a.clave===alerta.clave);
  assert.equal(despues.length,1);assert.equal(despues[0].estado,"RECIBIDA");
