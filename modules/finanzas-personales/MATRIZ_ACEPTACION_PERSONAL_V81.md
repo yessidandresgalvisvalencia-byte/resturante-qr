@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r224 — 5 de diciembre de2026 (Colombia)
+## Corte vigente r225 — 10 de diciembre de2026 (Colombia)
+
+HEAD5b4b933/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [CATALOGO_EVENTOS_OUTBOX_BUS_V81.md](CATALOGO_EVENTOS_OUTBOX_BUS_V81.md) conserva hallazgo, plan, aceptación, evidencia, límites y siguiente paso.
+
+Un bloque: catálogo compartido de19 tipos corrige rechazo de SALDO_CUENTA_RECONCILIADO/DECISION_PROOF_REGISTRADA por bus. Publicador/realtime/consumidor reales con Mongo/socket simulados validan acuse, dueño, revocación y deduplicación tras respuesta perdida; originales intactos.55 dirigidas; módulo2400/9 omitidas; ci:personal349/4. Ensayo físico ampliado, no ejecutado.
+
+Siguiente: ensayos físicos de avisos/lector cuando el entorno lo permita; revisión/reconciliación de Outbox en cuarentena, identidad/sesiones/derechos. CI exacta sin runs/Mongo/#407/custodia/backup-RPO-RTO/históricos/seguridad/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+## Antecedente r224 — 5 de diciembre de2026 (Colombia)
 
 HEAD2a8b20f/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [OPERACION_REVERIFICACION_ENSAYO_V81.md](OPERACION_REVERIFICACION_ENSAYO_V81.md) conserva plan, aceptación, operación/evidencia, límites y siguiente paso.
 

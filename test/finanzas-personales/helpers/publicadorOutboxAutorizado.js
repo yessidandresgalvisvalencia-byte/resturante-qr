@@ -22,6 +22,14 @@ async function probarPublicadorOutboxAutorizado(usuarioExistente){
  let fallar=true,llamadas=0;const receptor=async e=>{if(e.eventId!==aviso.eventId)return;llamadas++;if(fallar)throw Error("DETALLE_PRIVADO");};personalEventBus.on("GASTO_REGISTRADO",receptor);
  try{await assert.rejects(P.publicar({_id:aviso._id}),e=>e.code==="OUTBOX_PERSONAL_NO_CONFIRMADO");assert.equal((await O.findById(aviso._id).lean()).estado,"ERROR");fallar=false;assert.equal(await P.publicar({_id:aviso._id}),false);await O.updateOne({_id:aviso._id,usuarioId:u,estado:"ERROR"},{$set:{reintentarEn:new Date(Date.now()-1)}});assert.equal(await P.publicar({_id:aviso._id}),true);const confirmado=await O.findById(aviso._id).lean();assert.equal(confirmado.estado,"PUBLICADO");assert.equal(confirmado.acuseVersion,"FP_ACUSE_BUS_V1");assert.ok(confirmado.consumidoresConfirmados>=1);assert.equal(llamadas,2);assert.deepEqual(confirmado.payload,aviso.payload);}finally{personalEventBus.off("GASTO_REGISTRADO",receptor);}
  console.log("FP_ACUSE_BUS_OUTBOX_V1: rechazo async conserva ERROR y reintento confirma versión/evento sin cambiar fuente financiera");
+ for(const nombre of ["SALDO_CUENTA_RECONCILIADO","DECISION_PROOF_REGISTRADA"]){
+  const [nuevo]=await O.create([{usuarioId:u,eventId:"OUTBOX_CATALOGO_ENSAYO_"+crypto.randomUUID(),eventName:nombre,aggregateId:new mongoose.Types.ObjectId(),payload:{sintetico:true,sinEfectoFinanciero:true}}]);let recibidos=0;
+  const receptorCatalogo=async e=>{if(e.eventId!==nuevo.eventId)return;assert.equal(e.usuarioId,String(u));assert.equal(e.eventName,nombre);assert.deepEqual(e.payload,nuevo.payload);recibidos++;};
+  personalEventBus.on(nombre,receptorCatalogo);
+  try{assert.equal(await P.publicar({_id:nuevo._id}),true);const guardado=await O.findById(nuevo._id).lean();assert.equal(guardado.estado,"PUBLICADO");assert.equal(guardado.eventId,nuevo.eventId);assert.deepEqual(guardado.payload,nuevo.payload);assert.equal(guardado.acuseVersion,"FP_ACUSE_BUS_V1");assert.equal(recibidos,1);assert.equal(await P.publicar({_id:nuevo._id}),false);assert.equal(recibidos,1);}finally{personalEventBus.off(nombre,receptorCatalogo);}
+ }
+ assert.deepEqual(await foto(),antes);
+ console.log("FP_OUTBOX_CATALOGO19_V1: conciliación de cuenta/registro de decisión atraviesan bus y acuse, sin cambiar fuentes/caja");
  await require("./consumidorRecuperableAutorizado").probarConsumidorRecuperableAutorizado();
  await require("./recordatoriosOutboxAutorizados").probarRecordatoriosOutboxAutorizados();
  assert.deepEqual(await foto(),antes);
