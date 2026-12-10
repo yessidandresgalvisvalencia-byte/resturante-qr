@@ -328,7 +328,7 @@ test("MongoDB real: transferencia propia simultánea aplica un solo débito y un
   await Cuenta.collection.updateOne({_id:destino._id},{$set:{moneda:"USD"}});
   await assert.rejects(
    ()=>transferir(usuarioId,{...args,montoMinor:1000,externalId:crypto.randomUUID()}),
-   e=>e.statusCode===404
+   e=>e.statusCode===409&&/Cuentas propias activas/.test(e.message)
   );
   assert.equal((await Cuenta.findById(origen._id)).saldoMinor,65000);
   assert.equal((await Cuenta.findById(destino._id)).saldoMinor,55000);
