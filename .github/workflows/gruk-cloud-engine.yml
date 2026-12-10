@@ -85,7 +85,11 @@ jobs:
           import json,sys
           rows=[json.loads(x) for x in open(sys.argv[1])]
           passed={x['Test'] for x in rows if x.get('Action')=='pass' and x.get('Test')}
-          assert len(passed)==58
+          assert len(passed)==68
+          assert sum(t.startswith('TestBackup') for t in passed)==10
+          assert 'TestBackupRecoveryPrimaryLost' in passed
+          assert 'TestBackupHealthCorruption' in passed
+          assert 'TestBackupCapacityDeduplicated' in passed
           assert sum(t.startswith('TestTransfer') for t in passed)==10
           assert sum(t.startswith('TestReplica') for t in passed)==8
           assert not any(x.get('Action') in ('fail','skip') for x in rows)
@@ -93,7 +97,7 @@ jobs:
           assert 'TestPhysicalCatalogIntegration' in passed
           assert any('GRUK_GO_POSTGRES_PHYSICAL_RECOVERY_OK' in x.get('Output','') for x in rows)
           assert any('GRUK_GO_CPP_NODE_AGE_RECOVERY_OK' in x.get('Output','') for x in rows)
-          print('GRUK_CLOUD_CERTIFICATION_58_OK')
+          print('GRUK_CLOUD_CERTIFICATION_68_OK')
           PY
 
   cloud-catalog:
