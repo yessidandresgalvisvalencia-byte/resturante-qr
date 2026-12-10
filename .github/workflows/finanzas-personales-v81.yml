@@ -2,7 +2,7 @@ name: Finanzas Personales V81 - Precision e Integridad
 on:
   workflow_dispatch:
   push:
-    branches: [feature/finanzas-personales]
+    branches: [feature/finanzas-personales, integration/fp-hormiga-clasificacion-credito-v81]
     paths:
       - 'modules/finanzas-personales/services/**'
       - 'modules/finanzas-personales/services/*V81.service.js'

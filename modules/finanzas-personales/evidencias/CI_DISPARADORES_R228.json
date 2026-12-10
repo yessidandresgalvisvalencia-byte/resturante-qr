@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "revision": "r228",
+  "corteColombia": "2026-12-10",
+  "headInicial": "74ca61cca5bafa622b4564fe87eec65fe3380c53",
+  "arbolInicial": "2f00500a9b51b5e318305723930a300a27778963",
+  "base": "feature/finanzas-personales",
+  "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "rama": "integration/fp-hormiga-clasificacion-credito-v81",
+  "actionsHeadInicial": {
+    "total_count": 0,
+    "workflow_runs": []
+  },
+  "workflows": [
+    {
+      "id": 387933482,
+      "archivo": ".github/workflows/finanzas-personales-v81.yml",
+      "estadoApi": "active",
+      "jobsSinCambios": 8
+    },
+    {
+      "id": 388695132,
+      "archivo": ".github/workflows/finanzas-personales-ci.yml",
+      "estadoApi": "active",
+      "jobsSinCambios": 4
+    }
+  ],
+  "validacionYaml": {
+    "loader": "PyYAML BaseLoader",
+    "ramasPushAntes": [
+      "feature/finanzas-personales"
+    ],
+    "ramasPushDespues": [
+      "feature/finanzas-personales",
+      "integration/fp-hormiga-clasificacion-credito-v81"
+    ],
+    "restoDelDocumentoIdentico": true,
+    "permissions": {
+      "contents": "read"
+    },
+    "pullRequestSinCambios": true
+  },
+  "integracion": {
+    "mergeable": false,
+    "mergeable_state": "dirty",
+    "comparacionHeadABase": {
+      "status": "behind",
+      "ahead_by": 0,
+      "behind_by": 692,
+      "mergeBase": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+      "files": []
+    },
+    "causaAusenciaRuns": "NO_DEMOSTRADA",
+    "coberturaPushIntegrationAntes": false
+  },
+  "acceso": {
+    "despachoNuevoEnConector": false,
+    "coleccionWorkflowsFetch": "INVALID_ARGUMENT",
+    "workflowIndividualFetch": "OK",
+    "interfazWorkflow": "SIN_SESION_INICIADA",
+    "autenticacionNoSolicitada": true
+  },
+  "pruebas": {
+    "contratos": {
+      "aprobadas": 21,
+      "omitidas": 0,
+      "fallos": 0,
+      "duracionMs": 150.892178
+    },
+    "ciPersonal": {
+      "aprobadas": 349,
+      "omitidas": 4,
+      "fallos": 0,
+      "duracionMs": 1754.599679
+    }
+  },
+  "ciRemotaVerificada": false,
+  "despliegueRender": false,
+  "gatesModificados": false,
+  "fuenteOficial": "https://docs.github.com/en/actions/how-tos/troubleshoot-workflows"
+}

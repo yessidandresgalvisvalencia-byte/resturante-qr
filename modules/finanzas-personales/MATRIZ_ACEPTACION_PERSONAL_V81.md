@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r227 — 10 de diciembre de2026 (Colombia)
+## Corte vigente r228 — 10 de diciembre de2026 (Colombia)
+
+HEAD74ca61c/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [CI_RAMA_INTEGRACION_V81.md](CI_RAMA_INTEGRACION_V81.md) y evidencias/CI_DISPARADORES_R228.json conservan diagnóstico, configuración, pruebas, límites y siguiente paso.
+
+Cobertura push agrega rama exacta de integración en dos workflows personales activos;12 jobs/filtros/permisos/gates iguales.21 contratos y ci:personal349/4 omitidas aprobados. Interfaz pública sin sesión no permitió despacho. Dirty en PR contradice comparación base-ancestro; no se inventa causa ni se fuerza historia. Verificación remota por SHA pendiente hasta observar runs/resultados.
+
+Siguiente: observar ejecución real de source/checkpoint; investigar jobs si aparecen, sin reducir gates. CI/Mongo/#407/custodia/backup-RPO-RTO/históricos/seguridad/dispositivos/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+## Antecedente r227 — 10 de diciembre de2026 (Colombia)
 
 HEAD3aa2d01/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [COMPRA_EXPLICACION_PROTEGIDA_V81.md](COMPRA_EXPLICACION_PROTEGIDA_V81.md) conserva hallazgo, plan, aceptación, evidencia, límites y siguiente paso.
 
