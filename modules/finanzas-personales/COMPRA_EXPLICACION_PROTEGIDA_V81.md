@@ -52,7 +52,7 @@ Persisten CI exacta sin ejecuciones observables; #407/custodio/anclas/auditoría
 
 ## Publicación y siguiente paso
 
-Pendiente registrar SHA/árbol y Actions exacta tras publicación expected_sha/force:false. El checkpoint documental hijo conserva evidencia sin autoidentificarse; obtener su SHA en HEAD de #389 y el código probado en su padre.
+Código publicado 213479e01e6a1f60a9af46ff2335f0b1215447d8, árbolac14c934e218a3c954956705f9e65f0a9d03184d, padre3aa2d017af1d2cf585843ad0b88e8369ad4d2e89. Seis rutas personales; árbol remoto igual a git write-tree local. Publicación expected_sha/force:false. Actions REST del SHA de código sin filtro de evento, 10 de diciembre de2026 a las04:50:59 Colombia: total_count:0/workflow_runs:[]. No hay CI verde verificable; causa no demostrada. El checkpoint documental hijo conserva evidencia sin autoidentificarse; obtener su SHA en HEAD de #389 y el código probado en su padre.
 
 Revisar HEAD/base/instrucciones/CI al retomar. Ejecutar ensayos autorizados de compra/avisos/recuperación cuando el entorno lo permita. Continuar recuperación con evidencia de efectos/consumidores actuales e identidad/sesiones/derechos; revisar explicaciones que mezclen nombres de registros con instrucciones, sin cambios cosméticos ni repetir bloques cerrados. Obtener evidencia independiente e informe final antes de integración/despliegue.
 
