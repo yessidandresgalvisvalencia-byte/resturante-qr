@@ -53,7 +53,7 @@ Persisten CI exacta sin ejecuciones observables; #407/custodio/anclas/auditoría
 
 ## Publicación y siguiente paso
 
-Pendiente registrar SHA/árbol y Actions exacta tras publicación expected_sha/force:false. Checkpoint documental hijo conserva evidencia sin autoidentificarse; obtenerlo del HEAD de #389, cuyo padre identifica el código probado.
+Código publicado f06131d972acc557b0b5f92fbdbf04405eb9e0f3, árbol0583513824d7ac84584a4a55c394c39670630a7b, padre5b4b933e8f80fbea09af9b58ed11ea4ff07330ee. Ocho rutas personales; árbol remoto igual a git write-tree local. Publicación expected_sha/force:false. Actions REST del SHA de código sin filtro de evento, 10 de diciembre de2026 a las02:45:31 Colombia: total_count:0/workflow_runs:[]. No hay CI verde verificable; causa no demostrada. Checkpoint documental hijo conserva evidencia sin autoidentificarse; obtenerlo del HEAD de #389, cuyo padre identifica el código probado.
 
 Próxima ejecución: revisar HEAD/base/instrucciones/CI y pendientes. Ensayar los dos avisos y el lector de recuperación en Mongo físico autorizado cuando haya acceso. Continuar revisión/reconciliación de Outbox en cuarentena, revocación de sesiones e identidad/derechos actuales antes de promoción, sin borrar marcas ni reactivar accesos desde copias. Obtener evidencias independientes e informe final antes de integración/despliegue.
 
