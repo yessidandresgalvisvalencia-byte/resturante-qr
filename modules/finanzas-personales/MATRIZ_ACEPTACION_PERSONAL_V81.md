@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r226 — 10 de diciembre de2026 (Colombia)
+## Corte vigente r227 — 10 de diciembre de2026 (Colombia)
+
+HEAD3aa2d01/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [COMPRA_EXPLICACION_PROTEGIDA_V81.md](COMPRA_EXPLICACION_PROTEGIDA_V81.md) conserva hallazgo, plan, aceptación, evidencia, límites y siguiente paso.
+
+Un bloque: evaluación de compra separa concepto registrado del texto del asesor; etiqueta con órdenes/saltos ya no rompe seis líneas ni acción final. Cálculos, fechas/gates C2 y concepto estructurado intactos.56 dirigidas; módulo2416/9 omitidas; ci:personal349/4. DOM/snapshots simulados; fixture físico preparado, no ejecutado.
+
+Siguiente: ensayos físicos y recuperación con efectos/consumidores actuales, identidad/sesiones/derechos; revisión de explicaciones con nombres no confiables. CI exacta sin runs/Mongo/#407/custodia/backup-RPO-RTO/históricos/seguridad/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+## Antecedente r226 — 10 de diciembre de2026 (Colombia)
 
 HEAD486ff14/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [REVISION_OUTBOX_RESTAURADA_V81.md](REVISION_OUTBOX_RESTAURADA_V81.md) conserva plan, aceptación, evidencia, límites y siguiente paso.
 

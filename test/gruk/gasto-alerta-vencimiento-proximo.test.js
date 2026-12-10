@@ -47,7 +47,8 @@ test("evaluación solo lectura integra advertencia de compromiso protegido sin a
   assert.equal(r.estado,"CABE");
   assert.equal(r.restanteMinor,17000000);
   assert.equal(r.alerta?.montoMinor,80000000);
-  assert.match(r.mensaje,/Arriendo/);
+  assert.equal(r.alerta.concepto,"Arriendo");
+  assert.doesNotMatch(r.mensaje,/Arriendo/);
   assert.match(r.mensaje,/ya está separado del disponible/);
  }finally{home.obtener=original;delete require.cache[servicio];}
 });
