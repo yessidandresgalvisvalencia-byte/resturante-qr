@@ -2,6 +2,24 @@
 
 Corte: 10 de diciembre de 2026 (Colombia). Un bloque seleccionado: cerrar recursos del ensayo incluso cuando su callback no alcanza finally. Solo infraestructura de pruebas de Finanzas Personales; sin código financiero, dependencias, workflows, ramas de otros productos, datos reales, merge o Render.
 
+## Resultado vigente
+
+Fuente `33356a413e87dd148c35367ff2617498a41c6df8`, árbol `15dcc6ec5813bbc36ddc560b7127b3bbe4c70854`. [Seguridad y Pruebas](https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48573014498) y [Precisión e Integridad](https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48573014429) aprobaron sus 12 jobs en primer intento. Bloque completo dentro del alcance de pruebas; no es una autorización de producción.
+
+| Evidencia real | Resultado |
+| --- | --- |
+| Node 20.20.2, módulo | 2427 aprobadas, 9 omitidas, 0 fallos; núcleo 85 y contratos 61 aprobados |
+| Timeout inducido, runner hijo | Verificado también en CI: salida 1, HTTP cerrado, vigilante no disparado; el fallo original se conserva |
+| Mongo autorizado | 111 aprobadas, 0 omisiones/fallos |
+| Chromium/backend/rutas/Mongo | 33 aprobadas, 0 omisiones/fallos; 112669 ms, primer intento |
+| Respaldo sintético existente | 68 colecciones, 6 documentos, 47054 bytes; captura153ms/restauración1346ms/edad1424ms; cuarentena vigente, sin custodia/RPO productivos |
+
+No se atribuye la diferencia de duración frente a otros runs a una mejora causal ni se garantiza el presupuesto de120s por un resultado. La prueba de error inducido verifica la ruta antes retenida por HTTP; un proceso externo que ignore su API sigue fuera de esa garantía. No se aumentaron límites, omitieron escenarios o alteraron gates.
+
+`node scripts/gruk-personal-ledger-mutability-audit.js --enforce` conserva salida1 y falta de evidencias independientes de #407; no detecta sus patrones revisados, lo que no certifica inmutabilidad. Sin merge ni despliegue Render. Checkpoint documental hijo: consultar HEAD de #389; evidencia estructurada en `evidencias/CI_CIERRE_CANCELACION_R230.json`. Próximo paso: ampliar recuperación representativa, resolver las dos moderadas dev y completar custodia/evidencias operativas, manteniendo seguimiento de variabilidad del navegador.
+
+Los pendientes de CI de las secciones siguientes corresponden al plan antes de publicar y quedan sustituidos por este resultado vigente.
+
 ## Entrada verificada y plan
 
 HEAD de #389:4c9f28370fd2a78cdb2f3eff5d1a4dec25384810; árbol1825b8364ceb44bf34446b9f89847977cd6c6b1c, coincidente con índice local. Base feature/finanzas-personales en652126a03f19fbec3c529cad1e84bff11cd3699e; integración integration/fp-hormiga-clasificacion-credito-v81. PR abierto/no fusionado. #407 es issue abierto, cuerpo/cuatro comentarios revisados, sin evidencia independiente nueva. CI de entrada del checkpoint:run48560747338 success. Releídos README raíz/módulo, matriz/r229; sin AGENTS.md en checkout, aplican instrucciones del usuario. No se usa el HEAD antiguo del checkout para construir commits.

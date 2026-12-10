@@ -1,0 +1,210 @@
+{
+  "revision": "r230",
+  "corteColombia": "2026-12-10",
+  "headInicial": "4c9f28370fd2a78cdb2f3eff5d1a4dec25384810",
+  "arbolInicial": "1825b8364ceb44bf34446b9f89847977cd6c6b1c",
+  "base": "feature/finanzas-personales",
+  "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "rama": "integration/fp-hormiga-clasificacion-credito-v81",
+  "sourceSha": "33356a413e87dd148c35367ff2617498a41c6df8",
+  "sourceTree": "15dcc6ec5813bbc36ddc560b7127b3bbe4c70854",
+  "bloques": 1,
+  "alcance": "Cierre/cancelación de recursos del ensayo de navegador personal",
+  "controles": {
+    "timeoutPadreMs": 120000,
+    "timeoutJobMin": 8,
+    "concurrencia": 2,
+    "nombresLiteralesIntactos": 26,
+    "asercionesConteoIntacto": 1222,
+    "workflowsModificados": false,
+    "aplicacionModificada": false,
+    "dependenciasModificadas": false
+  },
+  "local": {
+    "dirigidas": {
+      "aprobadas": 21,
+      "omitidas": 0,
+      "fallos": 0
+    },
+    "modulo": {
+      "aprobadas": 2427,
+      "omitidas": 9,
+      "fallos": 0,
+      "duracionMs": 29121.264513
+    },
+    "ciPersonal": {
+      "aprobadas": 349,
+      "omitidas": 4,
+      "fallos": 0,
+      "duracionMs": 1866.535216
+    },
+    "falloInducido": {
+      "httpReal": true,
+      "timeoutTestMs": 100,
+      "salidaHijo": 1,
+      "vigilanteDisparado": false,
+      "confirmaCierre": true,
+      "resultadoPadre": "APROBADO"
+    }
+  },
+  "runs": [
+    {
+      "id": 48573014498,
+      "name": "GRUK Finanzas Personales - Seguridad y Pruebas",
+      "sha": "33356a413e87dd148c35367ff2617498a41c6df8",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48573014498"
+    },
+    {
+      "id": 48573014429,
+      "name": "Finanzas Personales V81 - Precision e Integridad",
+      "sha": "33356a413e87dd148c35367ff2617498a41c6df8",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48573014429"
+    }
+  ],
+  "gate407": {
+    "estadoIssue": "open",
+    "comentarios": 4,
+    "enforceSalida": 1,
+    "patronesDetectados": 0,
+    "certificaInmutabilidad": false,
+    "faltantes": [
+      "Permisos MongoDB de producción",
+      "Anclajes independientes",
+      "Cobertura completa de escrituras"
+    ]
+  },
+  "aceptacionGlobal": false,
+  "datosRealesModificados": false,
+  "despliegueRender": false,
+  "mergeFeature": false,
+  "mergeMain": false,
+  "jobs": [
+    {
+      "id": 149245898871,
+      "name": "evaluar-remediacion-restante-v81",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149245899156,
+      "name": "redis-integration-v81",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149245899311,
+      "name": "probar-parche-proxy-v81",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149245899374,
+      "name": "browser-recuperacion-personal-v81",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149245899405,
+      "name": "mongo-integration-v81",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149245899473,
+      "name": "mongo-privileges-v81",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149245899567,
+      "name": "probar-parches-http-v81",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149245899595,
+      "name": "test-v81",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149245898791,
+      "name": "auditoria-dependencias",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149245899243,
+      "name": "auditoria-desarrollo",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149245899249,
+      "name": "concurrencia-mongo",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149245899282,
+      "name": "pruebas-financieras",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "remoto": {
+    "jobsAprobados": 12,
+    "jobsFallidos": 0,
+    "intento": 1,
+    "node": [
+      "v20.20.2"
+    ],
+    "modulo": {
+      "aprobadas": 2427,
+      "omitidas": 9,
+      "fallos": 0
+    },
+    "nucleo": {
+      "aprobadas": 85,
+      "omitidas": 0,
+      "fallos": 0
+    },
+    "contratos": {
+      "aprobadas": 61,
+      "omitidas": 0,
+      "fallos": 0
+    },
+    "mongoAutorizado": {
+      "job": 149245899473,
+      "aprobadas": 111,
+      "omitidas": 0,
+      "fallos": 0,
+      "duracionMs": 101939.314674
+    },
+    "browserBackend": {
+      "job": 149245899473,
+      "aprobadas": 33,
+      "omitidas": 0,
+      "fallos": 0,
+      "duracionMs": 112669.06137,
+      "reintentos": 0
+    },
+    "falloInducidoNode20": {
+      "job": 149245899595,
+      "subtest": 459,
+      "resultado": "APROBADO: verifica salida1 por timeout100ms y cierreHTTP sin vigilante"
+    }
+  },
+  "limites": [
+    "No demuestra presupuesto120s estable ni cierre de Chromium que ignore API",
+    "No aplica a servidor/datos de producción",
+    "#407 y custodia/roles/índices de producción pendientes",
+    "2 moderadas dev pendientes y semilla de backup representativa por ampliar"
+  ]
+}

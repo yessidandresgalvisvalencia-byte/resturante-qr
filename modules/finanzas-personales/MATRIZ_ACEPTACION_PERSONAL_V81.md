@@ -4,7 +4,7 @@
 
 HEAD4c9f283/base652126a verificados; #389 abierto/no fusionado, #407 abierto/cuatro comentarios. [CI_CIERRE_CANCELACION_NAVEGADOR_V81.md](CI_CIERRE_CANCELACION_NAVEGADOR_V81.md) conserva plan, aceptación, evidencia, límites y siguiente paso.
 
-Un bloque: recursos del ensayo se cierran al abortar, en paralelo/idempotentes y con espera acotada; HTTP activo/fetch cancelable y aperturas tardías cerradas. El timeout real del hijo conserva salida1 y no retiene HTTP.21 dirigidas aprobadas;módulo2427/9 omitidas y ci:personal349/4. CI exacta pendiente. Mismos33 escenarios, conteo1222 asserts,120s y job8min; aplicación, dependencias y workflows intactos.
+Un bloque: recursos del ensayo se cierran al abortar, en paralelo/idempotentes y con espera acotada; HTTP activo/fetch cancelable y aperturas tardías cerradas. El timeout real del hijo conserva salida1 y no retiene HTTP.21 dirigidas aprobadas;módulo2427/9 omitidas y ci:personal349/4. Fuente33356a4:12/12 jobs aprobados en primer intento; Mongo111/111 y navegador/backend33/33 en112,7s. La variabilidad total sigue bajo seguimiento. Mismos33 escenarios, conteo1222 asserts,120s y job8min; aplicación, dependencias y workflows intactos.
 
 Siguiente: verificar CI normal/cierre y duración sin ocultar fallos; ampliar semilla de recuperación y resolver2 moderadas dev. #407/custodia/retención/RPO-RTO/producción/históricos/dispositivos/carga/compatibilidad pendientes. Sin merge ni Render; tarea activa.
 
