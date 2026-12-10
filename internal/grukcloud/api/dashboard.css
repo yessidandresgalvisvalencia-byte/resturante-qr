@@ -1,0 +1,40 @@
+.gruk-cloud-panel {
+  font-family: system-ui, sans-serif;
+  color: #23394b;
+  padding: 24px;
+  background: #f4f7fa;
+  border-radius: 14px;
+}
+.gruk-cloud-panel h2 {
+  font-size: 24px;
+  margin: 0 0 14px;
+}
+.gruk-cloud-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit,minmax(190px,1fr));
+  gap: 16px;
+}
+.gruk-cloud-card {
+  background: #fff;
+  border: 1px solid #dce5eb;
+  border-radius: 12px;
+  padding: 18px;
+}
+.gruk-cloud-card h3 {
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+.gruk-cloud-value {
+  font-size: 19px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.gruk-cloud-warning {
+  color: #795820;
+  background: #fff5df;
+  padding: 12px;
+  border-radius: 8px;
+}

@@ -96,8 +96,15 @@ app.use("/api/restaurants", restaurantRoutes);
 app.post("/api/onboarding/login", async (req,res,next)=>{
   try {
     const usuario=String(req.body?.usuario||"").trim();
-    const password=String(req.body?.password||"");
-    if(!usuario||!password||usuario.length>120||password.length>200)return next();
+    const password=req.body?.password;
+    if(
+      !usuario ||
+      usuario.length>120 ||
+      !require("./core/auth/passwordPolicy").passwordCompatible(password)
+    )return res.status(400).json({
+      ok:false,
+      error:"Credenciales inválidas. Verifica la longitud de la contraseña."
+    });
     const identity=await require("./models/usuario").exists({usuario});
     if(identity)return next();
     req.url="/admin/login";
@@ -109,6 +116,12 @@ app.use("/pagos", pagosRoutes);
 app.use("/api/facturacion", facturacionRoutes); // legado: no retirar aún
 app.use("/api/facturacion-v2", facturacionCoreRoutes);
 app.use("/api/gastos", gastosRoutes);
+
+// GRUK Empresarial: Costos centralizados.
+// Deshabilitado por defecto.
+require("./core/costos/costos.mount")
+  .mountEnterpriseCosts(app);
+
 app.use("/api/finanzas", finanzasRoutes);
 app.use("/api/productos-servicios", productosServiciosRoutes);
 app.use("/api/compras", comprasRoutes);

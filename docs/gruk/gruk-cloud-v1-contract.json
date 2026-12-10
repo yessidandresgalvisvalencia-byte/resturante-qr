@@ -1,0 +1,47 @@
+{
+  "product": "GRUK Cloud",
+  "version": 1,
+  "phase": 1,
+  "status": "development",
+  "scope": "GRUK Empresarial",
+  "languages": {
+    "storage": "Go",
+    "cryptography": "C++17",
+    "metadata": "PostgreSQL/SQL",
+    "administration": "TypeScript",
+    "automation": "Python",
+    "interface": [
+      "HTML",
+      "CSS",
+      "TypeScript"
+    ],
+    "infrastructure": [
+      "Bash",
+      "YAML",
+      "JSON"
+    ],
+    "compatibility": "Node.js",
+    "rust": "conditional"
+  },
+  "reuse": {
+    "secureVault": "scripts/gruk/secure-vault.cpp",
+    "secureBridge": "scripts/gruk/secure-vault-bridge.js",
+    "engineIntegrity": "scripts/gruk/secure-vault-integrity.js"
+  },
+  "objectContract": {
+    "digest": "SHA-256",
+    "immutableObjects": true,
+    "atomicPublication": true,
+    "tenantIsolationRequired": true,
+    "encryptedPayloadRequired": true
+  },
+  "releaseGuards": {
+    "productionEnabled": false,
+    "realCredentialsEnabled": false,
+    "realBackupEnabled": false,
+    "externalListenerEnabled": false,
+    "independentCustodyRequired": true,
+    "databaseMigrationEnabled": false,
+    "additionalBudgetCOP": 0
+  }
+}

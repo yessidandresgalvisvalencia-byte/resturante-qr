@@ -75,6 +75,17 @@ jobs:
           for expected in 'real Mongo fenced audit chain append' 'real Mongo audit fencing across independent connections' 'real Mongo emission guard stops after lease loss' 'real Mongo abandoned lease recovery' 'real Mongo incident pending alert survives' 'authenticated audit chain detects' 'HMAC rejects forged checksum' 'audit key rotation preserves' 'all twenty financial controls' 'AUDIT_BROWSER_REAL_PASS' 'AUDIT_SOCKET_REAL_PASS'; do
             grep -Fq "$expected" audit-trust.tap
           done
+      - name: Compile mandatory GRUK C++ engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libsodium-dev
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -fstack-protector-strong scripts/gruk/secure-vault.cpp -lsodium -o "$RUNNER_TEMP/gruk-secure-vault"
+          test -x "$RUNNER_TEMP/gruk-secure-vault"
+          echo "GRUK_CPP_TEST_BINARY=$RUNNER_TEMP/gruk-secure-vault" >> "$GITHUB_ENV"
+          digest="$(sha256sum "$RUNNER_TEMP/gruk-secure-vault" | cut -d' ' -f1)"
+          echo "GRUK_CPP_TEST_SHA256=$digest" >> "$GITHUB_ENV"
       - name: Execute full GRUK regression gate
         shell: bash
         run: |
@@ -84,6 +95,7 @@ jobs:
           export GRUK_TEST_MONGO_URI='mongodb://127.0.0.1:27017/gruk_offline_test?replicaSet=rs0'
           export GRUK_TEST_MONGO_DISPOSABLE=1
           # Serialize database-sharing fixtures in this additional run.
+          test -x "$GRUK_CPP_TEST_BINARY"
           npm run check:syntax
           node --test --test-concurrency=1 --test-reporter=tap test/gruk/*.test.js | tee gruk-regression.tap
           grep -Eq '^# fail 0$' gruk-regression.tap
@@ -108,6 +120,7 @@ jobs:
           grep -Eq '^# skipped 0$' gruk-disposable.tap
           grep -Eq '^# pass 5$' gruk-disposable.tap
           grep -Eq '^# skipped 4$' gruk-regression.tap
+          grep -Eq '^ok [0-9]+ - GRUK Secure Vault native cryptographic contract$' gruk-regression.tap
           node - <<'NODE'
           const fs = require('node:fs'), assert = require('node:assert/strict');
           const lines = p => fs.readFileSync(p, 'utf8').split('\n');

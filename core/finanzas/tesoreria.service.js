@@ -66,7 +66,8 @@ function normalizarMetodoPago(valor) {
 async function resolverCuentaPorMetodo({
   empresaId,
   sedeId = null,
-  metodoPago
+  metodoPago,
+  session = null
 }) {
   if (
     !String(
@@ -87,8 +88,8 @@ async function resolverCuentaPorMetodo({
       "empresaId"
     );
 
-  const cuentas =
-    await CuentaTesoreria.find({
+  const consultaCuentas =
+    CuentaTesoreria.find({
       empresaId:
         empresaObjectId,
       estado: "activa",
@@ -96,8 +97,13 @@ async function resolverCuentaPorMetodo({
       metodosPagoAsociados:
         metodo
     })
-      .select("_id sedeId")
-      .lean();
+      .select("_id sedeId");
+
+  const cuentas = await (
+    session
+      ? consultaCuentas.session(session)
+      : consultaCuentas
+  ).lean();
 
   if (!cuentas.length) {
     return null;

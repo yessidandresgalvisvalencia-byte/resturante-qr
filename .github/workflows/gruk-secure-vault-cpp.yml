@@ -1,0 +1,66 @@
+name: GRUK Secure Vault C++
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/gruk/secure-vault*'
+      - 'test/gruk/secure-vault*'
+      - '.github/workflows/gruk-secure-vault-cpp.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/gruk/secure-vault*'
+      - 'test/gruk/secure-vault*'
+      - '.github/workflows/gruk-secure-vault-cpp.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-crypto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    env:
+      NODE_ENV: test
+      GRUK_NATIVE_REAL_BACKUP_ENABLED: 'false'
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install cryptographic dependency
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libsodium-dev
+
+      - name: Compile GRUK native engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror \
+            -fstack-protector-strong \
+            scripts/gruk/secure-vault.cpp \
+            -lsodium -o "$RUNNER_TEMP/gruk-secure-vault"
+
+      - name: Mandatory native cryptographic tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          export GRUK_CPP_TEST_BINARY="$RUNNER_TEMP/gruk-secure-vault"
+          export GRUK_CPP_TEST_SHA256="$(sha256sum "$GRUK_CPP_TEST_BINARY" | cut -d' ' -f1)"
+          test -x "$GRUK_CPP_TEST_BINARY"
+          node --test --test-reporter=tap \
+            test/gruk/secure-vault-native.test.js test/gruk/secure-vault-integrity.test.js \
+            | tee "$RUNNER_TEMP/gruk-crypto.tap"
+          grep -qx '# tests 20' "$RUNNER_TEMP/gruk-crypto.tap"
+          grep -qx '# pass 20' "$RUNNER_TEMP/gruk-crypto.tap"
+          grep -qx '# fail 0' "$RUNNER_TEMP/gruk-crypto.tap"
+          grep -qx '# skipped 0' "$RUNNER_TEMP/gruk-crypto.tap"
+          grep -qx '# cancelled 0' "$RUNNER_TEMP/gruk-crypto.tap"

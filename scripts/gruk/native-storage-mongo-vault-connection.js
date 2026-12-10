@@ -1,4 +1,5 @@
 'use strict';
+const {CAP}=require('./native-storage-mongo-vault');
 const DB='gruk_storage_vault';
 function validateVaultUri(uri,host){
  if(typeof uri!=='string'||uri.length>8192||typeof host!=='string'||!host.endsWith('.mongodb.net'))throw Error('VAULT_ENDPOINT');
@@ -13,7 +14,7 @@ async function probeVault({env=process.env,connect}){
  try{
   if(c.db.databaseName!==DB)throw Error('VAULT_SCOPE');
   const q=await c.db.collection('vault_quota').findOne({_id:'enterprise'});
-  if(!q||!Number.isSafeInteger(q.used)||q.used<0||q.used>32*1024*1024)throw Error('VAULT_QUOTA_UNVERIFIED');
+  if(!q||!Number.isSafeInteger(q.used)||q.used<0||q.used>CAP)throw Error('VAULT_QUOTA_UNVERIFIED');
   await c.db.collection('archives').findOne({_id:'synthetic-connectivity-probe'},{projection:{_id:1}});
   await c.db.collection('archive_chunks').findOne({_id:'synthetic-connectivity-probe'},{projection:{_id:1}});
   return {status:'READ_ACCESS_VERIFIED',used:q.used,realBackupEnabled:false,writePermissionsVerified:false};

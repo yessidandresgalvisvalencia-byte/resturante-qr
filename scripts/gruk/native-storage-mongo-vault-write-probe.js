@@ -1,4 +1,5 @@
 'use strict';
+const {CAP}=require('./native-storage-mongo-vault');
 const {randomUUID}=require('node:crypto');
 const {validateVaultUri}=require('./native-storage-mongo-vault-connection');
 async function probeWrite({env=process.env,connect}){
@@ -14,7 +15,7 @@ async function probeWrite({env=process.env,connect}){
   session.startTransaction({readConcern:{level:'snapshot'},writeConcern:{w:'majority'}});
   try{
    const before=await q.findOne({_id:'enterprise'},{session});
-   if(!Number.isSafeInteger(before?.used)||before.used<0||before.used>=32*1024*1024)throw Error('VAULT_QUOTA_UNVERIFIED');
+   if(!Number.isSafeInteger(before?.used)||before.used<0||before.used>=CAP)throw Error('VAULT_QUOTA_UNVERIFIED');
    const u=await q.updateOne({_id:'enterprise',used:before.used},{$inc:{used:1}},{session});
    if(u.modifiedCount!==1)throw Error('VAULT_QUOTA_WRITE_UNVERIFIED');
    await a.insertOne({_id:id,synthetic:true},{session});

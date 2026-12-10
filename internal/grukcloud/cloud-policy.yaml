@@ -1,0 +1,14 @@
+version: 1
+product: gruk-empresarial
+environment: synthetic
+production_enabled: false
+real_backup_enabled: false
+real_credentials_enabled: false
+external_listener_enabled: false
+database_migration_enabled: false
+independent_custody_required: true
+tenant_isolation_required: true
+site_scope_required: true
+signed_manifest_required: true
+encrypted_objects_required: true
+additional_budget_cop: 0

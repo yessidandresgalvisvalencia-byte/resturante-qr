@@ -368,6 +368,153 @@ document.addEventListener("DOMContentLoaded", async () => {
     return;
   }
   adminReadyGRUK = true;
+    grukCloudEnableMenu();
   void window.inicializarAvisosOperativosGRUK?.();
   await cargarModuloGRUK("centro-control");
 });
+
+function grukCloudAdminAuthorized() {
+  return adminReadyGRUK === true &&
+    contextoEmpresaGRUK !== null &&
+    Boolean(contextoEmpresaGRUK.empresaId) &&
+    Boolean(contextoEmpresaGRUK.sedeId) &&
+    ["DUEÑO","ADMIN_SEDE"].includes(
+      contextoEmpresaGRUK.rol
+    );
+}
+
+function grukCloudEnableMenu() {
+  const button=document.getElementById(
+    "grukCloudMenuButton"
+  );
+
+  if(!button)return;
+
+  const allowed=grukCloudAdminAuthorized();
+
+  button.hidden=!allowed;
+  if (button.style) {
+    button.style.display = allowed ? "" : "none";
+  }
+  button.onclick=allowed?abrirGrukCloudAdmin:null;
+}
+
+async function abrirGrukCloudAdmin() {
+  if(!grukCloudAdminAuthorized())return;
+
+  const scope=contextoEmpresaGRUK;
+  const root=document.getElementById(
+    "contenidoPrincipalGRUK"
+  );
+
+  if(!root)return;
+
+  const section=document.createElement("section");
+  section.className="gruk-cloud-panel";
+
+  const heading=document.createElement("h2");
+  heading.textContent="Centro de infraestructura GRUK";
+
+  const description=document.createElement("p");
+  description.textContent=
+    "Estado: infraestructura operativa no habilitada. "+
+    "Los respaldos empresariales reales requieren "+
+    "custodia independiente y verificacion.";
+
+  const mount=document.createElement("div");
+
+  section.append(heading,description,mount);
+
+  delete root.dataset.moduloActual;
+  root.replaceChildren(section);
+
+  try {
+    const module=await import(
+      "/gruk-cloud-dashboard.js"
+    );
+
+    if(
+      !grukCloudAdminAuthorized() ||
+      contextoEmpresaGRUK!==scope ||
+      !root.contains(section)
+    ){
+      section.remove();
+      return;
+    }
+
+    // No fabricate production observations.
+    module.renderCloudDashboard(mount,null);
+    void grukCloudReadServiceStatus(mount, contextoEmpresaGRUK);
+
+
+  }catch{
+    if(root.contains(section)){
+      mount.textContent=
+        "No fue posible cargar el panel de infraestructura.";
+    }
+  }
+}
+
+
+async function grukCloudReadServiceStatus(section,scope) {
+  const status=document.createElement("p");
+
+  status.className="gruk-cloud-warning";
+  status.textContent="Consultando servicio de almacenamiento.";
+
+  section.appendChild(status);
+
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),8000);
+
+  try {
+    const response=await fetch("/health/storage",{
+      method:"GET",
+      cache:"no-store",
+      credentials:"same-origin",
+      redirect:"error",
+      signal:controller.signal
+    });
+
+    const data=await response.json();
+
+    if (!grukCloudAdminAuthorized() ||
+        contextoEmpresaGRUK!==scope ||
+        !section.isConnected) return;
+
+    if (
+      data.component!=="gruk-storage" ||
+      data.mode!=="standby" ||
+      data.realBackupEnabled!==false ||
+      data.readyForRealBackup!==false
+    ) {
+      throw Error("INVALID_STORAGE_STATUS");
+    }
+
+    if(response.status===200 &&
+       data.status==="standby"){
+      status.textContent=
+        "Servicio de almacenamiento conectado. "+
+        "Modo de espera; respaldos reales no habilitados.";
+    }else if(response.status===503 &&
+             data.status==="configuration-blocked"){
+      status.textContent=
+        "Configuracion de almacenamiento bloqueada "+
+        "por seguridad.";
+    }else{
+      throw Error("UNKNOWN_STORAGE_STATUS");
+    }
+
+  }catch{
+    if (
+      grukCloudAdminAuthorized() &&
+      contextoEmpresaGRUK===scope &&
+      section.isConnected
+    ){
+      status.textContent=
+        "No fue posible consultar el servicio de almacenamiento.";
+    }
+  }finally{
+    clearTimeout(timer);
+  }
+}

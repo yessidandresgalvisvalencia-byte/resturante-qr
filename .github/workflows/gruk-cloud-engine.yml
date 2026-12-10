@@ -1,0 +1,224 @@
+name: GRUK Cloud Engine
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cloud-engine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    env:
+      GOTOOLCHAIN: local
+      GOPROXY: 'off'
+      GOSUMDB: 'off'
+      GOWORK: 'off'
+      GOENV: 'off'
+      NODE_ENV: test
+      GRUK_NATIVE_REAL_BACKUP_ENABLED: 'false'
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+          cache: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install native test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libsodium-dev age
+
+      - name: Compile existing C++ Secure Vault
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -fstack-protector-strong scripts/gruk/secure-vault.cpp -lsodium -o "$RUNNER_TEMP/gruk-secure-vault"
+          chmod 700 "$RUNNER_TEMP/gruk-secure-vault"
+          echo "GRUK_CLOUD_CPP_TEST_BINARY=$RUNNER_TEMP/gruk-secure-vault" >> "$GITHUB_ENV"
+          digest="$(sha256sum "$RUNNER_TEMP/gruk-secure-vault" | cut -d' ' -f1)"
+          echo "GRUK_CLOUD_CPP_TEST_SHA256=$digest" >> "$GITHUB_ENV"
+          echo "GRUK_CLOUD_TEST_BRIDGE=$GITHUB_WORKSPACE/scripts/gruk/secure-vault-bridge.js" >> "$GITHUB_ENV"
+
+      - name: Install PostgreSQL test binaries
+        run: |
+          set -euo pipefail
+          if [ ! -x /usr/lib/postgresql/17/bin/initdb ]; then
+            sudo install -d -m 0755 /etc/apt/keyrings
+            curl --fail --silent --show-error --location --proto '=https' https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo tee /etc/apt/keyrings/gruk-postgresql.asc >/dev/null
+            sudo chmod 0644 /etc/apt/keyrings/gruk-postgresql.asc
+            echo 'deb [signed-by=/etc/apt/keyrings/gruk-postgresql.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main' | sudo tee /etc/apt/sources.list.d/gruk-postgresql.list >/dev/null
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends postgresql-17
+          fi
+          /usr/lib/postgresql/17/bin/postgres --version
+          test -x /usr/lib/postgresql/17/bin/initdb
+
+      - name: Configure physical catalog integration
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "GRUK_PG_BIN=/usr/lib/postgresql/17/bin" >> "$GITHUB_ENV"
+          echo "GRUK_CLOUD_CATALOG_DIR=$GITHUB_WORKSPACE/internal/grukcloud/catalog" >> "$GITHUB_ENV"
+
+      - name: Mandatory Go and cross-language tests
+        working-directory: internal/grukcloud/objectstore
+        shell: bash
+        run: |
+          set -euo pipefail
+          go vet ./...
+          go test -race -count=1 -json ./... | tee "$RUNNER_TEMP/cloud-tests.json"
+          python3 - "$RUNNER_TEMP/cloud-tests.json" <<'PY'
+          import json,sys
+          rows=[json.loads(x) for x in open(sys.argv[1])]
+          passed={x['Test'] for x in rows if x.get('Action')=='pass' and x.get('Test')}
+          assert len(passed)==68
+          assert sum(t.startswith('TestBackup') for t in passed)==10
+          assert 'TestBackupRecoveryPrimaryLost' in passed
+          assert 'TestBackupHealthCorruption' in passed
+          assert 'TestBackupCapacityDeduplicated' in passed
+          assert sum(t.startswith('TestTransfer') for t in passed)==10
+          assert sum(t.startswith('TestReplica') for t in passed)==8
+          assert not any(x.get('Action') in ('fail','skip') for x in rows)
+          assert 'TestCrossLanguageCustody' in passed
+          assert 'TestPhysicalCatalogIntegration' in passed
+          assert any('GRUK_GO_POSTGRES_PHYSICAL_RECOVERY_OK' in x.get('Output','') for x in rows)
+          assert any('GRUK_GO_CPP_NODE_AGE_RECOVERY_OK' in x.get('Output','') for x in rows)
+          print('GRUK_CLOUD_CERTIFICATION_68_OK')
+          PY
+
+  cloud-catalog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install PostgreSQL test binaries
+        run: |
+          set -euo pipefail
+          if [ ! -x /usr/lib/postgresql/17/bin/initdb ]; then
+            sudo install -d -m 0755 /etc/apt/keyrings
+            curl --fail --silent --show-error --location --proto '=https' https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo tee /etc/apt/keyrings/gruk-postgresql.asc >/dev/null
+            sudo chmod 0644 /etc/apt/keyrings/gruk-postgresql.asc
+            echo 'deb [signed-by=/etc/apt/keyrings/gruk-postgresql.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main' | sudo tee /etc/apt/sources.list.d/gruk-postgresql.list >/dev/null
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends postgresql-17
+          fi
+          /usr/lib/postgresql/17/bin/postgres --version
+          test -x /usr/lib/postgresql/17/bin/initdb
+
+      - name: Mandatory SQL certification
+        shell: bash
+        run: |
+          set -euo pipefail
+          export GRUK_PG_BIN=/usr/lib/postgresql/17/bin
+          python3 internal/grukcloud/catalog/test_security.py | tee "$RUNNER_TEMP/cloud-sql.txt"
+          test "$(grep -c '^PASS ' "$RUNNER_TEMP/cloud-sql.txt")" -eq 48
+          grep -qx 'POSTGRESQL_TEMPORAL_LIMPIO' "$RUNNER_TEMP/cloud-sql.txt"
+
+  cloud-typescript:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Compile TypeScript contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/gruk-ts-tools" --no-audit --no-fund --ignore-scripts typescript@7.0.2
+          "$RUNNER_TEMP/gruk-ts-tools/node_modules/.bin/tsc" --project internal/grukcloud/api/tsconfig.json --outDir "$RUNNER_TEMP/gruk-ts-build"
+
+      - name: Mandatory TypeScript certification
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test-reporter=tap internal/grukcloud/api/contracts.test.cjs "$RUNNER_TEMP/gruk-ts-build/contracts.js" | tee "$RUNNER_TEMP/cloud-ts.txt"
+          grep -qx '# pass 14' "$RUNNER_TEMP/cloud-ts.txt"
+          grep -qx '# fail 0' "$RUNNER_TEMP/cloud-ts.txt"
+          grep -qx '# skipped 0' "$RUNNER_TEMP/cloud-ts.txt"
+
+      - name: Mandatory authorization certification
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/gruk-ts-tools/node_modules/.bin/tsc" --strict --noEmitOnError --target ES2022 --module CommonJS --outDir "$RUNNER_TEMP/gruk-access-build" internal/grukcloud/api/access.ts internal/grukcloud/api/contracts.ts
+          node --test-reporter=tap internal/grukcloud/api/access.test.cjs "$RUNNER_TEMP/gruk-access-build/access.js" | tee "$RUNNER_TEMP/gruk-access-tests.txt"
+          grep -qx '# tests 18' "$RUNNER_TEMP/gruk-access-tests.txt"
+          grep -qx '# pass 18' "$RUNNER_TEMP/gruk-access-tests.txt"
+          grep -qx '# fail 0' "$RUNNER_TEMP/gruk-access-tests.txt"
+          grep -qx '# skipped 0' "$RUNNER_TEMP/gruk-access-tests.txt"
+          grep -qx '# cancelled 0' "$RUNNER_TEMP/gruk-access-tests.txt"
+          grep -qx '# todo 0' "$RUNNER_TEMP/gruk-access-tests.txt"
+
+      - name: Mandatory Offline First certification
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/gruk-browsers"
+          export NODE_PATH="$RUNNER_TEMP/gruk-browser-tools/node_modules"
+          npm install --prefix "$RUNNER_TEMP/gruk-browser-tools" --no-audit --no-fund --ignore-scripts playwright@1.65.2
+          node "$NODE_PATH/playwright/cli.js" install --with-deps chromium
+          "$RUNNER_TEMP/gruk-ts-tools/node_modules/.bin/tsc" --strict --noEmitOnError --target ES2022 --module CommonJS --lib ES2022,DOM --outDir "$RUNNER_TEMP/gruk-offline-build" internal/grukcloud/api/offline.ts
+          node internal/grukcloud/api/offline.test.cjs "$RUNNER_TEMP/gruk-offline-build/offline.js" | tee "$RUNNER_TEMP/gruk-offline-tests.txt"
+          python3 - "$RUNNER_TEMP/gruk-offline-tests.txt" <<'PY'
+          import sys
+          rows=[x.strip()[5:] for x in open(sys.argv[1]) if x.startswith("PASS ")]
+          expected={
+              "QUEUE_INSERT",
+              "QUEUE_DEDUP_32",
+              "SECRET_NOT_PERSISTED",
+              "CONFLICT_REJECTED",
+              "TENANT_SCOPE",
+              "USER_SCOPE",
+              "PAGE_RELOAD_PERSISTENCE",
+              "INVALID_ACK_REJECTED",
+              "OFFLINE_WRITE",
+              "CONFLICT_PERSISTED",
+              "ACK_REMOVES_ONLY_CONFIRMED"
+          }
+          assert len(rows)==11 and set(rows)==expected
+          print("GRUK_CLOUD_OFFLINE_11_OK")
+          PY
+
+      - name: Mandatory dashboard and policy certification
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/gruk-browsers"
+          export NODE_PATH="$RUNNER_TEMP/gruk-browser-tools/node_modules"
+          export PATH="$RUNNER_TEMP/gruk-ts-tools/node_modules/.bin:$PATH"
+          bash internal/grukcloud/certify.sh | tee "$RUNNER_TEMP/gruk-web-policy.txt"
+          grep -qx 'GRUK_CLOUD_WEB_POLICY_CERTIFICATION_OK' "$RUNNER_TEMP/gruk-web-policy.txt"
+          test "$(grep -c '^PASS ' "$RUNNER_TEMP/gruk-web-policy.txt")" -eq 40
+
+      - name: Mandatory enterprise admin integration
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/gruk-browsers"
+          export NODE_PATH="$RUNNER_TEMP/gruk-browser-tools/node_modules"
+          node internal/grukcloud/api/admin-integration.test.cjs | tee "$RUNNER_TEMP/gruk-admin-cloud.txt"
+          grep -qx 'GRUK_ADMIN_CLOUD_13_OK' "$RUNNER_TEMP/gruk-admin-cloud.txt"
+          test "$(grep -c '^PASS ' "$RUNNER_TEMP/gruk-admin-cloud.txt")" -eq 13

@@ -11,7 +11,7 @@ test('source endpoint and exact role are fail closed',()=>{
 });
 test('capacity remains a conservative internal screen, not physical quota evidence',()=>{
  assert.equal(capacity({dataSize:100,indexSize:100},{used:0}).internalCapacityScreenPassed,true);
- assert.equal(capacity({dataSize:100,indexSize:100},{used:32*1024*1024}).internalCapacityScreenPassed,false);
+ assert.equal(capacity({dataSize:100,indexSize:100},{used:256*1024*1024}).internalCapacityScreenPassed,false);
  assert.equal(capacity({dataSize:100,indexSize:100},{used:0}).atlasPhysicalCapacityVerified,false);
  assert.throws(()=>capacity({dataSize:100},{used:0}),/CAPACITY_UNVERIFIED/);
 });
