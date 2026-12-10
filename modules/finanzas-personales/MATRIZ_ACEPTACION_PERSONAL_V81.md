@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r236 — 10 de diciembre de 2026 (Colombia)
+## Corte vigente r237 — 10 de diciembre de 2026 (Colombia)
+
+HEADc6041bd/base652126a verificados; #389 abierto/no fusionado, #407 abierto/cuatro comentarios y CI entrada48645177767 aprobada. [RECARGA_REMOTA_PANEL_V81.md](RECARGA_REMOTA_PANEL_V81.md) conserva hallazgo/plan/aceptación/límites/siguiente paso.
+
+Un bloque: evento remoto durante carga invalida observación anterior y conserva una recarga agrupada por sesión. Ráfaga100→una recarga posterior; no pinta respuesta obsoleta ni cruza identidad.22 dirigidas aprobadas; suite/CI exacta pendientes. Escenario físico preparado dentro de33 casos existentes, mismos120s/gates. Sin datos reales, merge o Render.
+
+Siguiente: verificar coherencia/medición por SHA, investigar lecturas restantes y recuperar pagos/conciliación histórica. #407/custodia/retención/RPO-RTO/roles productivos/dispositivos/carga/compatibilidad y moderadas dev pendientes. Tarea activa.
+
+## Antecedente r236 — 10 de diciembre de 2026 (Colombia)
 
 HEAD92d68dd/base652126a verificados; #389 abierto/no fusionado, #407 abierto/cuatro comentarios, CI entrada48635709390 aprobada. [MEDICION_ENSAYO_NAVEGADOR_V81.md](MEDICION_ENSAYO_NAVEGADOR_V81.md) conserva diagnóstico/plan/aceptación/límites/siguiente paso.
 

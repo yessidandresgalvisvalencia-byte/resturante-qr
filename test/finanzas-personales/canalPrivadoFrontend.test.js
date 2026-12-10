@@ -4,7 +4,7 @@ const code=fs.readFileSync(require("node:path").resolve(__dirname,"../../public/
 function entorno(){
  const nodos=new Map(),sockets=[];let cargas=0;
  const $=id=>{if(!nodos.has(id))nodos.set(id,{hidden:false,textContent:"",dataset:{}});return nodos.get(id);};
- const ctx=vm.createContext({token:"sesion-uno",socket:null,$,load(){cargas++;},io(){const eventos={},s={eventos,on(n,f){eventos[n]=f;return s;},disconnect(){eventos.disconnect?.("io client disconnect");}};sockets.push(s);return s;}});
+ const ctx=vm.createContext({token:"sesion-uno",socket:null,$,load(){throw Error("El aviso debe pasar por la cola de recarga");},notificarCambioPanelPersonal(){cargas++;},io(){const eventos={},s={eventos,on(n,f){eventos[n]=f;return s;},disconnect(){eventos.disconnect?.("io client disconnect");}};sockets.push(s);return s;}});
  const a=code.indexOf("function connect(){"),b=code.indexOf("async function cargarCompromisosCuotas()",a);assert.ok(a>=0&&b>a);vm.runInContext(code.slice(a,b),ctx);
  return{ctx,$,sockets,cargas:()=>cargas,conectar(){vm.runInContext("connect()",ctx);return sockets.at(-1);}};
 }

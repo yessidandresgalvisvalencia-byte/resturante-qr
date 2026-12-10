@@ -10,7 +10,7 @@ function panelSimulado(api){
  };
  $("hDisponibleHoy").textContent="$500.000";$("hDisponible").textContent="$600.000";
  $("hPatrimonio").textContent="$800.000";$("homeDecisions").textContent="Puedes gastar";
- const contexto=vm.createContext({$,api,token:"sesion-uno",cargaPanelEnCurso:null,tokenCargaPanel:null,
+ const contexto=vm.createContext({$,api,token:"sesion-uno",revisionSesionPersonal:1,cargaPanelEnCurso:null,tokenCargaPanel:null,
   window:{grukExplain:()=>{$("metricExplanation").hidden=false;}},Date,Error,money:String,esc:String,
   explicarBalancePersonal:()=>"Balance de prueba",cargarCompromisosCuotas:async()=>{}});
  const inicio=codigo.indexOf("function invalidarAutorizacionDisponible()");
@@ -18,7 +18,7 @@ function panelSimulado(api){
  vm.runInContext(codigo.slice(inicio,fin),contexto);
  const inicioCarga=codigo.indexOf("async function load(){"),finCarga=codigo.indexOf("}window.deshacerUltimaCuota=",inicioCarga);
  assert.ok(inicio>0&&fin>inicio&&inicioCarga>0&&finCarga>inicioCarga);
- vm.runInContext(codigo.slice(inicioCarga,finCarga+1),contexto);
+ vm.runInContext(codigo.slice(codigo.indexOf("function notificarCambioPanelPersonal()"),finCarga+1),contexto);
  return {$,contexto};
 }
 function respuestasPanelConCuota(cuota,avisar){
@@ -164,4 +164,18 @@ test("aria-busy permanece activo si finaliza una carga antigua y libera solo la 
  const panel=panelSimulado(()=>actual),atributos={};panel.$("app").setAttribute=(k,v)=>{atributos[k]=v;};
  const primera=panel.contexto.load();assert.equal(atributos["aria-busy"],"true");panel.contexto.token="sesion-dos";actual=dos;const segunda=panel.contexto.load();assert.equal(atributos["aria-busy"],"true");
  rechazarUno(Error("Lectura antigua fallida"));await primera;assert.equal(atributos["aria-busy"],"true");rechazarDos(Error("Lectura vigente fallida"));await segunda;assert.equal(atributos["aria-busy"],"false");assert.match(panel.$("answer").textContent,/No actualizado/);
+});
+
+test("ráfaga remota durante una lectura invalida la observación y agrupa una recarga",async()=>{
+ let j1,j2,actual,consultas=0;const uno=new Promise((_,j)=>j1=j),dos=new Promise((_,j)=>j2=j);actual=uno;const panel=panelSimulado(r=>{if(r==="/diagnostico-integridad")consultas++;return actual;}),attrs={};panel.$("app").setAttribute=(k,v)=>{attrs[k]=v;};const primera=panel.contexto.load();for(let i=0;i<100;i++)panel.contexto.notificarCambioPanelPersonal();assert.equal(consultas,1);assert.match(panel.$("answer").textContent,/No actualizado/);actual=dos;j1(Error("Primera consulta invalidada"));await primera;assert.equal(consultas,2);assert.equal(attrs["aria-busy"],"true");const segunda=panel.contexto.load();j2(Error("Segunda consulta fallida"));await segunda;assert.equal(consultas,2);assert.equal(attrs["aria-busy"],"false");assert.match(panel.$("hDisponibleHoy").textContent,/No actualizado/);
+});
+test("recarga remota pendiente no cruza cambio de token, sesión u ocultamiento",async()=>{
+ for(const cambio of [p=>{p.contexto.token="otra";},p=>{p.contexto.revisionSesionPersonal++;},p=>{p.$("app").hidden=true;}]){let rechazar,consultas=0;const espera=new Promise((_,j)=>rechazar=j),panel=panelSimulado(r=>{if(r==="/diagnostico-integridad")consultas++;return espera;}),primera=panel.contexto.load();panel.contexto.notificarCambioPanelPersonal();cambio(panel);rechazar(Error("Anterior"));await primera;assert.equal(consultas,1);assert.equal(panel.contexto.load.recargaPendiente,null);}
+});
+test("evento remoto sin carga inicia una consulta real y conserva fallos seguros",async()=>{
+ let rechazar,consultas=0;const espera=new Promise((_,j)=>rechazar=j),panel=panelSimulado(r=>{if(r==="/diagnostico-integridad")consultas++;return espera;});panel.contexto.notificarCambioPanelPersonal();assert.equal(consultas,1);const lectura=panel.contexto.load();rechazar(Error("No disponible"));await lectura;assert.equal(consultas,1);assert.match(panel.$("answer").textContent,/No actualizado/);
+});
+test("respuesta exitosa anterior al aviso no pinta importes mientras espera la recarga",async()=>{
+ let resolver,rechazar,actual,consultas=0;const uno=new Promise(r=>resolver=r),dos=new Promise((_,j)=>rechazar=j),normal=respuestasPanelConCuota(Promise.resolve({cuotas:[]}),()=>{});actual=uno;
+ const panel=panelSimulado(r=>{if(r==="/diagnostico-integridad"){consultas++;return actual;}return normal(r);}),primera=panel.contexto.load();panel.contexto.notificarCambioPanelPersonal();actual=dos;resolver({diagnostico:{identidadExistente:true,movimientos:1,deudas:1,cuentas:1}});await primera;assert.equal(consultas,2);assert.equal(panel.$("rIngresos").textContent,"Anterior");assert.match(panel.$("hDisponibleHoy").textContent,/No actualizado/);const segunda=panel.contexto.load();rechazar(Error("Nueva lectura no disponible"));await segunda;assert.equal(panel.$("rIngresos").textContent,"Anterior");
 });
