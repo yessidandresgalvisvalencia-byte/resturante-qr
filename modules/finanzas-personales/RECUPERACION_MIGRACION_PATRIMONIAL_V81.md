@@ -1,0 +1,29 @@
+# Recuperación de migración patrimonial — r235
+
+10 de diciembre de 2026, Colombia. Un bloque: completar el ensayo de recuperación con patrimonio histórico migrado y lote rechazado por moneda incompatible, conservando fuentes y copias. Solo Finanzas Personales; aplicación, dependencias, workflows y gates intactos. Sin migración productiva, poda, merge o Render.
+
+## Entrada y plan
+
+HEAD real de #389:3a3ba2045a608f049c54d923732e42134e87439e; árbol5194560df5d8759d589419a3480cdde0f33850cc coincide con índice local. Base feature/finanzas-personales652126a03f19fbec3c529cad1e84bff11cd3699e; integración integration/fp-hormiga-clasificacion-credito-v81. PR abierto/no fusionado; #407 abierto, cuerpo y cuatro comentarios revisados sin evidencia independiente nueva. CI entrada48621139287 success. Releídos instrucciones, README raíz/módulo, matriz/checkpoint, migrador patrimonial, lectores C2 y ensayos; sin AGENTS.md local. El HEAD local antiguo no se usa para publicar.
+
+Plan: dos propietarios adicionales en la base efímera autorizada existente. Sembrar cuatro fuentes por propietario; migrar solo el lote COP, preservar el lote con inversión USD sin conversión. Contrastar BSON íntegro, planes/vínculos y cálculo puro tras archivo y restauración en cuarentena; verificar reintentos, aislamiento y fallo sin efectos. Publicar con lease y validar CI por SHA, registrar métricas y siguiente paso.
+
+## Aceptación del bloque
+
+| Criterio | Evidencia exigida |
+| --- | --- |
+| Patrimonio histórico | Fuentes de bien101minor, inversión250/capital200, deuda99/cuota11 y perfil con liquidez declarada50. Conciliación previa incompleta sin escrituras; migración crea una copia por grupo, conciliación final exacta. |
+| Originales | BSON de las ocho fuentes completo e idéntico antes/después. Correspondencia por propietario/legacyId y campos con planificar/evaluar reales sobre archivo y copia restaurada. |
+| Reintento | Repetir migración no cambia fuentes/copias/efectos financieros; solo cerrojo mutable avanza revisión exactamente1, secuencia/hash financieros intactos. Reconciliar no cambia BSON. |
+| Fallo cerrado | Otro propietario incluye inversión USD; migrar y reconciliar rechazan409. Cuatro fuentes intactas; sin copias, cursor ni efectos parciales. El propietario válido no arrastra datos del ajeno. |
+| Sin doble conteo | Lector C2 de activos cuenta101 y no deja fuente pendiente; inversiones cuenta una posición250/capital200/resultado declarado50. Nunca se incluye como caja disponible o valor de mercado verificado. |
+| Caja | Ninguno de los dos propietarios genera cuentas, transacciones, Outbox ni compensaciones; perfil50 es declaración histórica, no saldo de cuenta acreditado. Las seis cuentas previas suman36866minor. Diez identidades, catálogo completo y cuarentena intactos. |
+| Protección | Mantener pruebas negativas de capacidad/corrupción/destino ocupado, roles separados existentes y BSON completo, sin subir límites ni limpiar origen. Datos exclusivamente sintéticos. |
+
+## Pruebas y límites
+
+Doce dirigidas, sintaxis y diff-check aprobados. Suite local2431 aprobadas/9 omitidas/0 fallos (25611ms), ci:personal349 aprobadas/4 omitidas/0 fallos (1468ms). CI física y métricas se consignan al finalizar. No se inicia Mongo local: se usa el job efímero autenticado existente. Se conserva el gate --enforce de #407.
+
+No acredita todos los históricos posibles, exactitud de una cotización de mercado, pagos de deuda completos ni caja histórica. No es respaldo externo independiente ni RPO/RTO productivo: siguen pendientes custodio/anclas reales, retención/acceso/llaves independientes, roles/índices productivos, dispositivos/carga/compatibilidad y dos moderadas dev. No certificación externa, recuperación garantizada ni aceptación global.
+
+Siguiente: verificar SHA/métricas; revisar cobertura de recuperación de pagos/conciliación histórica no representada, resolver moderadas dev y completar evidencia externa #407. Tarea activa; integración/despliegue solo al cumplir todos los criterios.
