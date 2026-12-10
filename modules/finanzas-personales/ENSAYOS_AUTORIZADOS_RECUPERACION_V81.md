@@ -2,6 +2,29 @@
 
 Corte: 10 de diciembre de 2026 (Colombia). Alcance exclusivo Finanzas Personales. Sin merge, Render ni datos reales. Remediación de lockfile limitada a esta rama personal, descrita al final.
 
+## Resultado vigente y límites — 10 de diciembre de 2026
+
+Fuente final: `3b10c5acdad94e6ec953372f3fec6412fd2aee7f`, árbol `b384c1c73129f1abd7a51eaf856031e78e8c1a26`. Los cuatro bloques del lote están publicados y verificados en su alcance. [Seguridad y Pruebas](https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48542240086) y [Precisión e Integridad, intento 2](https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48542239831) completados con éxito: 12 jobs personales aprobados. No equivale a gate independiente de liberación aprobado.
+
+| Alcance verificado | Resultado | Límite |
+| --- | --- | --- |
+| Módulo en Node 20.20.2 | 2422 aprobadas, 9 omitidas; núcleo 85 y contratos 61 aprobados | Las omisiones se informan; no prueban por sí mismas las integraciones |
+| Mongo autorizado | 111 aprobadas, 0 omisiones/fallos | Contenedor de CI; no configura ni acredita permisos de producción |
+| Chromium contra backend/rutas/Mongo | 33 aprobadas, 0 omisiones/fallos | Intento 2; duración 118320 ms, cerca del límite de 120000 ms |
+| Copia cifrada y restauración aislada | 68 colecciones, 6 documentos, 47054 bytes; captura 147 ms, restauración 1211 ms, edad 1289 ms | Datos sintéticos pequeños; cuarentena vigente; sin custodia ni RPO/RTO productivos |
+| Dependencias de producción | Auditoría conocida sin alertas; instalación fijada verificada en CI | No certifica ausencia de riesgos desconocidos |
+| Auditoría ampliada | 0 altas/críticas; quedan 2 moderadas de nodemon/minimatch | Requiere solución revisada del entorno de desarrollo; no se usó force |
+
+El primer intento del SHA final no queda oculto: job149137045306 aprobó Mongo 111/111, pero el padre de navegador excedió 120 segundos, canceló escenarios y el job agotó 8 minutos. No registró aserciones financieras fallidas. Se pidió una vez reintentar ese job en el MISMO SHA; GitHub informó el intento 2 del workflow, con nuevos IDs para sus ocho jobs V81. Todos aprobaron; Mongo/navegador constan en job149142876441. No se cambiaron código, aserciones, workflows, presupuestos de tiempo o gates para conseguir el resultado. La variabilidad y el cierre tras timeout siguen pendientes; no se declara estabilidad del presupuesto por un reintento aprobado.
+
+`node scripts/gruk-personal-ledger-mutability-audit.js --enforce` conserva salida 1: no detecta sus patrones revisados, pero informa falta de evidencias de permisos MongoDB de producción, anclajes independientes y cobertura completa. #407 sigue abierto y sin nueva custodia independiente real. Ningún resultado anterior es una certificación externa.
+
+Checkpoint: hijo documental de la fuente final; su SHA se consulta en HEAD de #389. Evidencia estructurada en `evidencias/ENSAYOS_AUTORIZADOS_R229.json`, sin credenciales ni datos reales. Sin merge a feature/main, despliegue Render, cambios a ramas de otros productos ni costos/servicios nuevos. El lockfile solo se actualizó en esta rama de integración personal; manifiesto y código de aplicación intactos.
+
+Siguiente paso recuperable: revisar HEAD/CI/instrucciones; resolver la variabilidad y el cierre del ensayo de navegador sin omitir escenarios ni ampliar límites para simular aprobación; revisar las dos moderadas dev; ampliar la semilla de respaldo a ingresos, gastos, compensaciones, préstamos, metas e identidad sin podar el origen voluminoso ni levantar cuarentena. Después verificar custodia, retención, acceso y llaves independientes, recuperación/RPO-RTO con evidencia real, roles/índices de producción, históricos, carga/dispositivos y compatibilidad operativa antes de integrar o desplegar. Aceptación global incompleta; tarea activa.
+
+Las secciones siguientes conservan el plan y los resultados intermedios por SHA; los pendientes de CI y alertas de esos cortes históricos se sustituyen por este resultado vigente.
+
 ## Entrada y plan recuperable
 
 HEAD inicial real de #389: b00c49363e3ef1f9a7242e53e2241b2a0fe563ef, árbol 2f51ae223486899c1bc4f2e1251c9f17f4c66e9b; base feature/finanzas-personales en 652126a03f19fbec3c529cad1e84bff11cd3699e. PR abierto/no fusionado; #407 issue abierto, cuerpo y cuatro comentarios revisados, sin evidencia independiente nueva. Índice local coincide con árbol remoto; no se usa el HEAD antiguo del checkout para publicar. Releídos README raíz/módulo, matriz y checkpoint r228; sin AGENTS.md en checkout, aplican instrucciones del usuario.

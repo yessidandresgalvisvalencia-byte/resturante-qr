@@ -2,11 +2,13 @@
 
 ## Corte vigente r229 — 10 de diciembre de 2026 (Colombia)
 
-HEAD b00c493/base652126a verificados; #389 abierto/no fusionado, #407 abierto/cuatro comentarios. [ENSAYOS_AUTORIZADOS_RECUPERACION_V81.md](ENSAYOS_AUTORIZADOS_RECUPERACION_V81.md) conserva plan, aceptación, evidencia y siguiente paso.
+HEAD inicial b00c493/base652126a verificados; #389 abierto/no fusionado, #407 abierto/cuatro comentarios. [ENSAYOS_AUTORIZADOS_RECUPERACION_V81.md](ENSAYOS_AUTORIZADOS_RECUPERACION_V81.md) y evidencias/ENSAYOS_AUTORIZADOS_R229.json conservan plan, aceptación, evidencia, SHA y siguiente paso.
 
-Dos bloques seleccionados: acuse explícito desde registro en fixture y tipo AHORROS válido; captura negativa de origen voluminoso intacto y recuperación positiva en base efímera separada con roles propios y catálogo completo. Producto, límites/backoff/gates/dependencias compartidas intactos. Dirigidas30 aprobadas/1 omitida; integración real pendiente de CI por SHA.
+Cuatro bloques: avisos/registro con rol restringido; recuperación aislada sin podar origen voluminoso; navegador de metas con revisión compartida exacta y caja/historial intactos; remediación compatible de dependencias de esta rama personal. Mongo autorizado111/111, Chromium/backend33/33 en d730bd4 y e99f0b,0 omisiones. Respaldo sintético68 colecciones/6 documentos, cuarentena vigente; no acredita cobertura de todos los flujos/custodia/RPO de producción. e99f0b:12/12 jobs aprobados. Fuente final3b10c5acdad94e6ec953372f3fec6412fd2aee7f incorpora correcciones dev; CI final:12/12 jobs aprobados (V81 intento2). Primer intento cancelado por timeout de navegador120s; reintento mismo SHA sin cambiar gates aprobó33/33 en118,3s. Variabilidad/cierre tras timeout siguen pendientes. Resultado exacto en evidencia JSON.
 
-Siguiente: completar evidencias de ensayos autorizados y resolver fallos por SHA; dependencias/#407/custodia/backup durable/RPO-RTO/históricos/dispositivos/compatibilidad siguen pendientes. Sin merge ni Render; tarea activa.
+Lockfile15 entradas actualizadas (12 candidato+3 dev), manifiesto byte a byte idéntico; sin código de aplicación, gates o configuración de otros productos modificados. Audit producción0; audit completo2 moderadas de minimatch/nodemon,0 altas/críticas. No se ejecuta force. Local con candidato productivo:módulo2422/9 omitidas y ci:personal349/4; con lockfile final smoke de globs y ci:personal349/4 aprobados. Módulo remoto de fuente final2422/9,núcleo85,contratos61 aprobados en Node20.20.2.
+
+Siguiente: corregir variabilidad/cierre del ensayo de navegador sin reducir gates; solución revisada de2 moderadas dev; ampliar semilla positiva de backup a ingresos/gastos/compensaciones/préstamos/metas/identidad y verificar preservación operativa sin levantar cuarentena. Completar custodia/retención/llaves independientes,RPO-RTO,roles/índices de producción,históricos/dispositivos/carga/compatibilidad y gate independiente de #407 antes de integración/despliegue. Sin merge ni Render; tarea activa.
 
 ## Antecedente r228 — 10 de diciembre de2026 (Colombia)
 
