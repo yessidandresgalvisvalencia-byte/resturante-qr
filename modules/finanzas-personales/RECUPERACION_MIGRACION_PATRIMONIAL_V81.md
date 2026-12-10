@@ -27,3 +27,9 @@ Doce dirigidas, sintaxis y diff-check aprobados. Suite local2431 aprobadas/9 omi
 No acredita todos los históricos posibles, exactitud de una cotización de mercado, pagos de deuda completos ni caja histórica. No es respaldo externo independiente ni RPO/RTO productivo: siguen pendientes custodio/anclas reales, retención/acceso/llaves independientes, roles/índices productivos, dispositivos/carga/compatibilidad y dos moderadas dev. No certificación externa, recuperación garantizada ni aceptación global.
 
 Siguiente: verificar SHA/métricas; revisar cobertura de recuperación de pagos/conciliación histórica no representada, resolver moderadas dev y completar evidencia externa #407. Tarea activa; integración/despliegue solo al cumplir todos los criterios.
+
+## Incidencia y segundo bloque de CI
+
+Fuente inicial726c9e152686a1d6f2e7b0d52f8be8c3f1640b82: Mongo111/111 aprobado; recuperación114 documentos/68 colecciones en894ms. En workflow48632695820, job149460611014 falla en navegador/backend:31/33 aprobadas,2 fallos (caso CONTEXTO_RETIRO_DEUDA y padre), timeout30000ms en tercera pregunta de control-retiros.browser-helper. No se considera CI verde.
+
+El código de cargar panel puede invalidar la respuesta al completar una carga pendiente; recuperar solicitud inicia esa carga sin esperarla. Se infiere una carrera del ensayo entre preguntar y la invalidación de la carga, coherente con la espera fallida; no hay evidencia de asesoría HTTP liberada. Segundo bloque: antes de cada pregunta de este escenario esperar explícitamente cargaPanelEnCurso===null, sin lanzar consultas extra, repetir operaciones, aumentar tiempos o reducir33 casos. Se mantienen las aserciones de mensaje bloqueado, cero asesorías HTTP, cero mutaciones, originales y snapshots. Confirmación requerida en CI real del SHA corregido; no se atribuye a aplicación segura solo por ausencia de error local.
