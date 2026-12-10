@@ -12,39 +12,41 @@ const {consultarPeriodo,consultarCaja}=require("../../../modules/finanzas-person
 // La conexión la establece exclusivamente el fixture local autenticado. No crea
 // índices ni eleva permisos; el administrador elimina toda la base al terminar.
 async function probarCajaAutorizada(){
+ // Acuse presente desde el primer registro: no esperar publicación inmediata de ERROR con backoff vigente.
+ const registrarConAcuse=(...args)=>require("./receptorAcuseEnsayo").conReceptorAcuseEnsayo(()=>registrarTransaccion(...args));
  const usuarioId=new mongoose.Types.ObjectId(),otro=new mongoose.Types.ObjectId();
  const input={tipo:"INGRESO",montoMinor:10000,concepto:"Ingreso de prueba",categoria:"OTROS",
   moneda:"COP",subcategoria:"",cuenta:"PRUEBA_AUTH",medioPago:"TRANSFERENCIA",
   contraparte:"",descripcion:"",recurrente:false,frecuencia:"NINGUNA",origen:"MANUAL",
   fecha:new Date(Date.now()-60000),externalId:"ingreso-auth"};
- const ingresoOriginal=await registrarTransaccion(usuarioId,input);
+ const ingresoOriginal=await registrarConAcuse(usuarioId,input);
  // FP_CAJA_CONTROL_COMPARTIDO: registro ordinario incrementa solo control mutable.
  const controlIngreso=await Cursor.findById(String(usuarioId)).lean();assert.equal(controlIngreso.revisionCompatibilidad,1);assert.equal(controlIngreso.secuencia,0);assert.equal(controlIngreso.hashActual,"0".repeat(64));
  const referenciaOriginal=await Tx.findById(ingresoOriginal._id).lean();
  const beforeControl=await Cursor.findById(String(usuarioId)).lean();
- await assert.rejects(registrarTransaccion(usuarioId,input),e=>e.code===11000);assert.deepEqual(await Cursor.findById(String(usuarioId)).lean(),beforeControl);assert.deepEqual(await Tx.findById(referenciaOriginal._id).lean(),referenciaOriginal);
+ await assert.rejects(registrarConAcuse(usuarioId,input),e=>e.code===11000);assert.deepEqual(await Cursor.findById(String(usuarioId)).lean(),beforeControl);assert.deepEqual(await Tx.findById(referenciaOriginal._id).lean(),referenciaOriginal);
  // Dos cuentas distintas del mismo dueño también escriben la misma fila de control.
  const carreraOwner=new mongoose.Types.ObjectId(),anteriorCarrera=await Cursor.findById(String(carreraOwner)).lean();assert.equal(anteriorCarrera,null);
- const solicitudesCarrera=[{...input,cuenta:"CONTROL_A",externalId:"control-a"},{...input,cuenta:"CONTROL_B",externalId:"control-b"}],carrera=await Promise.allSettled(solicitudesCarrera.map(b=>registrarTransaccion(carreraOwner,b)));
- for(let i=0;i<carrera.length;i++)if(carrera[i].status==="rejected"){assert.equal(carrera[i].reason.code,11000);assert.equal((await confirmarRegistroIntento(carreraOwner,solicitudesCarrera[i])).confirmado,false);await registrarTransaccion(carreraOwner,solicitudesCarrera[i]);}
+ const solicitudesCarrera=[{...input,cuenta:"CONTROL_A",externalId:"control-a"},{...input,cuenta:"CONTROL_B",externalId:"control-b"}],carrera=await Promise.allSettled(solicitudesCarrera.map(b=>registrarConAcuse(carreraOwner,b)));
+ for(let i=0;i<carrera.length;i++)if(carrera[i].status==="rejected"){assert.equal(carrera[i].reason.code,11000);assert.equal((await confirmarRegistroIntento(carreraOwner,solicitudesCarrera[i])).confirmado,false);await registrarConAcuse(carreraOwner,solicitudesCarrera[i]);}
  assert.equal(carrera.length,2);const controlCarrera=await Cursor.findById(String(carreraOwner)).lean();assert.equal(controlCarrera.revisionCompatibilidad,2);assert.equal(controlCarrera.secuencia,0);assert.equal(controlCarrera.hashActual,"0".repeat(64));
  assert.equal(await Tx.countDocuments({usuarioId:carreraOwner}),2);assert.equal(await Outbox.countDocuments({usuarioId:carreraOwner}),2);
  const cuentasCarrera=await Cuenta.find({usuarioId:carreraOwner}).lean();assert.equal(cuentasCarrera.length,2);assert.ok(cuentasCarrera.every(c=>c.saldoMinor===input.montoMinor));console.log("FP_CAJA_CONTROL_COMPARTIDO: dos cuentas y reintento conservan revisión/ledger/outbox exactos");
  const cuenta=await Cuenta.findOne({usuarioId,nombre:input.cuenta}).lean();
  assert.equal(cuenta.saldoMinor,10000);
  assert.equal((await confirmarRegistroIntento(usuarioId,input)).confirmado,true);
- await assert.rejects(registrarTransaccion(usuarioId,input),e=>e.code===11000);
+ await assert.rejects(registrarConAcuse(usuarioId,input),e=>e.code===11000);
  assert.equal((await Cuenta.findById(cuenta._id).lean()).saldoMinor,10000);
  assert.equal(await Outbox.countDocuments({usuarioId}),1);
  await assert.rejects(confirmarRegistroIntento(usuarioId,{...input,montoMinor:10001}),e=>e.statusCode===409);
  assert.equal((await confirmarRegistroIntento(otro,input)).confirmado,false);
  const gastoInput={...input,tipo:"GASTO",montoMinor:3000,
   concepto:"Gasto de prueba",externalId:"gasto-auth"};
- const gasto=await registrarTransaccion(usuarioId,gastoInput);
+ const gasto=await registrarConAcuse(usuarioId,gastoInput);
  const original=await Tx.findById(gasto._id).lean();
  const fuentes=await Tx.find({usuarioId}).sort({_id:1}).lean();
  assert.equal((await Cuenta.findById(cuenta._id).lean()).saldoMinor,7000);
- await assert.rejects(registrarTransaccion(usuarioId,{...input,tipo:"GASTO",montoMinor:8000,
+ await assert.rejects(registrarConAcuse(usuarioId,{...input,tipo:"GASTO",montoMinor:8000,
   externalId:"sin-saldo-auth"}),e=>e.statusCode===409);
  assert.equal(await Tx.countDocuments({usuarioId}),2);
  assert.equal(await Outbox.countDocuments({usuarioId}),2);

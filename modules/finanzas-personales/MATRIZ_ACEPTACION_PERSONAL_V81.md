@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r228 — 10 de diciembre de2026 (Colombia)
+## Corte vigente r229 — 10 de diciembre de 2026 (Colombia)
+
+HEAD b00c493/base652126a verificados; #389 abierto/no fusionado, #407 abierto/cuatro comentarios. [ENSAYOS_AUTORIZADOS_RECUPERACION_V81.md](ENSAYOS_AUTORIZADOS_RECUPERACION_V81.md) conserva plan, aceptación, evidencia y siguiente paso.
+
+Dos bloques seleccionados: acuse explícito desde registro en fixture y tipo AHORROS válido; captura negativa de origen voluminoso intacto y recuperación positiva en base efímera separada con roles propios y catálogo completo. Producto, límites/backoff/gates/dependencias compartidas intactos. Dirigidas30 aprobadas/1 omitida; integración real pendiente de CI por SHA.
+
+Siguiente: completar evidencias de ensayos autorizados y resolver fallos por SHA; dependencias/#407/custodia/backup durable/RPO-RTO/históricos/dispositivos/compatibilidad siguen pendientes. Sin merge ni Render; tarea activa.
+
+## Antecedente r228 — 10 de diciembre de2026 (Colombia)
 
 HEAD74ca61c/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [CI_RAMA_INTEGRACION_V81.md](CI_RAMA_INTEGRACION_V81.md) y evidencias/CI_DISPARADORES_R228.json conservan diagnóstico, configuración, pruebas, límites y siguiente paso.
 
