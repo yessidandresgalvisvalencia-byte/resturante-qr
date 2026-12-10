@@ -4,9 +4,9 @@
 
 HEAD3a3ba20/base652126a verificados; #389 abierto/no fusionado, #407 abierto/cuatro comentarios y CI entrada48621139287 aprobada. [RECUPERACION_MIGRACION_PATRIMONIAL_V81.md](RECUPERACION_MIGRACION_PATRIMONIAL_V81.md) conserva plan/aceptación/límites/siguiente paso.
 
-Un bloque: recuperación de ocho fuentes patrimoniales históricas, cuatro copias COP y lote USD rechazado sin conversión. Originales íntegros, reintentos sin duplicación, vínculos/C2 y caja separada; diez propietarios. Doce dirigidas aprobadas; suite/CI exacta pendientes. Sin cambios de aplicación/gates, datos reales, merge o Render.
+Un bloque: recuperación de ocho fuentes patrimoniales históricas, cuatro copias COP y lote USD rechazado sin conversión. Originales íntegros, reintentos sin duplicación, vínculos/C2 y caja separada; diez propietarios. Doce dirigidas y15 de indicadores aprobadas; módulo final2432/9 omitidas y ci:personal349/4. Segundo bloque: aria-busy de carga vigente y sincronización del ensayo, sin cambiar decisiones/gates/tiempos/33 casos. Fuente final421774b:12/12 jobs aprobados; Mongo111/111, navegador/backend33/33 y aislado5/5. Respaldo68 colecciones/114 documentos/10 propietarios, restauración1406ms. Fallos previos y evidencia en evidencias/RECUPERACION_PATRIMONIO_HISTORICO_R235.json. Navegador117,6s/120s: variabilidad pendiente. Sin datos reales, merge o Render.
 
-Siguiente: verificar SHA/métricas, ampliar pagos/conciliación histórica y resolver moderadas dev. #407/custodia/retención/RPO-RTO/roles productivos/dispositivos/carga/compatibilidad pendientes. Tarea activa.
+Siguiente: vigilar margen/duración/descargas de navegador sin ampliar gates, ampliar pagos/conciliación histórica y resolver moderadas dev. #407/custodia/retención/RPO-RTO/roles productivos/dispositivos/carga/compatibilidad pendientes. Tarea activa.
 
 ## Antecedente r234 — 10 de diciembre de 2026 (Colombia)
 

@@ -2,6 +2,14 @@
 
 10 de diciembre de 2026, Colombia. Un bloque: completar el ensayo de recuperación con patrimonio histórico migrado y lote rechazado por moneda incompatible, conservando fuentes y copias. Solo Finanzas Personales; dependencias, workflows y gates intactos. El segundo bloque añade estado accesible de carga al panel y sincroniza su ensayo. Sin migración productiva, poda, merge o Render.
 
+## Resultado verificado
+
+Fuente final `421774b4d9a7c887f2492ad82f31b62b70db4366`, árbol `33f8f302932cc2fa2f5309ba207e4e869ae85c34`. CI48634469123 y48634469173:12/12 jobs aprobados en primer intento de este SHA corregido. Mongo111/111, navegador/backend33/33 y aislado5/5, sin omisiones/fallos. Módulo remoto2432/9 omitidas, núcleo85 y contratos61 aprobados. Se conservan los fallos previos726c9e1/2760be6; no se describen como aprobados.
+
+Respaldo68 colecciones/114 documentos/10 propietarios; ocho fuentes patrimoniales intactas, cuatro copias propias COP y cuatro fuentes de lote incompatible sin convertir. Lectura C2 sin duplicar patrimonio ni acreditarlo a caja; seis cuentas previas36866minor intactas. Captura122ms/restauración1406ms/edad1502ms, archivo162882bytes: solo ensayo sintético, custodiaIndependiente=false/rpoProduccion=false. Control de retiro recuperado mantiene asesoríaHTTP0/reenvíos0 y originales/snapshot íntegros. Dos bloques completos en su alcance; aceptación global=false. [Evidencia estructurada](evidencias/RECUPERACION_PATRIMONIO_HISTORICO_R235.json).
+
+El navegador/backend tardó117572.965441ms bajo límite120000ms sin ampliarlo. Este resultado no garantiza estabilidad futura: margen/duración y variación de descargas quedan en seguimiento. Segunda suite local corregida2432 aprobadas/9 omitidas y ci:personal349/4,0 fallos. Las cifras anteriores de la sección de plan describen la validación inicial.
+
 ## Entrada y plan
 
 HEAD real de #389:3a3ba2045a608f049c54d923732e42134e87439e; árbol5194560df5d8759d589419a3480cdde0f33850cc coincide con índice local. Base feature/finanzas-personales652126a03f19fbec3c529cad1e84bff11cd3699e; integración integration/fp-hormiga-clasificacion-credito-v81. PR abierto/no fusionado; #407 abierto, cuerpo y cuatro comentarios revisados sin evidencia independiente nueva. CI entrada48621139287 success. Releídos instrucciones, README raíz/módulo, matriz/checkpoint, migrador patrimonial, lectores C2 y ensayos; sin AGENTS.md local. El HEAD local antiguo no se usa para publicar.
