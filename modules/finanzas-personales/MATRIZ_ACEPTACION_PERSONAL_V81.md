@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r225 — 10 de diciembre de2026 (Colombia)
+## Corte vigente r226 — 10 de diciembre de2026 (Colombia)
+
+HEAD486ff14/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [REVISION_OUTBOX_RESTAURADA_V81.md](REVISION_OUTBOX_RESTAURADA_V81.md) conserva plan, aceptación, evidencia, límites y siguiente paso.
+
+Un bloque: reverificación añade diagnóstico agregado de vínculos Outbox/marcas del respaldo; hash real, usuario/nombre/estado, duplicados y legacy, ausencia como desconocida. No publica ni autoriza replay/promoción.47 dirigidas; módulo2408/9 omitidas; ci:personal349/4. Mongo simulado; fixture físico preparado, no ejecutado.
+
+Siguiente: ensayos físicos y reconciliación con efectos/consumidores actuales, identidad/sesiones/derechos. CI exacta sin runs/Mongo/#407/custodia/backup-RPO-RTO/históricos/seguridad/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+## Antecedente r225 — 10 de diciembre de2026 (Colombia)
 
 HEAD5b4b933/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [CATALOGO_EVENTOS_OUTBOX_BUS_V81.md](CATALOGO_EVENTOS_OUTBOX_BUS_V81.md) conserva hallazgo, plan, aceptación, evidencia, límites y siguiente paso.
 

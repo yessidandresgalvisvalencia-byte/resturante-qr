@@ -188,7 +188,7 @@ async function verificarEnsayoRestaurado({uri,auth,archivo,clave}){
    },{readConcern:{level:"snapshot"},readPreference:"primary"});
    if(guardiaOriginal!==await guardia(db)||antes!==await catalogoDestino(db))throw Error();
    for(let i=0;i<destinos.length;i++)if(indices[i]!==texto(indicesNormales(await db.collection(destinos[i]).listIndexes({maxTimeMS:5000}).toArray())))throw Error();
-   return{version:"FP_VERIFICACION_ENSAYO_RESTAURADO_V1",estado:"COINCIDE_CON_ARCHIVO_EN_CUARENTENA",privilegiosLecturaVerificados:true,archivoHash,versionRespaldo:p.version,colecciones:destinos.length,documentos,verificacionMs:Math.ceil(performance.now()-t),edadRespaldoMs:Math.max(0,Date.now()-Date.parse(p.fin)),habilitaProduccion:false,certificaIntegridadFinanciera:false,certificaEstadoOperativo:false,certificaRpoProduccion:false,certificaCustodiaIndependiente:false};
+   return{version:"FP_VERIFICACION_ENSAYO_RESTAURADO_V1",estado:"COINCIDE_CON_ARCHIVO_EN_CUARENTENA",privilegiosLecturaVerificados:true,revisionOutbox:require("./revisionOutboxRestauradaPersonal.service").diagnosticar(p),archivoHash,versionRespaldo:p.version,colecciones:destinos.length,documentos,verificacionMs:Math.ceil(performance.now()-t),edadRespaldoMs:Math.max(0,Date.now()-Date.parse(p.fin)),habilitaProduccion:false,certificaIntegridadFinanciera:false,certificaEstadoOperativo:false,certificaRpoProduccion:false,certificaCustodiaIndependiente:false};
   }finally{try{if(session)await session.endSession();}finally{if(cliente)await cliente.close();}}
  }catch{throw problema("Ensayo restaurado no verificable; conservar archivo y destino en cuarentena");}
 }
