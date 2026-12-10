@@ -4,7 +4,7 @@
 
 HEAD7dfd7e3/base652126a verificados; #389 abierto/no fusionado, #407 abierto/cuatro comentarios, CI entrada48609093952 aprobada. [RECUPERACION_HISTORICOS_MIGRACION_V81.md](RECUPERACION_HISTORICOS_MIGRACION_V81.md) conserva plan/aceptación/límites/siguiente paso.
 
-Un bloque: migración rechaza fecha futura sin convertirla y recuperación incluye fuentes históricas migrables/rechazadas. Originales y asientos íntegros, fallo atómico, reintentos sin duplicación; conciliación no acredita caja. Once dirigidas aprobadas; suite/CI exacta pendientes. Sin datos reales, cambios de gates, merge o Render.
+Un bloque: migración rechaza fecha futura sin convertirla y recuperación incluye fuentes históricas migrables/rechazadas. Originales y asientos íntegros, fallo atómico, reintentos sin duplicación; conciliación no acredita caja. Once dirigidas, módulo2431/9 omitidas y ci:personal349/4 aprobados. Fuente d4530c6:12/12 jobs aprobados en primer intento; Mongo111/111, navegador/backend33/33 y aislado5/5. Respaldo68 colecciones/99 documentos/8 propietarios, restauración1019ms. Evidencia: evidencias/RECUPERACION_HISTORICOS_R234.json. Sin datos reales, cambios de gates, merge o Render.
 
 Siguiente: verificar SHA, ampliar históricos/migración patrimonial y resolver moderadas dev. #407/custodia/retención/RPO-RTO/roles productivos/dispositivos/carga/compatibilidad siguen pendientes. Tarea activa.
 

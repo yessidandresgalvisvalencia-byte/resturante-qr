@@ -2,6 +2,12 @@
 
 10 de diciembre de 2026, Colombia. Un bloque funcional: rechazar fechas futuras en migración de movimientos y ampliar recuperación aislada a históricos aceptados/rechazados preservando originales. Solo Finanzas Personales; no migración productiva, borrados, cambios de gates, merge o Render.
 
+## Resultado verificado
+
+Fuente `d4530c63cf25f0795a2bbd55244e744935edac33`, árbol `e59cf3c60c5a44658f975f270041d02bfee6cbc8`. CI48620023913 y48620023833:12/12 jobs aprobados en primer intento. Mongo111/111, navegador/backend33/33 y aislado5/5, sin omisiones/fallos; módulo remoto2431/9 omitidas, núcleo85 y contratos61 aprobados.
+
+Respaldo68 colecciones/99 documentos/8 propietarios, BSON completo intacto. Dos históricos válidos importados y conciliados; segundo lote (una fuente válida y otra futura) rechazado entero, ambas fuentes conservadas sin importación parcial. Caja previa36866minor intacta; neto importado150minor NO acredita caja. Captura90ms, restauración1019ms, edad1093ms, archivo156550bytes; solo ensayo sintético, custodiaIndependiente=false/rpoProduccion=false. Navegador/backend94461ms. Un bloque completo en su alcance; aceptación global=false. [Evidencia estructurada](evidencias/RECUPERACION_HISTORICOS_R234.json).
+
 ## Entrada y plan
 
 HEAD real #389:7dfd7e329d3607b593b1161d05e035c0e66bd699; árbol d4e0a1f1b4eab46e63b93d689f189b60e6ab56be coincide con índice local. Base feature/finanzas-personales652126a03f19fbec3c529cad1e84bff11cd3699e; integración integration/fp-hormiga-clasificacion-credito-v81. PR abierto/no fusionado; #407 issue abierto/cuerpo y cuatro comentarios revisados, sin evidencia independiente nueva. CI entrada48609093952 success. Releídos instrucciones, README raíz/módulo, matriz/checkpoint, migradores y ensayos. Sin AGENTS.md local; HEAD antiguo local no se usa para publicar.
