@@ -85,13 +85,15 @@ jobs:
           import json,sys
           rows=[json.loads(x) for x in open(sys.argv[1])]
           passed={x['Test'] for x in rows if x.get('Action')=='pass' and x.get('Test')}
-          assert len(passed)==40
+          assert len(passed)==58
+          assert sum(t.startswith('TestTransfer') for t in passed)==10
+          assert sum(t.startswith('TestReplica') for t in passed)==8
           assert not any(x.get('Action') in ('fail','skip') for x in rows)
           assert 'TestCrossLanguageCustody' in passed
           assert 'TestPhysicalCatalogIntegration' in passed
           assert any('GRUK_GO_POSTGRES_PHYSICAL_RECOVERY_OK' in x.get('Output','') for x in rows)
           assert any('GRUK_GO_CPP_NODE_AGE_RECOVERY_OK' in x.get('Output','') for x in rows)
-          print('GRUK_CLOUD_CERTIFICATION_40_OK')
+          print('GRUK_CLOUD_CERTIFICATION_58_OK')
           PY
 
   cloud-catalog:
@@ -127,7 +129,7 @@ jobs:
 
   cloud-typescript:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -165,3 +167,33 @@ jobs:
           grep -qx '# skipped 0' "$RUNNER_TEMP/gruk-access-tests.txt"
           grep -qx '# cancelled 0' "$RUNNER_TEMP/gruk-access-tests.txt"
           grep -qx '# todo 0' "$RUNNER_TEMP/gruk-access-tests.txt"
+
+      - name: Mandatory Offline First certification
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/gruk-browsers"
+          export NODE_PATH="$RUNNER_TEMP/gruk-browser-tools/node_modules"
+          npm install --prefix "$RUNNER_TEMP/gruk-browser-tools" --no-audit --no-fund --ignore-scripts playwright@1.65.2
+          node "$NODE_PATH/playwright/cli.js" install --with-deps chromium
+          "$RUNNER_TEMP/gruk-ts-tools/node_modules/.bin/tsc" --strict --noEmitOnError --target ES2022 --module CommonJS --lib ES2022,DOM --outDir "$RUNNER_TEMP/gruk-offline-build" internal/grukcloud/api/offline.ts
+          node internal/grukcloud/api/offline.test.cjs "$RUNNER_TEMP/gruk-offline-build/offline.js" | tee "$RUNNER_TEMP/gruk-offline-tests.txt"
+          python3 - "$RUNNER_TEMP/gruk-offline-tests.txt" <<'PY'
+          import sys
+          rows=[x.strip()[5:] for x in open(sys.argv[1]) if x.startswith("PASS ")]
+          expected={
+              "QUEUE_INSERT",
+              "QUEUE_DEDUP_32",
+              "SECRET_NOT_PERSISTED",
+              "CONFLICT_REJECTED",
+              "TENANT_SCOPE",
+              "USER_SCOPE",
+              "PAGE_RELOAD_PERSISTENCE",
+              "INVALID_ACK_REJECTED",
+              "OFFLINE_WRITE",
+              "CONFLICT_PERSISTED",
+              "ACK_REMOVES_ONLY_CONFIRMED"
+          }
+          assert len(rows)==11 and set(rows)==expected
+          print("GRUK_CLOUD_OFFLINE_11_OK")
+          PY
