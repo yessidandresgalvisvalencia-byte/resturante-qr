@@ -28,3 +28,11 @@ test("índices parciales o sparse no sustituyen la unicidad completa de migraci�
  assert.equal(indiceSeguro([parcial],["usuarioId","externalIdHash"],{parcial:true}),true);
  assert.equal(indiceSeguro([{...parcial,partialFilterExpression:{...parcial.partialFilterExpression,estado:"ACTIVA"}}],["usuarioId","externalIdHash"],{parcial:true}),false);
 });
+
+test("plan histórico rechaza fecha futura sin convertirla ni modificar fuente",()=>{
+ const mongoose=require("mongoose"),S=require("../../modules/finanzas-personales/services/migracionLedgerPersonal.service"),u=new mongoose.Types.ObjectId(),previo=process.env.PERSONAL_IDEMPOTENCY_SECRET;
+ process.env.PERSONAL_IDEMPOTENCY_SECRET="secreto_sintetico_solo_test_fecha_historica";
+ try{const x={_id:new mongoose.Types.ObjectId(),userId:u,tipo:"INGRESO",monto:250,concepto:"Fuente histórica",categoria:"Prueba",fecha:new Date(Date.now()-60000)},foto=structuredClone(x),plan=S.preparar(u,x);assert.equal(plan.montoMinor,250);assert.equal(+plan.fecha,+x.fecha);assert.equal(plan.origen,"SISTEMA");assert.equal(plan.externalIdHash,S.preparar(u,x).externalIdHash);assert.equal(+x.fecha,+foto.fecha);
+ for(const fecha of [new Date(Date.now()+86400000),new Date("inválida"),null,"2026-01-01",0]){const fuente={...x,fecha};assert.throws(()=>S.preparar(u,fuente),e=>e.statusCode===422);assert.equal(fuente.fecha,fecha);}
+ }finally{if(previo===undefined)delete process.env.PERSONAL_IDEMPOTENCY_SECRET;else process.env.PERSONAL_IDEMPOTENCY_SECRET=previo;}
+});

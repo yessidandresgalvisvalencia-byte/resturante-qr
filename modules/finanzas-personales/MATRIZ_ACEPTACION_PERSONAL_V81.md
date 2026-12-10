@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r233 — 10 de diciembre de 2026 (Colombia)
+## Corte vigente r234 — 10 de diciembre de 2026 (Colombia)
+
+HEAD7dfd7e3/base652126a verificados; #389 abierto/no fusionado, #407 abierto/cuatro comentarios, CI entrada48609093952 aprobada. [RECUPERACION_HISTORICOS_MIGRACION_V81.md](RECUPERACION_HISTORICOS_MIGRACION_V81.md) conserva plan/aceptación/límites/siguiente paso.
+
+Un bloque: migración rechaza fecha futura sin convertirla y recuperación incluye fuentes históricas migrables/rechazadas. Originales y asientos íntegros, fallo atómico, reintentos sin duplicación; conciliación no acredita caja. Once dirigidas aprobadas; suite/CI exacta pendientes. Sin datos reales, cambios de gates, merge o Render.
+
+Siguiente: verificar SHA, ampliar históricos/migración patrimonial y resolver moderadas dev. #407/custodia/retención/RPO-RTO/roles productivos/dispositivos/carga/compatibilidad siguen pendientes. Tarea activa.
+
+## Antecedente r233 — 10 de diciembre de 2026 (Colombia)
 
 HEAD7bb11da/base652126a verificados; #389 abierto/no fusionado, #407 abierto/cuatro comentarios y CI de entrada48597829444 aprobada. [RECUPERACION_PATRIMONIO_DECLARADO_V81.md](RECUPERACION_PATRIMONIO_DECLARADO_V81.md) conserva plan/aceptación/límites/siguiente paso.
 

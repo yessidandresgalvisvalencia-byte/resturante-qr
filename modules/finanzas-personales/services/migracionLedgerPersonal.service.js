@@ -13,7 +13,7 @@ function minor(monto){
 function exacto(n){if(n>BigInt(Number.MAX_SAFE_INTEGER)||n<BigInt(Number.MIN_SAFE_INTEGER))throw problema("Totales de migración fuera de rango seguro",422);return Number(n);}
 function texto(v,max){if(typeof v!=="string"||!v.trim()||v!==v.trim()||v.length>max)throw problema("Texto legacy no verificable",422);return v;}
 function preparar(uid,x){
- if(String(x.userId)!==String(uid)||!["INGRESO","GASTO"].includes(x.tipo)||!(x.fecha instanceof Date)||!Number.isFinite(+x.fecha))throw problema("Fuente legacy no verificable",422);
+ if(String(x.userId)!==String(uid)||!["INGRESO","GASTO"].includes(x.tipo)||!(x.fecha instanceof Date)||!Number.isFinite(+x.fecha)||+x.fecha>Date.now())throw problema("Fuente legacy no verificable",422);
  const subcategoria=x.subcategoria??"";
  if(typeof subcategoria!=="string"||subcategoria.length>80||subcategoria!==subcategoria.trim())throw problema("Subcategoría legacy no verificable",422);
  // Mantener el contrato y HMAC de movimientos-v1: no duplicar importaciones previas.
@@ -79,4 +79,4 @@ async function ejecutar(usuarioId,insertar){
  finally{await session.endSession();}
 }
 const migrar=usuarioId=>ejecutar(usuarioId,true),reconciliar=usuarioId=>ejecutar(usuarioId,false);
-module.exports={migrar,reconciliar,VERSION,minor,reporte,indiceSeguro};
+module.exports={migrar,reconciliar,VERSION,minor,reporte,indiceSeguro,preparar};
