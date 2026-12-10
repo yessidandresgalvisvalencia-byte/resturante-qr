@@ -53,6 +53,27 @@ jobs:
           echo "GRUK_CLOUD_CPP_TEST_SHA256=$digest" >> "$GITHUB_ENV"
           echo "GRUK_CLOUD_TEST_BRIDGE=$GITHUB_WORKSPACE/scripts/gruk/secure-vault-bridge.js" >> "$GITHUB_ENV"
 
+      - name: Install PostgreSQL test binaries
+        run: |
+          set -euo pipefail
+          if [ ! -x /usr/lib/postgresql/17/bin/initdb ]; then
+            sudo install -d -m 0755 /etc/apt/keyrings
+            curl --fail --silent --show-error --location --proto '=https' https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo tee /etc/apt/keyrings/gruk-postgresql.asc >/dev/null
+            sudo chmod 0644 /etc/apt/keyrings/gruk-postgresql.asc
+            echo 'deb [signed-by=/etc/apt/keyrings/gruk-postgresql.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main' | sudo tee /etc/apt/sources.list.d/gruk-postgresql.list >/dev/null
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends postgresql-17
+          fi
+          /usr/lib/postgresql/17/bin/postgres --version
+          test -x /usr/lib/postgresql/17/bin/initdb
+
+      - name: Configure physical catalog integration
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "GRUK_PG_BIN=/usr/lib/postgresql/17/bin" >> "$GITHUB_ENV"
+          echo "GRUK_CLOUD_CATALOG_DIR=$GITHUB_WORKSPACE/internal/grukcloud/catalog" >> "$GITHUB_ENV"
+
       - name: Mandatory Go and cross-language tests
         working-directory: internal/grukcloud/objectstore
         shell: bash
@@ -64,11 +85,13 @@ jobs:
           import json,sys
           rows=[json.loads(x) for x in open(sys.argv[1])]
           passed={x['Test'] for x in rows if x.get('Action')=='pass' and x.get('Test')}
-          assert len(passed)==39
+          assert len(passed)==40
           assert not any(x.get('Action') in ('fail','skip') for x in rows)
           assert 'TestCrossLanguageCustody' in passed
+          assert 'TestPhysicalCatalogIntegration' in passed
+          assert any('GRUK_GO_POSTGRES_PHYSICAL_RECOVERY_OK' in x.get('Output','') for x in rows)
           assert any('GRUK_GO_CPP_NODE_AGE_RECOVERY_OK' in x.get('Output','') for x in rows)
-          print('GRUK_CLOUD_CERTIFICATION_39_OK')
+          print('GRUK_CLOUD_CERTIFICATION_40_OK')
           PY
 
   cloud-catalog:
@@ -98,8 +121,8 @@ jobs:
         run: |
           set -euo pipefail
           export GRUK_PG_BIN=/usr/lib/postgresql/17/bin
-          python3 internal/grukcloud/catalog/test_versions.py | tee "$RUNNER_TEMP/cloud-sql.txt"
-          test "$(grep -c '^PASS ' "$RUNNER_TEMP/cloud-sql.txt")" -eq 24
+          python3 internal/grukcloud/catalog/test_security.py | tee "$RUNNER_TEMP/cloud-sql.txt"
+          test "$(grep -c '^PASS ' "$RUNNER_TEMP/cloud-sql.txt")" -eq 48
           grep -qx 'POSTGRESQL_TEMPORAL_LIMPIO' "$RUNNER_TEMP/cloud-sql.txt"
 
   cloud-typescript:
