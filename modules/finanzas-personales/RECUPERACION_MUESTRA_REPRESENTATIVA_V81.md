@@ -2,6 +2,24 @@
 
 Corte: 10 de diciembre de 2026 (Colombia). Un bloque: ampliar la semilla de la base efímera de respaldo y verificar BSON/estado compensado restaurados. Solo Finanzas Personales; sin datos reales, limpieza del origen, cambio de límites/gates, merge o Render.
 
+## Resultado vigente
+
+Fuente `3fd0ee2860975b9d3356fbd2bca60b90d121003e`, árbol `f5ab26676f0f81cf8af49abddb3210136e41a6bb`. [Seguridad y Pruebas](https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48585848826) y [Precisión e Integridad](https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48585848807): 12 jobs aprobados en primer intento. Un bloque completo dentro de este alcance sintético; no autoriza producción.
+
+| Verificación | Resultado |
+| --- | --- |
+| Captura/restauración | 68 colecciones, 34 documentos, 2 propietarios; BSON completo conservado |
+| Estado financiero | 3 compensaciones válidas; original del gasto1000minor intacto y vigente800/no anulado; cuentas9600+6000+700=16300minor exactos; préstamo500 y meta2500 separados de caja |
+| Reintentos | Restauración, préstamo, transferencia y meta repetidos sin modificar BSON ni duplicar efectos |
+| Métricas sintéticas | Archivo91690bytes; captura94ms, restauración1005ms, edad1067ms |
+| Mongo autorizado | 111 aprobadas, 0 omisiones/fallos |
+| Chromium/backend/rutas/Mongo | 33 aprobadas, 0 omisiones/fallos;89713ms; sin reintento |
+| Módulo/contratos | 2430 aprobadas,9 omitidas; núcleo85 y contratos61 aprobados en CI |
+
+La base volumétrica anterior se conservó y su captura siguió rechazándose por capacidad. Se mantuvieron las pruebas de archivo existente, lector insuficiente/inseguro, paquete corrupto con duplicación, destino ya poblado y cuarentena tras fallo parcial. No se borró origen, no se levantó cuarentena ni se reactivaron identidades/Outbox. Métricas de una muestra pequeña no son RPO/RTO productivos ni garantía de recuperación.
+
+Checkpoint documental hijo: consultar HEAD de #389. Evidencia estructurada en `evidencias/RECUPERACION_MUESTRA_R231.json`. #407/--enforce sigue bloqueado; la ausencia de sus patrones heurísticos no acredita inmutabilidad completa. Sin merge ni Render. Siguiente: ampliar casos aún no representados y revisar límites/migración, custodia/retención/llaves independientes y moderadas dev antes de aceptación final. Los pendientes de CI siguientes describen el plan anterior y quedan sustituidos por este resultado vigente.
+
 ## Entrada, plan y alcance
 
 HEAD inicial real de #389:96629857cb5c8069a570adb8e92cf85d7e61fdbb; árbol22975c3b1f3fc1ee89e2d22f3dd792a0af522716 coincidente con índice local. Base feature/finanzas-personales en652126a03f19fbec3c529cad1e84bff11cd3699e; integración integration/fp-hormiga-clasificacion-credito-v81, PR abierto/no fusionado. #407 abierto, cuerpo/cuatro comentarios revisados sin evidencia independiente nueva. CI de entrada48574471415 success. Releídos instrucciones del usuario, README raíz/módulo, matriz/r230 y helpers de recuperación. Sin AGENTS.md en checkout. No se usa el HEAD antiguo local para publicar.
