@@ -1,6 +1,6 @@
 # Ensayos autorizados de avisos, caja y respaldo — r229
 
-Corte: 10 de diciembre de 2026 (Colombia). Alcance exclusivo Finanzas Personales. Sin merge, Render, datos reales ni cambios de dependencias compartidas.
+Corte: 10 de diciembre de 2026 (Colombia). Alcance exclusivo Finanzas Personales. Sin merge, Render ni datos reales. Remediación de lockfile limitada a esta rama personal, descrita al final.
 
 ## Entrada y plan recuperable
 
@@ -51,3 +51,17 @@ Tercer bloque: corregir siete comparaciones del fixture de navegador para exigir
 Helper de aserción con3 pruebas que aceptan control nuevo/existente y rechazan revisión duplicada, dueño/hash/secuencia/campos distintos, control ausente o efectos en cualquier fuente/caja/Outbox.6 dirigidas aprobadas junto al bloque de respaldo; sintaxis navegador y diff-check aprobados. La suite general anterior pasa2419/9; no se presume el resultado de la nueva fuente ni del navegador hasta nueva CI exacta.
 
 Pendiente observar la fuente hija con la corrección del navegador; conservar evidencia JSON y checkpoint. Las dos auditorías de dependencias siguen fallando por3 altas/2 críticas. No se declaran pruebas completas ni se habilita producción.
+
+## Fuente d730bd4 y cuarto bloque: remediación instalada para la rama personal
+
+En d730bd4cf12c2d9d8a2f201cfeb2c73e0d86c65b (árbol405c949f55e9c799db8f76c035d45122120f8a9e), runs48540406859/48540406899:10/12 jobs aprobados. Mongo autorizado111/111 y Chromium contra backend/rutas/Mongo reales33/33,0 omisiones/fallos. Tercer bloque verificado. Módulo remoto Node20:2422 aprobadas/9 omitidas; núcleo85 y contratos61 aprobados. Solo fallan las dos auditorías de dependencias. Segundo ensayo sintético:68 colecciones/6 documentos/47054 bytes,captura98ms,restore1015ms,edad1074ms. Ambos ensayos conservan cuarentena y no acreditan producción/custodia.
+
+Se reconsidera el pendiente de dependencias a partir de evidencia concreta: artifact16401294776 (remedicion-v81-lockfile-candidato) de ese run contiene manifiesto byte a byte idéntico y lockfile con12 entradas actualizadas dentro de rangos ya permitidos. No requiere cambio de API, manifiesto, scripts, engines, overrides, workflow o configuración de otro producto. La remediación se aplica exclusivamente al lockfile de esta rama personal; main, ramas y despliegues Empresarial/Blushéa no se actualizan.
+
+Cambios principales:mongoose9.11.4→9.13.4,mongodb7.7.0→7.9.1,engine.io6.6.11→6.6.13,socket.io-adapter2.5.8→2.5.9,ws8.21.3→8.23.2; además bson,saslprep,mongodb-connection-string-url,sift,whatwg-url,tr46,webidl-conversions como transitivas resueltas. No se describe a todas como parches semánticos: hay versiones mayores transitivas. La base anterior ya exigía Node>=20.19.0 por Mongo/BSON; se mantiene package.json20.x y se exige CI Node20 antes de aceptar compatibilidad. Render todavía requiere comprobación operativa independiente antes de desplegar.
+
+Proveniencia: lockfile SHA256967f9e2909b4efaf5380fbd180eacb6d8659897cb3aaf73f1ab8ccdbef748dd6. npm ci aislado instala243 paquetes con integridades fijadas; scripts de instalación omitidos solo en esa instalación local de ensayo, sin cambiar gates de CI (que ejecutan npm ci y postinstall reales). npm audit --omit=dev local con la instalación candidata devuelve0 vulnerabilidades en todas las severidades; no certifica ausencia de riesgos desconocidos. No se reemplaza manifiesto ni se confía en archivos temporales para recuperación: el lockfile queda versionado y CI reinstala desde él.
+
+Aceptación del cuarto bloque: instalación reproducible, suites y Mongo/browser reales con nuevas dependencias, audit de producción sin alertas y CI completo del SHA exacto, sin omisiones adicionales ni gates reducidos. Pendiente fuente hija con lockfile y verificación exacta. El intento auxiliar require(engine.io/package.json) está prohibido por exports del paquete; no es fallo de la aplicación, versiones e integridades se cotejan en lockfile y archivos instalados.
+
+Con la instalación candidata local: módulo2431 casos,2422 aprobados/9 omitidos/0 fallos (27167.556975ms); ci:personal349 aprobados/4 omitidos/0 fallos (1795.452824ms). Git diff --check aprobado. Node24 local produce advertencia por engines20.x; la compatibilidad declarada se decide por los jobs Node20 reales, no por esta ejecución local.
