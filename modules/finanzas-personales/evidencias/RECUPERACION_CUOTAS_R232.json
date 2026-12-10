@@ -1,0 +1,171 @@
+{
+  "revision": "r232",
+  "fechaColombia": "2026-12-10",
+  "alcance": "Un bloque: recuperación sintética de cuotas con caja/históricas y recurrencias parciales",
+  "entrada": {
+    "sha": "7d14a4c7743fced783360a0c8bd48bb8c270465f",
+    "tree": "e24561b43f9a08e705474f9d11dab1491dea2a4a",
+    "base": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "pr": 389,
+    "issueBloqueador": 407
+  },
+  "fuente": {
+    "sha": "cd648fd28a97a6dcf99dfd005b5c6c43461d6aba",
+    "tree": "cf8537092458686a98e7f7700767d12e1be339cd"
+  },
+  "local": {
+    "dirigidas": {
+      "pass": 6,
+      "fail": 0,
+      "skip": 0
+    },
+    "modulo": {
+      "pass": 2430,
+      "fail": 0,
+      "skip": 9
+    },
+    "ciPersonal": {
+      "pass": 349,
+      "fail": 0,
+      "skip": 4
+    },
+    "gateEnforce": {
+      "exit": 1,
+      "motivo": "Pendientes permisos MongoDB, anclajes independientes y cobertura completa"
+    }
+  },
+  "aceptacionGlobal": false,
+  "merge": false,
+  "renderDesplegado": false,
+  "datosRealesAlterados": false,
+  "custodioIndependienteAcreditado": false,
+  "rpoProductivoAcreditado": false,
+  "bloqueos": [
+    "#407: custodia/anclajes independientes reales",
+    "Respaldo externo durable, retención/acceso/llaves y RPO/RTO medidos",
+    "Roles e índices productivos",
+    "Migración completa de históricos, dispositivos/carga/compatibilidad",
+    "Dos moderadas de dependencias dev"
+  ],
+  "siguiente": "Ampliar recuperación a activos/inversiones e históricos aún ausentes; resolver dos moderadas dev; obtener evidencia independiente de #407. Conservar seguimiento de CI/navegador y gates, sin merge ni Render hasta aceptación global.",
+  "muestra": {
+    "colecciones": 68,
+    "documentos": 77,
+    "cuotasConCaja": 1,
+    "cuotasHistoricas": 1,
+    "recurrencias": 1,
+    "compensacionesAdicionales": 6,
+    "saldoCuentasAdicionalMinor": "20566",
+    "propietarios": 5,
+    "compensaciones": 9,
+    "saldoCuentasMinor": "36866",
+    "estadoGastoMinor": 800,
+    "anulado": false,
+    "autorizaOperar": false
+  },
+  "metricas": {
+    "colecciones": 68,
+    "documentos": 77,
+    "capturaMs": 83,
+    "restauracionMs": 1008,
+    "edadRespaldoMs": 1079,
+    "bytes": 129962,
+    "custodiaIndependiente": false,
+    "rpoProduccion": false
+  },
+  "ci": [
+    {
+      "id": 48596807243,
+      "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48596807243",
+      "sha": "cd648fd28a97a6dcf99dfd005b5c6c43461d6aba",
+      "status": "completed",
+      "conclusion": "success",
+      "intento": 1,
+      "jobs": [
+        {
+          "id": 149331592753,
+          "nombre": "auditoria-desarrollo",
+          "conclusion": "success"
+        },
+        {
+          "id": 149331593377,
+          "nombre": "concurrencia-mongo",
+          "conclusion": "success"
+        },
+        {
+          "id": 149331593400,
+          "nombre": "auditoria-dependencias",
+          "conclusion": "success"
+        },
+        {
+          "id": 149331594081,
+          "nombre": "pruebas-financieras",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 48596807262,
+      "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48596807262",
+      "sha": "cd648fd28a97a6dcf99dfd005b5c6c43461d6aba",
+      "status": "completed",
+      "conclusion": "success",
+      "intento": 1,
+      "jobs": [
+        {
+          "id": 149331597037,
+          "nombre": "probar-parches-http-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149331597348,
+          "nombre": "redis-integration-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149331597596,
+          "nombre": "evaluar-remediacion-restante-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149331597602,
+          "nombre": "mongo-integration-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149331597610,
+          "nombre": "probar-parche-proxy-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149331597808,
+          "nombre": "browser-recuperacion-personal-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149331597926,
+          "nombre": "test-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149331598086,
+          "nombre": "mongo-privileges-v81",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "mongoAutorizado": {
+    "pass": 111,
+    "fail": 0,
+    "skip": 0,
+    "duracionMs": 71549.536811
+  },
+  "navegadorBackend": {
+    "pass": 33,
+    "fail": 0,
+    "skip": 0,
+    "duracionMs": 93773.499733
+  },
+  "bloqueCompletoEnAlcanceSintetico": true
+}

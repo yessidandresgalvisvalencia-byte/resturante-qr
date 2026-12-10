@@ -4,7 +4,7 @@
 
 HEAD7d14a4c/base652126a verificados; #389 abierto/no fusionado y #407 abierto/cuatro comentarios. [RECUPERACION_CUOTAS_RECURRENTES_V81.md](RECUPERACION_CUOTAS_RECURRENTES_V81.md) conserva plan, criterios, límites y siguiente paso.
 
-Un bloque: muestra de respaldo ampliada con cuotas con caja/históricas y recurrencia parcial anulada/restaurada. Comparación BSON completa y C2 antes/después de restaurar; propiedad y reintentos comprobados. Seis dirigidas aprobadas; suite completa y CI por SHA pendientes de consignar. Sin datos reales, poda, cambios de aplicación/gates, merge o Render.
+Un bloque: muestra de respaldo ampliada con cuotas con caja/históricas y recurrencia parcial anulada/restaurada. Comparación BSON completa y C2 antes/después de restaurar; propiedad y reintentos comprobados. Seis dirigidas, módulo2430/9 omitidas y ci:personal349/4 aprobados. Fuente cd648fd:12/12 jobs aprobados en primer intento; Mongo111/111 y navegador/backend33/33. Muestra68 colecciones/77 documentos/5 propietarios/9 compensaciones, restauración1008ms. Evidencia: evidencias/RECUPERACION_CUOTAS_R232.json. Sin datos reales, poda, cambios de aplicación/gates, merge o Render.
 
 Siguiente: verificar SHA publicado, preservar evidencia y ampliar históricos/flujos ausentes. #407/custodia/retención/RPO-RTO/roles productivos/dispositivos/carga/compatibilidad y dos moderadas dev pendientes. Tarea activa.
 
