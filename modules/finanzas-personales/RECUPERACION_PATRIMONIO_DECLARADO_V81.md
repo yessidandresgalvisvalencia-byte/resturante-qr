@@ -29,7 +29,7 @@ Plan: semillas por servicios reales en la base efímera ya autorizada; comparar 
 
 ## Validación y límites
 
-Seis dirigidas y sintaxis/diff-check aprobados; módulo2430 aprobadas/9 omitidas/0 fallos (29043ms), ci:personal349 aprobadas/4 omitidas/0 fallos (1775ms). CI y métricas exactas se consignan al finalizar. Mongo físico solo en CI efímero autenticado existente, no se inicia localmente. No cambia aplicación, dependencias, workflows o gates.
+Seis dirigidas y sintaxis/diff-check aprobados; módulo2430 aprobadas/9 omitidas/0 fallos (29043ms), ci:personal349 aprobadas/4 omitidas/0 fallos (1775ms). CI y métricas exactas se consignan al finalizar. Mongo físico solo en CI efímero autenticado existente, no se inicia localmente. No cambia aplicación, dependencias ni gates; el segundo bloque fija únicamente la imagen de dos jobs personales.
 
 La prueba cubre estas declaraciones sintéticas y su recuperación, no migración de todos los históricos ni precios de mercado. No acredita custodia independiente, retención/llaves/acceso externos, RPO/RTO de producción, roles/índices productivos, dispositivos/carga/compatibilidad ni auditoría externa. #407 permanece bloqueador; dos moderadas dev pendientes. Sin garantía absoluta, merge o Render.
 
