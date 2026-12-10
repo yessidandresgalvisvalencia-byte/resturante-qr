@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r232 — 10 de diciembre de 2026 (Colombia)
+## Corte vigente r233 — 10 de diciembre de 2026 (Colombia)
+
+HEAD7bb11da/base652126a verificados; #389 abierto/no fusionado, #407 abierto/cuatro comentarios y CI de entrada48597829444 aprobada. [RECUPERACION_PATRIMONIO_DECLARADO_V81.md](RECUPERACION_PATRIMONIO_DECLARADO_V81.md) conserva plan/aceptación/límites/siguiente paso.
+
+Un bloque: respaldo de bien e inversión declarados retirados/restaurados; originales/recibos/cadenas y proyecciones se verifican sin duplicar caja. Sexto propietario aislado, reintentos y fallos con BSON completo intacto. Seis dirigidas aprobadas; suite/CI exacta pendientes de consignar. Sin cambios de aplicación/gates, merge o Render.
+
+Siguiente: verificar SHA y métricas, ampliar históricos/migraciones y resolver moderadas dev. #407/custodia/retención/RPO-RTO/roles productivos/dispositivos/carga/compatibilidad siguen pendientes. Tarea activa.
+
+## Antecedente r232 — 10 de diciembre de 2026 (Colombia)
 
 HEAD7d14a4c/base652126a verificados; #389 abierto/no fusionado y #407 abierto/cuatro comentarios. [RECUPERACION_CUOTAS_RECURRENTES_V81.md](RECUPERACION_CUOTAS_RECURRENTES_V81.md) conserva plan, criterios, límites y siguiente paso.
 

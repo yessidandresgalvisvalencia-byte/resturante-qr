@@ -24,12 +24,13 @@ async function sembrarMuestra(db,u){
  const Pat=require(root+"services/patrimonioPersonal.service"),transferencia={origenId:String(cuenta._id),destinoId:String(ahorro.cuenta._id),montoMinor:1000,externalId:crypto.randomUUID()};await Pat.transferir(u,transferencia);
  const Meta=require(root+"services/creacionMetaRecuperablePersonal.service"),mk="meta_"+crypto.randomUUID(),ms={nombre:"Meta declarada de respaldo",objetivo:100000,acumulado:2500,fechaObjetivo:null,confirmacion:true},meta=await Meta.crear(u,mk,ms);
  const cuotasRecurrentes=await require("./muestraRespaldoCuotas").sembrarCuotas(db);
+ const patrimonio=await require("./muestraRespaldoPatrimonio").sembrarPatrimonio(db);
  const modelos=require(root+"services/respaldoFinancieroPersonal.service").COLECCIONES;
  const capturar=async()=>{const salida=[];for(const nombre of modelos){const rows=await db.collection(nombre).find({},{raw:true}).sort({_id:1}).toArray();salida.push({nombre,documentos:rows.map(b=>b.toString("base64"))});}return salida;};
  const antes=await capturar();
  // Reintentos confirmados no duplican efectos ni sustituyen originales, incluidos los dos propietarios.
  await aplicar(restaurar);assert.equal((await Prestamo.crear(u,pk,ps)).duplicado,true);assert.equal((await Pat.transferir(u,transferencia)).duplicado,true);assert.equal((await Meta.crear(u,mk,ms)).duplicado,true);assert.deepEqual(await capturar(),antes);
- return{usuarioId:String(u),otroId:String(otro),gastoId:String(gasto._id),cuentaId:String(cuenta._id),ahorroId:String(ahorro.cuenta._id),cuentaAjenaId:String(ajena.cuenta._id),prestamoId:String(prestamo.prestamo._id),metaId:String(meta.meta._id),originalGasto:rawAntes.toString("base64"),originales:antes,cuotasRecurrentes};
+ return{usuarioId:String(u),otroId:String(otro),gastoId:String(gasto._id),cuentaId:String(cuenta._id),ahorroId:String(ahorro.cuenta._id),cuentaAjenaId:String(ajena.cuenta._id),prestamoId:String(prestamo.prestamo._id),metaId:String(meta.meta._id),originalGasto:rawAntes.toString("base64"),originales:antes,cuotasRecurrentes,patrimonio};
 }
 function verificarMuestra(payload,m){
  const resumen=verificarBsonMuestra(payload,m.originales),filas=nombre=>payload.colecciones.find(c=>c.nombre===nombre).documentos.map(raw=>BSON.deserialize(Buffer.from(raw,"base64"))),porId=(nombre,id)=>filas(nombre).find(x=>String(x._id)===id);
@@ -37,8 +38,9 @@ function verificarMuestra(payload,m){
  const eventos=require(root+"services/bytesCompensacionPersonal.service").prepararCadenaBson(filas(E.collection.collectionName).filter(x=>x.usuarioId===m.usuarioId).sort((a,b)=>a.secuencia-b.secuencia)),Ev=require(root+"services/eventoCompensatorioPersonal.service");assert.equal(eventos.length,3);assert.equal(Ev.verificarCadena(eventos,{prevHash:"0".repeat(64)}),true);
  const vigente=require(root+"services/estadoCompensadoPersonal.service").vigente(Ev.originalDesdeFuente(gasto),eventos);assert.equal(vigente.anulado,false);assert.equal(vigente.actual.montoMinor,800);
  const cuentas=filas(C.collection.collectionName),c=porId(C.collection.collectionName,m.cuentaId),a=porId(C.collection.collectionName,m.ahorroId),otra=porId(C.collection.collectionName,m.cuentaAjenaId);assert.equal(String(c.usuarioId),m.usuarioId);assert.equal(String(a.usuarioId),m.usuarioId);assert.equal(String(otra.usuarioId),m.otroId);assert.equal(c.saldoMinor,9600);assert.equal(a.saldoMinor,6000);assert.equal(otra.saldoMinor,700);assert.equal([c,a,otra].reduce((s,x)=>s+BigInt(x.saldoMinor),0n),16300n);
- const P=require(root+"models/prestamoPersonal.model"),M=require(root+"models/meta.model"),I=require(root+"models/identidadPersonal.model"),Cursor=require(root+"models/CursorCompensacionPersonal");assert.equal(porId(P.collection.collectionName,m.prestamoId).saldoMinor,500);assert.equal(porId(M.collection.collectionName,m.metaId).acumulado,2500);assert.equal(filas(I.collection.collectionName).length,5);assert.equal(porId(Cursor.collection.collectionName,m.usuarioId).hashActual,eventos.at(-1).hashActual);
+ const P=require(root+"models/prestamoPersonal.model"),M=require(root+"models/meta.model"),I=require(root+"models/identidadPersonal.model"),Cursor=require(root+"models/CursorCompensacionPersonal");assert.equal(porId(P.collection.collectionName,m.prestamoId).saldoMinor,500);assert.equal(porId(M.collection.collectionName,m.metaId).acumulado,2500);assert.equal(filas(I.collection.collectionName).length,6);assert.equal(porId(Cursor.collection.collectionName,m.usuarioId).hashActual,eventos.at(-1).hashActual);
  const adicionales=require("./muestraRespaldoCuotas").verificarCuotas(filas,m.cuotasRecurrentes);assert.equal(cuentas.length,6);assert.equal(cuentas.reduce((s,x)=>s+BigInt(x.saldoMinor),0n),36866n);
- return{...resumen,...adicionales,propietarios:5,compensaciones:9,saldoCuentasMinor:"36866",estadoGastoMinor:800,anulado:false,autorizaOperar:false};
+ const patrimoniales=require("./muestraRespaldoPatrimonio").verificarPatrimonio(filas,m.patrimonio);
+ return{...resumen,...adicionales,...patrimoniales,propietarios:6,compensaciones:9,saldoCuentasMinor:"36866",estadoGastoMinor:800,anulado:false,autorizaOperar:false};
 }
 module.exports={sembrarMuestra,verificarMuestra,verificarBsonMuestra};
