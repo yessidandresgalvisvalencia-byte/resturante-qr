@@ -55,3 +55,39 @@ Pendiente registrar SHA/árbol de código y observación de Actions después de 
 Observar runs para source/checkpoint exactos. Si hay jobs, revisar errores y corregir sin cambiar otros productos o gates. Si siguen sin runs, conservar evidencia de cobertura publicada y requisito exacto de acceso/ejecución externa; avanzar en trabajo independiente y no afirmar CI verde. Retomar con HEAD/base/instrucciones/CI actuales, ensayos físicos y recuperación pendiente antes de aceptación, integración y despliegue.
 
 Solo GitHub personal; sin merge feature/main, Render, datos reales ni costos/servicios nuevos. Tarea activa; continuidad sujeta a servicios/próximas ejecuciones.
+
+
+## Seguimiento real de r228 — sustituye los pendientes anteriores de CI
+
+Se publicaron con lease, force:false y base/HEAD releídos:
+- ede21fd8a950a182a512661035a926c288882612: cobertura push personal; runs48528241158/48528241075 reales, ambos fallidos.
+- 0befc20f22854ae904937cdfe496a5474c1ba28b: fixture de transferencia espera409 por cuenta no COP (con mensaje específico); conserva comprobaciones de caja/Outbox sin efectos. Inicializa índice de recibos exigido por conciliación. Concurrencia Mongo ya pasa en job149091404865.
+- 7e6a614bd9b899589ed6cb9d378c91fdb7f10fdf: prueba de rollback conserva comparación de estado, pero comprueba Date inválido por tipo y timestamp NaN antes de comparar el resto. Node20 considera distintos Date inválidos en deepStrictEqual y su reporter TAP falla en jsToYaml/Date.toISOString al imprimirlos (log job149088561567). No cambia serialización ni validación del producto. Contrato de privilegios actualizado de29 a31 colecciones, exige explícitamente recibos y cierres de tarjeta; política real intacta.
+- db80ba338f0a696772bc7d67187b9094109ccd5c, árbol8f6e1e925492ce9361ae0bcc530ea8ef523fb073: completa fixture de conciliación con índices de transferencias directas/cierres. Tras inicializar recibos, CI reveló esta segunda dependencia en job149091406251; se inicializan modelos reales, sin saltar exigirIndices.
+
+Un bloque completo de cobertura y reparación CI personal; estos commits no se cuentan como bloques funcionales separados. No hay cambios de comportamiento financiero ni en dependencias compartidas. Fuente acumulada:2 workflows,4 pruebas; documentación personal adicional.
+
+### Evidencia remota comprobada
+
+Fuente final db80ba3:
+- [Precision e Integridad48529473380](https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48529473380): job149092808825 mongo-integration-v81 aprobado; corrió sin omisiones las suites reales de idempotencia, confirmación histórica, conciliación/caja, cuotas/reversiones, reclasificación, crédito y bloqueo de reversiones. No se infiere que cubra cada caso imaginable o datos productivos.
+- job149092808946 redis-integration-v81 aprobado.
+- job149092809133 browser-recuperacion-personal-v81 aprobado,5 pruebas sin omisiones. Navegador de CI con fixtures aislados; no equivale a validación de dispositivos físicos de usuarios.
+- [Seguridad y Pruebas48529473379](https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48529473379): consultar resultado exacto en evidencia JSON al cierre.
+- Los jobs todavía en curso en una observación no se declaran verdes por resultados locales. Evidencia JSON registra estados observados y SHA exactos.
+
+### Pruebas locales finales
+
+24 dirigidas aprobadas,0 omisiones/fallos. Suite test/finanzas-personales/*.test.js:2425 casos,2416 aprobados,9 omitidos,0 fallos;25639.125088ms. npm run ci:personal:353 casos,349 aprobados,4 omitidos,0 fallos;1707.571987ms. Las3 pruebas Mongo dirigidas se omiten localmente por ausencia del replica set autorizado; la verificación efectiva procede de CI, no de esas omisiones. Un intento node --test test/finanzas-personales/ trató la carpeta como módulo y falló; se corrigió al glob explícito anterior, sin cambiar pruebas.
+
+### Pendientes concretos descubiertos
+
+1. Audit de producción bloquea3 altas/2 críticas (engine.io, mongodb/mongoose, socket.io-adapter, ws). package.json/lock compartidos no se modifican: cualquier remediación requiere compatibilidad y aislamiento de producto, no desactivar auditoría.
+2. En Mongo autorizado inicial: publicación Outbox esperaba4 pero obtuvo2 (operacionesLedgerAutorizadas.js:87); fixture registroOriginalAutorizado usa tipo EFECTIVO rechazado por alta recuperable; ensayo backup acumulado supera capacidad verificable. Se mantienen límites y rechazo. No se declara restore aprobado ni se aumenta capacidad para pasar el gate.
+3. #407/custodio independiente real, respaldo independiente durable, retención/llaves/acceso, métricas RPO/RTO y ensayo aislado, migración/históricos, carga, dispositivos y compatibilidad operativa siguen requiriendo evidencia específica. Ensayos exitosos en CI no certifican rol/configuración física de producción ni custodia independiente.
+
+Siguiente paso recuperable: leer HEAD/CI/instrucciones actuales; corregir publicación Outbox y fixtures autorizados sin relajar seguridad ni eliminar evidencias; aislar ensayo backup de fixtures de capacidad voluminosos, verificar límites/retención/restore; revisar remediación de dependencias solo con aislamiento y compatibilidad demostrados. Priorizar errores concretos del último SHA y no repetir cambios ya aprobados. Mantener todos los gates.
+
+Checkpoint documental hijo preserva SHA/árbol de fuente y resultados; no contiene su propio SHA. Solo publicado en GitHub; sin merge a feature/main ni despliegue Render, sin alteración de datos reales/servicios/costos. Aceptación global incompleta. Tarea activa; continuidad sujeta al entorno y próximas ejecuciones.
+
+Cierre de fuente db80ba3:12 jobs terminados,9 aprobados/3 fallidos. test-v81 completó módulo2416/9 omitidos, núcleo85 y contratos61 sin fallos; falla únicamente en Exigir cero vulnerabilidades de produccion. Auditoría de dependencias falla por3 altas/2 críticas. Mongo autorizado107/111 casos aprobados,4 reportados fallidos (padre +3 subtests); mismos3 pendientes arriba, sin omisiones. Propuestas de parches proxy/HTTP/remediación pasan, pero son ensayos temporales y no cambios persistentes de dependencias; no equivalen a remediación instalada ni CI global verde.

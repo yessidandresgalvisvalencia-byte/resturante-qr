@@ -4,9 +4,9 @@
 
 HEAD74ca61c/base652126a verificados; #389 abierto/no fusionado, #407 issue abierto/cuatro comentarios. [CI_RAMA_INTEGRACION_V81.md](CI_RAMA_INTEGRACION_V81.md) y evidencias/CI_DISPARADORES_R228.json conservan diagnóstico, configuración, pruebas, límites y siguiente paso.
 
-Cobertura push agrega rama exacta de integración en dos workflows personales activos;12 jobs/filtros/permisos/gates iguales.21 contratos y ci:personal349/4 omitidas aprobados. Interfaz pública sin sesión no permitió despacho. Dirty en PR contradice comparación base-ancestro; no se inventa causa ni se fuerza historia. Verificación remota por SHA pendiente hasta observar runs/resultados.
+Un bloque: cobertura push de integración activa los12 jobs personales sin cambiar gates; corrección de4 pruebas desactualizadas (índices Mongo,409 de transferencia,Date inválido en Node20,31 colecciones). Fuente final db80ba338f0a696772bc7d67187b9094109ccd5c. CI real disponible: integración Mongo,Redis y5 pruebas navegador aprobados; 9/12 jobs aprobados: fallan2 auditorías de dependencias y Mongo autorizado (3 causas). Módulo2416/9 omitidos,núcleo85,contratos61 aprobados en Node20 remoto; CI global falla. Resultados por SHA en evidencia JSON.24 dirigidas; módulo2416/9 omitidas; ci:personal349/4. No equivale a aceptación global.
 
-Siguiente: observar ejecución real de source/checkpoint; investigar jobs si aparecen, sin reducir gates. CI/Mongo/#407/custodia/backup-RPO-RTO/históricos/seguridad/dispositivos/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+Siguiente: fallos reales de Outbox/fixture alta/backup-capacidad y auditoría de dependencias compartidas; completar #407/custodia/RPO-RTO/históricos/dispositivos/compatibilidad. Solo GitHub; sin merge ni Render, tarea activa.
 
 ## Antecedente r227 — 10 de diciembre de2026 (Colombia)
 

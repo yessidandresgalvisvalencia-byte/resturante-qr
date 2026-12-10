@@ -77,5 +77,401 @@
   "ciRemotaVerificada": false,
   "despliegueRender": false,
   "gatesModificados": false,
-  "fuenteOficial": "https://docs.github.com/en/actions/how-tos/troubleshoot-workflows"
+  "fuenteOficial": "https://docs.github.com/en/actions/how-tos/troubleshoot-workflows",
+  "seguimientoReal": {
+    "publicaciones": [
+      {
+        "sha": "ede21fd8a950a182a512661035a926c288882612",
+        "tree": "6ad6f00a2d10c359bc8490d61f456ba996b3985a",
+        "alcance": "Selector push personal"
+      },
+      {
+        "sha": "0befc20f22854ae904937cdfe496a5474c1ba28b",
+        "tree": "7c0956d7b50f16f2c01787b908aa9c6956a314b5",
+        "alcance": "Contratos Mongo transferencias y recibos"
+      },
+      {
+        "sha": "7e6a614bd9b899589ed6cb9d378c91fdb7f10fdf",
+        "tree": "9b5a5af2407e7872ea22513d7c2bf0c9562df7b6",
+        "alcance": "Node20 Date inválido y 31 colecciones protegidas"
+      },
+      {
+        "sha": "db80ba338f0a696772bc7d67187b9094109ccd5c",
+        "tree": "8f6e1e925492ce9361ae0bcc530ea8ef523fb073",
+        "alcance": "Completar índices del fixture de conciliación"
+      }
+    ],
+    "runsIniciales": [
+      {
+        "id": 48528241158,
+        "name": "GRUK Finanzas Personales - Seguridad y Pruebas",
+        "sha": "ede21fd8a950a182a512661035a926c288882612",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48528241158"
+      },
+      {
+        "id": 48528241075,
+        "name": "Finanzas Personales V81 - Precision e Integridad",
+        "sha": "ede21fd8a950a182a512661035a926c288882612",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48528241075"
+      }
+    ],
+    "runsIntermedios": [
+      {
+        "id": 48529062712,
+        "sha": "0befc20f22854ae904937cdfe496a5474c1ba28b",
+        "name": "GRUK Finanzas Personales - Seguridad y Pruebas",
+        "status": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48529062712"
+      },
+      {
+        "id": 48529062744,
+        "sha": "0befc20f22854ae904937cdfe496a5474c1ba28b",
+        "name": "Finanzas Personales V81 - Precision e Integridad",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48529062744"
+      }
+    ],
+    "runsCompatibilidad": [
+      {
+        "id": 48529218395,
+        "sha": "7e6a614bd9b899589ed6cb9d378c91fdb7f10fdf",
+        "name": "GRUK Finanzas Personales - Seguridad y Pruebas",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48529218395"
+      },
+      {
+        "id": 48529218407,
+        "sha": "7e6a614bd9b899589ed6cb9d378c91fdb7f10fdf",
+        "name": "Finanzas Personales V81 - Precision e Integridad",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48529218407"
+      }
+    ],
+    "runsFuenteFinal": [
+      {
+        "id": 48529473380,
+        "sha": "db80ba338f0a696772bc7d67187b9094109ccd5c",
+        "name": "Finanzas Personales V81 - Precision e Integridad",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48529473380"
+      },
+      {
+        "id": 48529473379,
+        "sha": "db80ba338f0a696772bc7d67187b9094109ccd5c",
+        "name": "GRUK Finanzas Personales - Seguridad y Pruebas",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48529473379"
+      }
+    ],
+    "jobsIniciales": [
+      {
+        "id": 149088560975,
+        "name": "pruebas-financieras",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 149088561233,
+        "name": "concurrencia-mongo",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 149088561409,
+        "name": "auditoria-dependencias",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 149088561432,
+        "name": "auditoria-desarrollo",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 149088560677,
+        "name": "probar-parche-proxy-v81",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 149088561301,
+        "name": "mongo-integration-v81",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 149088561453,
+        "name": "test-v81",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 149088561534,
+        "name": "redis-integration-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 149088561567,
+        "name": "evaluar-remediacion-restante-v81",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 149088561570,
+        "name": "probar-parches-http-v81",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 149088561645,
+        "name": "browser-recuperacion-personal-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 149088561829,
+        "name": "mongo-privileges-v81",
+        "status": "completed",
+        "conclusion": "failure"
+      }
+    ],
+    "jobsCompatibilidad": [
+      {
+        "id": 149091931116,
+        "name": "pruebas-financieras",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 149091931596,
+        "name": "concurrencia-mongo",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 149091931715,
+        "name": "auditoria-dependencias",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 149091931769,
+        "name": "auditoria-desarrollo",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 149091931218,
+        "name": "redis-integration-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 149091931494,
+        "name": "evaluar-remediacion-restante-v81",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 149091931615,
+        "name": "test-v81",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 149091931682,
+        "name": "probar-parche-proxy-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 149091931697,
+        "name": "probar-parches-http-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 149091931709,
+        "name": "mongo-privileges-v81",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 149091931803,
+        "name": "mongo-integration-v81",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 149091933000,
+        "name": "browser-recuperacion-personal-v81",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "pruebasLocales": {
+      "dirigidas": {
+        "aprobadas": 24,
+        "omitidas": 0,
+        "fallos": 0
+      },
+      "modulo": {
+        "aprobadas": 2416,
+        "omitidas": 9,
+        "fallos": 0,
+        "duracionMs": 25639.125088
+      },
+      "ciPersonal": {
+        "aprobadas": 349,
+        "omitidas": 4,
+        "fallos": 0,
+        "duracionMs": 1707.571987
+      },
+      "integracionMongo": {
+        "aprobadas": 0,
+        "omitidas": 3,
+        "fallos": 0,
+        "motivo": "Sin replica set local autorizado; verificar en CI"
+      }
+    },
+    "pendientes": [
+      "Dependencias compartidas: audit producción 3 altas/2 críticas; no se modifican dependencias globales de otros productos",
+      "Mongo autorizado: Outbox publicado 2/4, fixture alta de cuenta tipo EFECTIVO no permitido, backup acumulado excede capacidad; conservar controles",
+      "#407 custodia independiente real, retención y restauración/RPO/RTO, dispositivos/carga/compatibilidad producción"
+    ],
+    "observacionCIReal": true,
+    "aceptacionGlobal": false,
+    "jobsFuenteFinal": [
+      {
+        "id": 149092808567,
+        "name": "evaluar-remediacion-restante-v81",
+        "status": "completed",
+        "conclusion": "success",
+        "fallos": []
+      },
+      {
+        "id": 149092808782,
+        "name": "mongo-privileges-v81",
+        "status": "completed",
+        "conclusion": "failure",
+        "fallos": [
+          "Probar privilegios efectivos y rechazos reales de MongoDB"
+        ]
+      },
+      {
+        "id": 149092808825,
+        "name": "mongo-integration-v81",
+        "status": "completed",
+        "conclusion": "success",
+        "fallos": []
+      },
+      {
+        "id": 149092808869,
+        "name": "probar-parches-http-v81",
+        "status": "completed",
+        "conclusion": "success",
+        "fallos": []
+      },
+      {
+        "id": 149092808902,
+        "name": "test-v81",
+        "status": "completed",
+        "conclusion": "failure",
+        "fallos": [
+          "Exigir cero vulnerabilidades de produccion"
+        ]
+      },
+      {
+        "id": 149092808940,
+        "name": "probar-parche-proxy-v81",
+        "status": "completed",
+        "conclusion": "success",
+        "fallos": []
+      },
+      {
+        "id": 149092808946,
+        "name": "redis-integration-v81",
+        "status": "completed",
+        "conclusion": "success",
+        "fallos": []
+      },
+      {
+        "id": 149092809133,
+        "name": "browser-recuperacion-personal-v81",
+        "status": "completed",
+        "conclusion": "success",
+        "fallos": []
+      },
+      {
+        "id": 149092808219,
+        "name": "auditoria-desarrollo",
+        "status": "completed",
+        "conclusion": "success",
+        "fallos": []
+      },
+      {
+        "id": 149092808772,
+        "name": "concurrencia-mongo",
+        "status": "completed",
+        "conclusion": "success",
+        "fallos": []
+      },
+      {
+        "id": 149092808835,
+        "name": "auditoria-dependencias",
+        "status": "completed",
+        "conclusion": "failure",
+        "fallos": [
+          "Identificar paquetes vulnerables y bloquear severidad alta"
+        ]
+      },
+      {
+        "id": 149092808931,
+        "name": "pruebas-financieras",
+        "status": "completed",
+        "conclusion": "success",
+        "fallos": []
+      }
+    ],
+    "resultadoFuenteFinal": {
+      "sha": "db80ba338f0a696772bc7d67187b9094109ccd5c",
+      "jobsAprobados": 9,
+      "jobsFallidos": 3,
+      "testsModuloRemoto": {
+        "aprobadas": 2416,
+        "omitidas": 9,
+        "fallos": 0
+      },
+      "contratosSeguridad": {
+        "aprobadas": 61,
+        "omitidas": 0,
+        "fallos": 0
+      },
+      "nucleo": {
+        "aprobadas": 85,
+        "omitidas": 0,
+        "fallos": 0
+      },
+      "mongoAutorizado": {
+        "casos": 111,
+        "aprobados": 107,
+        "fallos": 4,
+        "omitidos": 0,
+        "nota": "Incluye padre fallido por 3 subtests; no son 4 causas independientes"
+      },
+      "ciVerde": false
+    }
+  }
 }
