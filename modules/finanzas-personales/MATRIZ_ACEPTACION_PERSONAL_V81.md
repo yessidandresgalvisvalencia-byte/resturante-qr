@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r231 — 10 de diciembre de 2026 (Colombia)
+## Corte vigente r232 — 10 de diciembre de 2026 (Colombia)
+
+HEAD7d14a4c/base652126a verificados; #389 abierto/no fusionado y #407 abierto/cuatro comentarios. [RECUPERACION_CUOTAS_RECURRENTES_V81.md](RECUPERACION_CUOTAS_RECURRENTES_V81.md) conserva plan, criterios, límites y siguiente paso.
+
+Un bloque: muestra de respaldo ampliada con cuotas con caja/históricas y recurrencia parcial anulada/restaurada. Comparación BSON completa y C2 antes/después de restaurar; propiedad y reintentos comprobados. Seis dirigidas aprobadas; suite completa y CI por SHA pendientes de consignar. Sin datos reales, poda, cambios de aplicación/gates, merge o Render.
+
+Siguiente: verificar SHA publicado, preservar evidencia y ampliar históricos/flujos ausentes. #407/custodia/retención/RPO-RTO/roles productivos/dispositivos/carga/compatibilidad y dos moderadas dev pendientes. Tarea activa.
+
+## Antecedente r231 — 10 de diciembre de 2026 (Colombia)
 
 HEAD9662985/base652126a verificados; #389 abierto/no fusionado, #407 abierto/cuatro comentarios. [RECUPERACION_MUESTRA_REPRESENTATIVA_V81.md](RECUPERACION_MUESTRA_REPRESENTATIVA_V81.md) conserva plan, aceptación, evidencia y siguiente paso.
 
