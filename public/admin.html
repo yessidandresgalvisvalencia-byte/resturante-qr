@@ -12,6 +12,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
+<link rel="stylesheet" href="/gruk-cloud-dashboard.css">
 </head>
 
 <body class="gruk-workspace">
@@ -40,6 +41,19 @@
 <button onclick="if (adminReadyGRUK) window.location.href='/laboral.html'"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21v-3a6 6 0 0 1 12 0v3M16 4a4 4 0 0 1 0 8M17 15a5 5 0 0 1 5 5"/></svg><span>Laboral</span></button>
 <button onclick="cargarModuloGRUK('mensajes')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3zM12 9v6M9 12h6"/></svg><span>Mensajes</span></button>
 <button onclick="cargarModuloGRUK('configuracion')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg><span>Configuración</span></button>
+
+
+<button id="grukCloudMenuButton" type="button"
+        hidden style="display:none">
+  <svg aria-hidden="true" viewBox="0 0 24 24"
+       fill="none" stroke="currentColor"
+       stroke-width="1.6">
+    <path d="M5 17a4 4 0 0 1-1-8
+             7 7 0 0 1 13-2
+             5 5 0 0 1 1 10Z"/>
+  </svg>
+  <span>GRUK Cloud</span>
+</button>
 
 </aside>
 

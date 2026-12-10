@@ -201,3 +201,14 @@ jobs:
           assert len(rows)==11 and set(rows)==expected
           print("GRUK_CLOUD_OFFLINE_11_OK")
           PY
+
+      - name: Mandatory dashboard and policy certification
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/gruk-browsers"
+          export NODE_PATH="$RUNNER_TEMP/gruk-browser-tools/node_modules"
+          export PATH="$RUNNER_TEMP/gruk-ts-tools/node_modules/.bin:$PATH"
+          bash internal/grukcloud/certify.sh | tee "$RUNNER_TEMP/gruk-web-policy.txt"
+          grep -qx 'GRUK_CLOUD_WEB_POLICY_CERTIFICATION_OK' "$RUNNER_TEMP/gruk-web-policy.txt"
+          test "$(grep -c '^PASS ' "$RUNNER_TEMP/gruk-web-policy.txt")" -eq 40

@@ -368,6 +368,85 @@ document.addEventListener("DOMContentLoaded", async () => {
     return;
   }
   adminReadyGRUK = true;
+    grukCloudEnableMenu();
   void window.inicializarAvisosOperativosGRUK?.();
   await cargarModuloGRUK("centro-control");
 });
+
+function grukCloudAdminAuthorized() {
+  return adminReadyGRUK === true &&
+    contextoEmpresaGRUK !== null &&
+    Boolean(contextoEmpresaGRUK.empresaId) &&
+    Boolean(contextoEmpresaGRUK.sedeId) &&
+    ["DUEÑO","ADMIN_SEDE"].includes(
+      contextoEmpresaGRUK.rol
+    );
+}
+
+function grukCloudEnableMenu() {
+  const button=document.getElementById(
+    "grukCloudMenuButton"
+  );
+
+  if(!button)return;
+
+  const allowed=grukCloudAdminAuthorized();
+
+  button.hidden=!allowed;
+  button.style.display=allowed?"":"none";
+  button.onclick=allowed?abrirGrukCloudAdmin:null;
+}
+
+async function abrirGrukCloudAdmin() {
+  if(!grukCloudAdminAuthorized())return;
+
+  const scope=contextoEmpresaGRUK;
+  const root=document.getElementById(
+    "contenidoPrincipalGRUK"
+  );
+
+  if(!root)return;
+
+  const section=document.createElement("section");
+  section.className="gruk-cloud-panel";
+
+  const heading=document.createElement("h2");
+  heading.textContent="Centro de infraestructura GRUK";
+
+  const description=document.createElement("p");
+  description.textContent=
+    "Estado: infraestructura operativa no habilitada. "+
+    "Los respaldos empresariales reales requieren "+
+    "custodia independiente y verificacion.";
+
+  const mount=document.createElement("div");
+
+  section.append(heading,description,mount);
+
+  delete root.dataset.moduloActual;
+  root.replaceChildren(section);
+
+  try {
+    const module=await import(
+      "/gruk-cloud-dashboard.js"
+    );
+
+    if(
+      !grukCloudAdminAuthorized() ||
+      contextoEmpresaGRUK!==scope ||
+      !root.contains(section)
+    ){
+      section.remove();
+      return;
+    }
+
+    // No fabricate production observations.
+    module.renderCloudDashboard(mount,null);
+
+  }catch{
+    if(root.contains(section)){
+      mount.textContent=
+        "No fue posible cargar el panel de infraestructura.";
+    }
+  }
+}
