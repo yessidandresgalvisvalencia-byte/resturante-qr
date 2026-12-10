@@ -4,7 +4,7 @@
 
 HEADc6041bd/base652126a verificados; #389 abierto/no fusionado, #407 abierto/cuatro comentarios y CI entrada48645177767 aprobada. [RECARGA_REMOTA_PANEL_V81.md](RECARGA_REMOTA_PANEL_V81.md) conserva hallazgo/plan/aceptación/límites/siguiente paso.
 
-Un bloque: evento remoto durante carga invalida observación anterior y conserva una recarga agrupada por sesión. Ráfaga100→una recarga posterior; no pinta respuesta obsoleta ni cruza identidad.22 dirigidas aprobadas; suite/CI exacta pendientes. Escenario físico preparado dentro de33 casos existentes, mismos120s/gates. Sin datos reales, merge o Render.
+Un bloque: evento remoto durante carga invalida observación anterior y conserva una recarga agrupada por sesión. Ráfaga100→una recarga posterior; no pinta respuesta obsoleta ni cruza identidad.22 de panel y4 de canal aprobadas; módulo2441/9 omitidas y ci:personal349/4. Fuentec54a9d8:12/12 jobs verdes en primer intento; Mongo111/111, navegador/backend33/33 y aislado5/5. Prueba real: aviso autorizado durante respuesta retenida→dos lecturas/ingreso1000minor/una transacción/snapshot intacto. Medición5254 solicitudes/0 pendientes,97,6s/120s; no atribuye mejora de velocidad. Evidencia: evidencias/RECARGA_REMOTA_PANEL_R237.json. Mismos gates. Sin datos reales, merge o Render.
 
 Siguiente: verificar coherencia/medición por SHA, investigar lecturas restantes y recuperar pagos/conciliación histórica. #407/custodia/retención/RPO-RTO/roles productivos/dispositivos/carga/compatibilidad y moderadas dev pendientes. Tarea activa.
 

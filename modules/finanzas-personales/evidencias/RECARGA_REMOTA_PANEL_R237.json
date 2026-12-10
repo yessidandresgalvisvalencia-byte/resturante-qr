@@ -1,0 +1,460 @@
+{
+  "revision": "r237",
+  "fechaColombia": "2026-12-10",
+  "bloques": [
+    "Recarga remota agrupada por sesión y rechazo de respuesta obsoleta"
+  ],
+  "entrada": {
+    "sha": "c6041bd294203176aed0f2c8b405330c8a8d0178",
+    "tree": "be9f3927392bfcdcd9c66662f48c849597836529",
+    "base": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "pr": 389,
+    "issueBloqueador": 407
+  },
+  "fuente": {
+    "sha": "c54a9d83a573e2ffe09f99187f00a89c99b9bde3",
+    "tree": "6f403928113f4c815ca1d71a950f82f3b0deff01"
+  },
+  "local": {
+    "panel": {
+      "pass": 22,
+      "fail": 0,
+      "skip": 0
+    },
+    "canal": {
+      "pass": 4,
+      "fail": 0,
+      "skip": 0
+    },
+    "modulo": {
+      "pass": 2441,
+      "fail": 0,
+      "skip": 9,
+      "duracionMs": 25922.452544
+    },
+    "ciPersonal": {
+      "pass": 349,
+      "fail": 0,
+      "skip": 4,
+      "duracionMs": 1685.761062
+    },
+    "gateEnforce": {
+      "exit": 1,
+      "motivo": "Faltan evidencias de permisos MongoDB, anclajes independientes y cobertura completa de escrituras"
+    }
+  },
+  "mejoraVelocidadDemostrada": false,
+  "aceptacionGlobal": false,
+  "merge": false,
+  "renderDesplegado": false,
+  "datosRealesAlterados": false,
+  "custodioIndependienteAcreditado": false,
+  "rpoProductivoAcreditado": false,
+  "bloqueos": [
+    "#407/custodio y anclajes independientes reales",
+    "Respaldo durable externo, retención/acceso/llaves y RPO/RTO medidos",
+    "Roles/índices productivos",
+    "Históricos completos/dispositivos/carga/compatibilidad operativa",
+    "Dos moderadas dev",
+    "Margen y variabilidad de navegador"
+  ],
+  "siguiente": "Vigilar coherencia/margen y eventos sucesivos; investigar lecturas restantes con medición, sin caché de saldos ni debilitar autenticación. Ampliar pagos/conciliación histórica, resolver moderadas dev y evidencia externa #407. Tarea activa, sin merge/Render hasta aceptación global.",
+  "recargaRemota": {
+    "loginReal": true,
+    "socketAutorizado": true,
+    "lecturaAnteriorRetenida": true,
+    "ingresoHTTPReal": true,
+    "avisos": 1,
+    "resumenes": 2,
+    "ingresosMinor": 1000,
+    "asientos": 1,
+    "snapshotIntacto": true,
+    "esperaCargaVigente": true,
+    "datos": "sinteticos"
+  },
+  "medicion": {
+    "version": 1,
+    "shaFuente": "c54a9d83a573e2ffe09f99187f00a89c99b9bde3",
+    "duracionObservadaMs": 97177.20331099999,
+    "iniciadas": 5254,
+    "terminadas": 5254,
+    "pendientesAlCorte": 0,
+    "maxPendientes": 12,
+    "abortada": false,
+    "grupos": [
+      {
+        "grupo": "GET OTRA_API",
+        "solicitudes": 1080,
+        "sumaMs": 24187.65814300007,
+        "maxMs": 238.5448250000045,
+        "p50Ms": 17.552058000001125,
+        "p95Ms": 54.279239999999845,
+        "estados": {
+          "2xx": 1045,
+          "CERRADA": 18,
+          "4xx": 17
+        }
+      },
+      {
+        "grupo": "GET RESUMEN",
+        "solicitudes": 180,
+        "sumaMs": 21608.39110600004,
+        "maxMs": 277.6783550000109,
+        "p50Ms": 108.18328800000018,
+        "p95Ms": 201.67889600001217,
+        "estados": {
+          "2xx": 160,
+          "CERRADA": 18,
+          "4xx": 2
+        }
+      },
+      {
+        "grupo": "GET HOME",
+        "solicitudes": 180,
+        "sumaMs": 19647.851592000014,
+        "maxMs": 239.00747700000647,
+        "p50Ms": 99.62003399999958,
+        "p95Ms": 180.35004400000616,
+        "estados": {
+          "2xx": 164,
+          "CERRADA": 15,
+          "4xx": 1
+        }
+      },
+      {
+        "grupo": "POST LOGIN",
+        "solicitudes": 79,
+        "sumaMs": 16751.757646999973,
+        "maxMs": 235.68383999999787,
+        "p50Ms": 213.29705399999875,
+        "p95Ms": 224.5778580000042,
+        "estados": {
+          "2xx": 78,
+          "4xx": 1
+        }
+      },
+      {
+        "grupo": "GET PATRIMONIO",
+        "solicitudes": 180,
+        "sumaMs": 15670.881801000032,
+        "maxMs": 179.1036779999995,
+        "p50Ms": 80.83563200000026,
+        "p95Ms": 143.71244000000297,
+        "estados": {
+          "2xx": 166,
+          "CERRADA": 13,
+          "4xx": 1
+        }
+      },
+      {
+        "grupo": "GET ESTATICO",
+        "solicitudes": 2701,
+        "sumaMs": 11322.082235000371,
+        "maxMs": 22.725350000007893,
+        "p50Ms": 3.249123999994481,
+        "p95Ms": 11.562782999993942,
+        "estados": {
+          "5xx": 1,
+          "2xx": 2700
+        }
+      },
+      {
+        "grupo": "POST REGISTRO",
+        "solicitudes": 48,
+        "sumaMs": 10998.407575000037,
+        "maxMs": 446.10993099999905,
+        "p50Ms": 215.25237800000468,
+        "p95Ms": 256.49423700000625,
+        "estados": {
+          "2xx": 48
+        }
+      },
+      {
+        "grupo": "GET DIARIO",
+        "solicitudes": 180,
+        "sumaMs": 4897.542517999913,
+        "maxMs": 94.62733400000434,
+        "p50Ms": 25.74359000000186,
+        "p95Ms": 42.45670200001041,
+        "estados": {
+          "2xx": 179,
+          "4xx": 1
+        }
+      },
+      {
+        "grupo": "GET PRESTAMOS",
+        "solicitudes": 292,
+        "sumaMs": 3904.249702999936,
+        "maxMs": 57.46025499999996,
+        "p50Ms": 12.536387000000104,
+        "p95Ms": 22.398135999999795,
+        "estados": {
+          "4xx": 17,
+          "2xx": 272,
+          "CERRADA": 3
+        }
+      },
+      {
+        "grupo": "GET INTEGRIDAD",
+        "solicitudes": 180,
+        "sumaMs": 2500.8354150001414,
+        "maxMs": 49.02005200000713,
+        "p50Ms": 12.491719999998168,
+        "p95Ms": 21.657223000001977,
+        "estados": {
+          "2xx": 177,
+          "4xx": 1,
+          "CERRADA": 2
+        }
+      },
+      {
+        "grupo": "POST TRANSACCIONES",
+        "solicitudes": 52,
+        "sumaMs": 1148.4155270000174,
+        "maxMs": 88.16073599999072,
+        "p50Ms": 18.861691999991308,
+        "p95Ms": 48.917723999999,
+        "estados": {
+          "2xx": 50,
+          "4xx": 2
+        }
+      },
+      {
+        "grupo": "POST OTRA_API",
+        "solicitudes": 41,
+        "sumaMs": 784.1401109999788,
+        "maxMs": 35.82937099999981,
+        "p50Ms": 18.60833399999683,
+        "p95Ms": 34.68952899999567,
+        "estados": {
+          "2xx": 35,
+          "4xx": 4,
+          "5xx": 2
+        }
+      },
+      {
+        "grupo": "POST PRESTAMOS",
+        "solicitudes": 29,
+        "sumaMs": 477.8181340000001,
+        "maxMs": 44.202706000000035,
+        "p50Ms": 13.881296999999904,
+        "p95Ms": 38.81942700000218,
+        "estados": {
+          "5xx": 8,
+          "2xx": 20,
+          "4xx": 1
+        }
+      },
+      {
+        "grupo": "PATCH TRANSACCIONES",
+        "solicitudes": 9,
+        "sumaMs": 368.7023659999977,
+        "maxMs": 95.22616700000071,
+        "p50Ms": 37.639391999997315,
+        "p95Ms": 95.22616700000071,
+        "estados": {
+          "2xx": 8,
+          "4xx": 1
+        }
+      },
+      {
+        "grupo": "GET TRANSACCIONES",
+        "solicitudes": 15,
+        "sumaMs": 214.4278520000189,
+        "maxMs": 34.58597300000838,
+        "p50Ms": 11.449396000003617,
+        "p95Ms": 34.58597300000838,
+        "estados": {
+          "2xx": 11,
+          "4xx": 4
+        }
+      },
+      {
+        "grupo": "DELETE TRANSACCIONES",
+        "solicitudes": 4,
+        "sumaMs": 175.8498060000129,
+        "maxMs": 67.50217100000009,
+        "p50Ms": 30.986841999998433,
+        "p95Ms": 67.50217100000009,
+        "estados": {
+          "2xx": 4
+        }
+      },
+      {
+        "grupo": "PATCH PRESTAMOS",
+        "solicitudes": 3,
+        "sumaMs": 29.62644200000068,
+        "maxMs": 16.09249599999748,
+        "p50Ms": 7.057862000001478,
+        "p95Ms": 16.09249599999748,
+        "estados": {
+          "4xx": 1,
+          "2xx": 1,
+          "5xx": 1
+        }
+      },
+      {
+        "grupo": "DELETE PRESTAMOS",
+        "solicitudes": 1,
+        "sumaMs": 26.355043999999907,
+        "maxMs": 26.355043999999907,
+        "p50Ms": 26.355043999999907,
+        "p95Ms": 26.355043999999907,
+        "estados": {
+          "2xx": 1
+        }
+      }
+    ],
+    "limiteEnsayoMs": 120000,
+    "certificaPruebas": false,
+    "autorizaProduccion": false,
+    "alcance": "HTTP local sintético; suma de duraciones concurrentes no equivale a tiempo de CPU ni atribución causal"
+  },
+  "muestra": {
+    "colecciones": 68,
+    "documentos": 114,
+    "cuotasConCaja": 1,
+    "cuotasHistoricas": 1,
+    "recurrencias": 1,
+    "compensacionesAdicionales": 6,
+    "saldoCuentasAdicionalMinor": "20566",
+    "bienesDeclarados": 1,
+    "inversionesDeclaradas": 1,
+    "eventosPatrimonio": 4,
+    "valorBienesMinor": 7000,
+    "valorInversionesMinor": 5500,
+    "capitalInvertidoMinor": 5000,
+    "resultadoDeclaradoMinor": 500,
+    "cajaPatrimonioMinor": 0,
+    "historicosFuentes": 4,
+    "historicosImportados": 2,
+    "historicosRechazados": 2,
+    "netoHistoricoImportadoMinor": 150,
+    "acreditaCajaHistorica": false,
+    "fuentesPatrimonioHistorico": 8,
+    "copiasPatrimonioHistorico": 4,
+    "fuentesPatrimonialesSinConvertir": 4,
+    "bienesHistoricosMinor": 101,
+    "inversionHistoricaMinor": 250,
+    "capitalHistoricoMinor": 200,
+    "deudaHistoricaMinor": 99,
+    "perfilLiquidezDeclaradaMinor": 50,
+    "cajaAcreditadaPatrimonioHistorico": false,
+    "propietarios": 10,
+    "compensaciones": 9,
+    "saldoCuentasMinor": "36866",
+    "estadoGastoMinor": 800,
+    "anulado": false,
+    "autorizaOperar": false
+  },
+  "metricasRespaldo": {
+    "colecciones": 68,
+    "documentos": 114,
+    "capturaMs": 83,
+    "restauracionMs": 1041,
+    "edadRespaldoMs": 1111,
+    "bytes": 162882,
+    "custodiaIndependiente": false,
+    "rpoProduccion": false
+  },
+  "ci": [
+    {
+      "id": 48656498216,
+      "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48656498216",
+      "sha": "c54a9d83a573e2ffe09f99187f00a89c99b9bde3",
+      "conclusion": "success",
+      "intento": 1,
+      "jobs": [
+        {
+          "id": 149545617763,
+          "nombre": "concurrencia-mongo",
+          "conclusion": "success"
+        },
+        {
+          "id": 149545618257,
+          "nombre": "pruebas-financieras",
+          "conclusion": "success"
+        },
+        {
+          "id": 149545618445,
+          "nombre": "auditoria-desarrollo",
+          "conclusion": "success"
+        },
+        {
+          "id": 149545618553,
+          "nombre": "auditoria-dependencias",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 48656499233,
+      "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48656499233",
+      "sha": "c54a9d83a573e2ffe09f99187f00a89c99b9bde3",
+      "conclusion": "success",
+      "intento": 1,
+      "jobs": [
+        {
+          "id": 149545621594,
+          "nombre": "evaluar-remediacion-restante-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149545622166,
+          "nombre": "test-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149545622191,
+          "nombre": "browser-recuperacion-personal-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149545622239,
+          "nombre": "redis-integration-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149545622330,
+          "nombre": "mongo-integration-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149545622344,
+          "nombre": "probar-parche-proxy-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149545622436,
+          "nombre": "mongo-privileges-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149545623450,
+          "nombre": "probar-parches-http-v81",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "mongoAutorizado": {
+    "pass": 111,
+    "fail": 0,
+    "skip": 0,
+    "duracionMs": 74714.28906
+  },
+  "navegadorBackend": {
+    "pass": 33,
+    "fail": 0,
+    "skip": 0,
+    "duracionMs": 97627.237292,
+    "limiteMs": 120000
+  },
+  "navegadorAislado": {
+    "pass": 5,
+    "fail": 0,
+    "skip": 0,
+    "duracionMs": 5102.746815
+  },
+  "bloqueCompletoEnAlcanceProbado": true
+}
