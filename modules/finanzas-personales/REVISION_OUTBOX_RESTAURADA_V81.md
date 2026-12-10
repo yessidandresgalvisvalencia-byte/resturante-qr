@@ -54,7 +54,7 @@ Persisten Actions sin ejecuciones para SHA exacto; #407 y custodio/anclas/audito
 
 ## Publicación y siguiente paso
 
-Pendiente registrar SHA/árbol de código y Actions exacta tras publicar expected_sha/force:false. El checkpoint documental hijo conserva evidencia sin autoidentificarse; consultar HEAD de #389 y su padre como código probado.
+Código publicado 8cde2a5ac958dd257054c6fa305b76f9a0f036d7, árbol1d20643cfef5077fb6ad664d78a92e7b5aac0ef3, padre486ff14726be85fe08a8bdfdbefb5e2babdee379. Siete rutas personales; árbol remoto igual a git write-tree local. Publicación expected_sha/force:false. Actions REST del SHA de código sin filtro de evento, 10 de diciembre de2026 a las03:50:14 Colombia: total_count:0/workflow_runs:[]. No hay CI verde verificable; causa no demostrada. El checkpoint documental hijo conserva evidencia sin autoidentificarse; consultar HEAD de #389 y su padre como código probado.
 
 Revisar HEAD/base/instrucciones/CI al retomar. Ensayar en Mongo autorizado los vínculos y los avisos r225 cuando el entorno lo permita. Continuar reconciliación con evidencia de efectos actuales y procedimiento de identidad/sesiones/derechos antes de promover; obtener evidencias independientes e informe final antes de integración/despliegue.
 
