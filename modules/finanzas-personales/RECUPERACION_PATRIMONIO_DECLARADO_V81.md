@@ -26,3 +26,9 @@ Seis dirigidas y sintaxis/diff-check aprobados; módulo2430 aprobadas/9 omitidas
 La prueba cubre estas declaraciones sintéticas y su recuperación, no migración de todos los históricos ni precios de mercado. No acredita custodia independiente, retención/llaves/acceso externos, RPO/RTO de producción, roles/índices productivos, dispositivos/carga/compatibilidad ni auditoría externa. #407 permanece bloqueador; dos moderadas dev pendientes. Sin garantía absoluta, merge o Render.
 
 Siguiente: confirmar CI exacta, ampliar históricos/migraciones aún ausentes con conservación de originales, resolver moderadas dev y obtener evidencia independiente de #407. Mantener tarea activa y gates; solo integrar/desplegar al cumplir aceptación global.
+
+## Reparación de CI en este lote
+
+Fuente inicial46403d33cbfa31d932b5d5789d512d0c175bcae5: workflow48607241312 aprobado; en48607241327, job149369473852 falla ANTES de ejecutar navegador: apt instala desde Ubuntu26.04/resolute y no encuentra fonts-freefont-ttf y otras fuentes. No es evidencia de fallo de la aplicación ni prueba aprobada. Se conserva este resultado, sin ocultarlo con reintentos.
+
+Segundo bloque correctivo: fijar SOLO los dos jobs personales que instalan Chromium en ubuntu-24.04, manteniendo Playwright1.62.1, todas las pruebas, límites, tiempos y rechazo de fallos. La documentación oficial incluye24.04 como plataforma soportada (https://playwright.dev/docs/intro); no se infiere que todas las versiones soporten todas las imágenes. Contratos de CI exigen esa imagen explícita e impiden volver a ubuntu-latest en estos jobs. Verificación requerida: instalación física y pruebas completas para nuevo SHA. Sin servicios adicionales ni costos contratados.

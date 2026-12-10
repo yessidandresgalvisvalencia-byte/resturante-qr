@@ -388,7 +388,8 @@ jobs:
         if: always()
         run: docker rm -f mongo-v81-test || true
   mongo-privileges-v81:
-    runs-on: ubuntu-latest
+    # Mantener estable el catálogo de paquetes del navegador fijado.
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
@@ -437,7 +438,8 @@ jobs:
         if: always()
         run: docker rm -f mongo-v81-auth-test || true
   browser-recuperacion-personal-v81:
-    runs-on: ubuntu-latest
+    # Mantener estable el catálogo de paquetes del navegador fijado.
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
