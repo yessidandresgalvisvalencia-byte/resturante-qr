@@ -4,9 +4,9 @@
 
 HEAD92d68dd/base652126a verificados; #389 abierto/no fusionado, #407 abierto/cuatro comentarios, CI entrada48635709390 aprobada. [MEDICION_ENSAYO_NAVEGADOR_V81.md](MEDICION_ENSAYO_NAVEGADOR_V81.md) conserva diagnóstico/plan/aceptación/límites/siguiente paso.
 
-Un bloque: observador HTTP agregado del ensayo con SHA real, duración/percentiles/concurrencia/cierres y privacidad. Cinco dirigidas aprobadas; suite/CI exacta pendientes. Misma autenticación/33 casos/120s/gates. No afirma mejora de margen sin medición. Sin cambios de aplicación, datos reales, merge o Render.
+Un bloque: observador HTTP agregado del ensayo con SHA real, duración/percentiles/concurrencia/cierres y privacidad. Cinco dirigidas, módulo2437/9 omitidas y ci:personal349/4 aprobados. Fuente346241a:12/12 jobs verdes, Mongo111/111, navegador/backend33/33 y aislado5/5. InformeSHA coincidente:5196 solicitudes terminadas/0 pendientes, máximo12; navegador92,2s. Evidencia: evidencias/MEDICION_NAVEGADOR_R236.json. No atribuye mejora causal ni estabilidad. Misma autenticación/33 casos/120s/gates. No afirma mejora de margen sin medición. Sin cambios de aplicación, datos reales, merge o Render.
 
-Siguiente: medir y elegir optimización demostrable; recuperar pagos/conciliación histórica y resolver moderadas dev. #407/custodia/retención/RPO-RTO/roles productivos/dispositivos/carga/compatibilidad pendientes. Tarea activa.
+Siguiente: investigar178 cargas HOME/RESUMEN/PATRIMONIO antes de optimizar, sin debilitar coherencia/propiedad/autenticación; recuperar pagos/conciliación histórica y resolver moderadas dev. #407/custodia/retención/RPO-RTO/roles productivos/dispositivos/carga/compatibilidad pendientes. Tarea activa.
 
 ## Antecedente r235 — 10 de diciembre de 2026 (Colombia)
 

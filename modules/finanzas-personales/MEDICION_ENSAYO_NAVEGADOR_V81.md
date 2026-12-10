@@ -2,6 +2,24 @@
 
 10 de diciembre de 2026, Colombia. Un bloque: observación HTTP agregada del ensayo real, con SHA del checkout y conservación de cierres/fallos, para investigar el margen de120s sin reducir cobertura ni seguridad. Solo Finanzas Personales; no cambios de aplicación, autenticación, escenarios, dependencias, workflows o gates. Sin datos reales, merge o Render.
 
+## Resultado verificado
+
+Fuente `346241aaf2e529560d43cf473e4c37662e9a79fc`, árbol `2eaf66fe6b496d390864252e69bc4cd3b6dbdd90`. CI48644085184 y48644085859:12/12 jobs aprobados en primer intento. Mongo111/111, navegador/backend33/33 y aislado5/5,0 omisiones/fallos. Módulo remoto2437/9 omitidas, núcleo85 y contratos61 aprobados. Un bloque completo de medición, aceptación global=false. [Evidencia estructurada](evidencias/MEDICION_NAVEGADOR_R236.json).
+
+Informe con SHA coincidente:5196 solicitudes iniciadas/terminadas,0 pendientes al corte, máximo12 simultáneas; abortada=false. Duración observada91770.692ms, TAP92192.624ms (límite120000). Frente al antecedente117572.965ms, esta diferencia no acredita mejora causal o estabilidad: la aplicación no se optimizó.
+
+| Grupo | Solicitudes | Suma HTTPms | p95ms |
+| --- | --- | --- | --- |
+| GET RESUMEN |178|19502.910|190.951|
+| GET HOME |178|17859.743|171.703|
+| GET PATRIMONIO |178|14353.147|136.403|
+| POST LOGIN |78|16440.876|225.718|
+| POST REGISTRO |47|10709.387|255.725|
+
+GET OTRA_API agrupa1063 solicitudes/22245.801ms: requiere desglose si se investiga esa familia. ESTATICO agrupa todo lo que queda fuera de /api, incluido healthz503 esperado: no significa fallo de un archivo estático. Los estados4xx/5xx/cierres incluyen pruebas negativas y navegación deliberadas; no diagnostican producción. Sumas concurrentes no son CPU ni sumandos del tiempo total. Siguiente investigación: cargas repetidas HOME/RESUMEN/PATRIMONIO, conservando coherencia y propiedad; no debilitar autenticación.
+
+Recuperación existente intacta:68 colecciones/114 documentos/10 propietarios, restauración1025ms; custodiaIndependiente=false/rpoProduccion=false. No prueba externa ni autoriza Render.
+
 ## Entrada y diagnóstico
 
 HEAD real de #389:92d68dde332e0b0f81b7a5d3add4559263a7ceac; árbol d9d940a167f5a8143bc2814e9c6cd7cdb0a82a81 coincide con índice local. Base feature/finanzas-personales652126a03f19fbec3c529cad1e84bff11cd3699e; integración integration/fp-hormiga-clasificacion-credito-v81. PR abierto/no fusionado; #407 abierto/cuerpo y cuatro comentarios revisados sin evidencia independiente nueva. CI entrada48635709390 success. Instrucciones, README raíz/módulo, matriz/checkpoint y código/logs del ensayo revisados; sin AGENTS.md local. HEAD antiguo local no se usa para publicar.
