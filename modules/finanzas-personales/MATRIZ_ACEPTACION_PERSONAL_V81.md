@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r238 — 10 de diciembre de 2026 (Colombia)
+## Corte vigente r239 — 10 de diciembre de 2026 (Colombia)
+
+HEADbd1d4fc/base652126a verificados y CI48668055567 success; #389 abierto/no fusionado, #407 abierto/cuatro comentarios sin evidencia externa nueva. [PREPARACION_IDENTIDADES_ENSAYO_V81.md](PREPARACION_IDENTIDADES_ENSAYO_V81.md) conserva diagnóstico/plan/criterios/límites.
+
+Un bloque en validación: preparación de las mismas48 identidades sintéticas mediante altas HTTP reales, bcrypt12 comprobado, máximo dos en vuelo, consumo único48/48 obligatorio, error/cancelación con drenaje y reporte sin credenciales. Ocho dirigidas aprobadas. Mismos33 escenarios/120s/job8min/gates/login real; rendimiento e integración física pendientes. No afirmar mejora antes de medir SHA exacto.
+
+Siguiente: verificar CI/medición y margen, continuar coherencia/conciliación histórica/matriz. #407/custodia/retención/RPO-RTO/roles productivos/dispositivos/carga/compatibilidad y moderadas dev pendientes. Sin merge/Render/datos reales/costos. Tarea activa.
+
+## Antecedente r238 — 10 de diciembre de 2026 (Colombia)
 
 HEAD9a49642/base652126a y CI48657811598 aprobada; #389 abierto/no fusionado, #407 abierto/cuatro comentarios sin evidencia externa nueva. [RECUPERACION_PAGOS_PRESTAMO_V81.md](RECUPERACION_PAGOS_PRESTAMO_V81.md) conserva plan/criterios/límites.
 
