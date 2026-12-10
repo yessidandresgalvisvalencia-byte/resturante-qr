@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r230 — 10 de diciembre de 2026 (Colombia)
+## Corte vigente r231 — 10 de diciembre de 2026 (Colombia)
+
+HEAD9662985/base652126a verificados; #389 abierto/no fusionado, #407 abierto/cuatro comentarios. [RECUPERACION_MUESTRA_REPRESENTATIVA_V81.md](RECUPERACION_MUESTRA_REPRESENTATIVA_V81.md) conserva plan, aceptación, evidencia y siguiente paso.
+
+Un bloque seleccionado: semilla de respaldo con ingreso/gasto/compensaciones/préstamo/ahorro/meta/dos identidades; comparación BSON completa antes de captura y después de restaurar, proyección C2 y reintentos sin duplicación. Seis dirigidas aprobadas; CI real por SHA pendiente. Sin poda del origen voluminoso, aumento de límites, activación del destino o cambios de aplicación/gates.
+
+Siguiente: confirmar CI/métricas y ampliar flujos no representados/históricos. #407/custodia/retención/RPO-RTO/producción/dispositivos/carga/compatibilidad y2 moderadas dev pendientes. Sin merge ni Render; tarea activa.
+
+## Antecedente r230 — 10 de diciembre de 2026 (Colombia)
 
 HEAD4c9f283/base652126a verificados; #389 abierto/no fusionado, #407 abierto/cuatro comentarios. [CI_CIERRE_CANCELACION_NAVEGADOR_V81.md](CI_CIERRE_CANCELACION_NAVEGADOR_V81.md) conserva plan, aceptación, evidencia, límites y siguiente paso.
 

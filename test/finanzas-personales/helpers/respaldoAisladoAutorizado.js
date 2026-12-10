@@ -30,8 +30,9 @@ async function probarRespaldoAisladoAutorizado({db,uri,password}){
   await C.create({usuarioId:u,nombre:"EFECTIVO",tipo:"EFECTIVO",moneda:"COP",saldoMinor:2000,saldoAnclaMinor:2000,saldoAnclaEn:new Date(ahora-120000),saldoVerificadoEn:new Date(ahora-120000),origenSaldo:"USUARIO",requiereReconciliacion:false});
   const R=require(root+"services/operacionTarjetaRecuperablePersonal.service"),sol={deudaId:String(deuda._id),montoMinor:100,concepto:"Pago sintético para recuperación",fecha:new Date(ahora-60000).toISOString(),confirmacion:true};
   const creado=await R.crear(u,"tarjeta_"+crypto.randomUUID(),"PAGO",sol);assert.equal(creado.duplicado,false);
+  const muestra=await require("./muestraRespaldoRepresentativa").sembrarMuestra(objetivo,u);
   // El mismo contrato completo de archivo/restore/cuarentena se prueba sobre todo este catálogo.
-  await require("./respaldoFinancieroAutorizado").probarRespaldoFinancieroAutorizado({db:objetivo,uri:uriEnsayo,password:secreto});
+  await require("./respaldoFinancieroAutorizado").probarRespaldoFinancieroAutorizado({db:objetivo,uri:uriEnsayo,password:secreto,muestra});
   console.log("FP_RESPALDO_BASE_AISLADA: roles propios, catálogo completo y recibo real; origen voluminoso intacto");
  }finally{
   await mongoose.disconnect();

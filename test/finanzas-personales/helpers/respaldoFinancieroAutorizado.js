@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict"),crypto=require("node:crypto"),fs=require("node:fs/promises"),os=require("node:os"),path=require("node:path");
 const {MongoClient,BSON}=require("mongoose").mongo;
 const {COLECCIONES,crearRespaldo,cifrar,descifrar,restaurarEnEnsayo,verificarEnsayoRestaurado}=require("../../../modules/finanzas-personales/services/respaldoFinancieroPersonal.service");
-async function probarRespaldoFinancieroAutorizado({db,uri,password}){
+async function probarRespaldoFinancieroAutorizado({db,uri,password,muestra}){
  const reader=new MongoClient(uri,{auth:{username:"reader",password},authSource:db.databaseName,directConnection:true,serverSelectionTimeoutMS:5000});
  const clave=crypto.randomBytes(32),destino="gruk_v81_restore_test_"+crypto.randomBytes(8).toString("hex"),usuario="restore_"+crypto.randomBytes(5).toString("hex"),secreto=crypto.randomBytes(24).toString("hex");
  try{
@@ -16,6 +16,7 @@ async function probarRespaldoFinancieroAutorizado({db,uri,password}){
   const antes=await conteos(),respaldo=await crearRespaldo({cliente:reader,base:db.databaseName,clave,retenerHasta:new Date(Date.now()+7*86400000).toISOString()});
   assert.deepEqual(await conteos(),antes);assert.equal(respaldo.resumen.certificaCustodiaIndependiente,false);
   const payload=descifrar(respaldo.archivo,clave);
+  if(muestra)require("./muestraRespaldoRepresentativa").verificarMuestra(payload,muestra);
   assert.equal(payload.version,38);const nombreRecibosTarjeta=require("../../../modules/finanzas-personales/models/reciboOperacionTarjetaPersonal.model").collection.collectionName,tarjetasPayload=payload.colecciones.find(c=>c.nombre===nombreRecibosTarjeta);assert.ok(tarjetasPayload&&tarjetasPayload.documentos.length>0,"el fixture previo debe crear recibos originales de tarjeta");for(const raw of tarjetasPayload.documentos)require("../../../modules/finanzas-personales/services/operacionTarjetaRecuperablePersonal.service").verificar(BSON.deserialize(Buffer.from(raw,"base64")));
   assert.equal(payload.colecciones.length,COLECCIONES.length);assert.equal(respaldo.resumen.documentos,antes.reduce((n,[,c])=>n+c,0));
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),"gruk-backup-ensayo-"));
@@ -37,6 +38,7 @@ async function probarRespaldoFinancieroAutorizado({db,uri,password}){
   assert.equal(resultado.verificado,true);assert.equal(resultado.documentos,respaldo.resumen.documentos);assert.equal(resultado.colecciones,COLECCIONES.length);
   assert.equal(await objetivo.collection("fin_cuentas_personales").countDocuments({_id:post}),0);
   const tarjetasRestauradas=await objetivo.collection(nombreRecibosTarjeta).find({},{raw:true,maxTimeMS:5000}).sort({_id:1}).toArray();assert.deepEqual(tarjetasRestauradas.map(b=>b.toString("base64")),tarjetasPayload.documentos);for(const raw of tarjetasRestauradas)require("../../../modules/finanzas-personales/services/operacionTarjetaRecuperablePersonal.service").verificar(BSON.deserialize(raw));console.log("FP_RESPALDO_TARJETA_V36: recibos originales e índices incluidos, BSON exacto y verificación semántica en destino aislado");
+  if(muestra){const politica=require("../../../modules/finanzas-personales/services/politicaRecuperacionPersonal.service"),restauradas=[];for(const c of payload.colecciones){const rows=await objetivo.collection(politica.nombreDestino(payload.version,c.nombre)).find({},{raw:true}).sort({_id:1}).toArray();restauradas.push({nombre:c.nombre,documentos:rows.map(b=>b.toString("base64"))});}const revision=require("./muestraRespaldoRepresentativa").verificarMuestra({...payload,colecciones:restauradas},muestra);console.log("FP_RESPALDO_MUESTRA_REPRESENTATIVA "+JSON.stringify(revision));}
   assert.equal(resultado.certificaRpoProduccion,false);assert.equal(resultado.certificaCustodiaIndependiente,false);
   assert.ok(resultado.restauracionMs>=0);assert.ok(resultado.edadRespaldoMs>=0);
   const guard=await objetivo.collection("__gruk_restore_guard").findOne({_id:"ensayo"});assert.equal(guard.estado,"VERIFICADO_EN_CUARENTENA");assert.equal(resultado.habilitaProduccion,false);for(const c of resultado.cuarentena){assert.equal(await objetivo.collection(c.origen).countDocuments({}),0);const esperado=payload.colecciones.find(x=>x.nombre===c.origen).documentos;const actual=await objetivo.collection(c.destino).find({},{raw:true}).sort({_id:1}).toArray();assert.deepEqual(actual.map(b=>b.toString("base64")),esperado);}assert.equal(await objetivo.collection("fin_reset_tokens_personales").countDocuments({}),0);console.log("FP_RECUPERACION_CUARENTENA_V37: identidad/derechos/outbox aislados, tokens efímeros excluidos, sin habilitación de producción");
