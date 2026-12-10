@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r235 — 10 de diciembre de 2026 (Colombia)
+## Corte vigente r236 — 10 de diciembre de 2026 (Colombia)
+
+HEAD92d68dd/base652126a verificados; #389 abierto/no fusionado, #407 abierto/cuatro comentarios, CI entrada48635709390 aprobada. [MEDICION_ENSAYO_NAVEGADOR_V81.md](MEDICION_ENSAYO_NAVEGADOR_V81.md) conserva diagnóstico/plan/aceptación/límites/siguiente paso.
+
+Un bloque: observador HTTP agregado del ensayo con SHA real, duración/percentiles/concurrencia/cierres y privacidad. Cinco dirigidas aprobadas; suite/CI exacta pendientes. Misma autenticación/33 casos/120s/gates. No afirma mejora de margen sin medición. Sin cambios de aplicación, datos reales, merge o Render.
+
+Siguiente: medir y elegir optimización demostrable; recuperar pagos/conciliación histórica y resolver moderadas dev. #407/custodia/retención/RPO-RTO/roles productivos/dispositivos/carga/compatibilidad pendientes. Tarea activa.
+
+## Antecedente r235 — 10 de diciembre de 2026 (Colombia)
 
 HEAD3a3ba20/base652126a verificados; #389 abierto/no fusionado, #407 abierto/cuatro comentarios y CI entrada48621139287 aprobada. [RECUPERACION_MIGRACION_PATRIMONIAL_V81.md](RECUPERACION_MIGRACION_PATRIMONIAL_V81.md) conserva plan/aceptación/límites/siguiente paso.
 
