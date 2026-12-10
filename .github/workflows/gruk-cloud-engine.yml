@@ -81,8 +81,17 @@ jobs:
 
       - name: Install PostgreSQL test binaries
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends postgresql-17
+          set -euo pipefail
+          if [ ! -x /usr/lib/postgresql/17/bin/initdb ]; then
+            sudo install -d -m 0755 /etc/apt/keyrings
+            curl --fail --silent --show-error --location --proto '=https' https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo tee /etc/apt/keyrings/gruk-postgresql.asc >/dev/null
+            sudo chmod 0644 /etc/apt/keyrings/gruk-postgresql.asc
+            echo 'deb [signed-by=/etc/apt/keyrings/gruk-postgresql.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main' | sudo tee /etc/apt/sources.list.d/gruk-postgresql.list >/dev/null
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends postgresql-17
+          fi
+          /usr/lib/postgresql/17/bin/postgres --version
+          test -x /usr/lib/postgresql/17/bin/initdb
 
       - name: Mandatory SQL certification
         shell: bash
@@ -120,3 +129,16 @@ jobs:
           grep -qx '# pass 14' "$RUNNER_TEMP/cloud-ts.txt"
           grep -qx '# fail 0' "$RUNNER_TEMP/cloud-ts.txt"
           grep -qx '# skipped 0' "$RUNNER_TEMP/cloud-ts.txt"
+
+      - name: Mandatory authorization certification
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/gruk-ts-tools/node_modules/.bin/tsc" --strict --noEmitOnError --target ES2022 --module CommonJS --outDir "$RUNNER_TEMP/gruk-access-build" internal/grukcloud/api/access.ts internal/grukcloud/api/contracts.ts
+          node --test-reporter=tap internal/grukcloud/api/access.test.cjs "$RUNNER_TEMP/gruk-access-build/access.js" | tee "$RUNNER_TEMP/gruk-access-tests.txt"
+          grep -qx '# tests 18' "$RUNNER_TEMP/gruk-access-tests.txt"
+          grep -qx '# pass 18' "$RUNNER_TEMP/gruk-access-tests.txt"
+          grep -qx '# fail 0' "$RUNNER_TEMP/gruk-access-tests.txt"
+          grep -qx '# skipped 0' "$RUNNER_TEMP/gruk-access-tests.txt"
+          grep -qx '# cancelled 0' "$RUNNER_TEMP/gruk-access-tests.txt"
+          grep -qx '# todo 0' "$RUNNER_TEMP/gruk-access-tests.txt"
