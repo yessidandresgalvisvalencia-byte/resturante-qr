@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r237 — 10 de diciembre de 2026 (Colombia)
+## Corte vigente r238 — 10 de diciembre de 2026 (Colombia)
+
+HEAD9a49642/base652126a y CI48657811598 aprobada; #389 abierto/no fusionado, #407 abierto/cuatro comentarios sin evidencia externa nueva. [RECUPERACION_PAGOS_PRESTAMO_V81.md](RECUPERACION_PAGOS_PRESTAMO_V81.md) conserva plan/criterios/límites.
+
+Un bloque en validación: respaldo completo de pago CUENTA, HISTORICO y legado con imputación explícita. Dos anulaciones/restauraciones, reintentos, aislamiento y originales BSON; Home510minor esperado y validación de cadenas/ciclos/decisiones tanto en archivo como copia en cuarentena. Tres contratos BSON locales aprobados; integración física y CI exacta pendientes. Expectativas no son resultados.
+
+Siguiente: verificar SHA/CI y métricas, continuar conciliación histórica/matriz. #407/custodia/retención/RPO-RTO/roles productivos/dispositivos/carga/compatibilidad y moderadas dev pendientes. Sin merge/Render/datos reales/costos. Tarea activa.
+
+## Antecedente r237 — 10 de diciembre de 2026 (Colombia)
 
 HEADc6041bd/base652126a verificados; #389 abierto/no fusionado, #407 abierto/cuatro comentarios y CI entrada48645177767 aprobada. [RECARGA_REMOTA_PANEL_V81.md](RECARGA_REMOTA_PANEL_V81.md) conserva hallazgo/plan/aceptación/límites/siguiente paso.
 
