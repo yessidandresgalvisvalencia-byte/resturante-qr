@@ -4,9 +4,9 @@
 
 HEADbd1d4fc/base652126a verificados y CI48668055567 success; #389 abierto/no fusionado, #407 abierto/cuatro comentarios sin evidencia externa nueva. [PREPARACION_IDENTIDADES_ENSAYO_V81.md](PREPARACION_IDENTIDADES_ENSAYO_V81.md) conserva diagnóstico/plan/criterios/límites.
 
-Un bloque en validación: preparación de las mismas48 identidades sintéticas mediante altas HTTP reales, bcrypt12 comprobado, máximo dos en vuelo, consumo único48/48 obligatorio, error/cancelación con drenaje y reporte sin credenciales. Ocho dirigidas aprobadas. Mismos33 escenarios/120s/job8min/gates/login real; rendimiento e integración física pendientes. No afirmar mejora antes de medir SHA exacto.
+Un bloque completo:48 altas HTTP reales/bcrypt12 comprobado, máximo2 en vuelo, consumo único48/48, error/cancelación con drenaje y reporte sin credenciales. Fuente629a1e5/árbol815ad5f, CI48675786107/48675786115 success12/12 jobs. Mongo111/111, navegador/backend33/33 y aislado5/5; módulo2449/9 y ci:personal349/4, cero fallos;8 dirigidas. Preparación5985ms incluida en navegador108659ms/120000ms; anterior119920ms, corridas distintas sin atribución causal ni garantía de estabilidad. Mismos33 casos/120s/job8min/gates. Evidencia: evidencias/PREPARACION_IDENTIDADES_R239.json. Respaldo68 colecciones/135 documentos/11 propietarios intacto.
 
-Siguiente: verificar CI/medición y margen, continuar coherencia/conciliación histórica/matriz. #407/custodia/retención/RPO-RTO/roles productivos/dispositivos/carga/compatibilidad y moderadas dev pendientes. Sin merge/Render/datos reales/costos. Tarea activa.
+Siguiente: confirmar CI propia del checkpoint, seguir margen/medición, revisar cuatro networkidle con estado completo verificable y lecturas180 HOME/RESUMEN/PATRIMONIO; conciliación histórica/matriz y moderadas dev. #407/custodia/retención/RPO-RTO/roles productivos/dispositivos/carga/compatibilidad pendientes. Gate --enforce exit1 preservado. Sin merge/Render/datos reales/costos. Tarea activa.
 
 ## Antecedente r238 — 10 de diciembre de 2026 (Colombia)
 
