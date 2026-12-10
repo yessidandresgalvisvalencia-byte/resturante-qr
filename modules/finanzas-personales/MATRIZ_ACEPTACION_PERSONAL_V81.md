@@ -4,9 +4,9 @@
 
 HEAD9a49642/base652126a y CI48657811598 aprobada; #389 abierto/no fusionado, #407 abierto/cuatro comentarios sin evidencia externa nueva. [RECUPERACION_PAGOS_PRESTAMO_V81.md](RECUPERACION_PAGOS_PRESTAMO_V81.md) conserva plan/criterios/límites.
 
-Un bloque en validación: respaldo completo de pago CUENTA, HISTORICO y legado con imputación explícita. Dos anulaciones/restauraciones, reintentos, aislamiento y originales BSON; Home510minor esperado y validación de cadenas/ciclos/decisiones tanto en archivo como copia en cuarentena. Tres contratos BSON locales aprobados; integración física y CI exacta pendientes. Expectativas no son resultados.
+Un bloque completo: respaldo de pago CUENTA, HISTORICO y legado con imputación explícita; anulaciones/restauraciones, aislamiento, fallos/reintentos y originales BSON. Fuente09e85d7/árbol6c0c481, CI48667051544/48667051560 success12/12 jobs. Mongo111/111, navegador/backend33/33, aislado5/5. Archivo/copia68 colecciones/135 documentos/11 propietarios; cuenta propia900, Home510minor; restauración1117ms. Local2441/9 y349/4; contratos BSON3 y compras31 aprobados. Evidencia: evidencias/RECUPERACION_PAGOS_PRESTAMO_R238.json.
 
-Siguiente: verificar SHA/CI y métricas, continuar conciliación histórica/matriz. #407/custodia/retención/RPO-RTO/roles productivos/dispositivos/carga/compatibilidad y moderadas dev pendientes. Sin merge/Render/datos reales/costos. Tarea activa.
+Navegador119920ms/120000ms, margen muy reducido: prioridad siguiente fragilidad/medición sin ampliar gates. Luego conciliación histórica/matriz; #407/custodia/retención/RPO-RTO/roles productivos/dispositivos/carga/compatibilidad y moderadas dev pendientes. Gate --enforce exit1 preservado. Sin merge/Render/datos reales/costos. Tarea activa. Confirmar CI propia del checkpoint documental.
 
 ## Antecedente r237 — 10 de diciembre de 2026 (Colombia)
 
