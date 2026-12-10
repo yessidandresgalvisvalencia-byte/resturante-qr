@@ -4,7 +4,7 @@
 
 HEAD7bb11da/base652126a verificados; #389 abierto/no fusionado, #407 abierto/cuatro comentarios y CI de entrada48597829444 aprobada. [RECUPERACION_PATRIMONIO_DECLARADO_V81.md](RECUPERACION_PATRIMONIO_DECLARADO_V81.md) conserva plan/aceptación/límites/siguiente paso.
 
-Un bloque: respaldo de bien e inversión declarados retirados/restaurados; originales/recibos/cadenas y proyecciones se verifican sin duplicar caja. Sexto propietario aislado, reintentos y fallos con BSON completo intacto. Seis dirigidas aprobadas; suite/CI exacta pendientes de consignar. Sin cambios de aplicación/gates, merge o Render.
+Un bloque: respaldo de bien e inversión declarados retirados/restaurados; originales/recibos/cadenas y proyecciones se verifican sin duplicar caja. Sexto propietario aislado, reintentos y fallos con BSON completo intacto. Seis dirigidas,16 contratos CI, módulo2430/9 omitidas y ci:personal349/4 aprobados. Segundo bloque: corregir instalación Chromium fijando Ubuntu24.04 en dos jobs personales; mismo Playwright/cobertura/tiempos/gates. Fuente finalc96d793:12/12 jobs aprobados; Mongo111/111, navegador/backend33/33 y aislado5/5. Muestra68 colecciones/89 documentos/6 propietarios, restauración1008ms. Fallo inicial46403d3 conservado en evidencias/RECUPERACION_PATRIMONIO_R233.json. Sin cambios de aplicación, merge o Render.
 
 Siguiente: verificar SHA y métricas, ampliar históricos/migraciones y resolver moderadas dev. #407/custodia/retención/RPO-RTO/roles productivos/dispositivos/carga/compatibilidad siguen pendientes. Tarea activa.
 

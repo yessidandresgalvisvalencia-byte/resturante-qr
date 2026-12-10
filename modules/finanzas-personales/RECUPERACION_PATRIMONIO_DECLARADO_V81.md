@@ -2,6 +2,14 @@
 
 10 de diciembre de 2026, Colombia. Un bloque: extender la muestra completa de respaldo a un bien no líquido y una inversión declarada, con retiro lógico y restauración mediante eventos existentes. Solo Finanzas Personales, sin datos reales, migración productiva, poda ni cambios de aplicación/gates.
 
+## Resultado verificado
+
+Fuente final `c96d7937c193e0d59c1a52e0231dacb7412d92dd`, árbol `e14757551fdebbbbfe2ca75e67355758d32a20ba`. CI48607708687 y48607708782:12/12 jobs aprobados en primer intento de este SHA corregido. Mongo111/111, navegador/backend33/33 y navegador aislado5/5, sin omisiones/fallos. Módulo remoto2430/9 omitidas, núcleo85 y contratos61 aprobados. El SHA inicial46403d3 tuvo un fallo de instalación registrado; no se oculta ni se describe como CI verde.
+
+Muestra68 colecciones/89 documentos/6 propietarios; nueve compensaciones monetarias y cuatro eventos de ciclo patrimonial, BSON original íntegro. Caja previa36866minor y caja del nuevo propietario0; bien7000, inversión5500 y capital5000 son declaraciones separadas de caja. Captura99ms, restauración1008ms, edad1074ms, archivo149426bytes. Son métricas sintéticas de CI; custodiaIndependiente=false/rpoProduccion=false. Navegador/backend95790ms. Dos bloques completos en su alcance; aceptación global=false. [Evidencia estructurada](evidencias/RECUPERACION_PATRIMONIO_R233.json).
+
+Otro job del SHA inicial sí instaló las fuentes en Ubuntu26.04 y aprobó: la causa observada es variación del catálogo disponible en el runner fallido; no prueba incompatibilidad universal de26.04. Fijar24.04 limita deriva, no garantiza ausencia de fallos futuros. Ambos jobs corrigieron instalación y aprobaron en imagen explícita sin cambiar cobertura ni gates.
+
 ## Entrada y plan
 
 HEAD real de #389:7bb11da93f7d43ffbce36c6cecc109eb3c319fc0; árbol602a9b77f5c0fecb4338ec92edbea3c9f2c93cee coincide con índice local. Base feature/finanzas-personales652126a03f19fbec3c529cad1e84bff11cd3699e; integración integration/fp-hormiga-clasificacion-credito-v81. PR abierto/no fusionado; #407 issue abierto, cuerpo/cuatro comentarios revisados sin nueva evidencia independiente. CI de entrada48597829444 success. Releídos instrucciones, README raíz/módulo, matriz/checkpoint y servicios/ensayos de patrimonio. Sin AGENTS.md local. No publicar desde HEAD local antiguo.
