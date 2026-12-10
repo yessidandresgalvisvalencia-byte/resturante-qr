@@ -65,3 +65,11 @@ Proveniencia: lockfile SHA256967f9e2909b4efaf5380fbd180eacb6d8659897cb3aaf73f1ab
 Aceptación del cuarto bloque: instalación reproducible, suites y Mongo/browser reales con nuevas dependencias, audit de producción sin alertas y CI completo del SHA exacto, sin omisiones adicionales ni gates reducidos. Pendiente fuente hija con lockfile y verificación exacta. El intento auxiliar require(engine.io/package.json) está prohibido por exports del paquete; no es fallo de la aplicación, versiones e integridades se cotejan en lockfile y archivos instalados.
 
 Con la instalación candidata local: módulo2431 casos,2422 aprobados/9 omitidos/0 fallos (27167.556975ms); ci:personal349 aprobados/4 omitidos/0 fallos (1795.452824ms). Git diff --check aprobado. Node24 local produce advertencia por engines20.x; la compatibilidad declarada se decide por los jobs Node20 reales, no por esta ejecución local.
+
+### Desarrollo: altas corregidas, moderadas pendientes
+
+Fuente e99f0bf1243212e933331820ac0d4c55ecf45974 (árbol3b004f034955d2f190b626183ce14b9c8152015b) instala el candidato de producción. CI verifica cero altas/críticas de producción; su auditoría ampliada reveló además brace-expansion y picomatch altos en desarrollo. No se ocultan porque el job de desarrollo permita informar sin bloquear.
+
+En instalación aislada, npm audit fix --package-lock-only --ignore-scripts sin --force cambia solo3 entradas dev:brace-expansion5.0.4→5.1.4,picomatch2.3.1→2.3.2,minimatch10.2.4→10.2.6. Manifiesto byte a byte idéntico y paquetes productivos iguales a e99f0b. Se reinstala desde lockfile; prueba funcional básica de expansión/globs aprobada y ci:personal se vuelve a verificar. SHA256 final de lockfile:de477b3bbfb2c41e80bf9c455c968396187c01139fbea9fe9adcb5655f5386e5.
+
+npm audit completo conserva2 moderadas:minimatch y su dependiente nodemon (GHSA-g3hv-75wg-m249/GHSA-c859-jr93-m5j4); recomienda nodemon3.1.11 fuera del rango declarado, etiquetado breaking change. No se ejecuta --force, no se cambia el manifiesto ni se ignoran esas alertas. Queda pendiente una solución compatible o cambio revisado y probado del entorno de desarrollo. Producción sigue auditada por separado; cero alertas conocidas no acredita ausencia de riesgos desconocidos.
