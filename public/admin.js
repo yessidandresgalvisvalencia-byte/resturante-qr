@@ -393,7 +393,9 @@ function grukCloudEnableMenu() {
   const allowed=grukCloudAdminAuthorized();
 
   button.hidden=!allowed;
-  button.style.display=allowed?"":"none";
+  if (button.style) {
+    button.style.display = allowed ? "" : "none";
+  }
   button.onclick=allowed?abrirGrukCloudAdmin:null;
 }
 

@@ -212,3 +212,13 @@ jobs:
           bash internal/grukcloud/certify.sh | tee "$RUNNER_TEMP/gruk-web-policy.txt"
           grep -qx 'GRUK_CLOUD_WEB_POLICY_CERTIFICATION_OK' "$RUNNER_TEMP/gruk-web-policy.txt"
           test "$(grep -c '^PASS ' "$RUNNER_TEMP/gruk-web-policy.txt")" -eq 40
+
+      - name: Mandatory enterprise admin integration
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/gruk-browsers"
+          export NODE_PATH="$RUNNER_TEMP/gruk-browser-tools/node_modules"
+          node internal/grukcloud/api/admin-integration.test.cjs | tee "$RUNNER_TEMP/gruk-admin-cloud.txt"
+          grep -qx 'GRUK_ADMIN_CLOUD_13_OK' "$RUNNER_TEMP/gruk-admin-cloud.txt"
+          test "$(grep -c '^PASS ' "$RUNNER_TEMP/gruk-admin-cloud.txt")" -eq 13
