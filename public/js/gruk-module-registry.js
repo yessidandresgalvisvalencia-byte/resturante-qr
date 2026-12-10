@@ -1,7 +1,7 @@
 "use strict";
 // UI capability registry. Authorization remains enforced by the API.
 const modules = Object.freeze({
-  "centro-control": { capability: "inteligencia" },
+  "centro-control": {},
   auditoria: {}, "junta-directiva": {}, memoria: {}, reportes: {},
   inventario: { capability: "inventario" },
   "offline-status": {}, "offline-conflicts": {},

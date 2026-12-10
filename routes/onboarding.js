@@ -56,7 +56,7 @@ router.get("/me",authMiddleware,async(req,res)=>{
   const sedes=await Sede.find({empresaId:req.auth.empresaId,restauranteId:req.auth.restaurantId}).select("_id").limit(2).lean();
   const empresa=await Empresa.findById(req.auth.empresaId).select("nombre tipoNegocio estado modulos").lean();
   if (!actor || sedes.length!==1 || String(sedes[0]._id)!==req.auth.sedeId || empresa?.estado!=="activa" || empresa.tipoNegocio!=="restaurante") return res.status(403).json({ok:false,error:"Vinculación empresarial antigua no verificable"});
-  return res.json({ok:true,usuario:actor.usuario,rol:req.auth.rol,empresaId:req.auth.empresaId,sedeId:req.auth.sedeId,empresaNombre:empresa.nombre,tipoNegocio:empresa.tipoNegocio,restaurantId:req.auth.restaurantId,gratis:accesoEmpresarialGratis(),modulos:{restaurante:empresa.modulos?.restaurante===true,inventario:empresa.modulos?.inventario===true,finanzas:empresa.modulos?.finanzas===true,inteligencia:empresa.modulos?.inteligencia===true}});
+  return res.json({ok:true,usuario:actor.usuario,rol:req.auth.rol,empresaId:req.auth.empresaId,sedeId:req.auth.sedeId,empresaNombre:empresa.nombre,tipoNegocio:empresa.tipoNegocio,restaurantId:req.auth.restaurantId,gratis:accesoEmpresarialGratis(),modulos:{restaurante:empresa.modulos?.restaurante===true,inventario:empresa.modulos?.inventario===true,finanzas:empresa.modulos?.finanzas===true,inteligencia:true}});
  }
  if(req.auth.identityType!=="USUARIO")return res.status(403).json({ok:false,error:"Acceso de empresa requerido"});
  const identity=await Usuario.findOne({_id:req.auth.usuarioId,empresaId:req.auth.empresaId,estado:"activo"})
@@ -69,6 +69,6 @@ router.get("/me",authMiddleware,async(req,res)=>{
  const tipoNegocio=["restaurante","retail","servicios","otro"].includes(empresa.tipoNegocio)?empresa.tipoNegocio:null;
  return res.json({ok:true,usuario:identity.usuario,nombre:identity.nombre,rol:req.auth.rol,
   empresaId:req.auth.empresaId,sedeId:req.auth.sedeId,gratis:accesoEmpresarialGratis(),
-  empresaNombre:empresa.nombre,tipoNegocio,restaurantId:tipoNegocio==="restaurante"&&identity.restauranteId&&String(identity.restauranteId)===String(sede.restauranteId)&&String(identity.restauranteId)===req.auth.restaurantId?String(identity.restauranteId):null,modulos:{restaurante:tipoNegocio==="restaurante"&&empresa.modulos?.restaurante===true,inventario:empresa.modulos?.inventario===true,finanzas:empresa.modulos?.finanzas===true,inteligencia:empresa.modulos?.inteligencia===true}});
+  empresaNombre:empresa.nombre,tipoNegocio,restaurantId:tipoNegocio==="restaurante"&&identity.restauranteId&&String(identity.restauranteId)===String(sede.restauranteId)&&String(identity.restauranteId)===req.auth.restaurantId?String(identity.restauranteId):null,modulos:{restaurante:tipoNegocio==="restaurante"&&empresa.modulos?.restaurante===true,inventario:empresa.modulos?.inventario===true,finanzas:empresa.modulos?.finanzas===true,inteligencia:true}});
 });
 module.exports=router;
