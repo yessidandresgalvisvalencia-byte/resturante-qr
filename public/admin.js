@@ -444,11 +444,77 @@ async function abrirGrukCloudAdmin() {
 
     // No fabricate production observations.
     module.renderCloudDashboard(mount,null);
+    void grukCloudReadServiceStatus(mount, contextoEmpresaGRUK);
+
 
   }catch{
     if(root.contains(section)){
       mount.textContent=
         "No fue posible cargar el panel de infraestructura.";
     }
+  }
+}
+
+
+async function grukCloudReadServiceStatus(section,scope) {
+  const status=document.createElement("p");
+
+  status.className="gruk-cloud-warning";
+  status.textContent="Consultando servicio de almacenamiento.";
+
+  section.appendChild(status);
+
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),8000);
+
+  try {
+    const response=await fetch("/health/storage",{
+      method:"GET",
+      cache:"no-store",
+      credentials:"same-origin",
+      redirect:"error",
+      signal:controller.signal
+    });
+
+    const data=await response.json();
+
+    if (!grukCloudAdminAuthorized() ||
+        contextoEmpresaGRUK!==scope ||
+        !section.isConnected) return;
+
+    if (
+      data.component!=="gruk-storage" ||
+      data.mode!=="standby" ||
+      data.realBackupEnabled!==false ||
+      data.readyForRealBackup!==false
+    ) {
+      throw Error("INVALID_STORAGE_STATUS");
+    }
+
+    if(response.status===200 &&
+       data.status==="standby"){
+      status.textContent=
+        "Servicio de almacenamiento conectado. "+
+        "Modo de espera; respaldos reales no habilitados.";
+    }else if(response.status===503 &&
+             data.status==="configuration-blocked"){
+      status.textContent=
+        "Configuracion de almacenamiento bloqueada "+
+        "por seguridad.";
+    }else{
+      throw Error("UNKNOWN_STORAGE_STATUS");
+    }
+
+  }catch{
+    if (
+      grukCloudAdminAuthorized() &&
+      contextoEmpresaGRUK===scope &&
+      section.isConnected
+    ){
+      status.textContent=
+        "No fue posible consultar el servicio de almacenamiento.";
+    }
+  }finally{
+    clearTimeout(timer);
   }
 }
