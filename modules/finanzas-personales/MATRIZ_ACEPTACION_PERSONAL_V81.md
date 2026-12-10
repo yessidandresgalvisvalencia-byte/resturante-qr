@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r229 — 10 de diciembre de 2026 (Colombia)
+## Corte vigente r230 — 10 de diciembre de 2026 (Colombia)
+
+HEAD4c9f283/base652126a verificados; #389 abierto/no fusionado, #407 abierto/cuatro comentarios. [CI_CIERRE_CANCELACION_NAVEGADOR_V81.md](CI_CIERRE_CANCELACION_NAVEGADOR_V81.md) conserva plan, aceptación, evidencia, límites y siguiente paso.
+
+Un bloque: recursos del ensayo se cierran al abortar, en paralelo/idempotentes y con espera acotada; HTTP activo/fetch cancelable y aperturas tardías cerradas. El timeout real del hijo conserva salida1 y no retiene HTTP.21 dirigidas aprobadas;módulo2427/9 omitidas y ci:personal349/4. CI exacta pendiente. Mismos33 escenarios, conteo1222 asserts,120s y job8min; aplicación, dependencias y workflows intactos.
+
+Siguiente: verificar CI normal/cierre y duración sin ocultar fallos; ampliar semilla de recuperación y resolver2 moderadas dev. #407/custodia/retención/RPO-RTO/producción/históricos/dispositivos/carga/compatibilidad pendientes. Sin merge ni Render; tarea activa.
+
+## Antecedente r229 — 10 de diciembre de 2026 (Colombia)
 
 HEAD inicial b00c493/base652126a verificados; #389 abierto/no fusionado, #407 abierto/cuatro comentarios. [ENSAYOS_AUTORIZADOS_RECUPERACION_V81.md](ENSAYOS_AUTORIZADOS_RECUPERACION_V81.md) y evidencias/ENSAYOS_AUTORIZADOS_R229.json conservan plan, aceptación, evidencia, SHA y siguiente paso.
 
