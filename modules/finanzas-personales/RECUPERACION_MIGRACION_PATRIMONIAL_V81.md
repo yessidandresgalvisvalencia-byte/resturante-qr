@@ -1,6 +1,6 @@
 # Recuperación de migración patrimonial — r235
 
-10 de diciembre de 2026, Colombia. Un bloque: completar el ensayo de recuperación con patrimonio histórico migrado y lote rechazado por moneda incompatible, conservando fuentes y copias. Solo Finanzas Personales; aplicación, dependencias, workflows y gates intactos. Sin migración productiva, poda, merge o Render.
+10 de diciembre de 2026, Colombia. Un bloque: completar el ensayo de recuperación con patrimonio histórico migrado y lote rechazado por moneda incompatible, conservando fuentes y copias. Solo Finanzas Personales; dependencias, workflows y gates intactos. El segundo bloque añade estado accesible de carga al panel y sincroniza su ensayo. Sin migración productiva, poda, merge o Render.
 
 ## Entrada y plan
 
@@ -32,4 +32,8 @@ Siguiente: verificar SHA/métricas; revisar cobertura de recuperación de pagos/
 
 Fuente inicial726c9e152686a1d6f2e7b0d52f8be8c3f1640b82: Mongo111/111 aprobado; recuperación114 documentos/68 colecciones en894ms. En workflow48632695820, job149460611014 falla en navegador/backend:31/33 aprobadas,2 fallos (caso CONTEXTO_RETIRO_DEUDA y padre), timeout30000ms en tercera pregunta de control-retiros.browser-helper. No se considera CI verde.
 
-El código de cargar panel puede invalidar la respuesta al completar una carga pendiente; recuperar solicitud inicia esa carga sin esperarla. Se infiere una carrera del ensayo entre preguntar y la invalidación de la carga, coherente con la espera fallida; no hay evidencia de asesoría HTTP liberada. Segundo bloque: antes de cada pregunta de este escenario esperar explícitamente cargaPanelEnCurso===null, sin lanzar consultas extra, repetir operaciones, aumentar tiempos o reducir33 casos. Se mantienen las aserciones de mensaje bloqueado, cero asesorías HTTP, cero mutaciones, originales y snapshots. Confirmación requerida en CI real del SHA corregido; no se atribuye a aplicación segura solo por ausencia de error local.
+El código de cargar panel puede invalidar la respuesta al completar una carga pendiente; recuperar solicitud inicia esa carga sin esperarla. Se infiere una carrera del ensayo entre preguntar y la invalidación de la carga, coherente con la espera fallida; no hay evidencia de asesoría HTTP liberada. Segundo bloque: antes de cada pregunta de este escenario esperar explícitamente aria-busy=false del panel, sin lanzar consultas extra, repetir operaciones, aumentar tiempos o reducir33 casos. Se mantienen las aserciones de mensaje bloqueado, cero asesorías HTTP, cero mutaciones, originales y snapshots. Confirmación requerida en CI real del SHA corregido; no se atribuye a aplicación segura solo por ausencia de error local.
+
+La primera revisión2760be6 intentó consultar una variable privada de la IIFE; se corrigió sin darla por verificada. El panel expone aria-busy=true al iniciar una carga nueva y false solo al finalizar la ejecución vigente; una carga anterior no libera el indicador de una posterior. El ensayo usa este estado DOM público, también accesible a tecnologías de asistencia. No cambia decisiones, cifras, permisos o gates.
+
+Regresión local dinámica: la carga antigua de otra sesión no cambia aria-busy a false mientras la nueva está pendiente; al fallar la vigente se libera el indicador y se conservan cifras sin actualizar. Quince pruebas de indicadores aprobadas, incluidas cargas tardías/errores/aislamiento; diecisiete de panel previas aprobadas. Suite completa corregida y CI por verificar.

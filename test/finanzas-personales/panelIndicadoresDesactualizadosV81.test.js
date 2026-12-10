@@ -159,3 +159,9 @@ test("load real invalida visor de avisos antes de esperar y mantiene cifras reti
 test("fallo tardío de panel de otra cuenta no invalida avisos nuevos",async()=>{
  let rechazar;const espera=new Promise((_,j)=>rechazar=j),panel=panelSimulado(()=>espera);let fallos=0,pendientes=0;panel.contexto.visorAvisosPersonal={pendiente(){pendientes++;},fallar(){fallos++;}};const carga=panel.contexto.load();assert.equal(pendientes,1);panel.contexto.token="sesion-dos";rechazar(Error("ANTIGUA"));await carga;assert.equal(fallos,0);
 });
+test("aria-busy permanece activo si finaliza una carga antigua y libera solo la vigente",async()=>{
+ let rechazarUno,rechazarDos,actual;const uno=new Promise((_,j)=>rechazarUno=j),dos=new Promise((_,j)=>rechazarDos=j);actual=uno;
+ const panel=panelSimulado(()=>actual),atributos={};panel.$("app").setAttribute=(k,v)=>{atributos[k]=v;};
+ const primera=panel.contexto.load();assert.equal(atributos["aria-busy"],"true");panel.contexto.token="sesion-dos";actual=dos;const segunda=panel.contexto.load();assert.equal(atributos["aria-busy"],"true");
+ rechazarUno(Error("Lectura antigua fallida"));await primera;assert.equal(atributos["aria-busy"],"true");rechazarDos(Error("Lectura vigente fallida"));await segunda;assert.equal(atributos["aria-busy"],"false");assert.match(panel.$("answer").textContent,/No actualizado/);
+});
