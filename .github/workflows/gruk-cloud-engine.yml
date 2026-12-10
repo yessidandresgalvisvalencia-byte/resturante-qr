@@ -70,3 +70,53 @@ jobs:
           assert any('GRUK_GO_CPP_NODE_AGE_RECOVERY_OK' in x.get('Output','') for x in rows)
           print('GRUK_CLOUD_CERTIFICATION_39_OK')
           PY
+
+  cloud-catalog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install PostgreSQL test binaries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends postgresql-17
+
+      - name: Mandatory SQL certification
+        shell: bash
+        run: |
+          set -euo pipefail
+          export GRUK_PG_BIN=/usr/lib/postgresql/17/bin
+          python3 internal/grukcloud/catalog/test_versions.py | tee "$RUNNER_TEMP/cloud-sql.txt"
+          test "$(grep -c '^PASS ' "$RUNNER_TEMP/cloud-sql.txt")" -eq 24
+          grep -qx 'POSTGRESQL_TEMPORAL_LIMPIO' "$RUNNER_TEMP/cloud-sql.txt"
+
+  cloud-typescript:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Compile TypeScript contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/gruk-ts-tools" --no-audit --no-fund --ignore-scripts typescript@7.0.2
+          "$RUNNER_TEMP/gruk-ts-tools/node_modules/.bin/tsc" --project internal/grukcloud/api/tsconfig.json --outDir "$RUNNER_TEMP/gruk-ts-build"
+
+      - name: Mandatory TypeScript certification
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test-reporter=tap internal/grukcloud/api/contracts.test.cjs "$RUNNER_TEMP/gruk-ts-build/contracts.js" | tee "$RUNNER_TEMP/cloud-ts.txt"
+          grep -qx '# pass 14' "$RUNNER_TEMP/cloud-ts.txt"
+          grep -qx '# fail 0' "$RUNNER_TEMP/cloud-ts.txt"
+          grep -qx '# skipped 0' "$RUNNER_TEMP/cloud-ts.txt"
