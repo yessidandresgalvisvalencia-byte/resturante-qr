@@ -62,6 +62,7 @@ function verificarCadena(eventos, hashCabezaEsperado) {
   }
 }
 function eventoDesdeDocumentoV81(e){
+  require("./formatoLedgerV81.service").exigirEvento(e);
   auditoria(e).validarDocumento(e,String(e?.usuarioId));
   if(typeof e?.montoCentavos!=="string"||!/^\d+$/.test(e.montoCentavos))throw new TypeError("Monto persistido V81 no verificable");
   return {id:e.eventId,userId:String(e.usuarioId),version:e.version,tipo:e.tipo,montoCentavos:BigInt(e.montoCentavos),fechaContable:e.fechaContable,timestamp:e.timestamp,corrigeId:e.corrigeId,motivo:e.motivo,tipoCorregido:e.tipoCorregido,hashAnterior:e.hashAnterior,hashActual:e.hashActual,...(e.anulacionHash===undefined?{}:{anulacionHash:e.anulacionHash}),...(e.confirmacion===undefined?{}:{confirmacion:e.confirmacion}),...(e.motivoCierre===undefined?{}:{motivoCierre:e.motivoCierre}),...(e.auditoriaContexto===undefined?{}:{auditoriaContexto:e.auditoriaContexto})};

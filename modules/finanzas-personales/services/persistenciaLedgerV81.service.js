@@ -21,6 +21,7 @@ async function anexarEventoV81(usuarioId,datos,opciones={}){
   await session.withTransaction(async()=>{
    const existente=await Evento.findOne({usuarioId,eventId:datos.id}).session(session).lean();
    let cabeza=await Cabeza.findOne({usuarioId}).session(session).lean();
+   if(cabeza)require("./formatoLedgerV81.service").exigirCabeza(cabeza);
    if(!cabeza){
     try {
      await Cabeza.create([{usuarioId,version:0,hashActual:GENESIS}],{session});

@@ -16,7 +16,7 @@ async function leerVerificado(usuarioId,proyectar){
   const cabeza=await H.findOne({usuarioId}).session(session).lean(),rows=await E.find({usuarioId}).sort({version:1}).session(session).lean();
   if(!cabeza&&rows.length===0)return proyectar([],null,usuarioId);
   if(!cabeza||!Number.isSafeInteger(cabeza.version)||cabeza.version<0||rows.length!==cabeza.version)throw fallo(409);
-  let eventos;try{eventos=rows.map(Cad.eventoDesdeDocumentoV81);if(!Cad.verificarCadena(eventos,cabeza.hashActual))throw fallo(409);proyectarLedger(eventos,usuarioId);}catch(_){throw fallo(409);}
+  let eventos;try{require("./formatoLedgerV81.service").exigirCabeza(cabeza);eventos=rows.map(Cad.eventoDesdeDocumentoV81);if(!Cad.verificarCadena(eventos,cabeza.hashActual))throw fallo(409);proyectarLedger(eventos,usuarioId);}catch(_){throw fallo(409);}
   return proyectar(eventos,cabeza,usuarioId);
  },{readConcern:{level:"snapshot"},readPreference:"primary"});}finally{await session.endSession();}
 }

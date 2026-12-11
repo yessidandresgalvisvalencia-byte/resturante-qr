@@ -14,6 +14,7 @@ async function consultarSaldoVerificadoV81(usuarioId){
    const rows=await Evento.find({usuarioId}).sort({version:1}).session(session).lean();
    if(!cabeza||!Number.isSafeInteger(cabeza.version)||rows.length!==cabeza.version)
     return {integridad:"FALLIDA",cantidad:rows.length};
+   try{require("./formatoLedgerV81.service").exigirCabeza(cabeza);}catch{return{integridad:"FALLIDA",cantidad:rows.length};}
    let eventos;
    try{eventos=rows.map(eventoDesdeDocumentoV81);}
    catch(_){return {integridad:"FALLIDA",cantidad:rows.length};}

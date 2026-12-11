@@ -13,6 +13,7 @@ async function verificarLedgerPersistidoV81(usuarioId) {
       const cabeza = await Cabeza.findOne({usuarioId}).session(session).lean();
       const rows = await Evento.find({usuarioId}).sort({version:1}).session(session).lean();
       if (!cabeza) return {integridad: rows.length === 0 ? "SIN_INICIALIZAR" : "FALLIDA", cantidad: rows.length};
+      try{require("./formatoLedgerV81.service").exigirCabeza(cabeza);}catch{return{integridad:"FALLIDA",cantidad:rows.length};}
       if (cabeza.version === 0 && cabeza.hashActual === GENESIS && rows.length === 0) {
         return {integridad:"SIN_MOVIMIENTOS", cantidad:0};
       }
