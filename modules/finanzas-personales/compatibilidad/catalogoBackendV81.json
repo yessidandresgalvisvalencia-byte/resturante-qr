@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "alcance": "CADENA_ADAPTADOR_Y_C2_V81",
+  "repositorio": "yessidandresgalvisvalencia-byte/resturante-qr",
+  "bundles": [
+    {
+      "id": "r252",
+      "commit": "7caad0bec88a80a9ca555a047505b79e7bdb679c",
+      "lockBlob": "9f96289ee76cee475eb89dfaafd8944c764f7165",
+      "files": [
+        {
+          "path": "modules/finanzas-personales/services/cadenaEventosV81.service.js",
+          "gitBlob": "d177550c767928c1663c27b865f50560cec0f72d",
+          "sha256": "cfce678e227c99b04c12e3e729225454290596748fe91b689bbcc380754f4674",
+          "bytes": 5907,
+          "archivo": "cfce678e227c99b04c12e3e729225454290596748fe91b689bbcc380754f4674.js.txt"
+        },
+        {
+          "path": "modules/finanzas-personales/services/proyeccionLedgerV81.service.js",
+          "gitBlob": "374025aa22fa993f939beb78a38acd97a0b66ca1",
+          "sha256": "d78ac847ef75ec502aababfb7258a28e078555ea5a1948867acc283b4217d575",
+          "bytes": 4342,
+          "archivo": "d78ac847ef75ec502aababfb7258a28e078555ea5a1948867acc283b4217d575.js.txt"
+        },
+        {
+          "path": "modules/finanzas-personales/services/fechaPersonal.service.js",
+          "gitBlob": "5795b74bda4f4b536bbf19d88ffd614629b05cd2",
+          "sha256": "182f084ef252e2d317f0472b73e738309e1ac09d6222cc0da82a55c910ef9ff1",
+          "bytes": 1276,
+          "archivo": "182f084ef252e2d317f0472b73e738309e1ac09d6222cc0da82a55c910ef9ff1.js.txt"
+        },
+        {
+          "path": "modules/finanzas-personales/security/contextoAuditoriaPersonal.service.js",
+          "gitBlob": "7693e1749c2cbdf48b0e320165b4f76b3bcf9573",
+          "sha256": "e2364d9e4d596bc6a22856925eaca8f520bcdffe79ea5f01d2c2425331a13571",
+          "bytes": 7151,
+          "archivo": "e2364d9e4d596bc6a22856925eaca8f520bcdffe79ea5f01d2c2425331a13571.js.txt"
+        },
+        {
+          "path": "modules/finanzas-personales/security/contextoAuditoriaRestitucionV81.service.js",
+          "gitBlob": "c63403c17ff4472ecf7704432274f10487a080f8",
+          "sha256": "ec14ba019863365759a44da681263ba571ef509bcdc32b77b8b552bd7faf96cf",
+          "bytes": 123,
+          "archivo": "ec14ba019863365759a44da681263ba571ef509bcdc32b77b8b552bd7faf96cf.js.txt"
+        },
+        {
+          "path": "modules/finanzas-personales/security/contextoAuditoriaCierreRestitucionV81.service.js",
+          "gitBlob": "1ebe2423f361fe20bcc43f0e49d2b36ef935f40f",
+          "sha256": "9affd917193fe27755e61a15512efb21ebf1efe8a569a3cba9db34d6e588ec68",
+          "bytes": 130,
+          "archivo": "9affd917193fe27755e61a15512efb21ebf1efe8a569a3cba9db34d6e588ec68.js.txt"
+        }
+      ]
+    },
+    {
+      "id": "r253",
+      "commit": "3e6ab21b8ec8f7a61858e03e10915cfcffc505b3",
+      "lockBlob": "9f96289ee76cee475eb89dfaafd8944c764f7165",
+      "files": [
+        {
+          "path": "modules/finanzas-personales/services/cadenaEventosV81.service.js",
+          "gitBlob": "1ca692ba9bfad69ef8738b6052f58bca297877e7",
+          "sha256": "8396ba3a0fdcf8a05cfa99bc16be651ad43fbda30ad5b8570f4f8f95f38758f2",
+          "bytes": 6372,
+          "archivo": "8396ba3a0fdcf8a05cfa99bc16be651ad43fbda30ad5b8570f4f8f95f38758f2.js.txt"
+        },
+        {
+          "path": "modules/finanzas-personales/services/proyeccionLedgerV81.service.js",
+          "gitBlob": "374025aa22fa993f939beb78a38acd97a0b66ca1",
+          "sha256": "d78ac847ef75ec502aababfb7258a28e078555ea5a1948867acc283b4217d575",
+          "bytes": 4342,
+          "archivo": "d78ac847ef75ec502aababfb7258a28e078555ea5a1948867acc283b4217d575.js.txt"
+        },
+        {
+          "path": "modules/finanzas-personales/services/fechaPersonal.service.js",
+          "gitBlob": "5795b74bda4f4b536bbf19d88ffd614629b05cd2",
+          "sha256": "182f084ef252e2d317f0472b73e738309e1ac09d6222cc0da82a55c910ef9ff1",
+          "bytes": 1276,
+          "archivo": "182f084ef252e2d317f0472b73e738309e1ac09d6222cc0da82a55c910ef9ff1.js.txt"
+        },
+        {
+          "path": "modules/finanzas-personales/security/contextoAuditoriaPersonal.service.js",
+          "gitBlob": "cffc0fda87973542107c794c20aa32cdcaa076b9",
+          "sha256": "6a11cf5aee13036a717ccf96ec831c96b6458e6944e1e4b19dc11ee5d4116dce",
+          "bytes": 7183,
+          "archivo": "6a11cf5aee13036a717ccf96ec831c96b6458e6944e1e4b19dc11ee5d4116dce.js.txt"
+        },
+        {
+          "path": "modules/finanzas-personales/security/contextoAuditoriaRestitucionV81.service.js",
+          "gitBlob": "c63403c17ff4472ecf7704432274f10487a080f8",
+          "sha256": "ec14ba019863365759a44da681263ba571ef509bcdc32b77b8b552bd7faf96cf",
+          "bytes": 123,
+          "archivo": "ec14ba019863365759a44da681263ba571ef509bcdc32b77b8b552bd7faf96cf.js.txt"
+        },
+        {
+          "path": "modules/finanzas-personales/security/contextoAuditoriaCierreRestitucionV81.service.js",
+          "gitBlob": "1ebe2423f361fe20bcc43f0e49d2b36ef935f40f",
+          "sha256": "9affd917193fe27755e61a15512efb21ebf1efe8a569a3cba9db34d6e588ec68",
+          "bytes": 130,
+          "archivo": "9affd917193fe27755e61a15512efb21ebf1efe8a569a3cba9db34d6e588ec68.js.txt"
+        },
+        {
+          "path": "modules/finanzas-personales/security/contextoAuditoriaLedgerBaseV81.service.js",
+          "gitBlob": "830d757b2ce31670c08089bc1f2787eb29fec609",
+          "sha256": "e0cf383ba6310641e08d00d9ea219aedc9fa6693a08e80c9ad9ee1542b16e570",
+          "bytes": 123,
+          "archivo": "e0cf383ba6310641e08d00d9ea219aedc9fa6693a08e80c9ad9ee1542b16e570.js.txt"
+        }
+      ]
+    },
+    {
+      "id": "entrada_r257",
+      "commit": "2808d1e15cb75c40d1b9d9985864e7d9ee931911",
+      "lockBlob": "9f96289ee76cee475eb89dfaafd8944c764f7165",
+      "files": [
+        {
+          "path": "modules/finanzas-personales/services/cadenaEventosV81.service.js",
+          "gitBlob": "28781f741109ceac52836c352987a92d789c856d",
+          "sha256": "cc8453481b29db75048b28148563bd8ee8dfc5cc93ec55ee5a685fceabd08cf7",
+          "bytes": 6429,
+          "archivo": "cc8453481b29db75048b28148563bd8ee8dfc5cc93ec55ee5a685fceabd08cf7.js.txt"
+        },
+        {
+          "path": "modules/finanzas-personales/services/proyeccionLedgerV81.service.js",
+          "gitBlob": "374025aa22fa993f939beb78a38acd97a0b66ca1",
+          "sha256": "d78ac847ef75ec502aababfb7258a28e078555ea5a1948867acc283b4217d575",
+          "bytes": 4342,
+          "archivo": "d78ac847ef75ec502aababfb7258a28e078555ea5a1948867acc283b4217d575.js.txt"
+        },
+        {
+          "path": "modules/finanzas-personales/services/fechaPersonal.service.js",
+          "gitBlob": "5795b74bda4f4b536bbf19d88ffd614629b05cd2",
+          "sha256": "182f084ef252e2d317f0472b73e738309e1ac09d6222cc0da82a55c910ef9ff1",
+          "bytes": 1276,
+          "archivo": "182f084ef252e2d317f0472b73e738309e1ac09d6222cc0da82a55c910ef9ff1.js.txt"
+        },
+        {
+          "path": "modules/finanzas-personales/security/contextoAuditoriaPersonal.service.js",
+          "gitBlob": "324bcf95e6035fe933992d6663679da1810d85dd",
+          "sha256": "116a64ff9abf1c7f3b968a1d1f8bc0f1bf51e9dc272156f11ad5aaa38b7f27b7",
+          "bytes": 7221,
+          "archivo": "116a64ff9abf1c7f3b968a1d1f8bc0f1bf51e9dc272156f11ad5aaa38b7f27b7.js.txt"
+        },
+        {
+          "path": "modules/finanzas-personales/security/contextoAuditoriaRestitucionV81.service.js",
+          "gitBlob": "c63403c17ff4472ecf7704432274f10487a080f8",
+          "sha256": "ec14ba019863365759a44da681263ba571ef509bcdc32b77b8b552bd7faf96cf",
+          "bytes": 123,
+          "archivo": "ec14ba019863365759a44da681263ba571ef509bcdc32b77b8b552bd7faf96cf.js.txt"
+        },
+        {
+          "path": "modules/finanzas-personales/security/contextoAuditoriaCierreRestitucionV81.service.js",
+          "gitBlob": "1ebe2423f361fe20bcc43f0e49d2b36ef935f40f",
+          "sha256": "9affd917193fe27755e61a15512efb21ebf1efe8a569a3cba9db34d6e588ec68",
+          "bytes": 130,
+          "archivo": "9affd917193fe27755e61a15512efb21ebf1efe8a569a3cba9db34d6e588ec68.js.txt"
+        },
+        {
+          "path": "modules/finanzas-personales/security/contextoAuditoriaLedgerBaseV81.service.js",
+          "gitBlob": "830d757b2ce31670c08089bc1f2787eb29fec609",
+          "sha256": "e0cf383ba6310641e08d00d9ea219aedc9fa6693a08e80c9ad9ee1542b16e570",
+          "bytes": 123,
+          "archivo": "e0cf383ba6310641e08d00d9ea219aedc9fa6693a08e80c9ad9ee1542b16e570.js.txt"
+        },
+        {
+          "path": "modules/finanzas-personales/services/formatoLedgerV81.service.js",
+          "gitBlob": "9c3772dffc3a587686146d24e384d933167f1798",
+          "sha256": "a67666bca9edf1a83991f17eb47b7b3b5cc59ab32fb0027de4003690cc0a0462",
+          "bytes": 1119,
+          "archivo": "a67666bca9edf1a83991f17eb47b7b3b5cc59ab32fb0027de4003690cc0a0462.js.txt"
+        }
+      ]
+    }
+  ],
+  "dependencias": {
+    "packageLockBlob": "9f96289ee76cee475eb89dfaafd8944c764f7165",
+    "packageLockSHA256": "de477b3bbfb2c41e80bf9c455c968396187c01139fbea9fe9adcb5655f5386e5",
+    "mongoose": "9.13.4",
+    "builtins": [
+      "node:crypto",
+      "node:net"
+    ]
+  }
+}
