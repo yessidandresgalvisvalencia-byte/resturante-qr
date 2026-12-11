@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r242 — 10 de diciembre de 2026 (Colombia)
+## Corte vigente r243 — 10 de diciembre de2026 (Colombia)
+
+HEAD0e7f0f1/base652126a verificados y CI48701987719 success; #389 abierto/no fusionado, #407 abierto/cuatro comentarios sin evidencia externa nueva. [RESTITUCION_LEDGER_BACKEND_V81.md](RESTITUCION_LEDGER_BACKEND_V81.md) conserva contrato/plan/criterios/límites.
+
+Un bloque backend en validación: RESTAURACION V81 ligada a anulación exacta/confirmación/motivo, ciclo sucesivo con índice ANULACION anterior y nuevo índice único REST. Hashes antiguos conservados; estado previo corregido/tipo recuperado, CAS+evento atómicos, adaptador/lectores/C2/copia integrados.19 nuevas/35 dirigidas aprobadas; suite final e integración física pendientes. API pública/recibos HTTP y UI aún pendientes, no recuperación accesible completa. Sin cambios de caja ni despliegue.
+
+Siguiente: CI exacta/Mongo/respaldo; API privada/recibos/HTTP autenticado y luego UI/dispositivos; compatibilidad de lectores/índice antes de habilitar escrituras. #407/custodia/retención/RPO-RTO/roles productivos/carga/compatibilidad/matriz y moderadas dev pendientes. Mismos gates; sin merge/Render/datos reales/costos. Tarea activa.
+
+## Antecedente r242 — 10 de diciembre de 2026 (Colombia)
 
 HEAD656e31a/base652126a verificados y CI48693794500 success; #389 abierto/no fusionado, #407 abierto/cuatro comentarios sin evidencia externa nueva. [RECUPERACION_LEDGER_V81.md](RECUPERACION_LEDGER_V81.md) conserva diagnóstico/plan/criterios/límites.
 

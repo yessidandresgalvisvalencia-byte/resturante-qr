@@ -1,16 +1,21 @@
 "use strict";
 const { createHash } = require("node:crypto");
 const GENESIS = "0".repeat(64);
-function textoEvento({ id, userId, tipo, montoCentavos, fechaContable, timestamp, corrigeId = null, motivo = null, tipoCorregido = null, version }) {
+function textoEvento({ id, userId, tipo, montoCentavos, fechaContable, timestamp, corrigeId = null, motivo = null, tipoCorregido = null, version, anulacionHash, confirmacion }) {
   if (typeof id !== "string" || !id || typeof userId !== "string" || !userId) throw new TypeError("Identidad del evento inválida");
-  if (!["INGRESO", "GASTO", "CORRECCION", "ANULACION"].includes(tipo)) throw new TypeError("Tipo inválido");
-  if (typeof montoCentavos !== "bigint" || montoCentavos < 0n || (montoCentavos === 0n && !["CORRECCION", "ANULACION"].includes(tipo))) throw new TypeError("Monto inválido");
+  if (!["INGRESO", "GASTO", "CORRECCION", "ANULACION", "RESTAURACION"].includes(tipo)) throw new TypeError("Tipo inválido");
+  if (typeof montoCentavos !== "bigint" || montoCentavos < 0n || (montoCentavos === 0n && !["CORRECCION", "ANULACION", "RESTAURACION"].includes(tipo))) throw new TypeError("Monto inválido");
   if (typeof fechaContable !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(fechaContable) || new Date(fechaContable + "T00:00:00Z").toISOString().slice(0, 10) !== fechaContable) throw new TypeError("Fecha contable inválida");
   if (typeof timestamp !== "string" || !/^\d{4}-\d{2}-\d{2}T/.test(timestamp) || !Number.isFinite(Date.parse(timestamp))) throw new TypeError("Timestamp inválido");
   if (tipo === "CORRECCION" && !["INGRESO", "GASTO"].includes(tipoCorregido)) throw new TypeError("Tipo corregido inválido");
   if (!Number.isSafeInteger(version) || version < 1) throw new TypeError("Versión inválida");
-  if (["CORRECCION", "ANULACION"].includes(tipo) && (typeof corrigeId !== "string" || !corrigeId || typeof motivo !== "string" || !motivo.trim())) throw new TypeError("Corrección sin referencia o motivo");
-  return JSON.stringify([id, userId, tipo, montoCentavos.toString(), fechaContable, timestamp, corrigeId, motivo, tipoCorregido, version]);
+  if (["CORRECCION", "ANULACION", "RESTAURACION"].includes(tipo) && (typeof corrigeId !== "string" || !corrigeId || typeof motivo !== "string" || !motivo.trim())) throw new TypeError("Corrección sin referencia o motivo");
+  const contenido=[id,userId,tipo,montoCentavos.toString(),fechaContable,timestamp,corrigeId,motivo,tipoCorregido,version];
+  if(tipo==="RESTAURACION"){
+    if(montoCentavos!==0n||tipoCorregido!==null||confirmacion!==true||typeof anulacionHash!=="string"||!/^[a-f0-9]{64}$/.test(anulacionHash))throw new TypeError("Restauración requiere anulación exacta y confirmación");
+    contenido.push(["FP_RESTAURACION_V81_V1",anulacionHash,true]);
+  }else if(anulacionHash!==undefined||confirmacion!==undefined)throw new TypeError("Datos de restauración fuera de su evento");
+  return JSON.stringify(contenido);
 }
 function calcularHash(hashAnterior, contenido) {
   if (typeof hashAnterior !== "string" || !/^[a-f0-9]{64}$/.test(hashAnterior)) throw new TypeError("Hash anterior inválido");
@@ -38,4 +43,8 @@ function verificarCadena(eventos, hashCabezaEsperado) {
     return false;
   }
 }
-module.exports = { GENESIS, crearEvento, verificarCadena };
+function eventoDesdeDocumentoV81(e){
+  if(typeof e?.montoCentavos!=="string"||!/^\d+$/.test(e.montoCentavos))throw new TypeError("Monto persistido V81 no verificable");
+  return {id:e.eventId,userId:String(e.usuarioId),version:e.version,tipo:e.tipo,montoCentavos:BigInt(e.montoCentavos),fechaContable:e.fechaContable,timestamp:e.timestamp,corrigeId:e.corrigeId,motivo:e.motivo,tipoCorregido:e.tipoCorregido,hashAnterior:e.hashAnterior,hashActual:e.hashActual,...(e.anulacionHash===undefined?{}:{anulacionHash:e.anulacionHash}),...(e.confirmacion===undefined?{}:{confirmacion:e.confirmacion})};
+}
+module.exports = { GENESIS, crearEvento, verificarCadena, eventoDesdeDocumentoV81 };

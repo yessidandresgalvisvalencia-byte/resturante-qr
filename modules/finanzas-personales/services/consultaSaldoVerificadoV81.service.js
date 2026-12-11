@@ -2,7 +2,7 @@
 const mongoose=require("mongoose");
 const Evento=require("../models/eventoV81.model");
 const Cabeza=require("../models/cabezaV81.model");
-const {verificarCadena}=require("./cadenaEventosV81.service");
+const {verificarCadena,eventoDesdeDocumentoV81}=require("./cadenaEventosV81.service");
 const {proyectarLedger}=require("./proyeccionLedgerV81.service");
 // La verificación y la proyección comparten la misma instantánea de MongoDB.
 async function consultarSaldoVerificadoV81(usuarioId){
@@ -15,7 +15,7 @@ async function consultarSaldoVerificadoV81(usuarioId){
    if(!cabeza||!Number.isSafeInteger(cabeza.version)||rows.length!==cabeza.version)
     return {integridad:"FALLIDA",cantidad:rows.length};
    let eventos;
-   try{eventos=rows.map(e=>({id:e.eventId,userId:String(e.usuarioId),version:e.version,tipo:e.tipo,montoCentavos:BigInt(e.montoCentavos),fechaContable:e.fechaContable,timestamp:e.timestamp,corrigeId:e.corrigeId,motivo:e.motivo,tipoCorregido:e.tipoCorregido,hashAnterior:e.hashAnterior,hashActual:e.hashActual}));}
+   try{eventos=rows.map(eventoDesdeDocumentoV81);}
    catch(_){return {integridad:"FALLIDA",cantidad:rows.length};}
    if(!verificarCadena(eventos,cabeza.hashActual))return {integridad:"FALLIDA",cantidad:rows.length};
    try{

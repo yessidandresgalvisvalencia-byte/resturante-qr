@@ -4,7 +4,7 @@ const assert=require("node:assert/strict"),mongoose=require("mongoose"),crypto=r
 const E=require(root+"models/eventoV81.model"),H=require(root+"models/cabezaV81.model"),Cad=require(root+"services/cadenaEventosV81.service"),Proy=require(root+"services/proyeccionLedgerV81.service");
 function verificarCadenaPropia(filas,cabeza,usuarioId){
  assert.ok(cabeza&&String(cabeza.usuarioId)===usuarioId,"Cabeza de otro propietario o ausente");assert.ok(Array.isArray(filas)&&filas.length>0);assert.equal(cabeza.version,filas.length);
- const eventos=filas.map(e=>{assert.equal(String(e.usuarioId),usuarioId);assert.equal(typeof e.montoCentavos,"string");assert.match(e.montoCentavos,/^\d+$/);return{id:e.eventId,userId:usuarioId,version:e.version,tipo:e.tipo,montoCentavos:BigInt(e.montoCentavos),fechaContable:e.fechaContable,timestamp:e.timestamp,corrigeId:e.corrigeId,motivo:e.motivo,tipoCorregido:e.tipoCorregido,hashAnterior:e.hashAnterior,hashActual:e.hashActual};});
+ const eventos=filas.map(e=>{assert.equal(String(e.usuarioId),usuarioId);return Cad.eventoDesdeDocumentoV81(e);});
  assert.equal(Cad.verificarCadena(eventos,cabeza.hashActual),true);return Proy.proyectarLedger(eventos,usuarioId);
 }
 async function sembrarLedgerV81(db){

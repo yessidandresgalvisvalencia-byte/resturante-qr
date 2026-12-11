@@ -2,13 +2,16 @@
 const mongoose=require("mongoose");
 const Evento=require("../models/eventoV81.model");
 const Cabeza=require("../models/cabezaV81.model");
-const {crearEvento,verificarCadena,GENESIS}=require("./cadenaEventosV81.service");
+const {crearEvento,verificarCadena,GENESIS,eventoDesdeDocumentoV81}=require("./cadenaEventosV81.service");
+const {proyectarLedger}=require("./proyeccionLedgerV81.service");
 // Debe invocarse únicamente en una transacción MongoDB con writeConcern majority.
 // No registra efectos en caja: la integración contable requiere conciliación previa.
 async function anexarEventoV81(usuarioId,datos){
  if(!mongoose.isValidObjectId(usuarioId))throw new TypeError("Usuario inválido");
- const userId=String(usuarioId);
+ const userId=String(usuarioId);usuarioId=userId;
  if (!datos || typeof datos !== "object" || typeof datos.id !== "string" || !datos.id.trim()) throw new TypeError("eventId obligatorio para idempotencia");
+ datos={...datos}; // Capturar primitivas antes del primer await; no seguir la mutación del llamador.
+ if(datos.tipo==="RESTAURACION"){if(datos.id.length>128||typeof datos.corrigeId!=="string"||!datos.corrigeId.trim()||datos.corrigeId.length>128||typeof datos.motivo!=="string"||datos.motivo.length>240)throw Object.assign(new Error("Solicitud de restauración V81 fuera de límites"),{statusCode:400});try{crearEvento({...datos,userId,version:1});}catch(_){throw Object.assign(new Error("Datos de restauración V81 inválidos"),{statusCode:400});}validarFechaRestauracionV81(datos);await exigirIndicesRestauracionV81();}
  const session=await mongoose.startSession();
  try {
   let evento;
@@ -37,20 +40,17 @@ async function anexarEventoV81(usuarioId,datos){
    }
    // Auditoría completa en el snapshot transaccional antes de cada nueva escritura.
    // Conservador (O(n)): reemplazar por checkpoints verificables antes de escalar.
+   let cadena=[];
    if(cabeza.version>0){
     const rows=await Evento.find({usuarioId}).sort({version:1}).session(session).lean();
     let validos=false;
     try{
-     const cadena=rows.map(e=>({
-      id:e.eventId,userId:String(e.usuarioId),version:e.version,tipo:e.tipo,
-      montoCentavos:BigInt(e.montoCentavos),fechaContable:e.fechaContable,
-      timestamp:e.timestamp,corrigeId:e.corrigeId,motivo:e.motivo,
-      tipoCorregido:e.tipoCorregido,hashAnterior:e.hashAnterior,hashActual:e.hashActual
-     }));
+     cadena=rows.map(eventoDesdeDocumentoV81);
      validos=verificarCadena(cadena,cabeza.hashActual);
     }catch(_){validos=false;}
     if(!validos)throw Object.assign(new Error("Integridad V81 comprometida: cadena criptográfica inválida"),{statusCode:409});
    }
+   try{proyectarLedger(cadena,userId);}catch(_){throw Object.assign(new Error("Integridad V81 comprometida: estado contable no conciliable"),{statusCode:409});}
    // Incluso un reintento idempotente debe pasar la auditoría del ledger.
    if(existente){
     const candidato=crearEvento({...datos,userId,version:existente.version},existente.hashAnterior);
@@ -58,20 +58,14 @@ async function anexarEventoV81(usuarioId,datos){
     evento=candidato;
     return;
    }
-   if(datos.tipo==="CORRECCION" || datos.tipo==="ANULACION"){
-    if(typeof datos.corrigeId!=="string" || !datos.corrigeId.trim())throw Object.assign(new Error("Referencia de corrección obligatoria"),{statusCode:400});
-    const original=await Evento.findOne({usuarioId,eventId:datos.corrigeId,tipo:{$in:["INGRESO","GASTO"]}}).session(session).lean();
-    if(!original)throw Object.assign(new Error("Movimiento original inexistente para este usuario"),{statusCode:409});
-    // La corrección puede reclasificar INGRESO/GASTO, pero nunca dejar importe cero.
-    if(datos.tipo==="CORRECCION" && (typeof datos.montoCentavos!=="bigint" || datos.montoCentavos<=0n)){
-     throw Object.assign(new Error("Corrección V81 exige un monto positivo en centavos"),{statusCode:400});
-    }
-    const anulado=await Evento.findOne({usuarioId,corrigeId:datos.corrigeId,tipo:"ANULACION"}).session(session).lean();
-    if(anulado)throw Object.assign(new Error("Movimiento ya anulado: no admite nuevas compensaciones"),{statusCode:409});
-    if(datos.tipo==="ANULACION" && datos.montoCentavos!==0n)throw Object.assign(new Error("Anulación debe tener monto cero"),{statusCode:400});
+   if(["CORRECCION","ANULACION","RESTAURACION"].includes(datos.tipo)){
+    if(typeof datos.corrigeId!=="string"||!datos.corrigeId.trim())throw Object.assign(new Error("Referencia de compensación obligatoria"),{statusCode:400});
+    if(datos.tipo==="CORRECCION"&&(typeof datos.montoCentavos!=="bigint"||datos.montoCentavos<=0n))throw Object.assign(new Error("Corrección V81 exige un monto positivo en centavos"),{statusCode:400});
+    if(["ANULACION","RESTAURACION"].includes(datos.tipo)&&datos.montoCentavos!==0n)throw Object.assign(new Error("Anulación/restauración debe tener monto cero"),{statusCode:400});
    }
    const version=cabeza.version+1;
    evento=crearEvento({...datos,userId,version},cabeza.hashActual);
+   try{proyectarLedger([...cadena,evento],userId);}catch(_){throw Object.assign(new Error("Referencia o estado V81 no conciliable para este propietario"),{statusCode:409});}
    // Comparación y sustitución: solo una escritura puede avanzar esta versión.
    const update=await Cabeza.updateOne({usuarioId,version:cabeza.version,hashActual:cabeza.hashActual},
      {$set:{version,hashActual:evento.hashActual}},{session});
@@ -79,7 +73,7 @@ async function anexarEventoV81(usuarioId,datos){
    await Evento.create([{usuarioId,eventId:evento.id,version,tipo:evento.tipo,
     montoCentavos:evento.montoCentavos.toString(),fechaContable:evento.fechaContable,
     timestamp:evento.timestamp,corrigeId:evento.corrigeId||null,motivo:evento.motivo||null,
-    tipoCorregido:evento.tipoCorregido||null,hashAnterior:evento.hashAnterior,hashActual:evento.hashActual}],{session});
+    tipoCorregido:evento.tipoCorregido||null,...(evento.tipo==="RESTAURACION"?{anulacionHash:evento.anulacionHash,confirmacion:true}:{}),hashAnterior:evento.hashAnterior,hashActual:evento.hashActual}],{session});
   },{readConcern:{level:"snapshot"},writeConcern:{w:"majority"},readPreference:"primary"});
   return evento;
  } catch(error) {
@@ -102,4 +96,20 @@ function normalizarErrorTransaccionalV81(error){
  }
  return error;
 }
-module.exports={anexarEventoV81,normalizarErrorTransaccionalV81};
+async function exigirIndicesRestauracionV81(){
+ let indices;try{indices=await Evento.collection.indexes();}catch(_){throw Object.assign(new Error("Índice de restauración V81 no disponible"),{statusCode:503});}
+ if(!Array.isArray(indices)||!indices.some(x=>x?.name==="fp_v81_restauracion_unica_v1"&&x.unique===true&&x.sparse!==true&&!x.collation&&x.key&&Object.keys(x.key).join(",")==="usuarioId,tipo,corrigeId"&&Object.values(x.key).every(v=>v===1)&&Object.keys(x.partialFilterExpression||{}).length===1&&x.partialFilterExpression.tipo==="RESTAURACION"))throw Object.assign(new Error("Índice único de restauración V81 no verificado"),{statusCode:503});
+}
+function validarFechaRestauracionV81({timestamp,fechaContable}){
+ const {fechaVerificable,diaCivilBogota}=require("./fechaPersonal.service"),fecha=typeof timestamp==="string"?fechaVerificable(timestamp):null;
+ if(!fecha||+fecha>Date.now()||fechaContable!==new Date(diaCivilBogota(fecha)).toISOString().slice(0,10))throw Object.assign(new Error("Fecha de restauración V81 inválida o futura"),{statusCode:400});
+}
+async function restaurarEventoV81(usuarioId,solicitud){
+ const campos=["id","anulacionId","anulacionHash","fechaContable","timestamp","motivo","confirmacion"];
+ if(!solicitud||Object.getPrototypeOf(solicitud)!==Object.prototype||Object.keys(solicitud).some(k=>!campos.includes(k)))throw Object.assign(new Error("Solicitud de restauración V81 inválida"),{statusCode:400});
+ const {id,anulacionId,anulacionHash,fechaContable,timestamp,motivo,confirmacion}=solicitud;
+ if(typeof id!=="string"||!id.trim()||id.length>128||typeof anulacionId!=="string"||!anulacionId.trim()||anulacionId.length>128||typeof motivo!=="string"||!motivo.trim()||motivo.length>240||confirmacion!==true||typeof anulacionHash!=="string"||!/^[a-f0-9]{64}$/.test(anulacionHash))throw Object.assign(new Error("Confirma motivo y anulación exacta para restaurar V81"),{statusCode:400});
+ const evento=await anexarEventoV81(usuarioId,{id,tipo:"RESTAURACION",montoCentavos:0n,corrigeId:anulacionId,anulacionHash,confirmacion,fechaContable,timestamp,motivo});
+ return Object.freeze({confirmado:true,evento,modificaCaja:false,certificaEstadoActual:false});
+}
+module.exports={anexarEventoV81,normalizarErrorTransaccionalV81,restaurarEventoV81,exigirIndicesRestauracionV81};

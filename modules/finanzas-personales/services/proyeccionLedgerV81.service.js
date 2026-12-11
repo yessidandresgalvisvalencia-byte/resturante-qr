@@ -1,46 +1,28 @@
 "use strict";
-// Proyección pura del ledger V81: no modifica eventos persistidos ni cuentas.
-const TIPOS = new Set(["INGRESO", "GASTO", "CORRECCION", "ANULACION"]);
-function montoValido(valor, permiteCero = false) {
-  if (typeof valor !== "bigint" || valor < 0n || (!permiteCero && valor === 0n)) {
-    throw new TypeError("El monto debe ser BigInt positivo en centavos");
+// Estado puro por propietario. La restauración repone el estado inmediatamente anterior
+// a la anulación exacta; conserva el original y no afecta cuentas financieras.
+const TIPOS=new Set(["INGRESO","GASTO","CORRECCION","ANULACION","RESTAURACION"]);
+function montoValido(v,cero=false){if(typeof v!=="bigint"||v<0n||!cero&&v===0n)throw new TypeError("El monto debe ser BigInt positivo en centavos");}
+function proyectarLedger(eventos,usuarioId){
+ if(!Array.isArray(eventos)||typeof usuarioId!=="string"||!usuarioId)throw new TypeError("Entrada inválida");
+ const actuales=new Map(),ciclos=new Map(),anulaciones=new Map(),ids=new Set();
+ for(const e of eventos){
+  if(!e||e.userId!==usuarioId||typeof e.id!=="string"||!e.id||ids.has(e.id)||!TIPOS.has(e.tipo))throw new TypeError("Evento duplicado, ajeno o inválido");ids.add(e.id);
+  if(e.tipo==="INGRESO"||e.tipo==="GASTO"){montoValido(e.montoCentavos);actuales.set(e.id,{tipo:e.tipo,montoCentavos:e.montoCentavos,cicloId:e.id});ciclos.set(e.id,e.id);continue;}
+  if(typeof e.corrigeId!=="string"||typeof e.motivo!=="string"||!e.motivo.trim())throw new TypeError("Referencia o motivo inválidos");
+  if(e.tipo==="CORRECCION"){
+   const actual=actuales.get(e.corrigeId);if(!actual||!["INGRESO","GASTO"].includes(e.tipoCorregido))throw new TypeError("Referencia de corrección inexistente o inactiva");montoValido(e.montoCentavos);actuales.set(e.corrigeId,{...actual,tipo:e.tipoCorregido,montoCentavos:e.montoCentavos});continue;
   }
+  montoValido(e.montoCentavos,true);if(e.montoCentavos!==0n)throw new TypeError("La anulación/restauración no debe crear importes");
+  if(e.tipo==="ANULACION"){
+   const original=ciclos.get(e.corrigeId),actual=actuales.get(original);if(!actual||actual.cicloId!==e.corrigeId)throw new TypeError("Anulación inexistente, repetida o referencia de ciclo obsoleta");
+   anulaciones.set(e.id,{original,anterior:{...actual},hash:e.hashActual,timestamp:e.timestamp,activa:true});actuales.delete(original);continue;
+  }
+  const anulacion=anulaciones.get(e.corrigeId);
+  if(!anulacion?.activa||!Number.isFinite(Date.parse(e.timestamp))||!Number.isFinite(Date.parse(anulacion.timestamp))||Date.parse(e.timestamp)<Date.parse(anulacion.timestamp)||actuales.has(anulacion.original)||e.confirmacion!==true||typeof e.anulacionHash!=="string"||!/^[a-f0-9]{64}$/.test(e.anulacionHash)||anulacion.hash!==e.anulacionHash)throw new TypeError("Restauración sin anulación exacta vigente o confirmación");
+  actuales.set(anulacion.original,{...anulacion.anterior,cicloId:e.id});ciclos.set(e.id,anulacion.original);anulacion.activa=false;
+ }
+ let ingresosCentavos=0n,gastosCentavos=0n;for(const e of actuales.values()){if(e.tipo==="INGRESO")ingresosCentavos+=e.montoCentavos;else gastosCentavos+=e.montoCentavos;}
+ return Object.freeze({ingresosCentavos,gastosCentavos,saldoCentavos:ingresosCentavos-gastosCentavos,movimientosActivos:actuales.size});
 }
-function proyectarLedger(eventos, usuarioId) {
-  if (!Array.isArray(eventos) || typeof usuarioId !== "string" || !usuarioId) throw new TypeError("Entrada inválida");
-  const registrados = new Map();
-  const actuales = new Map();
-  const ids = new Set();
-  for (const evento of eventos) {
-    if (!evento || evento.userId !== usuarioId || typeof evento.id !== "string" || !evento.id || ids.has(evento.id) || !TIPOS.has(evento.tipo)) {
-      throw new TypeError("Evento duplicado, ajeno o inválido");
-    }
-    ids.add(evento.id);
-    if (evento.tipo === "INGRESO" || evento.tipo === "GASTO") {
-      montoValido(evento.montoCentavos);
-      registrados.set(evento.id, evento);
-      actuales.set(evento.id, { tipo: evento.tipo, montoCentavos: evento.montoCentavos });
-      continue;
-    }
-    if (typeof evento.corrigeId !== "string" || !registrados.has(evento.corrigeId) ||
-        typeof evento.motivo !== "string" || !evento.motivo.trim() || !actuales.has(evento.corrigeId)) {
-      throw new TypeError("Referencia de corrección inexistente o inactiva");
-    }
-    if (evento.tipo === "ANULACION") {
-      montoValido(evento.montoCentavos, true);
-      if (evento.montoCentavos !== 0n) throw new TypeError("La anulación no debe crear importes");
-      actuales.delete(evento.corrigeId);
-    } else {
-      montoValido(evento.montoCentavos);
-      if (!["INGRESO", "GASTO"].includes(evento.tipoCorregido)) throw new TypeError("Tipo corregido inválido");
-      actuales.set(evento.corrigeId, { tipo: evento.tipoCorregido, montoCentavos: evento.montoCentavos });
-    }
-  }
-  let ingresosCentavos = 0n, gastosCentavos = 0n;
-  for (const e of actuales.values()) {
-    if (e.tipo === "INGRESO") ingresosCentavos += e.montoCentavos;
-    else gastosCentavos += e.montoCentavos;
-  }
-  return Object.freeze({ ingresosCentavos, gastosCentavos, saldoCentavos: ingresosCentavos - gastosCentavos, movimientosActivos: actuales.size });
-}
-module.exports = { proyectarLedger };
+module.exports={proyectarLedger};

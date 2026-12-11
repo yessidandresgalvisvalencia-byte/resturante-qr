@@ -2,7 +2,7 @@
 const mongoose = require("mongoose");
 const Evento = require("../models/eventoV81.model");
 const Cabeza = require("../models/cabezaV81.model");
-const { GENESIS, verificarCadena } = require("./cadenaEventosV81.service");
+const { GENESIS, verificarCadena, eventoDesdeDocumentoV81 } = require("./cadenaEventosV81.service");
 
 // Auditoría de solo lectura. Nunca repara ni recalcula la cabeza automáticamente.
 async function verificarLedgerPersistidoV81(usuarioId) {
@@ -18,12 +18,7 @@ async function verificarLedgerPersistidoV81(usuarioId) {
       }
       if (rows.length !== cabeza.version) return {integridad:"FALLIDA", cantidad:rows.length};
       let eventos;
-      try { eventos = rows.map(e => ({
-        id:e.eventId,userId:String(e.usuarioId),version:e.version,tipo:e.tipo,
-        montoCentavos:BigInt(e.montoCentavos),fechaContable:e.fechaContable,
-        timestamp:e.timestamp,corrigeId:e.corrigeId,motivo:e.motivo,
-        tipoCorregido:e.tipoCorregido,hashAnterior:e.hashAnterior,hashActual:e.hashActual
-      })); } catch (_) { return {integridad:"FALLIDA",cantidad:rows.length}; }
+      try { eventos = rows.map(eventoDesdeDocumentoV81); } catch (_) { return {integridad:"FALLIDA",cantidad:rows.length}; }
       return {integridad:verificarCadena(eventos,cabeza.hashActual)?"VERIFICADA":"FALLIDA",cantidad:rows.length};
     }, {readConcern:{level:"snapshot"},readPreference:"primary"});
   } finally {await session.endSession();}
