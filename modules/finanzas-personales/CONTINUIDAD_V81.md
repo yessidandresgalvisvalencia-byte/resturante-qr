@@ -1,6 +1,21 @@
 # Continuidad y aceptación de Finanzas Personales V81
 
-## Checkpoint vigente r250 — 11 de diciembre de 2026, Colombia
+## Checkpoint vigente r251 — 11 de diciembre de 2026, Colombia
+
+Entrada944499f87710ce035e65d3867781a7902be05d2b/árbol7bbf4df79fd4817b63e757b8fb3d3c2ea96ee4de, CI48767298384 success. PR389 abierto/no fusionado/base feature/finanzas-personales652126a03f19fbec3c529cad1e84bff11cd3699e intacta; #407 abierto/cuerpo y cuatro comentarios leídos sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz revisados. gastoInteligentePersonal.service.js conserva horizonte futuro y autorización estricta ya resueltos.
+
+Un bloque completo de interfaz/copia del cierre r250: motivo y confirmación, decisión exacta junto al original antes de API, guardia inmediatamente antes de fetch, control conserva misma referencia REST. GET negativo propio validado/conservado antes de liberar; si restitución ganó,409/404 no liberan y acción positiva explícita recupera recibo aplicado. Diario NO_APLICADA conserva decisión/recibo/solicitud; copia AES conserva todo y al importar exige GET nuevo sin POST. Ningún borrado/caja ni cambio de modelo/índice/rol.
+
+Fuente inicial389bcd9ec76dda3908634ad3fc29a091cd3e4ffa falló fixture aislado por dependencia mongoose ausente; corregido usando contrato público/node:crypto sin cambiar casos/gates/timeouts. Fuente final7fe24a8bd29e1f51834858463044227ca643df9b/árbol0053f6cb7f52702e3bfd2dcd1d568b04d654944a. CI48777276461/48777276413 success12/12 (V81 intento2).13 nuevas/69 dirigidas; local2570/9 y349/4 sin fallos; CI módulo2570/9, núcleo85 y contratos61. Chromium12/12 incluye cierre390/768/1440, respuesta perdida/recarga/GET/copia/otra vista/importados pendientes/reimportación sin duplicación. HTTP/Mongo111/111 prueba controlador real/GET contextual/copia/control sin POST. Muestra68 colecciones/194 documentos intacta; restauración1047ms/252926bytes, sin custodia independiente ni RPO productivo.
+
+Incidencia conservada: mismo SHA7fe24a8, navegador/backend intento1 agotó120s (30 aprobadas/3 canceladas/0 fallos de aserción), aun con Mongo111 y Chromium12 aprobados. Misma aplicación/backend de la fuente inicial que aprobó33 en96675ms; solo cambió fixture/documentación. Una única repetición diagnóstica del job, mismo SHA/casos/cuotas/timeouts, completó33/33 en95626ms de120000ms y Mongo111 en75665ms. No atribuir causa ni estabilidad: sigue pendiente análisis causal/rendimiento. [Contrato/plan](INTERFAZ_CIERRE_RESTITUCION_LEDGER_V81.md) y [evidencia completa SHA/jobs/intentos/métricas/límites](evidencias/INTERFAZ_CIERRE_RESTITUCION_R251.json). Checkpoint documental descendiente; SHA/CI propia en historial/PR, código funcional sin cambios desde fuente.
+
+Siguiente ejecución: verificar HEAD/base/#389/#407/CI; seleccionar hasta cinco bloques completos. Priorizar archivo explícito por páginas/capacidad100: preservar literal anterior y todos los recibos/decisiones, acceso al archivo para el dueño, planes/fotografías/control/pendientes e importaciones verificados antes de liberar capacidad; no repetir IDs archivados ni reabrir estados contrastados al recuperar una copia anterior. No limpiar ni descartar originales para superar capacidad. Después cobertura contextual V81 restante, aceptación visual/manual/dispositivos y análisis causal de rendimiento; luego migración/compatibilidad/carga/matriz.
+
+Lectores anteriores desconocen cierre/NO_APLICADA; comprobar compatibilidad/rollback sin borrar campos ni historial antes de habilitar. localStorage activo/procedencia no cifrados; archivo AES no acredita custodia ni resistencia a XSS/equipo comprometido. Dos moderadas dev y --enforce exit1 pendientes. #407/custodio/anclas/copias independientes reales/retención/accesos/llaves/RPO-RTO/roles e índices productivos/migración/carga/compatibilidad/auditoría independiente y aceptación visual/dispositivos bloquean liberación. Sin merge/Render/main/Empresarial/Blushéa/datos reales/costos. Tarea activa.
+
+
+## Antecedente r250 — 11 de diciembre de 2026, Colombia
 
 Entradaa660e261b26d3938896c6c9b8ce6ea65c826458c/árbol25c502305f84304fb3de9e7d0cb234776bf0cf3f y CI48740745979 success verificados. PR389 abierto/no fusionado/base feature/finanzas-personales652126a03f19fbec3c529cad1e84bff11cd3699e intacta. #407 abierto/cuerpo y cuatro comentarios releídos sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz revisados; gastoInteligentePersonal.service.js mantiene horizonte futuro y autorización estricta ya resueltos.
 

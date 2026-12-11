@@ -35,3 +35,7 @@ Los índices y colecciones son existentes; modelo añade tipo/campo inmutables. 
 Cierre accesible en UI, validación del recibo negativo en diario/control, confirmación explícita, copia/importación y recuperación del navegador siguen pendientes; hoy la interfaz mantiene el pendiente y no lo libera por404. Después archivo explícito/páginas sin perder originales y cobertura contextual V81 restante.
 
 #407/custodio/anclas/copias independientes reales/retención/accesos/llaves/RPO-RTO/roles e índices productivos/migración/compatibilidad/carga/auditoría independiente/aceptación visual y dispositivos físicos siguen pendientes. Dos moderadas dev; --enforce exit1 preservado. Sin merge/Render/main/Empresarial/Blushéa/datos reales/costos ni certificaciones o garantías absolutas. Tarea activa.
+
+## Revisión posterior r251
+
+La interfaz/diario/control y copia cifrada del cierre se implementaron y verificaron en [INTERFAZ_CIERRE_RESTITUCION_LEDGER_V81.md](INTERFAZ_CIERRE_RESTITUCION_LEDGER_V81.md). Las limitaciones de r250 anteriores permanecen como registro histórico; ver checkpoint/matriz vigentes. No autoriza despliegue ni acredita custodia o estabilidad productiva.
