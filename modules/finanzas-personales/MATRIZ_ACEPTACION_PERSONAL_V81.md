@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r247 — 11 de diciembre de 2026 (Colombia)
+## Corte vigente r248 — 11 de diciembre de 2026 (Colombia)
+
+HEAD63c3468/base652126a verificados y CI48734741664 success; #389 abierto/no fusionado y #407 abierto/cuatro comentarios sin evidencia independiente nueva. [COPIA_RESTITUCION_LEDGER_V81.md](COPIA_RESTITUCION_LEDGER_V81.md) conserva plan, criterios y límites.
+
+Un bloque de copia cifrada recuperable en validación: exportación AES-GCM existente, propietario/producto y original literal/procedencia, destino vacío o misma instalación recuperable por etapas. Importados requieren GET propio aun si incluían recibo; sin API/POST automático, reemplazo de otro diario ni limpieza. Interrupciones conservan bloqueo, reimportar no revierte avance posterior.13 nuevas/25 dirigidas aprobadas; local2526/9 y349/4 sin fallos; CI física pendiente. No acredita custodia externa real ni cifrado del almacenamiento local activo.
+
+Siguiente: CI/evidencia; cierre no aplicado y archivo explícito del diario, cobertura contextual restante y aceptación visual/dispositivos físicos. #407/custodia/retención/RPO-RTO/roles productivos/carga/compatibilidad/migración y moderadas dev pendientes. Sin merge/Render/datos reales/costos. Tarea activa.
+
+## Antecedente r247 — 11 de diciembre de 2026 (Colombia)
 
 HEAD d25fe7b/base652126a verificados y CI48724640364 success; #389 abierto/no fusionado y #407 abierto/cuatro comentarios sin evidencia independiente nueva. [INTERFAZ_RESTITUCION_LEDGER_V81.md](INTERFAZ_RESTITUCION_LEDGER_V81.md) conserva plan, criterios y límites.
 
