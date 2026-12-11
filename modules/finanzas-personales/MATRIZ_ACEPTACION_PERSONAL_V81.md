@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r241 — 10 de diciembre de 2026 (Colombia)
+## Corte vigente r242 — 10 de diciembre de 2026 (Colombia)
+
+HEAD656e31a/base652126a verificados y CI48693794500 success; #389 abierto/no fusionado, #407 abierto/cuatro comentarios sin evidencia externa nueva. [RECUPERACION_LEDGER_V81.md](RECUPERACION_LEDGER_V81.md) conserva diagnóstico/plan/criterios/límites.
+
+Un bloque en validación: dos cadenas V81, seis eventos y cabezas5/1; exactitud10+20=30 centavos, gasto corregido/anulado sin reescribir original, otro propietario99 con mismo eventId externo. Reintento devuelve hash original; fallos/rollback sin efectos. Archivo/copia verifica BSON/cadena/cabeza/C2 y separación de caja; seis pruebas nuevas/14 dirigidas aprobadas. Suite completa e integración física pendientes. Expectativa16 propietarios, sin nueva caja.
+
+Siguiente: SHA/CI/métricas; retiro/restauración de cuentas y recibos, transición histórica explícita; margen/lecturas/matriz y moderadas dev. #407/custodia/retención/RPO-RTO/roles productivos/dispositivos/carga/compatibilidad pendientes. Sin merge/Render/datos reales/costos. Tarea activa.
+
+## Antecedente r241 — 10 de diciembre de 2026 (Colombia)
 
 HEAD342c9fd/base652126a verificados y CI48685593526 success; #389 abierto/no fusionado, #407 abierto/cuatro comentarios sin evidencia externa nueva. [RECUPERACION_VINCULOS_HISTORICOS_V81.md](RECUPERACION_VINCULOS_HISTORICOS_V81.md) conserva diagnóstico/plan/criterios/límites.
 

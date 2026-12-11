@@ -30,12 +30,13 @@ async function sembrarMuestra(db,u){
  const pagosPrestamo=await require("./muestraRespaldoPagosPrestamo").sembrarPagosPrestamo(db);
  const conciliaciones=await require("./muestraRespaldoConciliaciones").sembrarConciliaciones(db);
  const vinculos=await require("./muestraRespaldoVinculos").sembrarVinculos(db);
+ const ledgerV81=await require("./muestraRespaldoLedgerV81").sembrarLedgerV81(db);
  const modelos=require(root+"services/respaldoFinancieroPersonal.service").COLECCIONES;
  const capturar=async()=>{const salida=[];for(const nombre of modelos){const rows=await db.collection(nombre).find({},{raw:true}).sort({_id:1}).toArray();salida.push({nombre,documentos:rows.map(b=>b.toString("base64"))});}return salida;};
  const antes=await capturar();
  // Reintentos confirmados no duplican efectos ni sustituyen originales, incluidos los dos propietarios.
  await aplicar(restaurar);assert.equal((await Prestamo.crear(u,pk,ps)).duplicado,true);assert.equal((await Pat.transferir(u,transferencia)).duplicado,true);assert.equal((await Meta.crear(u,mk,ms)).duplicado,true);assert.deepEqual(await capturar(),antes);
- return{usuarioId:String(u),otroId:String(otro),gastoId:String(gasto._id),cuentaId:String(cuenta._id),ahorroId:String(ahorro.cuenta._id),cuentaAjenaId:String(ajena.cuenta._id),prestamoId:String(prestamo.prestamo._id),metaId:String(meta.meta._id),originalGasto:rawAntes.toString("base64"),originales:antes,cuotasRecurrentes,patrimonio,historicos,patrimonioHistorico,pagosPrestamo,conciliaciones,vinculos};
+ return{usuarioId:String(u),otroId:String(otro),gastoId:String(gasto._id),cuentaId:String(cuenta._id),ahorroId:String(ahorro.cuenta._id),cuentaAjenaId:String(ajena.cuenta._id),prestamoId:String(prestamo.prestamo._id),metaId:String(meta.meta._id),originalGasto:rawAntes.toString("base64"),originales:antes,cuotasRecurrentes,patrimonio,historicos,patrimonioHistorico,pagosPrestamo,conciliaciones,vinculos,ledgerV81};
 }
 function verificarMuestra(payload,m){
  const resumen=verificarBsonMuestra(payload,m.originales),filas=nombre=>payload.colecciones.find(c=>c.nombre===nombre).documentos.map(raw=>BSON.deserialize(Buffer.from(raw,"base64"))),porId=(nombre,id)=>filas(nombre).find(x=>String(x._id)===id);
@@ -43,7 +44,7 @@ function verificarMuestra(payload,m){
  const eventos=require(root+"services/bytesCompensacionPersonal.service").prepararCadenaBson(filas(E.collection.collectionName).filter(x=>x.usuarioId===m.usuarioId).sort((a,b)=>a.secuencia-b.secuencia)),Ev=require(root+"services/eventoCompensatorioPersonal.service");assert.equal(eventos.length,3);assert.equal(Ev.verificarCadena(eventos,{prevHash:"0".repeat(64)}),true);
  const vigente=require(root+"services/estadoCompensadoPersonal.service").vigente(Ev.originalDesdeFuente(gasto),eventos);assert.equal(vigente.anulado,false);assert.equal(vigente.actual.montoMinor,800);
  const cuentas=filas(C.collection.collectionName),c=porId(C.collection.collectionName,m.cuentaId),a=porId(C.collection.collectionName,m.ahorroId),otra=porId(C.collection.collectionName,m.cuentaAjenaId);assert.equal(String(c.usuarioId),m.usuarioId);assert.equal(String(a.usuarioId),m.usuarioId);assert.equal(String(otra.usuarioId),m.otroId);assert.equal(c.saldoMinor,9600);assert.equal(a.saldoMinor,6000);assert.equal(otra.saldoMinor,700);assert.equal([c,a,otra].reduce((s,x)=>s+BigInt(x.saldoMinor),0n),16300n);
- const P=require(root+"models/prestamoPersonal.model"),M=require(root+"models/meta.model"),I=require(root+"models/identidadPersonal.model"),Cursor=require(root+"models/CursorCompensacionPersonal");assert.equal(porId(P.collection.collectionName,m.prestamoId).saldoMinor,500);assert.equal(porId(M.collection.collectionName,m.metaId).acumulado,2500);assert.equal(filas(I.collection.collectionName).length,14);assert.equal(porId(Cursor.collection.collectionName,m.usuarioId).hashActual,eventos.at(-1).hashActual);
+ const P=require(root+"models/prestamoPersonal.model"),M=require(root+"models/meta.model"),I=require(root+"models/identidadPersonal.model"),Cursor=require(root+"models/CursorCompensacionPersonal");assert.equal(porId(P.collection.collectionName,m.prestamoId).saldoMinor,500);assert.equal(porId(M.collection.collectionName,m.metaId).acumulado,2500);assert.equal(filas(I.collection.collectionName).length,16);assert.equal(porId(Cursor.collection.collectionName,m.usuarioId).hashActual,eventos.at(-1).hashActual);
  const adicionales=require("./muestraRespaldoCuotas").verificarCuotas(filas,m.cuotasRecurrentes);assert.equal(cuentas.length,11);assert.equal(cuentas.reduce((s,x)=>s+BigInt(x.saldoMinor),0n),41566n);
  const patrimoniales=require("./muestraRespaldoPatrimonio").verificarPatrimonio(filas,m.patrimonio);
  const migracion=require("./muestraRespaldoHistoricos").verificarHistoricos(filas,m.historicos);
@@ -51,6 +52,7 @@ function verificarMuestra(payload,m){
  const pagosRecuperados=require("./muestraRespaldoPagosPrestamo").verificarPagosPrestamo(filas,m.pagosPrestamo);
  const cajaConciliada=require("./muestraRespaldoConciliaciones").verificarConciliaciones(filas,m.conciliaciones);
  const historicosVinculados=require("./muestraRespaldoVinculos").verificarVinculos(filas,m.vinculos);
- return{...resumen,...historicosVinculados,...cajaConciliada,...pagosRecuperados,...adicionales,...patrimoniales,...migracion,...patrimonioMigrado,propietarios:14,compensaciones:15,saldoCuentasMinor:"41566",estadoGastoMinor:800,anulado:false,autorizaOperar:false};
+ const ledgerRecuperado=require("./muestraRespaldoLedgerV81").verificarLedgerV81(filas,m.ledgerV81);
+ return{...resumen,...ledgerRecuperado,...historicosVinculados,...cajaConciliada,...pagosRecuperados,...adicionales,...patrimoniales,...migracion,...patrimonioMigrado,propietarios:16,compensaciones:15,saldoCuentasMinor:"41566",estadoGastoMinor:800,anulado:false,autorizaOperar:false};
 }
 module.exports={sembrarMuestra,verificarMuestra,verificarBsonMuestra};
