@@ -1,5 +1,19 @@
 # Continuidad y aceptación de Finanzas Personales V81
 
+
+## Checkpoint vigente r248 — 11 de diciembre de 2026, Colombia
+
+Entrada63c346869050dc3be23a9dc126b4a06634612d19/árbol56e2bfb91ab66e697a2bb57879cf6193dc8e1a55. PR389 abierto/no fusionado; base feature/finanzas-personales652126a03f19fbec3c529cad1e84bff11cd3699e intacta; #407 abierto/cuatro comentarios sin evidencia independiente nueva. Instrucciones y pendientes revisados; gastoInteligentePersonal.service.js ya tiene fechas futuras/compra estricta: no repetir.
+
+Un bloque completo: copia cifrada y recuperación explícita del diario de restituciones V81 en Patrimonio; fuente literal/procedencia conservadas, instalación por etapas recuperable tras cada escritura, destino vacío o misma copia, importados pendientes hasta GET propio. Reimportar conserva verificaciones/intenciones posteriores; no API/POST al instalar, sustitución de otro diario, limpieza ni caja. Contrato, aceptación, reproducción y límites: [COPIA_RESTITUCION_LEDGER_V81.md](COPIA_RESTITUCION_LEDGER_V81.md).
+
+Fuente publicada con lease728bceabb27cdbadeb6da42ede3875e23fea3fd8/árboldae7d029c051d13770bcfbd15ec7d31b32100c04. CI48736621332/48736621432 success12/12.13 nuevas/25 dirigidas, local2526/9 y349/4 sin fallos; CI módulo2526/9, Mongo111/111, navegador/backend33/33 (110217ms/120000ms) y Chromium9/9 con descarga real/otra vista390/768/1440/GET explícito/reimportación sin reiniciar avance. HTTP/Mongo contextual real sin POST de copia.68 colecciones/189 documentos intactos; restauración aislada1300ms, no custodia independiente ni RPO productivo. [Evidencia SHA/jobs/métricas](evidencias/COPIA_RESTITUCION_LEDGER_R248.json). Este checkpoint documental se publica como descendiente: consultar su SHA/CI propia en historial y PR, sin atribuirle pruebas funcionales distintas.
+
+Siguiente ejecución: verificar HEAD real/base/#389/#407/CI y seleccionar hasta cinco bloques completos. Priorizar cierre no aplicado auditable e idempotente (404 no prueba rechazo definitivo), archivo explícito del diario sin perder originales/capacidad100, cobertura contextual V81 restante y aceptación visual/dispositivos físicos; después cuentas/recibos/migración/carga/matriz. No limpiar para superar límites. Rendimiento estable no probado. Dos moderadas dev y gate --enforce exit1 permanecen; sin desactivar controles.
+
+Liberación bloqueada por #407/custodio/anclas/copias independientes reales/retención/accesos/llaves/RPO-RTO/roles e índices productivos/migración/carga/compatibilidad/auditoría independiente y aceptación visual/dispositivos. Archivo exportado cifrado no equivale a cifrar localStorage ni garantizar conservación. Sin merge a feature, Render, main, Empresarial, Blushéa, datos reales ni costos. Tarea activa; continuar por documentación versionada y comprobación remota, no por memoria del chat.
+
+
 ## Checkpoint del 1 de noviembre de 2026
 
 - Repositorio: `yessidandresgalvisvalencia-byte/resturante-qr`.

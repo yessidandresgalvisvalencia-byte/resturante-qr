@@ -22,7 +22,7 @@ Toda entrada importada queda PENDIENTE, aunque el archivo incluyera un recibo CO
 
 UI: controles de frase/archivo/descarga/revisión en Patrimonio, mensajes claros, frase borrada sin afectar motivos o solicitudes, operaciones aisladas por sesión y exclusión entre pestañas. Cambios de marca invalidan autorización de gasto. Si el módulo no carga y existe marca aun sin diario activo, la aplicación bloquea otras intenciones. No hay limpieza automática ni traslado de saldo por restaurar la copia.
 
-| Caso | Evidencia prevista/implementada |
+| Caso | Evidencia verificada |
 | --- | --- |
 | Criptografía/formato | Dos exportaciones distintas del mismo origen; frase errónea/tampering/otro dueño/producto rechazados antes de instalar. |
 | Recuperación | Original literal, cuerpos/IDs/recibos/procedencia íntegros; todas las entradas por verificar mediante GET. |
@@ -32,7 +32,7 @@ UI: controles de frase/archivo/descarga/revisión en Patrimonio, mensajes claros
 | Mongo autorizado | Copia AES real de recibo contextual y controlador recuperado mediante GET real, sin POST ni cambios BSON/caja. |
 | Chromium | En390/768/1440 px: descarga real, apertura en otra vista vacía, instalación sin GET/POST, GET explícito y reimportación conservadora; origen intacto. |
 
-13 pruebas nuevas/25 dirigidas con r247 aprobadas. Local módulo2526 aprobadas/9 omitidas/0 fallos (26243ms), ci:personal349/4/0 (3314ms). CI exacta/HTTP-Mongo/Chromium se consignan al cerrar. Chromium local sigue sin ejecutable, no se cuenta como integración aprobada fuera de CI.
+13 pruebas nuevas/25 dirigidas con r247 aprobadas. Local módulo2526 aprobadas/9 omitidas/0 fallos (26243ms), ci:personal349/4/0 (3314ms). Fuente728bceabb27cdbadeb6da42ede3875e23fea3fd8/árboldae7d029c051d13770bcfbd15ec7d31b32100c04: CI48736621332 y48736621432 success12/12. MóduloCI2526/9/0, núcleo85/85 y contratos61/61; Mongo111/111 (100010ms), navegador/backend33/33 (110217ms/120000ms), Chromium aislado9/9 (10303ms). Descarga real y recuperación en otra vista390/768/1440 sin GET/POST al instalar; GET explícito y reimportación conservadora aprobados. Controlador HTTP/Mongo real verifica recibo contextual tras importar sin POST. Muestra sintética68 colecciones/189 documentos intacta; restauración aislada1300ms/245150bytes, custodiaIndependiente=false y rpoProduccion=false. Evidencia trazable: [evidencias/COPIA_RESTITUCION_LEDGER_R248.json](evidencias/COPIA_RESTITUCION_LEDGER_R248.json). Chromium local sigue sin ejecutable, no se cuenta como integración aprobada fuera de CI.
 
 ## Límites y siguiente paso
 
@@ -42,4 +42,4 @@ No incluye archivo por páginas para superar100 entradas ni cierre explícito no
 
 #407/custodio y anclas independientes, copias Mongo externas/retención/accesos/llaves/RPO-RTO, roles/índices productivos, cobertura contextual restante V81, migración/carga/compatibilidad y aceptación manual visual/dispositivos físicos siguen pendientes. Rendimiento estable no probado; conservar gates/timeouts/casos. Dos moderadas dev pendientes; --enforce conserva exit1. Sin merge/Render/main/Empresarial/Blushéa, datos reales ni costos.
 
-Siguiente: CI exacta/checkpoint; cierre no aplicado auditable, archivo explícito del diario sin perder originales, cobertura contextual V81 restante y aceptación visual/dispositivos; después ciclos de cuentas/recibos/migración/carga/matriz. Tarea activa.
+Siguiente: confirmar CI propia del checkpoint documental; cierre no aplicado auditable, archivo explícito del diario sin perder originales, cobertura contextual V81 restante y aceptación visual/dispositivos; después ciclos de cuentas/recibos/migración/carga/matriz. Tarea activa.
