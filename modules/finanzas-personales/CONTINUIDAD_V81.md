@@ -1,6 +1,21 @@
 # Continuidad y aceptación de Finanzas Personales V81
 
-## Checkpoint vigente r251 — 11 de diciembre de 2026, Colombia
+## Checkpoint vigente r252 — 11 de diciembre de 2026, Colombia
+
+Entrada `fcb39ea22a0169a02bc9357cf5dd6d5625e9b1c3`/árbol `0ae4140a98a6c1fb06c9e02fa63d9f503e26c260` y CI48779365056 success verificados. PR389 abierto/no fusionado, base personal `652126a03f19fbec3c529cad1e84bff11cd3699e` intacta; #407/cuerpo y cuatro comentarios revisados sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz y gastoInteligentePersonal.service.js revisados: horizonte futuro/compra estricta ya resueltos.
+
+Un bloque de archivo explícito de restituciones: preserva literal anterior y TODAS las filas/decisiones/recibos, libera solo capacidad activa, clave histórica no reutilizable, confirmación/propietario/control/archivos/procedencia/sesión verificados. Visor paginado solo GET, sin cierre/reenvío archivado. Copia AES incluye originales; importación deja incluso archivadas PENDIENTE hasta GET propio coincidente; reimportar no reabre ni quita archivo/avance. Cortes de escritura conservan originales y reanudan con la misma copia/plan; corrupción bloquea sin reparar ni borrar. Hasta100 activas/20 páginas/2100 totales sujetos a raíz4MiB/paquete8MiB/cuota; bytes pueden impedir alcanzar esos máximos y el coste crece con literales acumulados. No equivale a respaldo independiente.
+
+Fuente inicial `d9b5eb5586678612d15a340326da719edf97d526`/árbol `b22593eafd15256fb8733a8d3e3c74caf894b25c`, CI48787712261/48787712278 success12/12. Revisión adicional contrastó referencias de archivo contra procedencia instalada y añadió regresión de degradación a v1. Fuente final `7caad0bec88a80a9ca555a047505b79e7bdb679c`/árbol `4ccba92c9958b68358288edee530410d5c94b7a6`. CI48788171627/48788171732 success12/12, intento1 del SHA final; sin repeticiones ni cambios de gates/cuotas/timeouts.20 nuevas/70 dirigidas; módulo2599:2590 aprobadas/9 omitidas; ci:personal353:349 aprobadas/4 omitidas,0 fallos/canceladas. CI módulo2590/9, núcleo85 y contratos61 aprobados. Chromium12/12 (390/768/1440) verifica archivo literal, consulta sin HTTP, descarga AES, otra vista/importados pendientes/GET/reimportación sin reapertura. HTTP/Mongo autorizado111/111 incluye archivo/original/copia/GET propio sin POST; navegador/backend33/33 en105103ms de120000ms,0 fallos/canceladas. Ensayo aislado68 colecciones/194 documentos/252926bytes, captura109ms/restauración3088ms/edad3189ms; sin custodia independiente ni RPO productivo. No prueba estabilidad ni causa de variación previa.
+
+[Plan/criterios/contrato/límites](ARCHIVO_RESTITUCION_LEDGER_V81.md), [evidencia SHA/jobs/métricas](evidencias/ARCHIVO_RESTITUCION_R252.json). Checkpoint documental descendiente: su SHA/CI propia en historial/PR; sin nueva ejecución funcional atribuida a documentación.
+
+Siguiente ejecución: verificar HEAD/base/#389/#407/CI/checkpoint; continuar cobertura contextual restante V81 y matriz de migración/compatibilidad, aceptación visual/manual/dispositivos y análisis causal/rendimiento (incluida máxima capacidad de archivo). No repetir archivo ya resuelto ni descartar originales para superar límites. Lectores anteriores desconocen raízv2: retorno de versión requiere conservar archivos/campos/historial y verificar compatibilidad.
+
+#407/custodio/anclas/copias independientes completas reales/retención/accesos/llaves/RPO-RTO/roles e índices productivos/migración/carga/compatibilidad/auditoría independiente y aceptación manual/dispositivos mantienen bloqueada liberación. Dos moderadas dev y --enforce exit1 pendientes; ningún gate desactivado. Sin merge/Render/main/Empresarial/Blushéa/datos reales/costos. Publicado GitHub no es desplegado/verificado Render. Tarea activa.
+
+
+## Antecedente r251 — 11 de diciembre de 2026, Colombia
 
 Entrada944499f87710ce035e65d3867781a7902be05d2b/árbol7bbf4df79fd4817b63e757b8fb3d3c2ea96ee4de, CI48767298384 success. PR389 abierto/no fusionado/base feature/finanzas-personales652126a03f19fbec3c529cad1e84bff11cd3699e intacta; #407 abierto/cuerpo y cuatro comentarios leídos sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz revisados. gastoInteligentePersonal.service.js conserva horizonte futuro y autorización estricta ya resueltos.
 

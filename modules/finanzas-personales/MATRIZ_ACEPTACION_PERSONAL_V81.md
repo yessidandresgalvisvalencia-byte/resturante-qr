@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r251 — 11 de diciembre de 2026 (Colombia)
+## Corte vigente r252 — 11 de diciembre de 2026 (Colombia)
+
+HEAD de entrada fcb39ea2/árbol0ae4140/base652126a y CI48779365056 success verificados; PR389 abierto/no fusionado, #407/cuerpo/cuatro comentarios sin evidencia independiente nueva. [ARCHIVO_RESTITUCION_LEDGER_V81.md](ARCHIVO_RESTITUCION_LEDGER_V81.md) conserva plan/criterios y límites.
+
+Un bloque completo de archivo explícito/visor/copia de restituciones con originales literales, control/planes/sesión/procedencia, cortes/reintentos idempotentes, capacidad activa sin borrar, no reutilizar claves, importados archivados pendientes hasta GET y reimportación que preserva avance.20 nuevas/70 dirigidas; local2590/9 y349/4 sin fallos/canceladas. Iniciald9b5eb5 CI48787712261/48787712278 success12/12. Final7caad0bec88a80a9ca555a047505b79e7bdb679c/árbol4ccba92c9958b68358288edee530410d5c94b7a6 refuerza referencias frente a procedencia. CI48788171627/48788171732 success12/12, intento1 del SHA final; sin repeticiones ni cambios de gates/cuotas/timeouts. CI módulo2590/9, núcleo85 y contratos61 aprobados. Chromium12/12 (390/768/1440) verifica archivo literal, consulta sin HTTP, descarga AES, otra vista/importados pendientes/GET/reimportación sin reapertura. HTTP/Mongo autorizado111/111 incluye archivo/original/copia/GET propio sin POST; navegador/backend33/33 en105103ms de120000ms,0 fallos/canceladas. Ensayo aislado68 colecciones/194 documentos/252926bytes, captura109ms/restauración3088ms/edad3189ms; sin custodia independiente ni RPO productivo. No prueba estabilidad ni causa de variación previa. Evidencia: evidencias/ARCHIVO_RESTITUCION_R252.json.
+
+Límites100 activas/20 páginas/2100 totales sujetos a4/8MiB y cuota; bytes pueden alcanzarse antes. No custodia independiente ni rendimiento a máxima capacidad certificado. Siguiente: cobertura contextual V81 restante, matriz/migración/compatibilidad/carga, causalidad de rendimiento y aceptación visual/manual/dispositivos. #407/custodia/retención/RPO-RTO/roles productivos/moderadas dev pendientes. Sin merge/Render/datos reales/costos. Tarea activa.
+
+
+## Antecedente r251 — 11 de diciembre de 2026 (Colombia)
 
 HEAD944499f8/árbol7bbf4df/base652126a y CI48767298384 success verificados; PR389 abierto/no fusionado, #407 abierto/cuatro comentarios sin evidencia independiente nueva. [INTERFAZ_CIERRE_RESTITUCION_LEDGER_V81.md](INTERFAZ_CIERRE_RESTITUCION_LEDGER_V81.md) conserva plan/criterios/límites.
 
