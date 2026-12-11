@@ -37,6 +37,10 @@ En Patrimonio, consulta el ID original del movimiento por GET. Puedes descargar 
 
 Los nuevos vínculos conservan contexto mínimo privado y hash de referencia; diagnóstico y conciliación validan prueba completa antes de usarla. GET `/api/finanzas-personales/v81/vinculos-historicos/recibos/:movimientoId` recupera el recibo del propietario sin claves contextual/idempotente ni POST, incluso con cuenta retirada. No acredita saldo ni altera caja. Legados mantienen originales sin contexto inventado; prueba parcial/manipulada bloquea. [Contrato, aceptación, compatibilidad y límites](CONTEXTO_VINCULOS_HISTORICOS_V81.md), [evidencia r255](evidencias/CONTEXTO_VINCULOS_HISTORICOS_R255.json). Interfaz específica de recuperación pendiente. Un hash local no sustituye ancla/custodio independiente; control total de DB permite recalcular o retirar los tres campos. Desarrollo publicado en GitHub; sin despliegue.
 
+## Matriz de artefactos backend V81
+
+[CLI, catálogo y criterios](MATRIZ_ARTEFACTOS_BACKEND_LEDGER_V81.md) ejecutan adaptador/cadena/C2 de tres commits con fuentes/dependencias propias exactas, lock común y Mongoose real identificado.39 cruces confirman BigInt y rechazos; r252/r253 omiten ciertos campos persistidos que el lector de entrada rechaza. [Evidencia r258](evidencias/MATRIZ_ARTEFACTOS_BACKEND_R258.json). No se ejecutan persistencia, cabezas Mongo, APIs ni servidor completo, y ningún resultado autoriza rollback, migración o despliegue. No retirar contexto ni reescribir historia para regresar de versión.
+
 ## Matriz ejecutable de artefactos del diario de restitución V81
 
 [CLI, catálogo y criterios](MATRIZ_ARTEFACTOS_DIARIO_RESTITUCION_V81.md) ejecutan fuentes JavaScript exactas identificadas por commit/blob Git/SHA256 contra diarios y copias sintéticos:21 lecturas/9 cruces, sin HTTP ni DB. Se confirma que r251 rechaza archivo v2/copia; no retirar archivos ni campos para regresar de versión. [Evidencia completa r257](evidencias/MATRIZ_ARTEFACTOS_DIARIO_R257.json). No certifica aplicación/bundle completo ni compatibilidad global, y no autoriza rollback, migración o despliegue.
