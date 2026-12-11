@@ -243,6 +243,9 @@ test("integración MongoDB V81: reintentos, concurrencia e integridad", {skip:!c
   const {crearRegistroMovimientoV81}=require("../../modules/finanzas-personales/services/registroMovimientoV81.handler");
   const httpUno=new mongoose.Types.ObjectId(),httpDos=new mongoose.Types.ObjectId();
   const handler=crearRegistroMovimientoV81();
+  const clavesContexto=["PERSONAL_AUDIT_CONTEXT_KEY","PERSONAL_AUDIT_CONTEXT_KEY_ID"],contextoPrevio=Object.fromEntries(clavesContexto.map(k=>[k,process.env[k]]));
+  const claveContextoEnsayo=require("node:crypto").randomBytes(32).toString("base64");
+  process.env.PERSONAL_AUDIT_CONTEXT_KEY=claveContextoEnsayo;process.env.PERSONAL_AUDIT_CONTEXT_KEY_ID="ledger_integracion_ensayo";
   const responder=()=>({codigo:200,payload:null,cabeceras:{},
    status(n){this.codigo=n;return this;},
    set(k,v){this.cabeceras[k]=v;return this;},
@@ -251,13 +254,17 @@ test("integración MongoDB V81: reintentos, concurrencia e integridad", {skip:!c
    fechaContable:"2026-01-01",timestamp:"2026-01-01T10:00:00-05:00"};
   const llamar=async(userId,body,verificado=true)=>{
    const salida=responder();
-   await handler({personalAuth:{userId:String(userId),verificado},body},salida);
+   await handler({personalAuth:{userId:String(userId),verificado},body,socket:{remoteAddress:"127.0.0.1"},get:()=>"Mozilla/5.0 (Android) Chrome/120.0"},salida);
    return salida;
   };
   try{
    const sinSesion=await llamar(httpUno,payloadHttp,false);
    assert.equal(sinSesion.codigo,401);
    assert.equal(await Evento.countDocuments({usuarioId:httpUno}),0);
+   delete process.env.PERSONAL_AUDIT_CONTEXT_KEY;
+   assert.equal((await llamar(httpUno,payloadHttp)).codigo,503);
+   assert.equal(await Evento.countDocuments({usuarioId:httpUno}),0);
+   process.env.PERSONAL_AUDIT_CONTEXT_KEY=claveContextoEnsayo;
    const primeroHttp=await llamar(httpUno,payloadHttp);
    const repetidoHttp=await llamar(httpUno,payloadHttp);
    assert.equal(primeroHttp.codigo,201);
@@ -305,6 +312,7 @@ test("integración MongoDB V81: reintentos, concurrencia e integridad", {skip:!c
    assert.equal(saldoIncompleto.saldoCentavos,undefined);
 
   }finally{
+   for(const k of clavesContexto)if(contextoPrevio[k]===undefined)delete process.env[k];else process.env[k]=contextoPrevio[k];
    await Evento.collection.deleteMany({usuarioId:{$in:[httpUno,httpDos]}});
    await Cabeza.collection.deleteMany({usuarioId:{$in:[httpUno,httpDos]}});
   }

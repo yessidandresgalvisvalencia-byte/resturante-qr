@@ -54,11 +54,13 @@ test("MongoDB real: reintento concurrente idempotente e aislamiento entre usuari
   assert.equal(await Evento.countDocuments({usuarioId:a}),1);
 
   const rows=await Evento.find({usuarioId:a}).sort({version:1}).lean();
+  assert.equal(rows[0].auditoriaContexto.politica,"FP_LEDGER_BASE_V81_CTX_MIN_V1");
+  assert.equal(rows[0].auditoriaContexto.origen,"INTERNO_SIN_RED");
   assert.equal(verificarCadena(rows.map(e=>({
    id:e.eventId,userId:String(e.usuarioId),version:e.version,tipo:e.tipo,
    montoCentavos:BigInt(e.montoCentavos),fechaContable:e.fechaContable,
    timestamp:e.timestamp,corrigeId:e.corrigeId,motivo:e.motivo,
-   tipoCorregido:e.tipoCorregido,hashAnterior:e.hashAnterior,hashActual:e.hashActual
+   tipoCorregido:e.tipoCorregido,auditoriaContexto:e.auditoriaContexto,hashAnterior:e.hashAnterior,hashActual:e.hashActual
   })),cabeza.hashActual),true);
 
   // Dos IDs distintos compiten por la misma cabeza; ambos deben poder recuperarse
@@ -107,7 +109,7 @@ test("MongoDB real: reintento concurrente idempotente e aislamiento entre usuari
    id:e.eventId,userId:String(e.usuarioId),version:e.version,tipo:e.tipo,
    montoCentavos:BigInt(e.montoCentavos),fechaContable:e.fechaContable,
    timestamp:e.timestamp,corrigeId:e.corrigeId,motivo:e.motivo,
-   tipoCorregido:e.tipoCorregido,hashAnterior:e.hashAnterior,hashActual:e.hashActual
+   tipoCorregido:e.tipoCorregido,auditoriaContexto:e.auditoriaContexto,hashAnterior:e.hashAnterior,hashActual:e.hashActual
   })),cabezaD.hashActual),true);
 
   // Simulación exclusivamente local de manipulación directa, fuera de Mongoose.
