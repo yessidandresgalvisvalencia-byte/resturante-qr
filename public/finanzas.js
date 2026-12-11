@@ -2866,7 +2866,7 @@ function composicionTesoreriaVisualGRUK(cuentas) {
   }
   const total = valores.reduce((s,v) => s + Number(v), 0);
   if (!Number.isFinite(total) || total <= 0) return '<section class="gruk-composition"><h4>Composición del dinero</h4><p>Sin saldo positivo para distribuir.</p></section>';
-  const colores = ['#00d8c2','#60a5fa','#a78bfa','#fbbf24','#fb7185','#94a3b8'];
+  const colores = ['#00d8c2','#7aaec4','#a6a5ce','#fbbf24','#fb7185','#b8ccd8'];
   let acumulado = 0;
   const segmentos = valores.map((v,i) => {
     const inicio = acumulado;
