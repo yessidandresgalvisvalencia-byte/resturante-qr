@@ -1,6 +1,21 @@
 # Continuidad y aceptación de Finanzas Personales V81
 
-## Checkpoint vigente r253 — 11 de diciembre de 2026, Colombia
+## Checkpoint vigente r254 — 11 de diciembre de 2026, Colombia
+
+Entrada cf7c6f0c3d2f7420441d2172113659f61527f395/árbol d2c56dde71c6cbad367ee938f2e724d61fb8c2ba y CI48797435290 success verificados. PR389 abierto/no fusionado, base personal652126a03f19fbec3c529cad1e84bff11cd3699e intacta. #407/cuerpo/cuatro comentarios revisados sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz revisados; sin AGENTS.md local. gastoInteligentePersonal.service.js conserva horizonte futuro/compra estricta ya resueltos; no repetir r252/r253.
+
+Un bloque: lectura conservadora y diagnóstico de compatibilidad de contrato V81. Adaptador/cabeza ya no ignoran campos persistidos desconocidos: integridad/saldo/recibos/selector/escritor/replay bloquean sin quitar, reparar ni reescribir originales. Alias id/userId solo duplicados exactos. Diagnóstico puro y lectura snapshot por propietario verifican cadena/C2 y enumeran seis capacidades contra cinco perfiles abstractos; vacío no prueba compatibilidad. Count/BSON antes de cargar, límites2000 eventos/8MiB y422 sin informe parcial. No ruta pública, cambios de caja/modelos/índices/roles ni migración. Informes nunca autorizan despliegue/migración ni certifican binarios antiguos.
+
+Fuente155c26f6e155657782336421debed6be0960ea05/árbol d1e5538d575124a9476a99f87abc05d2b0a84e9e publicada con lease y HEAD releído.15 nuevas/82 dirigidas; local módulo2627:2618 aprobadas/9 omitidas y ci:personal353:349 aprobadas/4 omitidas,0 fallos/canceladas. CI48807809694/48807809720 success12/12 en intento1 del SHA exacto; sin repeticiones ni cambios de gates/cuotas/timeouts. CI módulo2618/9, núcleo85 y contratos61 aprobados. HTTP/Mongo112/112 confirma snapshot, agregado BSON, perfiles, lectura sin clave nueva, vacío sin evidencia y campos futuros en evento/cabeza que bloquean integridad/saldo/recibos/replay, conservando originales y aislamiento. Navegador/backend33/33 en113532ms de120000ms y Chromium12/12 (390/768/1440),0 fallos/canceladas. Copia68 colecciones/194 documentos/264046bytes;14 eventos/2 cabezas de restitución vuelven a evaluar perfiles al recuperar,18 propietarios/saldo cuentas41566minor intactos. Captura108ms/restauración1354ms/edad1472ms; custodiaIndependiente=false/rpoProduccion=false. No prueba estabilidad, escala ni compatibilidad de binarios antiguos.
+
+[Plan/contrato/matriz/límites](COMPATIBILIDAD_LECTURA_LEDGER_V81.md), [evidencia SHA/jobs/métricas](evidencias/COMPATIBILIDAD_LECTURA_R254.json). SHA/CI del checkpoint documental en historial/PR; no atribuir nueva ejecución funcional al checkpoint.
+
+Siguiente ejecución: verificar HEAD/base/#389/#407/CI; inventariar y completar contexto de vínculos/confirmaciones históricas restantes; contrastar artefactos/binarios candidatos exactos y diarios/copias en matriz operativa, con escenarios aislados. Los perfiles r254 solo comparan contratos declarados, no ejecutan binarios antiguos. Aceptación manual/dispositivos y rendimiento con evidencia causal pendientes. No retirar campos/contexto ni recalcular historia para retroceder de versión.
+
+#407/custodio/anclas reales/backup independiente completo/retención/accesos/llaves/RPO-RTO real/roles e índices productivos/migración/compatibilidad operativa/carga/auditoría independiente y aceptación manual/dispositivos mantienen bloqueo de liberación. Dos moderadas dev y --enforce exit1 pendientes; gates intactos. Sin merge/Render/main/Empresarial/Blushéa/datos reales/nuevos servicios/cambios de plan. GitHub publicado no equivale a Render desplegado/verificado. Tarea activa.
+
+
+## Antecedente r253 — 11 de diciembre de 2026, Colombia
 
 Entrada9ff2d6991d98b1efa22e3b19a5d2c8734a935301/árbol469dcb7913e67035fb5718eacbf101c92d8942d5 y CI48789237821 success verificados. PR389 abierto/no fusionado; base personal652126a03f19fbec3c529cad1e84bff11cd3699e intacta. #407 abierto/cuerpo y cuatro comentarios revisados sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz y gastoInteligentePersonal.service.js revisados: horizonte futuro/compra estricta ya resueltos; archivo r252 no repetido.
 

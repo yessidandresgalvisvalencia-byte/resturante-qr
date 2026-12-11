@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r253 — 11 de diciembre de 2026 (Colombia)
+## Corte vigente r254 — 11 de diciembre de 2026 (Colombia)
+
+HEADcf7c6f0c/árbold2c56dde/base652126a y CI48797435290 success verificados. PR389 abierto/no fusionado; #407/cuerpo/cuatro comentarios sin evidencia independiente nueva. [COMPATIBILIDAD_LECTURA_LEDGER_V81.md](COMPATIBILIDAD_LECTURA_LEDGER_V81.md) conserva plan/aceptación/matriz y límites.
+
+Un bloque: guardas de campos persistidos desconocidos en lectores y escritor/replay; diagnóstico de snapshot propio/cadena/C2,2000 eventos/8MiB, BSON previo a cargar, perfiles abstractos/capacidades requeridas. Sin filtrar/reparar originales ni dar aprobación a vacío. No migración/despliegue/compatibilidad de binarios certificada.15 nuevas/82 dirigidas, local2618/9 y349/4 sin fallos/canceladas. Fuente155c26f6e155657782336421debed6be0960ea05/árbold1e5538d575124a9476a99f87abc05d2b0a84e9e. CI48807809694/48807809720 success12/12 en intento1 del SHA exacto; sin repeticiones ni cambios de gates/cuotas/timeouts. CI módulo2618/9, núcleo85 y contratos61 aprobados. HTTP/Mongo112/112 confirma snapshot, agregado BSON, perfiles, lectura sin clave nueva, vacío sin evidencia y campos futuros en evento/cabeza que bloquean integridad/saldo/recibos/replay, conservando originales y aislamiento. Navegador/backend33/33 en113532ms de120000ms y Chromium12/12 (390/768/1440),0 fallos/canceladas. Copia68 colecciones/194 documentos/264046bytes;14 eventos/2 cabezas de restitución vuelven a evaluar perfiles al recuperar,18 propietarios/saldo cuentas41566minor intactos. Captura108ms/restauración1354ms/edad1472ms; custodiaIndependiente=false/rpoProduccion=false. No prueba estabilidad, escala ni compatibilidad de binarios antiguos. Evidencia: evidencias/COMPATIBILIDAD_LECTURA_R254.json.
+
+Siguiente: contexto de vínculos/confirmaciones históricas restantes, artefactos/binarios exactos y matriz operativa de diarios/copias, aceptación manual/dispositivos y análisis causal/rendimiento. #407/custodia/anclas/backup independiente/RPO-RTO/roles e índices productivos/moderadas dev pendientes. Sin merge/Render/datos reales/nuevos servicios/cambios de plan. Tarea activa.
+
+
+## Antecedente r253 — 11 de diciembre de 2026 (Colombia)
 
 HEAD9ff2d699/árbol469dcb79/base652126a y CI48789237821 success verificados. PR389 abierto/no fusionado; #407/cuerpo/cuatro comentarios sin evidencia independiente nueva. [CONTEXTO_LEDGER_BASE_V81.md](CONTEXTO_LEDGER_BASE_V81.md) conserva plan/criterios/compatibilidad/límites.
 
