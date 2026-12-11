@@ -27,11 +27,19 @@ Se conecta el selector/POST/recibo r245/r246 a una sección de Patrimonio. El ob
 | Chromium | Añade escenarios de nueva sección en HTML real a390/768/1440 px: selección/confirmación/doble clic/respuesta perdida/recarga/GET/aislamiento/texto inerte y ausencia de overflow del panel. Red sintética explícita; no certifica dispositivos físicos. Cuatro casos anteriores conservados. |
 | Regresión | Dictado al cambiar sesión y resto del módulo conservados. Sin cambiar gates/timeouts ni recortar casos anteriores. |
 
-21 dirigidas locales (12 nuevas y9 de dictado) aprobadas. Suite local final2513 aprobadas/9 omitidas/0 fallos (26923ms), ci:personal349/4/0 (1664ms). CI exacta se consigna al cerrar. Chromium local no se ejecutó: ejecutable ausente; el intento falló al lanzar y no se cuenta como prueba funcional. Los escenarios nuevos deben aprobar en CI antes de cerrar este bloque.
+21 dirigidas locales (12 nuevas y9 de dictado) aprobadas. Suite local final2513 aprobadas/9 omitidas/0 fallos (26923ms), ci:personal349/4/0 (1664ms). Fuente final2dff2608324c4229c2bd1ecee78f745af56d1c5f/árbol37f99131a1fe2102ad9a47c159626c65ffa63ec4: CI48733861000 y48733861012 success12/12. Módulo CI2513/9/0, núcleo85 y contratos61. Mongo autorizado111/111 y navegador/backend33/33 (111274ms/120000ms); Chromium aislado9/9 (7867ms), incluidos390/768/1440 con un POST, recarga/GET/aislamiento y panel sin desborde. Sin fallos/omisiones/cancelaciones en estas integraciones. Chromium local no se ejecutó: ejecutable ausente; el intento falló al lanzar y no se cuenta como prueba funcional. Los escenarios nuevos aprobaron en CI; no es aceptación manual visual o de dispositivos físicos.
 
 ## Fallo inicial de CI y corrección
 
 Fuente inicial20e5b4027928e85f7ab154089c45699a809edd22/árbole0deca241eeecc300b8ff63305064c9fdd5cd2dc: browser-recuperacion-personal-v81, run48732964032/job149806437955, aprobó los cinco casos anteriores pero fallaron los cuatro nuevos (padre y390/768/1440). La preparación addInitScript reponía incondicionalmente el tokenA al recargar, invalidando el escenario que exigía tokenB. Se conserva el token ya presente, como en los casos anteriores, y se añade aserción explícita de subB antes de exigir diarioA ausente. No se relajan aserciones ni se modifica el comportamiento del producto para simular aislamiento. Requiere nueva fuente/CI completa. En la misma fuente inicial, Mongo autorizado aprobó111/111 y el controlador nuevo recuperó el recibo HTTP/Mongo con un GET sin POST, pero el navegador contra backend llegó al límite120s:28 aprobadas/5 canceladas/0 fallos de aserción (120669ms). No completó33/33; no es aceptación aprobada ni demuestra causa de la demora. Se conserva límite/casos/concurrencia; la fuente corregida debe completar la suite exacta y la estabilidad de rendimiento sigue pendiente.
+
+## Evidencia física y checkpoint
+
+[evidencias/INTERFAZ_RESTITUCION_LEDGER_R247.json](evidencias/INTERFAZ_RESTITUCION_LEDGER_R247.json) conserva fuentes/árboles/CI/jobs/resultados/métricas/límites, incluido el fallo inicial. Log FP_RESTITUCION_INTERFAZ_GET_V81 verifica controlador real recuperando recibo HTTP/Mongo contextual con un GET, solicitud intacta y liberación exclusiva de su referencia sin POST. Copia68 colecciones/189 documentos/18 propietarios,11 cuentas total41566 minor/15 compensaciones; muestra V81 sigue9 eventos/cabezas8 y1/saldos95 y99 centavos sin caja. Captura136ms/restauración1317ms/edad1446ms/245150 bytes; custodiaIndependiente=false/rpoProduccion=false. No se agregaron documentos financieros por probar la interfaz de recuperación.
+
+Capturas sintéticas restitucion-v81-390/768/1440.png en artefacto fp-recuperacion-browser de la fuente final, retención7 días del workflow. Su disponibilidad es temporal y no constituye aprobación externa. Evidencia versionada conserva reproducción/resultados. La corrida final111274ms no elimina el timeout inicial ni prueba estabilidad; la aceptación de rendimiento/carga sigue pendiente.
+
+El checkpoint documental desciende de la fuente verificada; su SHA se obtiene del historial Git y CI propia se verifica en #389, sin autorreferencia.
 
 ## Límites de conservación y liberación
 
@@ -43,4 +51,4 @@ Falta cierre explícito con evidencia de no aplicación para una intención inci
 
 #407/custodio y anclas independientes reales, copias externas/retención/accesos/llaves/RPO-RTO, roles/índices productivos, migración/carga/compatibilidad/auditoría independiente y dos moderadas dev siguen pendientes. No hay certificación externa ni garantía de pérdida imposible. --enforce conserva exit1. Sin merge a feature, Render/main/Empresarial/Blushéa, datos reales ni costos.
 
-Siguiente: CI exacta/checkpoint; cierre no aplicado auditable y archivo/copia cifrada recuperable del diario nuevo, cobertura contextual V81 restante y aceptación visual/dispositivos. Luego ciclos de cuentas/recibos/migración/carga/matriz. Tarea activa.
+Siguiente: confirmar CI propia del checkpoint; cierre no aplicado auditable y archivo/copia cifrada recuperable del diario nuevo, cobertura contextual V81 restante y aceptación visual/dispositivos. Luego ciclos de cuentas/recibos/migración/carga/matriz. Tarea activa.
