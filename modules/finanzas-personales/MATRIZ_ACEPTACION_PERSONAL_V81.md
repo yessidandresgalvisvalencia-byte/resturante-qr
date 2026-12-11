@@ -4,9 +4,9 @@
 
 HEADa660e261/base652126a/árbol25c5023 y CI48740745979 success verificados; #389 abierto/no fusionado y #407 abierto/cuatro comentarios sin evidencia independiente nueva. [CIERRE_RESTITUCION_LEDGER_V81.md](CIERRE_RESTITUCION_LEDGER_V81.md) conserva plan/criterios/compatibilidad/límites.
 
-Un bloque backend en validación: CIERRE_RESTITUCION reserva misma clave con evento0/contexto propio y originales exactos; CAS+INSERT transaccional y único usuario/eventId. C2 sin efecto, API privada/recibo negativo propio, POST tardío409 y replay sin nueva captura.19 nuevas/58 dirigidas, local2557/9 y349/4 aprobadas sin fallos. Integración/CI exacta pendientes. UI todavía no libera ni cierra pendientes;404 no acredita no aplicación.
+Un bloque backend completo: CIERRE_RESTITUCION reserva misma clave con evento0/contexto propio y originales exactos; CAS+INSERT transaccional y único usuario/eventId. C2 sin efecto, API privada/recibo negativo propio, POST tardío409 y replay sin nueva captura.19 nuevas/58 dirigidas, local2557/9 y349/4 aprobadas sin fallos. Fuente76c731d206b31de25686500c15a74cf9b6eaae56/árbol6643f7763a43b0110ce2271cac69f7881adafa8e; CI48748182037/48748181988 success12/12. Mongo111/111, navegador/backend33/33 (85559ms/120000ms) y Chromium9/9 de regresión. HTTP/Mongo: clave compartida, cierre previo/POST tardío409, rollback y carrera un evento (ganó restitución). Copia68 colecciones/194 documentos/dos cierres, restauración1042ms; no custodia externa ni RPO productivo. Evidencia: evidencias/CIERRE_RESTITUCION_LEDGER_R250.json. UI todavía no libera ni cierra pendientes;404 no acredita no aplicación.
 
-Siguiente: CI/evidencia/checkpoint; UI explícita de cierre/recibo/diario/control/copias, luego archivo por páginas/cobertura contextual/dispositivos y matriz. #407/custodia/retención/RPO-RTO/roles productivos/compatibilidad/migración/carga/moderadas dev pendientes. Sin merge/Render/datos reales/costos. Tarea activa.
+Siguiente: confirmar CI propia del checkpoint; UI explícita de cierre/recibo/diario/control/copias, luego archivo por páginas/cobertura contextual/dispositivos y matriz. #407/custodia/retención/RPO-RTO/roles productivos/compatibilidad/migración/carga/moderadas dev pendientes. Sin merge/Render/datos reales/costos. Tarea activa.
 
 ## Antecedente r249 — 11 de diciembre de 2026 (Colombia)
 

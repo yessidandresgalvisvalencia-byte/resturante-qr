@@ -1,0 +1,305 @@
+{
+  "revision": "r250",
+  "fechaColombia": "2026-12-11",
+  "alcance": "Un bloque backend completo: cierre append-only de restitución no aplicada con misma clave, API privada, recibo propio e integración/copia; interfaz de cierre pendiente",
+  "entrada": {
+    "head": "a660e261b26d3938896c6c9b8ce6ea65c826458c",
+    "arbol": "25c502305f84304fb3de9e7d0cb234776bf0cf3f",
+    "base": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "pr": 389,
+    "incidenciaLiberacion": 407,
+    "ci": 48740745979
+  },
+  "fuente": {
+    "sha": "76c731d206b31de25686500c15a74cf9b6eaae56",
+    "arbol": "6643f7763a43b0110ce2271cac69f7881adafa8e"
+  },
+  "ci": [
+    {
+      "id": 48748182037,
+      "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48748182037",
+      "sha": "76c731d206b31de25686500c15a74cf9b6eaae56",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 149857003325,
+          "nombre": "auditoria-desarrollo",
+          "conclusion": "success"
+        },
+        {
+          "id": 149857003791,
+          "nombre": "auditoria-dependencias",
+          "conclusion": "success"
+        },
+        {
+          "id": 149857003974,
+          "nombre": "concurrencia-mongo",
+          "conclusion": "success"
+        },
+        {
+          "id": 149857004013,
+          "nombre": "pruebas-financieras",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 48748181988,
+      "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48748181988",
+      "sha": "76c731d206b31de25686500c15a74cf9b6eaae56",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 149857003398,
+          "nombre": "mongo-integration-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149857003825,
+          "nombre": "probar-parches-http-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149857003844,
+          "nombre": "probar-parche-proxy-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149857003880,
+          "nombre": "browser-recuperacion-personal-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149857003887,
+          "nombre": "mongo-privileges-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149857003987,
+          "nombre": "test-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149857004028,
+          "nombre": "evaluar-remediacion-restante-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149857004079,
+          "nombre": "redis-integration-v81",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "pruebas": {
+    "nuevas": 19,
+    "dirigidas": {
+      "aprobadas": 58,
+      "fallos": 0,
+      "duracionMsRedondeada": 427
+    },
+    "localModulo": {
+      "aprobadas": 2557,
+      "omitidas": 9,
+      "fallos": 0,
+      "duracionMsRedondeada": 29330
+    },
+    "ciPersonal": {
+      "aprobadas": 349,
+      "omitidas": 4,
+      "fallos": 0,
+      "duracionMsRedondeada": 2885
+    },
+    "registroLocal": "Resultados registrados en CIERRE_RESTITUCION_LEDGER_V81.md durante implementación; no reejecutados para este cierre documental. Evidencia remota del SHA exacto releída.",
+    "ciModulo": {
+      "aprobadas": 2557,
+      "omitidas": 9,
+      "fallos": 0,
+      "duracionMs": 82385.288059
+    },
+    "nucleo": 85,
+    "contratosSeguridad": 61,
+    "mongo": {
+      "aprobadas": 111,
+      "omitidas": 0,
+      "fallos": 0,
+      "canceladas": 0,
+      "duracionMs": 63081.922133
+    },
+    "navegadorBackend": {
+      "aprobadas": 33,
+      "omitidas": 0,
+      "fallos": 0,
+      "canceladas": 0,
+      "duracionMs": 85558.652218,
+      "limiteMs": 120000
+    },
+    "navegadorAislado": {
+      "aprobadas": 9,
+      "omitidas": 0,
+      "fallos": 0,
+      "duracionMs": 10985.666577,
+      "dispositivosFisicos": false,
+      "limite": "Regresiones existentes; no interfaz de cierre implementada ni aprobación visual manual"
+    },
+    "httpMongo": {
+      "JWTReal": true,
+      "claveCompartidaReservada": true,
+      "postTardio409": true,
+      "carreraUnEvento": true,
+      "ganador": "RESTAURACION",
+      "rollbackCabezaEvento": true,
+      "replaySinClave": true,
+      "GETSinEscritura": true,
+      "dominioContextualPropio": true,
+      "originalesIntactos": true,
+      "modificaCaja": false,
+      "saldoOtroLedgerCentavos": "100",
+      "eventosNuevos": 5,
+      "datos": "sinteticos"
+    }
+  },
+  "contrato": {
+    "tipo": "CIERRE_RESTITUCION",
+    "clave": "Mismo eventId de la solicitud original; índice único usuarioId/eventId verificado en cierre y restitución",
+    "persistencia": "Snapshot/majority/primary, cadena y C2 completos, CAS cabeza e INSERT; sin UPDATE/DELETE de eventos",
+    "hash": "Dominio nuevo liga solicitud original/motivoCierre/contexto; canónicos previos intactos",
+    "contexto": "FP_CIERRE_RESTITUCION_V81_CTX_MIN_V1; captura HTTP real minimizada o interno sin red declarado; no IP/UA crudos",
+    "API": [
+      "POST /api/finanzas-personales/v81/restituciones/cierres",
+      "GET /api/finanzas-personales/v81/restituciones/cierres/:id"
+    ],
+    "recibo": "cerrada=true,noAplicada=true,confirmado=false,certificaEstadoActual=false; solo esa clave",
+    "fecha": "timestamp del evento conserva intención original; instante real en auditoriaContexto.capturadoEn",
+    "HTTP": "JWT/entitlement/no-store/limitador seleccionado V81; Redis sigue obligatorio en producción",
+    "recuperacion": "GET solo lectura, replay idéntico conserva contexto/hash incluso sin clave activa;404 no prueba no aplicación",
+    "siYaAplicada": "Cerrar devuelve409 sin noAplicada; consultar recibo de restitución",
+    "postTardio": "Restitución con clave cerrada devuelve409; otra intención explícita con otra clave exige validación normal",
+    "modificaCaja": false,
+    "nuevaColeccion": false,
+    "nuevoIndice": false,
+    "limpiezaAutomatica": false
+  },
+  "muestra": {
+    "colecciones": 68,
+    "documentos": 194,
+    "restitucionesV81Recuperadas": 2,
+    "ciclosV81Restituidos": 2,
+    "eventosRestitucionV81": 14,
+    "cierresRestitucionV81Recuperados": 2,
+    "saldoOtroLedgerConCierresCentavos": "100",
+    "saldoRestituidoV81Centavos": "95",
+    "restitucionV81ModificaCaja": false,
+    "eventosLedgerV81Recuperados": 6,
+    "cabezasLedgerV81Recuperadas": 2,
+    "saldoLedgerV81Centavos": "30",
+    "saldoOtroLedgerV81Centavos": "99",
+    "ledgerV81IntegraCaja": false,
+    "vinculosHistoricosRecuperados": 4,
+    "cuentasVinculosHistoricos": 3,
+    "fuentesHistoricasSinReescribir": 4,
+    "conciliacionesAritmeticasHistoricas": 3,
+    "vinculosModificanSaldo": false,
+    "saldoBancarioHistoricoVerificado": false,
+    "factorLegacyACentavos": "100",
+    "conciliacionesCuenta": 2,
+    "recibosAperturaConciliados": 1,
+    "gastosJuntoAncla": 2,
+    "cajaConciliadaMinor": 1100,
+    "anclaConciliadaMinor": 1150,
+    "disponibleHoyConciliadoMinor": 990,
+    "reciboAntiguoReaplicaSaldo": false,
+    "pagosPrestamoConCaja": 1,
+    "pagosPrestamoHistoricos": 1,
+    "pagosLegadosImputados": 1,
+    "compensacionesPrestamo": 4,
+    "cajaPagosPrestamoMinor": 900,
+    "disponibleHoyPrestamosMinor": 510,
+    "cuotasConCaja": 1,
+    "cuotasHistoricas": 1,
+    "recurrencias": 1,
+    "compensacionesAdicionales": 6,
+    "saldoCuentasAdicionalMinor": "20566",
+    "bienesDeclarados": 1,
+    "inversionesDeclaradas": 1,
+    "eventosPatrimonio": 4,
+    "valorBienesMinor": 7000,
+    "valorInversionesMinor": 5500,
+    "capitalInvertidoMinor": 5000,
+    "resultadoDeclaradoMinor": 500,
+    "cajaPatrimonioMinor": 0,
+    "historicosFuentes": 4,
+    "historicosImportados": 2,
+    "historicosRechazados": 2,
+    "netoHistoricoImportadoMinor": 150,
+    "acreditaCajaHistorica": false,
+    "fuentesPatrimonioHistorico": 8,
+    "copiasPatrimonioHistorico": 4,
+    "fuentesPatrimonialesSinConvertir": 4,
+    "bienesHistoricosMinor": 101,
+    "inversionHistoricaMinor": 250,
+    "capitalHistoricoMinor": 200,
+    "deudaHistoricaMinor": 99,
+    "perfilLiquidezDeclaradaMinor": 50,
+    "cajaAcreditadaPatrimonioHistorico": false,
+    "propietarios": 18,
+    "compensaciones": 15,
+    "saldoCuentasMinor": "41566",
+    "estadoGastoMinor": 800,
+    "anulado": false,
+    "autorizaOperar": false
+  },
+  "respaldo": {
+    "colecciones": 68,
+    "documentos": 194,
+    "capturaMs": 89,
+    "restauracionMs": 1042,
+    "edadRespaldoMs": 1127,
+    "bytes": 252926,
+    "custodiaIndependiente": false,
+    "rpoProduccion": false
+  },
+  "identidades": {
+    "cantidad": 48,
+    "preparadas": 48,
+    "consumidas": 48,
+    "concurrencia": 2,
+    "maxEnVuelo": 2,
+    "enVuelo": 0,
+    "duracionPreparacionMs": 4521.0723610000005,
+    "altasHttpReales": true,
+    "bcryptRounds": 12,
+    "datos": "sinteticos",
+    "autorizaProduccion": false
+  },
+  "aclaracionMuestra": {
+    "eventosNuevos": 5,
+    "cierresNuevos": 2,
+    "restitucionNuevaOtroPropietario": 1,
+    "restitucionesPreviasPropietarioPrincipal": 2,
+    "saldoPrincipalCentavos": "95",
+    "saldoOtroAntesCentavos": "99",
+    "saldoOtroDespuesCentavos": "100",
+    "causaCambioOtro": "Ingreso explícito de1 centavo, anulado y restituido; cerrar no acredita saldo",
+    "cierresRecuperados": 2
+  },
+  "seguridad": {
+    "vulnerabilidadesProduccion": 0,
+    "moderadasDesarrollo": 2,
+    "gateEnforceExit": 1
+  },
+  "limites": [
+    "API backend verificada; interfaz/validación del recibo negativo/diario/control/copia-importación aún pendientes. El navegador conserva solicitudes; no las libera por404",
+    "Carrera observada ganó RESTAURACION; exclusión en sentido inverso probada por cierre previo y POST tardío409. No prueba fairness, escala ni todas las intercalaciones",
+    "Lectores/validadores anteriores desconocen nuevo tipo/campo; compatibilidad productiva obligatoria antes de activar; no borrar ni recalcular historia para regresar",
+    "Copia/restauración sintética aislada, no custodia independiente real, retención/acceso/llaves separados o RPO-RTO productivo",
+    "C2 separado de caja; auditoría O(n); rendimiento estable, migración, carga, dispositivos físicos y revisión independiente no acreditados",
+    "#407/custodio/anclas/copias independientes reales/roles e índices productivos/cobertura contextual restante/compatibilidad/auditoría externa y moderadas dev pendientes; --enforce exit1 conservado"
+  ],
+  "siguiente": "Confirmar CI del checkpoint; conectar cierre explícito en interfaz con intención completa/motivo/confirmación persistidos antes del POST, GET propio del cierre, validación hash/propiedad, diario/control y copia-importación sin eliminar originales ni duplicar efectos. Luego archivo por páginas/cobertura contextual/dispositivos/migración/carga/matriz",
+  "merge": false,
+  "renderDesplegado": false,
+  "autorizaProduccion": false,
+  "tareaActiva": true
+}

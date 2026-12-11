@@ -1,6 +1,19 @@
 # Continuidad y aceptación de Finanzas Personales V81
 
-## Checkpoint vigente r249 — 11 de diciembre de 2026, Colombia
+## Checkpoint vigente r250 — 11 de diciembre de 2026, Colombia
+
+Entradaa660e261b26d3938896c6c9b8ce6ea65c826458c/árbol25c502305f84304fb3de9e7d0cb234776bf0cf3f y CI48740745979 success verificados. PR389 abierto/no fusionado/base feature/finanzas-personales652126a03f19fbec3c529cad1e84bff11cd3699e intacta. #407 abierto/cuerpo y cuatro comentarios releídos sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz revisados; gastoInteligentePersonal.service.js mantiene horizonte futuro y autorización estricta ya resueltos.
+
+Un bloque backend completo: cierre CIERRE_RESTITUCION append-only que reserva la MISMA clave de la solicitud. Snapshot/majority/primary, índice único usuarioId/eventId verificado por ambos escritores, CAS cabeza e INSERT con contexto propio y motivo/cuerpo original ligado al hash. API privada POST cierres y GET cierre, sin caja/C2 adicional ni borrado. Si ya se aplicó, cierre409 sin noAplicada; si ya cerró, restitución tardía409.404 no libera solicitudes.
+
+Fuente76c731d206b31de25686500c15a74cf9b6eaae56/árbol6643f7763a43b0110ce2271cac69f7881adafa8e publicada con lease y releída. CI48748182037/48748181988 success12/12.19 nuevas/58 dirigidas; local2557/9 y349/4 aprobadas según registro versionado de implementación. CI módulo2557/9, Mongo111/111, navegador/backend33/33 (85559ms/120000ms), Chromium9/9 de regresión,0 fallos. HTTP/Mongo real confirma rollback, JWT/no-store, negativo propio, replay sin clave, POST tardío409 y carrera un evento (ganó RESTAURACION en la carrera observada). Copia68 colecciones/194 documentos conserva dos cierres/contexto/hash; restauración1042ms/252926bytes, sin custodia independiente ni RPO productivo. [Contrato/plan/criterios](CIERRE_RESTITUCION_LEDGER_V81.md) y [evidencia SHA/jobs/métricas/límites](evidencias/CIERRE_RESTITUCION_LEDGER_R250.json). Checkpoint documental descendiente; consultar su SHA/CI propia en historial y PR, sin atribuirle una nueva ejecución funcional.
+
+Siguiente ejecución: verificar HEAD/base/#389/#407/CI. Priorizar interfaz de cierre: confirmación explícita y motivo; persistir solicitud de cierre exacta antes del POST; conservar estado incierto y recuperar GET propio; validar recibo negativo ligado a propietario/cuerpo/hash antes de liberar solo su referencia. Cerrar después de restitución confirmada debe dirigir al recibo positivo, sin fingir no aplicación. Conservar recibos/originales en diario/control y exportación/importación; reimportar no duplica ni reabre una operación contrastada. Actualmente UI NO cierra ni libera pendientes por404. Después archivo explícito por páginas/capacidad100, cobertura contextual restante V81 y aceptación visual/dispositivos, luego migración/compatibilidad/carga/matriz. Seleccionar hasta cinco bloques completos; no limpiar para superar límites.
+
+Lectores anteriores desconocen el tipo/campo nuevo: comprobar compatibilidad/validadores e índices reales antes de habilitar escrituras; nunca borrar cierres o recalcular hashes para regresar de versión. Dos moderadas dev y --enforce exit1 siguen pendientes. #407/custodio/anclas/copias independientes reales/retención/accesos/llaves/RPO-RTO/roles e índices productivos/migración/carga/compatibilidad/auditoría independiente y aceptación visual/dispositivos mantienen bloqueada liberación. Sin merge/Render/main/Empresarial/Blushéa/datos reales/costos. Tarea activa.
+
+
+## Antecedente r249 — 11 de diciembre de 2026, Colombia
 
 Entrada38c191a97305927bde1f343e0673602204ecfa2b/árbol0ad7193cbcb5b17b467113091868631db6199da4 y CI48737597116 success verificados. PR389 abierto/no fusionado; base feature/finanzas-personales652126a03f19fbec3c529cad1e84bff11cd3699e intacta. #407 abierto/cuerpo y cuatro comentarios leídos, sin evidencia independiente nueva. README/instrucciones/matriz/contratos revisados; gastoInteligentePersonal.service.js mantiene horizonte futuro y autorización estricta ya resueltos.
 
