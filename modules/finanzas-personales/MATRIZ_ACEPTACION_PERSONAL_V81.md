@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r250 — 11 de diciembre de 2026 (Colombia)
+## Corte vigente r251 — 11 de diciembre de 2026 (Colombia)
+
+HEAD944499f8/árbol7bbf4df/base652126a y CI48767298384 success verificados; PR389 abierto/no fusionado, #407 abierto/cuatro comentarios sin evidencia independiente nueva. [INTERFAZ_CIERRE_RESTITUCION_LEDGER_V81.md](INTERFAZ_CIERRE_RESTITUCION_LEDGER_V81.md) conserva plan/criterios/límites.
+
+Un bloque en validación: decisión de cierre persistida antes de API, control mantiene referencia original, GET propio negativo antes de liberar, alternativa positiva si restitución ganó, NO_APLICADA con solicitud/decisión/recibo originales, copia/importación exige GET de nuevo.13 nuevas/69 dirigidas aprobadas; local2570/9 y349/4 sin fallos. CI exacta/HTTP-Mongo/Chromium pendientes; no contar completo hasta evidencia remota.
+
+Siguiente: CI/evidencia/checkpoint; archivo por páginas/capacidad100 sin perder originales, cobertura contextual restante, aceptación visual/dispositivos y matriz/migración/compatibilidad/carga. #407/custodia/retención/RPO-RTO/roles productivos/moderadas dev pendientes. Sin merge/Render/datos reales/costos. Tarea activa.
+
+## Antecedente r250 — 11 de diciembre de 2026 (Colombia)
 
 HEADa660e261/base652126a/árbol25c5023 y CI48740745979 success verificados; #389 abierto/no fusionado y #407 abierto/cuatro comentarios sin evidencia independiente nueva. [CIERRE_RESTITUCION_LEDGER_V81.md](CIERRE_RESTITUCION_LEDGER_V81.md) conserva plan/criterios/compatibilidad/límites.
 
