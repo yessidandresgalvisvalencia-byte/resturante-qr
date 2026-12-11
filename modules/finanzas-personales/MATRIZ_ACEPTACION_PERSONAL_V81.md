@@ -4,7 +4,7 @@
 
 HEAD0e7f0f1/base652126a verificados y CI48701987719 success; #389 abierto/no fusionado, #407 abierto/cuatro comentarios sin evidencia externa nueva. [RESTITUCION_LEDGER_BACKEND_V81.md](RESTITUCION_LEDGER_BACKEND_V81.md) conserva contrato/plan/criterios/límites.
 
-Un bloque backend en validación: RESTAURACION V81 ligada a anulación exacta/confirmación/motivo, ciclo sucesivo con índice ANULACION anterior y nuevo índice único REST. Hashes antiguos conservados; estado previo corregido/tipo recuperado, CAS+evento atómicos, adaptador/lectores/C2/copia integrados.19 nuevas/35 dirigidas aprobadas; suite final e integración física pendientes. API pública/recibos HTTP y UI aún pendientes, no recuperación accesible completa. Sin cambios de caja ni despliegue.
+Un bloque backend en validación: RESTAURACION V81 ligada a anulación exacta/confirmación/motivo, ciclo sucesivo con índice ANULACION anterior y nuevo índice único REST. Hashes antiguos conservados; estado previo corregido/tipo recuperado, CAS+evento atómicos, adaptador/lectores/C2/copia integrados.19 nuevas/35 dirigidas y suite local2474/9 aprobadas; integración física final pendiente. Fuente inicial373c2b1 falló en mongo-integration por mensaje contractual de referencia ajena; se restablece sin relajar la prueba. API pública/recibos HTTP y UI aún pendientes, no recuperación accesible completa. Sin cambios de caja ni despliegue.
 
 Siguiente: CI exacta/Mongo/respaldo; API privada/recibos/HTTP autenticado y luego UI/dispositivos; compatibilidad de lectores/índice antes de habilitar escrituras. #407/custodia/retención/RPO-RTO/roles productivos/carga/compatibilidad/matriz y moderadas dev pendientes. Mismos gates; sin merge/Render/datos reales/costos. Tarea activa.
 

@@ -61,11 +61,12 @@ async function anexarEventoV81(usuarioId,datos){
    if(["CORRECCION","ANULACION","RESTAURACION"].includes(datos.tipo)){
     if(typeof datos.corrigeId!=="string"||!datos.corrigeId.trim())throw Object.assign(new Error("Referencia de compensación obligatoria"),{statusCode:400});
     if(datos.tipo==="CORRECCION"&&(typeof datos.montoCentavos!=="bigint"||datos.montoCentavos<=0n))throw Object.assign(new Error("Corrección V81 exige un monto positivo en centavos"),{statusCode:400});
+    if(["CORRECCION","ANULACION"].includes(datos.tipo)&&!cadena.some(e=>e.id===datos.corrigeId&&(e.tipo==="INGRESO"||e.tipo==="GASTO"||datos.tipo==="ANULACION"&&e.tipo==="RESTAURACION")))throw Object.assign(new Error("Movimiento original inexistente para este usuario"),{statusCode:409});
     if(["ANULACION","RESTAURACION"].includes(datos.tipo)&&datos.montoCentavos!==0n)throw Object.assign(new Error("Anulación/restauración debe tener monto cero"),{statusCode:400});
    }
    const version=cabeza.version+1;
    evento=crearEvento({...datos,userId,version},cabeza.hashActual);
-   try{proyectarLedger([...cadena,evento],userId);}catch(_){throw Object.assign(new Error("Referencia o estado V81 no conciliable para este propietario"),{statusCode:409});}
+   try{proyectarLedger([...cadena,evento],userId);}catch(_){throw Object.assign(new Error(["CORRECCION","ANULACION"].includes(datos.tipo)?"Movimiento ya anulado: no admite nuevas compensaciones o referencia de ciclo obsoleta":"Referencia o estado V81 no conciliable para este propietario"),{statusCode:409});}
    // Comparación y sustitución: solo una escritura puede avanzar esta versión.
    const update=await Cabeza.updateOne({usuarioId,version:cabeza.version,hashActual:cabeza.hashActual},
      {$set:{version,hashActual:evento.hashActual}},{session});

@@ -32,7 +32,11 @@ Escritor: auditoría criptográfica y semántica completa dentro de snapshot, CA
 | Recuperación | Archivo y copia en cuarentena conservan BSON/cadenas/cabezas/campos firmados, dos restituciones y sus ciclos; proyección95/99. Regresión de la muestra anterior incluida. |
 | Gates | Mismos111 casos Mongo/33 navegador/120s/job8min, catálogo68 colecciones y capacidad intactos. CI exacta y métricas antes de dar por ejecutada la integración física. |
 
-Diecinueve pruebas nuevas,35 dirigidas con regresión. Verifican hash previo, importe/tipo corregidos, ciclos, referencias obsoletas, confirmación/hash, duplicados, fecha, índice y forma. Suite local final2474 aprobadas/9 omitidas/0 fallos (24851ms), ci:personal349/4/0 (2920ms), sintaxis/diff-check aprobados. Expectativas físicas aún pendientes; CI exacta se consigna al cerrar.
+Diecinueve pruebas nuevas,35 dirigidas con regresión. Verifican hash previo, importe/tipo corregidos, ciclos, referencias obsoletas, confirmación/hash, duplicados, fecha, índice y forma. Suite local final2474 aprobadas/9 omitidas/0 fallos (24792ms tras corregir compatibilidad), ci:personal349/4/0 (2920ms), sintaxis/diff-check aprobados. Expectativas físicas aún pendientes; CI exacta se consigna al cerrar.
+
+## Compatibilidad detectada en CI
+
+Fuente inicial373c2b12fe81801e28e7df1a8beacded700afba1/árbol5ec21b6baac58862e1f25bcf8662607559c1fe2e: mongo-integration-v81 (run48710345459/job149731774958) falló porque la corrección ajena seguía rechazada409 pero cambió el mensaje contractual. Se conserva la aserción existente y se restablecen mensajes de referencia inexistente/ya anulada; los ciclos nuevos mantienen validación semántica. Requiere fuente/CI propios de la corrección; no se cuentan como dos bloques.
 
 ## Límites y siguiente paso
 
