@@ -4,9 +4,9 @@
 
 HEAD342c9fd/base652126a verificados y CI48685593526 success; #389 abierto/no fusionado, #407 abierto/cuatro comentarios sin evidencia externa nueva. [RECUPERACION_VINCULOS_HISTORICOS_V81.md](RECUPERACION_VINCULOS_HISTORICOS_V81.md) conserva diagnóstico/plan/criterios/límites.
 
-Un bloque en validación: cuatro vínculos históricos, tres cuentas y dos propietarios; nombre no suplanta destino explícito ni propiedad. Reintentos/UUID mayúsculas no duplican; originales/saldos intactos, fallos400/404/409. Conciliación Mongo real y C2 sobre archivo/copia, BigInt×100 según formato histórico; coincidencia no acredita banco ni Disponible Hoy.27 dirigidas aprobadas; suite completa e integración física pendientes. Expectativa14 propietarios/11 cuentas total41566, no saldo bancario verificado.
+Un bloque completo: cuatro vínculos históricos/tres cuentas/dos propietarios, destino explícito/propiedad y reintentos/UUID mayúsculas sin duplicación. Originales y saldos intactos; fallos400/404/409. Fuente bbbf381/árbol ea4a34d; CI48692976945/48692976964 success12/12. Mongo111/111, navegador33/33 y aislado5/5;68 colecciones/166 documentos/14 propietarios/11 cuentas declaradas total41566,15 compensaciones previas intactas. Tres conciliaciones por referencias115000/65000/90000 centavos, diferencia0, banco no verificado. Restauración1041ms. Local2449/9 y349/4, cero fallos;27 dirigidas existentes. Navegador93625ms/120000ms, mismos gates; variación sin atribución causal ni garantía de estabilidad. Evidencia: evidencias/RECUPERACION_VINCULOS_HISTORICOS_R241.json.
 
-Siguiente: SHA/CI/métricas, recuperación de ledger V81/cabeza/cadena y transición histórica; margen/lecturas del navegador/matriz. #407/custodia/retención/RPO-RTO/roles productivos/dispositivos/carga/compatibilidad y moderadas dev pendientes. Sin merge/Render/datos reales/costos. Tarea activa.
+Siguiente: confirmar CI propia del checkpoint; recuperar ledger V81/cabeza/cadena y transición histórica sin alterar originales. Luego margen/lecturas del navegador/matriz y moderadas dev. #407/custodia/retención/RPO-RTO/roles productivos/dispositivos/carga/compatibilidad pendientes; --enforce exit1 preservado. Sin merge/Render/datos reales/costos. Tarea activa.
 
 ## Antecedente r240 — 10 de diciembre de 2026 (Colombia)
 
