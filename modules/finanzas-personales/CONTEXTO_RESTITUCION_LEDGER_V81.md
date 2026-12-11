@@ -36,7 +36,13 @@ Lectores anteriores a r246 desconocen el compromiso nuevo: verificar compatibili
 | Captura | Primitivas de socket/UA fijadas antes de await; mutación tardía de req no cambia evidencia observada. |
 | Persistencia/copia | Contextos interno y HTTP en muestra existente; BSON/cadena/cabeza y C2 preservados en archivo/copia, sin caja ni documentos financieros adicionales. |
 
-Nueve pruebas nuevas/46 dirigidas aprobadas. Local módulo2501 aprobadas/9 omitidas/0 fallos (29319ms), ci:personal349/4/0 (3371ms). Integración Mongo HTTP/copia y CI exacta pendientes hasta cierre. No se equiparan omisiones locales con integración ejecutada.
+Nueve pruebas nuevas/46 dirigidas aprobadas. Local módulo2501 aprobadas/9 omitidas/0 fallos (29319ms), ci:personal349/4/0 (3371ms). Fuente35dc6fa143b39fec5aff7570ed2186a260c591e3/árboldd70f18aed39b821e95097edbc118e6c6bf853db: CI48723940104 y48723940180 success12/12. Módulo en CI2501/9/0, núcleo85 y contratos61. Mongo autorizado111/111, navegador/backend33/33 (94068ms/120000ms), aislado5/5; sin fallos/omisiones en estas integraciones. Log FP_RESTITUCION_HTTP_V81 confirma contexto ligado al hash, ausencia de IP/UA crudos y replay sin clave/tras rotación preservado. No se equiparan nueve omisiones locales con integración ejecutada.
+
+## Evidencia física y checkpoint
+
+[evidencias/CONTEXTO_RESTITUCION_LEDGER_R246.json](evidencias/CONTEXTO_RESTITUCION_LEDGER_R246.json) registra fuente/árbol/CI/jobs/pruebas/métricas/límites. Copia68 colecciones/189 documentos/18 propietarios,11 cuentas total41566 minor y15 compensaciones previas; muestra V81 de restitución9 eventos/dos cabezas8/1/C2 saldo95 y99 centavos sin caja. Contextos interno/HTTP y compromisos en BSON/cadenas originales y copia; no se agregaron documentos financieros. Captura111ms/restauración1029ms/edad1124ms/245138 bytes. CustodiaIndependiente=false/rpoProduccion=false: no prueba copia independiente ni recuperación productiva. Navegador94068ms/48 identidades consumidas, sin atribuir causalidad/estabilidad/escala. Producción0 vulnerabilidades según CI, dos moderadas dev pendientes. Gate --enforce exit1 conserva faltantes de permisos/anclas/cobertura reales.
+
+GastoInteligentePersonal.service.js revisado: captura de primitivas/validación de Home y horizonte futuro de ingreso siguen presentes; no se repite trabajo previo ni se alteran recomendaciones. El checkpoint documental desciende de la fuente verificada; su SHA se obtiene del historial Git y CI propia se verifica en #389, sin autorreferencia.
 
 ## Límites y siguiente paso
 
@@ -44,4 +50,4 @@ Contexto mínimo no identifica físicamente al dispositivo, no prueba IP final n
 
 Falta UI de selección/confirmación/intención exacta persistida/GET de recuperación/control de sesión y aceptación visual/dispositivos. Auditoría contextual de otras escrituras V81 INGRESO/GASTO/CORRECCION/ANULACION no queda completada por este bloque de restitución: revisar cobertura antes de liberar. Carga/gran historial/O(n), migración completa y compatibilidad/operación productiva siguen pendientes. Dos moderadas de desarrollo siguen abiertas. #407, copias independientes/retención/accesos/llaves/RPO-RTO reales, roles/índices productivos y auditoría independiente permanecen bloqueantes.
 
-Siguiente: confirmar CI exacta y checkpoint; completar UI de selección propia/confirmación/solicitud persistida/GET de incertidumbre, revisar cobertura contextual del resto de V81 y pruebas de dispositivos/compatibilidad. Luego ciclos de cuentas/recibos/migración/carga/matriz. --enforce conserva exit1. Sin merge/Render/main/Empresarial/Blushéa, datos reales ni costos. Tarea activa.
+Siguiente: confirmar CI propia del checkpoint; completar UI de selección propia/confirmación/solicitud persistida/GET de incertidumbre, revisar cobertura contextual del resto de V81 y pruebas de dispositivos/compatibilidad. Luego ciclos de cuentas/recibos/migración/carga/matriz. --enforce conserva exit1. Sin merge/Render/main/Empresarial/Blushéa, datos reales ni costos. Tarea activa.

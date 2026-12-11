@@ -27,6 +27,8 @@ POST `/api/finanzas-personales/v81/restituciones` recibe la anulación exacta, s
 
 GET `/api/finanzas-personales/v81/restituciones/elegibles` selecciona solo anulaciones propias vigentes con tipo/importe corregidos exactos y cabeza observada, sin autorizar una restitución futura. Contrato/capacidad y casos de fallo: [SELECCION_RESTITUCION_LEDGER_V81.md](SELECCION_RESTITUCION_LEDGER_V81.md). La interfaz sigue pendiente.
 
+Las nuevas restituciones V81 conservan contexto mínimo ligado al hash: token del peer por dueño/día/dominio sin IP ni User-Agent crudos y categorías de dispositivo no verificadas. El replay conserva la evidencia original; una nueva restitución HTTP falla503 si su clave contextual no está verificada. Contrato, compatibilidad y límites: [CONTEXTO_RESTITUCION_LEDGER_V81.md](CONTEXTO_RESTITUCION_LEDGER_V81.md). No equivale a cobertura contextual completa de las demás escrituras V81.
+
 ## Limitador de escrituras V81 — requisitos de producción
 
 En `NODE_ENV=production`, la ruta `POST /api/finanzas-personales/v81/movimientos` exige `GRUK_V81_RATE_LIMIT_MODE=redis` y un cliente Redis listo e inyectado en `app.locals.redisV81`. Si falta cualquiera, responde `503` y no escribe movimientos. El modo local queda reservado para desarrollo y pruebas: **no** asegura una cuota global entre servidores. El cliente debe inicializarse con `iniciarRedisV81(app,{crearCliente})` usando `GRUK_V81_REDIS_URL` con esquema `rediss://` (TLS en producción). El proyecto compartido todavía **no** incorpora una dependencia concreta de Redis ni llama ese inicializador en `app.js`: no activar el modo distribuido en producción hasta implementar y verificar ambos pasos.
