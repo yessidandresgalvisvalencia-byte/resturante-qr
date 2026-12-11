@@ -21,7 +21,7 @@ El Web Lock existente sigue protegiendo las operaciones del diario entre pestañ
 
 ## Validación y reproducción
 
-Doce pruebas nuevas,37 dirigidas con r247/r248: todas aprobadas,0 fallos (1490ms). Incluyen instalación parcial, consulta/reintento sin API, cambio de marca/copia/diario durante hash, recibo/plan/paquete externos mutables, otro recibo corrupto, sesión vencida y evento storage aislado. Local ci:personal349 aprobadas/4 omitidas/0 fallos (3023ms). Módulo2538 aprobadas/9 omitidas/0 fallos (26774ms). CI exacta e integración se consignan al cerrar el lote.
+Doce pruebas nuevas,37 dirigidas con r247/r248: todas aprobadas,0 fallos (1490ms). Incluyen instalación parcial, consulta/reintento sin API, cambio de marca/copia/diario durante hash, recibo/plan/paquete externos mutables, otro recibo corrupto, sesión vencida y evento storage aislado. Local ci:personal349 aprobadas/4 omitidas/0 fallos (3023ms). Módulo2538 aprobadas/9 omitidas/0 fallos (26774ms). Fuenteee7d8f39dd976ecf7dc9d6f9ef16cbc12940ed70/árbol1ee5b7544893c4d28863fd5a8518d38f1efdb7db; CI48739791733/48739791744 success12/12. MóduloCI2538/9/0, núcleo85/85 y contratos61/61; Mongo111/111 (75818ms), navegador/backend33/33 (94860ms/120000ms), Chromium9/9 (10872ms). Los escenarios nuevos de interrupción/sinHTTP/reanudación aprobaron en HTTP/Mongo y390/768/1440. Muestra sintética68 colecciones/189 documentos intacta; restauración1043ms/245150bytes, custodiaIndependiente=false/rpoProduccion=false. Evidencia: [evidencias/ESTADO_RESTITUCION_CONCURRENTE_R249.json](evidencias/ESTADO_RESTITUCION_CONCURRENTE_R249.json).
 
 ```bash
 node --test test/finanzas-personales/restitucionV81EstadoConcurrente.test.js test/finanzas-personales/copiaRestitucionV81.test.js test/finanzas-personales/restitucionV81Interfaz.test.js
@@ -38,4 +38,4 @@ Este lote no resuelve cierre no aplicado auditable (404 no prueba rechazo defini
 
 #407, custodio/anclas y copias independientes reales, retención/accesos/llaves/RPO-RTO, roles/índices productivos, migración/compatibilidad/carga/auditoría independiente y dos moderadas dev siguen pendientes. --enforce conserva exit1. Sin merge a feature, Render, main, Empresarial, Blushéa, datos reales ni costos. Tarea activa.
 
-Siguiente: CI exacta/evidencia/checkpoint; después cierre no aplicado auditable y archivo explícito preservando originales, cobertura contextual restante y aceptación visual/dispositivos, luego cuentas/recibos/migración/carga/matriz.
+Siguiente: confirmar CI propia del checkpoint documental; después cierre no aplicado auditable y archivo explícito preservando originales, cobertura contextual restante y aceptación visual/dispositivos, luego cuentas/recibos/migración/carga/matriz.

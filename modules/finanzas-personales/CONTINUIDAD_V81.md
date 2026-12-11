@@ -1,7 +1,20 @@
 # Continuidad y aceptación de Finanzas Personales V81
 
+## Checkpoint vigente r249 — 11 de diciembre de 2026, Colombia
 
-## Checkpoint vigente r248 — 11 de diciembre de 2026, Colombia
+Entrada38c191a97305927bde1f343e0673602204ecfa2b/árbol0ad7193cbcb5b17b467113091868631db6199da4 y CI48737597116 success verificados. PR389 abierto/no fusionado; base feature/finanzas-personales652126a03f19fbec3c529cad1e84bff11cd3699e intacta. #407 abierto/cuerpo y cuatro comentarios leídos, sin evidencia independiente nueva. README/instrucciones/matriz/contratos revisados; gastoInteligentePersonal.service.js mantiene horizonte futuro y autorización estricta ya resueltos.
+
+Se priorizó un hallazgo nuevo antes de cierre/archivo: regresión inicial7 casos,6 fallaban/1 aprobado. Reenviar/GET podían invocar API con instalación INCIERTA; recibo mutable y cambios de la copia original podían detectarse después de escribir. Un bloque completo corrige estado coherente antes de HTTP/escritura, copia recibo/paquete/plan antes de esperar, compara diario/marca/procedencia antes de confirmar y atiende cambios de copia propia en storage. No borra, cambia datos financieros ni crea otra intención.
+
+Fuenteee7d8f39dd976ecf7dc9d6f9ef16cbc12940ed70/árbol1ee5b7544893c4d28863fd5a8518d38f1efdb7db publicada con lease. CI48739791733/48739791744 success12/12.12 nuevas/37 dirigidas aprobadas; local2538/9 y349/4 sin fallos. CI módulo2538/9, Mongo111/111, navegador/backend33/33 (94860ms/120000ms), Chromium9/9 con fallo real tras escritura y clics sin GET/POST en390/768/1440; misma copia reanuda y GET contextual confirma. Muestra68 colecciones/189 documentos intacta; restauración aislada1043ms/245150bytes, custodiaIndependiente=false y rpoProduccion=false. [Contrato/plan/criterios](ESTADO_RESTITUCION_CONCURRENTE_V81.md) y [evidencia SHA/jobs/métricas](evidencias/ESTADO_RESTITUCION_CONCURRENTE_R249.json). Checkpoint documental descendiente, SHA/CI propia en historial y PR; código funcional sin cambios desde la fuente.
+
+Siguiente ejecución: verificar HEAD/base/#389/#407/CI; seleccionar hasta cinco bloques completos. Retomar cierre no aplicado auditable e idempotente: constancia durable y exclusión transaccional frente al POST tardío;404 no prueba rechazo definitivo y no habilita descartar pendientes. Archivo explícito por páginas/capacidad100 conservando originales, cobertura contextual restante V81 y aceptación visual/dispositivos físicos; luego cuentas/recibos/migración/carga/matriz. No limpiar para superar límites.
+
+Liberación sigue bloqueada por #407/custodio/anclas/copias independientes reales/retención/accesos/llaves/RPO-RTO/roles e índices productivos/migración/compatibilidad/carga/auditoría independiente y aceptación visual/dispositivos. Dos moderadas dev y --enforce exit1 pendientes; gates intactos. Web Locks/snapshots locales no protegen un origen/equipo comprometido; localStorage no está cifrado. Sin merge a feature, Render, main, Empresarial, Blushéa, datos reales ni costos. Tarea activa; continuar desde documentación versionada y estado remoto.
+
+
+
+## Antecedente r248 — 11 de diciembre de 2026, Colombia
 
 Entrada63c346869050dc3be23a9dc126b4a06634612d19/árbol56e2bfb91ab66e697a2bb57879cf6193dc8e1a55. PR389 abierto/no fusionado; base feature/finanzas-personales652126a03f19fbec3c529cad1e84bff11cd3699e intacta; #407 abierto/cuatro comentarios sin evidencia independiente nueva. Instrucciones y pendientes revisados; gastoInteligentePersonal.service.js ya tiene fechas futuras/compra estricta: no repetir.
 

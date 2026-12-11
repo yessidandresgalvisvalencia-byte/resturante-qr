@@ -43,3 +43,7 @@ No incluye archivo por páginas para superar100 entradas ni cierre explícito no
 #407/custodio y anclas independientes, copias Mongo externas/retención/accesos/llaves/RPO-RTO, roles/índices productivos, cobertura contextual restante V81, migración/carga/compatibilidad y aceptación manual visual/dispositivos físicos siguen pendientes. Rendimiento estable no probado; conservar gates/timeouts/casos. Dos moderadas dev pendientes; --enforce conserva exit1. Sin merge/Render/main/Empresarial/Blushéa, datos reales ni costos.
 
 Siguiente: confirmar CI propia del checkpoint documental; cierre no aplicado auditable, archivo explícito del diario sin perder originales, cobertura contextual V81 restante y aceptación visual/dispositivos; después ciclos de cuentas/recibos/migración/carga/matriz. Tarea activa.
+
+## Revisión posterior r249
+
+La revisión detectó y corrigió bypass local de consulta/reintento con instalación INCIERTA y verificaciones de origen posteriores a una escritura. La evidencia r248 anterior permanece histórica; el contrato fortalecido y regresiones actuales están en [ESTADO_RESTITUCION_CONCURRENTE_V81.md](ESTADO_RESTITUCION_CONCURRENTE_V81.md). No equivale a cierre no aplicado, archivo por páginas o aprobación productiva.

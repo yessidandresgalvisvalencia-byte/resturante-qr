@@ -4,9 +4,9 @@
 
 Entrada38c191a9/árbol0ad7193, CI48737597116 success, PR389 abierto/no fusionado/base652126a intacta; #407 abierto/cuatro comentarios sin evidencia independiente nueva. [ESTADO_RESTITUCION_CONCURRENTE_V81.md](ESTADO_RESTITUCION_CONCURRENTE_V81.md) conserva hallazgo, plan, aceptación y límites.
 
-Un bloque en validación: instalación incierta bloquea GET/reintento antes de HTTP; recibo/paquete/plan fijados antes de esperar; confirmar verifica diario completo y marca/fuente antes de escribir; eventos de copia propia invalidan disponible. Regresión inicial7:6 fallaban/1 aprobado;12 nuevas/37 dirigidas aprobadas, local módulo2538/9 y ci:personal349/4 sin fallos. Integración HTTP/Mongo/Chromium y CI exacta pendientes; no contar completo hasta evidencia remota.
+Un bloque completo: instalación incierta bloquea GET/reintento antes de HTTP; recibo/paquete/plan fijados antes de esperar; confirmar verifica diario completo y marca/fuente antes de escribir; eventos de copia propia invalidan disponible. Regresión inicial7:6 fallaban/1 aprobado;12 nuevas/37 dirigidas aprobadas, local módulo2538/9 y ci:personal349/4 sin fallos. Fuenteee7d8f39dd976ecf7dc9d6f9ef16cbc12940ed70/árbol1ee5b7544893c4d28863fd5a8518d38f1efdb7db; CI48739791733/48739791744 success12/12. Mongo111/111, navegador/backend33/33 (94860ms/120000ms), Chromium9/9: interrupción tras escritura3/clics sinGETniPOST/reanudación con mismo archivo390/768/1440. Muestra68 colecciones/189 documentos intacta, restauración1043ms; no custodia externa ni RPO productivo. Evidencia: evidencias/ESTADO_RESTITUCION_CONCURRENTE_R249.json.
 
-Siguiente: CI/checkpoint; cierre no aplicado y archivo explícito del diario, cobertura contextual restante y aceptación visual/dispositivos. #407/custodia/retención/RPO-RTO/roles productivos/carga/compatibilidad/migración/moderadas dev pendientes. Sin merge/Render/datos reales/costos. Tarea activa.
+Siguiente: confirmar CI del checkpoint; cierre no aplicado y archivo explícito del diario, cobertura contextual restante y aceptación visual/dispositivos. #407/custodia/retención/RPO-RTO/roles productivos/carga/compatibilidad/migración/moderadas dev pendientes. Sin merge/Render/datos reales/costos. Tarea activa.
 
 ## Antecedente r248 — 11 de diciembre de 2026 (Colombia)
 
