@@ -1,0 +1,4 @@
+"use strict";
+const {resolverUsuarioAutorizadoV81}=require("./autorizacionV81.service"),S=require("./reciboVinculoHistoricoV81.service");
+function crear(consultar=S.consultar){return async(req,res)=>{res.set("Cache-Control","private, no-store, max-age=0");try{const u=resolverUsuarioAutorizadoV81({autenticado:req.personalAuth?.verificado===true,usuarioId:req.personalAuth?.userId});if(Object.keys(req.query||{}).length||req.body&&Object.keys(req.body).length)throw Object.assign(Error("Sin filtros ni cuerpo"),{statusCode:400});return res.status(200).json({ok:true,recibo:await consultar(u,req.params?.movimientoId)});}catch(e){const status=[400,401,403,404,409,503].includes(e?.statusCode)?e.statusCode:500;return res.status(status).json({ok:false,error:status===404?"No se encontró un recibo propio; no prueba rechazo de una solicitud pendiente.":"No fue posible verificar el recibo del vínculo; conserva su solicitud."});}};}
+module.exports={crear};

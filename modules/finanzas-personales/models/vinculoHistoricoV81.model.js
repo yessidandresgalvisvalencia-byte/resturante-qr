@@ -6,6 +6,9 @@ const schema=new mongoose.Schema({
  movimientoId:{type:mongoose.Schema.Types.ObjectId,required:true,immutable:true},
  cuentaId:{type:mongoose.Schema.Types.ObjectId,required:true,immutable:true},
  evidencia:{type:String,required:true,immutable:true,maxlength:240},
+ versionAuditoria:{type:Number,immutable:true,default:undefined},
+ auditoriaContexto:{type:mongoose.Schema.Types.Mixed,immutable:true,default:undefined},
+ hashActual:{type:String,immutable:true,match:/^[a-f0-9]{64}$/,default:undefined},
  confirmadoEn:{type:Date,required:true,immutable:true,default:Date.now},
  idempotencyKeyHash:{type:String,required:true,immutable:true,match:/^[a-f0-9]{64}$/}
 },{collection:"fin_vinculos_historicos_v81",versionKey:false,strict:"throw"});

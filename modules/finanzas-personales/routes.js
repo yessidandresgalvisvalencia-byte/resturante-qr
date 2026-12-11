@@ -16,6 +16,7 @@ router.get("/transferencias/:externalId/historial",(req,res,next)=>{res.set("Cac
 router.get("/transferencias/originales",(req,res,next)=>{res.set("Cache-Control","private, no-store");return next();});
 router.use("/v81/restituciones",(req,res,next)=>{res.set("Cache-Control","private, no-store, max-age=0");next();});
 router.use("/v81/movimientos",(req,res,next)=>{res.set("Cache-Control","private, no-store, max-age=0");next();});
+router.use("/v81/vinculos-historicos",(req,res,next)=>{res.set("Cache-Control","private, no-store, max-age=0");next();});
 router.use(auth,entitlement);
 // Las respuestas privadas no deben persistir en cachés del navegador ni de intermediarios.
 router.use((req,res,next)=>{
@@ -39,6 +40,7 @@ router.get("/v81/integridad",require("./services/consultaIntegridadV81.handler")
 router.get("/v81/saldo-verificado",require("./services/consultaSaldoV81.handler").crearConsultaSaldoV81());
 router.get("/v81/conciliacion-cuenta",require("./services/consultaConciliacionCuentaV81.handler").crearConsultaConciliacionCuentaV81());
 router.get("/v81/vinculos-historicos",require("./services/consultaVinculosHistoricosV81.handler").crearConsultaVinculosHistoricosV81());
+router.get("/v81/vinculos-historicos/recibos/:movimientoId",require("./security/limiteSeleccionadoV81.middleware").crearLimiteSeleccionadoV81(),require("./services/reciboVinculoHistoricoV81.handler").crear());
 const confirmacionVinculoHistoricoV81Schema=Joi.object({
  movimientoId:Joi.string().hex().length(24).required(),
  cuentaId:Joi.string().hex().length(24).required(),
@@ -48,7 +50,7 @@ const confirmacionVinculoHistoricoV81Schema=Joi.object({
 });
 router.post("/v81/vinculos-historicos/confirmar",
  require("./security/limiteConfirmacionHistoricaV81.middleware").crearLimiteConfirmacionHistoricaV81(),
- validate(confirmacionVinculoHistoricoV81Schema),
+ validate(confirmacionVinculoHistoricoV81Schema,{stripUnknown:false,allowUnknown:false}),
  require("./services/confirmarVinculoHistoricoV81.handler").crearConfirmacionVinculoHistoricoV81());
 const restitucionV81=require("./services/restitucionV81.handler").crear;
 const limiteRestitucionV81=require("./security/limiteSeleccionadoV81.middleware").crearLimiteSeleccionadoV81();

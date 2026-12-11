@@ -135,6 +135,11 @@ async function conciliarHistoricoCuentaV81({usuarioId,cuentaId,desde,hastaExclus
     usuarioId,cuentaId,desde:start,hasta:end
    })).session(session).option({maxTimeMS:MAX_TIEMPO_CONSULTA_MONGO_V81_MS}).exec();
    exigirResultadosAcotadosV81(heredados);
+   if(heredados.length){
+    const pruebas=await Vinculo.find({usuarioId:new mongoose.Types.ObjectId(usuarioId),cuentaId:new mongoose.Types.ObjectId(cuentaId),movimientoId:{$in:heredados.map(r=>r._id)}}).session(session).limit(MAX_FILAS_CONCILIACION_V81+1).maxTimeMS(MAX_TIEMPO_CONSULTA_MONGO_V81_MS).lean();
+    exigirResultadosAcotadosV81(pruebas);const ids=new Set();for(const v of pruebas){require("./integridadVinculoHistoricoV81.service").validar(v,String(usuarioId));if(ids.has(String(v.movimientoId)))throw Object.assign(Error("Vínculos históricos duplicados"),{statusCode:409});ids.add(String(v.movimientoId));}
+    if(pruebas.length!==heredados.length||heredados.some(r=>!ids.has(String(r._id))))throw Object.assign(Error("Evidencia histórica incompleta"),{statusCode:409});
+   }
    const sinVinculo=await Transaccion.find({
     usuarioId:new mongoose.Types.ObjectId(usuarioId),cuentaId:null,
     cuenta:cuenta.nombre,moneda:"COP",estado:{$ne:"ANULADA"},
@@ -146,8 +151,9 @@ async function conciliarHistoricoCuentaV81({usuarioId,cuentaId,desde,hastaExclus
    const resueltos=sinVinculo.length?await Vinculo.find({
     usuarioId:new mongoose.Types.ObjectId(usuarioId),
     movimientoId:{$in:sinVinculo.map(x=>x._id)}
-   }).session(session).select("movimientoId cuentaId").limit(MAX_FILAS_CONCILIACION_V81+1).maxTimeMS(MAX_TIEMPO_CONSULTA_MONGO_V81_MS).lean():[];
+   }).session(session).limit(MAX_FILAS_CONCILIACION_V81+1).maxTimeMS(MAX_TIEMPO_CONSULTA_MONGO_V81_MS).lean():[];
    exigirResultadosAcotadosV81(resueltos);
+   for(const v of resueltos)require("./integridadVinculoHistoricoV81.service").validar(v,String(usuarioId));
    // El usuario no debe perder un movimiento de su conciliación si el vínculo
    // apunta a una cuenta borrada, inactiva o de otra identidad.
    if(resueltos.length){
