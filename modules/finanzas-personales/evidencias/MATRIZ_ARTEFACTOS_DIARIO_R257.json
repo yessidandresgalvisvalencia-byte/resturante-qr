@@ -1,0 +1,784 @@
+{
+  "version": 1,
+  "ejecucion": "r257",
+  "fechaColombia": "2026-12-11",
+  "repositorio": "yessidandresgalvisvalencia-byte/resturante-qr",
+  "rama": "integration/fp-hormiga-clasificacion-credito-v81",
+  "PR": 389,
+  "base": {
+    "rama": "feature/finanzas-personales",
+    "sha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "sinFusion": true
+  },
+  "issue407": {
+    "estado": "open",
+    "comentariosRevisados": 4,
+    "evidenciaIndependienteNueva": false
+  },
+  "entrada": {
+    "sha": "5b6629df942619b81a3734f13cad9664d95e6653",
+    "tree": "a5992e0473927a4a31728016055aa838f43115c5",
+    "CI": 48853075511,
+    "conclusion": "success"
+  },
+  "fuente": {
+    "sha": "ecafc942eeb58acf1ac196b2e318ae9c15adb29f",
+    "tree": "24b4ff6c035fcd139e28666d270f6d8748745c4a",
+    "CI": [
+      48863513029,
+      48863513043
+    ],
+    "conclusion": "success",
+    "intentos": 1,
+    "jobs": [
+      {
+        "id": 150260516086,
+        "nombre": "concurrencia-mongo",
+        "conclusion": "success"
+      },
+      {
+        "id": 150260516402,
+        "nombre": "auditoria-dependencias",
+        "conclusion": "success"
+      },
+      {
+        "id": 150260516504,
+        "nombre": "auditoria-desarrollo",
+        "conclusion": "success"
+      },
+      {
+        "id": 150260516654,
+        "nombre": "pruebas-financieras",
+        "conclusion": "success"
+      },
+      {
+        "id": 150260516981,
+        "nombre": "redis-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150260517431,
+        "nombre": "probar-parches-http-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150260517521,
+        "nombre": "test-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150260517552,
+        "nombre": "probar-parche-proxy-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150260517687,
+        "nombre": "browser-recuperacion-personal-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150260517769,
+        "nombre": "mongo-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150260517822,
+        "nombre": "evaluar-remediacion-restante-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150260517965,
+        "nombre": "mongo-privileges-v81",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "archivosDeFuente": [
+    ".github/workflows/finanzas-personales-v81.yml",
+    "modules/finanzas-personales/compatibilidad/catalogoDiarioV81.json",
+    "modules/finanzas-personales/compatibilidad/matrizDiarioV81.cjs",
+    "modules/finanzas-personales/compatibilidad/artefactos/restitucion-r251.js.txt",
+    "modules/finanzas-personales/compatibilidad/artefactos/restitucion-r252.js.txt",
+    "test/finanzas-personales/matrizArtefactosDiarioV81.test.js",
+    "modules/finanzas-personales/MATRIZ_ARTEFACTOS_DIARIO_RESTITUCION_V81.md"
+  ],
+  "bloques": 1,
+  "alcance": "Matriz offline reproducible de módulos JavaScript exactos del lector de diario de restitución y su copia sintética; no aplicación/bundle/binario completo.",
+  "procedencia": {
+    "descargaGitHubPorSHACompleto": true,
+    "blobContrastadoConArbolRemoto": true,
+    "SHA256YObjetoGitVerificadosAntesDeEjecutar": true,
+    "copiasHistoricasLiteralesTXT": 2,
+    "referenciasDeLector": 3,
+    "helperPortable": "solo versión de entrada r256",
+    "catalogoSHA256": "cfd39e97cada0d81e7bed531d036821acae1ab517d000729f4adefa212c629e4"
+  },
+  "contrato": {
+    "catalogoEstrictoYRutasAcotadas": true,
+    "archivoRegular": true,
+    "maxBytesArtefacto": 131072,
+    "lecturas": 21,
+    "crucesAES": 9,
+    "aceptacionesYRechazosEsperados": true,
+    "origenesIntactos": true,
+    "rechazoSinInstalar": true,
+    "copiasAceptadasPendientesHastaGET": true,
+    "reimportacionIdempotente": true,
+    "peticionesHTTP": 0,
+    "Mongo": false,
+    "MapSinteticoParaInstalar": true,
+    "escriturasArchivosUsuario": 0,
+    "VMNoSandboxParaCodigoHostil": true,
+    "noEjecutaRutasNiUI": true,
+    "autorizaRollback": false,
+    "autorizaMigracion": false,
+    "autorizaDespliegue": false,
+    "certificaAplicacionCompleta": false,
+    "certificaEstadoProductivo": false,
+    "modificaCaja": false
+  },
+  "local": {
+    "nuevas": 13,
+    "dirigidas": {
+      "tests": 13,
+      "pass": 13,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 2482.194705
+    },
+    "modulo": {
+      "tests": 2671,
+      "pass": 2662,
+      "skipped": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "duration_ms": 30324.705754
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "skipped": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "duration_ms": 2900.6821
+    },
+    "diffCheck": true,
+    "noMongoLocal": true,
+    "gateMutabilidadEnforceExit": 1
+  },
+  "CI": {
+    "dependencias": {
+      "produccionVulnerabilidadesConocidas": 0,
+      "desarrolloModeradas": 2,
+      "jobs": [
+        150260516402,
+        150260516504
+      ]
+    },
+    "modulo": {
+      "tests": 2671,
+      "pass": 2662,
+      "skipped": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "duration_ms": 94166.878592,
+      "job": 150260517521,
+      "node": "v20.20.2",
+      "matriz": {
+        "catalogoSHA256": "cfd39e97cada0d81e7bed531d036821acae1ab517d000729f4adefa212c629e4",
+        "artefactos": [
+          {
+            "id": "r251",
+            "commit": "7fe24a8bd29e1f51834858463044227ca643df9b",
+            "gitBlob": "d8b2ba2a22abd2df1ec06a580006b9da842551cd",
+            "sha256": "e894be42d7ef6387a7943db2ac58aac7b08f39400c14b1c1f1a16397bedb23cb"
+          },
+          {
+            "id": "r252",
+            "commit": "7caad0bec88a80a9ca555a047505b79e7bdb679c",
+            "gitBlob": "e69d1f4a7d781ebd4507c5770b1348e1969f07e1",
+            "sha256": "dffaad940e9fa9d9f3a442ad6234d1a852462a5621c3ab3ee7b1352e63e13212"
+          },
+          {
+            "id": "entrada_r256",
+            "commit": "5b6629df942619b81a3734f13cad9664d95e6653",
+            "gitBlob": "e69d1f4a7d781ebd4507c5770b1348e1969f07e1",
+            "sha256": "dffaad940e9fa9d9f3a442ad6234d1a852462a5621c3ab3ee7b1352e63e13212"
+          }
+        ],
+        "lecturas": 21,
+        "copias": 9,
+        "coincidenTodos": true,
+        "incompatibilidadConfirmada": "r251 rechaza raíz v2 y su copia sin retirar ni convertir archivos",
+        "fuentesIntactas": true,
+        "autorizaDespliegue": false,
+        "datos": "sinteticos"
+      }
+    },
+    "nucleo": {
+      "pass": 85,
+      "fail": 0
+    },
+    "contratos": {
+      "pass": 61,
+      "fail": 0
+    },
+    "chromium": {
+      "tests": 16,
+      "pass": 16,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 31827.643977,
+      "job": 150260517687,
+      "regresion": true,
+      "anchos": [
+        390,
+        768,
+        1440
+      ],
+      "red": "interceptada",
+      "dispositivosFisicos": false
+    },
+    "mongoAutorizado": {
+      "tests": 112,
+      "pass": 112,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "duration_ms": 100632.619331,
+      "job": 150260517965,
+      "regresion": true
+    },
+    "backend": {
+      "tests": 33,
+      "pass": 33,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "duration_ms": 111538.195557,
+      "limite_ms": 120000,
+      "job": 150260517965,
+      "regresion": true,
+      "certificaEstabilidadOCausa": false
+    },
+    "respaldo": {
+      "colecciones": 68,
+      "documentos": 194,
+      "capturaMs": 146,
+      "restauracionMs": 1260,
+      "edadRespaldoMs": 1403,
+      "bytes": 267030,
+      "custodiaIndependiente": false,
+      "rpoProduccion": false,
+      "propietarios": 18,
+      "saldoCuentasMinor": "41566",
+      "vinculosContextualesRecuperados": 3,
+      "vinculosLegadosSinContextoRecuperados": 1,
+      "job": 150260517965,
+      "entorno": "Regresión MongoDB autorizado efímero CI con datos sintéticos; no guarda esta matriz ni acredita restauración productiva"
+    }
+  },
+  "CIAmpliado": {
+    "pushYPullRequestCompatibilidad": true,
+    "jobsCuotasTimeoutsSinCambios": true,
+    "gatesIntactos": true
+  },
+  "limites": [
+    "Solo diario/copia de restitución; fuentes JS en VM Node, sin browser/binario completo/paquetes antiguos/API/DB productiva.",
+    "Helper de copia fijado al commit de entrada, no helpers criptográficos históricos ejecutados.",
+    "Catálogo/artefactos/huellas dentro del mismo repo no acreditan custodia independiente ante control total de código.",
+    "Matriz parcial: otros diarios, libros, APIs, service workers, backend/dependencias y compatibilidad de despliegue pendientes.",
+    "VM no es sandbox para código hostil: no admitir artefactos arbitrarios ni sustituir revisión de procedencia por ejecución.",
+    "Rechazo de raízv2 por r251 no se resuelve quitando archivos/campos o recalculando historia.",
+    "Custodio/anclas/backup independiente completo/retención/accesos/llaves/RPO-RTO reales pendientes.",
+    "Roles/índices productivos, migración, carga/rendimiento causal, aceptación manual/dispositivos/Safari y auditoría independiente pendientes.",
+    "Dos moderadas dev y gate de mutabilidad exit1 pendientes; gates/cuotas/timeouts intactos."
+  ],
+  "operacion": {
+    "publicadoGitHub": true,
+    "actualizacionConLease": true,
+    "merge": false,
+    "RenderDesplegado": false,
+    "RenderVerificado": false,
+    "mainEmpresarialBlusheaModificados": false,
+    "datosRealesAlterados": false,
+    "nuevosServiciosOCambiosDePlan": false,
+    "tareaActiva": true
+  },
+  "siguiente": "Verificar HEAD/base/#389/#407/CI/checkpoint; ampliar matriz a otros diarios y backend/cadena V81 con dependencias y SHAs exactos, y cubrir confirmaciones históricas pendientes; sin declarar compatibilidad global.",
+  "matrizLocalCompleta": {
+    "version": 1,
+    "alcance": "LECTOR_DIARIO_RESTITUCION_Y_COPIA",
+    "datos": "sinteticos",
+    "runtime": {
+      "node": "v24.24.0",
+      "v8": "13.6.233.17-node.66",
+      "ejecucion": "Node VM de fuentes JavaScript fijadas; no navegador ni binario completo"
+    },
+    "catalogoSHA256": "cfd39e97cada0d81e7bed531d036821acae1ab517d000729f4adefa212c629e4",
+    "artefactos": [
+      {
+        "id": "r251",
+        "commit": "7fe24a8bd29e1f51834858463044227ca643df9b",
+        "archivo": "restitucion-r251.js.txt",
+        "gitBlob": "d8b2ba2a22abd2df1ec06a580006b9da842551cd",
+        "sha256": "e894be42d7ef6387a7943db2ac58aac7b08f39400c14b1c1f1a16397bedb23cb"
+      },
+      {
+        "id": "r252",
+        "commit": "7caad0bec88a80a9ca555a047505b79e7bdb679c",
+        "archivo": "restitucion-r252.js.txt",
+        "gitBlob": "e69d1f4a7d781ebd4507c5770b1348e1969f07e1",
+        "sha256": "dffaad940e9fa9d9f3a442ad6234d1a852462a5621c3ab3ee7b1352e63e13212"
+      },
+      {
+        "id": "entrada_r256",
+        "commit": "5b6629df942619b81a3734f13cad9664d95e6653",
+        "archivo": "ACTUAL",
+        "gitBlob": "e69d1f4a7d781ebd4507c5770b1348e1969f07e1",
+        "sha256": "dffaad940e9fa9d9f3a442ad6234d1a852462a5621c3ab3ee7b1352e63e13212"
+      }
+    ],
+    "helperPortable": {
+      "commit": "5b6629df942619b81a3734f13cad9664d95e6653",
+      "rutaFuente": "public/finanzas-personales-diario-portable.js",
+      "gitBlob": "9a35e986d63e3aa2126b4910d93ec0ea230c91cb",
+      "sha256": "2ca4463c3e5d5d92b899750250b860f37173edaf002583afa4c53f9caa6d5624"
+    },
+    "fixtures": [
+      {
+        "id": "V1_CONFIRMADA",
+        "version": 1,
+        "valido": true,
+        "entradaSHA256": "94d74c08318ca3c44b863ddbdad3e874e4d60d81e245ef78958630f6b36a3031"
+      },
+      {
+        "id": "V1_CIERRE",
+        "version": 1,
+        "valido": true,
+        "entradaSHA256": "d43a49e29a6d7e272bc8eb635aaed19bbb735d2589fc1e61973e5804948f67b5"
+      },
+      {
+        "id": "V2_ARCHIVO_MIXTO",
+        "version": 2,
+        "valido": true,
+        "entradaSHA256": "8689ca3703a0bce8344fe1a8d60f4d7da486e91a09580df9c7a4774f05432910"
+      },
+      {
+        "id": "V2_ARCHIVO_AUSENTE",
+        "version": 2,
+        "valido": false,
+        "entradaSHA256": "47f3fce16af4371c33f0cba22c1682f2a3e706c54f1a855d44aacb7c29e0802a"
+      },
+      {
+        "id": "V2_ARCHIVO_ALTERADO",
+        "version": 2,
+        "valido": false,
+        "entradaSHA256": "f767231110381b3b190ea4fe839ac65b9c8d1288e78953a0dc65d978fc855ddb"
+      },
+      {
+        "id": "V1_PROPIETARIO_AJENO",
+        "version": 1,
+        "valido": false,
+        "entradaSHA256": "7a38edeafc419188bc94356135cb066d81a7e85c062939a0de6198484473485e"
+      },
+      {
+        "id": "V1_RECIBO_ALTERADO",
+        "version": 1,
+        "valido": false,
+        "entradaSHA256": "0c370b1be05f91cc58c0661623862470e8d227392cf594387e61060b979495cc"
+      }
+    ],
+    "lecturas": [
+      {
+        "artefacto": "r251",
+        "fixture": "V1_CONFIRMADA",
+        "entradaSHA256": "94d74c08318ca3c44b863ddbdad3e874e4d60d81e245ef78958630f6b36a3031",
+        "originalesIntactos": true,
+        "escrituras": 0,
+        "resultado": "ACEPTA_LECTURA",
+        "esperado": "ACEPTA_LECTURA",
+        "coincide": true,
+        "entradas": 1
+      },
+      {
+        "artefacto": "r251",
+        "fixture": "V1_CIERRE",
+        "entradaSHA256": "d43a49e29a6d7e272bc8eb635aaed19bbb735d2589fc1e61973e5804948f67b5",
+        "originalesIntactos": true,
+        "escrituras": 0,
+        "resultado": "ACEPTA_LECTURA",
+        "esperado": "ACEPTA_LECTURA",
+        "coincide": true,
+        "entradas": 1
+      },
+      {
+        "artefacto": "r251",
+        "fixture": "V2_ARCHIVO_MIXTO",
+        "entradaSHA256": "8689ca3703a0bce8344fe1a8d60f4d7da486e91a09580df9c7a4774f05432910",
+        "originalesIntactos": true,
+        "escrituras": 0,
+        "resultado": "RECHAZA_CONSERVANDO",
+        "esperado": "RECHAZA_CONSERVANDO",
+        "coincide": true,
+        "entradas": 0
+      },
+      {
+        "artefacto": "r251",
+        "fixture": "V2_ARCHIVO_AUSENTE",
+        "entradaSHA256": "47f3fce16af4371c33f0cba22c1682f2a3e706c54f1a855d44aacb7c29e0802a",
+        "originalesIntactos": true,
+        "escrituras": 0,
+        "resultado": "RECHAZA_CONSERVANDO",
+        "esperado": "RECHAZA_CONSERVANDO",
+        "coincide": true,
+        "entradas": 0
+      },
+      {
+        "artefacto": "r251",
+        "fixture": "V2_ARCHIVO_ALTERADO",
+        "entradaSHA256": "f767231110381b3b190ea4fe839ac65b9c8d1288e78953a0dc65d978fc855ddb",
+        "originalesIntactos": true,
+        "escrituras": 0,
+        "resultado": "RECHAZA_CONSERVANDO",
+        "esperado": "RECHAZA_CONSERVANDO",
+        "coincide": true,
+        "entradas": 0
+      },
+      {
+        "artefacto": "r251",
+        "fixture": "V1_PROPIETARIO_AJENO",
+        "entradaSHA256": "7a38edeafc419188bc94356135cb066d81a7e85c062939a0de6198484473485e",
+        "originalesIntactos": true,
+        "escrituras": 0,
+        "resultado": "RECHAZA_CONSERVANDO",
+        "esperado": "RECHAZA_CONSERVANDO",
+        "coincide": true,
+        "entradas": 0
+      },
+      {
+        "artefacto": "r251",
+        "fixture": "V1_RECIBO_ALTERADO",
+        "entradaSHA256": "0c370b1be05f91cc58c0661623862470e8d227392cf594387e61060b979495cc",
+        "originalesIntactos": true,
+        "escrituras": 0,
+        "resultado": "RECHAZA_CONSERVANDO",
+        "esperado": "RECHAZA_CONSERVANDO",
+        "coincide": true,
+        "entradas": 0
+      },
+      {
+        "artefacto": "r252",
+        "fixture": "V1_CONFIRMADA",
+        "entradaSHA256": "94d74c08318ca3c44b863ddbdad3e874e4d60d81e245ef78958630f6b36a3031",
+        "originalesIntactos": true,
+        "escrituras": 0,
+        "resultado": "ACEPTA_LECTURA",
+        "esperado": "ACEPTA_LECTURA",
+        "coincide": true,
+        "entradas": 1
+      },
+      {
+        "artefacto": "r252",
+        "fixture": "V1_CIERRE",
+        "entradaSHA256": "d43a49e29a6d7e272bc8eb635aaed19bbb735d2589fc1e61973e5804948f67b5",
+        "originalesIntactos": true,
+        "escrituras": 0,
+        "resultado": "ACEPTA_LECTURA",
+        "esperado": "ACEPTA_LECTURA",
+        "coincide": true,
+        "entradas": 1
+      },
+      {
+        "artefacto": "r252",
+        "fixture": "V2_ARCHIVO_MIXTO",
+        "entradaSHA256": "8689ca3703a0bce8344fe1a8d60f4d7da486e91a09580df9c7a4774f05432910",
+        "originalesIntactos": true,
+        "escrituras": 0,
+        "resultado": "ACEPTA_LECTURA",
+        "esperado": "ACEPTA_LECTURA",
+        "coincide": true,
+        "entradas": 2
+      },
+      {
+        "artefacto": "r252",
+        "fixture": "V2_ARCHIVO_AUSENTE",
+        "entradaSHA256": "47f3fce16af4371c33f0cba22c1682f2a3e706c54f1a855d44aacb7c29e0802a",
+        "originalesIntactos": true,
+        "escrituras": 0,
+        "resultado": "RECHAZA_CONSERVANDO",
+        "esperado": "RECHAZA_CONSERVANDO",
+        "coincide": true,
+        "entradas": 0
+      },
+      {
+        "artefacto": "r252",
+        "fixture": "V2_ARCHIVO_ALTERADO",
+        "entradaSHA256": "f767231110381b3b190ea4fe839ac65b9c8d1288e78953a0dc65d978fc855ddb",
+        "originalesIntactos": true,
+        "escrituras": 0,
+        "resultado": "RECHAZA_CONSERVANDO",
+        "esperado": "RECHAZA_CONSERVANDO",
+        "coincide": true,
+        "entradas": 0
+      },
+      {
+        "artefacto": "r252",
+        "fixture": "V1_PROPIETARIO_AJENO",
+        "entradaSHA256": "7a38edeafc419188bc94356135cb066d81a7e85c062939a0de6198484473485e",
+        "originalesIntactos": true,
+        "escrituras": 0,
+        "resultado": "RECHAZA_CONSERVANDO",
+        "esperado": "RECHAZA_CONSERVANDO",
+        "coincide": true,
+        "entradas": 0
+      },
+      {
+        "artefacto": "r252",
+        "fixture": "V1_RECIBO_ALTERADO",
+        "entradaSHA256": "0c370b1be05f91cc58c0661623862470e8d227392cf594387e61060b979495cc",
+        "originalesIntactos": true,
+        "escrituras": 0,
+        "resultado": "RECHAZA_CONSERVANDO",
+        "esperado": "RECHAZA_CONSERVANDO",
+        "coincide": true,
+        "entradas": 0
+      },
+      {
+        "artefacto": "entrada_r256",
+        "fixture": "V1_CONFIRMADA",
+        "entradaSHA256": "94d74c08318ca3c44b863ddbdad3e874e4d60d81e245ef78958630f6b36a3031",
+        "originalesIntactos": true,
+        "escrituras": 0,
+        "resultado": "ACEPTA_LECTURA",
+        "esperado": "ACEPTA_LECTURA",
+        "coincide": true,
+        "entradas": 1
+      },
+      {
+        "artefacto": "entrada_r256",
+        "fixture": "V1_CIERRE",
+        "entradaSHA256": "d43a49e29a6d7e272bc8eb635aaed19bbb735d2589fc1e61973e5804948f67b5",
+        "originalesIntactos": true,
+        "escrituras": 0,
+        "resultado": "ACEPTA_LECTURA",
+        "esperado": "ACEPTA_LECTURA",
+        "coincide": true,
+        "entradas": 1
+      },
+      {
+        "artefacto": "entrada_r256",
+        "fixture": "V2_ARCHIVO_MIXTO",
+        "entradaSHA256": "8689ca3703a0bce8344fe1a8d60f4d7da486e91a09580df9c7a4774f05432910",
+        "originalesIntactos": true,
+        "escrituras": 0,
+        "resultado": "ACEPTA_LECTURA",
+        "esperado": "ACEPTA_LECTURA",
+        "coincide": true,
+        "entradas": 2
+      },
+      {
+        "artefacto": "entrada_r256",
+        "fixture": "V2_ARCHIVO_AUSENTE",
+        "entradaSHA256": "47f3fce16af4371c33f0cba22c1682f2a3e706c54f1a855d44aacb7c29e0802a",
+        "originalesIntactos": true,
+        "escrituras": 0,
+        "resultado": "RECHAZA_CONSERVANDO",
+        "esperado": "RECHAZA_CONSERVANDO",
+        "coincide": true,
+        "entradas": 0
+      },
+      {
+        "artefacto": "entrada_r256",
+        "fixture": "V2_ARCHIVO_ALTERADO",
+        "entradaSHA256": "f767231110381b3b190ea4fe839ac65b9c8d1288e78953a0dc65d978fc855ddb",
+        "originalesIntactos": true,
+        "escrituras": 0,
+        "resultado": "RECHAZA_CONSERVANDO",
+        "esperado": "RECHAZA_CONSERVANDO",
+        "coincide": true,
+        "entradas": 0
+      },
+      {
+        "artefacto": "entrada_r256",
+        "fixture": "V1_PROPIETARIO_AJENO",
+        "entradaSHA256": "7a38edeafc419188bc94356135cb066d81a7e85c062939a0de6198484473485e",
+        "originalesIntactos": true,
+        "escrituras": 0,
+        "resultado": "RECHAZA_CONSERVANDO",
+        "esperado": "RECHAZA_CONSERVANDO",
+        "coincide": true,
+        "entradas": 0
+      },
+      {
+        "artefacto": "entrada_r256",
+        "fixture": "V1_RECIBO_ALTERADO",
+        "entradaSHA256": "0c370b1be05f91cc58c0661623862470e8d227392cf594387e61060b979495cc",
+        "originalesIntactos": true,
+        "escrituras": 0,
+        "resultado": "RECHAZA_CONSERVANDO",
+        "esperado": "RECHAZA_CONSERVANDO",
+        "coincide": true,
+        "entradas": 0
+      }
+    ],
+    "copias": [
+      {
+        "artefacto": "r251",
+        "fixture": "V1_CONFIRMADA",
+        "copiaSHA256": "9d2be31c2a93c4a08c1ce32bb800c536265f0063a6edcb684b337a37d3122791",
+        "cifrado": "AES-256-GCM",
+        "helperCommit": "5b6629df942619b81a3734f13cad9664d95e6653",
+        "resultado": "INSTALA_PENDIENTE",
+        "esperado": "INSTALA_PENDIENTE",
+        "coincide": true,
+        "pendientes": 1,
+        "fuenteExacta": true,
+        "reimportacionIdempotente": true,
+        "destinoVacioSiRechaza": null,
+        "origenIntacto": true,
+        "peticionesHTTP": 0
+      },
+      {
+        "artefacto": "r252",
+        "fixture": "V1_CONFIRMADA",
+        "copiaSHA256": "9d2be31c2a93c4a08c1ce32bb800c536265f0063a6edcb684b337a37d3122791",
+        "cifrado": "AES-256-GCM",
+        "helperCommit": "5b6629df942619b81a3734f13cad9664d95e6653",
+        "resultado": "INSTALA_PENDIENTE",
+        "esperado": "INSTALA_PENDIENTE",
+        "coincide": true,
+        "pendientes": 1,
+        "fuenteExacta": true,
+        "reimportacionIdempotente": true,
+        "destinoVacioSiRechaza": null,
+        "origenIntacto": true,
+        "peticionesHTTP": 0
+      },
+      {
+        "artefacto": "entrada_r256",
+        "fixture": "V1_CONFIRMADA",
+        "copiaSHA256": "9d2be31c2a93c4a08c1ce32bb800c536265f0063a6edcb684b337a37d3122791",
+        "cifrado": "AES-256-GCM",
+        "helperCommit": "5b6629df942619b81a3734f13cad9664d95e6653",
+        "resultado": "INSTALA_PENDIENTE",
+        "esperado": "INSTALA_PENDIENTE",
+        "coincide": true,
+        "pendientes": 1,
+        "fuenteExacta": true,
+        "reimportacionIdempotente": true,
+        "destinoVacioSiRechaza": null,
+        "origenIntacto": true,
+        "peticionesHTTP": 0
+      },
+      {
+        "artefacto": "r251",
+        "fixture": "V1_CIERRE",
+        "copiaSHA256": "02b52516bc517c173ce9cff44c4e75dc012d502cc5d1b3cc8fd0d798524dd2cc",
+        "cifrado": "AES-256-GCM",
+        "helperCommit": "5b6629df942619b81a3734f13cad9664d95e6653",
+        "resultado": "INSTALA_PENDIENTE",
+        "esperado": "INSTALA_PENDIENTE",
+        "coincide": true,
+        "pendientes": 1,
+        "fuenteExacta": true,
+        "reimportacionIdempotente": true,
+        "destinoVacioSiRechaza": null,
+        "origenIntacto": true,
+        "peticionesHTTP": 0
+      },
+      {
+        "artefacto": "r252",
+        "fixture": "V1_CIERRE",
+        "copiaSHA256": "02b52516bc517c173ce9cff44c4e75dc012d502cc5d1b3cc8fd0d798524dd2cc",
+        "cifrado": "AES-256-GCM",
+        "helperCommit": "5b6629df942619b81a3734f13cad9664d95e6653",
+        "resultado": "INSTALA_PENDIENTE",
+        "esperado": "INSTALA_PENDIENTE",
+        "coincide": true,
+        "pendientes": 1,
+        "fuenteExacta": true,
+        "reimportacionIdempotente": true,
+        "destinoVacioSiRechaza": null,
+        "origenIntacto": true,
+        "peticionesHTTP": 0
+      },
+      {
+        "artefacto": "entrada_r256",
+        "fixture": "V1_CIERRE",
+        "copiaSHA256": "02b52516bc517c173ce9cff44c4e75dc012d502cc5d1b3cc8fd0d798524dd2cc",
+        "cifrado": "AES-256-GCM",
+        "helperCommit": "5b6629df942619b81a3734f13cad9664d95e6653",
+        "resultado": "INSTALA_PENDIENTE",
+        "esperado": "INSTALA_PENDIENTE",
+        "coincide": true,
+        "pendientes": 1,
+        "fuenteExacta": true,
+        "reimportacionIdempotente": true,
+        "destinoVacioSiRechaza": null,
+        "origenIntacto": true,
+        "peticionesHTTP": 0
+      },
+      {
+        "artefacto": "r251",
+        "fixture": "V2_ARCHIVO_MIXTO",
+        "copiaSHA256": "fa6da73f17a0def4119a9320d794b81eb731482aab925a254437fae5ed1b1920",
+        "cifrado": "AES-256-GCM",
+        "helperCommit": "5b6629df942619b81a3734f13cad9664d95e6653",
+        "resultado": "RECHAZA_SIN_INSTALAR",
+        "esperado": "RECHAZA_SIN_INSTALAR",
+        "coincide": true,
+        "pendientes": 0,
+        "fuenteExacta": false,
+        "reimportacionIdempotente": false,
+        "destinoVacioSiRechaza": true,
+        "origenIntacto": true,
+        "peticionesHTTP": 0
+      },
+      {
+        "artefacto": "r252",
+        "fixture": "V2_ARCHIVO_MIXTO",
+        "copiaSHA256": "fa6da73f17a0def4119a9320d794b81eb731482aab925a254437fae5ed1b1920",
+        "cifrado": "AES-256-GCM",
+        "helperCommit": "5b6629df942619b81a3734f13cad9664d95e6653",
+        "resultado": "INSTALA_PENDIENTE",
+        "esperado": "INSTALA_PENDIENTE",
+        "coincide": true,
+        "pendientes": 2,
+        "fuenteExacta": true,
+        "reimportacionIdempotente": true,
+        "destinoVacioSiRechaza": null,
+        "origenIntacto": true,
+        "peticionesHTTP": 0
+      },
+      {
+        "artefacto": "entrada_r256",
+        "fixture": "V2_ARCHIVO_MIXTO",
+        "copiaSHA256": "fa6da73f17a0def4119a9320d794b81eb731482aab925a254437fae5ed1b1920",
+        "cifrado": "AES-256-GCM",
+        "helperCommit": "5b6629df942619b81a3734f13cad9664d95e6653",
+        "resultado": "INSTALA_PENDIENTE",
+        "esperado": "INSTALA_PENDIENTE",
+        "coincide": true,
+        "pendientes": 2,
+        "fuenteExacta": true,
+        "reimportacionIdempotente": true,
+        "destinoVacioSiRechaza": null,
+        "origenIntacto": true,
+        "peticionesHTTP": 0
+      }
+    ],
+    "coincidenTodos": true,
+    "incompatibilidadConfirmada": "r251 rechaza raíz v2 y su copia sin retirar ni convertir archivos",
+    "modificaCaja": false,
+    "peticionesHTTP": 0,
+    "escriturasFuentesFilesystem": 0,
+    "autorizaRollback": false,
+    "autorizaMigracion": false,
+    "autorizaDespliegue": false,
+    "certificaAplicacionCompleta": false,
+    "certificaEstadoProductivo": false
+  }
+}

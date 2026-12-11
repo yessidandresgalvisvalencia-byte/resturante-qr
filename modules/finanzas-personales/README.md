@@ -37,6 +37,10 @@ En Patrimonio, consulta el ID original del movimiento por GET. Puedes descargar 
 
 Los nuevos vínculos conservan contexto mínimo privado y hash de referencia; diagnóstico y conciliación validan prueba completa antes de usarla. GET `/api/finanzas-personales/v81/vinculos-historicos/recibos/:movimientoId` recupera el recibo del propietario sin claves contextual/idempotente ni POST, incluso con cuenta retirada. No acredita saldo ni altera caja. Legados mantienen originales sin contexto inventado; prueba parcial/manipulada bloquea. [Contrato, aceptación, compatibilidad y límites](CONTEXTO_VINCULOS_HISTORICOS_V81.md), [evidencia r255](evidencias/CONTEXTO_VINCULOS_HISTORICOS_R255.json). Interfaz específica de recuperación pendiente. Un hash local no sustituye ancla/custodio independiente; control total de DB permite recalcular o retirar los tres campos. Desarrollo publicado en GitHub; sin despliegue.
 
+## Matriz ejecutable de artefactos del diario de restitución V81
+
+[CLI, catálogo y criterios](MATRIZ_ARTEFACTOS_DIARIO_RESTITUCION_V81.md) ejecutan fuentes JavaScript exactas identificadas por commit/blob Git/SHA256 contra diarios y copias sintéticos:21 lecturas/9 cruces, sin HTTP ni DB. Se confirma que r251 rechaza archivo v2/copia; no retirar archivos ni campos para regresar de versión. [Evidencia completa r257](evidencias/MATRIZ_ARTEFACTOS_DIARIO_R257.json). No certifica aplicación/bundle completo ni compatibilidad global, y no autoriza rollback, migración o despliegue.
+
 ## Compatibilidad conservadora de lectura V81
 
 Los lectores, recibos y escritor rechazan campos persistidos desconocidos en eventos/cabezas sin eliminar ni reparar datos. El diagnóstico interno por propietario analiza una instantánea acotada, enumera capacidades y compara perfiles de contrato: [COMPATIBILIDAD_LECTURA_LEDGER_V81.md](COMPATIBILIDAD_LECTURA_LEDGER_V81.md). Una cadena vacía no demuestra compatibilidad. Ningún resultado autoriza migración/despliegue ni certifica binarios antiguos o la operación productiva. No hay nueva ruta pública.
