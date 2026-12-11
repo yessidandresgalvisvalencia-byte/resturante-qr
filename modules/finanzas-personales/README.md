@@ -21,6 +21,10 @@ Las rutas del ledger V81 están protegidas por `personalAuth` y `entitlement` (J
 
 **Limitaciones pendientes:** autenticación de extremos HTTP con token real y revocación bajo carga, rate limiting específico de escrituras V81, conciliación contra el libro personal existente, monitoreo, copias de seguridad y ejercicios de recuperación. Este ledger no se incorpora automáticamente al saldo de caja existente.
 
+## Restitución V81 y recibos (desarrollo, sin despliegue)
+
+POST `/api/finanzas-personales/v81/restituciones` recibe la anulación exacta, su hash, clave estable y confirmación explícita. GET `/api/finanzas-personales/v81/restituciones/recibos/:id` recupera la confirmación histórica propia sin reenviar escrituras ni certificar el estado actual. Ambas rutas requieren JWT, entitlement y el limitador V81. No modifican caja. Contrato, casos de fallo y pendientes de UI/auditoría contextual: [RESTITUCION_LEDGER_HTTP_V81.md](RESTITUCION_LEDGER_HTTP_V81.md). No habilitar en producción hasta resolver compatibilidad y la matriz completa.
+
 ## Limitador de escrituras V81 — requisitos de producción
 
 En `NODE_ENV=production`, la ruta `POST /api/finanzas-personales/v81/movimientos` exige `GRUK_V81_RATE_LIMIT_MODE=redis` y un cliente Redis listo e inyectado en `app.locals.redisV81`. Si falta cualquiera, responde `503` y no escribe movimientos. El modo local queda reservado para desarrollo y pruebas: **no** asegura una cuota global entre servidores. El cliente debe inicializarse con `iniciarRedisV81(app,{crearCliente})` usando `GRUK_V81_REDIS_URL` con esquema `rediss://` (TLS en producción). El proyecto compartido todavía **no** incorpora una dependencia concreta de Redis ni llama ese inicializador en `app.js`: no activar el modo distribuido en producción hasta implementar y verificar ambos pasos.

@@ -4,9 +4,9 @@
 
 HEAD e40c37a/base652126a verificados, CI48712110371 success; #389 abierto/no fusionado y #407 abierto/cuatro comentarios sin evidencia independiente nueva. [RESTITUCION_LEDGER_HTTP_V81.md](RESTITUCION_LEDGER_HTTP_V81.md) conserva contrato, plan, criterios y límites.
 
-Un bloque de API privada/recibos en validación: POST de restitución exacta y GET propio sin reenvío/escritura, snapshot con cadena/cabeza/C2, recibo histórico por lista explícita sin certificar estado actual/caja. JWT+entitlement, no-store antes de auth y limitador seleccionado V81.11 nuevas/30 dirigidas y local2485/9, ci:personal349/4, cero fallos. HTTP real con JWT/Mongo y CI exacta pendientes hasta cierre. UI/selección/captura contextual protegida todavía pendientes, sin afirmar recuperación accesible completa.
+Un bloque completo de API privada/recibos: POST de restitución exacta y GET propio sin reenvío/escritura, snapshot con cadena/cabeza/C2, recibo histórico por lista explícita sin certificar estado actual/caja. JWT+entitlement, no-store antes de auth y limitador seleccionado V81.11 nuevas/30 dirigidas y local2485/9, ci:personal349/4, cero fallos. Fuente1e101567fd08dea4f380df55cd77a7c9b4e5f603/árbol31a0f64; CI48712931576/48712931655 success12/12. Mongo111/111 y navegador33/33 (96847ms/120000ms), aislado5/5. HTTP real con JWT/token antiguo401/aislamiento/concurrencia/GET8 e histórico5 sin escribir aprobado. Copia68 colecciones/189 documentos intacta, restauración1500ms. Evidencia: evidencias/RESTITUCION_LEDGER_HTTP_R244.json. UI/selección/captura contextual protegida todavía pendientes, sin afirmar recuperación accesible completa.
 
-Siguiente: CI y evidencia; completar selección/confirmación/UI y auditoría contextual, luego dispositivos/ciclos de cuentas/migración/matriz. #407/custodio independiente/retención/RPO-RTO/roles productivos/carga/compatibilidad y moderadas dev pendientes. Sin merge/Render/datos reales/costos. Tarea activa.
+Siguiente: confirmar CI propia del checkpoint; completar selección/confirmación/UI y auditoría contextual, luego dispositivos/ciclos de cuentas/migración/matriz. #407/custodio independiente/retención/RPO-RTO/roles productivos/carga/compatibilidad y moderadas dev pendientes. Sin merge/Render/datos reales/costos. Tarea activa.
 
 ## Antecedente r243 — 10 de diciembre de2026 (Colombia)
 
