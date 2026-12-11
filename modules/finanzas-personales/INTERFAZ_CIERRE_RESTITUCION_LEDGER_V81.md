@@ -31,3 +31,7 @@ Integración añadida: UI real recupera cierre contextual r250 por GET con Mongo
 localStorage activo/procedencia no cifrados; archivo exportado cifrado no prueba custodia independiente ni resistencia a XSS/equipo comprometido. Web Locks/fotografías no sustituyen transacciones ni autenticación del servidor. Aprobación visual manual/dispositivos físicos, estabilidad/carga y cierre en navegadores sin Web Locks pendientes.
 
 Después de CI/evidencia/checkpoint: archivo explícito por páginas/capacidad100 conservando originales, cobertura contextual V81 restante, aceptación visual/dispositivos y matriz/migración/compatibilidad/carga. #407/custodio/anclas/copias independientes reales/retención/accesos/llaves/RPO-RTO/roles e índices productivos/auditoría independiente y dos moderadas dev siguen pendientes. Sin merge/Render/main/Empresarial/Blushéa/datos reales/costos ni garantías absolutas. Tarea activa.
+
+## Incidencia inicial de CI
+
+Fuente inicial389bcd9ec76dda3908634ad3fc29a091cd3e4ffa: el job Chromium aislado48776726919/job149954405411 falló porque el fixture nuevo importaba cadenaEventosV81 y su dependencia mongoose, ausente deliberadamente en ese job. Se construye ahora solo el recibo público con tupla/hash y compromiso opaco sintético mediante node:crypto, como el mock de restitución existente; no importa módulos backend. Esto no prueba captura contextual real: la valida el ensayo HTTP/Mongo separado. Se mantienen todos los escenarios y timeouts, sin instalar dependencias ni cambiar workflow/gates.
