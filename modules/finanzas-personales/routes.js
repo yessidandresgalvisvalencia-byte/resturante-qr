@@ -15,6 +15,7 @@ router.get("/transferencias/:externalId/cierres",(req,res,next)=>{res.set("Cache
 router.get("/transferencias/:externalId/historial",(req,res,next)=>{res.set("Cache-Control","private, no-store");return next();});
 router.get("/transferencias/originales",(req,res,next)=>{res.set("Cache-Control","private, no-store");return next();});
 router.use("/v81/restituciones",(req,res,next)=>{res.set("Cache-Control","private, no-store, max-age=0");next();});
+router.use("/v81/movimientos",(req,res,next)=>{res.set("Cache-Control","private, no-store, max-age=0");next();});
 router.use(auth,entitlement);
 // Las respuestas privadas no deben persistir en cachés del navegador ni de intermediarios.
 router.use((req,res,next)=>{
