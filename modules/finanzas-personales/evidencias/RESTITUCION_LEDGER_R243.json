@@ -1,0 +1,255 @@
+{
+  "revision": "r243",
+  "fechaColombia": "2026-12-10",
+  "alcance": "Un bloque backend: restitución append-only de anulaciones V81; sin nueva ruta HTTP/UI ni integración de caja",
+  "entrada": {
+    "head": "0e7f0f130dfb0349dd312c02fa7abef3db0b826d",
+    "arbol": "94e943b0f4effa4cb2f4e158bef07dfc881dcb39",
+    "base": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "pr": 389,
+    "incidenciaLiberacion": 407,
+    "ci": 48701987719
+  },
+  "fuente": {
+    "sha": "d120dd583b7613b788b3a30b278413c75c5e0dce",
+    "arbol": "57c3bc8755194f895e78145ad88762ce0018fd20"
+  },
+  "falloInicial": {
+    "sha": "373c2b12fe81801e28e7df1a8beacded700afba1",
+    "arbol": "5ec21b6baac58862e1f25bcf8662607559c1fe2e",
+    "run": 48710345459,
+    "job": 149731774958,
+    "motivo": "Rechazo409 correcto con mensaje distinto al contrato existente de referencia ajena",
+    "correccion": "Restablecer mensajes de referencia inexistente/ya anulada, manteniendo validaciones semánticas y aserciones originales"
+  },
+  "pruebas": {
+    "nuevas": 19,
+    "dirigidas": 35,
+    "localModulo": {
+      "aprobadas": 2474,
+      "omitidas": 9,
+      "fallos": 0,
+      "duracionMs": 24792.246268
+    },
+    "ciPersonal": {
+      "aprobadas": 349,
+      "omitidas": 4,
+      "fallos": 0,
+      "duracionMs": 2920.311259
+    },
+    "ciModulo": {
+      "aprobadas": 2474,
+      "omitidas": 9,
+      "fallos": 0,
+      "duracionMs": 68471.692266
+    },
+    "nucleo": 85,
+    "contratosSeguridad": 61,
+    "navegadorAislado": {
+      "aprobadas": 5,
+      "fallos": 0
+    },
+    "mongo": {
+      "aprobadas": 111,
+      "fallos": 0,
+      "omitidas": 0,
+      "duracionMs": 107478.44482
+    },
+    "navegadorBackend": {
+      "aprobadas": 33,
+      "fallos": 0,
+      "omitidas": 0,
+      "duracionMs": 114000.733021,
+      "limiteMs": 120000
+    }
+  },
+  "compatibilidad": {
+    "hashPrevio": "0c4daaf0f4f08a679dc99ee7ead78f4d50703b962a38185d2e104566e9838132",
+    "indiceAnulacionConservado": true,
+    "indiceNuevo": "fp_v81_restauracion_unica_v1",
+    "provisionAdministrativaPendienteProduccion": true,
+    "lectorAnteriorNoCompatibleConRestauracion": true
+  },
+  "limites": [
+    "C2 V81 separado de caja y Disponible Hoy; saldos sintéticos95/99 centavos no acreditan saldo bancario",
+    "Componente backend integrado y probado; API privada/recibos/HTTP autenticado/UI/dispositivos de restitución aún pendientes",
+    "Cadena completa O(n), sin evidencia de millón de usuarios ni carga productiva",
+    "Ensayo aislado no acredita custodio independiente, retención/acceso/claves separados ni RPO/RTO de producción",
+    "Gate --enforce conserva exit1 por permisos/anclas/cobertura real faltantes; #407 abierto",
+    "Producción0 vulnerabilidades según CI; dos moderadas de desarrollo pendientes; sin certificación externa",
+    "Conservar índices/historial y verificar compatibilidad operativa antes de habilitar RESTAURACION; no borrar eventos para regresar a un binario anterior"
+  ],
+  "siguiente": "Confirmar CI propia del checkpoint; completar API privada y consulta de recibo de restitución V81 con JWT/entitlement/limitador distribuido, anulación exacta y confirmación; luego UI/dispositivos. Seguir cuentas/recibos, migración y matriz",
+  "merge": false,
+  "renderDesplegado": false,
+  "autorizaProduccion": false,
+  "tareaActiva": true,
+  "ci": [
+    {
+      "id": 48711325865,
+      "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48711325865",
+      "sha": "d120dd583b7613b788b3a30b278413c75c5e0dce",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 149735074195,
+          "nombre": "auditoria-dependencias",
+          "conclusion": "success"
+        },
+        {
+          "id": 149735074300,
+          "nombre": "pruebas-financieras",
+          "conclusion": "success"
+        },
+        {
+          "id": 149735074324,
+          "nombre": "auditoria-desarrollo",
+          "conclusion": "success"
+        },
+        {
+          "id": 149735074377,
+          "nombre": "concurrencia-mongo",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 48711319858,
+      "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48711319858",
+      "sha": "d120dd583b7613b788b3a30b278413c75c5e0dce",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 149735049675,
+          "nombre": "redis-integration-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149735049876,
+          "nombre": "test-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149735049928,
+          "nombre": "probar-parche-proxy-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149735049948,
+          "nombre": "mongo-privileges-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149735049987,
+          "nombre": "mongo-integration-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149735049998,
+          "nombre": "probar-parches-http-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149735050018,
+          "nombre": "browser-recuperacion-personal-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149735050249,
+          "nombre": "evaluar-remediacion-restante-v81",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "muestra": {
+    "colecciones": 68,
+    "documentos": 189,
+    "restitucionesV81Recuperadas": 2,
+    "ciclosV81Restituidos": 2,
+    "eventosRestitucionV81": 9,
+    "saldoRestituidoV81Centavos": "95",
+    "restitucionV81ModificaCaja": false,
+    "eventosLedgerV81Recuperados": 6,
+    "cabezasLedgerV81Recuperadas": 2,
+    "saldoLedgerV81Centavos": "30",
+    "saldoOtroLedgerV81Centavos": "99",
+    "ledgerV81IntegraCaja": false,
+    "vinculosHistoricosRecuperados": 4,
+    "cuentasVinculosHistoricos": 3,
+    "fuentesHistoricasSinReescribir": 4,
+    "conciliacionesAritmeticasHistoricas": 3,
+    "vinculosModificanSaldo": false,
+    "saldoBancarioHistoricoVerificado": false,
+    "factorLegacyACentavos": "100",
+    "conciliacionesCuenta": 2,
+    "recibosAperturaConciliados": 1,
+    "gastosJuntoAncla": 2,
+    "cajaConciliadaMinor": 1100,
+    "anclaConciliadaMinor": 1150,
+    "disponibleHoyConciliadoMinor": 990,
+    "reciboAntiguoReaplicaSaldo": false,
+    "pagosPrestamoConCaja": 1,
+    "pagosPrestamoHistoricos": 1,
+    "pagosLegadosImputados": 1,
+    "compensacionesPrestamo": 4,
+    "cajaPagosPrestamoMinor": 900,
+    "disponibleHoyPrestamosMinor": 510,
+    "cuotasConCaja": 1,
+    "cuotasHistoricas": 1,
+    "recurrencias": 1,
+    "compensacionesAdicionales": 6,
+    "saldoCuentasAdicionalMinor": "20566",
+    "bienesDeclarados": 1,
+    "inversionesDeclaradas": 1,
+    "eventosPatrimonio": 4,
+    "valorBienesMinor": 7000,
+    "valorInversionesMinor": 5500,
+    "capitalInvertidoMinor": 5000,
+    "resultadoDeclaradoMinor": 500,
+    "cajaPatrimonioMinor": 0,
+    "historicosFuentes": 4,
+    "historicosImportados": 2,
+    "historicosRechazados": 2,
+    "netoHistoricoImportadoMinor": 150,
+    "acreditaCajaHistorica": false,
+    "fuentesPatrimonioHistorico": 8,
+    "copiasPatrimonioHistorico": 4,
+    "fuentesPatrimonialesSinConvertir": 4,
+    "bienesHistoricosMinor": 101,
+    "inversionHistoricaMinor": 250,
+    "capitalHistoricoMinor": 200,
+    "deudaHistoricaMinor": 99,
+    "perfilLiquidezDeclaradaMinor": 50,
+    "cajaAcreditadaPatrimonioHistorico": false,
+    "propietarios": 18,
+    "compensaciones": 15,
+    "saldoCuentasMinor": "41566",
+    "estadoGastoMinor": 800,
+    "anulado": false,
+    "autorizaOperar": false
+  },
+  "respaldo": {
+    "colecciones": 68,
+    "documentos": 189,
+    "capturaMs": 150,
+    "restauracionMs": 1406,
+    "edadRespaldoMs": 1535,
+    "bytes": 243486,
+    "custodiaIndependiente": false,
+    "rpoProduccion": false
+  },
+  "FP_BROWSER_IDENTIDADES": {
+    "cantidad": 48,
+    "preparadas": 48,
+    "consumidas": 48,
+    "concurrencia": 2,
+    "maxEnVuelo": 2,
+    "enVuelo": 0,
+    "duracionPreparacionMs": 6231.129006000001,
+    "altasHttpReales": true,
+    "bcryptRounds": 12,
+    "datos": "sinteticos",
+    "autorizaProduccion": false
+  }
+}
