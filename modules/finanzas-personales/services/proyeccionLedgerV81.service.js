@@ -1,7 +1,7 @@
 "use strict";
 // Estado puro por propietario. La restauración repone el estado inmediatamente anterior
 // a la anulación exacta; conserva el original y no afecta cuentas financieras.
-const TIPOS=new Set(["INGRESO","GASTO","CORRECCION","ANULACION","RESTAURACION"]);
+const TIPOS=new Set(["INGRESO","GASTO","CORRECCION","ANULACION","RESTAURACION","CIERRE_RESTITUCION"]);
 function montoValido(v,cero=false){if(typeof v!=="bigint"||v<0n||!cero&&v===0n)throw new TypeError("El monto debe ser BigInt positivo en centavos");}
 function reconstruirEstado(eventos,usuarioId){
  if(!Array.isArray(eventos)||typeof usuarioId!=="string"||!usuarioId)throw new TypeError("Entrada inválida");
@@ -19,6 +19,10 @@ function reconstruirEstado(eventos,usuarioId){
    anulaciones.set(e.id,{original,anterior:{...actual},hash:e.hashActual,timestamp:e.timestamp,activa:true});actuales.delete(original);continue;
   }
   const anulacion=anulaciones.get(e.corrigeId);
+  if(e.tipo==="CIERRE_RESTITUCION"){
+   if(!anulacion||e.confirmacion!==true||e.anulacionHash!==anulacion.hash||typeof e.motivoCierre!=="string"||e.motivoCierre.trim()!==e.motivoCierre||e.motivoCierre.length<8||e.motivoCierre.length>240||/[\x00-\x1f\x7f]/.test(e.motivoCierre)||!Number.isFinite(Date.parse(e.timestamp))||Date.parse(e.timestamp)<Date.parse(anulacion.timestamp))throw new TypeError("Cierre sin solicitud de restitución propia verificable");
+   continue;
+  }
   if(!anulacion?.activa||!Number.isFinite(Date.parse(e.timestamp))||!Number.isFinite(Date.parse(anulacion.timestamp))||Date.parse(e.timestamp)<Date.parse(anulacion.timestamp)||actuales.has(anulacion.original)||e.confirmacion!==true||typeof e.anulacionHash!=="string"||!/^[a-f0-9]{64}$/.test(e.anulacionHash)||anulacion.hash!==e.anulacionHash)throw new TypeError("Restauración sin anulación exacta vigente o confirmación");
   actuales.set(anulacion.original,{...anulacion.anterior,cicloId:e.id});ciclos.set(e.id,anulacion.original);anulacion.activa=false;
  }

@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r249 — 11 de diciembre de 2026 (Colombia)
+## Corte vigente r250 — 11 de diciembre de 2026 (Colombia)
+
+HEADa660e261/base652126a/árbol25c5023 y CI48740745979 success verificados; #389 abierto/no fusionado y #407 abierto/cuatro comentarios sin evidencia independiente nueva. [CIERRE_RESTITUCION_LEDGER_V81.md](CIERRE_RESTITUCION_LEDGER_V81.md) conserva plan/criterios/compatibilidad/límites.
+
+Un bloque backend en validación: CIERRE_RESTITUCION reserva misma clave con evento0/contexto propio y originales exactos; CAS+INSERT transaccional y único usuario/eventId. C2 sin efecto, API privada/recibo negativo propio, POST tardío409 y replay sin nueva captura.19 nuevas/58 dirigidas, local2557/9 y349/4 aprobadas sin fallos. Integración/CI exacta pendientes. UI todavía no libera ni cierra pendientes;404 no acredita no aplicación.
+
+Siguiente: CI/evidencia/checkpoint; UI explícita de cierre/recibo/diario/control/copias, luego archivo por páginas/cobertura contextual/dispositivos y matriz. #407/custodia/retención/RPO-RTO/roles productivos/compatibilidad/migración/carga/moderadas dev pendientes. Sin merge/Render/datos reales/costos. Tarea activa.
+
+## Antecedente r249 — 11 de diciembre de 2026 (Colombia)
 
 Entrada38c191a9/árbol0ad7193, CI48737597116 success, PR389 abierto/no fusionado/base652126a intacta; #407 abierto/cuatro comentarios sin evidencia independiente nueva. [ESTADO_RESTITUCION_CONCURRENTE_V81.md](ESTADO_RESTITUCION_CONCURRENTE_V81.md) conserva hallazgo, plan, aceptación y límites.
 

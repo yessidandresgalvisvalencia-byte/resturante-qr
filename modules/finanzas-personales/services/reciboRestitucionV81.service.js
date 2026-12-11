@@ -33,4 +33,13 @@ async function consultarElegibles(usuarioId){
   return Object.freeze({integridad:cabeza?"VERIFICADA":"SIN_INICIALIZAR",estado:cabeza?"INICIALIZADO":"SIN_INICIALIZAR",cabeza:cabeza?{version:cabeza.version,hashActual:cabeza.hashActual}:null,elegibles,modificaCaja:false,autorizaRestaurar:false,observacion:"Selección observada en una instantánea; confirmar exige la anulación exacta todavía vigente."});
  });
 }
-module.exports={consultar,consultarElegibles,publico,validarClave};
+function publicoCierre(evento){
+ const A=require("../security/contextoAuditoriaCierreRestitucionV81.service");
+ if(evento?.tipo!=="CIERRE_RESTITUCION"||evento.confirmacion!==true||evento.montoCentavos!==0n||typeof evento.motivoCierre!=="string")throw fallo(409);
+ return Object.freeze({cerrada:true,noAplicada:true,confirmado:false,modificaCaja:false,certificaEstadoActual:false,contextoAuditoria:A.resumen(evento.auditoriaContexto),evento:{id:evento.id,tipo:evento.tipo,montoCentavos:"0",version:evento.version,corrigeId:evento.corrigeId,anulacionHash:evento.anulacionHash,confirmacion:true,motivo:evento.motivo,motivoCierre:evento.motivoCierre,fechaContable:evento.fechaContable,timestamp:evento.timestamp,hashAnterior:evento.hashAnterior,hashActual:evento.hashActual,...A.enlace(evento)}});
+}
+async function consultarCierre(usuarioId,id){
+ if(typeof usuarioId!=="string"||!mongoose.isValidObjectId(usuarioId))throw fallo(401);id=validarClave(id);
+ return leerVerificado(usuarioId,eventos=>{const evento=eventos.find(e=>e.id===id&&e.tipo==="CIERRE_RESTITUCION");if(!evento)throw fallo(404);return publicoCierre(evento);});
+}
+module.exports={consultar,consultarElegibles,publico,validarClave,publicoCierre,consultarCierre};

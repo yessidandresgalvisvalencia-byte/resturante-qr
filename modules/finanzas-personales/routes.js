@@ -53,6 +53,8 @@ const restitucionV81=require("./services/restitucionV81.handler").crear;
 const limiteRestitucionV81=require("./security/limiteSeleccionadoV81.middleware").crearLimiteSeleccionadoV81();
 router.get("/v81/restituciones/elegibles",limiteRestitucionV81,restitucionV81({operacion:"ELEGIBLES"}));
 router.post("/v81/restituciones",limiteRestitucionV81,restitucionV81());
+router.post("/v81/restituciones/cierres",limiteRestitucionV81,require("./services/cierreRestitucionV81.handler").crear());
+router.get("/v81/restituciones/cierres/:id",limiteRestitucionV81,require("./services/cierreRestitucionV81.handler").crear({operacion:"RECIBO"}));
 router.get("/v81/restituciones/recibos/:id",limiteRestitucionV81,restitucionV81({operacion:"RECIBO"}));
 // Escritura V81: la cadena auth + entitlement ya validó el JWT personal.
 router.post("/v81/movimientos",require("./security/limiteSeleccionadoV81.middleware").crearLimiteSeleccionadoV81({clienteRedis:router.redisV81}),require("./services/registroMovimientoV81.handler").crearRegistroMovimientoV81());
