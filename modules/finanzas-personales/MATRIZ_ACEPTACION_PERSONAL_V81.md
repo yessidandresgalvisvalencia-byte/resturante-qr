@@ -4,9 +4,9 @@
 
 HEAD d7f5362/base652126a verificados y CI48713605410 success; #389 abierto/no fusionado, #407 abierto/cuatro comentarios sin evidencia independiente nueva. [SELECCION_RESTITUCION_LEDGER_V81.md](SELECCION_RESTITUCION_LEDGER_V81.md) conserva plan, criterios y límites.
 
-Un bloque de selector privado en validación: GET elegibles con JWT/entitlement/limitador/no-store, snapshot auditado/cabeza/C2; solo anulaciones activas del ciclo vigente y tipo/importe corregidos como texto exacto, sin caja. Lista completa máximo200, exceso o referencias HTTP incompatibles422 sin ocultar históricos. Siete nuevas/42 dirigidas, local2492/9 y349/4 aprobadas sin fallos. Mongo HTTP/CI exacta pendientes; UI y contexto de auditoría todavía pendientes, sin afirmar recuperación accesible completa.
+Un bloque completo de selector privado: GET elegibles con JWT/entitlement/limitador/no-store, snapshot auditado/cabeza/C2; solo anulaciones activas del ciclo vigente y tipo/importe corregidos como texto exacto, sin caja. Lista completa máximo200, exceso o referencias HTTP incompatibles422 sin ocultar históricos. Siete nuevas/42 dirigidas, local2492/9 y349/4 aprobadas sin fallos. Fuente4fce766cdb4b7e78bf8690c5da9bd85c9e086ab1/árbol4210d19; CI48716160144/48716160162 success12/12. Mongo111/111, navegador33/33 (105632ms/120000ms) y aislado5/5. HTTP real confirma cabeza7/opción5 centavos, desaparece en8 y reutilización409 sin escribir. Copia68 colecciones/189 documentos intacta, restauración1443ms. Evidencia: evidencias/SELECCION_RESTITUCION_LEDGER_R245.json; UI y contexto de auditoría todavía pendientes, sin afirmar recuperación accesible completa.
 
-Siguiente: CI y evidencia; UI de selección/confirmación/intención persistida/GET de recuperación, contexto protegido y dispositivos. #407/custodio independiente/retención/RPO-RTO/roles productivos/carga/compatibilidad/migración y moderadas dev pendientes. Gates intactos; sin merge/Render/datos reales/costos. Tarea activa.
+Siguiente: confirmar CI propia del checkpoint; UI de selección/confirmación/intención persistida/GET de recuperación, contexto protegido y dispositivos. #407/custodio independiente/retención/RPO-RTO/roles productivos/carga/compatibilidad/migración y moderadas dev pendientes. Gates intactos; sin merge/Render/datos reales/costos. Tarea activa.
 
 ## Antecedente r244 — 10 de diciembre de 2026 (Colombia)
 
