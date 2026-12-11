@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r246 — 11 de diciembre de 2026 (Colombia)
+## Corte vigente r247 — 11 de diciembre de 2026 (Colombia)
+
+HEAD d25fe7b/base652126a verificados y CI48724640364 success; #389 abierto/no fusionado y #407 abierto/cuatro comentarios sin evidencia independiente nueva. [INTERFAZ_RESTITUCION_LEDGER_V81.md](INTERFAZ_RESTITUCION_LEDGER_V81.md) conserva plan, criterios y límites.
+
+Un bloque de interfaz recuperable en validación: sección Patrimonio, selección propia/importe corregido BigInt, confirmación, intención exacta persistida antes de POST, bloqueo general y recibo propio por GET. Conserva pendientes y recibos, no limpia ni reenvía automáticamente. Web Locks por dueño; fallo/corrupción/capacidad bloquean sin borrar datos.12 nuevas/21 dirigidas aprobadas; local2513/9 y349/4 sin fallos; CI HTTP/Mongo/Chromium pendientes. Chromium local ausente no se cuenta como validación.
+
+Siguiente: CI/evidencia; cierre no aplicado auditable, archivo/copia cifrada del nuevo diario, cobertura contextual restante y aceptación visual/dispositivos físicos. #407/custodia/retención/RPO-RTO/roles productivos/carga/compatibilidad/migración y moderadas dev pendientes. Gates intactos; sin merge/Render/datos reales/costos. Tarea activa.
+
+## Antecedente r246 — 11 de diciembre de 2026 (Colombia)
 
 HEAD3869e37/base652126a verificados y CI48716886050 success; #389 abierto/no fusionado, #407 abierto/cuatro comentarios sin evidencia independiente nueva. [CONTEXTO_RESTITUCION_LEDGER_V81.md](CONTEXTO_RESTITUCION_LEDGER_V81.md) conserva plan, criterios y límites.
 
