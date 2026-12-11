@@ -1,6 +1,19 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r254 — 11 de diciembre de 2026 (Colombia)
+## Corte vigente r255 — 11 de diciembre de 2026 (Colombia)
+
+Entrada b52053f329d6cdc14247f5b6799308cd2e1c2d3f/árbol5f9238ad7eedb2428f0f173e28da285ffb3a994c y CI48828924615 success verificados. PR389 abierto/no fusionado, base personal652126a03f19fbec3c529cad1e84bff11cd3699e intacta. #407/cuerpo/cuatro comentarios revisados al entrar y al cierre sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz revisados; sin AGENTS.md local. gastoInteligentePersonal.service.js conserva horizonte futuro/compra estricta ya resueltos; no repetir r254.
+
+Un bloque: nuevos vínculos históricos V81 conservan contexto mínimo por dueño/día/dominio y hash de referencia de evidencia, fecha e idempotencia, con INSERT transaccional/captura memoizada. Replay conserva prueba; legados no se reescriben ni reciben contexto inventado. GET propio snapshot recupera recibo sin claves contextual/idempotente y aun con cuenta retirada; no-store previo a auth, DTO estricto y límites. Diagnóstico y conciliación validan documento completo en snapshot antes de usarlo. Sin caja, nuevas colecciones/índices/roles, migración ni datos reales. Interfaz específica de recuperación pendiente.
+
+Fuente2255be1bea4206fb97651dc07a0e3cdd1f2fa894/árbol85d520fdd93c7654eafa038f912f5a38fedeaea0 publicada con lease.15 nuevas/48 dirigidas aprobadas; local módulo2642:2633 aprobadas/9 omitidas y ci:personal353:349 aprobadas/4 omitidas,0 fallos/canceladas. CI48841603003/48841603032 success12/12 en intento1 del SHA exacto; sin repeticiones ni cambios de gates/cuotas/timeouts. CI módulo2633/9, núcleo85 y contratos61 aprobados. HTTP/Mongo112/112 en119583ms verifica JWT/carrera un vínculo/privacidad/GET sin ambas claves/replay/rotación/legado/rollback/manipulación bloqueando GET-replay-diagnóstico-conciliación y recibo con cuenta retirada, fuentes/cuentas/BSON intactos. Navegador/backend33/33 en111854ms de120000ms; Chromium12/12 de regresión (390/768/1440),0 fallos/canceladas. No prueba estabilidad/carga ni interfaz específica del recibo nuevo. Copia68 colecciones/194 documentos/267030bytes;3 vínculos protegidos/1 legado recuperados literalmente,4 fuentes/3 cuentas/3 conciliaciones,18 propietarios/saldo cuentas41566minor intactos. Captura117ms/restauración3777ms/edad3898ms; custodiaIndependiente=false/rpoProduccion=false. No prueba recuperación productiva.
+
+[Plan/criterios](CONTEXTO_VINCULOS_HISTORICOS_V81.md) y evidencia evidencias/CONTEXTO_VINCULOS_HISTORICOS_R255.json. Siguiente ejecución: verificar HEAD/base/#389/#407/CI/checkpoint; integrar recuperación por pantalla del recibo histórico propio con sesión/diario/copia/GET sin reenvío, y matriz operativa de artefactos/binarios/diarios. Continuar inventario contextual restante y aceptación manual/dispositivos/rendimiento con evidencia causal. No retirar contexto ni reescribir historia para retroceder de versión.
+
+#407/custodio/anclas reales/backup independiente completo/retención/accesos/llaves/RPO-RTO reales/roles e índices productivos/migración/compatibilidad operativa/carga/auditoría independiente y aceptación manual/dispositivos mantienen bloqueo de liberación. Dos moderadas dev y --enforce exit1 pendientes; gates/cuotas/timeouts intactos. Hash no es ancla externa: control total de DB permite recalcular o retirar tres campos y aparentar legado. No certifica cifrado en reposo ni dispositivo físico. Sin merge/Render/main/Empresarial/Blushéa/datos reales/nuevos servicios/cambios de plan. GitHub publicado no equivale a Render desplegado/verificado. Tarea activa.
+
+
+## Antecedente r254 — 11 de diciembre de 2026 (Colombia)
 
 HEADcf7c6f0c/árbold2c56dde/base652126a y CI48797435290 success verificados. PR389 abierto/no fusionado; #407/cuerpo/cuatro comentarios sin evidencia independiente nueva. [COMPATIBILIDAD_LECTURA_LEDGER_V81.md](COMPATIBILIDAD_LECTURA_LEDGER_V81.md) conserva plan/aceptación/matriz y límites.
 
