@@ -4,6 +4,7 @@ on:
   push:
     branches: [feature/finanzas-personales, integration/fp-hormiga-clasificacion-credito-v81]
     paths:
+      - 'modules/finanzas-personales/compatibilidad/**'
       - 'modules/finanzas-personales/services/**'
       - 'modules/finanzas-personales/services/*V81.service.js'
       - 'modules/finanzas-personales/routes.js'
@@ -61,6 +62,7 @@ on:
       - 'package-lock.json'
   pull_request:
     paths:
+      - 'modules/finanzas-personales/compatibilidad/**'
       - 'modules/finanzas-personales/services/**'
       - 'modules/finanzas-personales/services/*V81.service.js'
       - 'modules/finanzas-personales/routes.js'
