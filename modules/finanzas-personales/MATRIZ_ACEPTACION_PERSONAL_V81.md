@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r240 — 10 de diciembre de 2026 (Colombia)
+## Corte vigente r241 — 10 de diciembre de 2026 (Colombia)
+
+HEAD342c9fd/base652126a verificados y CI48685593526 success; #389 abierto/no fusionado, #407 abierto/cuatro comentarios sin evidencia externa nueva. [RECUPERACION_VINCULOS_HISTORICOS_V81.md](RECUPERACION_VINCULOS_HISTORICOS_V81.md) conserva diagnóstico/plan/criterios/límites.
+
+Un bloque en validación: cuatro vínculos históricos, tres cuentas y dos propietarios; nombre no suplanta destino explícito ni propiedad. Reintentos/UUID mayúsculas no duplican; originales/saldos intactos, fallos400/404/409. Conciliación Mongo real y C2 sobre archivo/copia, BigInt×100 según formato histórico; coincidencia no acredita banco ni Disponible Hoy.27 dirigidas aprobadas; suite completa e integración física pendientes. Expectativa14 propietarios/11 cuentas total41566, no saldo bancario verificado.
+
+Siguiente: SHA/CI/métricas, recuperación de ledger V81/cabeza/cadena y transición histórica; margen/lecturas del navegador/matriz. #407/custodia/retención/RPO-RTO/roles productivos/dispositivos/carga/compatibilidad y moderadas dev pendientes. Sin merge/Render/datos reales/costos. Tarea activa.
+
+## Antecedente r240 — 10 de diciembre de 2026 (Colombia)
 
 HEADe61fd94/base652126a verificados y CI48676792821 success; #389 abierto/no fusionado, #407 abierto/cuatro comentarios sin evidencia externa nueva. [RECUPERACION_CONCILIACIONES_CUENTA_V81.md](RECUPERACION_CONCILIACIONES_CUENTA_V81.md) conserva diagnóstico/plan/criterios/límites.
 
