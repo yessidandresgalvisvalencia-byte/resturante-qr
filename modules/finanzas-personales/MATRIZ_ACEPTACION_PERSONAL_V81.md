@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r248 — 11 de diciembre de 2026 (Colombia)
+## Corte vigente r249 — 11 de diciembre de 2026 (Colombia)
+
+Entrada38c191a9/árbol0ad7193, CI48737597116 success, PR389 abierto/no fusionado/base652126a intacta; #407 abierto/cuatro comentarios sin evidencia independiente nueva. [ESTADO_RESTITUCION_CONCURRENTE_V81.md](ESTADO_RESTITUCION_CONCURRENTE_V81.md) conserva hallazgo, plan, aceptación y límites.
+
+Un bloque en validación: instalación incierta bloquea GET/reintento antes de HTTP; recibo/paquete/plan fijados antes de esperar; confirmar verifica diario completo y marca/fuente antes de escribir; eventos de copia propia invalidan disponible. Regresión inicial7:6 fallaban/1 aprobado;12 nuevas/37 dirigidas aprobadas, local módulo2538/9 y ci:personal349/4 sin fallos. Integración HTTP/Mongo/Chromium y CI exacta pendientes; no contar completo hasta evidencia remota.
+
+Siguiente: CI/checkpoint; cierre no aplicado y archivo explícito del diario, cobertura contextual restante y aceptación visual/dispositivos. #407/custodia/retención/RPO-RTO/roles productivos/carga/compatibilidad/migración/moderadas dev pendientes. Sin merge/Render/datos reales/costos. Tarea activa.
+
+## Antecedente r248 — 11 de diciembre de 2026 (Colombia)
 
 HEAD63c3468/base652126a verificados y CI48734741664 success; #389 abierto/no fusionado y #407 abierto/cuatro comentarios sin evidencia independiente nueva. [COPIA_RESTITUCION_LEDGER_V81.md](COPIA_RESTITUCION_LEDGER_V81.md) conserva plan, criterios y límites.
 
