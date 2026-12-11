@@ -14,6 +14,7 @@ router.get("/transferencias/:externalId/estado",(req,res,next)=>{res.set("Cache-
 router.get("/transferencias/:externalId/cierres",(req,res,next)=>{res.set("Cache-Control","private, no-store");return next();});
 router.get("/transferencias/:externalId/historial",(req,res,next)=>{res.set("Cache-Control","private, no-store");return next();});
 router.get("/transferencias/originales",(req,res,next)=>{res.set("Cache-Control","private, no-store");return next();});
+router.use("/v81/restituciones",(req,res,next)=>{res.set("Cache-Control","private, no-store, max-age=0");next();});
 router.use(auth,entitlement);
 // Las respuestas privadas no deben persistir en cachés del navegador ni de intermediarios.
 router.use((req,res,next)=>{
@@ -48,6 +49,10 @@ router.post("/v81/vinculos-historicos/confirmar",
  require("./security/limiteConfirmacionHistoricaV81.middleware").crearLimiteConfirmacionHistoricaV81(),
  validate(confirmacionVinculoHistoricoV81Schema),
  require("./services/confirmarVinculoHistoricoV81.handler").crearConfirmacionVinculoHistoricoV81());
+const restitucionV81=require("./services/restitucionV81.handler").crear;
+const limiteRestitucionV81=require("./security/limiteSeleccionadoV81.middleware").crearLimiteSeleccionadoV81();
+router.post("/v81/restituciones",limiteRestitucionV81,restitucionV81());
+router.get("/v81/restituciones/recibos/:id",limiteRestitucionV81,restitucionV81({operacion:"RECIBO"}));
 // Escritura V81: la cadena auth + entitlement ya validó el JWT personal.
 router.post("/v81/movimientos",require("./security/limiteSeleccionadoV81.middleware").crearLimiteSeleccionadoV81({clienteRedis:router.redisV81}),require("./services/registroMovimientoV81.handler").crearRegistroMovimientoV81());
 router.get("/diagnostico-integridad",async(req,res)=>{
