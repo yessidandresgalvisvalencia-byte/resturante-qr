@@ -4,9 +4,9 @@
 
 HEAD656e31a/base652126a verificados y CI48693794500 success; #389 abierto/no fusionado, #407 abierto/cuatro comentarios sin evidencia externa nueva. [RECUPERACION_LEDGER_V81.md](RECUPERACION_LEDGER_V81.md) conserva diagnóstico/plan/criterios/límites.
 
-Un bloque en validación: dos cadenas V81, seis eventos y cabezas5/1; exactitud10+20=30 centavos, gasto corregido/anulado sin reescribir original, otro propietario99 con mismo eventId externo. Reintento devuelve hash original; fallos/rollback sin efectos. Archivo/copia verifica BSON/cadena/cabeza/C2 y separación de caja; seis pruebas nuevas/14 dirigidas aprobadas. Suite completa e integración física pendientes. Expectativa16 propietarios, sin nueva caja.
+Un bloque completo: dos cadenas V81/seis eventos/cabezas5/1; exactitud10+20=30 centavos, gasto corregido/anulado sin reescribir original, otro propietario99 con mismo eventId externo. Reintento devuelve hash original y rollback sin efectos. Fuente c374777/árbol bdb8e92; CI48701124160/48701124175 success12/12. Mongo111/111, navegador33/33 y aislado5/5;68 colecciones/176 documentos/16 propietarios, caja anterior intacta. Proyección recuperada30/99 separada de caja. Restauración1060ms. Seis pruebas nuevas/14 dirigidas; módulo2455/9 y ci:personal349/4, cero fallos. Navegador98565ms/120000ms, mismos gates; no prueba estabilidad/escala. Evidencia: evidencias/RECUPERACION_LEDGER_R242.json.
 
-Siguiente: SHA/CI/métricas; retiro/restauración de cuentas y recibos, transición histórica explícita; margen/lecturas/matriz y moderadas dev. #407/custodia/retención/RPO-RTO/roles productivos/dispositivos/carga/compatibilidad pendientes. Sin merge/Render/datos reales/costos. Tarea activa.
+Límite explícito: copia conserva anulación; no añade RESTAURACION al contrato V81 aislado actual. Siguiente: confirmar CI propia del checkpoint; diseñar/implementar restitución append-only idempotente V81 con propietario/confirmación/anulación exacta y sin integrar caja implícitamente. Después cuentas/recibos, transición histórica, margen/lecturas/matriz y moderadas dev. #407/custodia/retención/RPO-RTO/roles productivos/dispositivos/carga/compatibilidad pendientes; --enforce exit1 preservado. Sin merge/Render/datos reales/costos. Tarea activa.
 
 ## Antecedente r241 — 10 de diciembre de 2026 (Colombia)
 
