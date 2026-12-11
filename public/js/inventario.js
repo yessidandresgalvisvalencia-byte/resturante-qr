@@ -197,7 +197,7 @@ async function cargarInventario() {
         overflow:hidden;
       ">
         <thead>
-          <tr style="background:#0f172a;color:white;">
+          <tr style="background:#0b1922;color:white;">
             <th style="padding:12px;">Producto</th>
             <th style="padding:12px;">Categoría</th>
             <th style="padding:12px;">Cantidad</th>

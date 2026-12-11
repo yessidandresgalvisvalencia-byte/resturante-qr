@@ -1,0 +1,173 @@
+
+/* GRUK Empresarial: identidad cromatica corporativa.
+   Referencia: Centro de Control.
+   No modifica dimensiones ni comportamiento. */
+
+:root {
+    --gruk-corporate-bg: #0b1922;
+    --gruk-corporate-surface: #101e28;
+    --gruk-corporate-border: #29404b;
+    --gruk-corporate-accent: #00d8c2;
+    --gruk-corporate-text: #f0f6fa;
+    --gruk-corporate-muted: #b8ccd8;
+}
+
+html {
+    color-scheme: dark;
+    background-color: var(--gruk-corporate-bg);
+}
+
+body {
+    background: var(--gruk-corporate-bg) !important;
+    color: var(--gruk-corporate-text) !important;
+}
+
+:is(header, aside, nav, footer, .sidebar, .navbar,
+    .topbar, .toolbar, .card, .panel, .box,
+    .dashboard-card, .stat-card, .metric-card,
+    .summary-card, .form-card, .modal-content,
+    .modal-card, .login-card, .container-card) {
+    background-color: var(--gruk-corporate-surface);
+    border-color: var(--gruk-corporate-border);
+    color: var(--gruk-corporate-text);
+}
+
+:is(h1, h2, h3, h4, label, legend) {
+    color: var(--gruk-corporate-text);
+}
+
+:is(small, .muted, .subtitle, .description,
+    .help-text, .text-muted) {
+    color: var(--gruk-corporate-muted);
+}
+
+:is(input:not([type="checkbox"]):not([type="radio"])
+          :not([type="range"]):not([type="color"]),
+    select, textarea) {
+    background-color: var(--gruk-corporate-bg);
+    border-color: var(--gruk-corporate-border);
+    color: var(--gruk-corporate-text);
+}
+
+:is(input, select, textarea)::placeholder {
+    color: var(--gruk-corporate-muted);
+}
+
+:is(input, select, textarea, button, a):focus-visible {
+    outline: 2px solid var(--gruk-corporate-accent);
+    outline-offset: 2px;
+}
+
+:is(input[type="checkbox"], input[type="radio"],
+    input[type="range"]) {
+    accent-color: var(--gruk-corporate-accent);
+}
+
+:is(.btn-primary, .button-primary, .primary,
+    button[type="submit"]):not(:disabled):not(.danger):not(.btn-danger):not(.warning) {
+    background-color: var(--gruk-corporate-accent);
+    color: var(--gruk-corporate-bg);
+    border-color: var(--gruk-corporate-accent);
+}
+
+table {
+    color: var(--gruk-corporate-text);
+    border-color: var(--gruk-corporate-border);
+}
+
+th {
+    background-color: var(--gruk-corporate-surface);
+    color: var(--gruk-corporate-text);
+}
+
+:is(td, th, hr) {
+    border-color: var(--gruk-corporate-border);
+}
+
+a:not(.btn):not(.button) {
+    color: var(--gruk-corporate-accent);
+}
+
+dialog {
+    background-color: var(--gruk-corporate-surface);
+    border-color: var(--gruk-corporate-border);
+    color: var(--gruk-corporate-text);
+}
+
+::selection {
+    background-color: var(--gruk-corporate-accent);
+    color: var(--gruk-corporate-bg);
+}
+
+/* Mantener semantica de alertas, errores y estados. */
+
+
+/* GRUK CORPORATE FASE 2 */
+
+/* Aplicacion cromatica a modulos administrativos.
+   Se preservan los colores semanticos y las dimensiones. */
+
+body:not(.gruk-admin-corporate)
+:is(.card, .panel, .dashboard-card, .stat-card,
+    .metric-card, .form-card, .modal-content,
+    .modal-card, .login-card, .summary-card) {
+    background-color: var(--gruk-corporate-surface) !important;
+    border-color: var(--gruk-corporate-border) !important;
+    color: var(--gruk-corporate-text) !important;
+}
+
+body:not(.gruk-admin-corporate)
+:is(input:not([type="checkbox"]):not([type="radio"])
+          :not([type="color"]):not([type="range"]),
+    select, textarea) {
+    background-color: var(--gruk-corporate-bg) !important;
+    color: var(--gruk-corporate-text) !important;
+    border-color: var(--gruk-corporate-border) !important;
+}
+
+body:not(.gruk-admin-corporate)
+:is(button, .btn, .button)
+:not(:disabled)
+:not([class*="danger"])
+:not([class*="delete"])
+:not([class*="warning"])
+:not([class*="success"])
+:not([class*="error"])
+:not([class*="secondary"])
+:not([class*="cancel"])
+:not([class*="close"])
+:not([class*="reject"])
+:not([class*="alert"])
+:not([class*="status"])
+:not([aria-label*="Cerrar"]) {
+    background-color: var(--gruk-corporate-accent);
+    border-color: var(--gruk-corporate-accent);
+    color: var(--gruk-corporate-bg);
+}
+
+body:not(.gruk-admin-corporate) table {
+    background-color: var(--gruk-corporate-surface);
+    color: var(--gruk-corporate-text);
+}
+
+body:not(.gruk-admin-corporate)
+:is(th, td) {
+    border-color: var(--gruk-corporate-border);
+}
+
+body:not(.gruk-admin-corporate) th {
+    background-color: var(--gruk-corporate-bg);
+    color: var(--gruk-corporate-text);
+}
+
+body:not(.gruk-admin-corporate)
+:is(.modal-content, dialog, .dropdown-menu) {
+    background-color: var(--gruk-corporate-surface);
+    border-color: var(--gruk-corporate-border);
+    color: var(--gruk-corporate-text);
+}
+
+body:not(.gruk-admin-corporate)
+:is(.muted, .subtitle, .description, .help-text) {
+    color: var(--gruk-corporate-muted);
+}

@@ -1,8 +1,8 @@
 .gruk-cloud-panel {
   font-family: system-ui, sans-serif;
-  color: #23394b;
+  color: #f0f6fa;
   padding: 24px;
-  background: #f4f7fa;
+  background: #0b1922;
   border-radius: 14px;
 }
 .gruk-cloud-panel h2 {
@@ -16,8 +16,8 @@
   gap: 16px;
 }
 .gruk-cloud-card {
-  background: #fff;
-  border: 1px solid #dce5eb;
+  background: #101e28;
+  border: 1px solid #29404b;
   border-radius: 12px;
   padding: 18px;
 }
