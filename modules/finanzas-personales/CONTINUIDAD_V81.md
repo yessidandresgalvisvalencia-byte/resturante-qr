@@ -1,6 +1,21 @@
 # Continuidad y aceptación de Finanzas Personales V81
 
-## Checkpoint vigente r255 — 11 de diciembre de 2026, Colombia
+## Checkpoint vigente r256 — 11 de diciembre de 2026, Colombia
+
+Entradae52362eaae1f1beb1e6d1a8915b48014ae3e1891/árbol09f0ca5ec2c03f745ac97f01f67903eb56e851af y CI48843447713 success verificados. PR389 abierto/no fusionado, base personal652126a03f19fbec3c529cad1e84bff11cd3699e intacta. #407/cuerpo/cuatro comentarios revisados sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz y gastoInteligentePersonal.service.js revisados; sin AGENTS.md local. Horizonte futuro/compra estricta ya resueltos; backend r255 no repetido.
+
+Un bloque: recibo histórico propio desde Patrimonio, contrato público estricto, estado ligado a sesión/revisión, texto sin HTML y GET explícito. Descarga AES-256-GCM/PBKDF2-SHA256600000 de un recibo público+dueño, límite64KiB y frase16–256; apertura solo en memoria sin HTTP, copia sin cotejar y descarga bloqueada hasta GET propio idéntico. Reimportación exige nuevo cotejo; alterado/404/otro dueño conservan incertidumbre sin reenvío. Limpieza de vista no borra originales. No crea vínculos/intenciones ni libera otros pendientes; no agrega diario porque solo consulta. No sustituye recuperación de solicitudes inciertas de escritura ni respaldo de DB. Sin caja/índices/roles/migración/dependencias nuevos.
+
+Fuente305f900d684e473ab1a19c10a69a4749353bb5ad/árbol9602acfb274b6435a4a4f920b2f2304541ad696d publicada con lease.16 nuevas/31 dirigidas aprobadas; local módulo2658:2649 aprobadas/9 omitidas y ci:personal353:349 aprobadas/4 omitidas,0 fallos/canceladas. CI48851958751/48851958786 success12/12 en intento1 del SHA exacto; sin repeticiones ni cambios de gates/cuotas/timeouts. CI módulo2649/9, núcleo85 y contratos61 aprobados. Chromium16/16 en24169ms, nuevo visor390/768/1440: descarga AES real, recarga, importación sin HTTP, GET exacto, alteración/ausente/otro dueño rechazados, texto sin HTML y sin desborde. HTTP/Mongo112/112 en77560ms; navegador/backend33/33 en92721ms de120000ms,0 fallos/canceladas. Visor real390 con JWT verificado/API/Mongo autorizado:2GET/0POST desde pantalla, copia/cotejo/aislamiento404 y BSON de fuentes/vínculos/cuentas intacto;1POST solo prepara el fixture sintético. No acredita dispositivo físico, estabilidad ni carga. Copia de regresión68 colecciones/194 documentos/267030bytes,3 vínculos protegidos/1 legado,18 propietarios/saldo cuentas41566minor intactos. Captura81ms/restauración1045ms/edad1151ms; custodiaIndependiente=false/rpoProduccion=false. No prueba recuperación productiva.
+
+[Plan/contrato/criterios/límites](INTERFAZ_RECIBO_VINCULO_HISTORICO_V81.md), [evidencia SHA/jobs/capturas/métricas](evidencias/INTERFAZ_RECIBO_VINCULO_R256.json). SHA/CI del checkpoint documental en historial/PR; no atribuir nueva ejecución funcional al checkpoint.
+
+Siguiente ejecución: Verificar HEAD/base/#389/#407/CI/checkpoint; matriz operativa de artefactos/binarios/diarios/copias y cobertura de confirmaciones históricas pendientes. Si se añade creación de vínculos en UI, conservar intención/clave/diario y resolver incertidumbre por recibo sin duplicar.
+
+#407/custodio/anclas reales/backup independiente completo/retención/accesos/llaves/RPO-RTO reales/roles e índices productivos/migración/compatibilidad de artefactos y diarios/carga/rendimiento causal/auditoría independiente y aceptación manual/dispositivos/Safari mantienen bloqueo de liberación. Dos moderadas dev y --enforce exit1 pendientes; gates/cuotas/timeouts intactos. AES no acredita procedencia: quien conoce frase puede fabricar copia, por eso exige GET exacto; hash del servidor no se recalcula ni es ancla externa. Recarga pierde estado en memoria, conserva archivo externo. Sin merge/Render/main/Empresarial/Blushéa/datos reales/nuevos servicios/cambios de plan. GitHub publicado no equivale a Render desplegado/verificado. Tarea activa.
+
+
+## Antecedente r255 — 11 de diciembre de 2026, Colombia
 
 Entrada b52053f329d6cdc14247f5b6799308cd2e1c2d3f/árbol5f9238ad7eedb2428f0f173e28da285ffb3a994c y CI48828924615 success verificados. PR389 abierto/no fusionado, base personal652126a03f19fbec3c529cad1e84bff11cd3699e intacta. #407/cuerpo/cuatro comentarios revisados al entrar y al cierre sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz revisados; sin AGENTS.md local. gastoInteligentePersonal.service.js conserva horizonte futuro/compra estricta ya resueltos; no repetir r254.
 
