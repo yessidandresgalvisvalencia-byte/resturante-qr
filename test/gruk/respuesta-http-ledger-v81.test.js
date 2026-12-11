@@ -102,11 +102,13 @@ test("V81 conserva rechazo de acceso 403 sin exponer detalles",async()=>{
  assert.equal(res.body.error,"Acceso denegado");
  assert.equal(res.headers["Cache-Control"],"no-store");
 });
-test("V81 no transforma fallas desconocidas en respuestas exitosas",async()=>{
- const res=await solicitar(async()=>{throw Object.assign(new Error("Storage failure"),{statusCode:503});});
- assert.equal(res.statusCode,500);
- assert.equal(res.body.codigo,"ERROR_INTERNO");
- assert.doesNotMatch(res.body.error,/Storage failure/);
+test("V81 distingue dependencia503 de fallas desconocidas sin responder éxito ni detalles",async()=>{
+ for(const statusCode of [502,503]){
+  const res=await solicitar(async()=>{throw Object.assign(new Error("Storage failure"),{statusCode});});
+  assert.equal(res.statusCode,statusCode===503?503:500);
+  assert.equal(res.body.codigo,statusCode===503?"DEPENDENCIA_NO_VERIFICADA":"ERROR_INTERNO");
+  assert.equal(res.body.ok,false);assert.doesNotMatch(res.body.error,/Storage failure/);
+ }
 });
 
 test("V81 no confunde TypeError interno de persistencia con entrada inválida",async()=>{

@@ -63,6 +63,7 @@ async function probarMigracionAutorizada(db,uri,password,t){
   await t.test("recibo global de revisión se recupera por dueño y conserva aplicación/no aplicación atómicas",()=>require("./helpers/reciboRevisionTrabajoAutorizado").probarReciboRevision(db));
   await t.test("caja, compensaciones, reintentos y rollback con rol restringido",async()=>{await probarCajaAutorizada();await require("./helpers/tarjetaControlAutorizado").probarTarjetaControlAutorizado();});
   await t.test("cadena V81 y anulación con rol restringido",probarCadenaV81Autorizada);
+  await t.test("contexto base V81 conserva legados, reintentos, aislamiento y rollback con HTTP autenticado",()=>require("./helpers/contextoLedgerBaseV81Autorizado").probarContexto(db));
   await t.test("índices cambiados en caliente bloquean escrituras sin alterar caja ni historial",()=>probarIndicesEnCaliente(db));
   await t.test("cadena compensatoria incompleta o alterada bloquea escrituras en otros movimientos",()=>probarCadenaCompensatoriaAlterada(db));
   await t.test("aprobación conversacional vincula la cuenta y conserva atomicidad con rol restringido",

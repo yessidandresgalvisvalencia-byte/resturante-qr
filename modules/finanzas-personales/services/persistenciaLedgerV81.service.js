@@ -11,7 +11,7 @@ async function anexarEventoV81(usuarioId,datos,opciones={}){
  const userId=String(usuarioId);usuarioId=userId;
  if (!datos || typeof datos !== "object" || typeof datos.id !== "string" || !datos.id.trim()) throw new TypeError("eventId obligatorio para idempotencia");
  if(Object.hasOwn(datos,"auditoriaContexto")||Object.hasOwn(datos,"auditoriaCompromiso"))throw Object.assign(new Error("El contexto V81 no proviene de la solicitud"),{statusCode:400});
- const A=datos.tipo==="CIERRE_RESTITUCION"?require("../security/contextoAuditoriaCierreRestitucionV81.service"):require("../security/contextoAuditoriaRestitucionV81.service");
+ const A=["INGRESO","GASTO","CORRECCION","ANULACION"].includes(datos.tipo)?require("../security/contextoAuditoriaLedgerBaseV81.service"):datos.tipo==="CIERRE_RESTITUCION"?require("../security/contextoAuditoriaCierreRestitucionV81.service"):require("../security/contextoAuditoriaRestitucionV81.service");
  const capturar=A.resolver(userId,{capturarContexto:opciones.capturarContexto});
  datos={...datos}; // Capturar primitivas antes del primer await; no seguir la mutación del llamador.
  if(["RESTAURACION","CIERRE_RESTITUCION"].includes(datos.tipo)){if(datos.id.length>128||typeof datos.corrigeId!=="string"||!datos.corrigeId.trim()||datos.corrigeId.length>128||typeof datos.motivo!=="string"||datos.motivo.length>240)throw Object.assign(new Error("Solicitud de restauración V81 fuera de límites"),{statusCode:400});try{crearEvento({...datos,...(datos.tipo==="CIERRE_RESTITUCION"?{auditoriaContexto:A.interno(userId)}:{}),userId,version:1});}catch(_){throw Object.assign(new Error("Datos de restauración V81 inválidos"),{statusCode:400});}validarFechaRestauracionV81(datos);await exigirIndicesRestauracionV81();await exigirIndiceClaveV81();}
@@ -68,7 +68,7 @@ async function anexarEventoV81(usuarioId,datos,opciones={}){
     if(["ANULACION","RESTAURACION","CIERRE_RESTITUCION"].includes(datos.tipo)&&datos.montoCentavos!==0n)throw Object.assign(new Error("Anulación/restauración debe tener monto cero"),{statusCode:400});
    }
    const version=cabeza.version+1;
-   evento=crearEvento({...datos,...(["RESTAURACION","CIERRE_RESTITUCION"].includes(datos.tipo)?{auditoriaContexto:JSON.parse(JSON.stringify(capturar()))}:{}),userId,version},cabeza.hashActual);
+   evento=crearEvento({...datos,auditoriaContexto:JSON.parse(JSON.stringify(capturar())),userId,version},cabeza.hashActual);
    try{proyectarLedger([...cadena,evento],userId);}catch(_){throw Object.assign(new Error(["CORRECCION","ANULACION"].includes(datos.tipo)?"Movimiento ya anulado: no admite nuevas compensaciones o referencia de ciclo obsoleta":"Referencia o estado V81 no conciliable para este propietario"),{statusCode:409});}
    // Comparación y sustitución: solo una escritura puede avanzar esta versión.
    const update=await Cabeza.updateOne({usuarioId,version:cabeza.version,hashActual:cabeza.hashActual},
@@ -77,7 +77,7 @@ async function anexarEventoV81(usuarioId,datos,opciones={}){
    await Evento.create([{usuarioId,eventId:evento.id,version,tipo:evento.tipo,
     montoCentavos:evento.montoCentavos.toString(),fechaContable:evento.fechaContable,
     timestamp:evento.timestamp,corrigeId:evento.corrigeId||null,motivo:evento.motivo||null,
-    tipoCorregido:evento.tipoCorregido||null,...(["RESTAURACION","CIERRE_RESTITUCION"].includes(evento.tipo)?{...(evento.tipo==="CIERRE_RESTITUCION"?{motivoCierre:evento.motivoCierre}:{}),anulacionHash:evento.anulacionHash,confirmacion:true,auditoriaContexto:evento.auditoriaContexto}:{}),hashAnterior:evento.hashAnterior,hashActual:evento.hashActual}],{session});
+    tipoCorregido:evento.tipoCorregido||null,...(["RESTAURACION","CIERRE_RESTITUCION"].includes(evento.tipo)?{...(evento.tipo==="CIERRE_RESTITUCION"?{motivoCierre:evento.motivoCierre}:{}),anulacionHash:evento.anulacionHash,confirmacion:true}:{}),auditoriaContexto:evento.auditoriaContexto,hashAnterior:evento.hashAnterior,hashActual:evento.hashActual}],{session});
   },{readConcern:{level:"snapshot"},writeConcern:{w:"majority"},readPreference:"primary"});
   return evento;
  } catch(error) {

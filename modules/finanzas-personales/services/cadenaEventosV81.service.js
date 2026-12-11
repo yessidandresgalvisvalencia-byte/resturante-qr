@@ -2,7 +2,8 @@
 const { createHash } = require("node:crypto");
 const Aud=require("../security/contextoAuditoriaRestitucionV81.service");
 const CierreAud=require("../security/contextoAuditoriaCierreRestitucionV81.service");
-const auditoria=e=>e?.tipo==="CIERRE_RESTITUCION"?CierreAud:Aud;
+const BaseAud=require("../security/contextoAuditoriaLedgerBaseV81.service");
+const auditoria=e=>["INGRESO","GASTO","CORRECCION","ANULACION"].includes(e?.tipo)?BaseAud:e?.tipo==="CIERRE_RESTITUCION"?CierreAud:Aud;
 const GENESIS = "0".repeat(64);
 function textoEvento({ id, userId, tipo, montoCentavos, fechaContable, timestamp, corrigeId = null, motivo = null, tipoCorregido = null, version, anulacionHash, confirmacion, auditoriaContexto, auditoriaCompromiso, motivoCierre }) {
   if (typeof id !== "string" || !id || typeof userId !== "string" || !userId) throw new TypeError("Identidad del evento inválida");
@@ -26,7 +27,12 @@ function textoEvento({ id, userId, tipo, montoCentavos, fechaContable, timestamp
     if(auditoriaContexto!==undefined&&auditoriaCompromiso!==undefined)throw new TypeError("No mezclar contexto y compromiso público");
     const A=auditoria({tipo});A.validar(auditoriaContexto,userId);const enlace=A.enlace({auditoriaContexto,auditoriaCompromiso});
     if(enlace.auditoriaCompromiso!==undefined)contenido.push([tipo==="CIERRE_RESTITUCION"?"FP_CIERRE_RESTITUCION_V81_CTX_V1":"FP_RESTAURACION_V81_CTX_V1",enlace.auditoriaCompromiso]);
-  }else if(anulacionHash!==undefined||confirmacion!==undefined||auditoriaContexto!==undefined||auditoriaCompromiso!==undefined||motivoCierre!==undefined)throw new TypeError("Datos de restauración fuera de su evento");
+  }else{
+    if(anulacionHash!==undefined||confirmacion!==undefined||motivoCierre!==undefined)throw new TypeError("Datos de restauración fuera de su evento");
+    if(auditoriaContexto!==undefined&&auditoriaCompromiso!==undefined)throw new TypeError("No mezclar contexto y compromiso público");
+    BaseAud.validar(auditoriaContexto,userId);const enlace=BaseAud.enlace({auditoriaContexto,auditoriaCompromiso});
+    if(enlace.auditoriaCompromiso!==undefined)contenido.push(["FP_LEDGER_BASE_V81_CTX_V1",enlace.auditoriaCompromiso]);
+  }
   return JSON.stringify(contenido);
 }
 function calcularHash(hashAnterior, contenido) {
