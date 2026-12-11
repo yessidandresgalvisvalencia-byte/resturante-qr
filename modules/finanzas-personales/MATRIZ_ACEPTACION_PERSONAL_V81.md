@@ -4,9 +4,9 @@
 
 HEADe61fd94/base652126a verificados y CI48676792821 success; #389 abierto/no fusionado, #407 abierto/cuatro comentarios sin evidencia externa nueva. [RECUPERACION_CONCILIACIONES_CUENTA_V81.md](RECUPERACION_CONCILIACIONES_CUENTA_V81.md) conserva diagnóstico/plan/criterios/límites.
 
-Un bloque en validación: respaldo de dos conciliaciones, gastos a ambos lados del ancla y anulación/restauración. Reintentos/consultas antiguas no reponen saldo; originales BSON/cadenas/cursor y C2 de caja verificados sobre archivo/copia. Expectativas: caja1100, ancla1150, Home990 antes de copiar,12 propietarios. Ocho dirigidas aprobadas; suite completa e integración física pendientes. No son aún resultados físicos.
+Un bloque completo: respaldo de dos conciliaciones, gastos antes/después del ancla y anulación/restauración. Reintentos/consultas antiguas no reponen saldo; originales BSON/cadenas/cursor y caja C2 en archivo/copia. Fuente2a70708/árbol0f263a5; CI48684792510/48684792731 success12/12. Mongo111/111, navegador33/33 y aislado5/5; caja1100/ancla1150/Home previo990,68 colecciones/153 documentos/12 propietarios/8 cuentas total38866,15 compensaciones. Restauración1031ms. Local2449/9 y349/4, cero fallos;8 dirigidas existentes. Navegador96147ms/120000ms, mismos gates; variación sin atribución causal ni estabilidad garantizada. Evidencia: evidencias/RECUPERACION_CONCILIACIONES_R240.json.
 
-Siguiente: SHA/CI/métricas, conciliación histórica, margen/lecturas repetidas del navegador y matriz. #407/custodia/retención/RPO-RTO/roles productivos/dispositivos/carga/compatibilidad y moderadas dev pendientes. Sin merge/Render/datos reales/costos. Tarea activa.
+Siguiente: confirmar CI propia del checkpoint; recuperar vínculos históricos movimiento/cuenta con C2, sin modificar saldos u originales. Luego margen/lecturas repetidas del navegador y matriz. #407/custodia/retención/RPO-RTO/roles productivos/dispositivos/carga/compatibilidad y moderadas dev pendientes; --enforce exit1 preservado. Sin merge/Render/datos reales/costos. Tarea activa.
 
 ## Antecedente r239 — 10 de diciembre de 2026 (Colombia)
 
