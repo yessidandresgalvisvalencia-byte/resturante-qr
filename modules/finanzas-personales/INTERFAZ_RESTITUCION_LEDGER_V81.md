@@ -29,6 +29,10 @@ Se conecta el selector/POST/recibo r245/r246 a una sección de Patrimonio. El ob
 
 21 dirigidas locales (12 nuevas y9 de dictado) aprobadas. Suite local final2513 aprobadas/9 omitidas/0 fallos (26923ms), ci:personal349/4/0 (1664ms). CI exacta se consigna al cerrar. Chromium local no se ejecutó: ejecutable ausente; el intento falló al lanzar y no se cuenta como prueba funcional. Los escenarios nuevos deben aprobar en CI antes de cerrar este bloque.
 
+## Fallo inicial de CI y corrección
+
+Fuente inicial20e5b4027928e85f7ab154089c45699a809edd22/árbole0deca241eeecc300b8ff63305064c9fdd5cd2dc: browser-recuperacion-personal-v81, run48732964032/job149806437955, aprobó los cinco casos anteriores pero fallaron los cuatro nuevos (padre y390/768/1440). La preparación addInitScript reponía incondicionalmente el tokenA al recargar, invalidando el escenario que exigía tokenB. Se conserva el token ya presente, como en los casos anteriores, y se añade aserción explícita de subB antes de exigir diarioA ausente. No se relajan aserciones ni se modifica el comportamiento del producto para simular aislamiento. Requiere nueva fuente/CI completa. En la misma fuente inicial, Mongo autorizado aprobó111/111 y el controlador nuevo recuperó el recibo HTTP/Mongo con un GET sin POST, pero el navegador contra backend llegó al límite120s:28 aprobadas/5 canceladas/0 fallos de aserción (120669ms). No completó33/33; no es aceptación aprobada ni demuestra causa de la demora. Se conserva límite/casos/concurrencia; la fuente corregida debe completar la suite exacta y la estabilidad de rendimiento sigue pendiente.
+
 ## Límites de conservación y liberación
 
 El diario de navegador contiene referencias, motivo, fechas, propietario y recibos, no saldos bancarios. localStorage conserva entre sesiones normales; no es copia de seguridad independiente ni almacén cifrado. No garantiza conservar datos frente a borrado manual del navegador, perfil perdido, XSS o equipo comprometido. No se exporta ni importa una copia independiente en este bloque; diseñar copia cifrada/retención/archivo explícito antes de aprobar recuperación operativa. No añadir limpiezas para superar100 entradas.
