@@ -51,6 +51,7 @@ router.post("/v81/vinculos-historicos/confirmar",
  require("./services/confirmarVinculoHistoricoV81.handler").crearConfirmacionVinculoHistoricoV81());
 const restitucionV81=require("./services/restitucionV81.handler").crear;
 const limiteRestitucionV81=require("./security/limiteSeleccionadoV81.middleware").crearLimiteSeleccionadoV81();
+router.get("/v81/restituciones/elegibles",limiteRestitucionV81,restitucionV81({operacion:"ELEGIBLES"}));
 router.post("/v81/restituciones",limiteRestitucionV81,restitucionV81());
 router.get("/v81/restituciones/recibos/:id",limiteRestitucionV81,restitucionV81({operacion:"RECIBO"}));
 // Escritura V81: la cadena auth + entitlement ya validó el JWT personal.

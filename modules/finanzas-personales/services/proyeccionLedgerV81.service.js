@@ -3,7 +3,7 @@
 // a la anulación exacta; conserva el original y no afecta cuentas financieras.
 const TIPOS=new Set(["INGRESO","GASTO","CORRECCION","ANULACION","RESTAURACION"]);
 function montoValido(v,cero=false){if(typeof v!=="bigint"||v<0n||!cero&&v===0n)throw new TypeError("El monto debe ser BigInt positivo en centavos");}
-function proyectarLedger(eventos,usuarioId){
+function reconstruirEstado(eventos,usuarioId){
  if(!Array.isArray(eventos)||typeof usuarioId!=="string"||!usuarioId)throw new TypeError("Entrada inválida");
  const actuales=new Map(),ciclos=new Map(),anulaciones=new Map(),ids=new Set();
  for(const e of eventos){
@@ -22,7 +22,19 @@ function proyectarLedger(eventos,usuarioId){
   if(!anulacion?.activa||!Number.isFinite(Date.parse(e.timestamp))||!Number.isFinite(Date.parse(anulacion.timestamp))||Date.parse(e.timestamp)<Date.parse(anulacion.timestamp)||actuales.has(anulacion.original)||e.confirmacion!==true||typeof e.anulacionHash!=="string"||!/^[a-f0-9]{64}$/.test(e.anulacionHash)||anulacion.hash!==e.anulacionHash)throw new TypeError("Restauración sin anulación exacta vigente o confirmación");
   actuales.set(anulacion.original,{...anulacion.anterior,cicloId:e.id});ciclos.set(e.id,anulacion.original);anulacion.activa=false;
  }
+ return {actuales,anulaciones};
+}
+function proyectarLedger(eventos,usuarioId){
+ const {actuales}=reconstruirEstado(eventos,usuarioId);
  let ingresosCentavos=0n,gastosCentavos=0n;for(const e of actuales.values()){if(e.tipo==="INGRESO")ingresosCentavos+=e.montoCentavos;else gastosCentavos+=e.montoCentavos;}
  return Object.freeze({ingresosCentavos,gastosCentavos,saldoCentavos:ingresosCentavos-gastosCentavos,movimientosActivos:actuales.size});
 }
-module.exports={proyectarLedger};
+// Solo C2: el servicio debe verificar antes hashes/cabeza/snapshot del propietario.
+function seleccionarAnulacionesRestaurables(eventos,usuarioId){
+ const {anulaciones}=reconstruirEstado(eventos,usuarioId),porId=new Map(eventos.map(e=>[e.id,e]));
+ return Object.freeze([...anulaciones.entries()].filter(([,a])=>a.activa).map(([id,a])=>{
+  const e=porId.get(id);
+  return Object.freeze({anulacionId:id,anulacionHash:e.hashActual,versionAnulacion:e.version,originalId:a.original,tipoRestituido:a.anterior.tipo,montoCentavos:a.anterior.montoCentavos.toString(),fechaAnulacion:e.fechaContable,timestampAnulacion:e.timestamp,motivoAnulacion:e.motivo});
+ }).sort((a,b)=>b.versionAnulacion-a.versionAnulacion));
+}
+module.exports={proyectarLedger,seleccionarAnulacionesRestaurables};

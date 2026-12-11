@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r244 — 10 de diciembre de 2026 (Colombia)
+## Corte vigente r245 — 10 de diciembre de 2026 (Colombia)
+
+HEAD d7f5362/base652126a verificados y CI48713605410 success; #389 abierto/no fusionado, #407 abierto/cuatro comentarios sin evidencia independiente nueva. [SELECCION_RESTITUCION_LEDGER_V81.md](SELECCION_RESTITUCION_LEDGER_V81.md) conserva plan, criterios y límites.
+
+Un bloque de selector privado en validación: GET elegibles con JWT/entitlement/limitador/no-store, snapshot auditado/cabeza/C2; solo anulaciones activas del ciclo vigente y tipo/importe corregidos como texto exacto, sin caja. Lista completa máximo200, exceso o referencias HTTP incompatibles422 sin ocultar históricos. Siete nuevas/42 dirigidas, local2492/9 y349/4 aprobadas sin fallos. Mongo HTTP/CI exacta pendientes; UI y contexto de auditoría todavía pendientes, sin afirmar recuperación accesible completa.
+
+Siguiente: CI y evidencia; UI de selección/confirmación/intención persistida/GET de recuperación, contexto protegido y dispositivos. #407/custodio independiente/retención/RPO-RTO/roles productivos/carga/compatibilidad/migración y moderadas dev pendientes. Gates intactos; sin merge/Render/datos reales/costos. Tarea activa.
+
+## Antecedente r244 — 10 de diciembre de 2026 (Colombia)
 
 HEAD e40c37a/base652126a verificados, CI48712110371 success; #389 abierto/no fusionado y #407 abierto/cuatro comentarios sin evidencia independiente nueva. [RESTITUCION_LEDGER_HTTP_V81.md](RESTITUCION_LEDGER_HTTP_V81.md) conserva contrato, plan, criterios y límites.
 
