@@ -13,7 +13,8 @@ function crear({operacion="RESTAURAR",restaurar=S.restaurarEventoV81,consultar=R
     recibo=operacion==="ELEGIBLES"?await elegibles(usuarioId):await consultar(usuarioId,R.validarClave(req.params?.id));
    }else{
     R.validarClave(req.body?.id);R.validarClave(req.body?.anulacionId);
-    recibo=R.publico((await restaurar(usuarioId,req.body)).evento);
+    const peer=req.socket?.remoteAddress,ua=req.get?.("user-agent"),observada={socket:{remoteAddress:peer},get:()=>ua};
+    recibo=R.publico((await restaurar(usuarioId,req.body,{capturarContexto:()=>require("../security/contextoAuditoriaRestitucionV81.service").capturar(observada,usuarioId)})).evento);
    }
    return res.status(200).json({ok:true,...recibo});
   }catch(e){

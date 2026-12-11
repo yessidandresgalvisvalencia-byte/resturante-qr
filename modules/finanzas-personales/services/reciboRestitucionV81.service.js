@@ -2,9 +2,10 @@
 const mongoose=require("mongoose"),E=require("../models/eventoV81.model"),H=require("../models/cabezaV81.model"),Cad=require("./cadenaEventosV81.service"),{proyectarLedger,seleccionarAnulacionesRestaurables}=require("./proyeccionLedgerV81.service");
 const fallo=(statusCode)=>Object.assign(new Error("Recibo de restitución V81 no verificable"),{statusCode});
 function validarClave(id){if(typeof id!=="string"||!/^[a-zA-Z0-9_-]{1,128}$/.test(id))throw fallo(400);return id;}
+const Aud=require("../security/contextoAuditoriaRestitucionV81.service");
 function publico(evento){
  if(evento?.tipo!=="RESTAURACION"||evento.confirmacion!==true||evento.montoCentavos!==0n)throw fallo(409);
- return Object.freeze({confirmado:true,modificaCaja:false,certificaEstadoActual:false,evento:{id:evento.id,tipo:evento.tipo,montoCentavos:"0",version:evento.version,corrigeId:evento.corrigeId,anulacionHash:evento.anulacionHash,confirmacion:true,motivo:evento.motivo,fechaContable:evento.fechaContable,timestamp:evento.timestamp,hashAnterior:evento.hashAnterior,hashActual:evento.hashActual}});
+ return Object.freeze({confirmado:true,modificaCaja:false,certificaEstadoActual:false,...(evento.auditoriaContexto===undefined?{}:{contextoAuditoria:Aud.resumen(evento.auditoriaContexto)}),evento:{id:evento.id,tipo:evento.tipo,montoCentavos:"0",version:evento.version,corrigeId:evento.corrigeId,anulacionHash:evento.anulacionHash,confirmacion:true,motivo:evento.motivo,fechaContable:evento.fechaContable,timestamp:evento.timestamp,hashAnterior:evento.hashAnterior,hashActual:evento.hashActual,...Aud.enlace(evento)}});
 }
 // Consulta solamente: no crea cabeza ni reenvía una mutación aunque falte el recibo.
 async function leerVerificado(usuarioId,proyectar){

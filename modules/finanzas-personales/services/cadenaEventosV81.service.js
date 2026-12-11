@@ -1,7 +1,8 @@
 "use strict";
 const { createHash } = require("node:crypto");
+const Aud=require("../security/contextoAuditoriaRestitucionV81.service");
 const GENESIS = "0".repeat(64);
-function textoEvento({ id, userId, tipo, montoCentavos, fechaContable, timestamp, corrigeId = null, motivo = null, tipoCorregido = null, version, anulacionHash, confirmacion }) {
+function textoEvento({ id, userId, tipo, montoCentavos, fechaContable, timestamp, corrigeId = null, motivo = null, tipoCorregido = null, version, anulacionHash, confirmacion, auditoriaContexto, auditoriaCompromiso }) {
   if (typeof id !== "string" || !id || typeof userId !== "string" || !userId) throw new TypeError("Identidad del evento inválida");
   if (!["INGRESO", "GASTO", "CORRECCION", "ANULACION", "RESTAURACION"].includes(tipo)) throw new TypeError("Tipo inválido");
   if (typeof montoCentavos !== "bigint" || montoCentavos < 0n || (montoCentavos === 0n && !["CORRECCION", "ANULACION", "RESTAURACION"].includes(tipo))) throw new TypeError("Monto inválido");
@@ -14,7 +15,10 @@ function textoEvento({ id, userId, tipo, montoCentavos, fechaContable, timestamp
   if(tipo==="RESTAURACION"){
     if(montoCentavos!==0n||tipoCorregido!==null||confirmacion!==true||typeof anulacionHash!=="string"||!/^[a-f0-9]{64}$/.test(anulacionHash))throw new TypeError("Restauración requiere anulación exacta y confirmación");
     contenido.push(["FP_RESTAURACION_V81_V1",anulacionHash,true]);
-  }else if(anulacionHash!==undefined||confirmacion!==undefined)throw new TypeError("Datos de restauración fuera de su evento");
+    if(auditoriaContexto!==undefined&&auditoriaCompromiso!==undefined)throw new TypeError("No mezclar contexto y compromiso público");
+    Aud.validar(auditoriaContexto,userId);const enlace=Aud.enlace({auditoriaContexto,auditoriaCompromiso});
+    if(enlace.auditoriaCompromiso!==undefined)contenido.push(["FP_RESTAURACION_V81_CTX_V1",enlace.auditoriaCompromiso]);
+  }else if(anulacionHash!==undefined||confirmacion!==undefined||auditoriaContexto!==undefined||auditoriaCompromiso!==undefined)throw new TypeError("Datos de restauración fuera de su evento");
   return JSON.stringify(contenido);
 }
 function calcularHash(hashAnterior, contenido) {
@@ -44,7 +48,8 @@ function verificarCadena(eventos, hashCabezaEsperado) {
   }
 }
 function eventoDesdeDocumentoV81(e){
+  Aud.validarDocumento(e,String(e?.usuarioId));
   if(typeof e?.montoCentavos!=="string"||!/^\d+$/.test(e.montoCentavos))throw new TypeError("Monto persistido V81 no verificable");
-  return {id:e.eventId,userId:String(e.usuarioId),version:e.version,tipo:e.tipo,montoCentavos:BigInt(e.montoCentavos),fechaContable:e.fechaContable,timestamp:e.timestamp,corrigeId:e.corrigeId,motivo:e.motivo,tipoCorregido:e.tipoCorregido,hashAnterior:e.hashAnterior,hashActual:e.hashActual,...(e.anulacionHash===undefined?{}:{anulacionHash:e.anulacionHash}),...(e.confirmacion===undefined?{}:{confirmacion:e.confirmacion})};
+  return {id:e.eventId,userId:String(e.usuarioId),version:e.version,tipo:e.tipo,montoCentavos:BigInt(e.montoCentavos),fechaContable:e.fechaContable,timestamp:e.timestamp,corrigeId:e.corrigeId,motivo:e.motivo,tipoCorregido:e.tipoCorregido,hashAnterior:e.hashAnterior,hashActual:e.hashActual,...(e.anulacionHash===undefined?{}:{anulacionHash:e.anulacionHash}),...(e.confirmacion===undefined?{}:{confirmacion:e.confirmacion}),...(e.auditoriaContexto===undefined?{}:{auditoriaContexto:e.auditoriaContexto})};
 }
 module.exports = { GENESIS, crearEvento, verificarCadena, eventoDesdeDocumentoV81 };

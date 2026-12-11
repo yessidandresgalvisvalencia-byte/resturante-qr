@@ -14,6 +14,7 @@ const schema = new mongoose.Schema({
  tipoCorregido: {type: String, default: null, immutable: true},
  anulacionHash:{type:String,immutable:true,match:/^[a-f0-9]{64}$/,default:undefined},
  confirmacion:{type:Boolean,immutable:true,default:undefined},
+ auditoriaContexto:{type:mongoose.Schema.Types.Mixed,immutable:true,default:undefined},
  hashAnterior: {type: String, required: true, immutable: true, match: /^[a-f0-9]{64}$/},
  hashActual: {type: String, required: true, immutable: true, match: /^[a-f0-9]{64}$/}
 }, {collection:"fin_eventos_v81",versionKey:false,strict:"throw"});

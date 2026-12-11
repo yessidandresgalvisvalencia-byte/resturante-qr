@@ -1,6 +1,14 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r245 — 10 de diciembre de 2026 (Colombia)
+## Corte vigente r246 — 11 de diciembre de 2026 (Colombia)
+
+HEAD3869e37/base652126a verificados y CI48716886050 success; #389 abierto/no fusionado, #407 abierto/cuatro comentarios sin evidencia independiente nueva. [CONTEXTO_RESTITUCION_LEDGER_V81.md](CONTEXTO_RESTITUCION_LEDGER_V81.md) conserva plan, criterios y límites.
+
+Un bloque de contexto mínimo de restitución en validación, priorizado antes de conectar UI: dominio propio, HMAC peer/dueño/día sin IP/UA crudos, categorías de dispositivo no verificadas. Contexto inmutable en mismo evento/CAS, compromiso ligado al hash y adaptador/lectores/copia; hashes antiguos intactos. Replay reutiliza evidencia original sin clave activa o tras rotación; recibo solo resumen/compromiso.9 nuevas/46 dirigidas, local2501/9 y349/4 aprobadas, cero fallos. Mongo HTTP/copia y CI exacta pendientes. Sin afirmar cobertura contextual completa del resto de V81 ni UI accesible.
+
+Siguiente: CI/evidencia; UI selección/confirmación/pendiente persistido/GET, cobertura contextual restante y dispositivos. #407/custodia/retención/RPO-RTO/roles productivos/carga/compatibilidad/migración y moderadas dev pendientes. Gates intactos; sin merge/Render/datos reales/costos. Tarea activa.
+
+## Antecedente r245 — 10 de diciembre de 2026 (Colombia)
 
 HEAD d7f5362/base652126a verificados y CI48713605410 success; #389 abierto/no fusionado, #407 abierto/cuatro comentarios sin evidencia independiente nueva. [SELECCION_RESTITUCION_LEDGER_V81.md](SELECCION_RESTITUCION_LEDGER_V81.md) conserva plan, criterios y límites.
 
