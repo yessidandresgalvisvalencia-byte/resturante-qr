@@ -1,0 +1,336 @@
+{
+  "version": 1,
+  "ejecucion": "r253",
+  "fechaColombia": "2026-12-11",
+  "repositorio": "yessidandresgalvisvalencia-byte/resturante-qr",
+  "rama": "integration/fp-hormiga-clasificacion-credito-v81",
+  "PR": 389,
+  "base": {
+    "rama": "feature/finanzas-personales",
+    "sha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "sinFusion": true
+  },
+  "issue407": {
+    "estado": "open",
+    "comentariosRevisados": 4,
+    "evidenciaIndependienteNueva": false
+  },
+  "entrada": {
+    "sha": "9ff2d6991d98b1efa22e3b19a5d2c8734a935301",
+    "tree": "469dcb7913e67035fb5718eacbf101c92d8942d5",
+    "CI": 48789237821,
+    "conclusion": "success"
+  },
+  "fuenteInicial": {
+    "sha": "97680ff520ea480e9b026c0467d8342781761c32",
+    "tree": "04b753ffe3073dc6e5408ae3a8d563f9556b3397",
+    "CI": [
+      48795692930,
+      48795692996
+    ],
+    "conclusion": "failure",
+    "fallos": [
+      {
+        "job": 150020126871,
+        "causa": "Mapeo independiente del test descartaba auditoriaContexto al verificar hash.",
+        "correccion": "Conservar contexto en mapeo y exigir dominio/origen interno; todas las aserciones intactas."
+      },
+      {
+        "job": 150020127465,
+        "causa": "Fixture del handler sin clave/socket recibe503 en vez de201.",
+        "correccion": "Preparar clave independiente y peer sintético en fixture; añadir rechazo503 sin clave y restaurar entorno."
+      },
+      {
+        "job": 150020127453,
+        "causa": "Nuevo ensayo HTTP real detecta401 antes del handler sin no-store.",
+        "tests": 112,
+        "pass": 110,
+        "fail": 2,
+        "cancelled": 0,
+        "nota": "Un subtest fallido y su padre; no es CI verde.",
+        "correccion": "Protección de ruta real antes de auth, se conserva aserción y se añade regresión."
+      }
+    ]
+  },
+  "fuenteIntermedia": {
+    "sha": "e896bd0089c1543b5697aa5baa2883575a1fbbf0",
+    "tree": "4808dd7773b8f6b23f5907f0ba19d5f947880848",
+    "CI": [
+      48796017129,
+      48796017048
+    ],
+    "conclusiones": [
+      "success",
+      "failure"
+    ],
+    "fallo": {
+      "job": 150021259048,
+      "causa": "Misma aserción no-store de rechazo401 mantenida hasta corregir ruta.",
+      "tests": 112,
+      "pass": 110,
+      "fail": 2,
+      "cancelled": 0
+    }
+  },
+  "fuenteFinal": {
+    "sha": "3e6ab21b8ec8f7a61858e03e10915cfcffc505b3",
+    "tree": "5d1b1609e545b574a1e1d9bafba18a978c9aa9bc",
+    "CI": [
+      48796370230,
+      48796370299
+    ],
+    "conclusion": "success",
+    "intentos": 1,
+    "jobs": [
+      {
+        "id": 150022481813,
+        "nombre": "evaluar-remediacion-restante-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150022482003,
+        "nombre": "mongo-privileges-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150022482055,
+        "nombre": "test-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150022482071,
+        "nombre": "probar-parches-http-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150022482092,
+        "nombre": "browser-recuperacion-personal-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150022482210,
+        "nombre": "redis-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150022482221,
+        "nombre": "mongo-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150022482299,
+        "nombre": "probar-parche-proxy-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150022481919,
+        "nombre": "pruebas-financieras",
+        "conclusion": "success"
+      },
+      {
+        "id": 150022482399,
+        "nombre": "auditoria-desarrollo",
+        "conclusion": "success"
+      },
+      {
+        "id": 150022482579,
+        "nombre": "auditoria-dependencias",
+        "conclusion": "success"
+      },
+      {
+        "id": 150022482603,
+        "nombre": "concurrencia-mongo",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "bloques": 1,
+  "alcance": "Contexto mínimo de nuevos INGRESO/GASTO/CORRECCION/ANULACION del ledger V81 y protección no-store previa a auth de su ruta.",
+  "contrato": {
+    "politica": "FP_LEDGER_BASE_V81_CTX_MIN_V1",
+    "etiquetaHash": "FP_LEDGER_BASE_V81_CTX_V1",
+    "HMACPorDuenoDiaDominio": true,
+    "peerSocketNoClienteVerificado": true,
+    "dispositivoNoVerificado": true,
+    "noIPniUACrudos": true,
+    "internoSinRed": true,
+    "contextoPrivadoAtomicoConEvento": true,
+    "replaySinRecapturaNiClave": true,
+    "legadoHashSinCambios": true,
+    "noContextoDelCliente": true,
+    "respuestaSoloCompromisoYResumen": true,
+    "depNoVerificada503": true,
+    "rechazoPrevioAuthNoStore": true
+  },
+  "local": {
+    "nuevasUnitarias": 13,
+    "dirigidas": {
+      "tests": 51,
+      "pass": 51,
+      "fail": 0,
+      "cancelled": 0,
+      "duration_ms": 1420.060668
+    },
+    "modulo": {
+      "tests": 2612,
+      "pass": 2603,
+      "skipped": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "duration_ms": 32974.743017
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "skipped": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "duration_ms": 3212.526416
+    },
+    "syntax": true,
+    "diffCheck": true,
+    "noMongoLocal": true,
+    "gateMutabilidadEnforceExit": 1
+  },
+  "CI": {
+    "modulo": {
+      "tests": 2612,
+      "pass": 2603,
+      "skipped": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "duration_ms": 83741.577228,
+      "job": 150022482055
+    },
+    "nucleo": {
+      "pass": 85,
+      "fail": 0
+    },
+    "contratos": {
+      "pass": 61,
+      "fail": 0
+    },
+    "chromium": {
+      "pass": 12,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 19366.031767,
+      "browser": "151.0.7922.34",
+      "playwright": "1.62.1",
+      "anchos": [
+        390,
+        768,
+        1440
+      ],
+      "red": "interceptada",
+      "dispositivosFisicos": false,
+      "job": 150022482092
+    },
+    "dependencias": {
+      "produccionVulnerabilidadesConocidas": 0,
+      "desarrolloModeradas": 2,
+      "jobs": [
+        150022482579,
+        150022482399
+      ]
+    },
+    "mongoAutorizado": {
+      "tests": 112,
+      "pass": 112,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "duration_ms": 92310.029635,
+      "job": 150022482003,
+      "ensayoContextual": {
+        "tipos": [
+          "INGRESO",
+          "GASTO",
+          "CORRECCION",
+          "ANULACION"
+        ],
+        "JWT": true,
+        "legadoLiteral": true,
+        "concurrenciaUnEvento": true,
+        "replaySinClaveYRotacion": true,
+        "aislamiento": true,
+        "hashContextual": true,
+        "sinIPniUAcrudos": true,
+        "rollback": true,
+        "tamperDetectado": true,
+        "cajaIntacta": true,
+        "saldoCentavos": "50",
+        "datos": "sinteticos"
+      }
+    },
+    "backend": {
+      "pass": 33,
+      "tests": 33,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "duration_ms": 95584.476167,
+      "limite_ms": 120000,
+      "job": 150022482003,
+      "certificaEstabilidadOCausa": false
+    },
+    "respaldo": {
+      "colecciones": 68,
+      "documentos": 194,
+      "bytes": 264046,
+      "capturaMs": 111,
+      "restauracionMs": 1907,
+      "edadRespaldoMs": 2019,
+      "custodiaIndependiente": false,
+      "rpoProduccion": false,
+      "propietarios": 18,
+      "saldoCuentasMinor": "41566",
+      "eventosLedgerV81ContextoRecuperados": 6,
+      "eventosLedgerV81Recuperados": 6,
+      "cabezasLedgerV81Recuperadas": 2,
+      "ledgerV81IntegraCaja": false,
+      "saldoLedgerV81Centavos": "30",
+      "saldoOtroLedgerV81Centavos": "99",
+      "job": 150022482003,
+      "entorno": "MongoDB autorizado efímero CI y datos sintéticos; sin restauración productiva"
+    }
+  },
+  "limites": [
+    "No auditoría retrospectiva inventada ni cambio de hashes de legados.",
+    "No certifica al humano/dispositivo/cliente detrás del proxy; token HMAC sigue siendo dato protegido.",
+    "Requiere lectores compatibles con la nueva extensión; no quitar contexto ni recalcular historia para retroceder.",
+    "No certificación externa, capacidad para un millón, ausencia de fallos ni imposibilidad de pérdidas.",
+    "#407/custodio/anclas/backup independiente completo/retención/accesos/llaves/RPO-RTO reales pendientes.",
+    "Roles/índices productivos, migración/compatibilidad, carga, aceptación manual/dispositivos y auditoría independiente pendientes.",
+    "Dos moderadas dev y gate de mutabilidad exit1 pendientes; gates/cuotas/timeouts intactos."
+  ],
+  "operacion": {
+    "publicadoGitHub": true,
+    "actualizacionConLease": true,
+    "merge": false,
+    "RenderDesplegado": false,
+    "RenderVerificado": false,
+    "mainEmpresarialBlusheaModificados": false,
+    "datosRealesAlterados": false,
+    "nuevosServiciosOCambiosDePlan": false,
+    "tareaActiva": true
+  },
+  "siguiente": "Verificar HEAD/base/#389/#407/CI/checkpoint; matriz de compatibilidad/migración e inventario contextual de rutas internas/confirmaciones históricas restantes; aceptación manual/dispositivos y rendimiento con evidencia causal.",
+  "archivosDeFuente": [
+    "modules/finanzas-personales/security/contextoAuditoriaPersonal.service.js",
+    "modules/finanzas-personales/security/contextoAuditoriaLedgerBaseV81.service.js",
+    "modules/finanzas-personales/services/cadenaEventosV81.service.js",
+    "modules/finanzas-personales/services/persistenciaLedgerV81.service.js",
+    "modules/finanzas-personales/services/registroMovimientoV81.handler.js",
+    "test/finanzas-personales/contextoLedgerBaseV81.test.js",
+    "test/finanzas-personales/helpers/contextoLedgerBaseV81Autorizado.js",
+    "test/finanzas-personales/helpers/muestraRespaldoLedgerV81.js",
+    "test/finanzas-personales/privilegiosLedgerMongoV81.integration.test.js",
+    "test/gruk/respuesta-http-ledger-v81.test.js",
+    "modules/finanzas-personales/CONTEXTO_LEDGER_BASE_V81.md",
+    "test/gruk/ledger-v81-mongo-idempotencia-real.test.js",
+    "test/finanzas-personales/persistenciaLedgerV81.integration.test.js",
+    "modules/finanzas-personales/routes.js"
+  ]
+}

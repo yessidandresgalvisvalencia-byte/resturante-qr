@@ -1,6 +1,15 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r252 — 11 de diciembre de 2026 (Colombia)
+## Corte vigente r253 — 11 de diciembre de 2026 (Colombia)
+
+HEAD9ff2d699/árbol469dcb79/base652126a y CI48789237821 success verificados. PR389 abierto/no fusionado; #407/cuerpo/cuatro comentarios sin evidencia independiente nueva. [CONTEXTO_LEDGER_BASE_V81.md](CONTEXTO_LEDGER_BASE_V81.md) conserva plan/criterios/compatibilidad/límites.
+
+Un bloque: auditoría mínima ligada al hash de los cuatro tipos base V81, HMAC por dueño/día/dominio sin IP/UA crudos, contexto interno sin red, replay sin recaptura/clave, legado sin reescritura, adaptador privado/compromiso público, HTTP503 fail-closed y no-store antes de auth.13 nuevas/51 dirigidas, local2603/9 y349/4 sin fallos/canceladas. Fuente inicial97680ff CI falla por dos fixtures y brecha real de no-store; intermediae896bd0 corrige fixtures pero mantiene rechazo de no-store. Fuente final3e6ab21b8ec8f7a61858e03e10915cfcffc505b3/árbol5d1b1609e545b574a1e1d9bafba18a978c9aa9bc corrige ruta y añade regresión. CI48796370230/48796370299 success12/12, intento1 del SHA final; sin repeticiones de ese SHA ni cambios de gates/cuotas/timeouts. CI módulo2603/9, núcleo85 y contratos61 aprobados. Mongo autorizado112/112 (92310ms) confirma JWT, legado literal, carrera un evento, replay sin clave/rotación, aislamiento, cuatro tipos contextuales, saldo50 centavos, rollback y manipulación detectada sin caja. Navegador/backend33/33 en95584ms de120000ms; Chromium12/12 (390/768/1440),0 fallos/canceladas. Copia68 colecciones/194 documentos/264046bytes,18 propietarios/saldo cuentas41566minor; recuperó6 eventos base con contexto y2 cabezas. Captura111ms/restauración1907ms/edad2019ms; custodiaIndependiente=false y rpoProduccion=false. No acredita recuperación productiva ni rendimiento a escala. Evidencia: evidencias/CONTEXTO_LEDGER_BASE_R253.json.
+
+Siguiente: matriz de compatibilidad/migración e inventario contextual de rutas internas/confirmaciones históricas restantes, aceptación manual/dispositivos y análisis causal/rendimiento. No hay auditoría retrospectiva inventada ni garantía absoluta. #407/custodia/anclas/backup independiente/RPO-RTO/roles e índices productivos/moderadas dev pendientes. Sin merge/Render/datos reales/nuevos servicios/cambios de plan. Tarea activa.
+
+
+## Antecedente r252 — 11 de diciembre de 2026 (Colombia)
 
 HEAD de entrada fcb39ea2/árbol0ae4140/base652126a y CI48779365056 success verificados; PR389 abierto/no fusionado, #407/cuerpo/cuatro comentarios sin evidencia independiente nueva. [ARCHIVO_RESTITUCION_LEDGER_V81.md](ARCHIVO_RESTITUCION_LEDGER_V81.md) conserva plan/criterios y límites.
 

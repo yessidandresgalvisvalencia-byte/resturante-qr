@@ -1,6 +1,21 @@
 # Continuidad y aceptación de Finanzas Personales V81
 
-## Checkpoint vigente r252 — 11 de diciembre de 2026, Colombia
+## Checkpoint vigente r253 — 11 de diciembre de 2026, Colombia
+
+Entrada9ff2d6991d98b1efa22e3b19a5d2c8734a935301/árbol469dcb7913e67035fb5718eacbf101c92d8942d5 y CI48789237821 success verificados. PR389 abierto/no fusionado; base personal652126a03f19fbec3c529cad1e84bff11cd3699e intacta. #407 abierto/cuerpo y cuatro comentarios revisados sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz y gastoInteligentePersonal.service.js revisados: horizonte futuro/compra estricta ya resueltos; archivo r252 no repetido.
+
+Un bloque de contexto mínimo para los nuevos INGRESO/GASTO/CORRECCION/ANULACION V81: dominio propio, peer/socket minimizado con HMAC por dueño/día/dominio, categorías de dispositivo no verificadas, contexto privado ligado al hash y conservado con CAS/INSERT atómico. Llamadas internas declaran ausencia de red. Handler fija primitivas antes de await, no admite contexto del cliente y publica solo compromiso/resumen. Replay conserva contexto/hashes sin clave nueva; legados mantienen hash sin contexto inventado. Adaptador valida dominio/dueño/evidencia privada, C2/caja/modelos/índices/roles sin cambios. Ruta conserva no-store también antes de auth.
+
+Fuente inicial97680ff520ea480e9b026c0467d8342781761c32 CI48795692930/48795692996 failure: mapeo de test omitía contexto y fixture HTTP carecía de clave/socket; nuevo ensayo reveló rechazo401 sin no-store antes de auth. Fuente intermediae896bd0089c1543b5697aa5baa2883575a1fbbf0 CI48796017129 success/48796017048 failure mantiene esa aserción de ruta. Corregida ruta real, sin reducir validaciones/casos/cuotas/timeouts. Fuente final3e6ab21b8ec8f7a61858e03e10915cfcffc505b3/árbol5d1b1609e545b574a1e1d9bafba18a978c9aa9bc. CI48796370230/48796370299 success12/12, intento1 del SHA final; sin repeticiones de ese SHA ni cambios de gates/cuotas/timeouts.13 nuevas/51 dirigidas; local módulo2612:2603 aprobadas/9 omitidas y ci:personal353:349 aprobadas/4 omitidas,0 fallos/canceladas. CI módulo2603/9, núcleo85 y contratos61 aprobados. Mongo autorizado112/112 (92310ms) confirma JWT, legado literal, carrera un evento, replay sin clave/rotación, aislamiento, cuatro tipos contextuales, saldo50 centavos, rollback y manipulación detectada sin caja. Navegador/backend33/33 en95584ms de120000ms; Chromium12/12 (390/768/1440),0 fallos/canceladas. Copia68 colecciones/194 documentos/264046bytes,18 propietarios/saldo cuentas41566minor; recuperó6 eventos base con contexto y2 cabezas. Captura111ms/restauración1907ms/edad2019ms; custodiaIndependiente=false y rpoProduccion=false. No acredita recuperación productiva ni rendimiento a escala.
+
+[Plan/contrato/aceptación/compatibilidad](CONTEXTO_LEDGER_BASE_V81.md), [evidencia fuente/jobs/fallos/métricas](evidencias/CONTEXTO_LEDGER_BASE_R253.json). SHA/CI del checkpoint documental en historial/PR; no atribuir nueva ejecución funcional al checkpoint.
+
+Siguiente ejecución: verificar HEAD/base/#389/#407/CI. Priorizar matriz verificable de compatibilidad/migración e inventario de rutas internas/confirmaciones históricas restantes, luego aceptación visual/manual/dispositivos y rendimiento con evidencia causal. Nuevos hashes base requieren lectores compatibles: nunca quitar contexto ni recalcular historia para regresar de versión. No repetir bloques ya completados ni inventar contexto para legados.
+
+#407/custodio/anclas reales/backup independiente completo/retención/accesos/llaves/RPO-RTO real/roles e índices productivos/migración/compatibilidad/carga/auditoría independiente y aceptación manual/dispositivos mantienen bloqueo de liberación. Dos moderadas dev y --enforce exit1 pendientes; ningún gate desactivado. Sin merge/Render/main/Empresarial/Blushéa/datos reales/nuevos servicios/cambios de plan. Tarea activa. GitHub publicado no equivale a Render desplegado/verificado.
+
+
+## Antecedente r252 — 11 de diciembre de 2026, Colombia
 
 Entrada `fcb39ea22a0169a02bc9357cf5dd6d5625e9b1c3`/árbol `0ae4140a98a6c1fb06c9e02fa63d9f503e26c260` y CI48779365056 success verificados. PR389 abierto/no fusionado, base personal `652126a03f19fbec3c529cad1e84bff11cd3699e` intacta; #407/cuerpo y cuatro comentarios revisados sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz y gastoInteligentePersonal.service.js revisados: horizonte futuro/compra estricta ya resueltos.
 
