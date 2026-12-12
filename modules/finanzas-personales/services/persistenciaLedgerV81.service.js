@@ -2,6 +2,7 @@
 const mongoose=require("mongoose");
 const Evento=require("../models/eventoV81.model");
 const Cabeza=require("../models/cabezaV81.model");
+const Capacidad=require("./lecturaAcotadaLedgerV81.service");
 const {crearEvento,verificarCadena,GENESIS,eventoDesdeDocumentoV81}=require("./cadenaEventosV81.service");
 const {proyectarLedger}=require("./proyeccionLedgerV81.service");
 // Debe invocarse únicamente en una transacción MongoDB con writeConcern majority.
@@ -20,8 +21,9 @@ async function anexarEventoV81(usuarioId,datos,opciones={}){
  try {
   let evento;
   await session.withTransaction(async()=>{
-   const existente=await Evento.findOne({usuarioId,eventId:datos.id}).session(session).lean();
-   let cabeza=await Cabeza.findOne({usuarioId}).session(session).lean();
+   await Capacidad.medir(usuarioId,session); // Mismo snapshot antes de materializar fuentes o crear cabeza.
+   const existente=await Evento.findOne({usuarioId,eventId:datos.id}).maxTimeMS(Capacidad.MAX_MS).session(session).lean();
+   let cabeza=await Cabeza.findOne({usuarioId}).maxTimeMS(Capacidad.MAX_MS).session(session).lean();
    if(cabeza)require("./formatoLedgerV81.service").exigirCabeza(cabeza);
    if(!cabeza){
     try {
@@ -39,7 +41,7 @@ async function anexarEventoV81(usuarioId,datos,opciones={}){
     throw Object.assign(new Error("Integridad V81 comprometida: cabeza sin último evento coincidente"),{statusCode:409});
    }
    // La verificación del último hash por sí sola no detecta eventos intermedios eliminados.
-   const cantidadEventos=await Evento.countDocuments({usuarioId}).session(session);
+   const cantidadEventos=await Evento.countDocuments({usuarioId}).maxTimeMS(Capacidad.MAX_MS).session(session);
    if(cantidadEventos!==cabeza.version){
     throw Object.assign(new Error("Integridad V81 comprometida: cantidad de eventos distinta de la secuencia"),{statusCode:409});
    }
@@ -47,7 +49,7 @@ async function anexarEventoV81(usuarioId,datos,opciones={}){
    // Conservador (O(n)): reemplazar por checkpoints verificables antes de escalar.
    let cadena=[];
    if(cabeza.version>0){
-    const rows=await Evento.find({usuarioId}).sort({version:1}).session(session).lean();
+    const rows=await Evento.find({usuarioId}).sort({version:1}).limit(Capacidad.MAX_EVENTOS+1).maxTimeMS(Capacidad.MAX_MS).session(session).lean();
     let validos=false;
     try{
      cadena=rows.map(eventoDesdeDocumentoV81);
@@ -80,6 +82,8 @@ async function anexarEventoV81(usuarioId,datos,opciones={}){
     montoCentavos:evento.montoCentavos.toString(),fechaContable:evento.fechaContable,
     timestamp:evento.timestamp,corrigeId:evento.corrigeId||null,motivo:evento.motivo||null,
     tipoCorregido:evento.tipoCorregido||null,...(["RESTAURACION","CIERRE_RESTITUCION"].includes(evento.tipo)?{...(evento.tipo==="CIERRE_RESTITUCION"?{motivoCierre:evento.motivoCierre}:{}),anulacionHash:evento.anulacionHash,confirmacion:true}:{}),auditoriaContexto:evento.auditoriaContexto,hashAnterior:evento.hashAnterior,hashActual:evento.hashActual}],{session});
+   // Medir BSON real incluyendo esta inserción: superar capacidad revierte evento y CAS.
+   await Capacidad.medir(usuarioId,session);
   },{readConcern:{level:"snapshot"},writeConcern:{w:"majority"},readPreference:"primary"});
   return evento;
  } catch(error) {
