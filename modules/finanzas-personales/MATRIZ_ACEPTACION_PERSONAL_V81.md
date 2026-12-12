@@ -1,6 +1,26 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r265 — 12 de diciembre de 2026, Colombia
+## Corte vigente r266 — 12 de diciembre de 2026, Colombia
+
+Entrada `5143f7f55bda5f62baa96489f981f8ff70d28bca`/árbol `712f7e6006ea10a44ad57edc6ec7fdc19956388e`, CI48971959091 success4/4. PR389 abierto/no fusionado hacia feature/finanzas-personales, base `652126a03f19fbec3c529cad1e84bff11cd3699e` intacta. #407/cuerpo/cuatro comentarios revisados sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz/gastoInteligentePersonal revisados; fechas futuras y compra estricta ya resueltas, sin repetirlas.
+
+Un bloque funcional: conservar recibo base cotejado en clave local por propietario/ID, vinculado al cuerpo literal original y su huella; leerlo tras recargar sin HTTP. Verifica C1 legado/contextual, monto BigInt y sello del sobre antes de escribir y leer. Idempotencia conserva primer literal incluso con otro orden JSON. Recibo contradictorio, corrupción, campos futuros, capacidad, cambios externos/sesión/cuota/escritura ignorada/readback rechazan sin sobrescribir ni borrar. Copia separada del control: solicitud y asesoría siguen pendientes/bloqueadas. No resuelve ni reenvía ni modifica caja/ledger.
+
+Fuente corregida `cd894bbe4ab150f5b3a13cfc22b67b19fc6a2f9f`/árbol `b4cd5a8f1611693a4f1eddec9cb44b0d13b29541` publicada con lease.27 nuevas aprobadas; módulo local2884:2875 aprobadas/9 omitidas (48811.346645ms), ci:personal353:349/4 (4891.391756ms),0 fallos/canceladas. --enforce exit1 confirmado. CI48975988552/48975988531 success12/12 en intento1 del SHA corregido exacto. Primer SHA b7d31d448c7fd2a88bf2c813190e164a17063c7e tuvo fallo del selector Chromium heredado que encontraba cuerpo y recibo; corrección cd894bbe4ab150f5b3a13cfc22b67b19fc6a2f9f distingue ambos y mantiene aserciones del literal, sin debilitar gates/cuotas/timeouts ni repetir a ciegas. Módulo CI2884:2875 aprobadas/9 omitidas, núcleo85/85, contratos61/61 y ci:personal349/4.
+
+Mongo autorizado117/117 en75107.908214ms: recibo de GET real/JWT real conservado y leído literal tras recarga, repetición sin reescritura/otro usuario sin recibo/contradicción rechazada, cuerpo/control bloqueado y huellas BSON/caja intactos. Seis GET existentes y un único POST original, sin efectos adicionales. Backend33/33 en91039.868253ms, timeout de prueba principal120000 sin cambios; no acredita carga/estabilidad/mejora causal.
+
+Chromium17/17 en27569.915765ms,390/768/1440: cuatro GET explícitos por ancho (cuota simulada fallida, válido conservado, alterado y404); recarga lee recibo exacto sin GET nuevo, original pendiente intacto/ceroPOST/logout/aislamiento/sin desborde. Red interceptada, no dispositivo físico/Safari. Tres nuevas capturas recibo-base-conservado con SHA256 en evidencia; artefacto16617172310 / fp-recuperacion-browser-cd894bbe4ab150f5b3a13cfc22b67b19fc6a2f9f,2049411bytes no expirado al consultar. No es backup independiente.
+
+Copia sintética de regresión68 colecciones/194 documentos/267030bytes,18 propietarios/saldo cuentas41566minor; captura77ms/restauración1020ms/edad1114ms,custodiaIndependiente=false/rpoProduccion=false. No prueba recuperación productiva. Auditoría de dependencias productivas0 vulnerabilidades conocidas y2 moderadas de desarrollo pendientes; no garantiza ausencia de vulnerabilidades.
+
+
+
+[Plan y criterios](ARCHIVO_RECIBO_BASE_V81.md), [evidencia](evidencias/ARCHIVO_RECIBO_BASE_R266.json). Siguiente: verificar HEAD/base/#389/#407/CI/checkpoint; diseñar resolución explícita vinculante conservando cuerpo/recibo/referencia, copia cifrada externa de intención y ampliación verificable de capacidad sin pérdida de originales.
+
+Copia de sesión sin cifrado adicional, puede perderse al cerrar/limpiar pestaña; no es backup independiente ni firma/ancla externa ni protege contra XSS/control total del navegador. Sobre32KiB y literales16KiB; no amplía2000 eventos/8MiB ni100 pendientes, no limpieza automática. #407 mantiene custodio/anclas reales/copias independientes completas/retención/accesos/llaves/RPO-RTO productivos/roles e índices productivos/cobertura completa/migración/compatibilidad/carga/auditoría independiente/aceptación manual/dispositivos/Safari pendientes. Sin merge/Render/main/Empresarial/Blushéa/datos reales/costos. GitHub publicado no equivale a Render desplegado/verificado. Tarea activa.
+
+## Antecedente r265 — 12 de diciembre de 2026, Colombia
 
 Entrada `8c91dcd4176e5ae668d7f040041a624fd2fa3f2f`/árbol `d380432506c291b8f0f7724b864c339e1ed8dbee`, CI48955483057 success4/4. PR389 abierto/no fusionado, base personal `652126a03f19fbec3c529cad1e84bff11cd3699e` intacta. #407 y cuatro comentarios revisados sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz y gastoInteligentePersonal revisados; próximo ingreso y compra estricta ya resueltos, sin repetirlos.
 
