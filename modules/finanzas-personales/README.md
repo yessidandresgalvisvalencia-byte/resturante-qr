@@ -13,6 +13,8 @@ Las futuras integraciones bancarias deben exigir consentimiento explícito, webh
 
 **Precondición de escritura y replay (r260):** antes de abrir la transacción, el servidor consulta los índices Mongo reales en cada intento. Exige unicidad completa ascendente de eventos `usuarioId/eventId` y `usuarioId/version`, y de cabezas `usuarioId`; ANULACION exige además su parcial exacto. Sin cobertura verificada responde503 y conserva la misma referencia para reintentar. La aplicación no repara índices ni borra datos. La comprobación anterior a la transacción no sustituye permisos administrativos restrictivos ni verificación productiva. [Contrato, pruebas y límites](INDICES_ESCRITOR_LEDGER_V81.md).
 
+**Capacidad de lectura (r261):** saldo verificado e integridad miden BSON antes de descargar la cadena completa en el mismo snapshot. Admiten hasta2000 eventos y8MiB combinados de eventos/cabeza; fuera de capacidad responden422 sin saldo parcial. Errores de lectura responden503 sin detalles Mongo. No se elimina ni compacta historial. El escritor aún puede superar esta cota; su ampliación y la cobertura de otros lectores/escritores requieren trabajo adicional. [Contrato y límites](LECTURA_ACOTADA_LEDGER_V81.md).
+
 Las rutas del ledger V81 están protegidas por `personalAuth` y `entitlement` (JWT personal verificado y sesión vigente). No se admite elegir `usuarioId` mediante el cuerpo de la solicitud.
 
 - `GET /api/finanzas-personales/v81/integridad`: verificación de cadena del usuario autenticado. Responde `SIN_INICIALIZAR`, `SIN_MOVIMIENTOS`, `VERIFICADA` o `FALLIDA`.

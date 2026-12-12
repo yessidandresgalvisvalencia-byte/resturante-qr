@@ -1,6 +1,24 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r260
+## Corte vigente r261 — 12 de diciembre de 2026, Colombia
+
+Entrada `fa2e862091174ec701c5bf3a180f75fae74616c9`/árbol `9ae956d37a39f92d9d642eb85b3ab858640a1848`, CI48934327970 success, PR389 abierto/no fusionado y base personal `652126a03f19fbec3c529cad1e84bff11cd3699e` verificados. #407/cuerpo/cuatro comentarios revisados al entrar y al cierre sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz revisados; próximo ingreso futuro y compra estricta ya implementados en gastoInteligentePersonal.service.js, sin repetirlos.
+
+Un bloque funcional: saldo verificado e integridad V81 miden cantidad y BSON en Mongo antes de materializar documentos dentro de la misma transacción snapshot/primary. Hasta2000 eventos y8MiB combinados de eventos/cabeza; agregación limitada2001 y cabeza2, consultas limitadas y maxTimeMS5000 por operación. Fuera de capacidad422; driver/medición503 y discordancia409, sin importes parciales ni detalles DB, no-store. Duplicidad de cabeza bloquea. Vacío no inventa saldo. No modifica escritor, cálculo, originales ni hashes; no borra ni compacta historia. El escritor todavía puede superar esta cota y la ampliación verificable del lector sigue pendiente.
+
+Primera fuente `dd3f8d93da0685fe4ad006c16dad9e506cc6cce9`, CI48937934754/48937934753 success12/12. Fuente final `77f0c95b2e06b69840bdea39c554ff68b4dd0252`/árbol `56ee7b8e6cb681ff1f732e776aa58e4baeeb48c8`, publicada con lease: agrega al helper la retirada explícita y restauración de la clave contextual para verificar su ausencia real; producción idéntica entre ambas fuentes. CI final48938377782/48938377802 success12/12, intento1 por SHA, sin reejecutar el mismo SHA ni cambiar gates/cuotas/timeouts.
+
+38 nuevas y43 dirigidas aprobadas. Módulo local2751:2742 aprobadas/9 omitidas; ci:personal353:349 aprobadas/4 omitidas,0 fallos/canceladas. CI final confirma módulo2742/9, núcleo85/85 y contratos61/61. Mongo autorizado114/114 en76244ms: frontera2000/saldo2000centavos, rechazo2001 y evento/cabeza grandes,7HTTP422 con JWT real, snapshot consistente ante inserción concurrente,2000 originales literales intactos, huellas BSON financieras sin cambios por lectura, aislamiento y clave contextual ausente. Ensayo sintético en fixture CI autorizado existente, sin iniciar Mongo local ni tocar producción.
+
+Regresiones Chromium16/16 en22307ms (390/768/1440), navegador/backend33/33 en92966ms de120000ms,0 fallos/canceladas; no acredita estabilidad/carga/dispositivos físicos ni mejora causal. Copia de regresión68 colecciones/194 documentos/267030bytes,18 propietarios/saldo cuentas41566minor intactos; captura95ms/restauración1024ms/edad1129ms, custodiaIndependiente=false/rpoProduccion=false. No acredita recuperación productiva.
+
+[Plan y criterios](LECTURA_ACOTADA_LEDGER_V81.md), [evidencia SHAs/jobs/métricas/límites](evidencias/LECTURA_ACOTADA_LEDGER_R261.json). SHA y CI del checkpoint documental constan en historial/PR; no atribuir nueva ejecución funcional a ese checkpoint.
+
+Siguiente: verificar HEAD/base/#389/#407/CI/checkpoint. Revisar ampliación verificable del lector por encima de la cota y límites/cobertura restante del escritor/cabezas/otros lectores; continuar recuperación de intención histórica y evidencias externas reales sin recortar fuentes.
+
+#407/custodio/anclas reales/copias independientes completas/retención/accesos/llaves/RPO-RTO reales/roles e índices productivos/cobertura completa de escrituras/migración/compatibilidad global/otros diarios/carga/rendimiento causal/auditoría independiente/aceptación manual y dispositivos/Safari siguen bloqueando liberación. Auditoría producción0 vulnerabilidades conocidas; desarrollo2 moderadas pendientes. --enforce exit1 conservado. Sin merge/Render/main/Empresarial/Blushéa/datos reales/nuevos servicios/cambios de plan. GitHub publicado no equivale a Render desplegado/verificado. Tarea activa.
+
+## Antecedente r260
 
 Entrada `489a9e1e97ce4fac1350151a661a0357a7b5bf27`/árbol `5324c54da0918600150ef1b08c78d0bf0125290b` y CI48873549295 success verificados. PR389 abierto/no fusionado, base personal `652126a03f19fbec3c529cad1e84bff11cd3699e` intacta. #407/cuerpo/cuatro comentarios revisados al entrar y al cierre sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz y gastoInteligentePersonal.service.js revisados: horizonte futuro/compra estricta ya implementados; no repetir ese trabajo.
 
