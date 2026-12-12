@@ -1,6 +1,24 @@
 # Continuidad y aceptación de Finanzas Personales V81
 
-## Checkpoint vigente r262 — 12 de diciembre de 2026, Colombia
+## Checkpoint vigente r263 — 12 de diciembre de 2026, Colombia
+
+Entrada `7f55a10a3c53c63b6a04c403a0e5339153b33729`/árbol `4b97eddf3fee0e80c83bfce8fa15d0fcf64d81bc`, CI48944346462 success, PR389 abierto/no fusionado y base personal `652126a03f19fbec3c529cad1e84bff11cd3699e` verificados. #407/cuerpo/cuatro comentarios revisados al entrar y al cierre sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz revisados; próximo ingreso futuro y compra estricta ya implementados, sin repetirlos.
+
+Un bloque funcional: las tres consultas de recibo de restitución, cierre y selección de anulaciones ahora usan el lector común completo/acotado dentro de su snapshot/primary. Medición BSON antes de descargar,2000 eventos/8MiB combinados, limit2001 y5000ms por consulta; selección máxima200 elegibles sin incremento. Formato/hash/proyección completos siguen siendo obligatorios. Fuera de capacidad422 sin recibo/lista/cabeza/saldo parciales, no-store; errores de lectura503 e integridad409. No crea cabeza en vacío, no requiere clave contextual, no reenvía ni modifica originales/caja. Puede bloquear consulta de cadenas grandes: no acredita no aplicación, no borrar/compactar historia ni descartar pendientes; ampliación verificable pendiente antes de producción.
+
+Fuente `1794080e4b08b374c8a9a826bd89cd373b25a130`/árbol `7345e023cdb62c116e9ca284f410c86ee5f550a0` publicada con lease.19 nuevas y37 dirigidas aprobadas. Módulo local2801:2792 aprobadas/9 omitidas; ci:personal353:349 aprobadas/4 omitidas,0 fallos/canceladas. CI48949011494/48949011501 success12/12 en intento1 del SHA exacto, sin repeticiones ni cambios de gates/cuotas/timeouts. CI módulo2792/9, núcleo85/85 y contratos61/61. Dos fixtures previos simulan agregaciones nuevas y pasan por el lector común; mantienen aserciones de200/201 elegibles, hash, vacío y autenticación.
+
+Mongo autorizado116/116 en86293ms: tres rutas normales con2000 eventos y recibos históricos idénticos, inserción2001 entre medición y materialización conserva snapshot, siguientes consultas rechazan; nueveHTTP422 por cantidad/evento grande/cabeza grande,JWT real/404 ajeno/400 filtros/401 sinJWT/vacío sin cabeza/clave contextual ausente;2000 originales literales conservados. Huellas BSON del ledger de usuarios del ensayo y caja/compensaciones/outbox/cursor globales intactas durante rechazos. Solo fixture CI sintético autorizado existente, sin iniciar Mongo local ni tocar producción. API de interfaz real extraída: tres GET422 conservan literalmente control/cuerpo pendiente y bloqueo de asesoría tras recarga, ceroPOST.
+
+Regresiones Chromium16/16 en22760ms (390/768/1440), navegador/backend33/33 en94711ms/120000ms,0 fallos/canceladas. No acredita estabilidad/carga/mejora causal ni dispositivo físico/aceptación manual dedicada al nuevo caso. Copia de regresión68 colecciones/194 documentos/267030bytes,18 propietarios/saldo cuentas41566minor intactos; captura101ms/restauración1135ms/edad1254ms,custodiaIndependiente=false/rpoProduccion=false. No acredita recuperación productiva.
+
+[Plan y criterios](RECIBOS_RESTITUCION_ACOTADOS_V81.md), [evidencia SHA/jobs/métricas/límites](evidencias/RECIBOS_RESTITUCION_ACOTADOS_R263.json). SHA y CI del checkpoint documental constan en historial/PR; no atribuirle otra ejecución funcional.
+
+Siguiente: verificar HEAD/base/#389/#407/CI/checkpoint; ampliar capacidad con verificación íntegra y todos los originales conservados, completar recuperación del cuerpo base V81 y cobertura restante; obtener evidencias externas reales.
+
+#407/custodio/anclas reales/copias independientes completas/retención/accesos/llaves/RPO-RTO reales/roles e índices productivos/cobertura completa/migración/compatibilidad global/otros diarios/carga/rendimiento causal/auditoría independiente/aceptación manual y dispositivos/Safari mantienen bloqueo de liberación. Auditoría producción0 vulnerabilidades conocidas; desarrollo2 moderadas pendientes. --enforce exit1 conservado. Sin merge/Render/main/Empresarial/Blushéa/datos reales/nuevos servicios/cambios de plan. GitHub publicado no equivale a Render desplegado/verificado. Tarea activa.
+
+## Antecedente r262 — 12 de diciembre de 2026, Colombia
 
 Entrada `2a8df40a4b84e1e78906ff2ba54bdd0380f08021`/árbol `2866b79e3f4c2565cb75655ec281042e9ca6b124`, CI48938928316 success, PR389 abierto/no fusionado y base personal `652126a03f19fbec3c529cad1e84bff11cd3699e` verificados. #407/cuerpo/cuatro comentarios revisados al entrar y al cierre sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz revisados; próximo ingreso futuro y compra estricta ya resueltos en gastoInteligentePersonal.service.js.
 

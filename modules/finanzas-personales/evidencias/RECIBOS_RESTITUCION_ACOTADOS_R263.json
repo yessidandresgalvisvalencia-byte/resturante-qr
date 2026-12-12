@@ -1,0 +1,394 @@
+{
+  "version": 1,
+  "ejecucion": "r263",
+  "fechaColombia": "2026-12-12",
+  "repositorio": "yessidandresgalvisvalencia-byte/resturante-qr",
+  "rama": "integration/fp-hormiga-clasificacion-credito-v81",
+  "PR": 389,
+  "base": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "entrada": {
+    "sha": "7f55a10a3c53c63b6a04c403a0e5339153b33729",
+    "tree": "4b97eddf3fee0e80c83bfce8fa15d0fcf64d81bc",
+    "CI": 48944346462,
+    "conclusion": "success"
+  },
+  "issue407": {
+    "state": "open",
+    "updated_at": "2026-10-21T00:54:19Z",
+    "comentarios": 4,
+    "sinNuevaEvidenciaIndependiente": true
+  },
+  "fuente": {
+    "sha": "1794080e4b08b374c8a9a826bd89cd373b25a130",
+    "tree": "7345e023cdb62c116e9ca284f410c86ee5f550a0",
+    "publicadaConLease": true
+  },
+  "archivosDeFuente": [
+    "modules/finanzas-personales/RECIBOS_RESTITUCION_ACOTADOS_V81.md",
+    "modules/finanzas-personales/services/reciboRestitucionV81.service.js",
+    "test/finanzas-personales/helpers/recibosRestitucionAcotadosV81Autorizados.js",
+    "test/finanzas-personales/privilegiosLedgerMongoV81.integration.test.js",
+    "test/finanzas-personales/recibosRestitucionAcotadosV81.test.js",
+    "test/finanzas-personales/restitucionV81Http.test.js",
+    "test/finanzas-personales/seleccionRestitucionV81.test.js"
+  ],
+  "bloques": 1,
+  "alcance": "Lector común acotado para recibo de restitución, recibo de cierre y selección de anulaciones restaurables, manteniendo auditoría completa de formato/hash/C2 y contrato público histórico.",
+  "contrato": {
+    "rutas": [
+      "GET /v81/restituciones/recibos/:id",
+      "GET /v81/restituciones/cierres/:id",
+      "GET /v81/restituciones/elegibles"
+    ],
+    "maxEventos": 2000,
+    "maxBytesCombinados": 8388608,
+    "medicionEventos": 2001,
+    "medicionCabezas": 2,
+    "maxTimeMSPorConsulta": 5000,
+    "maxElegibles": 200,
+    "cotasSinAumento": true,
+    "readConcern": "snapshot",
+    "readPreference": "primary",
+    "capacidadHTTP": 422,
+    "errorLecturaHTTP": 503,
+    "integridadHTTP": 409,
+    "noStore": true,
+    "sinResultadoParcial": true,
+    "consultaSinClaveContextual": true,
+    "sinEscrituraNiReenvio": true
+  },
+  "local": {
+    "nuevas": 19,
+    "dirigidas": {
+      "tests": 37,
+      "pass": 37,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 376.236275
+    },
+    "modulo": {
+      "tests": 2801,
+      "pass": 2792,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 9,
+      "duration_ms": 25460.608604
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 4,
+      "duration_ms": 2696.454763
+    },
+    "APIRealExtraida": {
+      "GET": 3,
+      "POST": 0,
+      "HTTP422ConservaControlLiteral": true,
+      "cuerpoRestitucionRecargado": true,
+      "asesoriaSigueBloqueada": true
+    },
+    "enforce": {
+      "exit": 1,
+      "motivo": "Faltan evidencias productivas de permisos, anclas independientes y cobertura completa de escrituras."
+    },
+    "MongoLocalIniciado": false
+  },
+  "CI": {
+    "fuenteExacta": "1794080e4b08b374c8a9a826bd89cd373b25a130",
+    "intentos": 1,
+    "repeticiones": 0,
+    "runs": [
+      {
+        "id": 48949011494,
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48949011494",
+        "head_sha": "1794080e4b08b374c8a9a826bd89cd373b25a130",
+        "status": "completed",
+        "conclusion": "success",
+        "run_attempt": 1
+      },
+      {
+        "id": 48949011501,
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48949011501",
+        "head_sha": "1794080e4b08b374c8a9a826bd89cd373b25a130",
+        "status": "completed",
+        "conclusion": "success",
+        "run_attempt": 1
+      }
+    ],
+    "jobs": [
+      {
+        "id": 150551526001,
+        "name": "auditoria-dependencias",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150551526157,
+        "name": "concurrencia-mongo",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150551526189,
+        "name": "pruebas-financieras",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150551526225,
+        "name": "auditoria-desarrollo",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150551525785,
+        "name": "probar-parche-proxy-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150551525960,
+        "name": "evaluar-remediacion-restante-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150551525993,
+        "name": "redis-integration-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150551526030,
+        "name": "mongo-integration-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150551526032,
+        "name": "probar-parches-http-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150551526048,
+        "name": "test-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150551526055,
+        "name": "browser-recuperacion-personal-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150551526059,
+        "name": "mongo-privileges-v81",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "modulo": {
+      "tests": 2801,
+      "pass": 2792,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 9,
+      "duration_ms": 87608.405936
+    },
+    "nucleo": {
+      "tests": 85,
+      "pass": 85
+    },
+    "contratos": {
+      "tests": 61,
+      "pass": 61
+    },
+    "financieras": {
+      "tests": 353,
+      "pass": 349,
+      "fail": 0,
+      "skipped": 4
+    },
+    "mongoAutorizado": {
+      "job": 150551526059,
+      "tests": 116,
+      "pass": 116,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 86293.371334,
+      "marcador": {
+        "frontera": 2000,
+        "rutas": 3,
+        "recibosHistoricosSinCambiar": true,
+        "seleccionNoAutoriza": true,
+        "insercionEntreMedicionYDescarga": true,
+        "snapshotConservado": true,
+        "preexistente2001Bloqueado": true,
+        "eventoGrandeBloqueado": true,
+        "cabezaGrandeBloqueada": true,
+        "HTTP422": 9,
+        "JWTReal": true,
+        "aislamiento404": true,
+        "filtros400": true,
+        "sinJWT401": true,
+        "sinClaveContextual": true,
+        "vacioSinCrearCabeza": true,
+        "originales2000LiteralesIntactos": true,
+        "huellasBSONOriginalesYCajaIntactas": true,
+        "reenviosPOST": 0,
+        "datos": "sinteticos"
+      },
+      "comparacionBSON": "2000 eventos originales literales después de todas las consultas; huellas de ledger de usuarios del ensayo y caja/compensaciones/outbox/cursor globales antes/después de rechazos."
+    },
+    "navegadorBackend": {
+      "job": 150551526059,
+      "tests": 33,
+      "pass": 33,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 94710.931867,
+      "timeout_ms": 120000,
+      "datos": "sinteticos",
+      "dispositivoFisico": false
+    },
+    "chromium": {
+      "job": 150551526055,
+      "tests": 16,
+      "pass": 16,
+      "fail": 0,
+      "skipped": 0,
+      "duration_ms": 22759.845779,
+      "anchos": [
+        390,
+        768,
+        1440
+      ],
+      "red": "interceptada",
+      "dispositivoFisico": false
+    },
+    "auditoria": {
+      "produccionVulnerabilidadesConocidas": 0,
+      "desarrolloModeradas": 2
+    },
+    "respaldo": {
+      "job": 150551526059,
+      "metricas": {
+        "colecciones": 68,
+        "documentos": 194,
+        "capturaMs": 101,
+        "restauracionMs": 1135,
+        "edadRespaldoMs": 1254,
+        "bytes": 267030,
+        "custodiaIndependiente": false,
+        "rpoProduccion": false
+      },
+      "muestra": {
+        "colecciones": 68,
+        "documentos": 194,
+        "compatibilidadLecturaV81Recuperada": true,
+        "perfilesLegadosIncompatiblesDetectados": 2,
+        "restitucionesV81Recuperadas": 2,
+        "ciclosV81Restituidos": 2,
+        "eventosRestitucionV81": 14,
+        "cierresRestitucionV81Recuperados": 2,
+        "saldoOtroLedgerConCierresCentavos": "100",
+        "saldoRestituidoV81Centavos": "95",
+        "restitucionV81ModificaCaja": false,
+        "eventosLedgerV81ContextoRecuperados": 6,
+        "eventosLedgerV81Recuperados": 6,
+        "cabezasLedgerV81Recuperadas": 2,
+        "saldoLedgerV81Centavos": "30",
+        "saldoOtroLedgerV81Centavos": "99",
+        "ledgerV81IntegraCaja": false,
+        "vinculosContextualesRecuperados": 3,
+        "vinculosLegadosSinContextoRecuperados": 1,
+        "vinculosHistoricosRecuperados": 4,
+        "cuentasVinculosHistoricos": 3,
+        "fuentesHistoricasSinReescribir": 4,
+        "conciliacionesAritmeticasHistoricas": 3,
+        "vinculosModificanSaldo": false,
+        "saldoBancarioHistoricoVerificado": false,
+        "factorLegacyACentavos": "100",
+        "conciliacionesCuenta": 2,
+        "recibosAperturaConciliados": 1,
+        "gastosJuntoAncla": 2,
+        "cajaConciliadaMinor": 1100,
+        "anclaConciliadaMinor": 1150,
+        "disponibleHoyConciliadoMinor": 990,
+        "reciboAntiguoReaplicaSaldo": false,
+        "pagosPrestamoConCaja": 1,
+        "pagosPrestamoHistoricos": 1,
+        "pagosLegadosImputados": 1,
+        "compensacionesPrestamo": 4,
+        "cajaPagosPrestamoMinor": 900,
+        "disponibleHoyPrestamosMinor": 510,
+        "cuotasConCaja": 1,
+        "cuotasHistoricas": 1,
+        "recurrencias": 1,
+        "compensacionesAdicionales": 6,
+        "saldoCuentasAdicionalMinor": "20566",
+        "bienesDeclarados": 1,
+        "inversionesDeclaradas": 1,
+        "eventosPatrimonio": 4,
+        "valorBienesMinor": 7000,
+        "valorInversionesMinor": 5500,
+        "capitalInvertidoMinor": 5000,
+        "resultadoDeclaradoMinor": 500,
+        "cajaPatrimonioMinor": 0,
+        "historicosFuentes": 4,
+        "historicosImportados": 2,
+        "historicosRechazados": 2,
+        "netoHistoricoImportadoMinor": 150,
+        "acreditaCajaHistorica": false,
+        "fuentesPatrimonioHistorico": 8,
+        "copiasPatrimonioHistorico": 4,
+        "fuentesPatrimonialesSinConvertir": 4,
+        "bienesHistoricosMinor": 101,
+        "inversionHistoricaMinor": 250,
+        "capitalHistoricoMinor": 200,
+        "deudaHistoricaMinor": 99,
+        "perfilLiquidezDeclaradaMinor": 50,
+        "cajaAcreditadaPatrimonioHistorico": false,
+        "propietarios": 18,
+        "compensaciones": 15,
+        "saldoCuentasMinor": "41566",
+        "estadoGastoMinor": 800,
+        "anulado": false,
+        "autorizaOperar": false
+      }
+    }
+  },
+  "limites": [
+    "La cota puede bloquear recibos de cadenas grandes: ampliación verificable pendiente antes de producción. No borrar/compactar fuentes ni descartar pendientes para recuperar acceso.",
+    "404/422 no acreditan que una intención previa no se hubiera confirmado; conservar solicitud/clave y volver a consultar con capacidad verificable.",
+    "No implementa recuperación del cuerpo base V81 ni aumenta capacidad. Tres lectores de este servicio; otros lectores/cobertura completa pendientes.",
+    "La cabeza grande contiene un campo anómalo sintético; se prueba defensa por BSON antes de materializar, no compatibilidad de ese formato.",
+    "API de interfaz validada con código real extraído/control persistente/recarga; no aceptación manual ni dispositivo físico dedicado al caso nuevo.",
+    "maxTimeMS5000 es por consulta, no SLA total. Una muestra backend94711ms/120000ms no acredita estabilidad ni mejora causal.",
+    "Solo fixture CI autorizado y fuentes sintéticas; no acredita roles/índices/datos productivos.",
+    "Custodio/anclas externos reales, copias independientes completas/retención/accesos/llaves y RPO/RTO productivos pendientes.",
+    "Migración/compatibilidad global, carga/rendimiento causal, auditoría independiente y aceptación manual/dispositivos/Safari pendientes.",
+    "Dos moderadas de desarrollo y --enforce exit1 pendientes. Gates/cuotas/timeouts sin cambios."
+  ],
+  "operacion": {
+    "mainModificado": false,
+    "empresarialModificado": false,
+    "blusheaModificado": false,
+    "merge": false,
+    "RenderDesplegado": false,
+    "RenderVerificado": false,
+    "datosRealesModificados": false,
+    "datosProductivosBorrados": false,
+    "costosNuevos": false,
+    "gatesDebilitados": false,
+    "tareaActiva": true
+  },
+  "siguiente": "Verificar HEAD/base/#389/#407/CI/checkpoint; ampliar capacidad mediante verificación íntegra con todos los originales conservados, completar recuperación del cuerpo base V81 y cobertura restante; obtener evidencias externas reales."
+}

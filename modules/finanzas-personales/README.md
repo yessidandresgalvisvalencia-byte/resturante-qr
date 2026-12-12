@@ -17,6 +17,8 @@ Las futuras integraciones bancarias deben exigir consentimiento explícito, webh
 
 **Admisión atómica (r262):** no se admiten nuevos eventos, incluidas compensaciones, si su resultado supera la capacidad. Nunca borres ni compactes historia para liberarla. HTTP422 conserva solicitud/clave; la API de interfaz mantiene la referencia pendiente y el bloqueo de asesoría. Recuperar el cuerpo de operaciones base V81 aún está pendiente; restituciones conservan su cuerpo recuperable. [Contrato, pruebas y límites](CAPACIDAD_ESCRITOR_LEDGER_V81.md).
 
+**Recibos y selección (r263):** las tres consultas de restitución/cierre/elegibles también usan medición BSON antes de descargar y auditoría completa de cadena/proyección en el mismo snapshot. Cotas sin aumento:2000 eventos/8MiB y200 anulaciones elegibles. Un422 conserva el pendiente y no entrega un resultado parcial; tampoco demuestra que la intención no se hubiera confirmado. Para cadenas superiores hace falta ampliar el lector de manera verificable, sin recortar fuentes. [Contrato y límites](RECIBOS_RESTITUCION_ACOTADOS_V81.md).
+
 Las rutas del ledger V81 están protegidas por `personalAuth` y `entitlement` (JWT personal verificado y sesión vigente). No se admite elegir `usuarioId` mediante el cuerpo de la solicitud.
 
 - `GET /api/finanzas-personales/v81/integridad`: verificación de cadena del usuario autenticado. Responde `SIN_INICIALIZAR`, `SIN_MOVIMIENTOS`, `VERIFICADA` o `FALLIDA`.
