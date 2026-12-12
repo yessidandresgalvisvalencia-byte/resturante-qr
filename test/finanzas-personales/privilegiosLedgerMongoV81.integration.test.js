@@ -67,6 +67,7 @@ async function probarMigracionAutorizada(db,uri,password,t){
   await t.test("lecturas V81 acotadas conservan snapshot, originales y aislamiento sin saldo parcial",()=>require("./helpers/lecturaAcotadaLedgerV81Autorizada").probarLectura(db));
   await t.test("escritor V81 revierte exceso de cantidad y BSON sin duplicar ni cambiar originales",()=>require("./helpers/capacidadEscritorLedgerV81Autorizada").probarCapacidad(db));
   await t.test("recibos y elegibles V81 acotados conservan snapshot y originales sin resultados parciales",()=>require("./helpers/recibosRestitucionAcotadosV81Autorizados").probarRecibos(db));
+  await t.test("cuerpo base V81 conservado antes de HTTP y recuperado sin reenviar tras commit sin respuesta",()=>require("./helpers/solicitudBaseConservadaV81Autorizada").probarSolicitud(db));
   await t.test("contexto base V81 conserva legados, reintentos, aislamiento y rollback con HTTP autenticado",()=>require("./helpers/contextoLedgerBaseV81Autorizado").probarContexto(db));
   await t.test("índices cambiados en caliente bloquean escrituras sin alterar caja ni historial",()=>probarIndicesEnCaliente(db));
   await t.test("cadena compensatoria incompleta o alterada bloquea escrituras en otros movimientos",()=>probarCadenaCompensatoriaAlterada(db));
