@@ -1,6 +1,24 @@
 # Continuidad y aceptación de Finanzas Personales V81
 
-## Checkpoint vigente r264 — 12 de diciembre de 2026, Colombia
+## Checkpoint vigente r265 — 12 de diciembre de 2026, Colombia
+
+Entrada `8c91dcd4176e5ae668d7f040041a624fd2fa3f2f`/árbol `d380432506c291b8f0f7724b864c339e1ed8dbee`, CI48955483057 success4/4. PR389 abierto/no fusionado, base personal `652126a03f19fbec3c529cad1e84bff11cd3699e` intacta. #407 y cuatro comentarios revisados sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz y gastoInteligentePersonal revisados; próximo ingreso y compra estricta ya resueltos, sin repetirlos.
+
+Un bloque: GET privado de recibo histórico INGRESO/GASTO propio y botón explícito «Consultar registro propio». El servidor audita formato/C1/C2 completos con lector snapshot/primary acotado2000 eventos/8MiB; DTO16KiB sin truncar. El cliente coteja campos originales, propietario, centavos BigInt y hash C1 legado/contextual. No expone contexto privado ni acredita saldo/estado actual. Filtros/sinJWT/otro propietario/integridad/capacidad/lectura fallida rechazan sin datos parciales. Conserva cuerpo original/control pendiente, cero reenvíos y sin desbloquear asesoría. No persiste todavía el recibo cotejado ni resuelve el pendiente.
+
+Fuente `69c5c9b3d4761a0d2a6bbb9e264de319f52f51d1`/árbol `2370241d3549309f5c0dc88cfd19e948b429f7c7`, publicada con lease.32 nuevas aprobadas; módulo local2857:2848 aprobadas/9 omitidas, ci:personal353:349 aprobadas/4 omitidas,0 fallos/canceladas. --enforce exit1 confirmado, sin debilitar gates/cuotas/timeouts. CI48971319282 (intento2) y48971319281 (intento1) success12/12 para el SHA exacto. El primer trabajo Chromium150622580551 falló antes de pruebas al responder403 packages.microsoft.com durante instalación; un reintento exclusivo150623767167 pasó17/17 en25645.617161ms. Primer pedido de reintento fue rechazado porque el run seguía ejecutándose; se esperó su término. No cambios de gates/cuotas/timeouts. Módulo CI2857:2848 aprobadas/9 omitidas; núcleo85/85, contratos61/61 y ci:personal349/4.
+
+Mongo autorizado117/117 en74294.426546ms: seis GET con JWT real, propietario propio200, sin clave contextual200, otro propietario404, filtros/ID400, sinJWT401; cuerpo original, control bloqueado y huellas BSON/caja intactos. Un único POST original del fixture, sin reenvío. Backend33/33 en89963.323765ms de120000. Chromium en390/768/1440 valida GET explícito/cotejo válido/alterado/ausente, ceroPOST, recarga/logout/aislamiento/sin desborde; red interceptada, no dispositivo físico. Artefacto16615283726 / fp-recuperacion-browser-69c5c9b3d4761a0d2a6bbb9e264de319f52f51d1,1880604bytes no expirado al consultar. SHA256 de capturas y jobs en evidencia JSON.
+
+Copia de regresión sintética68 colecciones/194 documentos/267030bytes,18 propietarios/saldo cuentas41566minor: captura80ms/restauración969ms/edad1063ms, custodiaIndependiente=false/rpoProduccion=false. No acredita recuperación productiva. Auditoría de dependencias productivas0 vulnerabilidades conocidas; desarrollo2 moderadas pendientes. No certifica ausencia de vulnerabilidades ni estabilidad/carga/mejora causal.
+
+
+
+[Plan y criterios](RECIBO_BASE_PROPIO_V81.md), [evidencia](evidencias/RECIBO_BASE_PROPIO_R265.json). Siguiente: verificar HEAD/base/#389/#407/CI/checkpoint; conservar recibo cotejado y resolución explícita vinculante, copia cifrada externa de intención y ampliación de capacidad sin perder originales.
+
+#407 mantiene custodio/anclas reales/copias independientes completas/retención/accesos/llaves/RPO-RTO reales/roles e índices productivos/cobertura completa/migración/compatibilidad global/carga/auditoría independiente/aceptación manual/dispositivos/Safari pendientes. Copia local de sesión y hash público no sustituyen backup/custodia independientes ni protegen frente a XSS/control total del navegador. Sin merge/Render/main/Empresarial/Blushéa/datos reales/costos. GitHub publicado no equivale a Render desplegado/verificado. Tarea activa.
+
+## Antecedente r264 — 12 de diciembre de 2026, Colombia
 
 Entrada `bbc7415f59ca1f4f784b3a6fb4b35b624cb53630`/árbol `e7cf908b674f202c6b026dcc6bd947396142621e`, CI48949602371 success, PR389 abierto/no fusionado y base personal `652126a03f19fbec3c529cad1e84bff11cd3699e` verificados. #407/cuerpo/cuatro comentarios revisados al entrar y al cierre sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz revisados; próximo ingreso futuro y compra estricta ya implementados, sin repetirlos.
 
