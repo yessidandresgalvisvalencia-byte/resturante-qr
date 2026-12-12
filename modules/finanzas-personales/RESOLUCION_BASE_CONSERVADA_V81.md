@@ -24,11 +24,15 @@ Un bloque funcional: resolver explícitamente un pendiente base V81 solo despué
 
 El catálogo es una proyección local única por propietario, máximo100 entradas/4MiB; cada entrada conserva literalmente el sobre previo máximo32KiB y sus literales16KiB. Añade entradas manteniendo todas las anteriores; la copia individual nunca se borra. El control de pendientes se actualiza únicamente después de la copia verificada, por el resolutor existente con comparación de original/huella/ID y rechazo de operaciones en curso. No se afirma transacción atómica entre claves del navegador: interrupción puede dejar evidencia catalogada y pendiente todavía abierto. La vista lo describe como evidencia conservada para resolución, no como prueba de cierre o saldo.
 
-22 pruebas nuevas y regresiones dirigidas: cierre/contexto, cancelación, repetición, recibo ausente, cuerpo/huella/ID discordantes, propietario ajeno, cuota/escritura ignorada/readback, error al guardar control, operación activa, corrupción/capacidad/duplicados, sesión/cambio externo, acumulación de originales y lectura aun con control roto. Módulo local2906:2897 aprobadas/9 omitidas,0 fallos/canceladas (45944.216077ms); ci:personal353:349/4,0 fallos (5319.05344ms). --enforce exit1 confirmado; SHA/CI remoto pendiente.
+23 pruebas nuevas y regresiones dirigidas: cierre/contexto, cancelación, repetición, recibo ausente, cuerpo/huella/ID discordantes, propietario ajeno, cuota/escritura ignorada/readback, error al guardar control, operación activa, corrupción/capacidad/duplicados, sesión/cambio externo, acumulación de originales y lectura aun con control roto. Módulo local2907:2898 aprobadas/9 omitidas,0 fallos/canceladas (42607.671914ms); ci:personal353:349/4,0 fallos (5319.05344ms). --enforce exit1 confirmado; SHA/CI remoto pendiente.
 
 Helper Mongo autorizado existente añade cierre con recibo real/JWT real: cancelación preserva, cierre copia/cierra, recarga lee cuerpo/recibo, repetición no reescribe, otra cuenta no accede y huellas BSON/caja siguen idénticas. Mantiene seis GET y un único POST original del ensayo, sin efectos adicionales. No Mongo local ni producción.
 
 Helper Chromium existente en390/768/1440 añade cancelar/aceptar confirmación y vista de catálogo tras cierre, lectura del literal exacto, aislamiento/logout/sin desborde y nuevas capturas. HTML/scripts reales con red sintética interceptada; sin dispositivo físico/Safari. Resultados/capturas pendientes de CI existente, sin descarga local.
+
+## Compatibilidad de interfaz
+
+Revisión posterior al primer SHA0be7b7ae2d1a7714cf8535bd021ea74e92cdf9dd: el cierre solo se ofrece si botón/estado/vista del catálogo están presentes. HTML anterior con scripts nuevos conserva solicitudes y recibos pero no ofrece resolver. Prueba con ambos DOM y control real; no se elimina la evidencia para compatibilizar. Se exige CI completo del SHA con esta guarda.
 
 ## Límites y siguiente paso
 
