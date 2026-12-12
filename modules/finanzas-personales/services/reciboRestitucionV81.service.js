@@ -1,5 +1,5 @@
 "use strict";
-const mongoose=require("mongoose"),E=require("../models/eventoV81.model"),H=require("../models/cabezaV81.model"),Cad=require("./cadenaEventosV81.service"),{proyectarLedger,seleccionarAnulacionesRestaurables}=require("./proyeccionLedgerV81.service");
+const mongoose=require("mongoose"),L=require("./lecturaAcotadaLedgerV81.service"),Cad=require("./cadenaEventosV81.service"),{proyectarLedger,seleccionarAnulacionesRestaurables}=require("./proyeccionLedgerV81.service");
 const fallo=(statusCode)=>Object.assign(new Error("Recibo de restitución V81 no verificable"),{statusCode});
 function validarClave(id){if(typeof id!=="string"||!/^[a-zA-Z0-9_-]{1,128}$/.test(id))throw fallo(400);return id;}
 const Aud=require("../security/contextoAuditoriaRestitucionV81.service");
@@ -13,7 +13,7 @@ async function leerVerificado(usuarioId,proyectar){
  usuarioId=String(new mongoose.Types.ObjectId(usuarioId));
  const session=await mongoose.startSession();
  try{return await session.withTransaction(async()=>{
-  const cabeza=await H.findOne({usuarioId}).session(session).lean(),rows=await E.find({usuarioId}).sort({version:1}).session(session).lean();
+  const {cabeza,rows}=await L.leer(usuarioId,session);
   if(!cabeza&&rows.length===0)return proyectar([],null,usuarioId);
   if(!cabeza||!Number.isSafeInteger(cabeza.version)||cabeza.version<0||rows.length!==cabeza.version)throw fallo(409);
   let eventos;try{require("./formatoLedgerV81.service").exigirCabeza(cabeza);eventos=rows.map(Cad.eventoDesdeDocumentoV81);if(!Cad.verificarCadena(eventos,cabeza.hashActual))throw fallo(409);proyectarLedger(eventos,usuarioId);}catch(_){throw fallo(409);}
