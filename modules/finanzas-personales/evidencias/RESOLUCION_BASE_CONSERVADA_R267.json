@@ -1,0 +1,608 @@
+{
+  "version": 1,
+  "ejecucion": "r267",
+  "fechaColombia": "2026-12-12",
+  "repositorio": "yessidandresgalvisvalencia-byte/resturante-qr",
+  "rama": "integration/fp-hormiga-clasificacion-credito-v81",
+  "PR": 389,
+  "base": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "entrada": {
+    "sha": "44be8be0dd06107d03d6cd57f51f79acd5b69616",
+    "tree": "40127d88bb7b1d3cca73e8fc6330a4767a9fe314",
+    "CI": 48976546422,
+    "conclusion": "success"
+  },
+  "issue407": {
+    "state": "open",
+    "comentarios": 4,
+    "updated_at": "2026-10-21T00:54:19Z",
+    "sinNuevaEvidenciaIndependiente": true
+  },
+  "fuente": {
+    "sha": "377c1ac2728bfc78ca77ae2b630bd6e9056fef40",
+    "tree": "b25f6ddfdd7609ddbd54187e3aff9b8884a50feb",
+    "publicadaConLease": true
+  },
+  "bloques": 1,
+  "alcance": "Resolución explícita de pendiente base con cuerpo/recibo conservados y accesibles en catálogo del propietario, sin reenviar ni caja",
+  "contrato": {
+    "catalogoMaxEntradas": 100,
+    "catalogoMaxBytes": 4194304,
+    "sobreMaxBytes": 32768,
+    "literalMaxBytes": 16384,
+    "confirmacionExplicita": true,
+    "noBorraOriginales": true,
+    "noReenvia": true,
+    "noModificaCaja": true,
+    "invalidaDisponibleHoy": true,
+    "noCertificaEstadoActual": true,
+    "sinTransaccionAtomicaEntreClavesDelNavegador": true
+  },
+  "local": {
+    "nuevas": 23,
+    "modulo": {
+      "tests": 2907,
+      "pass": 2898,
+      "skip": 9,
+      "fail": 0,
+      "duration_ms": 42607.671914
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "skip": 4,
+      "fail": 0,
+      "duration_ms": 5319.05344
+    },
+    "enforceExit": 1
+  },
+  "CI": {
+    "estado": "success",
+    "revisionCompatibilidad": {
+      "motivo": "No ofrecer cierre con HTML previo sin vista de evidencia",
+      "guarda": "Exige botón, estado y vista del catálogo para mostrar Resolver",
+      "prueba": "DOM anterior y completo con control real; anterior conserva pendiente",
+      "runsIniciales": [
+        {
+          "id": 48982175204,
+          "sha": "0be7b7ae2d1a7714cf8535bd021ea74e92cdf9dd",
+          "conclusion": "success",
+          "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48982175204"
+        },
+        {
+          "id": 48982175225,
+          "sha": "0be7b7ae2d1a7714cf8535bd021ea74e92cdf9dd",
+          "conclusion": "success",
+          "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48982175225"
+        }
+      ]
+    },
+    "trabajos": 12,
+    "runs": [
+      {
+        "id": 48982688996,
+        "sha": "377c1ac2728bfc78ca77ae2b630bd6e9056fef40",
+        "conclusion": "success",
+        "attempt": 1,
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48982688996"
+      },
+      {
+        "id": 48982689023,
+        "sha": "377c1ac2728bfc78ca77ae2b630bd6e9056fef40",
+        "conclusion": "success",
+        "attempt": 1,
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48982689023"
+      }
+    ],
+    "jobs": [
+      {
+        "id": 150659010030,
+        "name": "redis-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150659010174,
+        "name": "browser-recuperacion-personal-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150659010198,
+        "name": "evaluar-remediacion-restante-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150659010206,
+        "name": "probar-parche-proxy-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150659010259,
+        "name": "mongo-privileges-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150659010279,
+        "name": "probar-parches-http-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150659010311,
+        "name": "mongo-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150659010312,
+        "name": "test-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150659009976,
+        "name": "pruebas-financieras",
+        "conclusion": "success"
+      },
+      {
+        "id": 150659010137,
+        "name": "auditoria-dependencias",
+        "conclusion": "success"
+      },
+      {
+        "id": 150659010144,
+        "name": "concurrencia-mongo",
+        "conclusion": "success"
+      },
+      {
+        "id": 150659010154,
+        "name": "auditoria-desarrollo",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "limites": [
+    "Copia de sesión sin cifrado adicional: cerrar/limpiar pestaña puede perderla",
+    "Sin backup/firma/ancla independientes ni protección ante XSS/control total del navegador",
+    "Catálogo puede contener evidencia conservada de pendiente todavía abierto",
+    "No acredita saldo/estado actual, no integra ledger con caja",
+    "Capacidad100 bloquea101 sin truncar/compactar/borrar fuentes",
+    "#407 evidencia productiva/custodio real/auditoría independiente/dispositivos/Safari pendientes",
+    "POST base exitoso aún usa j.ok/CONFIRMADA genérico: homologación de recibo vinculante/catálogo pendiente antes de producción"
+  ],
+  "render": {
+    "desplegadoEnEsteLote": false,
+    "verificadoEnEsteLote": false
+  },
+  "siguiente": "Confirmar CI/checkpoint; homologar reconocimiento automático base con recibo vinculante y conservación; luego copia cifrada externa/recuperación no destructiva y capacidad",
+  "archivosDeFuente": [
+    "public/finanzas-personales-solicitud-base-v81.js",
+    "public/finanzas-personales-control-mutaciones.js",
+    "public/finanzas-personales.js",
+    "public/finanzas-personales.html",
+    "test/finanzas-personales/resolverBaseV81.test.js",
+    "test/finanzas-personales/helpers/solicitudBaseConservadaV81Autorizada.js",
+    "test/finanzas-personales/browser/solicitud-base.browser-helper.cjs",
+    "modules/finanzas-personales/RESOLUCION_BASE_CONSERVADA_V81.md"
+  ],
+  "seguridad": {
+    "auditoriaProduccionVulnerabilidadesConocidas": 0,
+    "auditoriaDesarrolloModeradasPendientes": 2,
+    "enforceExit": 1
+  },
+  "fuenteInicial": {
+    "sha": "0be7b7ae2d1a7714cf8535bd021ea74e92cdf9dd",
+    "tree": "46286e9641341185d867b28cc3fd981f6ea0a991",
+    "publicadaConLease": true
+  },
+  "antecedenteInterfaz": {
+    "sha": "0be7b7ae2d1a7714cf8535bd021ea74e92cdf9dd",
+    "browser": {
+      "tests": 17,
+      "pass": 17,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 27927.508594,
+      "job": 150657341302,
+      "marcadores": [
+        {
+          "ancho": 390,
+          "cuerpoExacto": true,
+          "recarga": true,
+          "logoutLimpiaVista": true,
+          "originalLocalConservado": true,
+          "otroPropietarioAislado": true,
+          "GET": 4,
+          "cotejoExplicito": true,
+          "reciboLocalConservado": true,
+          "cuotaFallidaSinFalsaConservacion": true,
+          "reciboLiteralTrasRecargaSinGET": true,
+          "reciboAlteradoNoReemplaza": true,
+          "alteradoRechazado": true,
+          "ausenteNoPruebaRechazo": true,
+          "pendienteConservadoHastaDecision": true,
+          "pendienteResueltoExplicitamente": true,
+          "cancelarNoResuelve": true,
+          "cuerpoYReciboAccesiblesTrasCierre": true,
+          "sinGETAlCerrar": true,
+          "POST": 0,
+          "sinDesborde": true,
+          "red": "interceptada",
+          "dispositivoFisico": false
+        },
+        {
+          "ancho": 768,
+          "cuerpoExacto": true,
+          "recarga": true,
+          "logoutLimpiaVista": true,
+          "originalLocalConservado": true,
+          "otroPropietarioAislado": true,
+          "GET": 4,
+          "cotejoExplicito": true,
+          "reciboLocalConservado": true,
+          "cuotaFallidaSinFalsaConservacion": true,
+          "reciboLiteralTrasRecargaSinGET": true,
+          "reciboAlteradoNoReemplaza": true,
+          "alteradoRechazado": true,
+          "ausenteNoPruebaRechazo": true,
+          "pendienteConservadoHastaDecision": true,
+          "pendienteResueltoExplicitamente": true,
+          "cancelarNoResuelve": true,
+          "cuerpoYReciboAccesiblesTrasCierre": true,
+          "sinGETAlCerrar": true,
+          "POST": 0,
+          "sinDesborde": true,
+          "red": "interceptada",
+          "dispositivoFisico": false
+        },
+        {
+          "ancho": 1440,
+          "cuerpoExacto": true,
+          "recarga": true,
+          "logoutLimpiaVista": true,
+          "originalLocalConservado": true,
+          "otroPropietarioAislado": true,
+          "GET": 4,
+          "cotejoExplicito": true,
+          "reciboLocalConservado": true,
+          "cuotaFallidaSinFalsaConservacion": true,
+          "reciboLiteralTrasRecargaSinGET": true,
+          "reciboAlteradoNoReemplaza": true,
+          "alteradoRechazado": true,
+          "ausenteNoPruebaRechazo": true,
+          "pendienteConservadoHastaDecision": true,
+          "pendienteResueltoExplicitamente": true,
+          "cancelarNoResuelve": true,
+          "cuerpoYReciboAccesiblesTrasCierre": true,
+          "sinGETAlCerrar": true,
+          "POST": 0,
+          "sinDesborde": true,
+          "red": "interceptada",
+          "dispositivoFisico": false
+        }
+      ],
+      "capturas": [
+        {
+          "file": "resolucion-base-390.png",
+          "sha256": "2d15a102566b3753747874555e7630c82e27e9c6b0585e59daad057bc34e4e38"
+        },
+        {
+          "file": "resolucion-base-768.png",
+          "sha256": "3dcddb1849709307ac8e0eeb0c592035fc58857acf3d715e8c52b06ab787b26a"
+        },
+        {
+          "file": "resolucion-base-1440.png",
+          "sha256": "45fc8e374e0663c51cf8a60d0763af707a609a8c4d4e1bbc412ac5c5c6f36694"
+        }
+      ],
+      "artefacto": {
+        "id": 16619667823,
+        "name": "fp-recuperacion-browser-0be7b7ae2d1a7714cf8535bd021ea74e92cdf9dd",
+        "size_in_bytes": 2200025,
+        "url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/16619667823",
+        "archive_download_url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/16619667823/zip",
+        "expired": false,
+        "created_at": "2026-12-12T13:54:12Z",
+        "expires_at": "2026-12-19T13:54:11Z",
+        "updated_at": "2026-12-12T13:54:12Z",
+        "digest": "sha256:6376d7d9af29ac3a86a1fc8c54700e8f797d75be2a3c0a4c9bd8e26fbba9ee1d",
+        "workflow_run": {
+          "id": 48982175225,
+          "repository_id": 1175653258,
+          "head_repository_id": 1175653258,
+          "head_branch": "integration/fp-hormiga-clasificacion-credito-v81",
+          "head_sha": "0be7b7ae2d1a7714cf8535bd021ea74e92cdf9dd"
+        }
+      }
+    },
+    "regresionCI": {
+      "moduloTests": 2906,
+      "moduloPass": 2897,
+      "moduloSkip": 9,
+      "moduloFail": 0,
+      "moduloDurationMs": 56412.3947,
+      "nucleoPass": 85,
+      "contratosPass": 61,
+      "ciPersonalPass": 349,
+      "ciPersonalSkip": 4
+    }
+  },
+  "browser": {
+    "tests": 17,
+    "pass": 17,
+    "fail": 0,
+    "skip": 0,
+    "duration_ms": 24891.912271,
+    "job": 150659010174,
+    "marcadores": [
+      {
+        "ancho": 390,
+        "cuerpoExacto": true,
+        "recarga": true,
+        "logoutLimpiaVista": true,
+        "originalLocalConservado": true,
+        "otroPropietarioAislado": true,
+        "GET": 4,
+        "cotejoExplicito": true,
+        "reciboLocalConservado": true,
+        "cuotaFallidaSinFalsaConservacion": true,
+        "reciboLiteralTrasRecargaSinGET": true,
+        "reciboAlteradoNoReemplaza": true,
+        "alteradoRechazado": true,
+        "ausenteNoPruebaRechazo": true,
+        "pendienteConservadoHastaDecision": true,
+        "pendienteResueltoExplicitamente": true,
+        "cancelarNoResuelve": true,
+        "cuerpoYReciboAccesiblesTrasCierre": true,
+        "sinGETAlCerrar": true,
+        "POST": 0,
+        "sinDesborde": true,
+        "red": "interceptada",
+        "dispositivoFisico": false
+      },
+      {
+        "ancho": 768,
+        "cuerpoExacto": true,
+        "recarga": true,
+        "logoutLimpiaVista": true,
+        "originalLocalConservado": true,
+        "otroPropietarioAislado": true,
+        "GET": 4,
+        "cotejoExplicito": true,
+        "reciboLocalConservado": true,
+        "cuotaFallidaSinFalsaConservacion": true,
+        "reciboLiteralTrasRecargaSinGET": true,
+        "reciboAlteradoNoReemplaza": true,
+        "alteradoRechazado": true,
+        "ausenteNoPruebaRechazo": true,
+        "pendienteConservadoHastaDecision": true,
+        "pendienteResueltoExplicitamente": true,
+        "cancelarNoResuelve": true,
+        "cuerpoYReciboAccesiblesTrasCierre": true,
+        "sinGETAlCerrar": true,
+        "POST": 0,
+        "sinDesborde": true,
+        "red": "interceptada",
+        "dispositivoFisico": false
+      },
+      {
+        "ancho": 1440,
+        "cuerpoExacto": true,
+        "recarga": true,
+        "logoutLimpiaVista": true,
+        "originalLocalConservado": true,
+        "otroPropietarioAislado": true,
+        "GET": 4,
+        "cotejoExplicito": true,
+        "reciboLocalConservado": true,
+        "cuotaFallidaSinFalsaConservacion": true,
+        "reciboLiteralTrasRecargaSinGET": true,
+        "reciboAlteradoNoReemplaza": true,
+        "alteradoRechazado": true,
+        "ausenteNoPruebaRechazo": true,
+        "pendienteConservadoHastaDecision": true,
+        "pendienteResueltoExplicitamente": true,
+        "cancelarNoResuelve": true,
+        "cuerpoYReciboAccesiblesTrasCierre": true,
+        "sinGETAlCerrar": true,
+        "POST": 0,
+        "sinDesborde": true,
+        "red": "interceptada",
+        "dispositivoFisico": false
+      }
+    ],
+    "capturas": [
+      {
+        "file": "resolucion-base-390.png",
+        "sha256": "2d15a102566b3753747874555e7630c82e27e9c6b0585e59daad057bc34e4e38"
+      },
+      {
+        "file": "resolucion-base-768.png",
+        "sha256": "3dcddb1849709307ac8e0eeb0c592035fc58857acf3d715e8c52b06ab787b26a"
+      },
+      {
+        "file": "resolucion-base-1440.png",
+        "sha256": "45fc8e374e0663c51cf8a60d0763af707a609a8c4d4e1bbc412ac5c5c6f36694"
+      }
+    ],
+    "artefacto": {
+      "id": 16619619775,
+      "name": "fp-recuperacion-browser-377c1ac2728bfc78ca77ae2b630bd6e9056fef40",
+      "size_in_bytes": 2201569,
+      "url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/16619619775",
+      "archive_download_url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/16619619775/zip",
+      "expired": false,
+      "created_at": "2026-12-12T13:59:38Z",
+      "expires_at": "2026-12-19T13:59:37Z",
+      "updated_at": "2026-12-12T13:59:38Z",
+      "digest": "sha256:d7b80ea833bac714977c0045825b55eb738f71196110d8edd25d99b3c11d6f57",
+      "workflow_run": {
+        "id": 48982689023,
+        "repository_id": 1175653258,
+        "head_repository_id": 1175653258,
+        "head_branch": "integration/fp-hormiga-clasificacion-credito-v81",
+        "head_sha": "377c1ac2728bfc78ca77ae2b630bd6e9056fef40"
+      }
+    }
+  },
+  "regresionCI": {
+    "moduloTests": 2907,
+    "moduloPass": 2898,
+    "moduloSkip": 9,
+    "moduloFail": 0,
+    "moduloDurationMs": 97390.731626,
+    "nucleoPass": 85,
+    "contratosPass": 61,
+    "ciPersonalPass": 349,
+    "ciPersonalSkip": 4
+  },
+  "mongoAutorizado": {
+    "tests": 117,
+    "pass": 117,
+    "fail": 0,
+    "skip": 0,
+    "duration_ms": 107633.878556,
+    "job": 150659010259,
+    "datos": "sinteticos",
+    "resolucion": {
+      "JWTReal": true,
+      "reciboDeHTTPReal": true,
+      "confirmacionExplicita": true,
+      "cancelarConservaPendiente": true,
+      "originalYReciboAccesiblesTrasCierre": true,
+      "repeticionSinReescritura": true,
+      "otroPropietarioSinCatalogo": true,
+      "controlCerradoSinReenvio": true,
+      "GET": 6,
+      "POSTOriginal": 1,
+      "huellasBSONOriginalesYCajaIntactas": true,
+      "certificaSaldoActual": false,
+      "datos": "sinteticos"
+    },
+    "archivo": {
+      "reciboDeHTTPReal": true,
+      "JWTReal": true,
+      "reciboLiteralTrasRecarga": true,
+      "solicitudOriginalIntacta": true,
+      "repeticionSinReescritura": true,
+      "otroPropietarioSinRecibo": true,
+      "contradiccionNoReemplaza": true,
+      "controlSigueBloqueado": true,
+      "GET": 6,
+      "POSTOriginal": 1,
+      "huellasBSONOriginalesYCajaIntactas": true,
+      "datos": "sinteticos"
+    },
+    "recibo": {
+      "GET": 6,
+      "POSTOriginal": 1,
+      "JWTReal": true,
+      "cotejoC1Exacto": true,
+      "otroPropietario404": true,
+      "ownerAjenoRechazado": true,
+      "importeAjenoRechazado": true,
+      "filtrosYClave400": true,
+      "sinJWT401": true,
+      "reciboSinClaveContextual": true,
+      "sinContextoPrivado": true,
+      "cuerpoOriginalLocalIntacto": true,
+      "controlSigueBloqueado": true,
+      "huellasBSONOriginalesYCajaIntactas": true,
+      "certificaEstadoActual": false,
+      "datos": "sinteticos"
+    }
+  },
+  "backendAutorizado": {
+    "tests": 33,
+    "pass": 33,
+    "fail": 0,
+    "skip": 0,
+    "duracionTotalProcesoMs": 120200.395862,
+    "job": 150659010259,
+    "timeoutPruebaPrincipalMs": 120000,
+    "nota": "Timeout de prueba principal, no presupuesto total del proceso; no prueba carga/estabilidad/SLO ni mejora causal",
+    "limiteSinCambios": true
+  },
+  "respaldoRegresionSintetica": {
+    "metricas": {
+      "colecciones": 68,
+      "documentos": 194,
+      "capturaMs": 152,
+      "restauracionMs": 1471,
+      "edadRespaldoMs": 1602,
+      "bytes": 267030,
+      "custodiaIndependiente": false,
+      "rpoProduccion": false
+    },
+    "muestra": {
+      "colecciones": 68,
+      "documentos": 194,
+      "compatibilidadLecturaV81Recuperada": true,
+      "perfilesLegadosIncompatiblesDetectados": 2,
+      "restitucionesV81Recuperadas": 2,
+      "ciclosV81Restituidos": 2,
+      "eventosRestitucionV81": 14,
+      "cierresRestitucionV81Recuperados": 2,
+      "saldoOtroLedgerConCierresCentavos": "100",
+      "saldoRestituidoV81Centavos": "95",
+      "restitucionV81ModificaCaja": false,
+      "eventosLedgerV81ContextoRecuperados": 6,
+      "eventosLedgerV81Recuperados": 6,
+      "cabezasLedgerV81Recuperadas": 2,
+      "saldoLedgerV81Centavos": "30",
+      "saldoOtroLedgerV81Centavos": "99",
+      "ledgerV81IntegraCaja": false,
+      "vinculosContextualesRecuperados": 3,
+      "vinculosLegadosSinContextoRecuperados": 1,
+      "vinculosHistoricosRecuperados": 4,
+      "cuentasVinculosHistoricos": 3,
+      "fuentesHistoricasSinReescribir": 4,
+      "conciliacionesAritmeticasHistoricas": 3,
+      "vinculosModificanSaldo": false,
+      "saldoBancarioHistoricoVerificado": false,
+      "factorLegacyACentavos": "100",
+      "conciliacionesCuenta": 2,
+      "recibosAperturaConciliados": 1,
+      "gastosJuntoAncla": 2,
+      "cajaConciliadaMinor": 1100,
+      "anclaConciliadaMinor": 1150,
+      "disponibleHoyConciliadoMinor": 990,
+      "reciboAntiguoReaplicaSaldo": false,
+      "pagosPrestamoConCaja": 1,
+      "pagosPrestamoHistoricos": 1,
+      "pagosLegadosImputados": 1,
+      "compensacionesPrestamo": 4,
+      "cajaPagosPrestamoMinor": 900,
+      "disponibleHoyPrestamosMinor": 510,
+      "cuotasConCaja": 1,
+      "cuotasHistoricas": 1,
+      "recurrencias": 1,
+      "compensacionesAdicionales": 6,
+      "saldoCuentasAdicionalMinor": "20566",
+      "bienesDeclarados": 1,
+      "inversionesDeclaradas": 1,
+      "eventosPatrimonio": 4,
+      "valorBienesMinor": 7000,
+      "valorInversionesMinor": 5500,
+      "capitalInvertidoMinor": 5000,
+      "resultadoDeclaradoMinor": 500,
+      "cajaPatrimonioMinor": 0,
+      "historicosFuentes": 4,
+      "historicosImportados": 2,
+      "historicosRechazados": 2,
+      "netoHistoricoImportadoMinor": 150,
+      "acreditaCajaHistorica": false,
+      "fuentesPatrimonioHistorico": 8,
+      "copiasPatrimonioHistorico": 4,
+      "fuentesPatrimonialesSinConvertir": 4,
+      "bienesHistoricosMinor": 101,
+      "inversionHistoricaMinor": 250,
+      "capitalHistoricoMinor": 200,
+      "deudaHistoricaMinor": 99,
+      "perfilLiquidezDeclaradaMinor": 50,
+      "cajaAcreditadaPatrimonioHistorico": false,
+      "propietarios": 18,
+      "compensaciones": 15,
+      "saldoCuentasMinor": "41566",
+      "estadoGastoMinor": 800,
+      "anulado": false,
+      "autorizaOperar": false
+    }
+  }
+}

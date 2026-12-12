@@ -1,6 +1,26 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r266 — 12 de diciembre de 2026, Colombia
+## Corte vigente r267 — 12 de diciembre de 2026, Colombia
+
+Entrada `44be8be0dd06107d03d6cd57f51f79acd5b69616`/árbol `40127d88bb7b1d3cca73e8fc6330a4767a9fe314`, CI48976546422 success4/4. PR389 abierto/no fusionado hacia feature/finanzas-personales, base `652126a03f19fbec3c529cad1e84bff11cd3699e` intacta. #407/cuerpo/cuatro comentarios revisados sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz/gastoInteligentePersonal revisados; fechas futuras y compra estricta ya resueltas, sin repetirlas.
+
+Un bloque funcional: resolver explícitamente pendiente base propio solo tras verificar/copy/readback de cuerpo y recibo literales en catálogo accesible. Confirmación obligatoria; cancelación sin escritura. Repetición verifica sin duplicar ni reescribir. Cuota/corrupción/sesión/cambio externo/operación activa rechazan sin inventar pruebas ni reenviar. Catálogo conserva todas las entradas previas y copia individual; vista «Ver recibos base conservados» tras cerrar y recargar, incluso con control dañado. No GET al cerrar/leer catálogo ni POST nuevo ni caja/ledger. Resolver invalida Disponible Hoy y no certifica saldo/estado actual; otros bloqueos siguen vigentes.
+
+Fuente final `377c1ac2728bfc78ca77ae2b630bd6e9056fef40`/árbol `b25f6ddfdd7609ddbd54187e3aff9b8884a50feb` publicada con lease.23 nuevas aprobadas; módulo local2907:2898 aprobadas/9 omitidas (42607.671914ms), ci:personal353:349/4 (5319.05344ms),0 fallos/canceladas. --enforce exit1 confirmado. CI48982689023/48982688996 success12/12 en intento1 del SHA final exacto377c1ac2728bfc78ca77ae2b630bd6e9056fef40. Fuente inicial0be7b7ae2d1a7714cf8535bd021ea74e92cdf9dd también tuvo CI verde; revisión de compatibilidad posterior añade prueba DOM anterior/completo y guarda que exige vista de catálogo antes de ofrecer cierre. No gates/cuotas/timeouts debilitados. Módulo CI2907:2898 aprobadas/9 omitidas, núcleo85/85, contratos61/61 y ci:personal349/4.
+
+Mongo autorizado117/117 en107633.878556ms: recibo de GET/JWT reales, cancelación sin cierre, copia literal antes de resolver, cuerpo/recibo accesibles tras recarga/cierre, repetición sin reescritura, otra cuenta sin catálogo y huellas BSON/caja intactas. Mantiene seis GET existentes y un único POST original, sin efectos adicionales. Backend33/33: duración total del proceso120200.395862ms; timeout de prueba principal120000 sin cambios, distinto del total del proceso. No acredita latencia/SLO/carga/estabilidad/mejora causal.
+
+Chromium17/17 en24891.912271ms,390/768/1440: cuatro GET previos por ancho; cancelar no escribe catálogo/cierra, aceptar conserva y resuelve, vista de cuerpo/recibo exactos tras cierre, sin GET al cerrar/ver catálogo, ceroPOST, logout/otra cuenta/sin desborde. Red interceptada, no dispositivo físico/Safari. Tres capturas resolucion-base con SHA256 en evidencia; artefacto16619619775 / fp-recuperacion-browser-377c1ac2728bfc78ca77ae2b630bd6e9056fef40,2201569bytes no expirado al consultar. Retención CI no es backup independiente.
+
+Copia sintética de regresión68 colecciones/194 documentos/267030bytes,18 propietarios/saldo cuentas41566minor; captura152ms/restauración1471ms/edad1602ms,custodiaIndependiente=false/rpoProduccion=false. No prueba recuperación productiva. Auditoría de dependencias productivas0 vulnerabilidades conocidas y2 moderadas de desarrollo pendientes; no garantiza ausencia de vulnerabilidades.
+
+
+
+[Plan y criterios](RESOLUCION_BASE_CONSERVADA_V81.md), [evidencia](evidencias/RESOLUCION_BASE_CONSERVADA_R267.json). Siguiente: verificar HEAD/base/#389/#407/CI/checkpoint; homologar confirmación automática de POST base con recibo vinculante y conservación (aún usa j.ok/CONFIRMADA genérico); después copia cifrada externa de intención/recibos/catálogo con recuperación no destructiva y ampliación verificable de capacidad sin pérdida de fuentes.
+
+Catálogo de sesión máximo100 entradas/4MiB; sobre32KiB/literales16KiB, no amplía cotas previas. Entrada101 bloquea sin borrar ni compactar. No hay transacción atómica entre claves del navegador: puede quedar evidencia catalogada y pendiente abierto, accesibles para revisión. Copia sin cifrado adicional, cerrar/limpiar pestaña puede perderla; no es backup/firma/ancla independiente ni protege contra XSS/control total del navegador. #407/custodio/anclas reales/copias completas independientes/retención/accesos/llaves/RPO-RTO productivos/roles/índices reales/cobertura completa/migración/compatibilidad/carga/auditoría externa/aceptación manual/dispositivos/Safari siguen pendientes. Sin merge/Render/main/Empresarial/Blushéa/datos reales/costos. GitHub publicado no equivale a Render desplegado/verificado. Tarea activa.
+
+## Antecedente r266 — 12 de diciembre de 2026, Colombia
 
 Entrada `5143f7f55bda5f62baa96489f981f8ff70d28bca`/árbol `712f7e6006ea10a44ad57edc6ec7fdc19956388e`, CI48971959091 success4/4. PR389 abierto/no fusionado hacia feature/finanzas-personales, base `652126a03f19fbec3c529cad1e84bff11cd3699e` intacta. #407/cuerpo/cuatro comentarios revisados sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz/gastoInteligentePersonal revisados; fechas futuras y compra estricta ya resueltas, sin repetirlas.
 
