@@ -41,8 +41,7 @@ body {
     color: var(--gruk-corporate-muted);
 }
 
-:is(input:not([type="checkbox"]):not([type="radio"])
-          :not([type="range"]):not([type="color"]),
+:is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
     select, textarea) {
     background-color: var(--gruk-corporate-bg);
     border-color: var(--gruk-corporate-border);
@@ -117,8 +116,7 @@ body:not(.gruk-admin-corporate)
 }
 
 body:not(.gruk-admin-corporate)
-:is(input:not([type="checkbox"]):not([type="radio"])
-          :not([type="color"]):not([type="range"]),
+:is(input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]),
     select, textarea) {
     background-color: var(--gruk-corporate-bg) !important;
     color: var(--gruk-corporate-text) !important;
