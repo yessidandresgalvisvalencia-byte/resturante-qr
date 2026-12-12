@@ -29,6 +29,10 @@ Helper Mongo autorizado existente exporta dos recibos de HTTP/JWT reales y una i
 
 Helper Chromium existente en390/768/1440 descarga el archivo cifrado desde UI real; otra sesión/contexto sin datos activos rechaza frase incorrecta y abre la copia correcta, muestra cuerpos/recibos exactos y conserva control/catálogo destino ausentes. Abrir invalida indicadores de gasto; logout limpia vista/frase/archivo. Layout/capturas y cero POST/GET adicionales del escenario. Red sintética interceptada, no dispositivo físico/Safari. Resultados/capturas pendientes del CI existente; sin descarga local de Chromium.
 
+## Incidente del ensayo y corrección
+
+Primer SHA6bb1b3d205109de5595f96c94967cc76a7e64677, CI48993977452/Chromium150694723658: la copia se abrió, pero el inicializador del contexto aislado reinyectaba JWT tras la recarga de logout, impidiendo observar app oculta. Se corrige semilla única de sesión como en el contexto original, manteniendo comprobaciones de logout/frase/archivo/vista y sin debilitar gates/timeouts. Se exige CI completo del SHA corregido.
+
 ## Límites y siguiente paso
 
 «Descarga solicitada» no acredita que el archivo esté guardado duraderamente ni fuera del dispositivo: la persona debe comprobarlo y conservar frase aparte. No podemos recuperar frase perdida; una frase débil reduce protección. No protección contra XSS/control completo de navegador mientras texto/frase estén en memoria, ni borrado seguro garantizado de memoria JS. La sesión original continúa en claro como antes; no se altera automáticamente ni se borra tras descargar.
