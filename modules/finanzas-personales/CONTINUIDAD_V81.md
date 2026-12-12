@@ -1,6 +1,22 @@
 # Continuidad y aceptación de Finanzas Personales V81
 
-## Checkpoint vigente r258 — 11 de diciembre de 2026, Colombia
+## Checkpoint vigente r260
+
+Entrada `489a9e1e97ce4fac1350151a661a0357a7b5bf27`/árbol `5324c54da0918600150ef1b08c78d0bf0125290b` y CI48873549295 success verificados. PR389 abierto/no fusionado, base personal `652126a03f19fbec3c529cad1e84bff11cd3699e` intacta. #407/cuerpo/cuatro comentarios revisados al entrar y al cierre sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz y gastoInteligentePersonal.service.js revisados: horizonte futuro/compra estricta ya implementados; no repetir ese trabajo.
+
+Un bloque funcional: los seis tipos y replay del escritor ledger V81 exigen los índices Mongo reales completos únicos de eventos usuarioId/eventId y usuarioId/version, y cabeza usuarioId; ANULACION además su parcial exacto. Rechaza índices parciales/sparse/collation/TTL/orden incorrecto y fallos de driver con503 antes de sesión/contexto. Consulta fresca sin caché ni DDL de aplicación; preserva guard de restitución. Fotografía anterior a transacción no elimina carrera con DDL administrativo posterior. Sin reescritura de originales, hashes o caja.
+
+Fuente `36b4127b2327554993984d98ad01685350db2506`/árbol `6b7b6f68bc3dbd73f873d21576d20bc6cb18b404` publicada con lease.27 nuevas; dirigidas65/65. Módulo local2713:2704 aprobadas/9 omitidas; ci:personal353:349 aprobadas/4 omitidas,0 fallos/canceladas. CI48933646013/48933646099 success12/12 en intento1 para el SHA exacto. Módulo CI2704/9, núcleo85/85 y contratos61/61; sin reejecuciones ni cambios de gates/cuotas/timeouts.
+
+Mongo autorizado113/113 en103987ms: seis variantes reales del catálogo,36 rechazos de servicio,10HTTP503 con JWT real, permisos DDL denegados a la aplicación, BSON financiero literal intacto en rechazos/replay, catálogo restaurado por administrador del fixture y alta/anulación válidas tras restaurar. No inicia Mongo local ni toca producción. Chromium16/16 en22553ms (390/768/1440); navegador/backend33/33 en112727ms/120000ms. Esta muestra no acredita estabilidad/carga ni dispositivos físicos. Copia de regresión68 colecciones/194 documentos/267030bytes,18 propietarios/saldo cuentas41566minor intactos; captura136ms/restauración1274ms/edad1418ms, custodiaIndependiente=false/rpoProduccion=false. No acredita recuperación productiva.
+
+[Plan y criterios](INDICES_ESCRITOR_LEDGER_V81.md), [evidencia fuente/jobs/métricas/límites](evidencias/INDICES_ESCRITOR_LEDGER_R260.json). SHA y CI del checkpoint documental constan en historial/PR; no atribuirle otra ejecución funcional.
+
+Siguiente ejecución: verificar HEAD/base/#389/#407/CI/checkpoint. Revisar cobertura restante de escritores y lecturas de cadena/cabezas y sus límites operativos; continuar recuperación de intención histórica y evidencias externas reales sin reescribir originales. No confundir este bloque completado con cumplimiento global.
+
+#407/custodio/anclas reales/copias independientes completas/retención/accesos/llaves/RPO-RTO reales/roles e índices productivos/cobertura completa de escrituras/migración/compatibilidad global/otros diarios/carga/rendimiento causal/auditoría independiente/aceptación manual y dispositivos/Safari mantienen bloqueo de liberación. Auditoría de producción:0 vulnerabilidades conocidas; desarrollo:2 moderadas pendientes. --enforce exit1 conservado. Sin merge/Render/main/Empresarial/Blushéa/datos reales/nuevos servicios/cambios de plan. Publicado en GitHub no equivale a desplegado/verificado en Render. Tarea activa.
+
+## Antecedente r258 — 11 de diciembre de 2026, Colombia
 
 Entrada2808d1e15cb75c40d1b9d9985864e7d9ee931911/árbolbc17564c54c8d8d8ac06172e2638ba4fe23ff3e6 y CI48864704507 success verificados. PR389 abierto/no fusionado, base personal652126a03f19fbec3c529cad1e84bff11cd3699e intacta. #407/cuerpo/cuatro comentarios revisados al entrar y al cierre sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz/gastoInteligentePersonal.service.js revisados; sin AGENTS.md local. Horizonte futuro/compra estricta ya resueltos; no repetir matriz del diario r257.
 

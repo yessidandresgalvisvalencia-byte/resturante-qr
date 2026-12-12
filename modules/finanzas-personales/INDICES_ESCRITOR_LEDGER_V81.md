@@ -24,7 +24,9 @@ Se consulta el catálogo en cada intento, sin caché. La aplicación inspecciona
 
 El helper Mongo se integra únicamente en el fixture autorizado existente de CI, con DB/URI exactas y datos sintéticos. No inicia Mongo local. Se prueban seis variantes reales: eventId no único/ausente, versión parcial/con collation, cabeza sparse y anulación con parcial incorrecto. Solo el administrador del fixture modifica metadatos y los restaura con finally; la aplicación debe recibir denegación de DDL. Se comparan literalmente todos los BSON financieros antes/después de rechazos, diez HTTP503 con JWT real, replay sin duplicar, nueva alta/anulación tras restaurar e independencia entre propietarios. El catálogo original debe quedar idéntico. Estas operaciones no son reparación ni restauración productiva.
 
-Pendiente al publicar fuente: CI del SHA exacto, marcador FP_INDICES_ESCRITOR_LEDGER_V81_MONGO y regresiones completas. Registrar el resultado real en evidencias/INDICES_ESCRITOR_LEDGER_R260.json y actualizar continuidad/matriz antes de cerrar el lote.
+Fuente `36b4127b2327554993984d98ad01685350db2506`, árbol `6b7b6f68bc3dbd73f873d21576d20bc6cb18b404`, publicada con lease. CI48933646013/48933646099 success12/12 en intento1 del SHA exacto. Marcador FP_INDICES_ESCRITOR_LEDGER_V81_MONGO confirmado:6 variantes,36 rechazos servicio,10HTTP503, BSON intacto, catálogo original restaurado, permisos DDL denegados y replay/alta/anulación tras restaurar aprobados. Mongo autorizado113/113 (103986.765989ms); backend33/33 (112726.880008ms de120000), Chromium16/16 (22553.219651ms). Módulo2704 aprobadas/9 omitidas; núcleo85/85 y contratos61/61. No hubo repetición de CI ni cambio de gates/cuotas/timeouts. La duración backend es una muestra, no estabilidad demostrada.
+
+[Informe trazable completo](evidencias/INDICES_ESCRITOR_LEDGER_R260.json) con jobs y métricas de copia sintética:68 colecciones/194 documentos/267030bytes, captura136ms/restauración1274ms/edad1418ms. Custodia independiente y RPO productivo siguen false. Continuidad y matriz actualizadas; SHA/CI del checkpoint documental en historial/PR.
 
 ## Límites y siguiente paso
 
