@@ -14,7 +14,8 @@ async function anexarEventoV81(usuarioId,datos,opciones={}){
  const A=["INGRESO","GASTO","CORRECCION","ANULACION"].includes(datos.tipo)?require("../security/contextoAuditoriaLedgerBaseV81.service"):datos.tipo==="CIERRE_RESTITUCION"?require("../security/contextoAuditoriaCierreRestitucionV81.service"):require("../security/contextoAuditoriaRestitucionV81.service");
  const capturar=A.resolver(userId,{capturarContexto:opciones.capturarContexto});
  datos={...datos}; // Capturar primitivas antes del primer await; no seguir la mutación del llamador.
- if(["RESTAURACION","CIERRE_RESTITUCION"].includes(datos.tipo)){if(datos.id.length>128||typeof datos.corrigeId!=="string"||!datos.corrigeId.trim()||datos.corrigeId.length>128||typeof datos.motivo!=="string"||datos.motivo.length>240)throw Object.assign(new Error("Solicitud de restauración V81 fuera de límites"),{statusCode:400});try{crearEvento({...datos,...(datos.tipo==="CIERRE_RESTITUCION"?{auditoriaContexto:A.interno(userId)}:{}),userId,version:1});}catch(_){throw Object.assign(new Error("Datos de restauración V81 inválidos"),{statusCode:400});}validarFechaRestauracionV81(datos);await exigirIndicesRestauracionV81();await exigirIndiceClaveV81();}
+ if(["RESTAURACION","CIERRE_RESTITUCION"].includes(datos.tipo)){if(datos.id.length>128||typeof datos.corrigeId!=="string"||!datos.corrigeId.trim()||datos.corrigeId.length>128||typeof datos.motivo!=="string"||datos.motivo.length>240)throw Object.assign(new Error("Solicitud de restauración V81 fuera de límites"),{statusCode:400});try{crearEvento({...datos,...(datos.tipo==="CIERRE_RESTITUCION"?{auditoriaContexto:A.interno(userId)}:{}),userId,version:1});}catch(_){throw Object.assign(new Error("Datos de restauración V81 inválidos"),{statusCode:400});}validarFechaRestauracionV81(datos);await exigirIndicesRestauracionV81();}
+ await require("./indicesEscritorLedgerV81.service").exigir(datos.tipo);
  const session=await mongoose.startSession();
  try {
   let evento;
