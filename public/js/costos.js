@@ -255,6 +255,10 @@ async function inicializarCostosGRUK() {
       moduloCostos
         .querySelector('[data-gruk-costos-action="refresh"]')
         ?.click();
+
+      moduloCostos
+        .querySelector('[data-gruk-cost-admin="load"]')
+        ?.click();
     });
   }
 
@@ -2416,6 +2420,14 @@ function obtenerSaludoCostosGRUK() {
 
             );
 
+            const refreshButton = document.querySelector(
+              '[data-gruk-costos-action="refresh"]'
+            );
+
+            if (refreshButton && !refreshButton.disabled) {
+              refreshButton.click();
+            }
+
             await load(panel, {
 
               resourceId: response.resourceId,
@@ -3136,7 +3148,7 @@ function obtenerSaludoCostosGRUK() {
       if (!result.ok) {
 
         throw Error(
-          "Consulta no disponible"
+          "COSTOS_HTTP_" + result.status
         );
 
       }
@@ -3434,7 +3446,7 @@ function obtenerSaludoCostosGRUK() {
 
       );
 
-    } catch {
+    } catch (error) {
 
       if (
         requests.get(panel) === generation
@@ -3450,7 +3462,12 @@ function obtenerSaludoCostosGRUK() {
 
           "grukCostosEnterpriseStatus",
 
-          "Servicio central no disponible. No se han acreditado datos ni realizado cambios."
+          "Servicio central no disponible. No se han acreditado datos ni realizado cambios. " +
+          (
+            /^COSTOS_[A-Z0-9_]+$/.test(error?.message || "")
+              ? error.message
+              : "Consulta empresarial no confirmada."
+          )
 
         );
       }
