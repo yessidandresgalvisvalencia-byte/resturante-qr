@@ -27,7 +27,11 @@ GET hereda la política existente de consultas:503 puede agotar tres intentos de
 
 Helper Mongo autorizado existente usa API real extraída, HTTP/JWT/Mongo reales y datos sintéticos. ACK mutado tras primer commit deja cuerpo pendiente; dos reintentos explícitos mantienen un evento nuevo/version final2, tres POST y tres GET del escenario, catálogo/recibo sin reescritura y huellas BSON de ledger/caja tras commit idénticas. Sin Mongo local, permisos productivos ni datos reales.
 
-Helper Chromium existente en390/768/1440 ejecuta función API exacta extraída dentro de la página, con control/sessionStorage/crypto reales y red sintética interceptada: un POST201 y un GET, pendiente cerrado solo con recibo vinculado, catálogo anterior intacto y cuerpo/recibo accesibles en vista real. La función extraída se monta solo en el ensayo; no se añade API pública/eval al producto. No acredita todas las vinculaciones del cierre de la aplicación ni aceptación manual/dispositivo físico/Safari. Capturas y resultados pendientes de CI existente; sin descarga de Chromium local.
+Helper Chromium existente en390/768/1440 ejecuta función API exacta extraída dentro de la página, con control/sessionStorage/crypto reales y red sintética interceptada: dos POST201 y dos GET del mismo ID por reintento explícito del ensayo: cuota sintética tras primer201 conserva pendiente, siguiente intento con copia disponible cierra solo con recibo vinculado, catálogo anterior intacto y cuerpo/recibo accesibles en vista real. La función extraída se monta solo en el ensayo; no se añade API pública/eval al producto. No acredita todas las vinculaciones del cierre de la aplicación ni aceptación manual/dispositivo físico/Safari. Capturas y resultados pendientes de CI existente; sin descarga de Chromium local.
+
+## Incidente de ensayo y corrección
+
+Primer SHA6c24b0b1ff9e4de38206d7973801a80ccd53c12c, CI48987596562/Chromium150674561786: el caso de éxito encontró la cuota sintética todavía activa tras recarga. Se ordena el ensayo para exigir primero el rechazo conservador por cuota y luego reintento explícito del mismo ID con almacenamiento disponible, conservando todas las aserciones y sin debilitar gates/timeouts. Se exige CI completo del SHA corregido.
 
 ## Límites y siguiente paso
 
