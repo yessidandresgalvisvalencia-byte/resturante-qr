@@ -1,13 +1,14 @@
 "use strict";
 // Estado puro por propietario. La restauración repone el estado inmediatamente anterior
 // a la anulación exacta; conserva el original y no afecta cuentas financieras.
-const TIPOS=new Set(["INGRESO","GASTO","CORRECCION","ANULACION","RESTAURACION","CIERRE_RESTITUCION"]);
+const TIPOS=new Set(["INGRESO","GASTO","CORRECCION","ANULACION","RESTAURACION","CIERRE_RESTITUCION","CIERRE_BASE"]);
 function montoValido(v,cero=false){if(typeof v!=="bigint"||v<0n||!cero&&v===0n)throw new TypeError("El monto debe ser BigInt positivo en centavos");}
 function reconstruirEstado(eventos,usuarioId){
  if(!Array.isArray(eventos)||typeof usuarioId!=="string"||!usuarioId)throw new TypeError("Entrada inválida");
  const actuales=new Map(),ciclos=new Map(),anulaciones=new Map(),ids=new Set();
  for(const e of eventos){
   if(!e||e.userId!==usuarioId||typeof e.id!=="string"||!e.id||ids.has(e.id)||!TIPOS.has(e.tipo))throw new TypeError("Evento duplicado, ajeno o inválido");ids.add(e.id);
+  if(e.tipo==="CIERRE_BASE"){require("./contratoCierreBaseV81.service").validarEvento(e);continue;}
   if(e.tipo==="INGRESO"||e.tipo==="GASTO"){montoValido(e.montoCentavos);actuales.set(e.id,{tipo:e.tipo,montoCentavos:e.montoCentavos,cicloId:e.id});ciclos.set(e.id,e.id);continue;}
   if(typeof e.corrigeId!=="string"||typeof e.motivo!=="string"||!e.motivo.trim())throw new TypeError("Referencia o motivo inválidos");
   if(e.tipo==="CORRECCION"){

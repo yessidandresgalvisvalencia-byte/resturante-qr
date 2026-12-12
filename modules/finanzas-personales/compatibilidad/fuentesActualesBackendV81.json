@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "perfil": "ACTUAL_CIERRE_BASE_V1",
+  "baseHistorica": "entrada_r257",
+  "files": [
+    {
+      "path": "modules/finanzas-personales/services/cadenaEventosV81.service.js",
+      "gitBlob": "391b2234384ff26a2e000ff2443a8ee3fc5b524e",
+      "sha256": "dea1e33bed25305b65ff3b3f2a09219b7bb432559cbb663c1cb4f57bed34acfb",
+      "bytes": 7404
+    },
+    {
+      "path": "modules/finanzas-personales/services/proyeccionLedgerV81.service.js",
+      "gitBlob": "5cc61deb0f338f1d9682695673bac522d2dd75cd",
+      "sha256": "0ff1e5ab55d93d8ff1485751d4edbee35e0f6ea8e63674614e9896132694d30b",
+      "bytes": 4456
+    },
+    {
+      "path": "modules/finanzas-personales/services/fechaPersonal.service.js",
+      "gitBlob": "5795b74bda4f4b536bbf19d88ffd614629b05cd2",
+      "sha256": "182f084ef252e2d317f0472b73e738309e1ac09d6222cc0da82a55c910ef9ff1",
+      "bytes": 1276
+    },
+    {
+      "path": "modules/finanzas-personales/security/contextoAuditoriaPersonal.service.js",
+      "gitBlob": "324bcf95e6035fe933992d6663679da1810d85dd",
+      "sha256": "116a64ff9abf1c7f3b968a1d1f8bc0f1bf51e9dc272156f11ad5aaa38b7f27b7",
+      "bytes": 7221
+    },
+    {
+      "path": "modules/finanzas-personales/security/contextoAuditoriaRestitucionV81.service.js",
+      "gitBlob": "c63403c17ff4472ecf7704432274f10487a080f8",
+      "sha256": "ec14ba019863365759a44da681263ba571ef509bcdc32b77b8b552bd7faf96cf",
+      "bytes": 123
+    },
+    {
+      "path": "modules/finanzas-personales/security/contextoAuditoriaCierreRestitucionV81.service.js",
+      "gitBlob": "1ebe2423f361fe20bcc43f0e49d2b36ef935f40f",
+      "sha256": "9affd917193fe27755e61a15512efb21ebf1efe8a569a3cba9db34d6e588ec68",
+      "bytes": 130
+    },
+    {
+      "path": "modules/finanzas-personales/security/contextoAuditoriaLedgerBaseV81.service.js",
+      "gitBlob": "830d757b2ce31670c08089bc1f2787eb29fec609",
+      "sha256": "e0cf383ba6310641e08d00d9ea219aedc9fa6693a08e80c9ad9ee1542b16e570",
+      "bytes": 123
+    },
+    {
+      "path": "modules/finanzas-personales/services/formatoLedgerV81.service.js",
+      "gitBlob": "05fba5b2c57f1de8f2a55a74a1581b338a161932",
+      "sha256": "389b0339430b81fb6d3880e1a4ff07998b98f5916fe6ac14773a13e10baad71c",
+      "bytes": 1143
+    },
+    {
+      "path": "modules/finanzas-personales/services/contratoCierreBaseV81.service.js",
+      "gitBlob": "cce0f6f6e1ad71ef849df3f929e12ca8c82601c8",
+      "sha256": "d5e4911471f5e7e5e55f4200f437f46e948514db3d8a5309dcd0c32c99937c70",
+      "bytes": 1872
+    },
+    {
+      "path": "public/finanzas-personales-solicitud-base-v81.js",
+      "gitBlob": "e2be2c43534858ce8a830968b8cfd92d17f7a79d",
+      "sha256": "292bedfc64c3b1e092bdb66bb684bfecd07fd92a3257580e1280795ea132ce38",
+      "bytes": 15037
+    }
+  ]
+}
