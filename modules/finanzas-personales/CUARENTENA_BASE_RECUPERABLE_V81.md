@@ -25,3 +25,15 @@ No despliegue ni merge. Marca continúa bloqueando aun con todos los recibos cot
 Se mantienen cotas200IDs/plano8MiB/cifrado12MiB/control100/catálogo100 sin ampliarlas. No incluye MongoDB u otros diarios. Custodio/anclas independientes reales, copias completas/retención/accesos/llaves/RPO-RTO productivos, roles Mongo restrictivos e índices reales, migración/cobertura/compatibilidad/carga, auditoría externa y aprobación manual/dispositivos/Safari/#407 pendientes. No main/Empresarial/Blushéa/datos reales/Render/costos.
 
 Siguiente ejecución: verificar HEAD/#389/#407/CI y evidencia versionada. Implementar activación no destructiva con comprobación del destino y control de capacidad; conservar intenciones sin recibo sin duplicar caja ni considerar404 como rechazo. Obtener evidencia operativa independiente antes de liberar.
+
+## Plan recuperable de activación posterior
+
+1. Volver a validar paquete y todas sus evidencias contra las mismas fuentes literales; sin recibo propio no asumir registro ni rechazo. No usar otra copia local como confirmación de servidor.
+2. Preparar destino y resultado esperado con sus huellas, comprobar capacidad sin truncar los200IDs posibles a control/catálogo100. Si no cabe, conservar íntegra la cuarentena y bloquear activación; diseñar archivo paginado verificable antes de ampliar capacidad.
+3. Marcar instalación incierta antes de escribir raíces activas. Exigir destino vacío o una escritura parcial exactamente igual al plan propio, cotejando origen/destino antes y después de cada paso. Reanudar mismo plan y nunca reemplazar un original contradictorio.
+4. Adoptar el control mediante operación explícita de su controlador, sin escribir a sus espaldas ni saltar su caché. Conservar el paquete de cuarentena y recibos originales como evidencia aunque se resuelvan referencias cotejadas. No sumar caja ni recrear pagos.
+5. Mantener bloqueo para recibos ausentes/contradictorios o instalación incompleta. Solo después de instalación verificada y lectura financiera actual consistente podría volver la asesoría; recibos históricos por sí solos no acreditan saldo actual. Probar cuotas, interrupciones, concurrencia, recarga, propietarios y pérdida de respuestas en fixture aislado.
+
+## Evidencia confirmada
+
+Fuente `b15b7664ed6235b965ce5be66b26ff0eafd80fc6`, CI48999986877/48999986906 success12/12 intento1. Local20 nuevas y53 dirigidas aprobadas; módulo2969 aprobadas/9 omitidas/0 fallos. Mongo117/117, backend33/33 y Chromium17/17 con390/768/1440 aprobados. [Resultados, SHA, artefacto y límites](evidencias/CUARENTENA_BASE_RECUPERABLE_R270.json). --enforce mantiene exit1; #407 sigue abierto. Sin merge ni Render.

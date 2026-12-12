@@ -9,6 +9,8 @@ API inicial:
 
 Las futuras integraciones bancarias deben exigir consentimiento explícito, webhooks idempotentes y gestión segura de secretos. Nunca almacenar credenciales bancarias del usuario.
 
+**Cuarentena recuperable base (r270):** conserva el paquete original de una copia validada, retoma tras recarga y coteja recibos propios por GET explícito. Mantiene bloqueados registros y asesoría; ni siquiera todos los recibos cotejados activan la copia o acreditan saldo actual. No instala control activo ni sustituye originales; necesita archivo cifrado y frase aparte. [Plan, criterios y límites](CUARENTENA_BASE_RECUPERABLE_V81.md).
+
 ## Ledger V81 (rama de desarrollo; no desplegado)
 
 **Precondición de escritura y replay (r260):** antes de abrir la transacción, el servidor consulta los índices Mongo reales en cada intento. Exige unicidad completa ascendente de eventos `usuarioId/eventId` y `usuarioId/version`, y de cabezas `usuarioId`; ANULACION exige además su parcial exacto. Sin cobertura verificada responde503 y conserva la misma referencia para reintentar. La aplicación no repara índices ni borra datos. La comprobación anterior a la transacción no sustituye permisos administrativos restrictivos ni verificación productiva. [Contrato, pruebas y límites](INDICES_ESCRITOR_LEDGER_V81.md).

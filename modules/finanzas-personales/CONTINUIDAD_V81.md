@@ -1,6 +1,24 @@
 # Continuidad y aceptación de Finanzas Personales V81
 
-## Checkpoint vigente r269 — 12 de diciembre de 2026, Colombia
+## Checkpoint vigente r270 — 12 de diciembre de 2026, Colombia
+
+Entrada `2934c420cd26dff2ad4816dda186f7fc461b5855`/árbol `2c392d89a1c443037f28e7ef7bd84dbba0210b36`, CI48995178746 success4/4. PR389 abierto hacia feature/finanzas-personales, base652126a03f19fbec3c529cad1e84bff11cd3699e intacta; #407/cuerpo/cuatro comentarios revisados. Próximo ingreso futuro y compra estricta ya implementados: sin repetirlos. Trabajo solo en personal.
+
+Un bloque completado: paquete original de copia base conservado en cuarentena de la misma pestaña, reanudable tras recarga, confirmación explícita y cotejo GET de recibos propios por ID. Marca de bloqueo antes de original; cuota parcial permite completar solo mismo paquete. Destino base ocupado, corrupción, propietario ajeno y sesión perdida rechazan sin reemplazar originales. No instala control/catálogo activos ni escribe eventos/caja; consultas no reenvían POST. Control y API bloquean mutaciones/asesoría, incluidos cierres especializados, mientras exista marca. Incluso todos los recibos cotejados mantienen bloqueo hasta activación posterior y lectura actual consistente. Vista textContent, logout limpia vista y conserva originales.
+
+Fuente `b15b7664ed6235b965ce5be66b26ff0eafd80fc6`/árbol `d6aa35c8496b356a459b71b5503f969ed35ad185`, publicada con lease. CI48999986877/48999986906 success12/12, intento1 y SHA exacto.20 nuevas/53 dirigidas aprobadas. Módulo local2978:2969 aprobadas/9 omitidas/0 fallos (27645.037734ms); ci:personal353:349/4/0 (1607.319226ms). Módulo CI2978:2969/9/0 en74350.343208ms, núcleo85/85 y contratos61/61; ci:personal349/4. El primer ensayo local detectó el nuevo acceso al control común en fixture de cierre de tarjeta; ajuste conserva prohibición de control genérico para registrar el cierre y prueba explícitamente bloqueo de cuarentena. Sin fallos finales ni gates debilitados. --enforce conserva exit1 por evidencia externa pendiente #407.
+
+Mongo autorizado117/117 en109962.01854ms: tres GET HTTP/JWT reales, dos recibos cotejados y una intención local404 conservada sin reenviar. Original literal accesible tras recarga, otro propietario aislado, destino sin instalar, cero POST añadidos y huellas BSON de ledger/caja tras commit/fuentes locales intactas. Backend33/33 en114908.487123ms de proceso total, distinto del timeout principal120000 sin cambio. No demuestra SLO/carga/estabilidad ni mejora causal.
+
+Chromium17/17 en32371.953903ms: anchos390/768/1440, cancelación sin escritura, conservación explícita,404 no cierra, dos recibos cotejados mediante tres GET, recarga retoma original, bloqueo de registro/asesoría, cero POST añadidos, logout limpia vista manteniendo original y sin desborde. Red interceptada/sintética; no dispositivo físico/Safari ni aceptación manual. Tres capturas cuarentena-base con SHA256 en evidencia. Artefacto16628040833/fp-recuperacion-browser-b15b7664ed6235b965ce5be66b26ff0eafd80fc6,2936579bytes, no expirado al consultar; retención CI no equivale a backup independiente.
+
+Regresión de respaldo sintético68 colecciones/194 documentos/267030bytes: captura137ms/restauración1285ms/edad1431ms, custodiaIndependiente=false/rpoProduccion=false. No recuperación productiva. Dependencias productivas0 vulnerabilidades conocidas y2 moderadas de desarrollo pendientes; no garantía de ausencia de vulnerabilidades.
+
+[Plan y criterios](CUARENTENA_BASE_RECUPERABLE_V81.md), [evidencia](evidencias/CUARENTENA_BASE_RECUPERABLE_R270.json). Siguiente: verificar HEAD/#389/#407/CI; activación no destructiva con comparación del destino, capacidad y adopción por controlador. Conservar intenciones sin recibo sin asumir rechazo404 ni duplicar caja. Obtener evidencia operativa independiente.
+
+Límites: cuarentena en sessionStorage, cerrar/limpiar pestaña puede perderla; conservar archivo cifrado y frase aparte. No es backup independiente ni protección contra XSS/control completo del navegador. Mantiene cotas200IDs/plano8MiB/cifrado12MiB/control100/catálogo100 sin truncar ni ampliarlas. Activación/recuperación completa/roles e índices productivos/cobertura/migración/compatibilidad/carga/custodio/anclas/copias completas/retención/accesos/llaves/RPO-RTO productivos/auditoría externa/manual/dispositivos/Safari/#407 pendientes. No merge/Render/main/Empresarial/Blushéa/datos reales/costos. GitHub publicado no es Render desplegado y verificado. Tarea activa.
+
+## Antecedente r269 — 12 de diciembre de 2026, Colombia
 
 Entrada `5106cffa1d3f7ef2018eb7bba22419766c330c3f`/árbol `b9c27a2146bb64c082c578609546ac63e473df76`, CI48988583653 success4/4. PR389 abierto/no fusionado hacia feature/finanzas-personales, base `652126a03f19fbec3c529cad1e84bff11cd3699e` intacta. #407/cuerpo/cuatro comentarios revisados sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz/gastoInteligentePersonal revisados; fechas futuras y compra estricta ya resueltas, sin repetirlas.
 
