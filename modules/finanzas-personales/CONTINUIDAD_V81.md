@@ -1,6 +1,26 @@
 # Continuidad y aceptación de Finanzas Personales V81
 
-## Checkpoint vigente r261 — 12 de diciembre de 2026, Colombia
+## Checkpoint vigente r262 — 12 de diciembre de 2026, Colombia
+
+Entrada `2a8df40a4b84e1e78906ff2ba54bdd0380f08021`/árbol `2866b79e3f4c2565cb75655ec281042e9ca6b124`, CI48938928316 success, PR389 abierto/no fusionado y base personal `652126a03f19fbec3c529cad1e84bff11cd3699e` verificados. #407/cuerpo/cuatro comentarios revisados al entrar y al cierre sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz revisados; próximo ingreso futuro y compra estricta ya resueltos en gastoInteligentePersonal.service.js.
+
+Un bloque funcional: escritor V81 mide BSON/cantidad antes de materializar y después de CAS/inserción dentro de la misma transacción snapshot/majority. Cotas2000 eventos/8MiB combinados sin aumento; superar resultado revierte evento, CAS y primera cabeza. Los seis tipos normales, capacidad previa y rollback posterior por cantidad/bytes cubiertos. Replay dentro de capacidad audita sin captura/alta nueva; fuera de capacidad rechaza sin recortar. Lecturas maxTimeMS5000 y cadena limit2001. Índices, hashes, C2 y caja sin cambios de contrato. Nuevos eventos compensatorios también se bloquean si no caben: ampliar capacidad verificable sigue pendiente antes de producción, nunca borrar/compactar fuentes.
+
+HTTP de registro/restitución/cierre comunica422 CAPACIDAD_LEDGER_V81_NO_VERIFICADA/no-store, conservando solicitud y clave. API real de interfaz mantiene referencia/huella base y cuerpo recuperable de restitución tras recarga; no libera control/asesoría ni reenvía. Recuperación del cuerpo base V81 permanece pendiente; no atribuirla a este bloque.
+
+Fuente `7a01ddfbaa9a7eb3c096fd75cc8144662ede7978`/árbol `530d8af89dcf17cd39dbae1d5e7b3acaf5906702` publicada con lease.31 nuevas y69 dirigidas aprobadas. Módulo local2782:2773 aprobadas/9 omitidas; ci:personal353:349 aprobadas/4 omitidas,0 fallos/canceladas. CI48943797053/48943797066 success12/12 en intento1 del SHA exacto, sin repeticiones ni cambios de gates/cuotas/timeouts. CI módulo2773/9, núcleo85/85 y contratos61/61.
+
+Mongo autorizado115/115 en72768ms: dos altas desde1999 confirman una sola2000, replay en frontera, BSON previo8388607bytes y candidato mayor revierte, primera cabeza/evento grande revierten,3HTTP422 con JWT real, otro propietario alta201, origen2001 bloquea replay;1999 originales literales y huellas BSON financieras conservados. Solo fixture CI sintético autorizado existente; sin iniciar Mongo local ni tocar producción. Regresiones Chromium16/16 en22880ms (390/768/1440), navegador/backend33/33 en88647ms/120000ms,0 fallos/canceladas. No acredita estabilidad/carga, mejora causal, dispositivo físico ni aceptación manual del nuevo422.
+
+Copia de regresión68 colecciones/194 documentos/267030bytes,18 propietarios/saldo cuentas41566minor intactos; captura100ms/restauración880ms/edad974ms, custodiaIndependiente=false/rpoProduccion=false. No acredita recuperación productiva.
+
+[Plan y criterios](CAPACIDAD_ESCRITOR_LEDGER_V81.md), [evidencia SHA/jobs/métricas/límites](evidencias/CAPACIDAD_ESCRITOR_LEDGER_R262.json). SHA y CI del checkpoint documental constan en historial/PR; no atribuirle nueva ejecución funcional.
+
+Siguiente: verificar HEAD/base/#389/#407/CI/checkpoint; ampliar capacidad con verificación íntegra y originales conservados, completar recuperación de cuerpo base V81 y cobertura de otros escritores/lectores; obtener evidencias externas reales.
+
+#407/custodio/anclas reales/copias independientes completas/retención/accesos/llaves/RPO-RTO reales/roles e índices productivos/cobertura completa/migración/compatibilidad global/otros diarios/carga/rendimiento causal/auditoría independiente/aceptación manual y dispositivos/Safari mantienen bloqueo de liberación. Auditoría producción0 vulnerabilidades conocidas; desarrollo2 moderadas pendientes. --enforce exit1 conservado. Sin merge/Render/main/Empresarial/Blushéa/datos reales/nuevos servicios/cambios de plan. GitHub publicado no equivale a Render desplegado/verificado. Tarea activa.
+
+## Antecedente r261 — 12 de diciembre de 2026, Colombia
 
 Entrada `fa2e862091174ec701c5bf3a180f75fae74616c9`/árbol `9ae956d37a39f92d9d642eb85b3ab858640a1848`, CI48934327970 success, PR389 abierto/no fusionado y base personal `652126a03f19fbec3c529cad1e84bff11cd3699e` verificados. #407/cuerpo/cuatro comentarios revisados al entrar y al cierre sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz revisados; próximo ingreso futuro y compra estricta ya implementados en gastoInteligentePersonal.service.js, sin repetirlos.
 
