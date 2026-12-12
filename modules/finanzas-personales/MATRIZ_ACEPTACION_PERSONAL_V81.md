@@ -1,6 +1,26 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r268 — 12 de diciembre de 2026, Colombia
+## Corte vigente r269 — 12 de diciembre de 2026, Colombia
+
+Entrada `5106cffa1d3f7ef2018eb7bba22419766c330c3f`/árbol `b9c27a2146bb64c082c578609546ac63e473df76`, CI48988583653 success4/4. PR389 abierto/no fusionado hacia feature/finanzas-personales, base `652126a03f19fbec3c529cad1e84bff11cd3699e` intacta. #407/cuerpo/cuatro comentarios revisados sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz/gastoInteligentePersonal revisados; fechas futuras y compra estricta ya resueltas, sin repetirlas.
+
+Un bloque funcional: descargar copia cifrada de control/catálogo/recibos base referenciados y abrirla en revisión aislada del mismo usuario, sin leer/escribir destino activo ni enviar HTTP. Reutiliza AES-256-GCM/PBKDF2-SHA256600000/sal16/IV12/tag128 del módulo existente; frase16–256 caracteres. Validación C1/huellas/propietario/cuerpo y snapshot literal estable, sin omitir otros flujos ni reconstruir fuentes ausentes. Frase/usuario/archivo/campos/capacidad/cambio de fuente/sesión fallan sin alterar originales. Vista textContent, descarga real, logout limpia frase/archivo/vista y resultado tardío descartado. No instala control activo ni resuelve incertidumbre ni acredita saldo actual: abrir invalida indicadores de gasto.
+
+Fuente final `0c9368f20c2a66d4eeb562f0d9f7d73bb871d977`/árbol `3c4118eff3dbd0beb0c6e9c93fb5f06835f07b12` publicada con lease.22 nuevas aprobadas; módulo local2958:2949 aprobadas/9 omitidas (30661.233686ms), ci:personal353:349/4 (3539.724642ms),0 fallos/canceladas. --enforce exit1 confirmado. CI48994329253/48994329288 success12/12 en intento1 del SHA final exacto0c9368f20c2a66d4eeb562f0d9f7d73bb871d977. Primer SHA6bb1b3d205109de5595f96c94967cc76a7e64677 falló en Chromium porque el inicializador aislado reinyectaba JWT tras logout/reload; corrección de semilla única conserva todas las aserciones de salida y limpieza, sin debilitar gates/cuotas/timeouts ni repetir a ciegas. Módulo CI2958:2949 aprobadas/9 omitidas, núcleo85/85, contratos61/61 y ci:personal349/4.
+
+Mongo autorizado117/117 en105744.348079ms: recibos de HTTP/JWT reales y una intención pendiente local, cifrado real8796bytes/huella SHA256 en evidencia; tres filas/una pendiente recuperadas en revisión aislada, propietario ajeno rechazado, fuentes locales y huellas BSON de ledger/caja tras commit intactas, cero POST/GET añadidos por copia. Exportación159ms/apertura156ms de ese ensayo; no son RPO/RTO productivos ni instalación activa. Backend33/33 en111554.861093ms de proceso total; timeout de prueba principal120000 sin cambios, distinto del total. No acredita latencia/SLO/carga/estabilidad/mejora causal.
+
+Chromium17/17 en34925.604558ms,390/768/1440: descarga real7236bytes por ancho con huella individual, frase incorrecta rechazada, otra sesión/contexto sin control/catálogo activos abre cuerpos/recibos exactos para revisión, sin instalar ni agregar POST/GET; originales fuente intactos, logout limpia vista/frase/archivo y sin desborde. Red sintética interceptada, no dispositivo físico/Safari/aceptación manual. Tres capturas copia-base-revision con SHA256 en evidencia; artefacto16624619529 / fp-recuperacion-browser-0c9368f20c2a66d4eeb562f0d9f7d73bb871d977,2687218bytes no expirado al consultar. Retención CI no es backup independiente.
+
+Copia sintética de regresión68 colecciones/194 documentos/267030bytes,18 propietarios/saldo cuentas41566minor; captura139ms/restauración1268ms/edad1411ms,custodiaIndependiente=false/rpoProduccion=false. No prueba recuperación productiva. Auditoría de dependencias productivas0 vulnerabilidades conocidas y2 moderadas de desarrollo pendientes; no garantiza ausencia de vulnerabilidades.
+
+
+
+[Plan y criterios](COPIA_BASE_CIFRADA_REVISION_V81.md), [evidencia](evidencias/COPIA_BASE_CIFRADA_REVISION_R269.json). Siguiente: verificar HEAD/base/#389/#407/CI/checkpoint; instalación recuperable no destructiva con bloqueo de asesoría, comparación del destino y verificación de recibos propios; ampliar capacidad verificable y obtener custodia/retención/llaves/RPO-RTO reales.
+
+Plano8MiB/archivo cifrado12MiB; hasta200 IDs referenciados en control100/catálogo100, cotas previas sin aumento. No incluye MongoDB, otros diarios ni claves huérfanas sin referencia. Archivo descargado no acredita retención fuera del dispositivo ni custodia independiente; comprobar y guardar frase aparte. No podemos recuperar frase perdida; no protección frente a XSS/control completo del navegador ni borrado seguro garantizado de memoria. Instalación activa/backup completo independiente/roles e índices productivos/cobertura/migración/compatibilidad/carga/auditoría independiente/aceptación manual/dispositivos/Safari/#407 siguen pendientes. Sin merge/Render/main/Empresarial/Blushéa/datos reales/costos. GitHub publicado no equivale a Render desplegado/verificado. Tarea activa.
+
+## Antecedente r268 — 12 de diciembre de 2026, Colombia
 
 Entrada `90941866286032111ead4f0be4ff007aa73503bd`/árbol `4544d778b88c6256330752d402ab977bd7514b97`, CI48983357791 success4/4. PR389 abierto/no fusionado hacia feature/finanzas-personales, base `652126a03f19fbec3c529cad1e84bff11cd3699e` intacta. #407/cuerpo/cuatro comentarios revisados sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz/gastoInteligentePersonal revisados; próximo ingreso y compra estricta ya resueltos, sin repetirlos.
 
