@@ -1,7 +1,6 @@
 "use strict";
 const mongoose = require("mongoose");
-const Evento = require("../models/eventoV81.model");
-const Cabeza = require("../models/cabezaV81.model");
+const Lectura=require("./lecturaAcotadaLedgerV81.service");
 const { GENESIS, verificarCadena, eventoDesdeDocumentoV81 } = require("./cadenaEventosV81.service");
 
 // Auditoría de solo lectura. Nunca repara ni recalcula la cabeza automáticamente.
@@ -10,8 +9,7 @@ async function verificarLedgerPersistidoV81(usuarioId) {
   const session = await mongoose.startSession();
   try {
     return await session.withTransaction(async () => {
-      const cabeza = await Cabeza.findOne({usuarioId}).session(session).lean();
-      const rows = await Evento.find({usuarioId}).sort({version:1}).session(session).lean();
+      const {cabeza,rows}=await Lectura.leer(usuarioId,session);
       if (!cabeza) return {integridad: rows.length === 0 ? "SIN_INICIALIZAR" : "FALLIDA", cantidad: rows.length};
       try{require("./formatoLedgerV81.service").exigirCabeza(cabeza);}catch{return{integridad:"FALLIDA",cantidad:rows.length};}
       if (cabeza.version === 0 && cabeza.hashActual === GENESIS && rows.length === 0) {

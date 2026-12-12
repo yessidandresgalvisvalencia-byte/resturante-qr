@@ -1,7 +1,6 @@
 "use strict";
 const mongoose=require("mongoose");
-const Evento=require("../models/eventoV81.model");
-const Cabeza=require("../models/cabezaV81.model");
+const Lectura=require("./lecturaAcotadaLedgerV81.service");
 const {verificarCadena,eventoDesdeDocumentoV81}=require("./cadenaEventosV81.service");
 const {proyectarLedger}=require("./proyeccionLedgerV81.service");
 // La verificación y la proyección comparten la misma instantánea de MongoDB.
@@ -10,8 +9,7 @@ async function consultarSaldoVerificadoV81(usuarioId){
  const session=await mongoose.startSession();
  try{
   return await session.withTransaction(async()=>{
-   const cabeza=await Cabeza.findOne({usuarioId}).session(session).lean();
-   const rows=await Evento.find({usuarioId}).sort({version:1}).session(session).lean();
+   const {cabeza,rows}=await Lectura.leer(usuarioId,session);
    if(!cabeza||!Number.isSafeInteger(cabeza.version)||rows.length!==cabeza.version)
     return {integridad:"FALLIDA",cantidad:rows.length};
    try{require("./formatoLedgerV81.service").exigirCabeza(cabeza);}catch{return{integridad:"FALLIDA",cantidad:rows.length};}
