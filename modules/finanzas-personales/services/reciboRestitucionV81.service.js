@@ -42,4 +42,4 @@ async function consultarCierre(usuarioId,id){
  if(typeof usuarioId!=="string"||!mongoose.isValidObjectId(usuarioId))throw fallo(401);id=validarClave(id);
  return leerVerificado(usuarioId,eventos=>{const evento=eventos.find(e=>e.id===id&&e.tipo==="CIERRE_RESTITUCION");if(!evento)throw fallo(404);return publicoCierre(evento);});
 }
-module.exports={consultar,consultarElegibles,publico,validarClave,publicoCierre,consultarCierre};
+module.exports={leerVerificado,consultar,consultarElegibles,publico,validarClave,publicoCierre,consultarCierre};

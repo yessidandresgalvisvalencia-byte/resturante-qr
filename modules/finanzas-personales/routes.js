@@ -38,6 +38,7 @@ router.post("/calendario-ingresos/:id/eventos",limiteCalendarioIngreso,calendari
 // Esta ruta no permite escoger usuario por body, params, query ni headers.
 router.get("/v81/integridad",require("./services/consultaIntegridadV81.handler").crearConsultaIntegridadV81());
 router.get("/v81/saldo-verificado",require("./services/consultaSaldoV81.handler").crearConsultaSaldoV81());
+router.get("/v81/movimientos/recibos/:id",require("./security/limiteSeleccionadoV81.middleware").crearLimiteSeleccionadoV81(),require("./services/reciboMovimientoBaseV81.handler").crear());
 router.get("/v81/conciliacion-cuenta",require("./services/consultaConciliacionCuentaV81.handler").crearConsultaConciliacionCuentaV81());
 router.get("/v81/vinculos-historicos",require("./services/consultaVinculosHistoricosV81.handler").crearConsultaVinculosHistoricosV81());
 router.get("/v81/vinculos-historicos/recibos/:movimientoId",require("./security/limiteSeleccionadoV81.middleware").crearLimiteSeleccionadoV81(),require("./services/reciboVinculoHistoricoV81.handler").crear());
