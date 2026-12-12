@@ -1,6 +1,26 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r271 — 12 de diciembre de 2026, Colombia
+## Corte vigente r272 — 12 de diciembre de 2026, Colombia
+
+Entrada `0a350bf50f93755c3148b66d5020b80183d26936`/árbol `65969a2a4dac09ec355f74e52688ae783cf9ffee`, CI49007495860 success4/4. PR389 abierto hacia feature/finanzas-personales, base652126a03f19fbec3c529cad1e84bff11cd3699e intacta; #407/cuerpo/cuatro comentarios revisados. Instrucciones/README/continuidad/matriz/gastoInteligentePersonal revisados; fechas futuras y compra estricta ya resueltas, sin repetirlas.
+
+Un bloque backend completado: cierre explícito de intención base por POST privado y recibo GET propio. Evento CIERRE_BASE de cero centavos con el mismo ID, solicitud literal presentada/motivo/fecha/contexto; índice único usuarioId/eventId y CAS transaccional de cabeza. Reintento exacto sin duplicar; registro tardío/cierre de ID aplicado409; carrera cierre/registro un ganador. Si falla inserción tras CAS revierte cabeza. C1 nuevo dominio y C2 cero sin movimiento activo ni caja; originales preservados, sin nueva colección ni cambios automáticos de índices/permisos. Auth/entitlement/no-store/limitador y cotas2000 eventos/8MiB existentes. No utiliza404 como prueba de rechazo.
+
+Fuente `fc7753ad12d2785c542d4e6d5fdb9539ad81abec`/árbol `918398c14f0bc61f72b0a43f7dbd51f27a92549b`, publicada con lease y árbol local/remoto coincidente. CI49013689583/49013689617 success12/12 intento1 del SHA exacto.34 nuevas/64 dirigidas aprobadas; módulo local3041:3032 aprobadas/9 omitidas/0 fallos (33358.823109ms), ci:personal353:349/4/0 (3412.767361ms). Módulo CI3041:3032/9/0 en90790.936448ms, núcleo85/85, contratos61/61 y ci:personal349/4. --enforce mantiene exit1 por evidencia independiente pendiente #407. No se debilitan gates ni se aumentan cuotas/timeouts.
+
+Compatibilidad: ACTUAL_CIERRE_BASE_V1 añade capacidad; ACTUAL_CTX_BASE_V1 conserva capacidades anteriores y rechaza contrato con cierre base.21 fuentes históricas intactas y42 cruces (39 previos+3 rechazos del evento nuevo) aprobados en VM adaptador/C1/C2. Fuente actual cotejada con manifiesto separado10 archivos/tamaño/SHA256/blob/cota128KiB; pruebas de manipulación siguen rechazando. Fallos locales iniciales de identidad con la fuente histórica se resolvieron conservando artefactos y verificando aparte la fuente evolucionada. No certifica binarios/servidores completos ni autoriza rollback/despliegue.
+
+Mongo autorizado117/117 en106426.788635ms:13 POST/5 GET sintéticos con HTTP/JWT reales; cierre/replay/registro tardío/cerrar aplicado, otro propietario404, fallo de inserción tras CAS y rollback verificados. Carrera real ganó CIERRE_BASE, un evento por ID; doble cierre un evento. Cadena/C2 y rutas saldo/integridad verificadas; saldo sintético20centavos, originales BSON y caja/compensaciones/outbox/cursores/fuente local intactos. Backend de regresión33/33 en111773.729181ms de proceso total; timeout principal120000 sin cambio y distinto del total. No SLO/carga/estabilidad ni causalidad.
+
+Chromium de regresión17/17 en42533.806025ms,390/768/1440: flujos existentes siguen aprobados con red interceptada. No prueba reconocimiento UI del recibo de cierre, todavía pendiente; tampoco dispositivos físicos/Safari/aceptación manual. Artefacto16632949521/fp-recuperacion-browser-fc7753ad12d2785c542d4e6d5fdb9539ad81abec,3183273bytes/no expirado al consultar. Retención CI no es backup independiente.
+
+Regresión de respaldo sintético68 colecciones/194 documentos/267030bytes: captura135ms/restauración1312ms/edad1457ms,custodiaIndependiente=false/rpoProduccion=false. No prueba recuperación productiva ni específica del evento nuevo. Dependencias productivas0 vulnerabilidades conocidas y2 moderadas de desarrollo pendientes; no garantía de ausencia de vulnerabilidades.
+
+[Plan y criterios](CIERRE_BASE_ATOMICO_V81.md), [evidencia](evidencias/CIERRE_BASE_ATOMICO_R272.json). Siguiente: verificar HEAD/#389/#407/CI; UI con decisión/cuerpo durable antes de POST, cotejo del recibo propio y conservación idempotente antes de resolver.404/conflictos siguen bloqueando, sin reenvío con ID nuevo. Archivo/capacidad paginados y respaldo/restauración específica del cierre pendientes.
+
+Límites: la intención conservada es la presentada por el propietario al cerrar; no acredita recepción previa de un intento sin evento. Cierre añade evento/head de control, sin reescribir originales ni cambiar caja; sí requiere POST explícito de decisión. UI actual no reconoce este recibo para resolver cuarentena ni liberar asesoría. Lectores anteriores rechazan nuevo contrato; no rollback parcial ni flota incompatible. SHA no impide reescritura por administrador; #407/custodio/anclas/copias completas/retención/accesos/llaves/RPO-RTO productivos/roles/índices/validadores Mongo productivos/cobertura/migración/compatibilidad/carga/auditoría externa/manual/dispositivos/Safari pendientes. Sin merge/Render/main/Empresarial/Blushéa/datos reales/costos. GitHub publicado no equivale a Render desplegado/verificado. Tarea activa.
+
+## Antecedente r271 — 12 de diciembre de 2026, Colombia
 
 Entrada `87b1b254eca055dd9be48f5c78e5a236ac79f85a`/árbol `def7a0eeb9347dcd57f98ce1c5aa823b491bfb46`, CI49000679930 success4/4. PR389 abierto hacia feature/finanzas-personales, base652126a03f19fbec3c529cad1e84bff11cd3699e intacta; #407/cuerpo/cuatro comentarios revisados. Instrucciones/README/continuidad/matriz/gastoInteligentePersonal revisados; próximo ingreso y compra estricta ya resueltos, sin repetirlos.
 

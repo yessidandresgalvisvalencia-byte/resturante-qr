@@ -20,10 +20,16 @@ Pruebas puras/handler: monto textual extremo, fechas/confirmación/motivo/campos
 
 ## Límites y siguiente paso
 
-Es protocolo backend: la interfaz todavía no reconoce este recibo para resolver una cuarentena o liberar asesoría. GET base de un ID cerrado no devuelve recibo de ingreso/gasto; consultar también el recibo de cierre. Lectores/binarios anteriores pueden rechazar el tipo nuevo: no hacer rollback parcial ni activar sobre una flota no compatible. No migrar ni reinterpretar originales antiguos.
+La solicitud conservada es la presentada por el propietario al cerrar: si no existía evento confirmado, no acredita que el servidor recibiera un intento anterior ni certifica su literal de red.
+
+Es protocolo backend: la interfaz todavía no reconoce este recibo para resolver una cuarentena o liberar asesoría. GET base de un ID cerrado no devuelve recibo de ingreso/gasto; consultar también el recibo de cierre. Los tres artefactos históricos ensayados rechazan el evento nuevo; no equivale a ejecutar servidores completos. Lectores/binarios anteriores pueden rechazar el tipo nuevo: no hacer rollback parcial ni activar sobre una flota no compatible. No migrar ni reinterpretar originales antiguos.
 
 Cierre es decisión sin aplicación; si luego se requiere otro registro, su nueva intención debe ser explícita y verificada, nunca reenvío automático con otro ID. SHA encadenado no impide modificación por administrador DB: roles y anclas/custodia independientes reales siguen pendientes. No restaura Mongo ni acredita saldo actual productivo.
 
-#407, backup completo independiente/retención/accesos/llaves/restauración aislada/RPO-RTO productivos, roles/índices productivos, cobertura/compatibilidad/carga, auditoría externa y aceptación manual/dispositivos/Safari pendientes. --enforce no se desactiva. Sin merge/Render/main/Empresarial/Blushéa/datos reales/costos.
+#407, backup completo independiente/retención/accesos/llaves/restauración aislada/RPO-RTO productivos, roles/índices/validadores Mongo productivos, cobertura/compatibilidad/carga, auditoría externa y aceptación manual/dispositivos/Safari pendientes. --enforce no se desactiva. Sin merge/Render/main/Empresarial/Blushéa/datos reales/costos.
 
 Siguiente: verificar HEAD/#389/#407/CI; integrar en UI la decisión y su cuerpo durable, cotejo explícito del recibo propio de cierre y conservación idempotente antes de resolver, manteniendo bloqueo ante404/conflictos y sin reenvíos financieros. Archivo/capacidad paginados y evidencia operativa independiente pendientes.
+
+## Evidencia confirmada
+
+Fuente `fc7753ad12d2785c542d4e6d5fdb9539ad81abec`, CI49013689583/49013689617 success12/12 intento1. Local34 nuevas/64 dirigidas aprobadas, módulo3032 aprobadas/9 omitidas/0 fallos; Mongo117/117, backend de regresión33/33 y Chromium de regresión17/17. [SHA, resultados y límites](evidencias/CIERRE_BASE_ATOMICO_R272.json). Reconocimiento UI del cierre pendiente; --enforce exit1/#407 abierto, sin merge/Render.
