@@ -33,6 +33,10 @@ Helper Mongo autorizado existente: toma recibo de seis GET reales/JWT real del f
 
 Helper Chromium existente en390/768/1440: HTML/scripts reales con red sintética interceptada; cuota sintética rechaza conservación sin tocar solicitud; siguiente GET conserva literal, alterado/404 no reemplazan, recarga recupera sin GET nuevo, logout/otra cuenta y sin desborde. Resultados y capturas pendientes del CI existente; no instalación/descarga de Chromium local.
 
+## Incidente de verificación y corrección
+
+Primer SHA publicado b7d31d448c7fd2a88bf2c813190e164a17063c7e, CI48975755892: Chromium150636716240 falló porque el selector heredado #v81BaseVista pre encontró ahora cuerpo y recibo. Se corrige el ensayo para identificar explícitamente el cuerpo con pre:not(.v81BaseRecibo), manteniendo aserciones independientes del recibo literal y sin debilitar gates/timeouts. No se declara ese SHA verde. Se exige CI completo para el SHA corregido.
+
 ## Límites y checkpoint recuperable
 
 Siguiente: verificar CI exacto y publicar evidencia/checkpoint; después diseñar resolución explícita vinculante conservando referencia/cuerpo/recibo, copia cifrada externa de intención y ampliación de capacidad sin pérdida de fuentes. Este bloque no resuelve ni elimina pendientes, no preserva copia tras cerrar/limpiar pestaña, no protege contra XSS/control completo de navegador y no prueba aceptación manual ni Safari/dispositivo físico.
