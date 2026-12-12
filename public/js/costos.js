@@ -230,7 +230,10 @@ function formatoCOPCostos(valor) {
 }
 
 async function inicializarCostosGRUK() {
-  const moduloCostos = document.querySelector(".gruk-costos-module");
+  const moduloCostos =
+    typeof document.querySelector === "function"
+      ? document.querySelector(".gruk-costos-module")
+      : null;
 
   if (moduloCostos && !moduloCostos.dataset.cargaInicial) {
     moduloCostos.dataset.cargaInicial = "true";
