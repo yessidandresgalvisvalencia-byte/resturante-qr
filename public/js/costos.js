@@ -230,6 +230,34 @@ function formatoCOPCostos(valor) {
 }
 
 async function inicializarCostosGRUK() {
+  const moduloCostos =
+    typeof document.querySelector === "function"
+      ? document.querySelector(".gruk-costos-module")
+      : null;
+
+  if (moduloCostos && !moduloCostos.dataset.cargaInicial) {
+    moduloCostos.dataset.cargaInicial = "true";
+
+    queueMicrotask(() => {
+      if (!moduloCostos.isConnected) return;
+
+      const contexto =
+        typeof contextoEmpresaGRUK !== "undefined"
+          ? contextoEmpresaGRUK
+          : null;
+
+      if (
+        !contexto?.empresaId ||
+        !contexto?.sedeId ||
+        !["DUEÑO", "ADMIN_SEDE"].includes(contexto.rol)
+      ) return;
+
+      moduloCostos
+        .querySelector('[data-gruk-costos-action="refresh"]')
+        ?.click();
+    });
+  }
+
   cargarCentrosCostoGRUK();
   cargarCostosGRUK();
   pintarSelectsCostosGRUK();
@@ -395,7 +423,7 @@ function guardarCostoGRUK() {
   limpiarFormularioCostoGRUK();
   pintarCostosGRUK();
 
-  mostrarToast("Costo registrado correctamente.", "success");
+  mostrarToast("Costo guardado en el registro local.", "success");
 }
 
 function limpiarFormularioCostoGRUK() {
@@ -661,7 +689,7 @@ function registrarCostoCalculadoGRUK(concepto, tipo, valor, departamento, metodo
   guardarCostosLocalGRUK();
   pintarCostosGRUK();
 
-  mostrarToast("Costo calculado registrado.", "success");
+  mostrarToast("Cálculo guardado en el registro local.", "success");
 }
 
 function diagnosticoCostosGRUK() {
@@ -817,17 +845,17 @@ function obtenerSaludoCostosGRUK() {
 
   const labels = {
 
-    createCenter: "Crear centro",
+    createCenter: "Crear centro de costos",
 
-    updateCenter: "Editar centro",
+    updateCenter: "Editar centro de costos",
 
-    archiveCenter: "Archivar centro",
+    archiveCenter: "Archivar centro de costos",
 
-    createDistribution: "Distribuir gasto",
+    createDistribution: "Asignar gasto a un centro",
 
-    redistribute: "Redistribuir asignaciones",
+    redistribute: "Modificar distribución de costos",
 
-    reverse: "Reversar distribución",
+    reverse: "Revertir distribución",
 
     history: "Consultar historial"
 
@@ -1837,7 +1865,7 @@ function obtenerSaludoCostosGRUK() {
 
       container,
 
-      "Operación empresarial",
+      "Selecciona la operación que deseas realizar",
 
       Object.entries(labels)
 
@@ -2273,7 +2301,7 @@ function obtenerSaludoCostosGRUK() {
 
       const submit = button(
 
-        "Confirmar operación",
+        "Guardar y confirmar operación",
 
         async () => {
 
@@ -2517,7 +2545,7 @@ function obtenerSaludoCostosGRUK() {
 
     clear(panel);
 
-    status(panel, "Consultando información empresarial…");
+    status(panel, "Actualizando información de costos…");
 
     try {
 
@@ -2599,7 +2627,7 @@ function obtenerSaludoCostosGRUK() {
 
         panel,
 
-        "Información consultada. Selecciona una operación."
+        "Información actualizada. Selecciona la operación que deseas realizar."
 
       );
 
@@ -3346,7 +3374,7 @@ function obtenerSaludoCostosGRUK() {
 
       "grukCostosEnterpriseStatus",
 
-      "Consultando registros centralizados…"
+      "Actualizando indicadores de costos…"
 
     );
 
@@ -3402,7 +3430,7 @@ function obtenerSaludoCostosGRUK() {
 
         "grukCostosEnterpriseStatus",
 
-        "Consulta confirmada. Se muestran hasta 50 registros por categoría."
+        "Información verificada. Se muestran hasta 50 registros por categoría."
 
       );
 

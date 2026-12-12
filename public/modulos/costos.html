@@ -1,60 +1,234 @@
 
+<!-- GRUK-COSTOS-UI-2026 -->
+
+<div role="note" style="padding:12px 16px;margin:12px 0;
+border:1px solid #304d5b;border-radius:8px;
+background:#142b37;color:#b0c5cf;font-size:13px;
+line-height:1.6;">
+  <strong>Información contable:</strong>
+  Los registros locales no equivalen a una contabilización centralizada.
+  Consulte los registros empresariales para verificar su conciliación.
+</div>
+
+<style>
+.gruk-costos-module {
+    --gruk-costos-surface: #142b37;
+    --gruk-costos-soft: #1a3543;
+    --gruk-costos-border: #304d5b;
+    --gruk-costos-text: #e8f1f5;
+    --gruk-costos-muted: #b0c5cf;
+    --gruk-costos-accent: #216d73;
+    display: grid;
+    gap: 18px;
+    min-width: 0;
+    color: var(--gruk-costos-text);
+    line-height: 1.6;
+}
+
+.gruk-costos-module .gruk-costos-header {
+    padding: 24px;
+    border: 1px solid var(--gruk-costos-border);
+    border-radius: 16px;
+    background: var(--gruk-costos-surface);
+}
+
+.gruk-costos-module h1 {
+    font-size: clamp(23px, 3vw, 30px);
+    margin: 5px 0 8px;
+    font-weight: 700;
+    color: var(--gruk-costos-text);
+}
+
+.gruk-costos-module h2 {
+    font-size: 19px;
+    font-weight: 650;
+    margin: 8px 0 12px;
+    color: var(--gruk-costos-text);
+}
+
+.gruk-costos-module h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 20px 0 10px;
+    color: var(--gruk-costos-text);
+}
+
+.gruk-costos-module small {
+    color: var(--gruk-costos-muted);
+    font-size: 12px;
+    letter-spacing: .4px;
+}
+
+.gruk-costos-module p {
+    margin: 8px 0;
+}
+
+.gruk-costos-module > section,
+.gruk-costos-module > .card {
+    margin: 0 !important;
+    padding: 22px;
+    background: var(--gruk-costos-surface) !important;
+    color: var(--gruk-costos-text) !important;
+    border: 1px solid var(--gruk-costos-border);
+    border-radius: 16px;
+    box-shadow: none;
+    min-width: 0;
+}
+
+.gruk-costos-module button {
+    background: var(--gruk-costos-accent) !important;
+    color: #fff !important;
+    border: 1px solid transparent !important;
+    border-radius: 9px;
+    padding: 11px 17px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gruk-costos-module button:hover:not(:disabled) {
+    filter: brightness(1.12);
+}
+
+.gruk-costos-module button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.gruk-costos-module label {
+    display: block;
+    margin: 12px 0 6px;
+    color: var(--gruk-costos-muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.gruk-costos-module input,
+.gruk-costos-module select,
+.gruk-costos-module textarea {
+    width: 100%;
+    min-height: 42px;
+    box-sizing: border-box;
+    padding: 11px 13px;
+    border-radius: 9px;
+    border: 1px solid var(--gruk-costos-border);
+    background: var(--gruk-costos-soft);
+    color: var(--gruk-costos-text);
+    font: inherit;
+    color-scheme: dark;
+}
+
+.gruk-costos-module input::placeholder,
+.gruk-costos-module textarea::placeholder {
+    color: var(--gruk-costos-muted);
+}
+
+.gruk-costos-module :is(input, select, textarea, button):focus-visible {
+    outline: 2px solid #75c5c6;
+    outline-offset: 3px;
+}
+
+.gruk-costos-module textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.gruk-costos-module table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.gruk-costos-module th,
+.gruk-costos-module td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--gruk-costos-border) !important;
+}
+
+.gruk-costos-module th {
+    background: var(--gruk-costos-soft);
+    color: var(--gruk-costos-text);
+}
+
+.gruk-costos-module td {
+    color: var(--gruk-costos-muted);
+}
+
+.gruk-costos-module #grukCostosEnterpriseCentersCount,
+.gruk-costos-module #grukCostosEnterpriseEligibleCount,
+.gruk-costos-module #grukCostosEnterpriseReconciledCount {
+    font-size: 30px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    margin: 8px 0 0;
+}
+
+.gruk-costos-module [role="status"] {
+    background: var(--gruk-costos-soft);
+    color: var(--gruk-costos-muted);
+    border-radius: 9px;
+    padding: 12px;
+    font-size: 13px;
+}
+
+.gruk-costos-module .card .card {
+    background: var(--gruk-costos-soft);
+    color: var(--gruk-costos-text);
+    border: 1px solid var(--gruk-costos-border);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+@media (max-width: 640px) {
+    .gruk-costos-module > section,
+    .gruk-costos-module > .card {
+        padding: 15px;
+    }
+
+    .gruk-costos-module button {
+        width: 100%;
+    }
+
+    .gruk-costos-module table {
+        min-width: 460px;
+    }
+}
+</style>
+
+<div class="gruk-costos-module">
+    <header class="gruk-costos-header">
+        <small>GRUK EMPRESARIAL / GESTIÓN FINANCIERA</small>
+        <h1>Gestión integral de costos</h1>
+        <p>
+            Administra centros de costos, distribuye gastos
+            y analiza la eficiencia económica de tu empresa.
+        </p>
+    </header>
+
 <!-- GRUK V2000-P0-01U -->
-
-<section id="grukCostosAdminActions"
-         style="margin:20px 0;padding:20px;border:1px solid #dbe3ec;border-radius:16px;background:var(--card-bg,#fff);color:var(--text-color,#172033);">
-
-  <small>GESTIÓN EMPRESARIAL</small>
-
-  <h2>Administración centralizada de costos</h2>
-
-  <p>
-    Gestiona centros y asignaciones sin duplicar
-    los movimientos financieros originales.
-  </p>
-
-  <button type="button"
-          data-gruk-cost-admin="load">
-    Cargar información empresarial
-  </button>
-
-  <p data-gruk-cost-admin-status
-     role="status"
-     aria-live="polite">
-    Consulta la disponibilidad del servicio antes de realizar operaciones empresariales.
-  </p>
-
-  <div data-gruk-cost-admin-body></div>
-
-  <div data-gruk-cost-admin-history
-       style="overflow:auto;"></div>
-
-</section>
-
-
-
-<!-- GRUK V2000: Costos empresariales centralizados -->
 
 <section
   id="grukCostosEnterprisePanel"
   aria-labelledby="grukCostosEnterpriseTitle"
-  style="margin:20px 0;padding:20px;border:1px solid #dbe3ec;border-radius:16px;background:var(--card-bg,#fff);color:var(--text-color,#172033);"
+  style="margin:20px 0;padding:20px;border:1px solid var(--gruk-costos-border);border-radius:16px;background:var(--gruk-costos-surface);color:var(--gruk-costos-text);"
 >
 
   <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
 
     <div>
 
-      <small style="color:#64748b;letter-spacing:1px;">
+      <small style="color:var(--gruk-costos-muted);letter-spacing:1px;">
         GRUK EMPRESARIAL
       </small>
 
       <h2 id="grukCostosEnterpriseTitle"
           style="margin:8px 0;">
-        Control centralizado de costos
+        Resumen empresarial de costos
       </h2>
 
-      <p style="color:#64748b;">
+      <p style="color:var(--gruk-costos-muted);">
         Consulta los registros confirmados por el servidor.
       </p>
 
@@ -62,8 +236,8 @@
 
     <button type="button"
             data-gruk-costos-action="refresh"
-            style="padding:11px 18px;border:0;border-radius:9px;background:#173b75;color:white;cursor:pointer;">
-      Consultar registros
+            style="padding:11px 18px;border:0;border-radius:9px;background:var(--gruk-costos-accent);color:white;cursor:pointer;">
+      Actualizar indicadores
     </button>
 
   </div>
@@ -71,15 +245,15 @@
   <p id="grukCostosEnterpriseStatus"
      role="status"
      aria-live="polite"
-     style="padding:12px;border-radius:8px;background:#eef2f7;color:#334155;">
+     style="padding:12px;border-radius:8px;background:var(--gruk-costos-soft);color:var(--gruk-costos-text);">
 
-    Información central pendiente de verificación. Consulta los registros para comprobar su disponibilidad.
+    Pendiente de consultar la información de tu empresa.
 
   </p>
 
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0;">
 
-    <div style="padding:16px;border:1px solid #dbe3ec;border-radius:12px;">
+    <div style="padding:16px;border:1px solid var(--gruk-costos-border);border-radius:12px;">
 
       <small>Centros activos</small>
 
@@ -89,9 +263,9 @@
 
     </div>
 
-    <div style="padding:16px;border:1px solid #dbe3ec;border-radius:12px;">
+    <div style="padding:16px;border:1px solid var(--gruk-costos-border);border-radius:12px;">
 
-      <small>Gastos elegibles</small>
+      <small>Gastos por distribuir</small>
 
       <h2 id="grukCostosEnterpriseEligibleCount">
         —
@@ -99,9 +273,9 @@
 
     </div>
 
-    <div style="padding:16px;border:1px solid #dbe3ec;border-radius:12px;">
+    <div style="padding:16px;border:1px solid var(--gruk-costos-border);border-radius:12px;">
 
-      <small>Distribuciones conciliadas</small>
+      <small>Asignaciones conciliadas</small>
 
       <h2 id="grukCostosEnterpriseReconciledCount">
         —
@@ -129,7 +303,7 @@
        style="overflow:auto;">
   </div>
 
-  <p style="font-size:13px;color:#64748b;">
+  <p style="font-size:13px;color:var(--gruk-costos-muted);">
 
     Los indicadores corresponden a los registros
     consultados. Las distribuciones no representan
@@ -139,20 +313,53 @@
 
 </section>
 
-<p style="padding:14px;border:1px solid #e9c56a;border-radius:10px;background:#fffbeb;color:#854d0e;">
 
-  <strong>Registros y herramientas locales:</strong>
 
-  Las herramientas históricas que aparecen a
-  continuación conservan su funcionamiento.
-  Sus registros locales no equivalen a una
-  contabilización centralizada.
+
+
+<!-- GRUK V2000: Costos empresariales centralizados -->
+
+<section id="grukCostosAdminActions"
+         style="margin:20px 0;padding:20px;border:1px solid var(--gruk-costos-border);border-radius:16px;background:var(--gruk-costos-surface);color:var(--gruk-costos-text);">
+
+  <small>GESTIÓN EMPRESARIAL</small>
+
+  <h2>Gestión de centros y distribución de costos</h2>
+
+  <p>
+    Gestiona centros y asignaciones sin duplicar
+    los movimientos financieros originales.
+  </p>
+
+  <button type="button"
+          data-gruk-cost-admin="load">
+    Actualizar gestión
+  </button>
+
+  <p data-gruk-cost-admin-status
+     role="status"
+     aria-live="polite">
+    Preparando las operaciones de costos de tu empresa.
+  </p>
+
+  <div data-gruk-cost-admin-body></div>
+
+  <div data-gruk-cost-admin-history
+       style="overflow:auto;"></div>
+
+</section>
+
+<p style="padding:14px;border:1px solid var(--gruk-costos-border);border-radius:10px;background:var(--gruk-costos-soft);color:var(--gruk-costos-muted);">
+
+  <strong>Herramientas de cálculo y registros locales:</strong>
+
+  Utiliza estas herramientas para analizar y calcular costos. Los registros locales no generan movimientos contables centralizados.
 
 </p>
 
 
 <div class="card">
-  <h1>Costos GRUK</h1>
+  <h2>Herramientas de análisis de costos</h2>
   <p>
     Controla costos por departamento, mano de obra, servicios públicos,
     lavandería, depreciaciones, cargos diferidos y alimentación del personal.
@@ -304,8 +511,10 @@
 </div>
 
 <div class="card">
-  <h2>Asesor Empresarial de Costos GRUK</h2
+  <h2>Asesor Empresarial de Costos GRUK</h2>
 
 <div id="listaCostosGRUK" aria-live="polite"></div>
 <div id="resumenCostosGRUK" aria-live="polite"></div>
 <div id="resultadoDiagnosticoCostosGRUK" aria-live="polite"></div>
+
+</div>
