@@ -1757,7 +1757,7 @@ function obtenerSaludoCostosGRUK() {
       const entry = el("section");
 
       entry.style.border =
-        "1px solid #dbe3ec";
+        "1px solid #b8ccd8";
 
       entry.style.padding = "14px";
       entry.style.margin = "12px 0";
@@ -2904,7 +2904,7 @@ function obtenerSaludoCostosGRUK() {
       th.style.padding = "11px";
       th.style.textAlign = "left";
       th.style.borderBottom =
-        "1px solid #dbe3ec";
+        "1px solid #b8ccd8";
 
       header.appendChild(th);
     }
@@ -2925,7 +2925,7 @@ function obtenerSaludoCostosGRUK() {
         td.style.padding = "11px";
 
         td.style.borderBottom =
-          "1px solid #e2e8f0";
+          "1px solid #29404b";
 
         tr.appendChild(td);
       }

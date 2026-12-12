@@ -621,7 +621,7 @@ function generarQRLaboralGRUK() {
     text: link,
     width: 230,
     height: 230,
-    colorDark: "#0A63FF",
+    colorDark: "#07514d",
     colorLight: "#FFFFFF",
     correctLevel: QRCode.CorrectLevel.H
   });

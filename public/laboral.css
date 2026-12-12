@@ -62,8 +62,8 @@ body{
     background:
     linear-gradient(
     180deg,
-    #0A63FF,
-    #2563EB
+    #00d8c2,
+    #00d8c2
     );
 
     color:white;
@@ -200,7 +200,7 @@ body{
 
     background:white!important;
 
-    color:#0A63FF!important;
+    color:#00d8c2!important;
 
     font-weight:700;
 
@@ -238,7 +238,7 @@ body{
 
 ::-webkit-scrollbar-track{
 
-    background:#EEF3FA;
+    background:#101e28;
 
 }
 /*==================================================
@@ -724,7 +724,7 @@ body{
 
 .accion button:hover{
 
-    background:#004FE0;
+    background:#07514d;
 
 }
 
@@ -816,7 +816,7 @@ body{
 
     padding:16px 18px;
 
-    border:2px solid #E7EEF8;
+    border:2px solid #29404b;
 
     border-radius:15px;
 
@@ -895,7 +895,7 @@ body{
 
     padding:18px;
 
-    border-bottom:1px solid #EEF3FA;
+    border-bottom:1px solid #101e28;
 
     background:white;
 
@@ -993,7 +993,7 @@ body{
 
 .btnTabla:hover{
 
-    background:#004FE0;
+    background:#07514d;
 
 }
 
@@ -1145,7 +1145,7 @@ body{
     background:
         conic-gradient(
             var(--azul) 75%,
-            #E7EEF8 0
+            #29404b 0
         );
 
     position:relative;
@@ -1204,7 +1204,7 @@ body{
 
     height:10px;
 
-    background:#E7EEF8;
+    background:#29404b;
 
     border-radius:999px;
 
@@ -1950,7 +1950,7 @@ input::placeholder{
 
     margin-top:35px;
 
-    color:#94A3B8;
+    color:#b8ccd8;
 
     font-size:13px;
 

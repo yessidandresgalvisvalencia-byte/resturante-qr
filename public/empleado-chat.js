@@ -99,7 +99,7 @@ function pintarMensajesEmpleadoGRUK() {
 
   if (!mensajesEmpleadoGRUK.length) {
     contenedor.innerHTML = `
-      <p style="color:#94a3b8;text-align:center;">
+      <p style="color:#b8ccd8;text-align:center;">
         No hay mensajes todavía.
       </p>
     `;
@@ -117,7 +117,7 @@ function pintarMensajesEmpleadoGRUK() {
       ">
         <div style="
           max-width:70%;
-          background:${soyYo ? "#2563eb" : "#1e293b"};
+          background:${soyYo ? "#07514d" : "#101e28"};
           color:white;
           padding:10px 14px;
           border-radius:14px;
