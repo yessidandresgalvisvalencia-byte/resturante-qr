@@ -1,6 +1,24 @@
 # Continuidad y aceptación de Finanzas Personales V81
 
-## Checkpoint vigente r273 — 12 de diciembre de 2026, Colombia
+## Checkpoint vigente r274 — 12 de diciembre de 2026, Colombia
+
+Entrada `a68efe8a55f2c392cbe8569fcf07beb120bc8fd9`/árbol `63aa9c61888d7d3092961507e43f0b223ba345ed`, CI49025673516 success4/4. PR389 abierto hacia feature/finanzas-personales, base652126a03f19fbec3c529cad1e84bff11cd3699e intacta. #407/cuerpo/cuatro comentarios e instrucciones/README/continuidad/matriz/gastoInteligentePersonal revisados; no nueva evidencia de custodio real. Próximo ingreso y compra estricta ya cubiertos, sin repetir cambios.
+
+Un bloque completo de UI para intenciones base del control activo: decisión explícita y cuerpo/fecha/motivo indexados antes de POST; misma clave y cuerpo tras recarga; acuse o rechazo no resuelve pendiente. GET propio coteja C1/propietario y conserva recibo/catálogo; resolver exige consentimiento y otro GET fresco antes de quitar solo esa referencia. Cuota/readback/sesión/concurrencia/404/contradicción preservan bloqueo. Decisión de cierre bloquea otros envíos financieros; historial literal permanece después de resolver. Logout limpia vista sin borrar originales. Disponible Hoy se invalida y requiere nuevas fuentes consistentes. No activa cuarentena con cierre ni completa todavía su copia portátil.
+
+Fuente `f828b89136b879775bbea651a485e6d452f89d3a`/árbol `2567985a8c325b3afa0391c525ae2e3278733119`, publicada con expected_sha/force=false y árbol local/remoto cotejado. CI49031220550/49031220563 success12/12 intento1 del SHA exacto.16 casos nuevos,63 dirigidos aprobados (2137.217138ms). Módulo local3104:3095 aprobadas/9 omitidas/0 fallos (30443.170507ms); ci:personal353:349/4/0 (1695.639122ms). Módulo CI3095/9/0 (65863.340763ms), núcleo85/85, contratos61/61 y ci:personal349/4 (3626.294968ms). --enforce exit1 confirmado; gates/cuotas/timeouts y fuentes fijadas de compatibilidad intactos.
+
+Mongo autorizado117/117 (75096.360638ms): API común real para replay explícito del cierre con respuesta descartada, dos GET propios (consulta y resolución), archivo antes de resolver, control resuelto por propietario e historial literal accesible. Cero POST financiero y snapshot BSON posterior al cierre intacto; fuente local previa intacta. Es prueba de flujo/API común con HTTP/JWT real, separada de la prueba Chromium con red interceptada; no afirmar Chromium de cierre contra backend real. Regresión de backend33/33 (87386.950403ms de proceso total, distinto del timeout principal120000 intacto). No acredita SLO/carga/estabilidad ni mejora causal.
+
+Chromium18/18 (41423.218009ms), incluidas nuevas comprobaciones390/768/1440: decisión antes de POST, cancelación, respuesta perdida, recarga literal,404/hash alterado, cuota de catálogo y recibo parcial reutilizado, GET fresco antes de resolver, historial/logout y ausencia de desborde. Por tamaño1POST de cierre/5GET propios/0POST financiero. Tres capturas de historial con SHA256 en evidencia. Artefacto16640847922/fp-recuperacion-browser-f828b89136b879775bbea651a485e6d452f89d3a,3657358bytes/no expirado al consultar. No dispositivos físicos/Safari/aceptación manual ni custodia independiente.
+
+Regresión de respaldo sintético68 colecciones/194 documentos/267030bytes: captura82ms/restauración982ms/edad1065ms,custodiaIndependiente=false/rpoProduccion=false. No prueba recuperación específica del cierre ni RPO/RTO productivos. Dependencias productivas0 vulnerabilidades conocidas y2 moderadas de desarrollo pendientes.
+
+[Plan y criterios](CIERRE_BASE_INTERFAZ_V81.md), [evidencia trazable](evidencias/CIERRE_BASE_INTERFAZ_R274.json). Siguiente: verificar HEAD/#389/#407/CI; incorporar decisiones, recibos y catálogo de cierre a copia cifrada portátil y recuperación verificable, preservando originales y bloqueo. Ampliar contrato de cuarentena con cierre antes de permitir su activación; hoy permanece bloqueada.
+
+Límites: cierre conserva intención presentada, no acredita recepción de un intento previo ni anula compra real o devuelve dinero. Archivo local sigue fuera de copia portátil; sessionStorage puede perderse al cerrar pestaña. SHA no autentica red ni impide reescritura administrativa/XSS; storage no garantiza transacción entre escritores. #407/custodio/anclas independientes reales/backup completo-retención-accesos-llaves-restauración aislada-RPO/RTO productivos/roles-índices-validadores Mongo productivos/cobertura/migración/compatibilidad/carga/auditoría independiente/manual/dispositivos/Safari pendientes. Sin merge/Render/main/Empresarial/Blushéa/datos reales/costos. Publicado en GitHub no equivale a desplegado/verificado en Render. Tarea activa.
+
+## Antecedente r273 — 12 de diciembre de 2026, Colombia
 
 Entrada `a986756ef57cf1af4149cb5c1bc0b333056637da`/árbol `7104715388a4ede8357fc48be52d58bc77d239db`, CI49014573676 success4/4. PR389 abierto hacia feature/finanzas-personales, base652126a03f19fbec3c529cad1e84bff11cd3699e intacta; #407/cuerpo/cuatro comentarios e instrucciones/README/continuidad/matriz/gastoInteligentePersonal revisados. Próximo ingreso y evaluación estricta de compras ya cubiertos; sin repetirlos.
 
