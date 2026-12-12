@@ -17,7 +17,7 @@ Un bloque: conservar el cuerpo de solicitudes base V81 antes del primer POST y p
 | Cuota de almacenamiento, escritura ignorada o cambio externo | Bloquea antes de enviar, conserva originales; no limpia automáticamente |
 | Legado sin cuerpo | Se mantiene referencia/huella sin reconstruir ni adoptar cuerpo desde otro intento |
 | Consulta local | Verifica huella, versión del control, sesión y literal almacenado tras cada await; sin parciales ni escrituras |
-| Vista de Inicio | Solo lectura con textContent, importe textual sin Number, limpia datos al salir/cambiar sesión y no expone otra cuenta normal |
+| Vista de Inicio | Solo lectura con textContent, importe textual sin Number, limpia solo la vista al salir/cambiar sesión, conserva originales locales y no expone otra cuenta normal |
 
 La recuperación no reinterpreta fechas originales con el reloj nuevo: valida estructura/calendario; la admisión nueva comprueba además que no sean futuras según reglas de cliente y servidor. Backend sigue validando todo de manera independiente. El wire body es JSON.stringify del cuerpo capturado antes de enviar; al reintentar se usa ese mismo cuerpo conservado. No se conserva Authorization ni tokens en la solicitud.
 
@@ -31,7 +31,11 @@ Nuevo ensayo Chromium en390/768/1440: HTML/scripts reales, solicitud semilla loc
 
 Nuevo helper solo en el fixture Mongo autorizado existente, DB/URI exactas y datos sintéticos. Usa API de interfaz real extraída/control persistente y servidor HTTP/JWT/Mongo reales: guarda cuerpo antes del POST, descarta respuesta201 después del commit y verifica un evento/versión. Recarga recupera cuerpo sin HTTP ni desbloquear asesoría; otra cuenta no lo ve. Alteración y legado se prueban en copias de Map sin reescribir originales. Fallo de disco produce ceroPOST para el otro usuario. Compara huellas BSON de ledger de usuarios del ensayo y caja/compensaciones/outbox/cursor globales tras lecturas/fallos locales. No inicia Mongo local ni borra/restaura producción.
 
-Pendiente al publicar fuente: CI del SHA exacto, marcadores FP_SOLICITUD_BASE_CONSERVADA_V81_HTTP_MONGO y FP_BROWSER_SOLICITUD_BASE_V81, regresiones y métricas. Registrar evidencias/SOLICITUD_BASE_CONSERVADA_R264.json y actualizar continuidad/matriz.
+Fuente `f459c905f6fd697080f142fe4321d881e7a5e977`, árbol `15d0b9fa4b953e7d55e189cca0fa5265b182f494`, publicada con lease. CI48954843117/48954843116 success12/12 en intento1 del SHA exacto, sin repeticiones ni cambios de gates/cuotas/timeouts. Marcador FP_SOLICITUD_BASE_CONSERVADA_V81_HTTP_MONGO confirmado: unPOST/commit201 con respuesta descartada, cuerpo guardado antes y recuperado exacto tras recarga, JWT real/un evento/una versión, lectura local sin HTTP, asesoría bloqueada, aislamiento/alteración/legado/disco fallido sin reescritura ni efectos nuevos.
+
+Mongo117/117 (87059.629135ms), backend33/33 (92485.051143ms de120000), Chromium17/17 (25306.598328ms). Marcadores de visor en390/768/1440 confirman recarga/logout/aislamiento/cuerpo exacto/ceroPOST/sin desborde; capturas con SHA256 en [informe completo](evidencias/SOLICITUD_BASE_CONSERVADA_R264.json). Artefacto16608787252 / fp-recuperacion-browser-f459c905f6fd697080f142fe4321d881e7a5e977 no expirado al consultar; retención de CI no equivale a backup independiente.
+
+Módulo local/CI2825:2816 aprobadas/9 omitidas; ci:personal353:349 aprobadas/4 omitidas; núcleo85/85 y contratos61/61. Copia sintética68 colecciones/194 documentos/267030bytes: captura95ms/restauración1122ms/edad1225ms,custodia independiente y RPO productivo false. No prueba recuperación productiva, dispositivo físico ni estabilidad. Continuidad/matriz actualizadas; SHA/CI del checkpoint documental en historial/PR.
 
 ## Límites y siguiente paso
 

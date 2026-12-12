@@ -1,6 +1,26 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Corte vigente r263 — 12 de diciembre de 2026, Colombia
+## Corte vigente r264 — 12 de diciembre de 2026, Colombia
+
+Entrada `bbc7415f59ca1f4f784b3a6fb4b35b624cb53630`/árbol `e7cf908b674f202c6b026dcc6bd947396142621e`, CI48949602371 success, PR389 abierto/no fusionado y base personal `652126a03f19fbec3c529cad1e84bff11cd3699e` verificados. #407/cuerpo/cuatro comentarios revisados al entrar y al cierre sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz revisados; próximo ingreso futuro y compra estricta ya implementados, sin repetirlos.
+
+Un bloque funcional: nuevas solicitudes INGRESO/GASTO de /v81/movimientos conservan cuerpo original en el control local antes de enviar. Campos estrictos, monto textual/BigInt sin Number monetario, admisión de fechas no futuras y clave header derivada de body.id si falta; discordancia/duplicidad bloquea. Cuerpo/headers capturados antes de await; reintento explícito conserva wire body original aunque cambie orden del JSON. Fallo/cuota/escritura ignorada bloquean POST. Legados sin cuerpo no se reconstruyen ni adoptan. Consulta local verifica huella/control/sesión y no escribe, consulta servidor, reenvía ni confirma.
+
+Vista de Inicio «Ver solicitudes originales V81» muestra solo la copia del usuario, textContent, monto exacto, cuerpo e ID; recarga conserva y logout limpia solo la vista. Control y asesoría permanecen bloqueados. Cuerpo nuevo recuperable localmente completado; recibo base propio/cotejo vinculante/copia cifrada externa siguen pendientes. Es copia de sesión sin cifrado adicional, puede perderse al cerrar/limpiar pestaña y no protege frente a XSS/control total de navegador/token manipulado. Hash local no es prueba del servidor ni ancla independiente. Confirmación genérica201 y compatibilidad de lector antiguo conservan límites explícitos.
+
+Fuente `f459c905f6fd697080f142fe4321d881e7a5e977`/árbol `15d0b9fa4b953e7d55e189cca0fa5265b182f494` publicada con lease.24 nuevas y31 regresiones dirigidas de control aprobadas. Módulo local2825:2816 aprobadas/9 omitidas; ci:personal353:349 aprobadas/4 omitidas,0 fallos/canceladas. CI48954843117/48954843116 success12/12 en intento1 del SHA exacto, sin repeticiones ni cambios de gates/cuotas/timeouts. CI módulo2816/9, núcleo85/85 y contratos61/61. Chromium local no instalado, sin descargas; se ejecutó en CI existente.
+
+Mongo autorizado117/117 en87060ms: API de interfaz real/control persistente, POST único con JWT real y respuesta201 descartada después de commit; un evento/versión, cuerpo guardado antes de envío y recuperado exacto tras recarga sin otroHTTP ni desbloquear asesoría; aislamiento, alteración/legado en copias sin reescribir, disco fallido ceroPOST del otro usuario. Huellas BSON de ledger de usuarios del ensayo y caja/compensaciones/outbox/cursor globales intactas tras lecturas/fallos. Solo fixture CI sintético autorizado existente, sin iniciar Mongo local ni tocar producción.
+
+Chromium17/17 en25307ms: visor real en390/768/1440, cuerpo exacto/recarga/logout/otro usuario/original conservado/ceroPOST/sin desborde y tres capturas con SHA256; artefacto16608787252 del run48954843116 no expirado al consultar. Red interceptada/dispositivoFisico=false; no acredita aceptación manual/Safari. Backend33/33 en92485ms/120000ms,0 fallos/canceladas; no acredita estabilidad/carga/mejora causal. Copia de regresión68 colecciones/194 documentos/267030bytes,18 propietarios/saldo cuentas41566minor intactos; captura95ms/restauración1122ms/edad1225ms,custodiaIndependiente=false/rpoProduccion=false. No acredita recuperación productiva.
+
+[Plan y criterios](SOLICITUD_BASE_CONSERVADA_V81.md), [evidencia SHA/jobs/capturas/métricas/límites](evidencias/SOLICITUD_BASE_CONSERVADA_R264.json). SHA y CI del checkpoint documental constan en historial/PR; no atribuirle otra ejecución funcional.
+
+Siguiente: verificar HEAD/base/#389/#407/CI/checkpoint; añadir recibo base propio y cotejo vinculante sin reenvío, copia cifrada/recuperación externa de intención y ampliación verificable de capacidad manteniendo todos los originales.
+
+#407/custodio/anclas reales/copias independientes completas/retención/accesos/llaves/RPO-RTO reales/roles e índices productivos/cobertura completa/migración/compatibilidad global/otros diarios/carga/rendimiento causal/auditoría independiente/aceptación manual y dispositivos/Safari mantienen bloqueo de liberación. Auditoría producción0 vulnerabilidades conocidas; desarrollo2 moderadas pendientes. --enforce exit1 conservado. Sin merge/Render/main/Empresarial/Blushéa/datos reales/nuevos servicios/cambios de plan. GitHub publicado no equivale a Render desplegado/verificado. Tarea activa.
+
+## Antecedente r263 — 12 de diciembre de 2026, Colombia
 
 Entrada `7f55a10a3c53c63b6a04c403a0e5339153b33729`/árbol `4b97eddf3fee0e80c83bfce8fa15d0fcf64d81bc`, CI48944346462 success, PR389 abierto/no fusionado y base personal `652126a03f19fbec3c529cad1e84bff11cd3699e` verificados. #407/cuerpo/cuatro comentarios revisados al entrar y al cierre sin evidencia independiente nueva. Instrucciones/README/continuidad/matriz revisados; próximo ingreso futuro y compra estricta ya implementados, sin repetirlos.
 

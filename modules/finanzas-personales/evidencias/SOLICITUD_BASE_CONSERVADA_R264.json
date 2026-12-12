@@ -1,0 +1,452 @@
+{
+  "version": 1,
+  "ejecucion": "r264",
+  "fechaColombia": "2026-12-12",
+  "repositorio": "yessidandresgalvisvalencia-byte/resturante-qr",
+  "rama": "integration/fp-hormiga-clasificacion-credito-v81",
+  "PR": 389,
+  "base": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "entrada": {
+    "sha": "bbc7415f59ca1f4f784b3a6fb4b35b624cb53630",
+    "tree": "e7cf908b674f202c6b026dcc6bd947396142621e",
+    "CI": 48949602371,
+    "conclusion": "success"
+  },
+  "issue407": {
+    "state": "open",
+    "updated_at": "2026-10-21T00:54:19Z",
+    "comentarios": 4,
+    "sinNuevaEvidenciaIndependiente": true
+  },
+  "fuente": {
+    "sha": "f459c905f6fd697080f142fe4321d881e7a5e977",
+    "tree": "15d0b9fa4b953e7d55e189cca0fa5265b182f494",
+    "publicadaConLease": true
+  },
+  "archivosDeFuente": [
+    "modules/finanzas-personales/SOLICITUD_BASE_CONSERVADA_V81.md",
+    "public/finanzas-personales-control-mutaciones.js",
+    "public/finanzas-personales-solicitud-base-v81.js",
+    "public/finanzas-personales.html",
+    "public/finanzas-personales.js",
+    "test/finanzas-personales/browser/recuperacion.browser.cjs",
+    "test/finanzas-personales/browser/solicitud-base.browser-helper.cjs",
+    "test/finanzas-personales/helpers/solicitudBaseConservadaV81Autorizada.js",
+    "test/finanzas-personales/privilegiosLedgerMongoV81.integration.test.js",
+    "test/finanzas-personales/solicitudBaseV81Conservada.test.js"
+  ],
+  "bloques": 1,
+  "alcance": "Conservar antes del POST y leer localmente cuerpo original de nuevas solicitudes INGRESO/GASTO V81, sin confirmar ni reenviar; vista de Inicio propia tras recarga/logout/cambio de usuario.",
+  "contrato": {
+    "ruta": "POST /v81/movimientos",
+    "campos": [
+      "id",
+      "tipo",
+      "montoCop",
+      "fechaContable",
+      "timestamp"
+    ],
+    "dinero": "Texto decimal hasta15 dígitos enteros y2 decimales, BigInt para validar centavos positivos; no Number monetario",
+    "clave": "Idempotency-Key derivado de body.id si falta; discrepancia o duplicidad rechazada antes de guardar",
+    "wire": "JSON.stringify del cuerpo capturado antes de enviar; reintento explícito conserva cuerpo almacenado incluso ante otro orden de claves",
+    "legados": "Sin cuerpo no se reconstruye ni adopta desde un reintento",
+    "consultaLocal": "Verifica huella, sesión, revisión y literal original tras await; no escribe, no HTTP ni resolución del pendiente",
+    "visibilidad": "Inicio / Ver solicitudes originales V81, textContent, limpieza solo visual al salir y originales locales conservados",
+    "backendSinCambios": true,
+    "capacidadSinAumento": true
+  },
+  "local": {
+    "nuevas": 24,
+    "dirigidas": {
+      "tests": 24,
+      "pass": 24,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 348.098364
+    },
+    "regresionControlCapacidad": {
+      "tests": 31,
+      "pass": 31,
+      "fail": 0,
+      "skipped": 0
+    },
+    "modulo": {
+      "tests": 2825,
+      "pass": 2816,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 9,
+      "duration_ms": 28215.594758
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 4,
+      "duration_ms": 2652.690252
+    },
+    "ChromiumLocal": "No instalado; no se descargó ni inició. Verificado en CI existente.",
+    "enforce": {
+      "exit": 1,
+      "motivo": "Faltan permisos/anclas/cobertura productivos verificables."
+    },
+    "MongoLocalIniciado": false
+  },
+  "CI": {
+    "fuenteExacta": "f459c905f6fd697080f142fe4321d881e7a5e977",
+    "intentos": 1,
+    "repeticiones": 0,
+    "runs": [
+      {
+        "id": 48954843117,
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48954843117",
+        "head_sha": "f459c905f6fd697080f142fe4321d881e7a5e977",
+        "status": "completed",
+        "conclusion": "success",
+        "run_attempt": 1
+      },
+      {
+        "id": 48954843116,
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48954843116",
+        "head_sha": "f459c905f6fd697080f142fe4321d881e7a5e977",
+        "status": "completed",
+        "conclusion": "success",
+        "run_attempt": 1
+      }
+    ],
+    "jobs": [
+      {
+        "id": 150570317979,
+        "name": "auditoria-dependencias",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150570318279,
+        "name": "pruebas-financieras",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150570318394,
+        "name": "auditoria-desarrollo",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150570318480,
+        "name": "concurrencia-mongo",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150570318048,
+        "name": "evaluar-remediacion-restante-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150570318256,
+        "name": "mongo-integration-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150570318265,
+        "name": "test-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150570318331,
+        "name": "probar-parches-http-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150570318370,
+        "name": "browser-recuperacion-personal-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150570318382,
+        "name": "redis-integration-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150570318418,
+        "name": "mongo-privileges-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150570318437,
+        "name": "probar-parche-proxy-v81",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "modulo": {
+      "tests": 2825,
+      "pass": 2816,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 9,
+      "duration_ms": 101258.858764
+    },
+    "nucleo": {
+      "tests": 85,
+      "pass": 85
+    },
+    "contratos": {
+      "tests": 61,
+      "pass": 61
+    },
+    "financieras": {
+      "tests": 353,
+      "pass": 349,
+      "fail": 0,
+      "skipped": 4
+    },
+    "mongoAutorizado": {
+      "job": 150570318418,
+      "tests": 117,
+      "pass": 117,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 87059.629135,
+      "marcador": {
+        "POST": 1,
+        "commitHTTP201RespuestaDescartada": true,
+        "JWTReal": true,
+        "cuerpoGuardadoAntesPOST": true,
+        "cuerpoExactoRecargado": true,
+        "claveDerivadaDelId": true,
+        "unEvento": true,
+        "unaVersion": true,
+        "lecturaLocalSinHTTP": true,
+        "asesoriaSigueBloqueada": true,
+        "aislamiento": true,
+        "alteradoRechazadoSinReescritura": true,
+        "legadoSinInventarCuerpo": true,
+        "falloDiscoCeroPOST": true,
+        "huellasBSONOriginalesYCajaIntactas": true,
+        "confirmaRegistro": false,
+        "datos": "sinteticos"
+      },
+      "comparacionBSON": "Ledger de los dos usuarios del ensayo y caja/compensaciones/outbox/cursor globales antes/después de lecturas locales/fallos."
+    },
+    "navegadorBackend": {
+      "job": 150570318418,
+      "tests": 33,
+      "pass": 33,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 92485.051143,
+      "timeout_ms": 120000,
+      "datos": "sinteticos",
+      "dispositivoFisico": false
+    },
+    "chromium": {
+      "job": 150570318370,
+      "tests": 17,
+      "pass": 17,
+      "fail": 0,
+      "skipped": 0,
+      "duration_ms": 25306.598328,
+      "anchos": [
+        390,
+        768,
+        1440
+      ],
+      "red": "interceptada",
+      "dispositivoFisico": false,
+      "marcadores": [
+        {
+          "ancho": 390,
+          "cuerpoExacto": true,
+          "recarga": true,
+          "logoutLimpiaVista": true,
+          "originalLocalConservado": true,
+          "otroPropietarioAislado": true,
+          "POST": 0,
+          "sinDesborde": true,
+          "red": "interceptada",
+          "dispositivoFisico": false
+        },
+        {
+          "ancho": 768,
+          "cuerpoExacto": true,
+          "recarga": true,
+          "logoutLimpiaVista": true,
+          "originalLocalConservado": true,
+          "otroPropietarioAislado": true,
+          "POST": 0,
+          "sinDesborde": true,
+          "red": "interceptada",
+          "dispositivoFisico": false
+        },
+        {
+          "ancho": 1440,
+          "cuerpoExacto": true,
+          "recarga": true,
+          "logoutLimpiaVista": true,
+          "originalLocalConservado": true,
+          "otroPropietarioAislado": true,
+          "POST": 0,
+          "sinDesborde": true,
+          "red": "interceptada",
+          "dispositivoFisico": false
+        }
+      ],
+      "capturas": [
+        {
+          "file": "solicitud-base-390.png",
+          "sha256": "e3e62fd3201f656f35d6cebe1e01058cba5ce1ac26459f7d802b0540455dcdea"
+        },
+        {
+          "file": "solicitud-base-768.png",
+          "sha256": "6f298decdf687269c6a7f958868ed3efd678d3b9d34aea579ebc8b3fcd019f62"
+        },
+        {
+          "file": "solicitud-base-1440.png",
+          "sha256": "b73f03d840a135a4b6a9776262825e17fc09785e6816ff999923254a8ff267c9"
+        }
+      ],
+      "artefactos": [
+        {
+          "id": 16608562798,
+          "name": "fp-recuperacion-browser-f459c905f6fd697080f142fe4321d881e7a5e977",
+          "size_in_bytes": 1849718,
+          "expired": false,
+          "created_at": "2026-12-12T08:56:46Z",
+          "expires_at": "2026-12-19T08:56:44Z"
+        }
+      ]
+    },
+    "auditoria": {
+      "produccionVulnerabilidadesConocidas": 0,
+      "desarrolloModeradas": 2
+    },
+    "respaldo": {
+      "job": 150570318418,
+      "metricas": {
+        "colecciones": 68,
+        "documentos": 194,
+        "capturaMs": 95,
+        "restauracionMs": 1122,
+        "edadRespaldoMs": 1225,
+        "bytes": 267030,
+        "custodiaIndependiente": false,
+        "rpoProduccion": false
+      },
+      "muestra": {
+        "colecciones": 68,
+        "documentos": 194,
+        "compatibilidadLecturaV81Recuperada": true,
+        "perfilesLegadosIncompatiblesDetectados": 2,
+        "restitucionesV81Recuperadas": 2,
+        "ciclosV81Restituidos": 2,
+        "eventosRestitucionV81": 14,
+        "cierresRestitucionV81Recuperados": 2,
+        "saldoOtroLedgerConCierresCentavos": "100",
+        "saldoRestituidoV81Centavos": "95",
+        "restitucionV81ModificaCaja": false,
+        "eventosLedgerV81ContextoRecuperados": 6,
+        "eventosLedgerV81Recuperados": 6,
+        "cabezasLedgerV81Recuperadas": 2,
+        "saldoLedgerV81Centavos": "30",
+        "saldoOtroLedgerV81Centavos": "99",
+        "ledgerV81IntegraCaja": false,
+        "vinculosContextualesRecuperados": 3,
+        "vinculosLegadosSinContextoRecuperados": 1,
+        "vinculosHistoricosRecuperados": 4,
+        "cuentasVinculosHistoricos": 3,
+        "fuentesHistoricasSinReescribir": 4,
+        "conciliacionesAritmeticasHistoricas": 3,
+        "vinculosModificanSaldo": false,
+        "saldoBancarioHistoricoVerificado": false,
+        "factorLegacyACentavos": "100",
+        "conciliacionesCuenta": 2,
+        "recibosAperturaConciliados": 1,
+        "gastosJuntoAncla": 2,
+        "cajaConciliadaMinor": 1100,
+        "anclaConciliadaMinor": 1150,
+        "disponibleHoyConciliadoMinor": 990,
+        "reciboAntiguoReaplicaSaldo": false,
+        "pagosPrestamoConCaja": 1,
+        "pagosPrestamoHistoricos": 1,
+        "pagosLegadosImputados": 1,
+        "compensacionesPrestamo": 4,
+        "cajaPagosPrestamoMinor": 900,
+        "disponibleHoyPrestamosMinor": 510,
+        "cuotasConCaja": 1,
+        "cuotasHistoricas": 1,
+        "recurrencias": 1,
+        "compensacionesAdicionales": 6,
+        "saldoCuentasAdicionalMinor": "20566",
+        "bienesDeclarados": 1,
+        "inversionesDeclaradas": 1,
+        "eventosPatrimonio": 4,
+        "valorBienesMinor": 7000,
+        "valorInversionesMinor": 5500,
+        "capitalInvertidoMinor": 5000,
+        "resultadoDeclaradoMinor": 500,
+        "cajaPatrimonioMinor": 0,
+        "historicosFuentes": 4,
+        "historicosImportados": 2,
+        "historicosRechazados": 2,
+        "netoHistoricoImportadoMinor": 150,
+        "acreditaCajaHistorica": false,
+        "fuentesPatrimonioHistorico": 8,
+        "copiasPatrimonioHistorico": 4,
+        "fuentesPatrimonialesSinConvertir": 4,
+        "bienesHistoricosMinor": 101,
+        "inversionHistoricaMinor": 250,
+        "capitalHistoricoMinor": 200,
+        "deudaHistoricaMinor": 99,
+        "perfilLiquidezDeclaradaMinor": 50,
+        "cajaAcreditadaPatrimonioHistorico": false,
+        "propietarios": 18,
+        "compensaciones": 15,
+        "saldoCuentasMinor": "41566",
+        "estadoGastoMinor": 800,
+        "anulado": false,
+        "autorizaOperar": false
+      }
+    }
+  },
+  "limites": [
+    "Copia de sesión sin cifrado local adicional: puede perderse al cerrar/limpiar pestaña. No backup independiente ni recuperación garantizada.",
+    "Hash local y agrupación por token cliente no son prueba del servidor ni protección frente a XSS/control completo del navegador/almacenamiento/token manipulado.",
+    "Vista solo lectura: no confirma commit ni resuelve control. Recibo base propio/cotejo vinculante y copia cifrada externa de intención pendientes.",
+    "No reconstruye cuerpos legados; referencias sin cuerpo pueden pertenecer a otros flujos personales. No se reescriben.",
+    "Confirmación genérica al recibir201 mantiene comportamiento anterior; este lote no la certifica como recibo vinculante.",
+    "Lector antiguo puede bloquear solicitud nueva con cuerpo: conservar original, no retirarlo para hacer rollback. Compatibilidad operativa/binarios global pendiente.",
+    "No amplía capacidad2000/8MiB ni certifica escalamiento, roles/índices o datos productivos.",
+    "Chromium usa red interceptada y fuente sintética;17 pruebas y capturas no acreditan dispositivo físico, Safari o aceptación manual.",
+    "Una muestra backend92485ms/120000ms no acredita estabilidad ni mejora causal. Gates/cuotas/timeouts intactos.",
+    "Custodio/anclas externos reales, copias independientes completas/retención/accesos/llaves y RPO/RTO productivos, cobertura/migración/compatibilidad global/carga/auditoría independiente pendientes.",
+    "Dos moderadas de desarrollo y --enforce exit1 pendientes."
+  ],
+  "operacion": {
+    "mainModificado": false,
+    "empresarialModificado": false,
+    "blusheaModificado": false,
+    "merge": false,
+    "RenderDesplegado": false,
+    "RenderVerificado": false,
+    "datosRealesModificados": false,
+    "datosProductivosBorrados": false,
+    "costosNuevos": false,
+    "gatesDebilitados": false,
+    "tareaActiva": true
+  },
+  "siguiente": "Verificar HEAD/base/#389/#407/CI/checkpoint; añadir recibo base propio y cotejo vinculante sin reenvío, copia cifrada/recuperación externa de intención y ampliación verificable de capacidad manteniendo todos los originales."
+}
