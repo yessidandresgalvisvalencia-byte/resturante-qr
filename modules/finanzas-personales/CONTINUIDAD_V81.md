@@ -1,6 +1,22 @@
 # Continuidad y aceptación de Finanzas Personales V81
 
-## Checkpoint vigente r272 — 12 de diciembre de 2026, Colombia
+## Checkpoint vigente r273 — 12 de diciembre de 2026, Colombia
+
+Entrada `a986756ef57cf1af4149cb5c1bc0b333056637da`/árbol `7104715388a4ede8357fc48be52d58bc77d239db`, CI49014573676 success4/4. PR389 abierto hacia feature/finanzas-personales, base652126a03f19fbec3c529cad1e84bff11cd3699e intacta; #407/cuerpo/cuatro comentarios e instrucciones/README/continuidad/matriz/gastoInteligentePersonal revisados. Próximo ingreso y evaluación estricta de compras ya cubiertos; sin repetirlos.
+
+Componente de conservación/cotejo completado: decisión explícita con cuerpo original, motivo y fecha Bogotá; sobres literales y catálogo de decisión/recibo CIERRE_BASE, C1 público y propietario exactos. Cuota/readback/sesión/escritor cambiado o contradicción fallan conservadoramente; reanudación e idempotencia preservan originales. Máximo100 IDs/200 entradas/4MiB, sin poda. No completa el bloque de interfaz: aún no se carga en página ni integra controlador/API para cerrar o resolver; los pendientes/cuarentenas siguen bloqueados. No cambia dinero ni acredita saldo actual.
+
+Fuente `a588051076333de8519144fd5dccd249e9bebdfd`/árbol `3a1c49228efa523a62d7abf22c4c055030771509`, publicación con lease/force=false y árbol local/remoto cotejado. CI49025058750/49025058786 success12/12 intento1 del SHA exacto.47 nuevas/79 dirigidas aprobadas (682.851422ms); módulo local3088:3079 aprobadas/9 omitidas/0 fallos (36829.386726ms), ci:personal353:349/4/0 (3289.783848ms). Módulo CI3079/9/0 (66368.475791ms), núcleo85/85, contratos61/61 y ci:personal349/4 (2332.118804ms). --enforce exit1 confirmado; gates/cuotas/timeouts intactos.
+
+Mongo autorizado117/117 (88131.258933ms): decisión conservada antes del POST de cierre, recibo GET propio real/JWT, C1/propietario, cuota de catálogo y recarga con sobre parcial intacto, reintento sin reescritura. Control original sigue bloqueado; foto BSON ledger/cabeza/caja no cambia por archivar. Cero POST/GET añadidos al escenario existente. Regresión de cierre13POST/5GET, carrera ganó CIERRE_BASE, saldo sintético20centavos, originales y caja intactos. Backend de regresión33/33 (95988.890518ms de proceso total; timeout principal120000 intacto). No SLO/carga/estabilidad ni causalidad.
+
+Chromium de regresión17/17 (43099.516636ms),390/768/1440; no ensaya pantalla nueva de cierre ni dispositivos físicos/Safari/aceptación manual. Artefacto16638382795/fp-recuperacion-browser-a588051076333de8519144fd5dccd249e9bebdfd,3182851bytes/no expirado al consultar. Regresión de respaldo sintético68 colecciones/194 documentos/267030bytes: captura94ms/restauración1155ms/edad1280ms, custodiaIndependiente=false/rpoProduccion=false; no prueba restauración de cierre nuevo ni recuperación productiva. Dependencias productivas0 vulnerabilidades conocidas,2 moderadas dev pendientes.
+
+[Plan y criterios](ARCHIVO_CIERRE_BASE_V81.md), [evidencia trazable](evidencias/ARCHIVO_CIERRE_BASE_R273.json). Siguiente: verificar HEAD/#389/#407/CI; integrar archivo en controlador/API/UI: preparar antes de POST, misma clave/cuerpo, GET propio y conservar/indexar antes de resolver, historial accesible;404/conflicto/cuota/sesión/concurrencia mantienen bloqueo. Después incorporar decisión/recibo/catálogo de cierre a backup portátil y recuperación verificable.
+
+Límites: archivo local sin cifrado ni custodia independiente, aún fuera de copia portátil actual; sessionStorage puede perderse al cerrar pestaña. SHA no autentica red ni impide reescritura administrativa/XSS; storage no ofrece transacción entre escritores. #407/custodio/anclas reales/backup completo independiente/retención/accesos/llaves/RPO-RTO productivos/roles/índices/validadores Mongo productivos/cobertura/migración/compatibilidad/carga/auditoría independiente/manual/dispositivos/Safari pendientes. Sin merge/Render/main/Empresarial/Blushéa/datos reales/costos. GitHub publicado no equivale a Render desplegado/verificado. Tarea activa.
+
+## Antecedente r272 — 12 de diciembre de 2026, Colombia
 
 Entrada `0a350bf50f93755c3148b66d5020b80183d26936`/árbol `65969a2a4dac09ec355f74e52688ae783cf9ffee`, CI49007495860 success4/4. PR389 abierto hacia feature/finanzas-personales, base652126a03f19fbec3c529cad1e84bff11cd3699e intacta; #407/cuerpo/cuatro comentarios revisados. Instrucciones/README/continuidad/matriz/gastoInteligentePersonal revisados; fechas futuras y compra estricta ya resueltas, sin repetirlas.
 
