@@ -9,6 +9,8 @@ API inicial:
 
 Las futuras integraciones bancarias deben exigir consentimiento explícito, webhooks idempotentes y gestión segura de secretos. Nunca almacenar credenciales bancarias del usuario.
 
+**Ensayo acotado r277:** archivo adelantado tras cambios de entorno; promesa esperada y máximo real2. CI12/12 de3294b4f88cc1415bbfd48c79005129dba62a3c46, backend33/33. FIN observado100,4s; una medición no garantiza estabilidad. [Plan](ADELANTO_ARCHIVO_ENSAYO_V81.md) y [evidencia](evidencias/ADELANTO_ARCHIVO_ENSAYO_R277.json). Sin cambio financiero, merge ni Render.
+
 **Diagnóstico de tiempos del ensayo (r276):** conserva corte al abortar antes de limpiar recursos y mide cola/ejecución de32 escenarios sin URLs/cuerpos/identidades. Mismas aserciones,120000ms,concurrencia2. CI12/12 de72e9dcc5e7840fa2bd766c740a524f2643e48962;14 casos nuevos,backend33/33. Tiempo observado116,5s: causa del timeout anterior y estabilidad siguen pendientes. [Plan](DIAGNOSTICO_TIEMPO_BROWSER_V81.md); [mediciones y baseline](evidencias/DIAGNOSTICO_TIEMPO_BROWSER_R276.json). Sin cambio financiero/productivo ni Render.
 
 **Copia cifrada de cierres (r275):** descarga y recuperación de decisiones/recibos en revisión separada, con propietario/C1/originales verificados; cuota, recarga y reimportación sin sobrescribir controles. No instala control ni activa cuarentena. CI12/12 de c2d2918a990e3936f3944944b071dc110fc1dd4a tras revalidar un timeout; diagnóstico temporal pendiente, límites intactos.23 casos nuevos y Chromium18/18. [Plan y límites](COPIA_CIERRE_BASE_V81.md); [resultados e incidente](evidencias/COPIA_CIERRE_BASE_R275.json). No backup productivo independiente ni despliegue.
