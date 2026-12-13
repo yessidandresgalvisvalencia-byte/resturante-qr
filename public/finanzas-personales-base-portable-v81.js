@@ -9,7 +9,7 @@
   const cierres=()=>{const a=node?require("./finanzas-personales-cierre-base-portable-v81"):root.CopiaCierreBaseV81Personal;if(!a?.crear)throw fallo();return a.crear({almacenamiento,control,usuarioDeToken,digerir,crypto});};
   async function validarConCierres(t,p,vigente){
    const u=propietario(t);if(!campos(p,"version,alcance,usuarioId,baseOriginal,cierresOriginal")||p.version!==VERSION_CIERRES||p.alcance!==ALCANCE_CIERRES||p.usuarioId!==u||![p.baseOriginal,p.cierresOriginal].every(x=>typeof x==="string"&&bytes(x)<=MAX))throw fallo();
-   const base=JSON.parse(p.baseOriginal),cierre=JSON.parse(p.cierresOriginal);if(base.version!==VERSION||base.controlOriginal!==cierre.controlOriginal)throw fallo();
+   const base=JSON.parse(p.baseOriginal),cierre=JSON.parse(p.cierresOriginal);if(base.version!==VERSION||cierre.version!=="FP_CIERRE_BASE_PORTABLE_V1"||base.controlOriginal!==cierre.controlOriginal)throw fallo();
    const b=await validar(t,base,vigente),c=await cierres().validar(t,cierre,vigente),filas=new Map(b.plan.filas.map(f=>[f.id,{...f,tipoRecibo:"APLICADO",decisionCierreOriginal:null}]));
    for(const f of c.plan.filas){const previa=filas.get(f.id);if(previa&&previa.cuerpo!==f.cuerpo||previa?.reciboOriginal&&f.decisionOriginal!==null)throw fallo();if(f.decisionOriginal===null){if(!previa)throw fallo();continue;}
     filas.set(f.id,{id:f.id,cuerpo:f.cuerpo,reciboOriginal:f.reciboOriginal,pendiente:!!previa?.pendiente||f.pendienteEnCopia,catalogado:!!previa?.catalogado,tipoRecibo:"CIERRE",decisionCierreOriginal:f.decisionOriginal});
