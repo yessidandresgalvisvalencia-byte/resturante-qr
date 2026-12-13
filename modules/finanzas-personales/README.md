@@ -9,6 +9,8 @@ API inicial:
 
 Las futuras integraciones bancarias deben exigir consentimiento explícito, webhooks idempotentes y gestión segura de secretos. Nunca almacenar credenciales bancarias del usuario.
 
+**Historial de cierres por páginas (r282):** hasta10 referencias con DECISION/RECIBO juntos, anterior literal, cursores por propietario/catálogo y capacidad lógica visible. Fuentes intactas; no archiva ni libera cupos. CI12/12 de ea4b324dd9b4911dcf405ade40e7a215584d0d69;22 casos nuevos, Mongo117/117, backend33/33, Chromium18/18. Fallo inicial de fixture corregido y documentado. [Plan](HISTORIAL_CIERRES_PAGINADO_V81.md) y [evidencia](evidencias/HISTORIAL_CIERRES_PAGINADO_R282.json). Sin merge ni Render.
+
 **Exportación tras recuperación (r281):** activo parcial/sin revalidar no se descarga; original cifrado separado conserva el paquete inicial y el activo revalidado incorpora anexos sin reescribirlo. CI12/12 de224a4db8968666c6f8a9b516cd2132ef23cd625d;27 casos nuevos,Mongo117/117,backend33/33,Chromium18/18. [Plan](EXPORTACION_BASE_RECUPERADA_V81.md) y [evidencia](evidencias/EXPORTACION_BASE_RECUPERADA_R281.json). No es backup independiente; sin merge ni Render.
 
 **Instalación local V2 (r280):** consentimiento/cotejo propio de todas las referencias, preflight y constancias de instalación; cuotas y conflictos conservan fuentes/parciales, recarga exige revalidar sin borrar anexos o pendientes nuevos. Sin POST financiero, Disponible Hoy requiere fuentes actuales. CI12/12 de1001ca3cce61a02fb5290f8edfc5ed43378d995f;27 casos nuevos,Mongo117/117,backend33/33,Chromium18/18. [Plan](INSTALACION_BASE_CIERRES_V2_V81.md) y [evidencia](evidencias/INSTALACION_BASE_CIERRES_V2_R280.json). Sin merge ni Render.
