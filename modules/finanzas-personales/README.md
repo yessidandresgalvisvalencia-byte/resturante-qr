@@ -9,6 +9,8 @@ API inicial:
 
 Las futuras integraciones bancarias deben exigir consentimiento explícito, webhooks idempotentes y gestión segura de secretos. Nunca almacenar credenciales bancarias del usuario.
 
+**Copia paginada de cierres (r283):** un archivo AES completo con páginas encadenadas; abrir exige todas antes de mostrar revisión. Conservación/retomar idempotente y GET propio nuevo para incorporar. V1 compatible; páginas no son contrato instalable V2. CI12/12 de1a4572427556184d5fcc83f641ab034c557ddaed;30 casos nuevos, Mongo117/117, backend33/33, Chromium18/18. No archiva ni libera cupos. [Plan](COPIA_PAGINADA_CIERRES_V81.md) y [evidencia](evidencias/COPIA_PAGINADA_CIERRES_R283.json). Sin merge ni Render.
+
 **Historial de cierres por páginas (r282):** hasta10 referencias con DECISION/RECIBO juntos, anterior literal, cursores por propietario/catálogo y capacidad lógica visible. Fuentes intactas; no archiva ni libera cupos. CI12/12 de ea4b324dd9b4911dcf405ade40e7a215584d0d69;22 casos nuevos, Mongo117/117, backend33/33, Chromium18/18. Fallo inicial de fixture corregido y documentado. [Plan](HISTORIAL_CIERRES_PAGINADO_V81.md) y [evidencia](evidencias/HISTORIAL_CIERRES_PAGINADO_R282.json). Sin merge ni Render.
 
 **Exportación tras recuperación (r281):** activo parcial/sin revalidar no se descarga; original cifrado separado conserva el paquete inicial y el activo revalidado incorpora anexos sin reescribirlo. CI12/12 de224a4db8968666c6f8a9b516cd2132ef23cd625d;27 casos nuevos,Mongo117/117,backend33/33,Chromium18/18. [Plan](EXPORTACION_BASE_RECUPERADA_V81.md) y [evidencia](evidencias/EXPORTACION_BASE_RECUPERADA_R281.json). No es backup independiente; sin merge ni Render.
