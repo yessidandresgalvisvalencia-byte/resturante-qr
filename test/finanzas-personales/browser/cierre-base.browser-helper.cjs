@@ -33,5 +33,6 @@ module.exports=async function({browser,ancho,ROOT,assets,token,u}){
   await page.locator("#logout").click();assert.equal(await page.locator("#baseCierreHistorial").innerText(),"");assert.equal(await page.evaluate(k=>sessionStorage.getItem(k),dk),decision);assert.equal(await page.evaluate(k=>sessionStorage.getItem(k),rk),parcial);assert.deepEqual(errores,[]);console.log("FP_BROWSER_CIERRE_BASE_V81",JSON.stringify({ancho,decisionAntesPOST:true,POSTCierre:posts,GETPropio:gets,cancelacionConserva:true,respuestaPerdida:true,recargaMismaDecision:true,ausenciaYHashAlteradoBloquean:true,cuotaReanudada:true,GETFrescoAntesResolver:true,reciboAntesResolver:true,historialLiteral:true,logoutLimpiaVistaConservaOriginal:true,POSTFinanciero:0,overflow:false,dispositivoFisico:false,redInterceptada:true}));
  await require("./historial-cierres-paginado.browser-helper.cjs")({browser,ancho,ROOT,assets,token,u});
  await require("./copia-paginas-cierres.browser-helper.cjs")({browser,ancho,ROOT,assets,token,u});
+ await require("./archivado-catalogo-cierres.browser-helper.cjs")({browser,ancho,ROOT,assets,token,u});
  }finally{await context.close();}
 };

@@ -26,9 +26,20 @@
   const c=[e.id,u,"CIERRE_BASE","0",e.fechaContable,e.timestamp,null,null,null,e.version,["FP_CIERRE_BASE_V81_V1",f.cuerpo,true,e.motivoCierre],["FP_LEDGER_BASE_V81_CTX_V1",e.auditoriaCompromiso]];
   return await digerir(e.hashAnterior+":"+JSON.stringify(c))===e.hashActual;
  }catch{return false;}}
+ const ROTACION="gruk.fp.cierreBase.rotacion.v1:",ARCHIVADOS="gruk.fp.cierreBase.archivados.v1:",REVISIONES="gruk.fp.cierreBase.revisiones.v1:",colas=new WeakMap(),uuid=x=>typeof x==="string"&&/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(x);
+ function indiceArchivados(u,raw){if(typeof u!=="string"||!/^[a-f0-9]{24}$/.test(u)||raw!==null&&(typeof raw!=="string"||bytes(raw)>4096))throw fallo();const a=raw===null?{version:1,usuarioId:u,entradas:[]}:JSON.parse(raw);if(!exacto(a,"entradas,usuarioId,version")||a.version!==1||a.usuarioId!==u||!Array.isArray(a.entradas)||a.entradas.length>20)throw fallo();const ids=new Set();for(const e of a.entradas){if(!exacto(e,"archivoId,huella")||!uuid(e.archivoId)||!hex(e.huella)||ids.has(e.archivoId))throw fallo();ids.add(e.archivoId);}return a;}
+ function decisionArchivo(u,raw){if(typeof raw!=="string"||bytes(raw)>8192)throw fallo();const d=JSON.parse(raw);if(!exacto(d,"archivoId,huella,indiceAntes,indiceDespues,usuarioId,version")||d.version!==1||d.usuarioId!==u||!uuid(d.archivoId)||!hex(d.huella)||JSON.stringify(d)!==raw)throw fallo();const antes=indiceArchivados(u,d.indiceAntes),despues=indiceArchivados(u,d.indiceDespues);if(despues.entradas.length!==antes.entradas.length+1||d.indiceDespues!==JSON.stringify({...antes,entradas:[...antes.entradas,{archivoId:d.archivoId,huella:d.huella}]}))throw fallo();return d;}
  function crearArchivo({almacenamiento,digerir,ahora=()=>Date.now()}){
   function claves(u,id){if(typeof u!=="string"||!/^[a-f0-9]{24}$/.test(u)||typeof id!=="string"||!/^[A-Za-z0-9_-]{8,100}$/.test(id))throw fallo();return{decision:"gruk.fp.baseCierre.decision.v1:"+u+":"+id,recibo:"gruk.fp.baseCierre.recibo.v1:"+u+":"+id,catalogo:"gruk.fp.baseCierre.catalogo.v1:"+u};}
   const comprobar=(vigente,pares=[])=>{if(!vigente()||pares.some(([k,s])=>almacenamiento.getItem(k)!==s))throw fallo();};
+  function exclusivo(u,fn){if(typeof u!=="string"||!/^[a-f0-9]{24}$/.test(u)||typeof fn!=="function")return Promise.reject(fallo());let m=colas.get(almacenamiento);if(!m){m=new Map();colas.set(almacenamiento,m);}const anterior=m.get(u)||Promise.resolve(),turno=anterior.then(fn,fn),cola=turno.then(()=>{},()=>{});m.set(u,cola);cola.then(()=>{if(m.get(u)===cola)m.delete(u);});return turno;}
+  async function verificarRotacion(u,vigente=()=>true){
+   claves(u,"validar_0001");const km=ROTACION+u,ki=ARCHIVADOS+u,mr=almacenamiento.getItem(km),ir=almacenamiento.getItem(ki),pares=[[km,mr],[ki,ir]];indiceArchivados(u,ir);const estable=()=>vigente()&&pares.every(([k,r])=>almacenamiento.getItem(k)===r);
+   if(mr===null){if(ir!==null)throw fallo();comprobar(vigente,pares);return estable;}
+   if(typeof mr!=="string"||bytes(mr)>12288)throw fallo();const m=JSON.parse(mr);if(!exacto(m,"archivoId,decisionOriginal,usuarioId,version")||m.version!==1||m.usuarioId!==u||!uuid(m.archivoId)||JSON.stringify(m)!==mr)throw fallo();const d=decisionArchivo(u,m.decisionOriginal);if(d.archivoId!==m.archivoId||ir!==d.indiceDespues)throw fallo();const kd=km+":decision:"+m.archivoId,ka=km+":acuse:"+m.archivoId,dr=almacenamiento.getItem(kd),ar=almacenamiento.getItem(ka);pares.push([kd,dr],[ka,ar]);if(dr!==m.decisionOriginal||typeof ar!=="string"||bytes(ar)>1024)throw fallo();const a=JSON.parse(ar);if(!exacto(a,"archivoId,decisionHuella,usuarioId,version")||a.version!==1||a.usuarioId!==u||a.archivoId!==m.archivoId||JSON.stringify(a)!==ar||!hex(a.decisionHuella)||await digerir(dr)!==a.decisionHuella||!estable())throw fallo();
+   const kr=REVISIONES+u,rr=almacenamiento.getItem(kr);if(typeof rr!=="string"||bytes(rr)>4096)throw fallo();const r=JSON.parse(rr);if(!exacto(r,"entradas,usuarioId,version")||r.version!==1||r.usuarioId!==u||!Array.isArray(r.entradas)||r.entradas.length>20)throw fallo();const vistas=new Set();let total=0;for(const e of r.entradas){if(!exacto(e,"bytes,huella")||!hex(e.huella)||vistas.has(e.huella)||!Number.isSafeInteger(e.bytes)||e.bytes<1||e.bytes>8*1024*1024)throw fallo();vistas.add(e.huella);total+=e.bytes;}if(total>8*1024*1024)throw fallo();pares.push([kr,rr]);const hashes=new Set();for(const e of indiceArchivados(u,ir).entradas){if(hashes.has(e.huella))continue;hashes.add(e.huella);const k=kr+":original:"+e.huella,raw=almacenamiento.getItem(k),f=r.entradas.find(x=>x.huella===e.huella);if(!f||typeof raw!=="string"||bytes(raw)!==f.bytes)throw fallo();pares.push([k,raw]);if(await digerir(raw)!==e.huella||!estable())throw fallo();const p=JSON.parse(raw);if(p.usuarioId!==u||!["FP_CIERRE_BASE_PORTABLE_V1","FP_CIERRES_BASE_PAGINAS_V2"].includes(p.version))throw fallo();}
+   comprobar(vigente,pares);return estable;
+  }
   function parse(raw){if(typeof raw!=="string"||bytes(raw)>MAX)throw fallo();return JSON.parse(raw);}
   const selloD=a=>JSON.stringify(["FP_DECISION_CIERRE_BASE_ARCHIVO_V1",a.usuarioId,a.huellaSolicitud,a.solicitudOriginal,a.decisionOriginal]);
   const selloR=a=>JSON.stringify(["FP_RECIBO_CIERRE_BASE_ARCHIVO_V1",a.usuarioId,a.decisionOriginal,a.reciboOriginal]);
@@ -110,7 +121,11 @@
    if(!c.estable()||almacenamiento.getItem(ks.decision)!==decisionSobre)throw fallo();
    return{...a,yaConservado:prevD===decisionSobre&&prevR===rr&&cat.filas.some(x=>x.tipo==="RECIBO"&&x.id===d.fila.id),instalaControl:false,resuelvePendientes:false,modificaCaja:false,autorizaGasto:false};
   }
-  return{preparar,conservar,leer,leerCatalogo,incorporar};
+  return{leer,leerCatalogo,exclusivo,verificarRotacion,
+   preparar:async(u,f,d,c=false,v=()=>true)=>{f=filaCapturada(f);d=capturar(d,8192);return exclusivo(u,async()=>{const g=await verificarRotacion(u,v);return preparar(u,f,d,c,()=>v()&&g());});},
+   conservar:async(u,id,r,v=()=>true)=>{r=capturar(r,16384);return exclusivo(u,async()=>{const g=await verificarRotacion(u,v);return conservar(u,id,r,()=>v()&&g());});},
+   incorporar:async(u,ds,rs,r,v=()=>true)=>{r=capturar(r,16384);return exclusivo(u,async()=>{const g=await verificarRotacion(u,v);return incorporar(u,ds,rs,r,()=>v()&&g());});}
+  };
  }
- const api={ruta,validarDecision,reciboValido,crearArchivo};if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.CierreBaseV81Personal=api;
+ const api={ruta,validarDecision,reciboValido,crearArchivo,ROTACION,ARCHIVADOS,REVISIONES,indiceArchivados,decisionArchivo,uuid};if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.CierreBaseV81Personal=api;
 })(typeof window!=="undefined"?window:globalThis);
