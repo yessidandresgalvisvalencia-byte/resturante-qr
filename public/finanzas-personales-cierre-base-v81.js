@@ -87,7 +87,30 @@
    else{const a={version:1,usuarioId:u,decisionOriginal:dr,reciboOriginal:original};a.huella=await digerir(selloR(a));raw=JSON.stringify(a);await verificarR(u,raw,vigente);comprobar(vigente,[[ks.decision,dr],[ks.recibo,previo]]);almacenamiento.setItem(ks.recibo,raw);}
    comprobar(vigente,[[ks.decision,dr],[ks.recibo,raw]]);await indexar(u,"DECISION",id,dr,vigente);const c=await indexar(u,"RECIBO",id,raw,vigente),a=await leer(u,id,vigente);if(!c.estable()||almacenamiento.getItem(ks.decision)!==dr)throw fallo();return{...a,estable:()=>c.estable()&&almacenamiento.getItem(ks.decision)===dr};
   }
-  return{preparar,conservar,leer,leerCatalogo};
+  // Incorpora evidencia literal recuperada, nunca el control de operaciones.
+  // El llamador obtiene el recibo propio en esta acción y mantiene su sesión/destino estables.
+  async function incorporar(u,decisionSobre,reciboSobre,reciboFresco,vigente=()=>true){
+   const fresco=capturar(reciboFresco,16384),d=await verificarD(u,decisionSobre,vigente),ks=claves(u,d.fila.id);
+   if(!await reciboValido(u,fresco,d.fila,d.decision,digerir))throw fallo();
+   let rr=reciboSobre;
+   if(rr!==null){const r=await verificarR(u,rr,vigente);if(r.decisionSobreOriginal!==decisionSobre||JSON.stringify(canon(r.recibo))!==JSON.stringify(canon(fresco)))throw fallo();}
+   else{const a={version:1,usuarioId:u,decisionOriginal:decisionSobre,reciboOriginal:JSON.stringify(fresco)};a.huella=await digerir(selloR(a));rr=JSON.stringify(a);await verificarR(u,rr,vigente);}
+   const cat=await leerCatalogo(u,vigente),prevD=almacenamiento.getItem(ks.decision),prevR=almacenamiento.getItem(ks.recibo),entradas=cat.filas.map(x=>({tipo:x.tipo,id:x.id,original:x.original}));
+   if(prevD!==null&&prevD!==decisionSobre||prevR!==null&&prevR!==rr)throw fallo();
+   for(const [tipo,original]of [["DECISION",decisionSobre],["RECIBO",rr]]){const e=entradas.find(x=>x.tipo===tipo&&x.id===d.fila.id);if(e&&e.original!==original)throw fallo();if(!e)entradas.push({tipo,id:d.fila.id,original});}
+   if(entradas.length>200||entradas.filter(x=>x.tipo==="DECISION").length>100||bytes(JSON.stringify({version:1,usuarioId:u,entradas}))>CATALOGO_MAX)throw fallo();
+   // Preflight de ambas claves y catálogo antes de la primera escritura. Una cuota
+   // posterior conserva el parcial; reintentar coteja otro GET sin sobrescribirlo.
+   comprobar(vigente,[[ks.decision,prevD],[ks.recibo,prevR],[ks.catalogo,cat.original]]);
+   if(prevD===null)almacenamiento.setItem(ks.decision,decisionSobre);
+   comprobar(vigente,[[ks.decision,decisionSobre],[ks.recibo,prevR],[ks.catalogo,cat.original]]);
+   if(prevR===null)almacenamiento.setItem(ks.recibo,rr);
+   comprobar(vigente,[[ks.decision,decisionSobre],[ks.recibo,rr],[ks.catalogo,cat.original]]);
+   await indexar(u,"DECISION",d.fila.id,decisionSobre,vigente);const c=await indexar(u,"RECIBO",d.fila.id,rr,vigente),a=await leer(u,d.fila.id,vigente);
+   if(!c.estable()||almacenamiento.getItem(ks.decision)!==decisionSobre)throw fallo();
+   return{...a,yaConservado:prevD===decisionSobre&&prevR===rr&&cat.filas.some(x=>x.tipo==="RECIBO"&&x.id===d.fila.id),instalaControl:false,resuelvePendientes:false,modificaCaja:false,autorizaGasto:false};
+  }
+  return{preparar,conservar,leer,leerCatalogo,incorporar};
  }
  const api={ruta,validarDecision,reciboValido,crearArchivo};if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.CierreBaseV81Personal=api;
 })(typeof window!=="undefined"?window:globalThis);
