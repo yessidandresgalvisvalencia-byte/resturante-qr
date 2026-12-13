@@ -35,5 +35,6 @@ module.exports=async function({browser,ancho,ROOT,assets,token,u}){
  await require("./copia-paginas-cierres.browser-helper.cjs")({browser,ancho,ROOT,assets,token,u});
  await require("./archivado-catalogo-cierres.browser-helper.cjs")({browser,ancho,ROOT,assets,token,u});
  await require("./coleccion-revisiones-cierres.browser-helper.cjs")({browser,ancho,ROOT,assets,token,u});
+ await require("./archivado-recuperado-v1.browser-helper.cjs")({browser,ancho,ROOT,assets,token,u});
  }finally{await context.close();}
 };
