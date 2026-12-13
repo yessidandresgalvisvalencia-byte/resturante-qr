@@ -19,7 +19,7 @@
     if(!camposRecibos(marca,"version,usuarioId,huella")||marca.version!==1||marca.usuarioId!==u||!hexRecibos(marca.huella)||await digerir(paqueteOriginal)!==marca.huella)throw falla("Original de cuarentena no verificable");exigir();
     const Portable=typeof module!=="undefined"&&module.exports?require("./finanzas-personales-base-portable-v81"):raiz.CopiaBaseV81Personal;if(!Portable?.crear)throw falla("Actualiza la interfaz antes de activar la copia");
     const copia=Portable.crear({almacenamiento,control:()=>({}),usuarioDeToken,digerir}),{p,plan}=await copia.validar(token,JSON.parse(paqueteOriginal),estable);exigir();if(!plan.filas.length||plan.filas.length>100)throw falla("La copia no cabe en el catálogo activo; conserva íntegra la cuarentena sin truncarla");
-    let deseados,entradas=[],memoria,catalogosV2=[],Instalador=null;
+    let deseados,entradas=[],memoria,catalogosV2=[],Instalador=null,guardiaCierresV2=null;
     if(plan.incluyeCierres){
      if(typeof cotejoV2!=="function"||!cotejoV2())throw falla("V2 exige cotejo propio de todas las referencias en esta sesión");
      Instalador=typeof module!=="undefined"&&module.exports?require("./finanzas-personales-instalacion-base-cierres-v2"):raiz.InstalacionBaseCierresV2Personal;if(!Instalador?.planificar)throw falla("Actualiza la interfaz de instalación V2");
@@ -43,15 +43,20 @@
     if(instalacionOriginal!==null&&instalacionOriginal!==instalacion||acuseOriginal!==null&&acuseOriginal!==acuse)throw falla("Ya existe otra instalación; conserva ambas fuentes sin reemplazarlas");
     if(acuseOriginal!==null){
      // Revalidación tras recarga: admite nuevas entradas legítimas sin reescribirlas.
-     for(const [key]of deseados)destinos.set(key,almacenamiento.getItem(key));if(plan.incluyeCierres){await BaseV81.crearArchivo({almacenamiento,digerir}).leerCatalogo(u,estable);await archivoCierreBase().leerCatalogo(u,estable);exigir();if(!Instalador.catalogosConservados(u,catalogosV2,almacenamiento)||deseados.some(([key,raw])=>key!==kc&&!catalogosV2.some(c=>c.key===key)&&destinos.get(key)!==raw))throw falla("Destino V2 cambió; conserva originales");}
+     for(const [key]of deseados)destinos.set(key,almacenamiento.getItem(key));if(plan.incluyeCierres){await BaseV81.crearArchivo({almacenamiento,digerir}).leerCatalogo(u,estable);await archivoCierreBase().leerCatalogo(u,estable);exigir();if(!Instalador.catalogosConservados(u,catalogosV2.filter(c=>c.tipo!=="CIERRE"),almacenamiento)||deseados.some(([key,raw])=>key!==kc&&!catalogosV2.some(c=>c.key===key)&&destinos.get(key)!==raw))throw falla("Destino V2 cambió; conserva originales");}
      else{const actual=await BaseV81.crearArchivo({almacenamiento,digerir}).leerCatalogo(u,estable);exigir();if(!actual.original||entradas.some(e=>!actual.filas.some(x=>x.fila.id===e.id&&x.original===e.original))||plan.filas.some(f=>destinos.get(kr(f.id))!==memoria.get(kr(f.id))))throw falla("Destino instalado cambió; no se reemplazan los originales");}
     }else{
      if(s.pendientes.size||controlEsperado!==null&&controlEsperado!=="[]")throw falla("No se mezclan operaciones pendientes con una copia");
      for(const [key,raw]of deseados){const actual=almacenamiento.getItem(key),antes=key===kc?controlAntes:null;if(actual!==antes&&!((instalacionOriginal!==null||plan.incluyeCierres)&&actual===raw))throw falla("Destino ocupado; no se sobrescribe información");destinos.set(key,actual);}exigir();escribirFuente(k+":instalacion",instalacion);
      for(const [key,raw]of deseados){exigir();if(destinos.get(key)!==raw)almacenamiento.setItem(key,raw);destinos.set(key,raw);if(key===kc)controlEsperado=raw;exigir();}escribirFuente(k+":acuse",acuse);
     }
+    if(plan.incluyeCierres){
+     const Cierres=typeof module!=="undefined"&&module.exports?require("./finanzas-personales-cierre-base-portable-v81"):raiz.CopiaCierreBaseV81Personal;if(!Cierres?.crear)throw falla("Actualiza la interfaz de conservación V2");
+     const prueba=await Cierres.crear({almacenamiento,control:()=>({}),usuarioDeToken,digerir}).prepararRevalidacionV2(token,estable);exigir();const ids=[...new Set(catalogosV2.find(c=>c.tipo==="CIERRE").entradas.map(e=>e.id))],r=prueba.informe;
+     if(!vigente()||!cotejoV2()||r.usuarioId!==u||r.huellaOrigen!==marca.huella||r.archivoPendiente||r.faltantes.length||r.referencias.length!==ids.length||ids.some(id=>!r.referencias.some(f=>f.id===id&&f.conservado&&f.sobresFisicosCoinciden))||!prueba.conservaDestinos())throw falla("Conservación V2 sin verificar; no se activa la recuperación");guardiaCierresV2=prueba.conservaDestinos;
+    }
     exigir();verificarControlActual(s);cambio(s);if(!vigente()||[...fuentes,...destinos].some(([key,raw])=>almacenamiento.getItem(key)!==raw))throw falla("No se completó la verificación final de instalación");const inmutablesV2=plan.incluyeCierres?deseados.filter(([key])=>key!==kc&&!catalogosV2.some(c=>c.key===key)):[];
-    activacionesBase.set(u,{token,fuentes:[...fuentes],...(plan.incluyeCierres?{verificarDestino:()=>inmutablesV2.every(([key,raw])=>almacenamiento.getItem(key)===raw)&&Instalador.catalogosConservados(u,catalogosV2,almacenamiento)}:{})});return{activada:true,recibos:plan.filas.length,modificaCaja:false,requiereLecturaActual:true};
+    activacionesBase.set(u,{token,fuentes:[...fuentes],...(plan.incluyeCierres?{verificarDestino:()=>inmutablesV2.every(([key,raw])=>almacenamiento.getItem(key)===raw)&&Instalador.catalogosConservados(u,catalogosV2.filter(c=>c.tipo!=="CIERRE"),almacenamiento)&&guardiaCierresV2()}:{})});if(plan.incluyeCierres&&!guardiaCierresV2()){activacionesBase.delete(u);throw falla("Conservación V2 cambió al finalizar; no se activa");}return{activada:true,recibos:plan.filas.length,modificaCaja:false,requiereLecturaActual:true};
    }finally{activacionesBaseEnCurso.delete(u);}
   }
   const claveCierreTransferencia=(u,key)=>"gruk.fp.transferencias.cierre.v1:"+u+":"+key;
