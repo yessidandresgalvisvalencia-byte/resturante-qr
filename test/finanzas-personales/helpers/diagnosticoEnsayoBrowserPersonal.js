@@ -12,14 +12,14 @@ function httpSeguro(x){
 }
 function crearDiagnostico({signal,medicion,shaFuente,emitir,ahora=()=>performance.now()}){
  if(!signal||typeof signal.addEventListener!=="function"||typeof signal.removeEventListener!=="function"||typeof medicion?.resumen!=="function"||typeof emitir!=="function"||typeof ahora!=="function"||typeof shaFuente!=="string"||!/^[a-f0-9]{40}$/.test(shaFuente))throw TypeError("Diagnóstico de ensayo inválido");
- const inicio=ahora(),casos=new Map(),fases=new Map();let ultimo=0,secuencia=0,cerrado=false,emisionFallida=false,abortado=signal.aborted;
+ const inicio=ahora(),casos=new Map(),fases=new Map();let maxCasosActivos=0,ultimo=0,secuencia=0,cerrado=false,emisionFallida=false,abortado=signal.aborted;
  function tiempo(){const n=ahora()-inicio;if(!Number.isFinite(n)||n<ultimo||n<0)throw Error("Reloj diagnóstico inválido");ultimo=n;return n;}
  function salida(dto){const literal=JSON.stringify(dto);if(Buffer.byteLength(literal,"utf8")>MAX_SALIDA)throw Error("Diagnóstico fuera de capacidad");try{emitir(JSON.parse(literal));}catch{emisionFallida=true;}}
  const evento=(tipo,datos)=>salida({version:1,tipo,shaFuente,secuencia:++secuencia,ms:tiempo(),...datos,certificaPruebas:false,autorizaProduccion:false});
  function corte(causa){if(!["ABORTO","ANTES_CIERRE","FIN"].includes(causa))throw TypeError("Corte diagnóstico inválido");const ms=tiempo(),filas=[...casos.values()].map(c=>({nombre:c.nombre,estado:c.estado,registradoMs:c.registradoMs,iniciadoMs:c.iniciadoMs,finalizadoMs:c.finalizadoMs,colaMs:(c.iniciadoMs??ms)-c.registradoMs,ejecucionMs:c.iniciadoMs===null?0:(c.finalizadoMs??ms)-c.iniciadoMs})),estados={EN_COLA:0,EN_CURSO:0,TERMINADO:0,ERROR:0,CANCELADO:0};for(const c of filas)estados[c.estado]++;
   const http=httpSeguro(medicion.resumen({shaFuente,abortada:abortado||signal.aborted}));
   // El observador existente solo entrega categorías; no se incorporan datos ajenos.
-  const r={version:1,tipo:"CORTE",causa,shaFuente,secuencia:++secuencia,ms,limiteEnsayoMs:LIMITE_MS,concurrenciaEsperada:CONCURRENCIA,abortado:abortado||signal.aborted,emisionFallida,registrados:casos.size,estados,casos:filas,fases:[...fases.values()].map(f=>({nombre:f.nombre,inicioMs:f.inicioMs,finMs:f.finMs,duracionMs:(f.finMs??ms)-f.inicioMs})),http,certificaPruebas:false,autorizaProduccion:false,alcance:"Ensayo sintético. Cola y duración de callbacks no son CPU ni atribución causal; TAP determina aprobación."};salida(r);return JSON.parse(JSON.stringify(r));
+  const r={version:1,tipo:"CORTE",causa,shaFuente,secuencia:++secuencia,ms,limiteEnsayoMs:LIMITE_MS,concurrenciaEsperada:CONCURRENCIA,abortado:abortado||signal.aborted,emisionFallida,registrados:casos.size,maxCasosActivos,estados,casos:filas,fases:[...fases.values()].map(f=>({nombre:f.nombre,inicioMs:f.inicioMs,finMs:f.finMs,duracionMs:(f.finMs??ms)-f.inicioMs})),http,certificaPruebas:false,autorizaProduccion:false,alcance:"Ensayo sintético. Cola y duración de callbacks no son CPU ni atribución causal; TAP determina aprobación."};salida(r);return JSON.parse(JSON.stringify(r));
  }
  function alAbortar(){if(cerrado)return;abortado=true;try{corte("ABORTO");}catch{emisionFallida=true;}}
  signal.addEventListener("abort",alAbortar,{once:true});if(signal.aborted)alAbortar();
@@ -27,9 +27,9 @@ function crearDiagnostico({signal,medicion,shaFuente,emitir,ahora=()=>performanc
  function probar(t,nombre,fn){
   if(cerrado||!CASOS.includes(nombre)||casos.has(nombre)||casos.size>=CASOS.length||typeof t?.test!=="function"||typeof fn!=="function")throw TypeError("Escenario diagnóstico inválido");
   const c={nombre,estado:"EN_COLA",registradoMs:tiempo(),iniciadoMs:null,finalizadoMs:null};casos.set(nombre,c);
-  return t.test(nombre,async hijo=>{c.iniciadoMs=tiempo();c.estado="EN_CURSO";evento("CASO_INICIO",{caso:nombre});try{const r=await fn(hijo);c.estado=signal.aborted||hijo?.signal?.aborted?"CANCELADO":"TERMINADO";return r;}catch(error){c.estado=signal.aborted||hijo?.signal?.aborted?"CANCELADO":"ERROR";throw error;}finally{c.finalizadoMs=tiempo();evento("CASO_FIN",{caso:nombre,estado:c.estado,colaMs:c.iniciadoMs-c.registradoMs,ejecucionMs:c.finalizadoMs-c.iniciadoMs});}});
+  return t.test(nombre,async hijo=>{c.iniciadoMs=tiempo();c.estado="EN_CURSO";maxCasosActivos=Math.max(maxCasosActivos,[...casos.values()].filter(x=>x.estado==="EN_CURSO").length);evento("CASO_INICIO",{caso:nombre});try{const r=await fn(hijo);c.estado=signal.aborted||hijo?.signal?.aborted?"CANCELADO":"TERMINADO";return r;}catch(error){c.estado=signal.aborted||hijo?.signal?.aborted?"CANCELADO":"ERROR";throw error;}finally{c.finalizadoMs=tiempo();evento("CASO_FIN",{caso:nombre,estado:c.estado,colaMs:c.iniciadoMs-c.registradoMs,ejecucionMs:c.finalizadoMs-c.iniciadoMs});}});
  }
- function exigirCobertura(){if(casos.size!==CASOS.length||CASOS.some(n=>!casos.has(n))||[...casos.values()].some(c=>c.estado!=="TERMINADO")||emisionFallida||abortado||signal.aborted)throw Error("Diagnóstico o escenarios incompletos; no certificar ensayo");return true;}
+ function exigirCobertura(){if(maxCasosActivos>CONCURRENCIA||casos.size!==CASOS.length||CASOS.some(n=>!casos.has(n))||[...casos.values()].some(c=>c.estado!=="TERMINADO")||emisionFallida||abortado||signal.aborted)throw Error("Diagnóstico o escenarios incompletos; no certificar ensayo");return true;}
  function finalizar(){if(cerrado)return null;cerrado=true;signal.removeEventListener("abort",alAbortar);return corte("FIN");}
  return{probar,fase,corte,exigirCobertura,finalizar};
 }
