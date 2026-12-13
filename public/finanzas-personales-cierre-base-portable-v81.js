@@ -21,6 +21,7 @@
    const huella=await digerir(raw);if(!vigente()||!hex(huella))throw fallo();return{p,plan:{version:1,usuarioId:u,huella,filas,soloRevision:true,instalaControl:false,resuelvePendientes:false,modificaCaja:false,autorizaGasto:false}};
   }
   async function extraer(t,vigente=()=>true){
+   const G=node?require("./finanzas-personales-exportacion-base-recuperada-v81"):root.ExportacionBaseRecuperadaV81Personal;if(!G?.crear)throw fallo();const estable=await G.crear({almacenamiento,control,usuarioDeToken,digerir}).preparar(t,vigente),vOriginal=vigente;vigente=()=>vOriginal()&&estable();
    const u=usuario(t),controlOriginal=almacenamiento.getItem(kc(u)),catalogoOriginal=almacenamiento.getItem(ka(u)),pendientes=await control().solicitudesLedgerBaseV81(t,vigente),cat=await A.crearArchivo({almacenamiento,digerir}).leerCatalogo(u,vigente),ids=[...new Set([...pendientes.filas.map(f=>f.id),...cat.filas.map(f=>f.id)])],entradas=ids.map(id=>({id,decisionOriginal:almacenamiento.getItem(kd(u,id)),reciboOriginal:almacenamiento.getItem(kr(u,id))})),p={version:VERSION,alcance:ALCANCE,usuarioId:u,controlOriginal,catalogoOriginal,entradas};
    await validar(t,p,vigente);exigir(vigente,[[kc(u),controlOriginal],[ka(u),catalogoOriginal],...entradas.flatMap(e=>[[kd(u,e.id),e.decisionOriginal],[kr(u,e.id),e.reciboOriginal]])]);return p;
   }
