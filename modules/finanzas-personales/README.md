@@ -9,6 +9,8 @@ API inicial:
 
 Las futuras integraciones bancarias deben exigir consentimiento explícito, webhooks idempotentes y gestión segura de secretos. Nunca almacenar credenciales bancarias del usuario.
 
+**Copia base/cierres en cuarentena (r279):** contrato V2 conserva ambos paquetes literales, apertura AES y GET propio de cierre/aplicado. Sin cierres sigue V1. V2 permanece bloqueado, sin activación/instalación admitida. CI12/12 de cecef1dda1c02b6e97a58043dba292eb5af19de6;32 casos nuevos,Mongo117/117,backend33/33,Chromium18/18. [Plan](CONTRATO_CUARENTENA_CIERRES_V2_V81.md) y [evidencia](evidencias/CONTRATO_CUARENTENA_CIERRES_V2_R279.json). Sin merge ni Render.
+
 **Incorporación de cierre recuperado (r278):** confirmación y GET propio nuevo antes de copiar sobres literales al historial; cuota/conflicto conserva originales y parciales. No instala control ni resuelve pendientes. CI12/12 de3a19b135e5a332cd511376430795966ad32a7602;29 casos nuevos,Mongo117/117,backend33/33,Chromium18/18. [Plan](INCORPORACION_CIERRE_RECUPERADO_V81.md) y [evidencia](evidencias/INCORPORACION_CIERRE_RECUPERADO_R278.json). Sin merge ni Render.
 
 **Ensayo acotado r277:** archivo adelantado tras cambios de entorno; promesa esperada y máximo real2. CI12/12 de3294b4f88cc1415bbfd48c79005129dba62a3c46, backend33/33. FIN observado100,4s; una medición no garantiza estabilidad. [Plan](ADELANTO_ARCHIVO_ENSAYO_V81.md) y [evidencia](evidencias/ADELANTO_ARCHIVO_ENSAYO_R277.json). Sin cambio financiero, merge ni Render.
