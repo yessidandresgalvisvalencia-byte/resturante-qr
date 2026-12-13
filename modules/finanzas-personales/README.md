@@ -9,6 +9,8 @@ API inicial:
 
 Las futuras integraciones bancarias deben exigir consentimiento explícito, webhooks idempotentes y gestión segura de secretos. Nunca almacenar credenciales bancarias del usuario.
 
+**Incorporación de cierre recuperado (r278):** confirmación y GET propio nuevo antes de copiar sobres literales al historial; cuota/conflicto conserva originales y parciales. No instala control ni resuelve pendientes. CI12/12 de3a19b135e5a332cd511376430795966ad32a7602;29 casos nuevos,Mongo117/117,backend33/33,Chromium18/18. [Plan](INCORPORACION_CIERRE_RECUPERADO_V81.md) y [evidencia](evidencias/INCORPORACION_CIERRE_RECUPERADO_R278.json). Sin merge ni Render.
+
 **Ensayo acotado r277:** archivo adelantado tras cambios de entorno; promesa esperada y máximo real2. CI12/12 de3294b4f88cc1415bbfd48c79005129dba62a3c46, backend33/33. FIN observado100,4s; una medición no garantiza estabilidad. [Plan](ADELANTO_ARCHIVO_ENSAYO_V81.md) y [evidencia](evidencias/ADELANTO_ARCHIVO_ENSAYO_R277.json). Sin cambio financiero, merge ni Render.
 
 **Diagnóstico de tiempos del ensayo (r276):** conserva corte al abortar antes de limpiar recursos y mide cola/ejecución de32 escenarios sin URLs/cuerpos/identidades. Mismas aserciones,120000ms,concurrencia2. CI12/12 de72e9dcc5e7840fa2bd766c740a524f2643e48962;14 casos nuevos,backend33/33. Tiempo observado116,5s: causa del timeout anterior y estabilidad siguen pendientes. [Plan](DIAGNOSTICO_TIEMPO_BROWSER_V81.md); [mediciones y baseline](evidencias/DIAGNOSTICO_TIEMPO_BROWSER_R276.json). Sin cambio financiero/productivo ni Render.
