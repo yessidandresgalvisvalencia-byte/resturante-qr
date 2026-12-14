@@ -202,6 +202,51 @@ async function cargarModuloGRUK(nombreModulo) {
 }
 
 async function inicializarModuloGRUK(nombreModulo) {
+  if (nombreModulo === "movilidad") {
+    if (
+      !adminReadyGRUK ||
+      !contextoEmpresaGRUK ||
+      !GRUKModuleRegistry.enabled(
+        "movilidad", contextoEmpresaGRUK
+      )
+    ) return;
+
+    const root = document.getElementById(
+      "grukMovilidadWorkspace"
+    );
+
+    if (!root) return;
+
+    const empresa = root.querySelector(
+      "[data-movilidad-empresa]"
+    );
+
+    if (empresa) {
+      empresa.textContent =
+        contextoEmpresaGRUK.empresaNombre ||
+        "Empresa autorizada";
+    }
+
+    for (const button of root.querySelectorAll(
+      "[data-movilidad-destino]"
+    )) {
+      const destino = button.dataset.movilidadDestino;
+
+      const allowed = GRUKModuleRegistry.enabled(
+        destino, contextoEmpresaGRUK
+      );
+
+      button.hidden = !allowed;
+      button.disabled = !allowed;
+
+      button.onclick = allowed
+        ? () => cargarModuloGRUK(destino)
+        : null;
+    }
+
+    return;
+  }
+
   if (nombreModulo === "centro-control" && typeof inicializarCentroControlGRUK === "function") {
     await inicializarCentroControlGRUK();
   }

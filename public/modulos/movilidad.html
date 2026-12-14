@@ -1,0 +1,141 @@
+<section id="grukMovilidadWorkspace"
+         class="gruk-movilidad-workspace">
+
+<style>
+.gruk-movilidad-workspace {
+  color: var(--gruk-corporate-text, #f0f6fa);
+  display: grid;
+  gap: 20px;
+  padding: 12px;
+}
+.gruk-movilidad-workspace .mov-header,
+.gruk-movilidad-workspace .mov-card {
+  background: var(--gruk-corporate-surface, #101e28);
+  border: 1px solid var(--gruk-corporate-border, #29404b);
+  border-radius: 12px;
+  padding: 22px;
+}
+.gruk-movilidad-workspace .mov-header {
+  border-left: 3px solid
+    var(--gruk-corporate-accent, #00d8c2);
+}
+.gruk-movilidad-workspace h2,
+.gruk-movilidad-workspace h3 {
+  color: var(--gruk-corporate-text, #f0f6fa);
+  margin: 0 0 12px;
+}
+.gruk-movilidad-workspace p {
+  color: var(--gruk-corporate-muted, #b8ccd8);
+  line-height: 1.6;
+}
+.gruk-movilidad-workspace .mov-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 16px;
+}
+.gruk-movilidad-workspace .mov-tag {
+  color: var(--gruk-corporate-accent, #00d8c2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+.gruk-movilidad-workspace .mov-link {
+  background: transparent;
+  color: var(--gruk-corporate-accent, #00d8c2);
+  border: 1px solid
+    var(--gruk-corporate-border, #29404b);
+  border-radius: 8px;
+  padding: 12px 16px;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+.gruk-movilidad-workspace .mov-link:hover {
+  border-color: var(--gruk-corporate-accent, #00d8c2);
+}
+.gruk-movilidad-workspace [hidden] {
+  display: none !important;
+}
+</style>
+
+<header class="mov-header">
+  <span class="mov-tag">GRUK EMPRESARIAL / OPERACIONES</span>
+  <h2>Mensajería y Movilidad</h2>
+  <p data-movilidad-empresa></p>
+  <p>
+    Gestión empresarial especializada en servicios
+    de mensajería, transporte y movilidad.
+  </p>
+</header>
+
+<section class="mov-card">
+  <h3>Unidad productiva</h3>
+  <p>
+    El registro de vehículos, sus características,
+    financiación y modalidad de propiedad se habilitará
+    en la siguiente implementación.
+  </p>
+  <p>
+    Todavía no existen indicadores certificados
+    de vehículos, recorridos o rentabilidad por kilómetro.
+  </p>
+</section>
+
+<section>
+  <h3>Departamentos empresariales</h3>
+
+  <div class="mov-grid">
+
+    <article class="mov-card">
+      <h3>Finanzas y Tesorería</h3>
+      <p>Consulta de ingresos, gastos, cuentas y obligaciones.</p>
+      <button class="mov-link" type="button"
+        data-movilidad-destino="finanzas"
+        hidden disabled>Abrir Finanzas</button>
+    </article>
+
+    <article class="mov-card">
+      <h3>Costos empresariales</h3>
+      <p>Consulta y gestión de los costos del negocio.</p>
+      <button class="mov-link" type="button"
+        data-movilidad-destino="costos"
+        hidden disabled>Abrir Costos</button>
+    </article>
+
+    <article class="mov-card">
+      <h3>Obligaciones y deudas</h3>
+      <p>Administración de compromisos financieros.</p>
+      <button class="mov-link" type="button"
+        data-movilidad-destino="deudas"
+        hidden disabled>Abrir Deudas</button>
+    </article>
+
+    <article class="mov-card">
+      <h3>Auditoría empresarial</h3>
+      <p>Consulta de los controles empresariales existentes.</p>
+      <button class="mov-link" type="button"
+        data-movilidad-destino="auditoria"
+        hidden disabled>Abrir Auditoría</button>
+    </article>
+
+    <article class="mov-card">
+      <h3>Dirección estratégica</h3>
+      <p>Consulta del panel ejecutivo empresarial.</p>
+      <button class="mov-link" type="button"
+        data-movilidad-destino="junta-directiva"
+        hidden disabled>Abrir Junta Directiva</button>
+    </article>
+
+    <article class="mov-card">
+      <h3>Inteligencia empresarial</h3>
+      <p>Acceso al Centro de Control existente.</p>
+      <button class="mov-link" type="button"
+        data-movilidad-destino="centro-control"
+        hidden disabled>Abrir Centro de Control</button>
+    </article>
+
+  </div>
+</section>
+
+</section>\n
