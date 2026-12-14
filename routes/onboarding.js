@@ -67,7 +67,7 @@ router.get("/me",authMiddleware,async(req,res)=>{
  const sede=await Sede.findOne({_id:identity.sedeId,empresaId:identity.empresaId}).select("_id restauranteId").lean();
  if(!sede)return res.status(403).json({ok:false,error:"Sede no autorizada"});
  const tipoNegocio=["restaurante","retail","servicios","otro"].includes(empresa.tipoNegocio)?empresa.tipoNegocio:null;
- return res.json({ok:true,usuario:identity.usuario,nombre:identity.nombre,rol:req.auth.rol,
+ return res.json({ok:true,usuario:identity.usuario,usuarioId:String(identity._id),nombre:identity.nombre,rol:req.auth.rol,
   empresaId:req.auth.empresaId,sedeId:req.auth.sedeId,gratis:accesoEmpresarialGratis(),
   empresaNombre:empresa.nombre,tipoNegocio,actividadEconomica:tipoNegocio==="servicios"&&empresa.actividadEconomica==="mensajeria_movilidad"?"mensajeria_movilidad":null,restaurantId:tipoNegocio==="restaurante"&&identity.restauranteId&&String(identity.restauranteId)===String(sede.restauranteId)&&String(identity.restauranteId)===req.auth.restaurantId?String(identity.restauranteId):null,modulos:{restaurante:tipoNegocio==="restaurante"&&empresa.modulos?.restaurante===true,inventario:empresa.modulos?.inventario===true,finanzas:empresa.modulos?.finanzas===true,inteligencia:true}});
 });
