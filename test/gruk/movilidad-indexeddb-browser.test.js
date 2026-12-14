@@ -400,6 +400,413 @@ test(
         }
       );
 
+
+      async function receipt(operation) {
+        const { buildOperationIdentity } = require(
+          "../../core/offline/offlineMovilidadIdentity.contract"
+        );
+
+        const hashes = buildOperationIdentity({
+          context: A,
+          eventId: operation.eventId,
+          payload: operation.payload
+        });
+
+        return {
+          status: "SERVER_CONFIRMED",
+          serverConfirmed: true,
+          eventId: operation.eventId,
+          vehicleId: "9".repeat(24),
+          operationKey: hashes.operationKey,
+          payloadHash: hashes.payloadHash
+        };
+      }
+
+      async function confirm(
+        target,
+        operation,
+        confirmation,
+        context = A,
+        active = true
+      ) {
+        return target.evaluate(
+          args => window.GRUKMovilidadOutbox.markConfirmed({
+            context: args.context,
+            operation: args.operation,
+            confirmation: args.confirmation,
+            isSessionCurrent: () => args.active
+          }),
+          { context, operation, confirmation, active }
+        );
+      }
+
+      async function readStored(operation) {
+        return page.evaluate(
+          operation => new Promise((resolve, reject) => {
+            const request = indexedDB.open(
+              "gruk-movilidad-offline-v1", 1
+            );
+
+            request.onerror = () => reject(request.error);
+
+            request.onsuccess = () => {
+              const db = request.result;
+
+              const tx = db.transaction(
+                "vehicleOperations", "readonly"
+              );
+
+              const read = tx.objectStore(
+                "vehicleOperations"
+              ).get([
+                operation.tenantKey,
+                operation.eventId
+              ]);
+
+              let result;
+
+              read.onsuccess = () => {
+                result = read.result;
+              };
+
+              tx.oncomplete = () => {
+                db.close();
+                resolve(result);
+              };
+
+              tx.onabort = tx.onerror = () => {
+                db.close();
+                reject(tx.error);
+              };
+            };
+          }),
+          operation
+        );
+      }
+
+      let operation;
+      let confirmation;
+
+      await t.test(
+        "16. Confirmacion criptografica y escritura real",
+        async () => {
+          operation = (await list(A))[0];
+          confirmation = await receipt(operation);
+
+          const result = await confirm(
+            page, operation, confirmation
+          );
+
+          assert.equal(result.committed, true);
+          assert.equal(result.eventId, operation.eventId);
+          assert.equal(
+            result.vehicleId,
+            confirmation.vehicleId
+          );
+
+          const stored = await readStored(operation);
+
+          assert.equal(stored.syncStatus, "confirmed");
+          assert.equal(
+            stored.confirmation.operationKey,
+            confirmation.operationKey
+          );
+          assert.equal(
+            stored.confirmation.payloadHash,
+            confirmation.payloadHash
+          );
+          assert.deepEqual(
+            stored.payload,
+            operation.payload
+          );
+          assert.equal((await list(A)).length, 11);
+        }
+      );
+
+      await t.test(
+        "17. Confirmacion repetida es idempotente",
+        async () => {
+          const before = await readStored(operation);
+
+          const result = await confirm(
+            page, operation, confirmation
+          );
+
+          assert.equal(result.committed, true);
+
+          assert.deepEqual(
+            await readStored(operation),
+            before
+          );
+
+          assert.equal((await list(A)).length, 11);
+        }
+      );
+
+      await t.test(
+        "18. Comprobante contradictorio no sobrescribe",
+        async () => {
+          const before = await readStored(operation);
+
+          await assert.rejects(
+            confirm(page, operation, {
+              ...confirmation,
+              vehicleId: "8".repeat(24)
+            })
+          );
+
+          assert.deepEqual(
+            await readStored(operation),
+            before
+          );
+        }
+      );
+
+      await t.test(
+        "19. Huella alterada conserva operacion pendiente",
+        async () => {
+          const pending = (await list(A))[0];
+          const ack = await receipt(pending);
+
+          await assert.rejects(
+            confirm(page, pending, {
+              ...ack,
+              payloadHash: "0".repeat(64)
+            }),
+            /HASH_MISMATCH/
+          );
+
+          assert.equal(
+            (await readStored(pending)).syncStatus,
+            "pending"
+          );
+        }
+      );
+
+      for (const [name, scope] of [
+        ["empresa", B],
+        ["sede", C],
+        ["usuario", D]
+      ]) {
+        await t.test(
+          `20. Bloquea confirmacion de otra ${name}`,
+          async () => {
+            const pending = (await list(A))[0];
+
+            await assert.rejects(
+              confirm(
+                page,
+                pending,
+                await receipt(pending),
+                scope
+              ),
+              /RECORD_INVALID/
+            );
+
+            assert.equal(
+              (await readStored(pending)).syncStatus,
+              "pending"
+            );
+          }
+        );
+      }
+
+      await t.test(
+        "21. Sesion vencida no confirma",
+        async () => {
+          const pending = (await list(A))[0];
+
+          await assert.rejects(
+            confirm(
+              page,
+              pending,
+              await receipt(pending),
+              A,
+              false
+            ),
+            /SESSION_CHANGED/
+          );
+
+          assert.equal(
+            (await readStored(pending)).syncStatus,
+            "pending"
+          );
+        }
+      );
+
+      await t.test(
+        "22. Evento inexistente no crea registro",
+        async () => {
+          const pending = (await list(A))[0];
+
+          const missing = {
+            ...pending,
+            eventId: "01ARZ3NDEKTSV4RRFFQ69G5FAV"
+          };
+
+          await assert.rejects(
+            confirm(
+              page,
+              missing,
+              await receipt(missing)
+            )
+          );
+
+          assert.equal(
+            await readStored(missing),
+            undefined
+          );
+
+          assert.equal((await list(A)).length, 11);
+        }
+      );
+
+      await t.test(
+        "23. Confirmaciones concurrentes entre pestanas",
+        async () => {
+          const pending = (await list(A))[0];
+          const ack = await receipt(pending);
+
+          const second =
+            await browserContext.newPage();
+
+          try {
+            await second.goto(origin);
+
+            await second.waitForFunction(
+              () => !!window.GRUKMovilidadOutbox
+            );
+
+            const results = await Promise.all([
+              confirm(page, pending, ack),
+              confirm(second, pending, ack)
+            ]);
+
+            assert.equal(results.length, 2);
+
+            for (const result of results) {
+              assert.equal(result.committed, true);
+              assert.equal(
+                result.eventId,
+                pending.eventId
+              );
+            }
+
+            const stored = await readStored(pending);
+
+            assert.equal(stored.syncStatus, "confirmed");
+            assert.equal(
+              stored.confirmation.operationKey,
+              ack.operationKey
+            );
+
+            assert.equal((await list(A)).length, 10);
+
+          } finally {
+            await second.close();
+          }
+        }
+      );
+
+      await t.test(
+        "24. Confirmacion persiste despues de recargar",
+        async () => {
+          await page.reload();
+
+          const stored = await readStored(operation);
+
+          assert.equal(stored.syncStatus, "confirmed");
+          assert.equal(
+            stored.confirmation.vehicleId,
+            confirmation.vehicleId
+          );
+
+          assert.equal((await list(A)).length, 10);
+        }
+      );
+
+      await t.test(
+        "25. Confirmacion persiste al reiniciar Chromium",
+        async () => {
+          await browserContext.close();
+          browserContext = null;
+
+          await openBrowser();
+
+          const stored = await readStored(operation);
+
+          assert.equal(stored.syncStatus, "confirmed");
+          assert.equal(
+            stored.confirmation.payloadHash,
+            confirmation.payloadHash
+          );
+
+          assert.equal((await list(A)).length, 10);
+          assert.equal((await list(B)).length, 1);
+          assert.equal((await list(C)).length, 1);
+          assert.equal((await list(D)).length, 1);
+        }
+      );
+
+      await t.test(
+        "26. Conserva confirmados sin eliminar registros",
+        async () => {
+          const counts = await page.evaluate(
+            () => new Promise((resolve, reject) => {
+              const request = indexedDB.open(
+                "gruk-movilidad-offline-v1", 1
+              );
+
+              request.onerror = () => reject(request.error);
+
+              request.onsuccess = () => {
+                const db = request.result;
+
+                const tx = db.transaction(
+                  "vehicleOperations", "readonly"
+                );
+
+                const read = tx.objectStore(
+                  "vehicleOperations"
+                ).getAll();
+
+                let result;
+
+                read.onsuccess = () => {
+                  const rows = read.result;
+
+                  result = {
+                    total: rows.length,
+                    pending: rows.filter(
+                      x => x.syncStatus === "pending"
+                    ).length,
+                    confirmed: rows.filter(
+                      x => x.syncStatus === "confirmed"
+                    ).length
+                  };
+                };
+
+                tx.oncomplete = () => {
+                  db.close();
+                  resolve(result);
+                };
+
+                tx.onabort = tx.onerror = () => {
+                  db.close();
+                  reject(tx.error);
+                };
+              };
+            })
+          );
+
+          assert.deepEqual(counts, {
+            total: 15,
+            pending: 13,
+            confirmed: 2
+          });
+        }
+      );
+
     } finally {
       try {
         if (browserContext) {
