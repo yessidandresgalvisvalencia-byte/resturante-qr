@@ -54,7 +54,9 @@ test("Conserva las cuatro modalidades de propiedad", () => {
 test("Reutiliza API autenticada empresarial", () => {
   assert.ok(client.includes("grukFetch(endpoint"));
   assert.ok(client.includes("/api/movilidad/vehiculos"));
-  assert.ok(client.includes('method: "POST"'));
+  assert.ok(client.includes("authenticatedFetch:"));
+  assert.ok(client.includes("grukFetch(url, options)"));
+  assert.ok(client.includes("transport,"));
 });
 
 test("No envía identificadores empresariales manipulables", () => {
@@ -67,7 +69,7 @@ test("No envía identificadores empresariales manipulables", () => {
   );
 });
 
-test("No almacena vehículos en almacenamiento local", () => {
+test("No almacena vehículos en localStorage ni sessionStorage", () => {
   assert.doesNotMatch(
     client,
     /localStorage\.setItem|sessionStorage|indexedDB/
@@ -80,7 +82,9 @@ test("Renderiza datos mediante texto seguro", () => {
 });
 
 test("No confirma registros sin respuesta del servidor", () => {
-  assert.ok(client.includes("await request({"));
+  assert.ok(client.includes("await outbox.enqueue({"));
+  assert.ok(client.includes("await outbox.markConfirmed(args)"));
+  assert.ok(client.includes("receipt.committed === true"));
   assert.ok(client.includes("response.ok"));
   assert.ok(client.includes("data.ok !== true"));
   assert.ok(client.includes("Registro confirmado por el servidor"));
@@ -98,7 +102,8 @@ test("Impide envíos simultáneos desde el formulario", () => {
 
 test("Sin conexión no simula persistencia", () => {
   assert.ok(client.includes("navigator.onLine === false"));
-  assert.ok(client.includes("todavía no se ha registrado"));
+  assert.ok(client.includes("Pendiente de sincronización"));
+  assert.ok(client.includes("operation.serverConfirmed !== false"));
 });
 
 test("Conserva los departamentos existentes", () => {
@@ -110,4 +115,53 @@ test("Conserva los departamentos existentes", () => {
 
 test("Elimina terminación HTML incorrecta", () => {
   assert.ok(!html.endsWith("\\n"));
+});
+
+
+test("Identidad del actor procede del contexto autenticado", () => {
+  assert.ok(client.includes("actorId: scope.usuarioId"));
+  assert.ok(client.includes("scope.empresaId"));
+  assert.ok(client.includes("scope.sedeId"));
+});
+
+test("Captura persistente antes de sincronizar", () => {
+  const capture = client.indexOf("await outbox.enqueue({");
+  const reset = client.indexOf("form.reset()", capture);
+  const sync = client.indexOf("await synchronizePending()", reset);
+
+  assert.ok(capture >= 0);
+  assert.ok(reset > capture);
+  assert.ok(sync > reset);
+});
+
+test("No realiza POST directo desde el formulario", () => {
+  assert.doesNotMatch(client, /method:\s*["']POST["']/);
+});
+
+test("Sincroniza al recuperar conexion", () => {
+  assert.ok(client.includes(
+    'window.addEventListener("online", reconnect'
+  ));
+});
+
+test("Confirmacion vinculada al evento registrado", () => {
+  assert.ok(client.includes(
+    "receipt.eventId === currentEventId"
+  ));
+  assert.ok(client.includes(
+    "currentEventConfirmed = true"
+  ));
+});
+
+test("Desactiva coordinador al abandonar contexto", () => {
+  assert.ok(client.includes("coordinator.dispose()"));
+  assert.ok(client.includes("lifecycle.abort()"));
+  assert.ok(client.includes("observer.disconnect()"));
+});
+
+test("Conserva registros ante fallos de sincronizacion", () => {
+  assert.ok(client.includes("PENDING_RETRY"));
+  assert.ok(client.includes("CONFLICT_REVIEW"));
+  assert.ok(client.includes("LOCAL_CONFIRMATION_FAILED"));
+  assert.doesNotMatch(client, /deleteDatabase|\.clear\(/);
 });

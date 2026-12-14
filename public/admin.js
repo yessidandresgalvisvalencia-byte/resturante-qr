@@ -232,6 +232,55 @@ async function inicializarVehiculosMovilidadGRUK(root, scope) {
 
   if (!active()) return;
 
+  const outbox = window.GRUKMovilidadOutbox;
+  const transport = window.GRUKMovilidadTransport;
+  const sync = window.GRUKMovilidadSync;
+
+  if (!/^[a-f0-9]{24}$/i.test(scope.usuarioId || "") ||
+      typeof outbox?.enqueue !== "function" ||
+      typeof outbox?.markConfirmed !== "function" ||
+      typeof transport?.sendOperation !== "function" ||
+      typeof sync?.createCoordinator !== "function") {
+    submit.disabled = true;
+    status.textContent =
+      "Registro vehicular no disponible. Actualiza tu sesión.";
+    return;
+  }
+
+  const mobilityContext = Object.freeze({
+    empresaId: scope.empresaId,
+    sedeId: scope.sedeId,
+    actorId: scope.usuarioId
+  });
+
+  let currentEventId = null;
+  let currentEventConfirmed = false;
+
+  const coordinator = sync.createCoordinator({
+    context: mobilityContext,
+    isSessionCurrent: active,
+    isOnline: () => navigator.onLine !== false,
+    outbox,
+    transport,
+    authenticatedFetch: (url, options) => {
+      if (!active()) {
+        throw new Error("MOVILIDAD_SESSION_CHANGED");
+      }
+
+      return grukFetch(url, options);
+    },
+    persistConfirmation: async args => {
+      const receipt = await outbox.markConfirmed(args);
+
+      if (receipt.committed === true &&
+          receipt.eventId === currentEventId) {
+        currentEventConfirmed = true;
+      }
+
+      return receipt;
+    }
+  });
+
   form.elements.anio.max = String(
     new Date().getFullYear() + 1
   );
@@ -397,7 +446,110 @@ async function inicializarVehiculosMovilidadGRUK(root, scope) {
     }
   }
 
-  refresh.onclick = load;
+  async function synchronizePending() {
+    if (!active()) return;
+
+    if (navigator.onLine === false) {
+      status.textContent =
+        "Sin conexión. Los registros pendientes se conservan.";
+      return;
+    }
+
+    const report = await coordinator.synchronize();
+
+    if (!active()) return;
+
+    const messages = {
+      BATCH_COMPLETED:
+        "Sincronización de registros pendientes completada.",
+      OFFLINE:
+        "Sin conexión. Los registros pendientes se conservan.",
+      PENDING_RETRY:
+        "Sincronización pendiente. Los datos se conservan.",
+      SESSION_BLOCKED:
+        "Sesión no autorizada. Los registros se conservan.",
+      CONFLICT_REVIEW:
+        "Existe un registro pendiente que requiere revisión.",
+      VALIDATION_REVIEW:
+        "Revisa los datos del registro pendiente.",
+      CONFIRMATION_INVALID:
+        "No fue posible verificar la confirmación del servidor.",
+      LOCAL_CONFIRMATION_FAILED:
+        "Confirmación local pendiente. No repitas el registro.",
+      OUTBOX_UNAVAILABLE:
+        "No fue posible consultar los registros pendientes.",
+      OUTBOX_INVALID:
+        "Los registros pendientes requieren revisión.",
+      TRANSPORT_BLOCKED:
+        "No fue posible sincronizar. Los datos se conservan.",
+      ALREADY_RUNNING:
+        "Sincronización en curso."
+    };
+
+    status.textContent =
+      currentEventConfirmed &&
+      report.status === "BATCH_COMPLETED"
+        ? "Registro confirmado por el servidor."
+        : messages[report.status] ||
+          "Sincronización pendiente de revisión.";
+
+    return report;
+  }
+
+  async function reconnect() {
+    if (!active() || busy || loading) return;
+
+    busy = true;
+    controls();
+
+    try {
+      await synchronizePending();
+
+      if (active() && navigator.onLine !== false) {
+        await load();
+      }
+    } catch {
+      if (active()) {
+        status.textContent =
+          "Sincronización pendiente. No repitas el registro.";
+      }
+    } finally {
+      busy = false;
+      controls();
+    }
+  }
+
+  const lifecycle = new AbortController();
+
+  window.addEventListener("online", reconnect, {
+    signal: lifecycle.signal
+  });
+
+  const observer = new MutationObserver(() => {
+    if (!active()) {
+      lifecycle.abort();
+      coordinator.dispose();
+      observer.disconnect();
+    }
+  });
+
+  observer.observe(document.body, {
+    childList: true,
+    subtree: true
+  });
+
+  window.addEventListener("storage", event => {
+    if (event.key === "grukAuthToken" || event.key === null) {
+      if (!active()) {
+        lifecycle.abort();
+        coordinator.dispose();
+        observer.disconnect();
+        controls();
+      }
+    }
+  }, { signal: lifecycle.signal });
+
+  refresh.onclick = reconnect;
 
   form.onsubmit = async event => {
 
@@ -454,44 +606,52 @@ async function inicializarVehiculosMovilidadGRUK(root, scope) {
       }
     }
 
-    if (navigator.onLine === false) {
-      status.textContent =
-        "Sin conexión. El vehículo todavía no se ha registrado.";
-      return;
-    }
-
     busy = true;
     controls();
 
-    status.textContent = "Registrando vehículo...";
+    let captured = false;
+
+    status.textContent =
+      "Guardando registro en almacenamiento seguro...";
 
     try {
-
-      await request({
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(body)
+      const operation = await outbox.enqueue({
+        context: mobilityContext,
+        payload: body,
+        isSessionCurrent: active
       });
 
+      captured = true;
+
       if (!active()) return;
+
+      if (operation.syncStatus !== "pending" ||
+          operation.serverConfirmed !== false ||
+          !operation.eventId) {
+        throw new Error("MOVILIDAD_CAPTURE_INVALID");
+      }
+
+      currentEventId = operation.eventId;
+      currentEventConfirmed = false;
 
       form.reset();
 
       status.textContent =
-        "Registro confirmado por el servidor.";
+        "Guardado en este dispositivo. Pendiente de sincronización.";
 
-      await load();
+      if (navigator.onLine === false) return;
 
-    } catch (error) {
+      await synchronizePending();
 
+      if (active() && navigator.onLine !== false) {
+        await load();
+      }
+
+    } catch {
       if (active()) {
-        status.textContent =
-          error.name === "TimeoutError" ||
-          error.name === "TypeError"
-            ? "Resultado no confirmado. Actualiza el listado antes de reintentar."
-            : error.message;
+        status.textContent = captured
+          ? "Registro pendiente. No vuelvas a ingresarlo."
+          : "No fue posible confirmar el guardado local. Revisa antes de repetir.";
       }
 
     } finally {
@@ -501,7 +661,14 @@ async function inicializarVehiculosMovilidadGRUK(root, scope) {
     }
   };
 
-  await load();
+  if (navigator.onLine !== false) {
+    await reconnect();
+  } else {
+    status.textContent =
+      "Modo sin conexión. Puedes registrar vehículos pendientes.";
+    listStatus.textContent =
+      "Listado del servidor no disponible sin conexión.";
+  }
 }
 
 async function inicializarModuloGRUK(nombreModulo) {
