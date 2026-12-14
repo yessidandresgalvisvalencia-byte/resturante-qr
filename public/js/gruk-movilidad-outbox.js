@@ -464,6 +464,240 @@
     }
   }
 
+
+  function canonicalRecord(value) {
+    if (value === null ||
+        typeof value === "string" ||
+        typeof value === "boolean" ||
+        Number.isSafeInteger(value)) {
+      return JSON.stringify(value);
+    }
+
+    if (!value || typeof value !== "object" ||
+        Array.isArray(value) ||
+        ![Object.prototype, null].includes(
+          Object.getPrototypeOf(value)
+        )) {
+      fail("MOVILIDAD_CONFIRMATION_PAYLOAD_INVALID");
+    }
+
+    return "{" + Object.keys(value).sort().map(key => {
+      const descriptor =
+        Object.getOwnPropertyDescriptor(value, key);
+
+      if (!descriptor ||
+          !Object.prototype.hasOwnProperty.call(
+            descriptor, "value"
+          ) ||
+          ["__proto__", "constructor", "prototype"].includes(key) ||
+          /[$.\x00-\x1f]/.test(key)) {
+        fail("MOVILIDAD_CONFIRMATION_PAYLOAD_INVALID");
+      }
+
+      return JSON.stringify(key) + ":" +
+        canonicalRecord(descriptor.value);
+    }).join(",") + "}";
+  }
+
+  async function confirmationHash(value, cryptoSource) {
+    if (!cryptoSource?.subtle) {
+      fail("MOVILIDAD_CRYPTO_REQUIRED");
+    }
+
+    const bytes = new TextEncoder().encode(
+      canonicalRecord(value)
+    );
+
+    if (bytes.length > 16384) {
+      fail("MOVILIDAD_CONFIRMATION_PAYLOAD_INVALID");
+    }
+
+    const digest = await cryptoSource.subtle.digest(
+      "SHA-256",
+      bytes
+    );
+
+    return Array.from(new Uint8Array(digest))
+      .map(byte => byte.toString(16).padStart(2, "0"))
+      .join("");
+  }
+
+  async function validateConfirmation({
+    context,
+    operation,
+    confirmation,
+    cryptoSource = root.crypto
+  }) {
+    const scope = identity(context);
+
+    validateRecord(operation, scope);
+
+    const payload = snapshotPayload(operation.payload);
+    const canonicalPayload = canonicalRecord(payload);
+
+    if (canonicalPayload !==
+        canonicalRecord(operation.payload)) {
+      fail("MOVILIDAD_CONFIRMATION_PAYLOAD_INVALID");
+    }
+
+    if (confirmation?.status !== "SERVER_CONFIRMED" ||
+        confirmation.serverConfirmed !== true ||
+        confirmation.eventId !== operation.eventId ||
+        typeof confirmation.vehicleId !== "string" ||
+        !ID.test(confirmation.vehicleId)) {
+      fail("MOVILIDAD_CONFIRMATION_INVALID");
+    }
+
+    const receipt = Object.freeze({
+      eventId: confirmation.eventId,
+      vehicleId: confirmation.vehicleId.toLowerCase(),
+      operationKey: confirmation.operationKey,
+      payloadHash: confirmation.payloadHash
+    });
+
+    const expectedKey = await confirmationHash({
+      ...scope,
+      tipo: "MOVILIDAD_VEHICULO_REGISTRADO",
+      eventId: operation.eventId
+    }, cryptoSource);
+
+    const expectedHash = await confirmationHash(
+      payload,
+      cryptoSource
+    );
+
+    if (receipt.operationKey !== expectedKey ||
+        receipt.payloadHash !== expectedHash) {
+      fail("MOVILIDAD_CONFIRMATION_HASH_MISMATCH");
+    }
+
+    return Object.freeze({
+      scope,
+      receipt,
+      canonicalPayload
+    });
+  }
+
+  async function markConfirmed({
+    context,
+    operation,
+    confirmation,
+    isSessionCurrent,
+    cryptoSource = root.crypto
+  }) {
+    requireSession(isSessionCurrent);
+
+    const verified = await validateConfirmation({
+      context,
+      operation,
+      confirmation,
+      cryptoSource
+    });
+
+    requireSession(isSessionCurrent);
+
+    const { scope, receipt, canonicalPayload } = verified;
+
+    const key = [
+      tenantKey(scope),
+      receipt.eventId
+    ];
+
+    const db = await open();
+
+    try {
+      requireSession(isSessionCurrent);
+
+      const committed = await transaction(
+        db,
+        "readwrite",
+        (store, setResult, tx) => {
+          const request = store.get(key);
+
+          request.onsuccess = () => {
+            try {
+              requireSession(isSessionCurrent);
+
+              const record = request.result;
+
+              if (!record) {
+                fail("MOVILIDAD_RECORD_NOT_FOUND");
+              }
+
+              // Validate the original record regardless of
+              // whether another tab already confirmed it.
+              validateRecord({
+                ...record,
+                syncStatus: "pending"
+              }, scope);
+
+              if (record.eventId !== receipt.eventId ||
+                  canonicalRecord(record.payload) !==
+                    canonicalPayload) {
+                fail("MOVILIDAD_RECORD_CHANGED");
+              }
+
+              const result = Object.freeze({
+                committed: true,
+                eventId: receipt.eventId,
+                vehicleId: receipt.vehicleId
+              });
+
+              if (record.syncStatus === "confirmed") {
+                const previous = record.confirmation;
+
+                if (!previous ||
+                    previous.eventId !== receipt.eventId ||
+                    previous.vehicleId !== receipt.vehicleId ||
+                    previous.operationKey !== receipt.operationKey ||
+                    previous.payloadHash !== receipt.payloadHash) {
+                  fail("MOVILIDAD_CONFIRMATION_CONFLICT");
+                }
+
+                setResult(result);
+                return;
+              }
+
+              if (record.syncStatus !== "pending") {
+                fail("MOVILIDAD_RECORD_STATE_INVALID");
+              }
+
+              requireSession(isSessionCurrent);
+
+              const write = store.put({
+                ...record,
+                syncStatus: "confirmed",
+                confirmation: {
+                  ...receipt,
+                  confirmedAt: new Date().toISOString()
+                }
+              });
+
+              write.onsuccess = () => {
+                try {
+                  requireSession(isSessionCurrent);
+                  setResult(result);
+                } catch {
+                  tx.abort();
+                }
+              };
+
+            } catch {
+              tx.abort();
+            }
+          };
+        }
+      );
+
+      requireSession(isSessionCurrent);
+
+      return committed;
+
+    } finally {
+      db.close();
+    }
+  }
+
   const api = Object.freeze({
     identity,
     tenantKey,
@@ -472,7 +706,9 @@
     createOperation,
     validateRecord,
     enqueue,
-    listPending
+    listPending,
+    validateConfirmation,
+    markConfirmed
   });
 
   if (typeof module === "object" && module.exports) {
