@@ -27,6 +27,19 @@ const empresaSchema = new mongoose.Schema(
       default: "restaurante"
     },
 
+    actividadEconomica: {
+      type: String,
+      enum: ["mensajeria_movilidad", null],
+      default: null,
+      validate: {
+        validator: function (value) {
+          return value == null ||
+            this.tipoNegocio === "servicios";
+        },
+        message: "Actividad incompatible con el sector"
+      }
+    },
+
     correo: {
       type: String,
       required: true,

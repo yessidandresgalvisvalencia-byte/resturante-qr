@@ -13,6 +13,17 @@
 <fieldset hidden><h2>Configura tu empresa</h2><p class="muted">Selecciona la actividad que mejor describe tu negocio.</p>
 <label for="empresa">Nombre de la empresa</label><input id="empresa" required minlength="2" maxlength="160" autocomplete="organization">
 <label for="tipo">Tipo de negocio</label><select id="tipo" required><option value="" selected disabled>Selecciona tu actividad</option><option value="restaurante">Restaurante / gastronomía</option><option value="retail">Retail / comercio</option><option value="servicios">Servicios</option><option value="otro">Otro tipo de negocio</option></select>
+<div id="grukActividadEconomica" hidden>
+  <label for="actividadEconomica">
+    Actividad económica
+  </label>
+  <select id="actividadEconomica" disabled>
+    <option value="">Servicios generales</option>
+    <option value="mensajeria_movilidad">
+      Mensajería y Movilidad
+    </option>
+  </select>
+</div>
 <p id="perfil" class="note" aria-live="polite">Selecciona una actividad para continuar.</p>
 <label for="correo">Correo empresarial</label><input id="correo" type="email" required maxlength="254" autocomplete="email"></fieldset>
 <fieldset hidden><h2>Tu sede principal</h2><p class="muted">Define el punto de partida de tu operación.</p>
@@ -26,5 +37,34 @@
 const perfiles={restaurante:"Operación gastronómica.",retail:"Comercio y gestión de productos.",servicios:"Prestación de servicios.",otro:"Actividad empresarial general, sin asumir gastronomía."};
 function mostrar(n){step=n;fields.forEach((f,i)=>{f.hidden=i!==n;f.disabled=i!==n});steps.forEach((s,i)=>i===n?s.setAttribute("aria-current","step"):s.removeAttribute("aria-current"));$("atras").hidden=n===0;$("continuar").textContent=n===2?"Crear cuenta gratis":"Continuar";$("msg").textContent="";if(n===2)$("resumen").textContent=$("empresa").value+" · "+$("tipo").selectedOptions[0].textContent+" · Acceso gratuito por ahora";}
 $("tipo").onchange=()=>{$("perfil").textContent=perfiles[$("tipo").value]||"Selecciona una actividad."};$("atras").onclick=()=>{if(!busy)mostrar(step-1)};mostrar(0);
-$("f").onsubmit=async e=>{e.preventDefault();if(busy)return;if(step<2){mostrar(step+1);fields[step].querySelector("input,select").focus();return}for(let i=0;i<fields.length;i++){fields[i].disabled=false;const invalid=[...fields[i].querySelectorAll("input,select")].find(el=>!el.checkValidity());if(invalid){mostrar(i);invalid.reportValidity();return}}mostrar(2);busy=true;$("continuar").disabled=true;$("atras").disabled=true;$("msg").textContent="Creando tu empresa…";try{const r=await fetch("/api/onboarding/empresa",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nombreEmpresa:$("empresa").value,tipoNegocio:$("tipo").value,correo:$("correo").value,nombreDueno:$("dueno").value,usuario:$("usuario").value,password:$("password").value,nombreSede:$("sede").value,direccion:$("direccion").value,empleadosActuales:Number($("empleados").value)})});const j=await r.json();if(!r.ok||!j.ok)throw new Error(j.error||"No fue posible crear la empresa");sessionStorage.setItem("gruk_onboarding_empresa",JSON.stringify(j.onboarding));$("password").value="";location.assign("/login-empresa.html")}catch(x){$("msg").textContent=x.message;busy=false;$("continuar").disabled=false;$("atras").disabled=false}};
-</script></body></html>
+$("f").onsubmit=async e=>{e.preventDefault();if(busy)return;if(step<2){mostrar(step+1);fields[step].querySelector("input,select").focus();return}for(let i=0;i<fields.length;i++){fields[i].disabled=false;const invalid=[...fields[i].querySelectorAll("input,select")].find(el=>!el.checkValidity());if(invalid){mostrar(i);invalid.reportValidity();return}}mostrar(2);busy=true;$("continuar").disabled=true;$("atras").disabled=true;$("msg").textContent="Creando tu empresa…";try{const r=await fetch("/api/onboarding/empresa",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nombreEmpresa:$("empresa").value,tipoNegocio:$("tipo").value,actividadEconomica:$("tipo").value==="servicios"?($("actividadEconomica").value||null):null,correo:$("correo").value,nombreDueno:$("dueno").value,usuario:$("usuario").value,password:$("password").value,nombreSede:$("sede").value,direccion:$("direccion").value,empleadosActuales:Number($("empleados").value)})});const j=await r.json();if(!r.ok||!j.ok)throw new Error(j.error||"No fue posible crear la empresa");sessionStorage.setItem("gruk_onboarding_empresa",JSON.stringify(j.onboarding));$("password").value="";location.assign("/login-empresa.html")}catch(x){$("msg").textContent=x.message;busy=false;$("continuar").disabled=false;$("atras").disabled=false}};
+</script><script>
+(function () {
+  "use strict";
+
+  const sector = document.getElementById("tipo");
+  const container = document.getElementById(
+    "grukActividadEconomica"
+  );
+  const activity = document.getElementById(
+    "actividadEconomica"
+  );
+
+  function synchronizeActivity() {
+    const services = sector.value === "servicios";
+
+    container.hidden = !services;
+    activity.disabled = !services;
+
+    if (!services) activity.value = "";
+  }
+
+  sector.addEventListener(
+    "change",
+    synchronizeActivity
+  );
+
+  synchronizeActivity();
+})();
+</script>
+</body></html>
