@@ -57,6 +57,71 @@
 .gruk-movilidad-workspace [hidden] {
   display: none !important;
 }
+
+.gruk-movilidad-workspace .mov-form-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 18px;
+  margin: 20px 0;
+}
+
+.gruk-movilidad-workspace .mov-form-grid label {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--gruk-corporate-muted, #b8ccd8);
+}
+
+.gruk-movilidad-workspace .mov-form-grid input,
+.gruk-movilidad-workspace .mov-form-grid select {
+  width: 100%;
+  min-height: 42px;
+  box-sizing: border-box;
+  background: var(--gruk-corporate-bg, #0b1922);
+  color: var(--gruk-corporate-text, #f0f6fa);
+  border: 1px solid
+    var(--gruk-corporate-border, #29404b);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color-scheme: dark;
+  font: inherit;
+}
+
+.gruk-movilidad-workspace .mov-primary {
+  background: var(--gruk-corporate-accent, #00d8c2);
+  color: #0b1922;
+  border: 0;
+  border-radius: 8px;
+  padding: 13px 22px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gruk-movilidad-workspace button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.gruk-movilidad-workspace input:focus,
+.gruk-movilidad-workspace select:focus {
+  outline: 2px solid
+    var(--gruk-corporate-accent, #00d8c2);
+  outline-offset: 2px;
+}
+
+.gruk-movilidad-workspace .mov-vehicle {
+  border: 1px solid
+    var(--gruk-corporate-border, #29404b);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.gruk-movilidad-workspace .mov-vehicle p {
+  margin: 6px 0;
+}
+
 </style>
 
 <header class="mov-header">
@@ -71,15 +136,124 @@
 
 <section class="mov-card">
   <h3>Unidad productiva</h3>
-  <p>
-    El registro de vehículos, sus características,
-    financiación y modalidad de propiedad se habilitará
-    en la siguiente implementación.
-  </p>
-  <p>
-    Todavía no existen indicadores certificados
-    de vehículos, recorridos o rentabilidad por kilómetro.
-  </p>
+  <p>Registra los vehículos utilizados para generar ingresos.</p>
+
+  <form id="grukMovilidadForm" autocomplete="off">
+
+    <div class="mov-form-grid">
+
+      <label>Tipo de vehículo
+        <select name="tipo" required>
+          <option value="">Seleccionar</option>
+          <option value="motocicleta">Motocicleta</option>
+          <option value="automovil">Automóvil</option>
+        </select>
+      </label>
+
+      <label>Marca
+        <input name="marca" maxlength="80" required>
+      </label>
+
+      <label>Modelo o referencia
+        <input name="modelo" maxlength="100" required>
+      </label>
+
+      <label>Placa
+        <input name="placa" minlength="5" maxlength="8"
+          pattern="[A-Za-z0-9]{5,8}" required>
+      </label>
+
+      <label>Año del modelo
+        <input name="anio" type="number"
+          min="1900" step="1" required>
+      </label>
+
+      <label>Combustible
+        <select name="combustible" required>
+          <option value="">Seleccionar</option>
+          <option value="gasolina">Gasolina</option>
+          <option value="diesel">Diésel</option>
+          <option value="electrico">Eléctrico</option>
+          <option value="hibrido">Híbrido</option>
+          <option value="gas">Gas</option>
+          <option value="otro">Otro</option>
+        </select>
+      </label>
+
+      <label>Cilindraje (cc), si aplica
+        <input name="cilindrajeCC" type="number"
+          min="1" max="20000" step="1">
+      </label>
+
+      <label>Modalidad de propiedad
+        <select name="propiedad" required>
+          <option value="">Seleccionar</option>
+          <option value="propio">Propio</option>
+          <option value="financiado">Financiado</option>
+          <option value="arrendado">Arrendado</option>
+          <option value="tercero">De un tercero</option>
+        </select>
+      </label>
+
+      <label>Kilometraje inicial
+        <input name="kilometrajeInicial" type="number"
+          min="0" step="1" required>
+      </label>
+
+      <label>Kilometraje actual
+        <input name="kilometrajeActual" type="number"
+          min="0" step="1" required>
+      </label>
+
+      <label>Valor comercial (unidades monetarias menores)
+        <input name="valorComercialMinor" type="number"
+          min="0" step="1">
+      </label>
+
+      <label>Valor de adquisición (unidades monetarias menores)
+        <input name="valorAdquisicionMinor" type="number"
+          min="0" step="1">
+      </label>
+
+      <label>Fecha de adquisición
+        <input name="fechaAdquisicion" type="date">
+      </label>
+
+    </div>
+
+    <p>
+      Para COP, registra los valores en centavos.
+      Ejemplo: $7.000.000 equivalen a 700000000 centavos.
+      Si desconoces un valor, deja el campo vacío.
+    </p>
+
+    <button type="submit" class="mov-primary" disabled>
+      Registrar vehículo
+    </button>
+
+    <p id="grukMovilidadEstado"
+      role="status" aria-live="polite"></p>
+
+  </form>
+</section>
+
+<section class="mov-card">
+
+  <h3>Vehículos registrados</h3>
+
+  <button type="button" class="mov-link"
+    id="grukMovilidadActualizar" disabled>
+    Actualizar vehículos
+  </button>
+
+  <p id="grukMovilidadListadoEstado"
+    role="status" aria-live="polite"></p>
+
+  <div id="grukMovilidadListado" class="mov-grid"></div>
+
+  <p>Todavía no existen indicadores certificados
+    de recorridos o rentabilidad por kilómetro.</p>
+
 </section>
 
 <section>
@@ -138,4 +312,4 @@
   </div>
 </section>
 
-</section>\n
+</section>

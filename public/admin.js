@@ -201,6 +201,309 @@ async function cargarModuloGRUK(nombreModulo) {
   }
 }
 
+
+async function inicializarVehiculosMovilidadGRUK(root, scope) {
+
+  const form = root.querySelector("#grukMovilidadForm");
+  const status = root.querySelector("#grukMovilidadEstado");
+  const list = root.querySelector("#grukMovilidadListado");
+  const listStatus = root.querySelector("#grukMovilidadListadoEstado");
+  const refresh = root.querySelector("#grukMovilidadActualizar");
+
+  if (!form || !status || !list || !listStatus || !refresh) return;
+
+  if (form.dataset.movilidadInicializada === "true") return;
+
+  const submit = form.querySelector('[type="submit"]');
+
+  if (!submit) return;
+
+  form.dataset.movilidadInicializada = "true";
+
+  const token = localStorage.getItem("grukAuthToken");
+
+  const active = () =>
+    root.isConnected &&
+    adminReadyGRUK === true &&
+    contextoEmpresaGRUK === scope &&
+    Boolean(token) &&
+    token === localStorage.getItem("grukAuthToken") &&
+    GRUKModuleRegistry.enabled("movilidad", scope);
+
+  if (!active()) return;
+
+  form.elements.anio.max = String(
+    new Date().getFullYear() + 1
+  );
+
+  const today = new Date();
+  const localDate = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0")
+  ].join("-");
+
+  form.elements.fechaAdquisicion.max = localDate;
+
+  const endpoint = "/api/movilidad/vehiculos";
+
+  let busy = false;
+  let loading = false;
+
+  function controls() {
+    submit.disabled = !active() || busy || loading;
+    refresh.disabled = !active() || busy || loading;
+  }
+
+  async function request(options = {}) {
+
+    if (!active()) throw new Error("Sesión no autorizada");
+
+    const response = await grukFetch(endpoint, {
+      ...options,
+      cache: "no-store",
+      redirect: "error",
+      signal: AbortSignal.timeout(15000)
+    });
+
+    if (!active()) throw new Error("Sesión modificada");
+
+    let data;
+
+    try {
+      data = await response.json();
+    } catch {
+      throw new Error("Respuesta del servidor no disponible");
+    }
+
+    if (!response.ok || data.ok !== true) {
+
+      const messages = {
+        400: "Revisa los datos del vehículo.",
+        401: "Tu sesión ha expirado.",
+        403: "No tienes autorización para esta operación.",
+        409: "Existe un conflicto de registro. Actualiza el listado.",
+        429: "Demasiadas solicitudes. Intenta más tarde."
+      };
+
+      throw new Error(
+        messages[response.status] ||
+        "No fue posible completar la operación."
+      );
+    }
+
+    return data;
+  }
+
+  function render(vehicles) {
+
+    if (!active()) return;
+
+    list.replaceChildren();
+
+    const ownership = {
+      propio: "Propio",
+      financiado: "Financiado",
+      arrendado: "Arrendado",
+      tercero: "De un tercero"
+    };
+
+    for (const vehicle of vehicles) {
+
+      const card = document.createElement("article");
+      card.className = "mov-vehicle";
+
+      const heading = document.createElement("h3");
+
+      heading.textContent =
+        `${vehicle.marca} ${vehicle.modelo}`;
+
+      card.appendChild(heading);
+
+      const money = value =>
+        value == null
+          ? "No registrado"
+          : `${value} unidades menores (${vehicle.moneda})`;
+
+      const fields = [
+        ["Placa", vehicle.placa],
+        ["Tipo", vehicle.tipo === "motocicleta"
+          ? "Motocicleta" : "Automóvil"],
+        ["Año", vehicle.anio],
+        ["Combustible", vehicle.combustible],
+        ["Cilindraje", vehicle.cilindrajeCC == null
+          ? "No aplica o no registrado"
+          : `${vehicle.cilindrajeCC} cc`],
+        ["Propiedad", ownership[vehicle.propiedad]
+          || "No determinada"],
+        ["Kilometraje inicial", `${vehicle.kilometrajeInicial} km`],
+        ["Kilometraje actual", `${vehicle.kilometrajeActual} km`],
+        ["Valor comercial", money(vehicle.valorComercialMinor)],
+        ["Valor de adquisición", money(vehicle.valorAdquisicionMinor)],
+        ["Fecha de adquisición", vehicle.fechaAdquisicion
+          ? String(vehicle.fechaAdquisicion).slice(0, 10)
+          : "No registrada"],
+        ["Estado", vehicle.estado === "activo"
+          ? "Activo" : "Inactivo"]
+      ];
+
+      for (const [label, value] of fields) {
+
+        const line = document.createElement("p");
+        line.textContent = `${label}: ${value}`;
+        card.appendChild(line);
+      }
+
+      list.appendChild(card);
+    }
+
+    listStatus.textContent = vehicles.length
+      ? `${vehicles.length} vehículo(s) registrado(s).`
+      : "No hay vehículos registrados en esta sede.";
+  }
+
+  async function load() {
+
+    if (!active() || loading) return;
+
+    loading = true;
+    controls();
+
+    listStatus.textContent = "Consultando vehículos...";
+    list.replaceChildren();
+
+    try {
+
+      const data = await request();
+
+      if (!Array.isArray(data.vehiculos)) {
+        throw new Error("Listado inválido");
+      }
+
+      render(data.vehiculos);
+
+    } catch {
+
+      if (active()) {
+        listStatus.textContent =
+          "No fue posible consultar los vehículos. " +
+          "Verifica tu conexión y actualiza el listado.";
+      }
+
+    } finally {
+
+      loading = false;
+      controls();
+    }
+  }
+
+  refresh.onclick = load;
+
+  form.onsubmit = async event => {
+
+    event.preventDefault();
+
+    if (!active() || busy || loading) return;
+
+    if (!form.reportValidity()) return;
+
+    const fields = new FormData(form);
+
+    const string = name =>
+      String(fields.get(name) || "").trim();
+
+    const number = name =>
+      string(name) === "" ? null : Number(string(name));
+
+    const body = {
+      tipo: string("tipo"),
+      marca: string("marca"),
+      modelo: string("modelo"),
+      placa: string("placa").toUpperCase(),
+      anio: number("anio"),
+      combustible: string("combustible"),
+      cilindrajeCC: number("cilindrajeCC"),
+      propiedad: string("propiedad"),
+      kilometrajeInicial: number("kilometrajeInicial"),
+      kilometrajeActual: number("kilometrajeActual"),
+      valorComercialMinor: number("valorComercialMinor"),
+      valorAdquisicionMinor: number("valorAdquisicionMinor"),
+      fechaAdquisicion: string("fechaAdquisicion") || null
+    };
+
+    if (
+      !Number.isSafeInteger(body.kilometrajeInicial) ||
+      !Number.isSafeInteger(body.kilometrajeActual) ||
+      body.kilometrajeActual < body.kilometrajeInicial
+    ) {
+      status.textContent =
+        "El kilometraje actual no puede ser inferior al inicial.";
+      return;
+    }
+
+    for (const key of [
+      "valorComercialMinor",
+      "valorAdquisicionMinor"
+    ]) {
+      if (
+        body[key] !== null &&
+        (!Number.isSafeInteger(body[key]) || body[key] < 0)
+      ) {
+        status.textContent = "El valor monetario no es válido.";
+        return;
+      }
+    }
+
+    if (navigator.onLine === false) {
+      status.textContent =
+        "Sin conexión. El vehículo todavía no se ha registrado.";
+      return;
+    }
+
+    busy = true;
+    controls();
+
+    status.textContent = "Registrando vehículo...";
+
+    try {
+
+      await request({
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(body)
+      });
+
+      if (!active()) return;
+
+      form.reset();
+
+      status.textContent =
+        "Registro confirmado por el servidor.";
+
+      await load();
+
+    } catch (error) {
+
+      if (active()) {
+        status.textContent =
+          error.name === "TimeoutError" ||
+          error.name === "TypeError"
+            ? "Resultado no confirmado. Actualiza el listado antes de reintentar."
+            : error.message;
+      }
+
+    } finally {
+
+      busy = false;
+      controls();
+    }
+  };
+
+  await load();
+}
+
 async function inicializarModuloGRUK(nombreModulo) {
   if (nombreModulo === "movilidad") {
     if (
@@ -226,6 +529,8 @@ async function inicializarModuloGRUK(nombreModulo) {
         contextoEmpresaGRUK.empresaNombre ||
         "Empresa autorizada";
     }
+
+    await inicializarVehiculosMovilidadGRUK(root, contextoEmpresaGRUK);
 
     for (const button of root.querySelectorAll(
       "[data-movilidad-destino]"
