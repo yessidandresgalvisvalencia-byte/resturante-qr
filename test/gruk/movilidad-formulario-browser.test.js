@@ -241,6 +241,13 @@ test(
               return json(res, 409, { ok: false });
             }
 
+            // Mantener la interrupcion durante toda la simulacion,
+            // incluso si Chromium retransmite la solicitud HTTP.
+            if (failureMode === "lost-response") {
+              res.destroy();
+              return;
+            }
+
             return json(res, 200, {
               ok: true,
               replayed: true,
@@ -580,6 +587,25 @@ test(
 
           const eventId = rows[0].eventId;
 
+          assert.equal(rows[0].payload.placa, "LST12A");
+
+          const attempts = requests.filter(
+            request => request.eventId === eventId
+          );
+
+          assert.ok(attempts.length >= 1);
+
+          assert.ok(attempts.every(
+            request => request.payload.placa === "LST12A"
+          ));
+
+          assert.equal(
+            [...vehicles.values()].filter(
+              vehicle => vehicle.placa === "LST12A"
+            ).length,
+            1
+          );
+
           failureMode = null;
 
           await refresh.click();
@@ -595,6 +621,24 @@ test(
           assert.equal(
             requests.at(-1).eventId,
             eventId
+          );
+
+          assert.ok(
+            requests.filter(
+              request => request.eventId === eventId
+            ).length > attempts.length
+          );
+
+          assert.equal(
+            [...vehicles.values()].filter(
+              vehicle => vehicle.placa === "LST12A"
+            ).length,
+            1
+          );
+
+          assert.match(
+            await list.textContent(),
+            /LST12A/
           );
 
           assert.equal((await pending()).length, 0);
