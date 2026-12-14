@@ -112,6 +112,10 @@ app.post("/api/onboarding/login", async (req,res,next)=>{
   } catch(error){return res.status(503).json({ok:false,error:"Autenticación temporalmente no disponible"});}
 });
 app.use("/api/onboarding", onboardingRoutes);
+app.use(
+  "/api/movilidad",
+  require("./routes/movilidad")
+);
 app.use("/pagos", pagosRoutes);
 app.use("/api/facturacion", facturacionRoutes); // legado: no retirar aún
 app.use("/api/facturacion-v2", facturacionCoreRoutes);
