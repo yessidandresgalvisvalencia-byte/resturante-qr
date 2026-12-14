@@ -671,6 +671,217 @@ async function inicializarVehiculosMovilidadGRUK(root, scope) {
   }
 }
 
+
+function inicializarPresupuestoMovilidadGRUK(root) {
+  const panel = root.querySelector(
+    "#grukMovilidadPresupuesto"
+  );
+
+  if (!panel || panel.dataset.inicializado) return;
+
+  panel.dataset.inicializado = "true";
+
+  const form = panel.querySelector("form");
+  const campos = form.elements;
+
+  const estado = panel.querySelector(
+    "#grukMovilidadPresupuestoEstado"
+  );
+
+  const gastos = panel.querySelector(
+    "#grukMovilidadGastosLista"
+  );
+
+  const banco = panel.querySelector(
+    "#grukMovilidadBancoVirtual"
+  );
+
+  const resumen = panel.querySelector(
+    "#grukMovilidadResumenVirtual"
+  );
+
+  const fondos = panel.querySelector(
+    "#grukMovilidadFondosVirtuales"
+  );
+
+  const formato = new Intl.NumberFormat("es-CO", {
+    style: "currency",
+    currency: "COP",
+    maximumFractionDigits: 2
+  });
+
+  function moneda(n) {
+    return formato.format(n / 100);
+  }
+
+  function numero(input) {
+    const n = Number(input.value);
+
+    if (!Number.isSafeInteger(n) || n < 0) {
+      throw new Error("Ingresa valores enteros válidos.");
+    }
+
+    return n;
+  }
+
+  function pesos(input) {
+    const n = numero(input) * 100;
+
+    if (!Number.isSafeInteger(n)) {
+      throw new Error("El importe supera el límite permitido.");
+    }
+
+    return n;
+  }
+
+  function actualizarPropiedad() {
+    const financiado = campos.propiedad.value === "financiado";
+    const tercero = campos.propiedad.value === "tercero";
+
+    panel.querySelector("[data-cuota]").hidden = !financiado;
+    panel.querySelector("[data-tercero]").hidden = !tercero;
+
+    campos.cuota.disabled = !financiado;
+    campos.tercero.disabled = !tercero;
+  }
+
+  campos.propiedad.addEventListener(
+    "change",
+    actualizarPropiedad
+  );
+
+  actualizarPropiedad();
+
+  panel.querySelector(
+    "#grukMovilidadAgregarGasto"
+  ).addEventListener("click", () => {
+    const fila = document.createElement("div");
+    fila.className = "mov-form-grid";
+    fila.dataset.gasto = "true";
+
+    const concepto = document.createElement("input");
+    concepto.type = "text";
+    concepto.placeholder = "Mecánico, repuestos, mantenimiento...";
+    concepto.setAttribute("aria-label", "Concepto del gasto");
+    concepto.maxLength = 100;
+    concepto.required = true;
+
+    const valor = document.createElement("input");
+    valor.type = "number";
+    valor.min = "0";
+    valor.step = "1";
+    valor.required = true;
+    valor.placeholder = "Valor en pesos";
+    valor.setAttribute("aria-label", "Valor del gasto");
+
+    const quitar = document.createElement("button");
+    quitar.type = "button";
+    quitar.className = "mov-link";
+    quitar.textContent = "Quitar";
+    quitar.addEventListener("click", () => fila.remove());
+
+    fila.append(concepto, valor, quitar);
+    gastos.append(fila);
+  });
+
+  function tarjeta(destino, nombre, valor) {
+    const elemento = document.createElement("div");
+    elemento.className = "mov-card";
+
+    const titulo = document.createElement("p");
+    titulo.textContent = nombre;
+
+    const cantidad = document.createElement("h3");
+    cantidad.textContent = moneda(valor);
+
+    elemento.append(titulo, cantidad);
+    destino.append(elemento);
+  }
+
+  form.addEventListener("input", () => {
+    banco.hidden = true;
+    estado.textContent = "Distribuye nuevamente para actualizar el cálculo.";
+  });
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    banco.hidden = true;
+
+    try {
+      const payload = {
+        saldoRealMinor: pesos(campos.saldo),
+        propiedad: campos.propiedad.value,
+        arriendoMensualMinor: pesos(campos.arriendo),
+        cuotaVehiculoMensualMinor: campos.cuota.disabled
+          ? 0 : pesos(campos.cuota),
+        liquidacionTerceroMensualMinor: campos.tercero.disabled
+          ? 0 : pesos(campos.tercero),
+        costoRecargaMinor: pesos(campos.gasolina),
+        kilometrosAutonomia: numero(campos.autonomia),
+        kilometrosMensuales: numero(campos.kilometros),
+        gastosVehiculo: Array.from(
+          gastos.querySelectorAll("[data-gasto]")
+        ).map((fila, i) => ({
+          id: String(i + 1),
+          nombre: fila.querySelector('input[type="text"]').value.trim(),
+          valorMinor: pesos(
+            fila.querySelector('input[type="number"]')
+          )
+        }))
+      };
+
+      const respuesta = await grukFetch(
+        "/api/movilidad/presupuesto/calcular",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }
+      );
+
+      const datos = typeof respuesta?.json === "function"
+        ? await respuesta.json()
+        : respuesta;
+
+      if (!datos?.ok) {
+        throw new Error(
+          datos?.error || "No fue posible distribuir el dinero."
+        );
+      }
+
+      if (!panel.isConnected) return;
+
+      const r = datos.presupuesto;
+
+      resumen.replaceChildren();
+      fondos.replaceChildren();
+
+      tarjeta(resumen, "Dinero informado", r.saldoRealMinor);
+      tarjeta(resumen, "Dinero por separar", r.reservadoMinor);
+      tarjeta(resumen, "Dinero libre estimado", r.disponibleMinor);
+      tarjeta(resumen, "Dinero faltante", r.faltanteMinor);
+
+      for (const fondo of r.fondos) {
+        if (fondo.pendienteMinor === 0) continue;
+
+        tarjeta(
+          fondos,
+          fondo.nombre + " — dinero por separar",
+          fondo.reservadoMinor
+        );
+      }
+
+      banco.hidden = false;
+
+      estado.textContent =
+        "Distribución estimada. No representa movimientos bancarios.";
+
+    } catch (error) {
+      estado.textContent = error.message;
+    }
+  });
+}
+
 async function inicializarModuloGRUK(nombreModulo) {
   if (nombreModulo === "movilidad") {
     if (
@@ -698,6 +909,7 @@ async function inicializarModuloGRUK(nombreModulo) {
     }
 
     await inicializarVehiculosMovilidadGRUK(root, contextoEmpresaGRUK);
+    inicializarPresupuestoMovilidadGRUK(root);
 
     for (const button of root.querySelectorAll(
       "[data-movilidad-destino]"

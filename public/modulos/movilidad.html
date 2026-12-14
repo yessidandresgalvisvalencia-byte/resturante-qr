@@ -134,6 +134,85 @@
   </p>
 </header>
 
+
+<section class="mov-card" id="grukMovilidadPresupuesto">
+  <h3>Distribución de ingresos</h3>
+  <p>Organiza tu dinero según tus gastos y obligaciones.</p>
+
+  <form id="grukMovilidadPresupuestoForm">
+    <div class="mov-form-grid">
+      <label>Dinero disponible ($ COP)
+        <input name="saldo" type="number"
+          min="0" step="1" required>
+      </label>
+
+      <label>Tipo de propiedad del vehículo
+        <select name="propiedad" required>
+          <option value="propio">Propio</option>
+          <option value="financiado">Financiado</option>
+          <option value="arrendado">Arrendado</option>
+          <option value="tercero">De otra persona</option>
+        </select>
+      </label>
+
+      <label>Arriendo mensual ($ COP)
+        <input name="arriendo" type="number"
+          min="0" step="1" value="0" required>
+      </label>
+
+      <label data-cuota hidden>Cuota mensual del vehículo ($ COP)
+        <input name="cuota" type="number"
+          min="0" step="1" value="0">
+      </label>
+
+      <label data-tercero hidden>Liquidación mensual a otra persona ($ COP)
+        <input name="tercero" type="number"
+          min="0" step="1" value="0">
+      </label>
+
+      <label>Valor de una tanqueada ($ COP)
+        <input name="gasolina" type="number"
+          min="0" step="1" value="0" required>
+      </label>
+
+      <label>Kilómetros que dura la gasolina
+        <input name="autonomia" type="number"
+          min="0" step="1" value="0" required>
+      </label>
+
+      <label>Kilómetros recorridos al mes
+        <input name="kilometros" type="number"
+          min="0" step="1" value="0" required>
+      </label>
+    </div>
+
+    <h4>Gastos del vehículo</h4>
+
+    <div id="grukMovilidadGastosLista"></div>
+
+    <button type="button" class="mov-link"
+      id="grukMovilidadAgregarGasto">
+      Agregar gasto
+    </button>
+
+    <button type="submit" class="mov-primary">
+      Distribuir dinero
+    </button>
+  </form>
+
+  <p id="grukMovilidadPresupuestoEstado"
+    role="status" aria-live="polite">
+    Simulación financiera. No modifica tu saldo bancario.
+  </p>
+
+  <div id="grukMovilidadBancoVirtual" hidden>
+    <h3>Mi cuenta virtual</h3>
+    <div class="mov-grid"
+      id="grukMovilidadResumenVirtual"></div>
+    <div id="grukMovilidadFondosVirtuales"></div>
+  </div>
+</section>
+
 <section class="mov-card">
   <h3>Unidad productiva</h3>
   <p>Registra los vehículos utilizados para generar ingresos.</p>

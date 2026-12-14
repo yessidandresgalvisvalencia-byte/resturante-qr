@@ -203,6 +203,84 @@ function crearRouter({
     }
   });
 
+
+  router.post("/presupuesto/calcular", async (req, res) => {
+    const {
+      calcularPresupuesto
+    } = require("../core/movilidad/presupuesto.service");
+
+    try {
+      const scope = req.movilidadScope;
+
+      if (!scope || !scope.empresaId || !scope.sedeId) {
+        return res.status(403).json({
+          ok: false,
+          error: "Acceso no autorizado"
+        });
+      }
+
+      const body = req.body;
+
+      if (!body || typeof body !== "object" ||
+          Array.isArray(body)) {
+        return res.status(400).json({
+          ok: false,
+          error: "Datos invalidos"
+        });
+      }
+
+      const permitidos = new Set([
+        "saldoRealMinor",
+        "propiedad",
+        "arriendoMensualMinor",
+        "cuotaVehiculoMensualMinor",
+        "liquidacionTerceroMensualMinor",
+        "costoRecargaMinor",
+        "kilometrosAutonomia",
+        "kilometrosMensuales",
+        "gastosVehiculo"
+      ]);
+
+      if (Object.keys(body).some(
+        key => !permitidos.has(key)
+      )) {
+        return res.status(400).json({
+          ok: false,
+          error: "Campos no permitidos"
+        });
+      }
+
+      if (!Array.isArray(body.gastosVehiculo) ||
+          body.gastosVehiculo.length > 100 ||
+          body.gastosVehiculo.some(g =>
+            !g || typeof g !== "object" ||
+            typeof g.id !== "string" ||
+            typeof g.nombre !== "string" ||
+            g.id.length > 100 ||
+            g.nombre.length > 100
+          )) {
+        return res.status(400).json({
+          ok: false,
+          error: "Gastos invalidos"
+        });
+      }
+
+      const presupuesto = calcularPresupuesto(body);
+
+      return res.json({
+        ok: true,
+        naturaleza: "SIMULACION_NO_CONTABLE",
+        presupuesto
+      });
+
+    } catch (error) {
+      return res.status(400).json({
+        ok: false,
+        error: "Revisa los valores de ingresos, kilometraje y obligaciones."
+      });
+    }
+  });
+
   router.get("/vehiculos", async (req, res) => {
 
     try {
