@@ -12,6 +12,18 @@ const dineroValido = value =>
   (Number.isSafeInteger(value) && value >= 0);
 
 const vehiculoMovilidadSchema = new mongoose.Schema({
+  operationKey: {
+    type: String,
+    match: /^[a-f0-9]{64}$/,
+    immutable: true,
+    default: undefined
+  },
+  payloadHash: {
+    type: String,
+    match: /^[a-f0-9]{64}$/,
+    immutable: true,
+    default: undefined
+  },
   tipo: {
     type: String,
     enum: ["motocicleta", "automovil"],

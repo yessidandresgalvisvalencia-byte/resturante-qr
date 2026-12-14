@@ -242,6 +242,11 @@ function crearRouter({
 
   router.post("/vehiculos", async (req, res) => {
 
+    const {
+      buildOperationIdentity,
+      classifyReplay
+    } = require("../core/offline/offlineMovilidadIdentity.contract");
+
     try {
 
       const scope = req.movilidadScope;
@@ -259,6 +264,74 @@ function crearRouter({
         });
       }
 
+      const eventId = req.get("Idempotency-Key");
+
+      let operation = null;
+
+      if (eventId !== undefined) {
+        try {
+          operation = buildOperationIdentity({
+            context: {
+              empresaId: scope.empresaId,
+              sedeId: scope.sedeId,
+              actorId: scope.usuarioId
+            },
+            eventId,
+            payload: req.body
+          });
+        } catch {
+          return res.status(400).json({
+            ok: false,
+            error: "Identidad de operación inválida"
+          });
+        }
+      }
+
+      async function findReplay() {
+
+        if (!operation) return null;
+
+        const stored = await SedeModel.findOne({
+          _id: scope.sedeId,
+          empresaId: scope.empresaId,
+          "movilidad.vehiculos.operationKey":
+            operation.operationKey
+        }).select("movilidad.vehiculos").lean();
+
+        return stored?.movilidad?.vehiculos?.find(
+          item =>
+            item.operationKey === operation.operationKey &&
+            String(item.creadoPor) === scope.usuarioId
+        ) || null;
+      }
+
+      function replyReplay(previous) {
+
+        if (!previous) return false;
+
+        try {
+          classifyReplay(previous, operation);
+        } catch {
+          res.status(409).json({
+            ok: false,
+            error: "MOVILIDAD_EVENT_CONFLICT"
+          });
+          return true;
+        }
+
+        res.status(200).json({
+          ok: true,
+          replayed: true,
+          vehiculo: previous
+        });
+
+        return true;
+      }
+
+      if (operation && replyReplay(await findReplay())) {
+        return;
+      }
+
       const candidate = new SedeModel({
         empresaId: scope.empresaId,
         nombreSede: "Validación temporal",
@@ -266,6 +339,10 @@ function crearRouter({
         movilidad: {
           vehiculos: [{
             ...value,
+            ...(operation ? {
+              operationKey: operation.operationKey,
+              payloadHash: operation.payloadHash
+            } : {}),
             moneda: scope.moneda,
             creadoPor: scope.usuarioId
           }]
@@ -289,6 +366,12 @@ function crearRouter({
 
         _id: scope.sedeId,
         empresaId: scope.empresaId,
+
+        ...(operation ? {
+          "movilidad.vehiculos.operationKey": {
+            $ne: operation.operationKey
+          }
+        } : {}),
 
         "movilidad.vehiculos.placa": {
           $ne: vehiculo.placa
@@ -321,6 +404,11 @@ function crearRouter({
       });
 
       if (result.modifiedCount !== 1) {
+
+        if (operation && replyReplay(await findReplay())) {
+          return;
+        }
+
         return res.status(409).json({
           ok: false,
           error:
