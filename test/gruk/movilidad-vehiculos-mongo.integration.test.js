@@ -108,10 +108,15 @@ test("Movilidad: persistencia real, concurrencia y aislamiento empresarial", {
     async function request(path, {
       token,
       method = "GET",
-      body
+      body,
+      idempotencyKey
     } = {}) {
 
       const headers = {};
+
+      if (idempotencyKey !== undefined) {
+        headers["Idempotency-Key"] = idempotencyKey;
+      }
 
       if (token) {
         headers.Authorization = "Bearer " + token;
@@ -460,6 +465,176 @@ test("Movilidad: persistencia real, concurrencia y aislamiento empresarial", {
       );
     });
 
+
+    const offlineKey = "01ARZ3NDEKTSV4RRFFQ69G5FAV";
+    const offlineBody = datos({ placa: "OFF12A" });
+
+    const enviarOffline = (
+      token = A.token,
+      body = offlineBody,
+      key = offlineKey
+    ) => request(endpoint, {
+      token,
+      method: "POST",
+      body,
+      idempotencyKey: key
+    });
+
+    await t.test("15. Idempotencia concurrente real", async () => {
+
+      const responses = await Promise.all(
+        Array.from({ length: 10 }, () =>
+          enviarOffline()
+        )
+      );
+
+      assert.equal(
+        responses.filter(r => r.status === 201).length,
+        1,
+        JSON.stringify(responses)
+      );
+
+      assert.equal(
+        responses.filter(r => r.status === 200).length,
+        9,
+        JSON.stringify(responses)
+      );
+
+      for (const response of responses) {
+        assert.equal(response.data.ok, true);
+
+        if (response.status === 200) {
+          assert.equal(response.data.replayed, true);
+        }
+      }
+
+      const sede = await Sede.findById(A.sedeId).lean();
+
+      const vehicles = sede.movilidad.vehiculos.filter(
+        vehicle => vehicle.placa === "OFF12A"
+      );
+
+      assert.equal(vehicles.length, 1);
+      assert.match(vehicles[0].operationKey, /^[a-f0-9]{64}$/);
+      assert.match(vehicles[0].payloadHash, /^[a-f0-9]{64}$/);
+    });
+
+    await t.test("16. Recuperacion de respuesta perdida", async () => {
+
+      const before = await Sede.findById(A.sedeId).lean();
+
+      const vehicle = before.movilidad.vehiculos.find(
+        item => item.placa === "OFF12A"
+      );
+
+      assert.ok(vehicle);
+
+      const replay = await enviarOffline();
+
+      assert.equal(replay.status, 200);
+      assert.equal(replay.data.replayed, true);
+
+      assert.equal(
+        String(replay.data.vehiculo._id),
+        String(vehicle._id)
+      );
+
+      const after = await Sede.findById(A.sedeId).lean();
+
+      assert.deepEqual(
+        after.movilidad.vehiculos,
+        before.movilidad.vehiculos
+      );
+    });
+
+    await t.test("17. Rechaza modificacion de contenido", async () => {
+
+      const result = await enviarOffline(
+        A.token,
+        {
+          ...offlineBody,
+          kilometrajeActual: 1300
+        }
+      );
+
+      assert.equal(result.status, 409);
+
+      const sede = await Sede.findById(A.sedeId).lean();
+
+      const vehicle = sede.movilidad.vehiculos.find(
+        item => item.placa === "OFF12A"
+      );
+
+      assert.equal(vehicle.kilometrajeActual, 1200);
+    });
+
+    await t.test("18. Rechaza identidad offline invalida", async () => {
+
+      const result = await enviarOffline(
+        A.token,
+        datos({ placa: "BAD99A" }),
+        "identidad-invalida"
+      );
+
+      assert.equal(result.status, 400);
+
+      const sede = await Sede.findById(A.sedeId).lean();
+
+      assert.equal(
+        sede.movilidad.vehiculos.some(
+          item => item.placa === "BAD99A"
+        ),
+        false
+      );
+    });
+
+    await t.test("19. Identidad aislada entre empresas", async () => {
+
+      const result = await enviarOffline(B.token);
+
+      assert.equal(result.status, 201);
+
+      const siteA = await Sede.findById(A.sedeId).lean();
+      const siteB = await Sede.findById(B.sedeId).lean();
+
+      const first = siteA.movilidad.vehiculos.find(
+        item => item.placa === "OFF12A"
+      );
+
+      const second = siteB.movilidad.vehiculos.find(
+        item => item.placa === "OFF12A"
+      );
+
+      assert.ok(first);
+      assert.ok(second);
+
+      assert.notEqual(
+        first.operationKey,
+        second.operationKey
+      );
+
+      assert.notEqual(
+        String(first._id),
+        String(second._id)
+      );
+
+      assert.equal(
+        String(second.creadoPor),
+        String(B.usuarioId)
+      );
+    });
+
+    await t.test("20. Placa duplicada con otra identidad", async () => {
+
+      const result = await enviarOffline(
+        A.token,
+        offlineBody,
+        "01ARZ3NDEKTSV4RRFFQ69G5FAW"
+      );
+
+      assert.equal(result.status, 409);
+    });
+
     await t.test("13. Revocación real de sesión", async () => {
 
       await Usuario.updateOne(
@@ -484,14 +659,14 @@ test("Movilidad: persistencia real, concurrencia y aislamiento empresarial", {
       const siteB = await Sede.findById(B.sedeId).lean();
       const siteC = await Sede.findById(C.sedeId).lean();
 
-      assert.equal(siteA.movilidad.vehiculos.length, 2);
-      assert.equal(siteB.movilidad?.vehiculos?.length ?? 0, 0);
+      assert.equal(siteA.movilidad.vehiculos.length, 3);
+      assert.equal(siteB.movilidad?.vehiculos?.length ?? 0, 1);
       assert.equal(siteC.movilidad?.vehiculos?.length ?? 0, 0);
 
       const plates = siteA.movilidad.vehiculos
         .map(v => v.placa).sort();
 
-      assert.deepEqual(plates, ["ABC12D", "XYZ98A"]);
+      assert.deepEqual(plates, ["ABC12D", "OFF12A", "XYZ98A"]);
     });
 
   } finally {
