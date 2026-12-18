@@ -13,7 +13,7 @@
     "evidenciaIndependienteNueva": false
   },
   "alcance": "Conservación recuperable de preparación V2 y revisión cifrada; no escritor de rotación",
-  "estado": "EN_VALIDACION",
+  "estado": "PREPARACION_RECUPERABLE_PUBLICADA_CI_VERDE_ROTACION_V2_BLOQUEADA",
   "criterios": [
     "Confirmación/activación V2/cotejos propios y conservación C1",
     "Revisión y su índice conservados antes de marca; originales/catalogo/control intactos",
@@ -59,7 +59,104 @@
       "durationMs": 275.32631
     }
   },
-  "ciFuente": null,
+  "ciFuente": {
+    "runs": [
+      {
+        "id": 50214122772,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "dfc5572e85242e2c925c93dbb9d87d9b02ed5756",
+        "run_attempt": 1,
+        "html_url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50214122772"
+      },
+      {
+        "id": 50214122624,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "dfc5572e85242e2c925c93dbb9d87d9b02ed5756",
+        "run_attempt": 1,
+        "html_url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50214122624"
+      }
+    ],
+    "jobs": [
+      {
+        "id": 154865547212,
+        "name": "probar-parches-http-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154865547469,
+        "name": "browser-recuperacion-personal-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154865547786,
+        "name": "evaluar-remediacion-restante-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154865547900,
+        "name": "test-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154865547923,
+        "name": "probar-parche-proxy-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154865547988,
+        "name": "redis-integration-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154865548073,
+        "name": "mongo-integration-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154865548518,
+        "name": "mongo-privileges-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154865546996,
+        "name": "concurrencia-mongo",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154865547473,
+        "name": "auditoria-dependencias",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154865547927,
+        "name": "auditoria-desarrollo",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154865548136,
+        "name": "pruebas-financieras",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "success": 12,
+    "failure": 0,
+    "verde": true,
+    "gatesModificados": false
+  },
   "archivoV2Habilitado": false,
   "modificaCaja": false,
   "autorizaGasto": false,
@@ -69,5 +166,198 @@
   "custodiaIndependiente": false,
   "renderDesplegadoPorEsteLote": false,
   "merge": false,
-  "siguientePaso": "Completar evidencia CI y luego escritor V2 con fases durables/guardia renovada/cotejos propios; resolver evidencia productiva #407."
+  "siguientePaso": "Escritor/rotación V2 con fases durables sobre la preparación y guardia C1 renovada con cotejos propios; no quitar guardia existente ni usar marca como autorización. Obtener evidencia real #407 y resolver pendientes globales antes de merge/Render.",
+  "fuenteSha": "dfc5572e85242e2c925c93dbb9d87d9b02ed5756",
+  "fuenteTree": "8a31342aafcd330fb502270ef06624a8900be11b",
+  "bloquesFuncionalesCompletos": 1,
+  "ciPruebas": {
+    "modulo": {
+      "tests": 3602,
+      "pass": 3593,
+      "fail": 0,
+      "skip": 9,
+      "durationMs": 97077.029359
+    },
+    "core": {
+      "tests": 85,
+      "pass": 85,
+      "fail": 0,
+      "durationMs": 333.026747
+    },
+    "contratos": {
+      "tests": 61,
+      "pass": 61,
+      "fail": 0,
+      "durationMs": 389.197517
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "fail": 0,
+      "skip": 4,
+      "durationMs": 3546.266225
+    },
+    "mongo": {
+      "tests": 117,
+      "pass": 117,
+      "fail": 0,
+      "skip": 0,
+      "durationMs": 81726.784934
+    },
+    "backend": {
+      "tests": 33,
+      "pass": 33,
+      "fail": 0,
+      "skip": 0,
+      "durationMs": 92125.588565,
+      "finMs": 91676.02713599999,
+      "capMs": 120000,
+      "maxCasos": 2,
+      "eventos": 70,
+      "estados": {
+        "EN_COLA": 0,
+        "EN_CURSO": 0,
+        "TERMINADO": 32,
+        "ERROR": 0,
+        "CANCELADO": 0
+      },
+      "abortado": false,
+      "emisionFallida": false
+    },
+    "chromium": {
+      "tests": 18,
+      "pass": 18,
+      "fail": 0,
+      "skip": 0,
+      "durationMs": 112819.387701,
+      "casosNuevos": [
+        {
+          "ancho": 390,
+          "referencias": 11,
+          "GETPropios": 11,
+          "POST": 0,
+          "sinActivarNoPrepara": true,
+          "preparacionDurable": true,
+          "replaySinDuplicacion": true,
+          "recargaRetomaSinActivar": true,
+          "revisionCifradaDescargadaYAbierta": true,
+          "fuentesLiterales": true,
+          "catalogoNoRotado": true,
+          "escritorV2Bloqueado": true,
+          "logoutConservaOriginales": true,
+          "overflow": false,
+          "redInterceptada": true,
+          "dispositivoFisico": false
+        },
+        {
+          "ancho": 768,
+          "referencias": 11,
+          "GETPropios": 11,
+          "POST": 0,
+          "sinActivarNoPrepara": true,
+          "preparacionDurable": true,
+          "replaySinDuplicacion": true,
+          "recargaRetomaSinActivar": true,
+          "revisionCifradaDescargadaYAbierta": true,
+          "fuentesLiterales": true,
+          "catalogoNoRotado": true,
+          "escritorV2Bloqueado": true,
+          "logoutConservaOriginales": true,
+          "overflow": false,
+          "redInterceptada": true,
+          "dispositivoFisico": false
+        },
+        {
+          "ancho": 1440,
+          "referencias": 11,
+          "GETPropios": 11,
+          "POST": 0,
+          "sinActivarNoPrepara": true,
+          "preparacionDurable": true,
+          "replaySinDuplicacion": true,
+          "recargaRetomaSinActivar": true,
+          "revisionCifradaDescargadaYAbierta": true,
+          "fuentesLiterales": true,
+          "catalogoNoRotado": true,
+          "escritorV2Bloqueado": true,
+          "logoutConservaOriginales": true,
+          "overflow": false,
+          "redInterceptada": true,
+          "dispositivoFisico": false
+        }
+      ],
+      "capturas": {
+        "zipSha256": "5ed67330eb3998911620ce3f6a301ed10f35b6c5db9a21040bda3ef93727600e",
+        "capturas": [
+          {
+            "path": "modules/finanzas-personales/evidencias/capturas/r292-preparacion-archivo-recuperado-v2-390.png",
+            "sha256": "3c30d8d4b2c4d5c31a4bbf5b768f5746a45ec34fba18d5f532d67a7e9affa2a9",
+            "bytes": 13214
+          },
+          {
+            "path": "modules/finanzas-personales/evidencias/capturas/r292-preparacion-archivo-recuperado-v2-768.png",
+            "sha256": "3ab7303b625f904bc7f0f50a15058800f802bbdfb4f3aa4d7b4190e5c84adcbd",
+            "bytes": 15628
+          },
+          {
+            "path": "modules/finanzas-personales/evidencias/capturas/r292-preparacion-archivo-recuperado-v2-1440.png",
+            "sha256": "b4024b775a3f6234a65905cfed75c0f42fbeb55d25e4302bbb4488895d29415c",
+            "bytes": 14345
+          }
+        ]
+      },
+      "revisionVisualCapturas": "390/768/1440: estado de retoma legible; no auditoría manual de dispositivos reales"
+    },
+    "httpPreparacion": [
+      {
+        "JWTReal": true,
+        "reciboFuenteHTTPReal": true,
+        "referencias": 1,
+        "GETPropios": 1,
+        "POSTAgregados": 0,
+        "requiereActivacionInicial": true,
+        "preparacionIdempotente": true,
+        "recargaRetomaSinActivar": true,
+        "AESReal": true,
+        "otroPropietarioRechazado": true,
+        "catalogoYFuentesIntactos": true,
+        "BSONTrasCierreIntacto": true,
+        "archivoV2SigueBloqueado": true,
+        "custodiaIndependiente": false,
+        "datos": "sinteticos"
+      }
+    ],
+    "remediacionRunner": {
+      "tests": 3602,
+      "pass": 3593,
+      "fail": 0,
+      "skip": 9,
+      "durationMs": 82676.636876,
+      "produccionVulnerabilidades": 0
+    }
+  },
+  "auditCi": {
+    "sourceSha": "dfc5572e85242e2c925c93dbb9d87d9b02ed5756",
+    "produccionVulnerabilidadesConocidas": 0,
+    "desarrolloModeradas": 2,
+    "devPaquetesPendientes": [
+      "minimatch",
+      "nodemon"
+    ],
+    "fuente": "Logs completos de jobs154865547473/154865547927 y gate test-v81; no nuevo cambio de dependencias"
+  },
+  "artifactBrowser": {
+    "id": 17191110178,
+    "bytes": 8694353,
+    "expiresAt": "2026-12-25T03:06:05Z",
+    "zipSha256": "5ed67330eb3998911620ce3f6a301ed10f35b6c5db9a21040bda3ef93727600e",
+    "capturasVersionadas": true,
+    "custodiaIndependiente": false
+  },
+  "uuidDurableDesdeMarca": true,
+  "aceptacionProductivaCompleta": false,
+  "checkpoint": {
+    "parentSha": "dfc5572e85242e2c925c93dbb9d87d9b02ed5756",
+    "alcance": "Documentación y tres capturas sintéticas cotejadas; sin cambiar código tras CI"
+  }
 }

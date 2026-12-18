@@ -1,5 +1,7 @@
 # GRUK Finanzas Personales
 
+**r292 verificado17-dic:** preparación de archivo V2 conservada antes de rotar, con confirmación/activación y sello vinculado; retoma tras recarga y descarga cifrada de revisión, sin activar ni registrar dinero. Fuente dfc5572, CI12/12 verde;35 nuevos casos, módulo3593 aprobadas/9 omitidas, Mongo117/117, backend33/33, Chromium18/18. Rotación V2 sigue bloqueada; descarga no incluye marca/base/MongoDB. [Informe, capturas y próximo paso](PREPARACION_ARCHIVO_RECUPERADO_V2_V81.md). #407 pendiente; sin merge/Render.
+
 **r292, en validación:** preparación recuperable de cierres V2 con confirmación y sesión activada, revisión completa antes de marca idempotente; retoma de solo lectura tras recarga y descarga cifrada de revisión. No archiva ni libera cupos; copia base/marca no incluidas en esa descarga.35 casos nuevos aprobados, integración CI pendiente. [Plan/evidencia/límites](PREPARACION_ARCHIVO_RECUPERADO_V2_V81.md). Sin merge/Render; #407 sigue abierto.
 
 **r291 verificado17-dic:** semver7.8.6 aplicado en lockfile de la rama Personal, solo tres campos; fuente549a43d con CI12/12 verde. Producción npm0 alertas conocidas/desarrollo2 moderadas pendientes. Suite3558 aprobadas/9 omitidas, Mongo117/117, backend33/33 y Chromium18/18. Sin merge/Render ni cambios a main/productos excluidos. [Informe/criterios/siguiente paso](REMEDIACION_SEMVER_PERSONAL_V81.md), [evidencia](evidencias/REMEDIACION_SEMVER_R291.json). #407 y escritor V2 pendientes.
