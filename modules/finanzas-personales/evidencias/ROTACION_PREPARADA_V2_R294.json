@@ -18,13 +18,13 @@
   "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
   "issueBloqueante": 407,
   "local": {
-    "nuevos": 76,
+    "nuevos": 93,
     "moduloFinal": {
-      "tests": 3718,
-      "pass": 3709,
+      "tests": 3735,
+      "pass": 3726,
       "skip": 9,
       "fail": 0,
-      "ms": 36822.446646
+      "ms": 42459.422703
     },
     "dirigidos": {
       "pass": 231,
@@ -36,12 +36,17 @@
       "pass": 349,
       "skip": 4,
       "fail": 0,
-      "ms": 1545.822419
+      "ms": 1621.534639
     },
     "rechazo429": {
       "pass": 76,
       "fail": 0,
       "ms": 5298.98286
+    },
+    "cuotaYAPI": {
+      "pass": 93,
+      "fail": 0,
+      "ms": 14099.241082
     }
   },
   "matriz": {
@@ -59,7 +64,7 @@
   "renderDesplegado": false,
   "produccionRevalidada": false,
   "custodiaIndependiente": false,
-  "siguiente": "Paquete portable completo para rescatar preparación/constancias/cuarentena tras pérdida de pestaña; destino aislado sin sobrescribir. #407/evidencia independiente siguen pendientes.",
+  "siguiente": "Medir/optimizar cotejos C1 del máximo100 y paquete portable completo para rescate aislado; #407/evidencia independiente siguen pendientes.",
   "publicacionInicial": {
     "sha": "3ba0c8ab563f8695dcfddf13e7ebebfb10c11f40",
     "tree": "6ff9af3faad0ff4528237f6b9c7d12ca036495f3",
@@ -75,5 +80,52 @@
     },
     "produccionDesplegada": false
   },
-  "correccion": "Solo fixture: un reintento de lectura respetando Retry-After1..60s, mismas ruta/JWT, sin cambiar cuotas/gates; cliente429 falla cerrado."
+  "correccion": "API expone Retry-After válido solo GET429 de recibos/cierres; escritor espera/reintenta misma lectura acotadamente y verifica fuentes/sesión. Ningún POST, cuota/gate/permiso modificado.",
+  "capacidad100": {
+    "ensayoLocal": "interrumpido",
+    "exit": 130,
+    "aprobado": false,
+    "limiteReducido": false,
+    "siguiente": "Medir y optimizar C1 del máximo sin saltar validaciones; no prueba productiva"
+  },
+  "cuotaLecturas": {
+    "retryAfterMinSeg": 1,
+    "retryAfterMaxSeg": 60,
+    "maxEsperas": 10,
+    "comprobarSesionFuentesCadaMs": 1000,
+    "cruceVentanaUnidad": {
+      "referencias": 21,
+      "GET": 22,
+      "recibos": 21,
+      "esperas": 1
+    },
+    "reintentaPOST": false
+  },
+  "descendienteIntermedio": {
+    "sha": "646f9f5b7090a54e8b2a84f8f91dc48a654e6090",
+    "tree": "d3d257e7cd74ac34896946221e133ac22db9709d",
+    "runs": [
+      50253597755,
+      50253597828
+    ],
+    "ci": "success12/12",
+    "mongo": {
+      "pass": 117,
+      "fail": 0,
+      "ms": 158246.770505
+    },
+    "backend": {
+      "pass": 33,
+      "fail": 0,
+      "ms": 99383.905199
+    },
+    "HTTP": {
+      "GET": 5,
+      "cotejos": 4,
+      "HTTP429": 1,
+      "esperaMs": 57000,
+      "POST": 0,
+      "BSONIntacto": true
+    }
+  }
 }
