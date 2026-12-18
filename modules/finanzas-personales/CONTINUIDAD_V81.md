@@ -1,5 +1,17 @@
 # Continuidad y aceptación de Finanzas Personales V81
 
+**Resultado local confirmado; bloque NO aprobado:** candidato npm ci instalado, JWT5/5 y auditoría producción0; suite ampliada3551 casos:3533 aprobados/9 fallos/9 omitidos. Los nueve fallos son `matrizBackendArtefactosV81.test.js`: `Lock no verificado` por SHA/blob del lockfile distinto al catálogo histórico. No se restauró un lockfile antiguo para ocultarlo, no se cambió catálogo ni se excluyeron pruebas. El árbol fuente conserva semver7.7.4; el gate npm audit --audit-level=low debe fallar mientras permanezca la moderada. CI rojo se reportará como tal; no hay preparación para producción. Resolver requiere diseñar evidencia de compatibilidad nueva sin reescribir el catálogo histórico y una remediación del árbol compartido compatible con el alcance autorizado.
+
+
+## Seguimiento prioritario r290 — 17 de diciembre de 2026, Colombia
+
+HEAD de entrada `ce63cc5f62c232d5f121f261012b074e61d91f34`, árbol `ef1b6ed1af08e1c1077d8c81ef3ab9bff09a55b0`, CI50204048049 success4/4. Se cerró el checkpoint r289 recuperado. La auditoría actual cambió: producción **una moderada (semver7.7.4)**, desarrollo **tres moderadas (semver/minimatch/nodemon)**; cero altas/críticas. Los resultados producción0/desarrollo2 del13-dic son históricos, no la situación actual. El aviso semver se publicó15-dic.
+
+Ensayo de compatibilidad Personal (no cuenta como bloque funcional completo aprobado): candidato aislado semver7.8.6 con integridad npm fijada; cambia solamente versión/resolved/integrity de esa entrada del lockfile en copia fuera del repositorio. Rechaza baseline distinto, copias anidadas, symlinks, auditoría incompleta/inconsistente y alerta semver persistente. Prueba JWT sintético normal, firma alterada, clave/emisor incorrectos y expiración; integra suite Personal y artefactos antes/después en el job existente, sin aumentar servicios/timeouts. **No aplica el parche al lockfile compartido ni remedia aún la dependencia del producto.** No prueba Empresarial ni autoriza despliegue.
+
+Plan, criterios, evidencias, límites y siguiente paso: [ensayo semver](ENSAYO_SEMVER_AISLADO_V81.md), [evidencia r290](evidencias/ENSAYO_SEMVER_AISLADO_R290.json). Pendiente confirmar CI del SHA publicado y conservar sus resultados. #407 sigue abierto y --enforce exit1; faltan custodio/anclas/backup-retención-acceso-restauración-RPO/RTO productivos reales, roles/índices, migración, carga y dispositivos/auditoría independiente. Sigue pendiente escritor V2 recuperable; gastoInteligentePersonal ya exige conciliación explícita e ingreso futuro válido con importe positivo, no se repite. Sin merge ni Render, main/Empresarial/Blushéa ni datos reales.
+
+
 ## Checkpoint vigente r289 — cierre documental verificado el 17 de diciembre de 2026, Colombia
 
 Reanudación y cierre documental — 17 de diciembre de 2026, Colombia: se comprobó HEAD f333c5fa5cdfaf3cb2a44128eb89d72620775840 sin avances concurrentes. El código y las pruebas del lote corresponden al 13 de diciembre; hoy se reconsultaron los dos runs y12 jobs, todos success, sus logs críticos y el artefacto16682724082 (vigente, vence2026-12-20T16:01:41Z). El checkpoint preparado no había sido publicado. Esta entrega completa su documentación sin código nuevo ni bloques funcionales adicionales; no se presentan pruebas antiguas como nuevas. #407 sigue OPEN/cuatro comentarios y --enforce exit1. El artefacto de CI expira y no es custodia independiente. Sigue el escritor V2 recuperable ante cuota/recarga y toda la aceptación productiva pendiente.

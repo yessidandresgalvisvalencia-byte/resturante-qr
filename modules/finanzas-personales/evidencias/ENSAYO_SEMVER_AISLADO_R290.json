@@ -1,0 +1,271 @@
+{
+  "revision": "r290",
+  "fechaColombia": "2026-12-17",
+  "entradaSha": "ce63cc5f62c232d5f121f261012b074e61d91f34",
+  "entradaTree": "ef1b6ed1af08e1c1077d8c81ef3ab9bff09a55b0",
+  "entradaCi": {
+    "run": 50204048049,
+    "jobsSuccess": 4
+  },
+  "alcance": "Ensayo aislado Personal; no remediación runtime compartido",
+  "origenSinCambios": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "auditActual": {
+    "produccion": {
+      "moderate": 1,
+      "high": 0,
+      "critical": 0,
+      "paquetes": [
+        "semver"
+      ]
+    },
+    "desarrollo": {
+      "moderate": 3,
+      "high": 0,
+      "critical": 0,
+      "paquetes": [
+        "semver",
+        "minimatch",
+        "nodemon"
+      ]
+    },
+    "advisory": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+    "publicado": "2026-12-15",
+    "artefactosOriginales": [
+      17185507717,
+      17184543286
+    ]
+  },
+  "candidato": {
+    "desde": "7.7.4",
+    "hacia": "7.8.6",
+    "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+    "produccionRemediada": false
+  },
+  "pruebasNuevasLocales": {
+    "tests": 17,
+    "pass": 17,
+    "fail": 0,
+    "skip": 0,
+    "durationMs": 224.547719
+  },
+  "ciFuente": null,
+  "enforceExit": 1,
+  "merge": false,
+  "renderDesplegado": false,
+  "custodiaIndependiente": false,
+  "siguientePaso": "Resolver compatibilidad candidata con evidencia nueva sin reescribir historia y remediación compartida dentro del alcance; escritor V2 recuperable y #407 siguen pendientes.",
+  "auditoriasOriginalesVerificadas": {
+    "produccion": {
+      "zipSha256": "67578947e3ad7233944624028e95bf65597f743316706fe8421725918a001ddb",
+      "jsonSha256": "e3b4fd18cdb3d5b936c4fbca1f1a85d4b1502a6b3a93630ad35e11d26001dcba",
+      "informe": {
+        "auditReportVersion": 2,
+        "vulnerabilities": {
+          "semver": {
+            "name": "semver",
+            "severity": "moderate",
+            "isDirect": false,
+            "via": [
+              {
+                "source": 1253088,
+                "name": "semver",
+                "dependency": "semver",
+                "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+                "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+                "severity": "moderate",
+                "cwe": [
+                  "CWE-400",
+                  "CWE-770"
+                ],
+                "cvss": {
+                  "score": 6.2,
+                  "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                },
+                "range": ">=7.0.0 <7.8.6"
+              }
+            ],
+            "effects": [],
+            "range": "7.0.0 - 7.8.5",
+            "nodes": [
+              "node_modules/semver"
+            ],
+            "fixAvailable": true
+          }
+        },
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 1,
+            "high": 0,
+            "critical": 0,
+            "total": 1
+          },
+          "dependencies": {
+            "prod": 219,
+            "dev": 26,
+            "optional": 1,
+            "peer": 0,
+            "peerOptional": 0,
+            "total": 244
+          }
+        }
+      }
+    },
+    "desarrollo": {
+      "zipSha256": "d95b32396c4f1ab501032733ed8c2b23e6462a838d2a3537d4a4a9d7a1431a8f",
+      "jsonSha256": "9535e46ff2d1ecf3bb521671d57c21c3e5c2c3a14da67a08b0f0b0adc5db9567",
+      "informe": {
+        "auditReportVersion": 2,
+        "vulnerabilities": {
+          "minimatch": {
+            "name": "minimatch",
+            "severity": "moderate",
+            "isDirect": false,
+            "via": [
+              {
+                "source": 1244623,
+                "name": "minimatch",
+                "dependency": "minimatch",
+                "title": "minimatch has potential denial of service via globparts amplification",
+                "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+                "severity": "moderate",
+                "cwe": [
+                  "CWE-405"
+                ],
+                "cvss": {
+                  "score": 0,
+                  "vectorString": null
+                },
+                "range": ">=7.0.0 <11.0.1"
+              },
+              {
+                "source": 1251034,
+                "name": "minimatch",
+                "dependency": "minimatch",
+                "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+                "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+                "severity": "moderate",
+                "cwe": [
+                  "CWE-116"
+                ],
+                "cvss": {
+                  "score": 5.4,
+                  "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+                },
+                "range": ">=7.4.0 <=11.0.7"
+              }
+            ],
+            "effects": [
+              "nodemon"
+            ],
+            "range": "7.0.0 - 11.0.7",
+            "nodes": [
+              "node_modules/minimatch"
+            ],
+            "fixAvailable": {
+              "name": "nodemon",
+              "version": "3.1.11",
+              "isSemVerMajor": true
+            }
+          },
+          "nodemon": {
+            "name": "nodemon",
+            "severity": "moderate",
+            "isDirect": true,
+            "via": [
+              "minimatch"
+            ],
+            "effects": [],
+            "range": ">=3.1.12",
+            "nodes": [
+              "node_modules/nodemon"
+            ],
+            "fixAvailable": {
+              "name": "nodemon",
+              "version": "3.1.11",
+              "isSemVerMajor": true
+            }
+          },
+          "semver": {
+            "name": "semver",
+            "severity": "moderate",
+            "isDirect": false,
+            "via": [
+              {
+                "source": 1253088,
+                "name": "semver",
+                "dependency": "semver",
+                "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+                "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+                "severity": "moderate",
+                "cwe": [
+                  "CWE-400",
+                  "CWE-770"
+                ],
+                "cvss": {
+                  "score": 6.2,
+                  "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                },
+                "range": ">=7.0.0 <7.8.6"
+              }
+            ],
+            "effects": [],
+            "range": "7.0.0 - 7.8.5",
+            "nodes": [
+              "node_modules/semver"
+            ],
+            "fixAvailable": true
+          }
+        },
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 3,
+            "high": 0,
+            "critical": 0,
+            "total": 3
+          },
+          "dependencies": {
+            "prod": 219,
+            "dev": 26,
+            "optional": 1,
+            "peer": 0,
+            "peerOptional": 0,
+            "total": 244
+          }
+        }
+      }
+    }
+  },
+  "bloquesFuncionalesCompletosAprobados": 0,
+  "estado": "ENSAYO_NO_APROBADO",
+  "localCandidato": {
+    "tests": 3551,
+    "pass": 3533,
+    "fail": 9,
+    "skip": 9,
+    "fallos": "matrizBackendArtefactosV81.test.js: Lock no verificado; catálogo histórico exige SHA/blob original",
+    "jwtPass": 5,
+    "produccionVulnerabilidades": 0,
+    "npmCi": "aprobado; integrity verificada"
+  },
+  "localContratos": {
+    "tests": 18,
+    "pass": 18,
+    "fail": 0,
+    "durationMs": 288.873198
+  },
+  "ciPersonalLocal": {
+    "tests": 353,
+    "pass": 349,
+    "fail": 0,
+    "skip": 4,
+    "durationMs": 3741.179649
+  },
+  "gates": "Sin cambios; npm audit --audit-level=low falla con moderada; matriz histórica sigue estricta"
+}

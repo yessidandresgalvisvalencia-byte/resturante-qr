@@ -272,6 +272,40 @@ jobs:
           node-version: '20'
       - name: Instalar dependencias fijadas
         run: npm ci --ignore-scripts
+      - name: Ensayar semver 7.8.6 solo en copia Personal aislada
+        shell: bash
+        run: |
+          candidate="$RUNNER_TEMP/fp-semver-786"
+          mkdir "$candidate"
+          git archive HEAD | tar -x -C "$candidate"
+          node modules/finanzas-personales/compatibilidad/semverParcheAisladoV81.cjs preparar "$candidate"
+          set +e
+          npm audit --omit=dev --json > "$candidate/semver-audit-original.json"
+          audit_status=$?
+          set -e
+          test "$audit_status" -le 1
+          cd "$candidate"
+          npm ci --ignore-scripts
+          set +e
+          npm audit --omit=dev --json > semver-audit-candidato.json
+          audit_status=$?
+          set -e
+          test "$audit_status" -le 1
+          node modules/finanzas-personales/compatibilidad/semverParcheAisladoV81.cjs verificar "$candidate" semver-audit-candidato.json > semver-verificacion.json
+          node -e 'const p=require("./modules/finanzas-personales/compatibilidad/semverParcheAisladoV81.cjs"); p.auditoria(require("./semver-audit-original.json"));'
+          node --test test/finanzas-personales/*.test.js > semver-test-personal.tap
+          cd "$GITHUB_WORKSPACE"
+          git diff --exit-code -- package.json package-lock.json
+      - name: Conservar evidencia del ensayo semver Personal
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: semver-786-personal-candidato-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/fp-semver-786/package-lock.json
+            ${{ runner.temp }}/fp-semver-786/semver-*.json
+            ${{ runner.temp }}/fp-semver-786/semver-test-personal.tap
+          retention-days: 7
       - name: Ensayar parches npm sin cambios persistentes
         shell: bash
         run: |

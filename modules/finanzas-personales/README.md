@@ -1,4 +1,6 @@
 # GRUK Finanzas Personales
+
+**Seguimiento seguridad r290 (17-dic):** producción una moderada nueva en semver7.7.4; desarrollo tres moderadas. Ensayo semver7.8.6 aislado en CI Personal, sin cambiar lockfile compartido: [plan, criterios y límites](ENSAYO_SEMVER_AISLADO_V81.md). Candidato no aprobado: nueve fallos por lock histórico distinto; gate producción bloqueado por la moderada. No remediación productiva ni autorización de merge/Render.
 Producto desacoplado del ERP empresarial. La propiedad de datos se resuelve exclusivamente por userId; no comparte empresaId ni colecciones financieras empresariales.
 
 API inicial:
