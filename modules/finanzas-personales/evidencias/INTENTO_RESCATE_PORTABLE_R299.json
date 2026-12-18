@@ -1,0 +1,485 @@
+{
+  "revision": "r299",
+  "fechaColombia": "2026-12-18",
+  "ambito": "SOLO_FINANZAS_PERSONALES",
+  "entrada": {
+    "sha": "89a293c37b0bd0c0cf8c794c6a5bcdf7791225dc",
+    "arbol": "fae6eb89862123b24b9a66be97c4a91f0d798669",
+    "base": "feature/finanzas-personales",
+    "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "PR": 389,
+    "issueBloqueador": 407,
+    "CI": 50335098513
+  },
+  "fuente": {
+    "sha": "4ae2c279fd46cba5e0682f4c63b34ea8411354ce",
+    "arbol": "385e017361afae1a2266d4d6f8bfd2453f236464",
+    "padre": "89a293c37b0bd0c0cf8c794c6a5bcdf7791225dc",
+    "publicacionConLease": true,
+    "force": false,
+    "arbolLocalRemotoIgual": true
+  },
+  "alcance": {
+    "API": [
+      "leerIntentoRescate",
+      "exportarIntentoRescate",
+      "abrirIntentoRescate"
+    ],
+    "seleccion": "UUID_EXPLICITO_PROPIO",
+    "interfazNueva": false,
+    "historialCompleto": false,
+    "writesLecturaCopiaApertura": 0,
+    "GETPOSTAdicionales": 0,
+    "AES": "AES-256-GCM/PBKDF2-SHA256/600000/sal16/iv12",
+    "fechas": "DECLARADAS_POR_CLIENTE_NO_CERTIFICADAS",
+    "literalesMaxBytes": 4096
+  },
+  "local": {
+    "moduloAntesDeDeduplicarFixture": {
+      "tests": 3874,
+      "pass": 3865,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 9,
+      "duration_ms": 154856.500138,
+      "marcadores": [
+        {
+          "referencias": 100,
+          "pares": 412,
+          "bytes": 4413600,
+          "conflictoFinalSinWrites": true,
+          "cuotaTardiaConservada": true,
+          "reanudacionSinReemplazos": true,
+          "GETAdopcion": 0,
+          "GETCotejo": 100,
+          "POST": 0,
+          "replayInvalida": true,
+          "intentosPreviosLiterales": true,
+          "fuentesLiterales": true,
+          "fuenteMs": 36863.867715,
+          "recuperarMs": 47193.45223299999,
+          "cotejoMs": 1132.2443709999934,
+          "replayMs": 31304.824488,
+          "totalMs": 154549.582202,
+          "redSimulada": true,
+          "autorizaProduccion": false
+        }
+      ]
+    },
+    "capacidadFinalMismosEscenariosSinArchivoDuplicado": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 128992.362864,
+      "marcadores": [
+        {
+          "referencias": 100,
+          "pares": 412,
+          "bytes": 4413600,
+          "conflictoFinalSinWrites": true,
+          "cuotaTardiaConservada": true,
+          "reanudacionSinReemplazos": true,
+          "GETAdopcion": 0,
+          "GETCotejo": 100,
+          "POST": 0,
+          "replayInvalida": true,
+          "intentosPreviosLiterales": true,
+          "fuentesLiterales": true,
+          "fuenteMs": 26467.365637,
+          "recuperarMs": 48218.49897000001,
+          "cotejoMs": 1145.2559690000053,
+          "replayMs": 29127.84836799999,
+          "totalMs": 128827.639533,
+          "redSimulada": true,
+          "autorizaProduccion": false
+        }
+      ]
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 4,
+      "duration_ms": 3382.527911,
+      "marcadores": []
+    },
+    "nuevasPruebas": 17,
+    "gateEnforce": {
+      "exit": 1,
+      "motivo": "Permisos MongoDB/anclas independientes/cobertura completa pendientes; no patrones inspeccionados de mutación",
+      "issue": 407
+    },
+    "dirigidaAPIConAdopcion": {
+      "tests": 43,
+      "pass": 43,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 10944.288087
+    },
+    "medicionesCapacidadIniciales": [
+      {
+        "totalMs": 127137.150354,
+        "suiteMs": 127282.842263
+      },
+      {
+        "totalMs": 152482.83069899998,
+        "suiteMs": 152640.81678
+      }
+    ]
+  },
+  "CI": {
+    "runs": [
+      {
+        "id": 50364730485,
+        "sha": "4ae2c279fd46cba5e0682f4c63b34ea8411354ce",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50364730485",
+        "jobs": [
+          {
+            "id": 155375733874,
+            "name": "auditoria-dependencias",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 155375734396,
+            "name": "pruebas-financieras",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 155375734433,
+            "name": "auditoria-desarrollo",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 155375734445,
+            "name": "concurrencia-mongo",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 50364730500,
+        "sha": "4ae2c279fd46cba5e0682f4c63b34ea8411354ce",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50364730500",
+        "jobs": [
+          {
+            "id": 155375734322,
+            "name": "probar-parche-proxy-v81",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 155375734797,
+            "name": "test-v81",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 155375734801,
+            "name": "mongo-privileges-v81",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 155375734881,
+            "name": "browser-recuperacion-personal-v81",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 155375734919,
+            "name": "evaluar-remediacion-restante-v81",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 155375734923,
+            "name": "probar-parches-http-v81",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 155375734977,
+            "name": "mongo-integration-v81",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 155375735060,
+            "name": "redis-integration-v81",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "testJob": 155375734797,
+    "browserJob": 155375734881,
+    "moduloNucleoContratos": [
+      "tests 3874",
+      "pass 3865",
+      "fail 0",
+      "cancelled 0",
+      "skipped 9",
+      "duration_ms 157141.868624",
+      "tests 85",
+      "pass 85",
+      "fail 0",
+      "cancelled 0",
+      "skipped 0",
+      "duration_ms 311.900984",
+      "tests 61",
+      "pass 61",
+      "fail 0",
+      "cancelled 0",
+      "skipped 0",
+      "duration_ms 375.273767"
+    ],
+    "capacidad": [
+      {
+        "referencias": 100,
+        "pares": 412,
+        "bytes": 4413600,
+        "conflictoFinalSinWrites": true,
+        "cuotaTardiaConservada": true,
+        "reanudacionSinReemplazos": true,
+        "GETAdopcion": 0,
+        "GETCotejo": 100,
+        "POST": 0,
+        "replayInvalida": true,
+        "intentosPreviosLiterales": true,
+        "fuentesLiterales": true,
+        "fuenteMs": 30085.551596,
+        "recuperarMs": 52265.78589200001,
+        "cotejoMs": 1559.630272999988,
+        "replayMs": 33022.286110999994,
+        "totalMs": 142893.603484,
+        "redSimulada": true,
+        "autorizaProduccion": false
+      }
+    ],
+    "browser": {
+      "resumen": [
+        "tests 18",
+        "pass 18",
+        "fail 0",
+        "cancelled 0",
+        "skipped 0",
+        "duration_ms 101868.619667"
+      ],
+      "marcadores": [
+        {
+          "ancho": 390,
+          "literal": true,
+          "acuseConservado": true,
+          "historialCompleto": false,
+          "fuentesIntactas": true,
+          "destinoVacio": true,
+          "autorizaGasto": false,
+          "cifradoRealWebCrypto": true,
+          "GETAgregados": 0,
+          "POST": 0,
+          "APIInterna": true,
+          "interfazNueva": false,
+          "redInterceptada": true,
+          "dispositivoFisico": false
+        },
+        {
+          "ancho": 768,
+          "literal": true,
+          "acuseConservado": true,
+          "historialCompleto": false,
+          "fuentesIntactas": true,
+          "destinoVacio": true,
+          "autorizaGasto": false,
+          "cifradoRealWebCrypto": true,
+          "GETAgregados": 0,
+          "POST": 0,
+          "APIInterna": true,
+          "interfazNueva": false,
+          "redInterceptada": true,
+          "dispositivoFisico": false
+        },
+        {
+          "ancho": 1440,
+          "literal": true,
+          "acuseConservado": true,
+          "historialCompleto": false,
+          "fuentesIntactas": true,
+          "destinoVacio": true,
+          "autorizaGasto": false,
+          "cifradoRealWebCrypto": true,
+          "GETAgregados": 0,
+          "POST": 0,
+          "APIInterna": true,
+          "interfazNueva": false,
+          "redInterceptada": true,
+          "dispositivoFisico": false
+        }
+      ]
+    },
+    "seguridad": {
+      "job": 155375734396,
+      "resumen": [
+        "tests 353",
+        "pass 349",
+        "fail 0",
+        "cancelled 0",
+        "skipped 4",
+        "duration_ms 3379.861499"
+      ],
+      "npmProduccionConocidas": 0,
+      "npmDesarrolloModeradas": 2
+    },
+    "mongoBackend": {
+      "job": 155375734801,
+      "resumen": [
+        "tests 117",
+        "pass 117",
+        "fail 0",
+        "cancelled 0",
+        "skipped 0",
+        "duration_ms 142304.307418",
+        "tests 33",
+        "pass 33",
+        "fail 0",
+        "cancelled 0",
+        "skipped 0",
+        "duration_ms 95263.976837"
+      ],
+      "marcadores": [
+        {
+          "JWTReal": true,
+          "intentosLeidos": 2,
+          "anteriorTrasReplay": true,
+          "cifradoAESGCM": true,
+          "aperturaLiteral": true,
+          "otroDuenoRechazado": true,
+          "historialCompleto": false,
+          "GETAgregados": 0,
+          "POSTAgregados": 0,
+          "fuentesLocalesIntactas": true,
+          "BSONIntacto": true,
+          "custodiaIndependiente": false,
+          "datos": "sinteticos"
+        }
+      ],
+      "diagnostico": {
+        "FP_MONGO_DIAGNOSTICO": {
+          "version": 1,
+          "tipo": "CORTE",
+          "shaFuente": "4ae2c279fd46cba5e0682f4c63b34ea8411354ce",
+          "secuencia": 218,
+          "ms": 142070.510904,
+          "restanteMs": 37929.489096000005,
+          "causa": "FIN",
+          "limiteEnsayoMs": 180000,
+          "esperados": 105,
+          "registrados": 105,
+          "maxActivos": 1,
+          "abortado": false,
+          "emisionFallida": false,
+          "estados": {
+            "EN_COLA": 0,
+            "EN_CURSO": 0,
+            "TERMINADO": 105,
+            "ERROR": 0,
+            "CANCELADO": 0
+          },
+          "fases": [
+            {
+              "nombre": "PREPARACION",
+              "inicioMs": 0.061779999999998836,
+              "finMs": 12847.418135,
+              "duracionMs": 12847.356355
+            },
+            {
+              "nombre": "MIGRACION_Y_FLUJOS",
+              "inicioMs": 12847.588289,
+              "finMs": 141955.081197,
+              "duracionMs": 129107.49290799999
+            },
+            {
+              "nombre": "LIMPIEZA",
+              "inicioMs": 141955.599837,
+              "finMs": 142069.995794,
+              "duracionMs": 114.39595700000064
+            }
+          ],
+          "alcance": "Ensayo sintético; duración de callbacks no identifica CPU ni causa. TAP determina aprobación.",
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        },
+        "FP_BROWSER_DIAGNOSTICO": {
+          "version": 1,
+          "tipo": "CORTE",
+          "causa": "FIN",
+          "shaFuente": "4ae2c279fd46cba5e0682f4c63b34ea8411354ce",
+          "secuencia": 70,
+          "ms": 94793.549635,
+          "limiteEnsayoMs": 120000,
+          "concurrenciaEsperada": 2,
+          "abortado": false,
+          "emisionFallida": false,
+          "registrados": 32,
+          "maxCasosActivos": 2,
+          "estados": {
+            "EN_COLA": 0,
+            "EN_CURSO": 0,
+            "TERMINADO": 32,
+            "ERROR": 0,
+            "CANCELADO": 0
+          },
+          "fases": [
+            {
+              "nombre": "PREPARACION",
+              "inicioMs": 0.09487400000000434,
+              "finMs": 9124.814257,
+              "duracionMs": 9124.719383
+            },
+            {
+              "nombre": "LIMPIEZA",
+              "inicioMs": 94759.89051200001,
+              "finMs": 94793.457867,
+              "duracionMs": 33.56735499999195
+            }
+          ],
+          "certificaPruebas": false,
+          "autorizaProduccion": false,
+          "alcance": "Ensayo sintético. Cola y duración de callbacks no son CPU ni atribución causal; TAP determina aprobación."
+        }
+      }
+    },
+    "estado": "VERDE_SHA_EXACTO"
+  },
+  "limites": {
+    "rendimientoMaximoAprobado": false,
+    "presupuesto120sAcreditado": false,
+    "explicacion": "Mediciones locales127137/152483/154550/128828ms. Watchdog Node no representa cota de trabajo síncrono/microtareas; no SLO ni estabilidad acreditados. Escenarios/aserciones/limites/gates conservados.",
+    "redCapacidad": "SIMULADA",
+    "custodiaIndependiente": false,
+    "MongoProductivo": false,
+    "dispositivosFisicos": false,
+    "SafariManual": false,
+    "RenderVerificado": false,
+    "mergeFeature": false,
+    "mainEmpresarialBlusheaModificados": false,
+    "datosRealesAlterados": false,
+    "costosNuevos": false
+  },
+  "siguiente": "UI de lectura/descarga/apertura de intentos identificados, indice recuperable sin inventar completitud; optimizacion medida de capacidad sin bajar aserciones o limites; #407 y evidencia productiva independiente.",
+  "capturasNuevas": []
+}
