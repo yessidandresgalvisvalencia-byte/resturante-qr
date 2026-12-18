@@ -1,5 +1,13 @@
 # Matriz de aceptación y prioridad — revisión r110
 
+## Checkpoint r296 — diagnóstico temporal Mongo,18-dic-2026 Colombia
+
+Un bloque en validación:105 callbacks existentes instrumentados por ID estático,3 fases, presupuesto restante y corte síncrono ante aborto; sin mensajes/resultados privados. TAP sigue determinando aprobación; cobertura completa exige105 terminados/máximo1activo/sin aborto ni fallo de emisor. Reconstrucción estática exacta39214bytes/SHA2564fd81ad7adfed518d11148f895dc491f4eb5bd741e607ca31f8c7cd40d6472fa prueba que no cambian las aserciones/guardias previas. No arregla por sí mismo la variación temporal. Timeout180000/backend120000/job8min/cuotas/reloj y todas las pruebas intactos.
+
+18 nuevos18/18; módulo local3789 aprobadas/9 omitidas/0 fallos (42647.690002ms), ci:personal349/4/0 (3201.661761ms). CI fuente pendiente. Entrada62f6cd8c7dd2dce85119180f690b438afac40d21/árbol8430bfb8f055c22bdf16aa7513a597b562d37ced/CI50299220369 success4/4; PR389 OPEN/unmerged/basefeature/finanzas-personales652126a03f19fbec3c529cad1e84bff11cd3699e. #407 abierto/cuatro comentarios, --enforce1. [Plan/criterios/límites](DIAGNOSTICO_ENSAYO_MONGO_V81.md), [evidencias/SHA](evidencias/DIAGNOSTICO_ENSAYO_MONGO_R296.json).
+
+Siguiente: recoger diagnóstico CI, identificar tiempos dominantes y optimizar/aislar conservando esperas/cuotas/aserciones; paquete portable completo después. Custodia/backup/permisos y aceptación productivos independientes pendientes. Sin merge/Render/datos reales/costos/productos excluidos. Tarea activa.
+
 ## Checkpoint vigente r295 — 18 de diciembre de 2026, Colombia
 
 **Publicado y verificado en GitHub; sin merge ni Render.** Fuente `1f0a5f95a63ad2447f0021d4f1858a63fdf34e58`, árbol `04cc80153290102a5fdbc551936b633e4c288833`, padre `47dcf0394b511f1b113d771bfcc5d77d0c0c04cd`. PR389 abierto/sin fusionar, base feature/finanzas-personales/652126a03f19fbec3c529cad1e84bff11cd3699e; publicación con expected_sha/force=false y árbol local/remoto idéntico. Instrucciones y #407 revisados; issue abierto, cuatro comentarios, sin evidencia independiente nueva.

@@ -1,5 +1,7 @@
 # GRUK Finanzas Personales
 
+**r296 en validación:** diagnóstico de105 escenarios Mongo con fases/aborto y salida mínima,18 nuevos casos. Asunciones originales cotejadas por bytes; no se afirma corregida la fragilidad temporal. [Plan/evidencia](DIAGNOSTICO_ENSAYO_MONGO_V81.md). Sin merge/Render; #407 pendiente.
+
 **r295 publicado18-dic:** cotejo por lote100 sintético,45 casos nuevos, módulo3771 aprobadas/9 omitidas, Chromium18/18 y3 capturas. CI Mongo intento1 agotó180s; reintento del mismo SHA aprobó12/12jobs, Mongo117/117 y backend33/33, sin ampliar límites; fragilidad temporal pendiente. [Informe/evidencia/siguiente paso](COTEJO_LOTE_100_V81.md). #407 bloqueante; sin merge/Render.
 
 **r294 verificado18-dic:** archivo preparado V2 con GET nuevos, Retry-After acotado, fases durables y reactivación normal posterior. Fuente ec85f0f/CI12 de12 verde;93 casos nuevos,3726 aprobadas/9 omitidas, Mongo117/117, backend33/33, Chromium18/18 y3 capturas. [Informe, criterios y siguiente paso](ROTACION_PREPARADA_V2_V81.md). Ensayo100 interrumpido sin aprobación y márgenes temporales estrechos pendientes; #407 abierto, sin merge/Render.

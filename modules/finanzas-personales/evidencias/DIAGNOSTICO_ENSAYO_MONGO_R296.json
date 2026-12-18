@@ -1,0 +1,80 @@
+{
+  "revision": "r296",
+  "fechaColombia": "2026-12-18",
+  "alcance": "Personal; diagnóstico de ensayo Mongo, sin cambio aplicación",
+  "entrada": {
+    "sha": "62f6cd8c7dd2dce85119180f690b438afac40d21",
+    "tree": "8430bfb8f055c22bdf16aa7513a597b562d37ced",
+    "ci": 50299220369,
+    "estado": "success4/4"
+  },
+  "publicacion": {
+    "sha": null,
+    "tree": null,
+    "ci": "pendiente"
+  },
+  "base": "feature/finanzas-personales",
+  "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "pr": 389,
+  "issue": 407,
+  "local": {
+    "nuevos": {
+      "pass": 18,
+      "fail": 0,
+      "ms": 766.294096
+    },
+    "modulo": {
+      "tests": 3798,
+      "pass": 3789,
+      "skip": 9,
+      "fail": 0,
+      "ms": 42647.690002
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "skip": 4,
+      "fail": 0,
+      "ms": 3201.661761
+    }
+  },
+  "contratoPrevio": {
+    "bytes": 39214,
+    "sha256": "4fd81ad7adfed518d11148f895dc491f4eb5bd741e607ca31f8c7cd40d6472fa",
+    "callbacks": 105,
+    "normalizacionSoloPrueba": true,
+    "timeoutMongoMs": 180000,
+    "timeoutBackendMs": 120000,
+    "jobMinutos": 8,
+    "asercionesIntactas": true
+  },
+  "fuentes": [
+    {
+      "path": "test/finanzas-personales/privilegiosLedgerMongoV81.integration.test.js",
+      "sha256": "044df3f3d092fe08418622b568beb502e49665be97adf4562fa137fad86a3786"
+    },
+    {
+      "path": "test/finanzas-personales/helpers/diagnosticoEnsayoMongoPersonal.js",
+      "sha256": "96a8e61355969b0dd1bf5dfec8c480c94e5946471a9b868852b50581eb8fd7d6"
+    },
+    {
+      "path": "test/finanzas-personales/helpers/normalizarDiagnosticoMongoPersonal.js",
+      "sha256": "5670d488864c3379e882b7a45b3e745eb97cb707c2be75c71bddae86e7e0c4d0"
+    },
+    {
+      "path": "test/finanzas-personales/helpers/diagnosticoMongoTimeoutFixture.cjs",
+      "sha256": "60da89656ba792e0552dce200744245bdd4771be530cf5aaf7bbf75e0c2f0778"
+    },
+    {
+      "path": "test/finanzas-personales/diagnosticoEnsayoMongoPersonal.test.js",
+      "sha256": "eb77af8b030414c385027f2be0d34c0433ddd3f158293e76e9724a9e6e22c8a1"
+    }
+  ],
+  "enforceExit": 1,
+  "merge": false,
+  "renderDesplegado": false,
+  "produccionRevalidada": false,
+  "custodiaIndependiente": false,
+  "corrigeCausaTemporal": false,
+  "siguiente": "Recoger diagnóstico CI; localizar tiempo dominante y optimizar/aislar sin bajar gates/cuotas/aserciones. Paquete portable completo y #407 pendientes."
+}
