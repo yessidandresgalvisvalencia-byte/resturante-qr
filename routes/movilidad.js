@@ -96,7 +96,8 @@ function crearRouter({
   EmpresaModel = Empresa,
   SedeModel = Sede,
   UsuarioModel = Usuario,
-  autenticar = authMiddleware
+  autenticar = authMiddleware,
+  finanzasRouter = null
 } = {}) {
 
   const router = express.Router();
@@ -180,10 +181,15 @@ function crearRouter({
         });
       }
 
+      // GRUK_V2000_AUTORIZACION_COBROS_12JR1
+      // El rol procede del contexto autenticado.
+      // Nunca se obtiene del cuerpo de la solicitud.
       req.movilidadScope = Object.freeze({
         empresaId: auth.empresaId,
         sedeId: auth.sedeId,
         usuarioId: auth.usuarioId,
+        rol: auth.rol,
+        identityType: auth.identityType,
         moneda
       });
 
@@ -199,6 +205,84 @@ function crearRouter({
       return res.status(500).json({
         ok: false,
         error: "No fue posible verificar el acceso"
+      });
+    }
+  });
+
+
+  router.post("/presupuesto/calcular", async (req, res) => {
+    const {
+      calcularPresupuesto
+    } = require("../core/movilidad/presupuesto.service");
+
+    try {
+      const scope = req.movilidadScope;
+
+      if (!scope || !scope.empresaId || !scope.sedeId) {
+        return res.status(403).json({
+          ok: false,
+          error: "Acceso no autorizado"
+        });
+      }
+
+      const body = req.body;
+
+      if (!body || typeof body !== "object" ||
+          Array.isArray(body)) {
+        return res.status(400).json({
+          ok: false,
+          error: "Datos invalidos"
+        });
+      }
+
+      const permitidos = new Set([
+        "saldoRealMinor",
+        "propiedad",
+        "arriendoMensualMinor",
+        "cuotaVehiculoMensualMinor",
+        "liquidacionTerceroMensualMinor",
+        "costoRecargaMinor",
+        "kilometrosAutonomia",
+        "kilometrosMensuales",
+        "gastosVehiculo"
+      ]);
+
+      if (Object.keys(body).some(
+        key => !permitidos.has(key)
+      )) {
+        return res.status(400).json({
+          ok: false,
+          error: "Campos no permitidos"
+        });
+      }
+
+      if (!Array.isArray(body.gastosVehiculo) ||
+          body.gastosVehiculo.length > 100 ||
+          body.gastosVehiculo.some(g =>
+            !g || typeof g !== "object" ||
+            typeof g.id !== "string" ||
+            typeof g.nombre !== "string" ||
+            g.id.length > 100 ||
+            g.nombre.length > 100
+          )) {
+        return res.status(400).json({
+          ok: false,
+          error: "Gastos invalidos"
+        });
+      }
+
+      const presupuesto = calcularPresupuesto(body);
+
+      return res.json({
+        ok: true,
+        naturaleza: "SIMULACION_NO_CONTABLE",
+        presupuesto
+      });
+
+    } catch (error) {
+      return res.status(400).json({
+        ok: false,
+        error: "Revisa los valores de ingresos, kilometraje y obligaciones."
       });
     }
   });
@@ -445,6 +529,14 @@ function crearRouter({
       });
     }
   });
+
+  // Finanzas del conductor: se monta aquí para heredar el control de acceso
+  // de arriba (autenticación, rol, actividad, sede y moneda).
+  router.use(
+    "/finanzas",
+    finanzasRouter ||
+      require("../core/movilidad/finanzas.routes").crearFinanzasRouter()
+  );
 
   return router;
 }

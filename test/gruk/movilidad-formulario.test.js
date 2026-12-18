@@ -16,8 +16,10 @@ const start = admin.indexOf(
   "async function inicializarVehiculosMovilidadGRUK("
 );
 
+// El contrato vehicular termina antes del simulador financiero.
+// El POST del presupuesto no pertenece al registro de vehículos.
 const end = admin.indexOf(
-  "async function inicializarModuloGRUK(", start
+  "function inicializarPresupuestoMovilidadGRUK(", start
 );
 
 assert.ok(start >= 0 && end > start);
@@ -164,4 +166,32 @@ test("Conserva registros ante fallos de sincronizacion", () => {
   assert.ok(client.includes("CONFLICT_REVIEW"));
   assert.ok(client.includes("LOCAL_CONFIRMATION_FAILED"));
   assert.doesNotMatch(client, /deleteDatabase|\.clear\(/);
+});
+
+
+test("Separa el contrato vehicular del presupuesto financiero", () => {
+  const budgetStart = admin.indexOf(
+    "function inicializarPresupuestoMovilidadGRUK("
+  );
+
+  const budgetEnd = admin.indexOf(
+    "async function inicializarModuloGRUK(", budgetStart
+  );
+
+  assert.equal(end, budgetStart);
+  assert.ok(budgetStart > start);
+  assert.ok(budgetEnd > budgetStart);
+
+  const budget = admin.slice(budgetStart, budgetEnd);
+
+  assert.doesNotMatch(
+    client,
+    /inicializarPresupuestoMovilidadGRUK/
+  );
+
+  assert.ok(
+    budget.includes("/api/movilidad/presupuesto/calcular")
+  );
+
+  assert.match(budget, /method:\s*["']POST["']/);
 });

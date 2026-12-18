@@ -85,7 +85,7 @@ function notificarGasto(eventName, payload, resultado) {
   }
 }
 
-async function registrarGasto({
+async function registrarGastoEnTransaccion({
   empresaId,
   sedeId = null,
   concepto,
@@ -98,15 +98,91 @@ async function registrarGasto({
   fecha = new Date(),
   origen = "manual",
   metadata = {}
-}) {
+}, session, opciones = {}) {
   /*
-   * Regla de integridad:
-   * primero Mongo confirma la persistencia.
-   * Solo después existe GASTO_REGISTRADO.
+   * GRUK V2000: unidad transaccional reutilizable.
+   * El llamador administra la transaccion y sus reintentos.
+   * No emitir eventos antes de confirmar el commit.
    */
-  const operacion = await transaccionGasto(
-    async session => {
+  if (
+    !session ||
+    typeof session.inTransaction !== "function" ||
+    !session.inTransaction()
+  ) {
+    const error = new Error(
+      "GASTO_TRANSACCION_ACTIVA_REQUERIDA"
+    );
+    error.code = "GASTO_TRANSACCION_ACTIVA_REQUERIDA";
+    throw error;
+  }
+
+  const identidad = opciones.identidadContable;
+
+  let identidadPersistente = {};
+
+  if (identidad !== undefined) {
+    const {
+      construirIdentidadContable,
+      verificarRepeticion
+    } = require(
+      "../movilidad/identidad-contable.service"
+    );
+
+    const errorIdentidad = () => {
+      const error = new Error(
+        "GASTO_IDENTIDAD_CONTABLE_INVALIDA"
+      );
+
+      error.code =
+        "GASTO_IDENTIDAD_CONTABLE_INVALIDA";
+
+      return error;
+    };
+
+    if (
+      !identidad ||
+      identidad.tipo !== "GASTO" ||
+      identidad.empresaId !== String(empresaId) ||
+      identidad.sedeId !== String(sedeId)
+    ) {
+      throw errorIdentidad();
+    }
+
+    const reconstruida =
+      construirIdentidadContable({
+        scope: {
+          empresaId,
+          sedeId,
+          usuarioId: identidad.usuarioId
+        },
+        operacion: {
+          operationKey: identidad.operationKey,
+          payloadHash: identidad.payloadHash
+        },
+        tipo: "GASTO"
+      });
+
+    verificarRepeticion(
+      identidad,
+      reconstruida
+    );
+
+    identidadPersistente = {
+      _id: new mongoose.Types.ObjectId(
+        reconstruida.origenId
+      )
+    };
+
+    metadata = {
+      ...metadata,
+      grukMovilidadIdentidad: {
+        ...reconstruida
+      }
+    };
+  }
+
   const [gasto] = await Gasto.create([{
+    ...identidadPersistente,
     empresaId,
     sedeId: sedeId || null,
     concepto,
@@ -146,10 +222,26 @@ async function registrarGasto({
   );
 
   return { gasto, payload, resultado };
-  });
+}
 
-  notificarGasto("GASTO_REGISTRADO",
-    operacion.payload, operacion.resultado);
+function notificarGastoConfirmado(operacion) {
+  if (!operacion?.gasto || !operacion?.payload) {
+    throw new Error("GASTO_CONFIRMADO_INVALIDO");
+  }
+
+  notificarGasto(
+    "GASTO_REGISTRADO",
+    operacion.payload,
+    operacion.resultado
+  );
+}
+
+async function registrarGasto(datos) {
+  const operacion = await transaccionGasto(
+    session => registrarGastoEnTransaccion(datos, session)
+  );
+
+  notificarGastoConfirmado(operacion);
 
   return operacion.gasto;
 }
@@ -291,5 +383,7 @@ async function actualizarEstadoPagoGasto({
 
 module.exports = {
   registrarGasto,
+  registrarGastoEnTransaccion,
+  notificarGastoConfirmado,
   actualizarEstadoPagoGasto
 };

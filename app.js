@@ -211,6 +211,7 @@ async function iniciarAplicacion() {
 }
 
 io.use(createSocketAuthMiddleware());
+require("./core/movilidad/ubicacion.socket").registrar(io);
 
 io.on("connection", (socket) => {
   // Only owners subscribe to the tenant-wide room; branch staff cannot read

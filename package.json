@@ -35,5 +35,8 @@
   },
   "overrides": {
     "body-parser": "^2.4.0"
+  },
+  "devDependencies": {
+    "socket.io-client": "4.8.3"
   }
 }
