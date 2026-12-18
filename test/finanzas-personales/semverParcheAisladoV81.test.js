@@ -2,7 +2,7 @@
 const test = require("node:test"), assert = require("node:assert/strict");
 const fs = require("node:fs"), os = require("node:os"), path = require("node:path");
 const P = require("../../modules/finanzas-personales/compatibilidad/semverParcheAisladoV81.cjs");
-const baseline = () => ({ lockfileVersion: 3, packages: { "": { name: "fixture" }, "node_modules/semver": { version: "7.7.4", resolved: "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz", integrity: "sha512-fixture", license: "ISC" }, "node_modules/otro": { version: "1.0.0" } } });
+const baseline = () => ({ lockfileVersion: 3, packages: { "": { name: "fixture" }, "node_modules/semver": { version: "7.7.4", resolved: "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz", integrity: P.ORIGINAL_INTEGRITY, license: "ISC" }, "node_modules/otro": { version: "1.0.0" } } });
 const audit = () => ({ auditReportVersion: 2, vulnerabilities: {}, metadata: { vulnerabilities: { info: 0, low: 0, moderate: 0, high: 0, critical: 0, total: 0 } } });
 test("candidato exacto cambia solo tres propiedades de semver y conserva el original", () => {
   const original = baseline(), raw = JSON.stringify(original), copy = P.candidato(original);
@@ -50,4 +50,38 @@ test("copia aislada conserva ambos archivos origen, rechaza origen/destino inesp
   fs.unlinkSync(path.join(dest, "package-lock.json")); fs.symlinkSync(path.join(source, "package-lock.json"), path.join(dest, "package-lock.json"));
   assert.throws(() => P.preparar(source, dest));
   assert.equal(fs.readFileSync(path.join(source, "package-lock.json"), "utf8"), raw);
+});
+function locksReales() {
+  const actual = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../package-lock.json")));
+  if (actual.packages["node_modules/semver"].version === "7.8.6") Object.assign(actual.packages["node_modules/semver"], { version: "7.7.4", resolved: "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz", integrity: P.ORIGINAL_INTEGRITY });
+  return { base: Buffer.from(JSON.stringify(actual, null, 2) + "\n"), patched: Buffer.from(JSON.stringify(P.candidato(actual), null, 2) + "\n"), cat: require("../../modules/finanzas-personales/compatibilidad/catalogoBackendV81.json").dependencias };
+}
+test("perfil candidato reconstruye hash/blob históricos en memoria sin reescribir catálogo ni base", () => {
+  const { base, patched, cat } = locksReales(), before = Buffer.from(base), catalog = JSON.stringify(cat);
+  assert.equal(P.perfilLockHistorico(base, cat).perfil, "BASE_HISTORICA_LITERAL");
+  const proof = P.perfilLockHistorico(patched, cat);
+  assert.equal(proof.perfil, "CANDIDATO_PERSONAL_SEMVER_786");
+  assert.equal(proof.baseHistoricaSHA256, cat.packageLockSHA256);
+  assert.equal(proof.certificaBinario, false); assert.equal(proof.diferencias.length, 3);
+  assert.deepEqual(base, before); assert.equal(JSON.stringify(cat), catalog);
+});
+for (const change of ["semver", "integrity", "mongoose", "otraEntrada", "espacios", "catalogoSha", "catalogoBlob"]) test("perfil rechaza cambio no verificado: " + change, () => {
+  const { patched, cat } = locksReales(), x = JSON.parse(patched), catalog = structuredClone(cat);
+  if (change === "semver") x.packages["node_modules/semver"].version = "7.8.7";
+  if (change === "integrity") x.packages["node_modules/semver"].integrity = P.ORIGINAL_INTEGRITY;
+  if (change === "mongoose") x.packages["node_modules/mongoose"].version = "9.13.5";
+  if (change === "otraEntrada") x.packages["node_modules/otro"] = { version: "1.0.0" };
+  if (change === "catalogoSha") catalog.packageLockSHA256 = "a".repeat(64);
+  if (change === "catalogoBlob") catalog.packageLockBlob = "a".repeat(40);
+  const raw = change === "espacios" ? Buffer.concat([patched, Buffer.from(" ")]) : Buffer.from(JSON.stringify(x, null, 2) + "\n");
+  assert.throws(() => P.perfilLockHistorico(raw, catalog));
+});
+test("matriz rechaza runtime semver distinto del perfil candidato antes de leer artefactos", () => {
+  const { patched } = locksReales(), M = require("../../modules/finanzas-personales/compatibilidad/matrizBackendV81.cjs"), Module = require("node:module");
+  const read = fs.readFileSync, load = Module._load;
+  try {
+    fs.readFileSync = function(file, ...args) { return String(file).endsWith("/package-lock.json") ? patched : read.call(this, file, ...args); };
+    Module._load = function(name, ...args) { return name === "semver/package.json" ? { version: "7.7.4" } : load.call(this, name, ...args); };
+    assert.throws(() => M.matriz(), /Runtime candidato no instalado/);
+  } finally { fs.readFileSync = read; Module._load = load; }
 });

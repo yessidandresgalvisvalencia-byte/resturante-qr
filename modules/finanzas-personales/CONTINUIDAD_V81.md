@@ -1,5 +1,12 @@
 # Continuidad y aceptación de Finanzas Personales V81
 
+## Actualización r290 — perfil candidato separado, en verificación
+
+Se conservó el rechazo inicial (nueve fallos por `Lock no verificado`) como evidencia. Ahora la matriz Personal distingue BASE_HISTORICA_LITERAL de CANDIDATO_PERSONAL_SEMVER_786; no modifica catálogo/bundles/artefactos históricos. El candidato exige SHA256 `ccbe528a19dffbac85a4dcded2c56f2dde2bab33bb8f62c14f00c83b1e46d5c5` y blob `6452733ea98a9eca283886ae4ae32986dcaf0199`, reconstruye **en memoria** la base y exige su SHA256/blob históricos y exactamente tres diferencias semver. Además comprueba runtime7.8.6; otro cambio/versión/espaciado/catálogo/runtime se rechaza. El informe separa perfil actual de dependencias históricas y conserva certificaBinario/autorizaDespliegue=false. No se instala ni restaura un lockfile antiguo sobre el candidato para hacer pasar las pruebas.
+
+43 casos dirigidos aprobados (26 del ensayo,17 matriz); suite fuente y candidato3560 casos:3551 aprobados/9 omitidos/0 fallos (73276.486684ms y72849.641889ms). Nueva CI pendiente al preparar la actualización. Sigue una moderada en el árbol fuente: el gate de producción **permanece rojo** hasta remediar realmente esa dependencia dentro del alcance compatible. Perfil de compatibilidad no implica remediación del producto, custodia independiente ni preparación de producción. No se modifica package.json/package-lock.json compartidos ni gates.
+
+
 **Resultado local confirmado; bloque NO aprobado:** candidato npm ci instalado, JWT5/5 y auditoría producción0; suite ampliada3551 casos:3533 aprobados/9 fallos/9 omitidos. Los nueve fallos son `matrizBackendArtefactosV81.test.js`: `Lock no verificado` por SHA/blob del lockfile distinto al catálogo histórico. No se restauró un lockfile antiguo para ocultarlo, no se cambió catálogo ni se excluyeron pruebas. El árbol fuente conserva semver7.7.4; el gate npm audit --audit-level=low debe fallar mientras permanezca la moderada. CI rojo se reportará como tal; no hay preparación para producción. Resolver requiere diseñar evidencia de compatibilidad nueva sin reescribir el catálogo histórico y una remediación del árbol compartido compatible con el alcance autorizado.
 
 

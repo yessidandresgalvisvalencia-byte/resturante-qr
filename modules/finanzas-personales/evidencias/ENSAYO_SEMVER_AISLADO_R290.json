@@ -56,7 +56,7 @@
   "merge": false,
   "renderDesplegado": false,
   "custodiaIndependiente": false,
-  "siguientePaso": "Resolver compatibilidad candidata con evidencia nueva sin reescribir historia y remediación compartida dentro del alcance; escritor V2 recuperable y #407 siguen pendientes.",
+  "siguientePaso": "Confirmar suite/CI del perfil candidato; remediación real del árbol fuente pendiente. Continuar escritor V2 recuperable y evidencia productiva #407.",
   "auditoriasOriginalesVerificadas": {
     "produccion": {
       "zipSha256": "67578947e3ad7233944624028e95bf65597f743316706fe8421725918a001ddb",
@@ -243,17 +243,7 @@
     }
   },
   "bloquesFuncionalesCompletosAprobados": 0,
-  "estado": "ENSAYO_NO_APROBADO",
-  "localCandidato": {
-    "tests": 3551,
-    "pass": 3533,
-    "fail": 9,
-    "skip": 9,
-    "fallos": "matrizBackendArtefactosV81.test.js: Lock no verificado; catálogo histórico exige SHA/blob original",
-    "jwtPass": 5,
-    "produccionVulnerabilidades": 0,
-    "npmCi": "aprobado; integrity verificada"
-  },
+  "estado": "PERFIL_CANDIDATO_PERSONAL_EN_VERIFICACION",
   "localContratos": {
     "tests": 18,
     "pass": 18,
@@ -267,5 +257,72 @@
     "skip": 4,
     "durationMs": 3741.179649
   },
-  "gates": "Sin cambios; npm audit --audit-level=low falla con moderada; matriz histórica sigue estricta"
+  "gates": "Sin cambios; npm audit --audit-level=low falla con moderada; matriz histórica sigue estricta",
+  "localCandidatoInicial": {
+    "tests": 3551,
+    "pass": 3533,
+    "fail": 9,
+    "skip": 9,
+    "fallos": "matrizBackendArtefactosV81.test.js: Lock no verificado; catálogo histórico exige SHA/blob original",
+    "jwtPass": 5,
+    "produccionVulnerabilidades": 0,
+    "npmCi": "aprobado; integrity verificada",
+    "durationMs": 49759.523863
+  },
+  "fuenteInicialSha": "7043073673f07cf4b98fddcbcd65c1c791524427",
+  "fuenteInicialTree": "72b389ae1e68950609a54c1328b75c3cb31af659",
+  "fuenteInicialCI": {
+    "runs": [
+      50205680965,
+      50205680934
+    ],
+    "fallosConfirmados": [
+      "test-v81: npm audit low detecta moderada semver",
+      "evaluar-remediacion-restante-v81: candidato inicial falla matriz histórica"
+    ],
+    "artifactCandidatoInicial": 17187205054,
+    "jobsSuccess": 10,
+    "jobsFailure": 2
+  },
+  "perfilCandidato": {
+    "nombre": "CANDIDATO_PERSONAL_SEMVER_786",
+    "lockSHA256": "ccbe528a19dffbac85a4dcded2c56f2dde2bab33bb8f62c14f00c83b1e46d5c5",
+    "lockBlob": "6452733ea98a9eca283886ae4ae32986dcaf0199",
+    "baseSHA256": "de477b3bbfb2c41e80bf9c455c968396187c01139fbea9fe9adcb5655f5386e5",
+    "baseBlob": "9f96289ee76cee475eb89dfaafd8944c764f7165",
+    "reconstruccion": "Solo en memoria; base y catálogo nunca se reescriben",
+    "runtimeRequerido": "7.8.6",
+    "certificaBinario": false,
+    "autorizaDespliegue": false
+  },
+  "pruebasDirigidasActualizacion": {
+    "tests": 43,
+    "pass": 43,
+    "fail": 0,
+    "skip": 0,
+    "durationMs": 926.569994
+  },
+  "sourceLocalInicial": {
+    "tests": 3551,
+    "pass": 3542,
+    "fail": 0,
+    "skip": 9,
+    "durationMs": 46505.291859
+  },
+  "localCandidatoConPerfil": {
+    "tests": 3560,
+    "pass": 3551,
+    "fail": 0,
+    "skip": 9,
+    "durationMs": 72849.641889,
+    "lockCandidatoConservado": true,
+    "historicoSinReescritura": true
+  },
+  "localFuenteConPerfil": {
+    "tests": 3560,
+    "pass": 3551,
+    "fail": 0,
+    "skip": 9,
+    "durationMs": 73276.486684
+  }
 }

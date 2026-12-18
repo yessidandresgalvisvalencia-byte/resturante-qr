@@ -5,7 +5,9 @@ const { createHash } = require("node:crypto"), { createRequire } = require("node
 const { isDeepStrictEqual } = require("node:util");
 const VERSION = "7.8.6";
 const INTEGRITY = "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==";
+const ORIGINAL_INTEGRITY = "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==";
 const hash = raw => createHash("sha256").update(raw).digest("hex");
+const blob = raw => createHash("sha1").update(Buffer.concat([Buffer.from(`blob ${Buffer.byteLength(raw)}\0`), Buffer.from(raw)])).digest("hex");
 function candidato(lock) {
   assert.equal(lock?.lockfileVersion, 3, "Lockfile v3 obligatorio");
   assert.ok(lock.packages && typeof lock.packages === "object", "Paquetes obligatorios");
@@ -14,7 +16,7 @@ function candidato(lock) {
   const original = lock.packages[keys[0]];
   assert.equal(original.version, "7.7.4", "Baseline cambió: revisar antes de ensayar");
   assert.equal(original.resolved, "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz");
-  assert.ok(original.integrity?.startsWith("sha512-"), "Integridad original requerida");
+  assert.equal(original.integrity, ORIGINAL_INTEGRITY, "Integridad original distinta");
   assert.equal(original.link, undefined, "No admitir enlaces");
   const copy = structuredClone(lock);
   Object.assign(copy.packages[keys[0]], {
@@ -24,6 +26,23 @@ function candidato(lock) {
   restored.packages[keys[0]] = original;
   assert.ok(isDeepStrictEqual(restored, lock), "Se alteraron otras dependencias");
   return copy;
+}
+function perfilLockHistorico(raw, historico) {
+  assert.ok(Buffer.isBuffer(raw), "Bytes del lock obligatorios");
+  const sha256 = hash(raw), gitBlob = blob(raw);
+  if (sha256 === historico.packageLockSHA256 && gitBlob === historico.packageLockBlob) {
+    return { perfil: "BASE_HISTORICA_LITERAL", sha256, gitBlob, certificaBinario: false };
+  }
+  assert.equal(sha256, "ccbe528a19dffbac85a4dcded2c56f2dde2bab33bb8f62c14f00c83b1e46d5c5", "Lock no verificado");
+  assert.equal(gitBlob, "6452733ea98a9eca283886ae4ae32986dcaf0199", "Blob candidato no verificado");
+  const actual = JSON.parse(raw), base = structuredClone(actual), entry = base.packages?.["node_modules/semver"];
+  assert.ok(entry, "Semver candidato ausente");
+  Object.assign(entry, { version: "7.7.4", resolved: "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz", integrity: ORIGINAL_INTEGRITY });
+  const original = JSON.stringify(base, null, 2) + "\n";
+  assert.equal(hash(original), historico.packageLockSHA256, "La reversión no reconstruye la base histórica");
+  assert.equal(blob(original), historico.packageLockBlob, "Blob histórico no reconstruido");
+  assert.deepEqual(candidato(base), actual, "Cambios ajenos al parche semver");
+  return { perfil: "CANDIDATO_PERSONAL_SEMVER_786", sha256, gitBlob, baseHistoricaSHA256: hash(original), diferencias: ["semver.version", "semver.resolved", "semver.integrity"], certificaBinario: false };
 }
 function auditoria(audit, exigirParche = false) {
   assert.equal(audit?.auditReportVersion, 2, "Informe npm audit v2 requerido");
@@ -74,7 +93,7 @@ function preparar(source, destination) {
   fs.writeFileSync(path.join(dest, "semver-candidato-evidencia.json"), JSON.stringify(evidence, null, 2) + "\n");
   return evidence;
 }
-module.exports = { candidato, auditoria, jwtSmoke, preparar, VERSION, INTEGRITY };
+module.exports = { candidato, perfilLockHistorico, auditoria, jwtSmoke, preparar, VERSION, INTEGRITY, ORIGINAL_INTEGRITY };
 if (require.main === module) {
   const [mode, dir, auditFile] = process.argv.slice(2);
   if (mode === "preparar") console.log(JSON.stringify(preparar(process.cwd(), dir)));

@@ -1,5 +1,7 @@
 # GRUK Finanzas Personales
 
+**Actualización r290:** perfil candidato Personal separado que reconstruye en memoria el lock histórico y verifica exactamente tres cambios semver;26 casos del ensayo/17 matriz dirigidos aprobados. Suite ampliada fuente/candidato3551 aprobadas/9 omitidas/0 fallos; CI nueva pendiente. La dependencia del producto sigue afectada y el gate de producción se conserva rojo. [Evidencia y límites](ENSAYO_SEMVER_AISLADO_V81.md).
+
 **Seguimiento seguridad r290 (17-dic):** producción una moderada nueva en semver7.7.4; desarrollo tres moderadas. Ensayo semver7.8.6 aislado en CI Personal, sin cambiar lockfile compartido: [plan, criterios y límites](ENSAYO_SEMVER_AISLADO_V81.md). Candidato no aprobado: nueve fallos por lock histórico distinto; gate producción bloqueado por la moderada. No remediación productiva ni autorización de merge/Render.
 Producto desacoplado del ERP empresarial. La propiedad de datos se resuelve exclusivamente por userId; no comparte empresaId ni colecciones financieras empresariales.
 
