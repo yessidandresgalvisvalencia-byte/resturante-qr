@@ -6,13 +6,13 @@
   if(p?.version!=="FP_BASE_CIERRES_PORTABLE_V2"||plan?.incluyeCierres!==true||plan.usuarioId!==u||!plan.filas.length||plan.filas.length>100)throw fallo();
   const base=JSON.parse(p.baseOriginal),cierre=JSON.parse(p.cierresOriginal),m=new Map(),local={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)},ka="gruk.fp.recibosBase.catalogo.v81:"+u,kc="gruk.fp.baseCierre.catalogo.v1:"+u,kr=id=>"gruk.fp.recibosBase.v81:"+u+":"+id,kd=id=>"gruk.fp.baseCierre.decision.v1:"+u+":"+id,krr=id=>"gruk.fp.baseCierre.recibo.v1:"+u+":"+id;
   if(base.catalogoOriginal!==null)m.set(ka,base.catalogoOriginal);if(cierre.catalogoOriginal!==null)m.set(kc,cierre.catalogoOriginal);
-  const archivo=B.crearArchivo({almacenamiento:local,digerir}),ar=A.crearArchivo({almacenamiento:local,digerir}),entradas=base.catalogoOriginal===null?[]:JSON.parse(base.catalogoOriginal).entradas.map(e=>({...e})),cierres=cierre.catalogoOriginal===null?[]:JSON.parse(cierre.catalogoOriginal).entradas,deseados=[],canon=x=>x&&typeof x==="object"?(Array.isArray(x)?x.map(canon):Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])]))):x;
+  const archivo=B.crearArchivo({almacenamiento:local,digerir}),ar=A.crearArchivo({almacenamiento:local,digerir}),entradas=base.catalogoOriginal===null?[]:JSON.parse(base.catalogoOriginal).entradas.map(e=>({...e})),cierres=cierre.catalogoOriginal===null?[]:JSON.parse(cierre.catalogoOriginal).entradas,deseados=[],loteCierres=[],canon=x=>x&&typeof x==="object"?(Array.isArray(x)?x.map(canon):Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])]))):x;
   for(const f of plan.filas){
    const raw=leerFuente(f.id);if(typeof raw!=="string"||new TextEncoder().encode(raw).length>32768)throw fallo();const j=JSON.parse(raw);if(!campos(j,"ok,recibo")||j.ok!==true||f.reciboOriginal&&JSON.stringify(j.recibo)!==f.reciboOriginal)throw fallo();
    const body=JSON.parse(f.cuerpo),fila={id:f.id,cuerpo:f.cuerpo,solicitud:{path:B.ruta,body},huella:await digerir(JSON.stringify(canon({metodo:"POST",path:B.ruta,cuerpo:body})))};if(!vigente())throw fallo();
    if(f.tipoRecibo==="CIERRE"){
     const e=cierre.entradas.find(x=>x.id===f.id),ds=e?.decisionOriginal??cierres.find(x=>x.id===f.id&&x.tipo==="DECISION")?.original,rs=e?.reciboOriginal??cierres.find(x=>x.id===f.id&&x.tipo==="RECIBO")?.original??null;
-    if(typeof ds!=="string")throw fallo();await ar.incorporar(u,ds,rs,j.recibo,vigente);deseados.push([kd(f.id),m.get(kd(f.id))],[krr(f.id),m.get(krr(f.id))]);
+    if(typeof ds!=="string")throw fallo();loteCierres.push({decisionSobre:ds,reciboSobre:rs,reciboFresco:j.recibo});deseados.push([kd(f.id),null],[krr(f.id),null]);
    }else{
     if(f.tipoRecibo!=="APLICADO"||!await B.reciboValido(u,j.recibo,fila.solicitud,digerir))throw fallo();
     const original=entradas.find(x=>x.id===f.id)?.original??base.recibosOriginales.find(x=>x.id===f.id)?.original;
@@ -21,6 +21,7 @@
    }
    if(!vigente())throw fallo();
   }
+  if(loteCierres.length){const lote=await ar.planificarIncorporacionLote(u,loteCierres,vigente);for(const [k,raw]of lote.deseados)m.set(k,raw);m.set(kc,lote.catalogoOriginal);for(const par of deseados)if(par[1]===null)par[1]=m.get(par[0]);}
   const catalogos=[];
   if(entradas.length||base.catalogoOriginal!==null){const raw=base.catalogoOriginal!==null&&entradas.length===JSON.parse(base.catalogoOriginal).entradas.length?base.catalogoOriginal:JSON.stringify({version:1,usuarioId:u,entradas});m.set(ka,raw);await archivo.leerCatalogo(u,vigente);deseados.push([ka,raw]);catalogos.push({key:ka,tipo:"APLICADO",entradas});}
   const cat=await ar.leerCatalogo(u,vigente);if(!cat.original)throw fallo();deseados.push([kc,cat.original]);catalogos.push({key:kc,tipo:"CIERRE",entradas:JSON.parse(cat.original).entradas});

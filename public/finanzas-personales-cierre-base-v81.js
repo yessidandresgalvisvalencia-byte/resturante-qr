@@ -121,7 +121,17 @@
    if(!c.estable()||almacenamiento.getItem(ks.decision)!==decisionSobre)throw fallo();
    return{...a,yaConservado:prevD===decisionSobre&&prevR===rr&&cat.filas.some(x=>x.tipo==="RECIBO"&&x.id===d.fila.id),instalaControl:false,resuelvePendientes:false,modificaCaja:false,autorizaGasto:false};
   }
-  return{leer,leerCatalogo,exclusivo,verificarRotacion,
+  async function planificarIncorporacionLote(u,fuentes,vigente=()=>true){
+   fuentes=capturar(fuentes,8*1024*1024);if(!Array.isArray(fuentes)||fuentes.length<1||fuentes.length>100)throw fallo();const cat=await leerCatalogo(u,vigente),entradas=cat.filas.map(x=>({tipo:x.tipo,id:x.id,original:x.original})),pares=[[claves(u,"validar_0001").catalogo,cat.original]],deseados=[],ids=new Set();
+   const estable=()=>vigente()&&pares.every(([k,raw])=>almacenamiento.getItem(k)===raw);
+   for(const x of fuentes){if(!exacto(x,"decisionSobre,reciboFresco,reciboSobre"))throw fallo();const fresco=capturar(x.reciboFresco,16384),d=await verificarD(u,x.decisionSobre,estable),ks=claves(u,d.fila.id);if(ids.has(d.fila.id)||!await reciboValido(u,fresco,d.fila,d.decision,digerir))throw fallo();ids.add(d.fila.id);let rr=x.reciboSobre;
+    if(rr!==null){const r=await verificarR(u,rr,estable);if(r.decisionSobreOriginal!==x.decisionSobre||JSON.stringify(canon(r.recibo))!==JSON.stringify(canon(fresco)))throw fallo();}
+    else{const r={version:1,usuarioId:u,decisionOriginal:x.decisionSobre,reciboOriginal:JSON.stringify(fresco)};r.huella=await digerir(selloR(r));rr=JSON.stringify(r);await verificarR(u,rr,estable);}
+    for(const [tipo,key,raw]of [["DECISION",ks.decision,x.decisionSobre],["RECIBO",ks.recibo,rr]]){const previo=almacenamiento.getItem(key),e=entradas.find(e=>e.id===d.fila.id&&e.tipo===tipo);if(previo!==null&&previo!==raw||e&&e.original!==raw)throw fallo();pares.push([key,previo]);if(!e)entradas.push({tipo,id:d.fila.id,original:raw});deseados.push([key,raw]);}comprobar(estable);
+   }
+   if(entradas.length>200||entradas.filter(e=>e.tipo==="DECISION").length>100)throw fallo();const raw=entradas.length===cat.filas.length?cat.original:JSON.stringify({version:1,usuarioId:u,entradas});if(typeof raw!=="string"||bytes(raw)>CATALOGO_MAX)throw fallo();const key=claves(u,"validar_0001").catalogo,memoria=new Map([...deseados,[key,raw]]),lectura={getItem:k=>memoria.get(k)??null,setItem(){throw fallo();}};await crearArchivo({almacenamiento:lectura,digerir}).leerCatalogo(u,estable);comprobar(estable);return{deseados,catalogoOriginal:raw,soloLectura:true,modificaCaja:false};
+  }
+  return{planificarIncorporacionLote,leer,leerCatalogo,exclusivo,verificarRotacion,
    preparar:async(u,f,d,c=false,v=()=>true)=>{f=filaCapturada(f);d=capturar(d,8192);return exclusivo(u,async()=>{const g=await verificarRotacion(u,v);return preparar(u,f,d,c,()=>v()&&g());});},
    conservar:async(u,id,r,v=()=>true)=>{r=capturar(r,16384);return exclusivo(u,async()=>{const g=await verificarRotacion(u,v);return conservar(u,id,r,()=>v()&&g());});},
    incorporar:async(u,ds,rs,r,v=()=>true)=>{r=capturar(r,16384);return exclusivo(u,async()=>{const g=await verificarRotacion(u,v);return incorporar(u,ds,rs,r,()=>v()&&g());});}

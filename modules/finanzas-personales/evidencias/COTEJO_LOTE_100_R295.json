@@ -1,0 +1,109 @@
+{
+  "revision": "r295",
+  "fechaColombia": "2026-12-18",
+  "alcance": "Personal: cotejo/planificación por lote y guardia de catálogo literal",
+  "entrada": {
+    "sha": "47dcf0394b511f1b113d771bfcc5d77d0c0c04cd",
+    "tree": "a2542375aef87128aa073eb5a772c8b75c3819a1",
+    "ci": 50256455317,
+    "estado": "success4/4"
+  },
+  "publicacion": {
+    "sha": null,
+    "tree": null,
+    "ci": "pendiente"
+  },
+  "pr": 389,
+  "base": "feature/finanzas-personales",
+  "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "issueBloqueante": 407,
+  "local": {
+    "nuevos": 45,
+    "dirigidos": {
+      "pass": 45,
+      "fail": 0,
+      "ms": 11477.87138
+    },
+    "max100": {
+      "referencias": 100,
+      "validacionesCompletasCotejo": 3,
+      "GETCotejoYReactivacion": 200,
+      "GETArchivoConCuota": 104,
+      "esperasSimuladas": 4,
+      "POST": 0,
+      "fixtureMs": 4409.853978,
+      "cotejoMs": 177.51180900000054,
+      "preparacionMs": 2555.731197,
+      "archivoMs": 1095.938102,
+      "reactivacionMs": 1139.9075159999993,
+      "totalMs": 10184.541256999999,
+      "originalesLiterales": true,
+      "reactivacionNormal": true,
+      "redSimulada": true,
+      "autorizaProduccion": false
+    },
+    "entorno": {
+      "node": "v24.24.0",
+      "sistema": "Linux",
+      "arquitectura": "x86_64"
+    },
+    "max100SuiteFinal": {
+      "referencias": 100,
+      "validacionesCompletasCotejo": 3,
+      "GETCotejoYReactivacion": 200,
+      "GETArchivoConCuota": 104,
+      "esperasSimuladas": 4,
+      "POST": 0,
+      "fixtureMs": 5569.410659,
+      "cotejoMs": 200.9009390000001,
+      "preparacionMs": 3356.445245000001,
+      "archivoMs": 1630.2124239999994,
+      "reactivacionMs": 1627.2308850000009,
+      "totalMs": 13317.015997,
+      "originalesLiterales": true,
+      "reactivacionNormal": true,
+      "redSimulada": true,
+      "autorizaProduccion": false
+    },
+    "modulo": {
+      "tests": 3780,
+      "pass": 3771,
+      "skip": 9,
+      "fail": 0,
+      "ms": 36084.32692
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "skip": 4,
+      "fail": 0,
+      "ms": 1732.056056
+    }
+  },
+  "perfilPrevio": {
+    "fixtureTotalMs": 41041.758152,
+    "finCotejosMs": 3161.227817,
+    "finActivacionMs": 40534.076773,
+    "muestraPreMemoMax100": {
+      "totalMs": 67989.950117,
+      "fixtureMs": 4494.448441,
+      "cotejoMs": 206.902047,
+      "preparacionMs": 60239.547491,
+      "archivoMs": 1137.054944,
+      "reactivacionMs": 1146.374917,
+      "exit": 0
+    },
+    "benchmarkControlado": false,
+    "ensayoAnteriorInterrumpidoNoCuenta": true
+  },
+  "enforceExit": 1,
+  "integracionesPendientes": [
+    "HTTP/JWT/Mongo",
+    "Chromium390/768/1440"
+  ],
+  "merge": false,
+  "renderDesplegado": false,
+  "produccionRevalidada": false,
+  "custodiaIndependiente": false,
+  "siguiente": "CI exacta y márgenes; paquete portable cifrado completo de preparación/constancias/cuarentena para rescate aislado sin sobrescribir. #407 y evidencia productiva independiente pendientes."
+}

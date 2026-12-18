@@ -1,5 +1,12 @@
 # Continuidad y aceptación de Finanzas Personales V81
 
+## Checkpoint r295 — cotejo por lote y máximo100,18 de diciembre de2026 Colombia
+
+Un bloque en validación: verificarTodos usa C1 completo antes/después y C1 de cada GET, sin activar ni permiso parcial. Generaciones privadas invalidan respuestas tardías y no borran pruebas nuevas. Botón de consulta por lote y archivo V2 integrados. Plan de cierres de solo lectura mantiene bytes/orden/huella del anterior. Guardia reusa solo análisis de catálogo literal idéntico y sigue verificando fuentes/sobres/constancias/revisiones en cada llamada.45 nuevos casos aprobados; módulo local3771 aprobadas/9 omitidas/0 fallos (36084.32692ms), ci:personal349 aprobadas/4 omitidas/0 fallos (1732.056056ms).100 completa cotejo/preparación/archivo por cinco ventanas/reactivación,0 POST/originales intactos. Red simulada, no producción ni SLO. [Plan y criterios](COTEJO_LOTE_100_V81.md), [evidencias/SHA](evidencias/COTEJO_LOTE_100_R295.json).
+
+Entrada47dcf0394b511f1b113d771bfcc5d77d0c0c04cd/árbola2542375aef87128aa073eb5a772c8b75c3819a1; PR389 OPEN/unmerged/base feature/finanzas-personales/652126a03f19fbec3c529cad1e84bff11cd3699e, CI50256455317 success4/4. #407 abierto/cuatro comentarios. CI fuente exacta pendiente. Límites/gates/cuotas/timeouts existentes intactos; sin merge/Render/datos reales/costos. Siguiente: CI/márgenes y paquete portable completo para rescate aislado sin sobrescribir; custodia/backup/roles/aceptación productivos independientes pendientes. Tarea activa.
+
+
 ## Checkpoint vigente r294 — 18 de diciembre de 2026, Colombia
 
 **Publicado y verificado en GitHub; sin merge ni Render.** Fuente `ec85f0f8047367dfa5da374869abfb49ab0af83c`, árbol `6dbf58ce180be448fb017e366fbd08dc9132a32a`, padre `646f9f5b7090a54e8b2a84f8f91dc48a654e6090`. PR389 OPEN/unmerged hacia feature/finanzas-personales, base652126a03f19fbec3c529cad1e84bff11cd3699e; publicación con expected_sha/force=false y árboles cotejados. Solo Personal, sin main/Empresarial/Blushéa/dependencias nuevas.
