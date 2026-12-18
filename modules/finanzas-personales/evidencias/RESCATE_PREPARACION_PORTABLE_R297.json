@@ -9,9 +9,17 @@
     "estado": "success4/4"
   },
   "publicacion": {
-    "sha": null,
-    "tree": null,
-    "ci": "pendiente"
+    "sha": "a72cf2b8439743b57f13557d3cd20f33969bc0f9",
+    "tree": "91e8024dea5aa5b3421eba630c2531dee44cab61",
+    "parent": "3a02eb6ea46e2374b89c40a200093d8598a4f558",
+    "lease": true,
+    "force": false,
+    "arbolLocalRemotoIgual": true,
+    "ci": "success12/12 intento1",
+    "runs": [
+      50320613010,
+      50320612937
+    ]
   },
   "pr": 389,
   "base": "feature/finanzas-personales",
@@ -38,7 +46,14 @@
       "skip": 4,
       "fail": 0,
       "ms": 3316.590078
-    }
+    },
+    "nuevosDirigidos": {
+      "tests": 32,
+      "pass": 32,
+      "fail": 0,
+      "ms": 1936.267303
+    },
+    "alcanceFuente": "Implementación3a02eb6 anterior a aclaración de texto; fuente final completa verificada en CI exacta."
   },
   "entorno": {
     "localNode": "v24.24.0",
@@ -76,10 +91,327 @@
   "merge": false,
   "renderDesplegado": false,
   "produccionRevalidada": false,
-  "siguiente": "CI/capturas y adopción explícita desde rescate aislado con dueño/confirmación/idempotencia, bloqueo previo/GET frescos, sin sobrescribir. #407/evidencia productiva independiente pendientes.",
+  "siguiente": "Adopción explícita desde rescate aislado con dueño/confirmación/idempotencia, destino coherente y originales preservados, bloqueo previo/GET frescos; nunca sobrescribir datos nuevos. Seguimiento CI y #407/evidencia productiva independiente pendientes.",
   "publicacionInicial": {
     "sha": "3a02eb6ea46e2374b89c40a200093d8598a4f558",
     "tree": "6169f01d116b7dc9d8a98539e6083ea652696cde",
-    "motivoAjuste": "Texto de interfaz evita confundir claves de almacenamiento con contraseñas; funcionamiento intacto"
-  }
+    "motivoAjuste": "Texto de interfaz evita confundir claves de almacenamiento con contraseñas; funcionamiento intacto",
+    "ci": "success12/12 intento1",
+    "runs": [
+      50319843709,
+      50319843930
+    ]
+  },
+  "ci": {
+    "sha": "a72cf2b8439743b57f13557d3cd20f33969bc0f9",
+    "intento": 1,
+    "modulo": {
+      "tests": 3830,
+      "pass": 3821,
+      "skip": 9,
+      "fail": 0,
+      "ms": 144322.764092
+    },
+    "nucleo": {
+      "pass": 85,
+      "ms": 443.563306
+    },
+    "contratos": {
+      "pass": 61,
+      "ms": 538.095531
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "skip": 4,
+      "fail": 0,
+      "ms": 2362.990085
+    },
+    "mongo": {
+      "tests": 117,
+      "pass": 117,
+      "fail": 0,
+      "cancelled": 0,
+      "skip": 0,
+      "ms": 157298.702308
+    },
+    "backend": {
+      "tests": 33,
+      "pass": 33,
+      "fail": 0,
+      "cancelled": 0,
+      "skip": 0,
+      "ms": 102672.333897
+    },
+    "chromium": {
+      "tests": 18,
+      "pass": 18,
+      "fail": 0,
+      "cancelled": 0,
+      "skip": 0,
+      "ms": 106943.077533,
+      "recorridosRescate": [
+        {
+          "ancho": 390,
+          "referencias": 2,
+          "preparaciones": 1,
+          "descargaCifradaReal": true,
+          "abrirSinEscribir": true,
+          "cancelacionSinCambios": true,
+          "conservacionAislada": true,
+          "recargaYRetoma": true,
+          "idempotencia": true,
+          "fuentesLiterales": true,
+          "GETAgregados": 0,
+          "POST": 0,
+          "adopcionActiva": false,
+          "redInterceptada": true,
+          "dispositivoFisico": false
+        },
+        {
+          "ancho": 768,
+          "referencias": 2,
+          "preparaciones": 1,
+          "descargaCifradaReal": true,
+          "abrirSinEscribir": true,
+          "cancelacionSinCambios": true,
+          "conservacionAislada": true,
+          "recargaYRetoma": true,
+          "idempotencia": true,
+          "fuentesLiterales": true,
+          "GETAgregados": 0,
+          "POST": 0,
+          "adopcionActiva": false,
+          "redInterceptada": true,
+          "dispositivoFisico": false
+        },
+        {
+          "ancho": 1440,
+          "referencias": 2,
+          "preparaciones": 1,
+          "descargaCifradaReal": true,
+          "abrirSinEscribir": true,
+          "cancelacionSinCambios": true,
+          "conservacionAislada": true,
+          "recargaYRetoma": true,
+          "idempotencia": true,
+          "fuentesLiterales": true,
+          "GETAgregados": 0,
+          "POST": 0,
+          "adopcionActiva": false,
+          "redInterceptada": true,
+          "dispositivoFisico": false
+        }
+      ],
+      "capturasRevisadasVisualmente": true,
+      "sinOverflow": true
+    },
+    "HTTPRescate": {
+      "JWTReal": true,
+      "reciboFuenteHTTPReal": true,
+      "preparaciones": 1,
+      "AESReal": true,
+      "abrirSinEscribir": true,
+      "otroPropietarioRechazado": true,
+      "conservacionSoloPrefijoAislado": true,
+      "retomaIdempotente": true,
+      "fuentesLocalesLiterales": true,
+      "BSONTrasCierreIntacto": true,
+      "GETAgregados": 0,
+      "POSTAgregados": 0,
+      "adopcionActiva": false,
+      "custodiaIndependiente": false,
+      "datos": "sinteticos"
+    },
+    "diagnosticoMongo": {
+      "eventos": 218,
+      "version": 1,
+      "tipo": "CORTE",
+      "shaFuente": "a72cf2b8439743b57f13557d3cd20f33969bc0f9",
+      "secuencia": 218,
+      "ms": 157024.47004800002,
+      "restanteMs": 22975.529951999983,
+      "causa": "FIN",
+      "limiteEnsayoMs": 180000,
+      "esperados": 105,
+      "registrados": 105,
+      "maxActivos": 1,
+      "abortado": false,
+      "emisionFallida": false,
+      "estados": {
+        "EN_COLA": 0,
+        "EN_CURSO": 0,
+        "TERMINADO": 105,
+        "ERROR": 0,
+        "CANCELADO": 0
+      },
+      "fases": [
+        {
+          "nombre": "PREPARACION",
+          "inicioMs": 0.0690140000000099,
+          "finMs": 15727.996451,
+          "duracionMs": 15727.927437
+        },
+        {
+          "nombre": "MIGRACION_Y_FLUJOS",
+          "inicioMs": 15728.143833,
+          "finMs": 156905.882293,
+          "duracionMs": 141177.73846
+        },
+        {
+          "nombre": "LIMPIEZA",
+          "inicioMs": 156906.13077800002,
+          "finMs": 157023.97314800002,
+          "duracionMs": 117.84236999999848
+        }
+      ],
+      "alcance": "Ensayo sintético; duración de callbacks no identifica CPU ni causa. TAP determina aprobación.",
+      "certificaPruebas": false,
+      "autorizaProduccion": false
+    },
+    "diagnosticoBackend": {
+      "eventos": 70,
+      "version": 1,
+      "tipo": "CORTE",
+      "causa": "FIN",
+      "shaFuente": "a72cf2b8439743b57f13557d3cd20f33969bc0f9",
+      "secuencia": 70,
+      "ms": 102128.63306,
+      "limiteEnsayoMs": 120000,
+      "concurrenciaEsperada": 2,
+      "abortado": false,
+      "emisionFallida": false,
+      "registrados": 32,
+      "maxCasosActivos": 2,
+      "estados": {
+        "EN_COLA": 0,
+        "EN_CURSO": 0,
+        "TERMINADO": 32,
+        "ERROR": 0,
+        "CANCELADO": 0
+      },
+      "fases": [
+        {
+          "nombre": "PREPARACION",
+          "inicioMs": 0.0957740000000058,
+          "finMs": 9029.077288,
+          "duracionMs": 9028.981514000001
+        },
+        {
+          "nombre": "LIMPIEZA",
+          "inicioMs": 102094.036721,
+          "finMs": 102128.498807,
+          "duracionMs": 34.462085999999545
+        }
+      ],
+      "certificaPruebas": false,
+      "autorizaProduccion": false,
+      "alcance": "Ensayo sintético. Cola y duración de callbacks no son CPU ni atribución causal; TAP determina aprobación."
+    },
+    "jobs": [
+      {
+        "id": 155222185097,
+        "name": "redis-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 155222185499,
+        "name": "test-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 155222185553,
+        "name": "mongo-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 155222185594,
+        "name": "probar-parche-proxy-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 155222185634,
+        "name": "evaluar-remediacion-restante-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 155222185666,
+        "name": "probar-parches-http-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 155222185731,
+        "name": "browser-recuperacion-personal-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 155222185803,
+        "name": "mongo-privileges-v81",
+        "conclusion": "success"
+      }
+    ],
+    "securityJobs": [
+      {
+        "id": 155222183885,
+        "name": "concurrencia-mongo",
+        "conclusion": "success"
+      },
+      {
+        "id": 155222184321,
+        "name": "pruebas-financieras",
+        "conclusion": "success"
+      },
+      {
+        "id": 155222184372,
+        "name": "auditoria-dependencias",
+        "conclusion": "success"
+      },
+      {
+        "id": 155222184525,
+        "name": "auditoria-desarrollo",
+        "conclusion": "success"
+      }
+    ],
+    "npm": {
+      "produccionConocidas": 0,
+      "desarrolloModeradasPendientes": 2
+    }
+  },
+  "artefacto": {
+    "id": 17238345152,
+    "run": 50320613010,
+    "shaFuente": "a72cf2b8439743b57f13557d3cd20f33969bc0f9",
+    "bytes": 8868728,
+    "archivos": 79,
+    "sha256": "05c93bc832374371a7e2c4e0461e84a436c37699fe04097be55a332c4c1b7921",
+    "expiresAt": "2026-12-25T14:58:28Z",
+    "retencionDias": 7,
+    "custodiaIndependiente": false
+  },
+  "capturas": [
+    {
+      "path": "modules/finanzas-personales/evidencias/capturas/r297-rescate-preparacion-v81-390.png",
+      "bytes": 23556,
+      "sha256": "05ff20743335640da6741396f619227cb1bd19369ed886a1293ca2eb5e789bf8"
+    },
+    {
+      "path": "modules/finanzas-personales/evidencias/capturas/r297-rescate-preparacion-v81-768.png",
+      "bytes": 24295,
+      "sha256": "24c7f66bc74868b5a998510b9008a288a4146f7ad45b62cf67da81ffb5a00048"
+    },
+    {
+      "path": "modules/finanzas-personales/evidencias/capturas/r297-rescate-preparacion-v81-1440.png",
+      "bytes": 23388,
+      "sha256": "53e9cf677388c7b905c19ac547a00958f92db770cac2d67c0f5229a2e386490e"
+    }
+  ],
+  "exclusiones": [
+    "adopción activa",
+    "otros diarios",
+    "rescates previos",
+    "huérfanos no indexados",
+    "MongoDB",
+    "custodia independiente",
+    "aceptación productiva"
+  ]
 }
