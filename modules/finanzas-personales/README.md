@@ -1,8 +1,6 @@
 # GRUK Finanzas Personales
 
-**r294 en validación:** archivo preparado V2 con GET propios nuevos, reanudación durable y reactivación normal posterior; originales conservados.93 casos nuevos/3726 aprobadas y9 omitidas. [Plan/criterios/límites](ROTACION_PREPARADA_V2_V81.md). CI exacta pendiente; #407 abierto, sin merge/Render.
-
-646f9f5 obtuvo CI12/12 después del429 inicial. Código posterior añade espera acotada Retry-After de GET propios para atravesar ventanas, con fuentes/sesión verificadas.21 referencias cruzan cuota20 en unidad; ensayo100 interrumpido sin aprobación, rendimiento máximo pendiente. Se exigirá CI del nuevo descendiente exacto.
+**r294 verificado18-dic:** archivo preparado V2 con GET nuevos, Retry-After acotado, fases durables y reactivación normal posterior. Fuente ec85f0f/CI12 de12 verde;93 casos nuevos,3726 aprobadas/9 omitidas, Mongo117/117, backend33/33, Chromium18/18 y3 capturas. [Informe, criterios y siguiente paso](ROTACION_PREPARADA_V2_V81.md). Ensayo100 interrumpido sin aprobación y márgenes temporales estrechos pendientes; #407 abierto, sin merge/Render.
 
 **r293 verificado18-dic:** fases incoherentes rechazadas sin reparar; replay conserva datos nuevos y exige rotación global completa. Fuente0092e8e/CI12 de12 verde;40 casos nuevos,3633 aprobadas/9 omitidas, Mongo117/117, backend33/33 y Chromium18/18. [Informe y siguiente paso](FASES_DURABLES_ARCHIVO_CIERRES_V81.md). Escritor V2/#407 pendientes; sin merge/Render.
 

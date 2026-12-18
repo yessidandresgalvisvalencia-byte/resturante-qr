@@ -9,9 +9,92 @@
     "estado": "success"
   },
   "publicacion": {
-    "sha": null,
-    "tree": null,
-    "ci": "pendiente"
+    "sha": "ec85f0f8047367dfa5da374869abfb49ab0af83c",
+    "tree": "6dbf58ce180be448fb017e366fbd08dc9132a32a",
+    "padre": "646f9f5b7090a54e8b2a84f8f91dc48a654e6090",
+    "ci": "success",
+    "intento": 1,
+    "runs": [
+      50254999736,
+      50254999950
+    ],
+    "jobs": [
+      {
+        "id": 154999269236,
+        "name": "evaluar-remediacion-restante-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154999269443,
+        "name": "redis-integration-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154999269478,
+        "name": "mongo-integration-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154999269481,
+        "name": "mongo-privileges-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154999269583,
+        "name": "test-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154999269649,
+        "name": "browser-recuperacion-personal-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154999269697,
+        "name": "probar-parches-http-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154999270028,
+        "name": "probar-parche-proxy-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154999269333,
+        "name": "auditoria-dependencias",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154999269653,
+        "name": "concurrencia-mongo",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154999269671,
+        "name": "pruebas-financieras",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154999269807,
+        "name": "auditoria-desarrollo",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "lease": true,
+    "force": false,
+    "arbolLocalRemotoIgual": true
   },
   "pr": 389,
   "base": "feature/finanzas-personales",
@@ -56,15 +139,11 @@
   },
   "fallosDeEscritura": 15,
   "enforceExit": 1,
-  "integracionesPendientes": [
-    "HTTP/JWT/Mongo",
-    "Chromium390/768/1440"
-  ],
   "merge": false,
   "renderDesplegado": false,
   "produccionRevalidada": false,
   "custodiaIndependiente": false,
-  "siguiente": "Medir/optimizar cotejos C1 del máximo100 y paquete portable completo para rescate aislado; #407/evidencia independiente siguen pendientes.",
+  "siguiente": "Optimizar/medir C1 del máximo100 y margen de ensayos sin omitir checks ni ampliar gates; paquete portable completo de preparación/constancias/cuarentena para rescate aislado. #407/evidencia productiva independiente pendientes.",
   "publicacionInicial": {
     "sha": "3ba0c8ab563f8695dcfddf13e7ebebfb10c11f40",
     "tree": "6ff9af3faad0ff4528237f6b9c7d12ca036495f3",
@@ -127,5 +206,141 @@
       "POST": 0,
       "BSONIntacto": true
     }
-  }
+  },
+  "ci": {
+    "modulo": {
+      "tests": 3735,
+      "pass": 3726,
+      "skip": 9,
+      "fail": 0,
+      "ms": 75229.398339
+    },
+    "nucleo": {
+      "pass": 85,
+      "fail": 0
+    },
+    "contratos": {
+      "pass": 61,
+      "fail": 0
+    },
+    "ciPersonal": {
+      "pass": 349,
+      "skip": 4,
+      "fail": 0,
+      "ms": 2249.145419
+    },
+    "mongoAutorizado": {
+      "pass": 117,
+      "fail": 0,
+      "ms": 175522.204676,
+      "job": 154999269481,
+      "timeoutSinCambiarMs": 180000
+    },
+    "backendBrowser": {
+      "pass": 33,
+      "fail": 0,
+      "ms": 115974.588675,
+      "diagnostico": {
+        "eventos": 70,
+        "finMs": 115191.136298,
+        "limiteEnsayoMs": 120000,
+        "registrados": 32,
+        "max": 2,
+        "estados": {
+          "EN_COLA": 0,
+          "EN_CURSO": 0,
+          "TERMINADO": 32,
+          "ERROR": 0,
+          "CANCELADO": 0
+        },
+        "abortado": false,
+        "emisionFallida": false
+      }
+    },
+    "chromium": {
+      "pass": 18,
+      "fail": 0,
+      "ms": 131317.152047,
+      "anchos": [
+        390,
+        768,
+        1440
+      ],
+      "GETPropiosPorAncho": 9,
+      "HTTP429PorAncho": 1,
+      "POSTPorAncho": 0,
+      "redInterceptada": true,
+      "dispositivoFisico": false,
+      "artifact": {
+        "artifact": 17208735302,
+        "zipSha256": "545bb88c77359fb80686098054ead4c284ed959c3a625fb877202698d707c7c2",
+        "zipBytes": 8778522,
+        "files": 73,
+        "captures": [
+          {
+            "path": "modules/finanzas-personales/evidencias/capturas/r294-rotacion-preparada-v2-390.png",
+            "sha256": "064aabbe2587cb6d7be28a25ab4a1dc561ff687c1ef35c7cad130820c6b34a88",
+            "bytes": 15733
+          },
+          {
+            "path": "modules/finanzas-personales/evidencias/capturas/r294-rotacion-preparada-v2-768.png",
+            "sha256": "b67ab743a5e19834e72dea12b77877f733fcf2f1ef4ab6fea18dc1823edc9a12",
+            "bytes": 17713
+          },
+          {
+            "path": "modules/finanzas-personales/evidencias/capturas/r294-rotacion-preparada-v2-1440.png",
+            "sha256": "a0815537bee1e42b8b154848484b095cd1c0755eb55bb799a85c22d303f296a6",
+            "bytes": 15071
+          }
+        ],
+        "expires": "2026-12-25T08:17:38Z"
+      }
+    },
+    "httpMongo": [
+      {
+        "JWTReal": true,
+        "reciboFuenteHTTPReal": true,
+        "referencias": 1,
+        "GETPropios": 5,
+        "cotejosSolicitados": 4,
+        "HTTP429Respetados": 1,
+        "esperaRetryAfterMs": 56000,
+        "POSTAgregados": 0,
+        "cuotaAcusePreservaFuentes": true,
+        "recargaMismoArchivo": true,
+        "reactivacionNormalPosterior": true,
+        "replayConGETNuevo": true,
+        "otroPropietarioRechazado": true,
+        "BSONTrasCierreIntacto": true,
+        "custodiaIndependiente": false,
+        "datos": "sinteticos"
+      }
+    ],
+    "npm": {
+      "produccionConocidas": 0,
+      "desarrolloModeradas": 2,
+      "pendiente": true
+    }
+  },
+  "sha256ArchivosCodigo": {
+    "public/finanzas-personales-cierre-base-portable-v81.js": "7bc207091c0c541d1dbea519647faf892785c3fbe0b04ae447d35228377f12b5",
+    "public/finanzas-personales.html": "bd227b3d49c6d56914a27db5ca1def37b0e13f3a84a489f34bfa825cae6db7dd",
+    "test/finanzas-personales/rotacionPreparadaV2V81.test.js": "8bb0e20a8a0e347c540acb58d525b62ef6a31484d13c1b75c578a77a339f9d4f",
+    "test/finanzas-personales/browser/rotacion-preparada-v2.browser-helper.cjs": "40911fe8fa70c04f891d30828e0f3ee967b36e85f9dc592b32dfd9e8f376bb64",
+    "test/finanzas-personales/browser/cierre-base.browser-helper.cjs": "a22b902d6294f8b814de02ea57cf070d5ec487812cf06091fb252ed107efdbdf",
+    "test/finanzas-personales/browser/preparacion-archivo-recuperado-v2.browser-helper.cjs": "18a0dbe92d56f213dadb855c6eea081ca95712e23577ecc175089ab67f0f86c8",
+    "test/finanzas-personales/helpers/solicitudBaseConservadaV81Autorizada.js": "bbadefb408824d3961207104d9e3f9fc78d1cb03a5f34f7baf3917c1ea282522",
+    "public/finanzas-personales.js": "965bff73db9051c03c4b3d2e208e9a24340fe13bf0190edad55ba293d4e90cb7",
+    "test/finanzas-personales/retryAfterRecibosV81Frontend.test.js": "9f67e6b450107b5864976453e84649501dbc853112b4763f64df5a2318f036d6"
+  },
+  "capturasRevisadasVisualmente": true,
+  "limites": [
+    "Ensayo100 interrumpido exit130, sin aprobación; optimizar/medir máximo pendiente",
+    "Margen temporal estrecho de Mongo y backend en esta muestra; no SLO, no ampliar gates",
+    "Nueve omisiones módulo y cuatro ci:personal no son aprobaciones",
+    "No producción, dispositivos físicos/Safari/manual ni custodia independiente",
+    "Snapshots/mutex no ACID/CAS entre escritores no cooperativos ni detectan cambio/restauración entre observaciones",
+    "SessionStorage puede perderse; revisión cifrada excluye preparación/cuarentena/backup MongoDB completo",
+    "Retry-After1..60, máximo10 esperas; vencimiento de sesión y cuota persistente fallan cerrado; no POST automático"
+  ]
 }
