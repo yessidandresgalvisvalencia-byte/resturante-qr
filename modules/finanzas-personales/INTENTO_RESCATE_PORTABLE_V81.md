@@ -20,6 +20,10 @@ Diagnóstico Mongo218eventos/105TERMINADO/max1/sin aborto ni emisión fallida, F
 
 Un bloque de API de evidencia portable; capacidad100 es validación del mismo bloque, no un bloque funcional adicional.
 
+## Bloqueo de integración observado al cierre
+
+Consulta REST fresca de PR389 después del checkpoint `b1e6430fa482deae0521dfd51fedbf596be01052`: `mergeable=false`, `mergeable_state=dirty`, `rebaseable=false`; base652126a03f19fbec3c529cad1e84bff11cd3699e. No confundir CI verde con ausencia de conflictos o autorización de integrar. No se ha intentado merge/rebase ni modificado feature/main. Siguiente prioridad independiente: identificar rutas en conflicto y preparar resolución únicamente en Personal con lease y pruebas; si exige cambios fuera de alcance, conservar bloqueo exacto sin eludirlo. Después continuar UI/índice y latencia. Este registro no cuenta como otro bloque funcional.
+
 ## Alcance implementado
 
 API interna del módulo portable: `leerIntentoRescate(token, UUID)`, `exportarIntentoRescate(token, UUID, frase)` y `abrirIntentoRescate(token, archivo, frase)`. Lectura directa de exactamente las claves del intento solicitado y su acuse; no enumera storage ni presume un journal completo. Solo dueño local, UUID y literales válidos. Comprueba campos estrictos, fecha ISO declarada por el cliente, origen CLIENTE_LOCAL, huella de rescate y SHA256 de la decisión contra el acuse. UUID dentro del original debe coincidir con la clave solicitada. Relee fuentes después del hash y después del cifrado; cambios de sesión/originales fallan sin escribir ni reparar.

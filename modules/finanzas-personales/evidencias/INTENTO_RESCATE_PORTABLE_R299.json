@@ -480,6 +480,22 @@
     "datosRealesAlterados": false,
     "costosNuevos": false
   },
-  "siguiente": "UI de lectura/descarga/apertura de intentos identificados, indice recuperable sin inventar completitud; optimizacion medida de capacidad sin bajar aserciones o limites; #407 y evidencia productiva independiente.",
-  "capturasNuevas": []
+  "siguiente": "Identificar conflictos dirty del PR389 y preparar resolución solo Personal, sin modificar feature/main/otras apps; después UI de intentos identificados, indice recuperable y optimización medida sin bajar guardas; #407/evidencia productiva independiente.",
+  "capturasNuevas": [],
+  "integracionPR389": {
+    "headConsultado": "b1e6430fa482deae0521dfd51fedbf596be01052",
+    "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "mergeable": false,
+    "mergeable_state": "dirty",
+    "rebaseable": false,
+    "resolucionConflictos": "PENDIENTE_INSPECCION_SOLO_PERSONAL",
+    "mergeIntentado": false
+  },
+  "checkpointPrevio": {
+    "sha": "b1e6430fa482deae0521dfd51fedbf596be01052",
+    "arbol": "62715e5d4c0ac479b9991edb9d9ab21ee31e8f10",
+    "CI": 50366205119,
+    "estado": "success",
+    "alcance": "Solo documentación; fuente de código sigue4ae2c279fd46cba5e0682f4c63b34ea8411354ce"
+  }
 }
