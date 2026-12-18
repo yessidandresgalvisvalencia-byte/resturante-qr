@@ -1,0 +1,909 @@
+{
+  "revision": "r300",
+  "fechaColombia": "2026-12-18",
+  "ambito": "SOLO_FINANZAS_PERSONALES",
+  "entrada": {
+    "sha": "fd353d2c75cd61231c06f18f9a503d62a76128c8",
+    "arbol": "94be406c2908554c555f41c58d05659df50ecf2b",
+    "base": "feature/finanzas-personales",
+    "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "CI": 50366473773,
+    "CIConclusion": "success",
+    "PR": 389,
+    "issueBloqueador": 407
+  },
+  "fuente": {
+    "sha": "ddc8718d61dd32fd2e4f8e04bf9c8cbf16c3591d",
+    "arbol": "54092820f11c6b22e3e11032c60dfb210532a049",
+    "padre": "20da9f30d302ff0aa21b323d24b3297c182850ac",
+    "lease": true,
+    "force": false,
+    "arbolLocalRemotoIgual": true,
+    "ajusteFinal": "CSS limitado al formulario, cache y comprobacion geometrica; logica y guardas sin cambios"
+  },
+  "bloquesFuncionales": 1,
+  "interfaz": {
+    "seleccionUUIDTrasAdopcionSinConsulta": true,
+    "consultaExplicita": true,
+    "descargaCifradaConConfirmacion": true,
+    "aperturaSoloRevision": true,
+    "limpiarSoloVista": true,
+    "dobleClicControlado": true,
+    "cambioSesionSeleccionArchivoInvalida": true,
+    "operacionViejaNoDesbloqueaNueva": true,
+    "textContentOriginales": true,
+    "fraseRetiradaAlIniciar": true,
+    "GETPOSTNuevo": 0,
+    "writesStorageNuevo": 0,
+    "historialCompleto": false,
+    "instalaControl": false,
+    "modificaCaja": false,
+    "autorizaGasto": false
+  },
+  "local": {
+    "UI": {
+      "tests": 21,
+      "pass": 21,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 845.066231
+    },
+    "modulo": {
+      "tests": 3895,
+      "pass": 3886,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 9,
+      "duration_ms": 139186.430491
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 4,
+      "duration_ms": 2364.065189
+    },
+    "enforce": {
+      "exit": 1,
+      "motivo": "Permisos MongoDB/anclas independientes/cobertura completa pendientes, sin patrones inspeccionados de mutación"
+    }
+  },
+  "integracion": {
+    "entradaPR": {
+      "mergeable": false,
+      "mergeable_state": "dirty",
+      "rebaseable": false
+    },
+    "compareEntrada": {
+      "base": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+      "head": "fd353d2c75cd61231c06f18f9a503d62a76128c8",
+      "mergeBase": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+      "status": "ahead",
+      "aheadBy": 863,
+      "behindBy": 0,
+      "archivosPrimeraPagina": 300,
+      "noAuditoriaIntegralDiff": true
+    },
+    "mergeTree": {
+      "git": "2.56.1",
+      "baseExplicita": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+      "arbolEntrada": "94be406c2908554c555f41c58d05659df50ecf2b",
+      "exit": 0,
+      "arbolResultado": "94be406c2908554c555f41c58d05659df50ecf2b",
+      "rutasConflicto": [],
+      "refsIndexWorkingTreeModificados": false,
+      "noCertificaServicioMergeGitHub": true
+    },
+    "causaDiscrepancia": "INDETERMINADA",
+    "noResolucionInventada": true,
+    "mergeRealIntentado": false,
+    "metadataFinal": {
+      "head": "ddc8718d61dd32fd2e4f8e04bf9c8cbf16c3591d",
+      "base": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+      "mergeable": false,
+      "state": "dirty",
+      "rebaseable": false
+    },
+    "compareFinal": {
+      "head": "ddc8718d61dd32fd2e4f8e04bf9c8cbf16c3591d",
+      "base": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+      "mergeBase": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+      "status": "ahead",
+      "ahead": 866,
+      "behind": 0,
+      "archivosPrimeraPagina": 300
+    }
+  },
+  "CI": {
+    "estado": "VERDE_SHA_EXACTO",
+    "sha": "ddc8718d61dd32fd2e4f8e04bf9c8cbf16c3591d",
+    "runs": [
+      {
+        "id": 50378084915,
+        "sha": "ddc8718d61dd32fd2e4f8e04bf9c8cbf16c3591d",
+        "attempt": 3,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50378084915",
+        "jobs": [
+          {
+            "id": 155428183976,
+            "name": "auditoria-desarrollo",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 155428186145,
+            "name": "concurrencia-mongo",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 155428187585,
+            "name": "auditoria-dependencias",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 155428269730,
+            "name": "pruebas-financieras",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 50378084967,
+        "sha": "ddc8718d61dd32fd2e4f8e04bf9c8cbf16c3591d",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50378084967",
+        "jobs": [
+          {
+            "id": 155422543973,
+            "name": "evaluar-remediacion-restante-v81",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 155422544418,
+            "name": "mongo-privileges-v81",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 155422544456,
+            "name": "mongo-integration-v81",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 155422544560,
+            "name": "probar-parches-http-v81",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 155422544561,
+            "name": "redis-integration-v81",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 155422544607,
+            "name": "test-v81",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 155422544733,
+            "name": "probar-parche-proxy-v81",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 155422544924,
+            "name": "browser-recuperacion-personal-v81",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "moduloNucleoContratos": {
+      "job": 155422544607,
+      "resumen": [
+        "tests 3895",
+        "pass 3886",
+        "fail 0",
+        "cancelled 0",
+        "skipped 9",
+        "duration_ms 123030.875088",
+        "tests 85",
+        "pass 85",
+        "fail 0",
+        "cancelled 0",
+        "skipped 0",
+        "duration_ms 236.308587",
+        "tests 61",
+        "pass 61",
+        "fail 0",
+        "cancelled 0",
+        "skipped 0",
+        "duration_ms 278.330256"
+      ],
+      "capacidad100": [
+        {
+          "referencias": 100,
+          "pares": 412,
+          "bytes": 4413600,
+          "conflictoFinalSinWrites": true,
+          "cuotaTardiaConservada": true,
+          "reanudacionSinReemplazos": true,
+          "GETAdopcion": 0,
+          "GETCotejo": 100,
+          "POST": 0,
+          "replayInvalida": true,
+          "intentosPreviosLiterales": true,
+          "fuentesLiterales": true,
+          "fuenteMs": 22274.647171,
+          "recuperarMs": 40268.228240000004,
+          "cotejoMs": 1130.6815930000012,
+          "replayMs": 26556.117155,
+          "totalMs": 110691.061356,
+          "redSimulada": true,
+          "autorizaProduccion": false
+        }
+      ]
+    },
+    "mongoBackend": {
+      "job": 155422544418,
+      "resumen": [
+        "tests 117",
+        "pass 117",
+        "fail 0",
+        "cancelled 0",
+        "skipped 0",
+        "duration_ms 135296.519735",
+        "tests 33",
+        "pass 33",
+        "fail 0",
+        "cancelled 0",
+        "skipped 0",
+        "duration_ms 87468.90542"
+      ],
+      "marcadoresAPI": [
+        {
+          "JWTReal": true,
+          "intentosLeidos": 2,
+          "anteriorTrasReplay": true,
+          "cifradoAESGCM": true,
+          "aperturaLiteral": true,
+          "otroDuenoRechazado": true,
+          "historialCompleto": false,
+          "GETAgregados": 0,
+          "POSTAgregados": 0,
+          "fuentesLocalesIntactas": true,
+          "BSONIntacto": true,
+          "custodiaIndependiente": false,
+          "datos": "sinteticos"
+        }
+      ],
+      "diagnostico": {
+        "FP_MONGO_DIAGNOSTICO": {
+          "version": 1,
+          "tipo": "CORTE",
+          "shaFuente": "ddc8718d61dd32fd2e4f8e04bf9c8cbf16c3591d",
+          "secuencia": 218,
+          "ms": 135063.03833900002,
+          "restanteMs": 44936.96166099998,
+          "causa": "FIN",
+          "limiteEnsayoMs": 180000,
+          "esperados": 105,
+          "registrados": 105,
+          "maxActivos": 1,
+          "abortado": false,
+          "emisionFallida": false,
+          "estados": {
+            "EN_COLA": 0,
+            "EN_CURSO": 0,
+            "TERMINADO": 105,
+            "ERROR": 0,
+            "CANCELADO": 0
+          },
+          "fases": [
+            {
+              "nombre": "PREPARACION",
+              "inicioMs": 0.09041600000000471,
+              "finMs": 11305.955616,
+              "duracionMs": 11305.8652
+            },
+            {
+              "nombre": "MIGRACION_Y_FLUJOS",
+              "inicioMs": 11306.13042,
+              "finMs": 134946.244668,
+              "duracionMs": 123640.114248
+            },
+            {
+              "nombre": "LIMPIEZA",
+              "inicioMs": 134946.448345,
+              "finMs": 135062.375611,
+              "duracionMs": 115.92726599998423
+            }
+          ],
+          "alcance": "Ensayo sintético; duración de callbacks no identifica CPU ni causa. TAP determina aprobación.",
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        },
+        "FP_BROWSER_DIAGNOSTICO": {
+          "version": 1,
+          "tipo": "CORTE",
+          "causa": "FIN",
+          "shaFuente": "ddc8718d61dd32fd2e4f8e04bf9c8cbf16c3591d",
+          "secuencia": 70,
+          "ms": 87019.984335,
+          "limiteEnsayoMs": 120000,
+          "concurrenciaEsperada": 2,
+          "abortado": false,
+          "emisionFallida": false,
+          "registrados": 32,
+          "maxCasosActivos": 2,
+          "estados": {
+            "EN_COLA": 0,
+            "EN_CURSO": 0,
+            "TERMINADO": 32,
+            "ERROR": 0,
+            "CANCELADO": 0
+          },
+          "fases": [
+            {
+              "nombre": "PREPARACION",
+              "inicioMs": 0.07902899999999136,
+              "finMs": 5781.360328,
+              "duracionMs": 5781.281299
+            },
+            {
+              "nombre": "LIMPIEZA",
+              "inicioMs": 86984.018434,
+              "finMs": 87019.85451,
+              "duracionMs": 35.83607600000687
+            }
+          ],
+          "certificaPruebas": false,
+          "autorizaProduccion": false,
+          "alcance": "Ensayo sintético. Cola y duración de callbacks no son CPU ni atribución causal; TAP determina aprobación."
+        }
+      }
+    },
+    "browser": {
+      "job": 155422544924,
+      "resumen": [
+        "tests 18",
+        "pass 18",
+        "fail 0",
+        "cancelled 0",
+        "skipped 0",
+        "duration_ms 100708.285513"
+      ],
+      "UI": [
+        {
+          "ancho": 390,
+          "UUIDTrasRecuperacion": true,
+          "lecturaExplicita": true,
+          "cancelacionSinDescarga": true,
+          "descargaCifradaReal": true,
+          "fraseErradaRechazada": true,
+          "reaperturaLiteral": true,
+          "fraseBorrada": true,
+          "limpiarSoloVista": true,
+          "etiquetasSeparadas": true,
+          "fuentesLiterales": true,
+          "GETAgregados": 0,
+          "POST": 0,
+          "overflow": false,
+          "redInterceptada": true,
+          "dispositivoFisico": false
+        },
+        {
+          "ancho": 768,
+          "UUIDTrasRecuperacion": true,
+          "lecturaExplicita": true,
+          "cancelacionSinDescarga": true,
+          "descargaCifradaReal": true,
+          "fraseErradaRechazada": true,
+          "reaperturaLiteral": true,
+          "fraseBorrada": true,
+          "limpiarSoloVista": true,
+          "etiquetasSeparadas": true,
+          "fuentesLiterales": true,
+          "GETAgregados": 0,
+          "POST": 0,
+          "overflow": false,
+          "redInterceptada": true,
+          "dispositivoFisico": false
+        },
+        {
+          "ancho": 1440,
+          "UUIDTrasRecuperacion": true,
+          "lecturaExplicita": true,
+          "cancelacionSinDescarga": true,
+          "descargaCifradaReal": true,
+          "fraseErradaRechazada": true,
+          "reaperturaLiteral": true,
+          "fraseBorrada": true,
+          "limpiarSoloVista": true,
+          "etiquetasSeparadas": true,
+          "fuentesLiterales": true,
+          "GETAgregados": 0,
+          "POST": 0,
+          "overflow": false,
+          "redInterceptada": true,
+          "dispositivoFisico": false
+        }
+      ]
+    },
+    "artefacto": {
+      "id": 17262389694,
+      "vence": "2026-12-25T20:07:55Z",
+      "zipBytes": 9299089,
+      "zipSHA256": "f6c2b364d0c7b8c7deeb61c51264c1d8d4cdafc6b3c55cdcf268cbac9bedb476",
+      "archivos": 85,
+      "capturas": [
+        {
+          "path": "modules/finanzas-personales/evidencias/capturas/r300-intento-rescate-ui-v81-390.png",
+          "sha256": "43a08cbb85c98b581a0aaed9486ccbaa9cc6b8d4127ef5833b37a79fa27a406b",
+          "bytes": 120399
+        },
+        {
+          "path": "modules/finanzas-personales/evidencias/capturas/r300-intento-rescate-ui-v81-768.png",
+          "sha256": "f5037b4e0e2eea2707bccd9ded41915c578ac613729d92894f23011c404fecff",
+          "bytes": 132667
+        },
+        {
+          "path": "modules/finanzas-personales/evidencias/capturas/r300-intento-rescate-ui-v81-1440.png",
+          "sha256": "3a7f7b73fe0efc523e69be7809ca26333748c2679efc608705a859e873aaa3f3",
+          "bytes": 129605
+        }
+      ],
+      "revisionVisual": true,
+      "CRCVerificado": true,
+      "retencionDias": 7,
+      "custodiaIndependiente": false
+    },
+    "seguridadIncidencias": {
+      "intento1": {
+        "run": 50378084915,
+        "sha": "ddc8718d61dd32fd2e4f8e04bf9c8cbf16c3591d",
+        "attempt": 1,
+        "conclusion": "failure",
+        "jobs": [
+          {
+            "id": 155422544001,
+            "name": "concurrencia-mongo",
+            "status": "completed",
+            "conclusion": "failure",
+            "run_id": 50378084915,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "failure",
+                "number": 2
+              },
+              {
+                "name": "Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 3
+              },
+              {
+                "name": "Instalar dependencias de producción",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 4
+              },
+              {
+                "name": "Iniciar MongoDB temporal con replica set",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 5
+              },
+              {
+                "name": "Validar concurrencia real y saldos intactos",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 6
+              },
+              {
+                "name": "Exigir ambas pruebas Mongo ejecutadas sin omisiones",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 7
+              },
+              {
+                "name": "Probar transferencias reales e idempotencia del ledger V81",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 8
+              },
+              {
+                "name": "Adjuntar evidencia de concurrencia MongoDB",
+                "status": "completed",
+                "conclusion": "failure",
+                "number": 9
+              },
+              {
+                "name": "Detener MongoDB temporal",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 10
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 20
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 21
+              }
+            ]
+          },
+          {
+            "id": 155422544604,
+            "name": "auditoria-desarrollo",
+            "status": "completed",
+            "conclusion": "failure",
+            "run_id": 50378084915,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "failure",
+                "number": 2
+              },
+              {
+                "name": "Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 3
+              },
+              {
+                "name": "Instalar dependencias incluyendo desarrollo",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 4
+              },
+              {
+                "name": "Informar riesgos de desarrollo sin ocultarlos",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 5
+              },
+              {
+                "name": "Guardar evidencia de dependencias de desarrollo",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 12
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              }
+            ]
+          },
+          {
+            "id": 155422544610,
+            "name": "auditoria-dependencias",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 50378084915,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run npm ci --omit=dev",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Identificar paquetes vulnerables y bloquear severidad alta",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Adjuntar evidencia del escaneo",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Post Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 12
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              }
+            ]
+          },
+          {
+            "id": 155422544914,
+            "name": "pruebas-financieras",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 50378084915,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Instalar dependencias reproducibles",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Comprobar sintaxis y suite financiera",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Conservar evidencia de pruebas y sintaxis",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Post Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 12
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              }
+            ]
+          }
+        ]
+      },
+      "intento2FalloJob": 155424550276,
+      "causa": "Fallo checkout git hacia github.com puerto443 antes de ejecutar pruebas; no fallos del código acreditados en esos jobs",
+      "codigoConfiguracionGatesTimeoutsModificados": false,
+      "intento2": {
+        "run": 50378084915,
+        "attempt": 2,
+        "jobFallido": 155424550276,
+        "causa": "Checkout git no pudo conectar github.com puerto443; no ejecutó auditoría de desarrollo",
+        "jobMongoObservadoEnCheckout": 155424550717
+      },
+      "intento3": {
+        "run": 50378084915,
+        "attempt": 3,
+        "jobReintentado": 155424550276,
+        "resultado": "success4/4",
+        "solicitud": "rerun_workflow_job",
+        "sha": "ddc8718d61dd32fd2e4f8e04bf9c8cbf16c3591d"
+      }
+    },
+    "seguridad": {
+      "jobFinancieras": 155428269730,
+      "resumen": [
+        "tests 353",
+        "pass 349",
+        "fail 0",
+        "cancelled 0",
+        "skipped 4",
+        "duration_ms 3178.401679"
+      ],
+      "npmProduccionAlertasConocidas": 0,
+      "npmDesarrolloModeradas": 2
+    }
+  },
+  "limites": {
+    "custodiaIndependiente": false,
+    "backupIntegral": false,
+    "indiceJournalCompleto": false,
+    "reimportaComprobante": false,
+    "latenciaMaximoResuelta": false,
+    "rendimientoProductivoAprobado": false,
+    "dispositivosFisicosSafariManualAprobados": false,
+    "RenderVerificado": false,
+    "mergeFeature": false,
+    "mainEmpresarialBlusheaModificados": false,
+    "datosRealesAlterados": false,
+    "costosNuevos": false,
+    "cuotaRealNavegador100Acreditada": false
+  },
+  "siguiente": "Indice recuperable de intentos nuevos preservando previos no indexados; optimizacion medida de capacidad100 sin bajar guardas/aserciones; seguir discrepancia dirty con evidencia y #407 independiente.",
+  "fuenteInicial": {
+    "sha": "4d812b8d3594ab2526cbbacf786fc8ba190fab9a",
+    "arbol": "86c7071219a3a997c93d9b16dcc83bb6f4cb9cc3",
+    "padre": "fd353d2c75cd61231c06f18f9a503d62a76128c8",
+    "lease": true,
+    "force": false,
+    "arbolLocalRemotoIgual": true
+  },
+  "falloInicial": {
+    "runs": [
+      {
+        "id": 50376418472,
+        "sha": "4d812b8d3594ab2526cbbacf786fc8ba190fab9a",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1
+      },
+      {
+        "id": 50376418553,
+        "sha": "4d812b8d3594ab2526cbbacf786fc8ba190fab9a",
+        "status": "completed",
+        "conclusion": "failure",
+        "attempt": 1
+      }
+    ],
+    "jobBrowser": 155416450883,
+    "browser": {
+      "tests": 18,
+      "pass": 17,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 101778.090629
+    },
+    "error": "page.waitForFunction Timeout30000 en rotacion-preparada-v2.browser-helper.cjs:19:271",
+    "causa": "Nuevo subrecorrido dejo dialogo sintetico en modo cancelar antes de activacion que debe ser confirmada para rechazar falta de GET",
+    "correccion": "Restaurar aceptar=true antes de ese caso, conservando condiciones y aserciones",
+    "recorridoUI390Completo": true,
+    "noAcredita7681440Inicial": true,
+    "timeoutsGatesCuotasModificados": false
+  },
+  "fuenteAntesDeRevisionVisual": {
+    "sha": "20da9f30d302ff0aa21b323d24b3297c182850ac",
+    "arbol": "a30f617dbd7e2fc4f629f9c811369cab8b8d967f",
+    "padre": "4d812b8d3594ab2526cbbacf786fc8ba190fab9a",
+    "lease": true,
+    "force": false,
+    "arbolLocalRemotoIgual": true,
+    "cambioFinal": "Solo fixture de confirmacion y documentacion; aplicacion identica a fuente inicial"
+  },
+  "revisionVisualPrevia": {
+    "sha": "20da9f30d302ff0aa21b323d24b3297c182850ac",
+    "runs": [
+      {
+        "id": 50377102249,
+        "sha": "20da9f30d302ff0aa21b323d24b3297c182850ac",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1
+      },
+      {
+        "id": 50377102313,
+        "sha": "20da9f30d302ff0aa21b323d24b3297c182850ac",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1
+      }
+    ],
+    "browser": {
+      "tests": 18,
+      "pass": 18,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 121077.554897
+    },
+    "zip": {
+      "zipBytes": 9298371,
+      "zipSHA256": "f64eebc20269bdd6c1b807c67d3ff76b2fa99df91f249a8f32052ea680c1ccdf",
+      "archivos": 85,
+      "capturas": [
+        {
+          "sha256": "295b3fa58c9e2e769914af187291d29f856a6deb2b32c1a03534b3d45696e467",
+          "bytes": 123112,
+          "archivoEnArtefacto": "intento-rescate-ui-v81-390.png",
+          "versionadaEnCheckpoint": false
+        },
+        {
+          "sha256": "ebdf92308eff5ea84de8fd7870df362a8da8b8b2bf81279d8c99a2101e612820",
+          "bytes": 130835,
+          "archivoEnArtefacto": "intento-rescate-ui-v81-768.png",
+          "versionadaEnCheckpoint": false
+        },
+        {
+          "sha256": "9dab39e8e3f2c614d6f4a4cf76ed4f03c76f826a9161a7e92c8af2b3132219f0",
+          "bytes": 131367,
+          "archivoEnArtefacto": "intento-rescate-ui-v81-1440.png",
+          "versionadaEnCheckpoint": false
+        }
+      ]
+    },
+    "artifactId": 17262483427,
+    "caduca": "2026-12-25T20:02:08Z",
+    "observacion": "390/768/1440 revisados; etiquetas contiguas a botones en medianos/grandes. Corregido con CSS propio y asercion geometrica sin quitar anteriores. No son capturas de aceptacion del CSS final.",
+    "custodiaIndependiente": false,
+    "CI12JobsAprobados": true
+  }
+}

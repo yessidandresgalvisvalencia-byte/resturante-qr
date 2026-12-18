@@ -1,5 +1,7 @@
 # GRUK Finanzas Personales
 
+**r300 verificado18-dic:** interfaz de comprobantes propios: consulta, descarga cifrada y apertura sin instalar ni mover dinero; protege sesión/doble clic y muestra originales. Fuente ddc8718: V81 8/8 intento1, Seguridad4/4 intento3 tras fallos checkout;21 nuevos,3886 aprobadas/9 omitidas, Mongo117/117, backend33/33, Chromium18/18 y3capturas. [Informe y siguiente](COMPROBANTE_RESCATE_INTERFAZ_V81.md). Índice/cuota-capacidad100/#407 pendientes; dirty contradice compare base ancestro. Sin merge/Render.
+
 **r299 verificado18-dic:** API interna de lectura/copia cifrada/apertura de intentos propios sin writes ni efectos financieros. Fuente4ae2c27/CI12de12verde;17 nuevos,3865 aprobadas/9omitidas, Mongo117/117, backend33/33 y Chromium18/18. Capacidad100 conserva originales, latencia143s pendiente; interfaz/journal completo/#407 pendientes. [Informe y siguiente](INTENTO_RESCATE_PORTABLE_V81.md). Sin merge/Render.
 
 **r298 verificado18-dic:** recuperar preparación en cuarentena, sin reemplazar datos nuevos, con intentos/acuses y bloqueo hasta GET propios nuevos. Fuente d389d7b/CI12de12verde;27 nuevos,3848 aprobadas/9 omitidas, Mongo117/117, backend33/33, Chromium18/18 y3capturas. [Informe/criterios/siguiente](ADOPCION_RESCATE_PREPARACION_V81.md). Journal exportable/capacidad máxima/#407 pendientes; sin merge/Render.
