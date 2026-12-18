@@ -1,0 +1,58 @@
+{
+  "revision": "r293",
+  "fechaColombia": "2026-12-18",
+  "alcance": "Personal; validación de fases del archivo existente, no escritor V2",
+  "entrada": {
+    "sha": "2cf701005523737bef938a3d61aa61c9823e24dd",
+    "tree": "0b48da006f5441c445f2bed9ff0c0e182bc13c7f",
+    "ci": 50215443092,
+    "estado": "success"
+  },
+  "publicacion": {
+    "sha": null,
+    "tree": null,
+    "ci": "pendiente"
+  },
+  "pr": 389,
+  "issueBloqueante": 407,
+  "prBase": "feature/finanzas-personales",
+  "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "local": {
+    "nuevos": 40,
+    "dirigidos": {
+      "pass": 156,
+      "fail": 0,
+      "ms": 8941.30524
+    },
+    "modulo": {
+      "tests": 3642,
+      "pass": 3633,
+      "skip": 9,
+      "fail": 0,
+      "ms": 48121.398075
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "skip": 4,
+      "fail": 0,
+      "ms": 3189.121059
+    }
+  },
+  "matriz": {
+    "combinaciones": 32,
+    "aceptadas": 7,
+    "rechazadasSinReparar": 25
+  },
+  "integracionesPendientes": [
+    "HTTP/JWT/Mongo tres fases incoherentes, cero solicitudes añadidas",
+    "Chromium390/768/1440 tres fases incoherentes por ancho"
+  ],
+  "writerV2Habilitado": false,
+  "merge": false,
+  "renderDesplegado": false,
+  "produccionRevalidada": false,
+  "custodiaIndependiente": false,
+  "siguiente": "Escritor V2 consumiendo preparación r292, cotejos propios nuevos, bloqueo financiero durante parcial y renovación C1 desde controlador; mantener #407/gates.",
+  "enforceExit": 1
+}

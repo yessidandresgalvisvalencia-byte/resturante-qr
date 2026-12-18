@@ -1,5 +1,12 @@
 # Continuidad y aceptación de Finanzas Personales V81
 
+## Checkpoint r293 — fases durables,18 de diciembre de2026 Colombia
+
+Un bloque de protección del archivo existente: rechaza catálogo vaciado antes de índice, índice sin decisión y marca pendiente no canónica; replay exige rotación global completa/estable y no vacía nuevos datos.40 casos nuevos, matriz exhaustiva32 estados (7 válidos/25 incoherentes),156/156 dirigidos y módulo3633 aprobadas/9 omitidas/0 fallos (48121.398075ms). Fuente/CI exacta pendientes al preparar lote; no se presenta como escritor V2 habilitado. [Informe y criterios](FASES_DURABLES_ARCHIVO_CIERRES_V81.md), [evidencia](evidencias/FASES_DURABLES_ARCHIVO_CIERRES_R293.json).
+
+Entrada2cf701005523737bef938a3d61aa61c9823e24dd/árbol0b48da006f5441c445f2bed9ff0c0e182bc13c7f, PR389 OPEN/unmerged/base feature/finanzas-personales/652126a03f19fbec3c529cad1e84bff11cd3699e, CI50215443092 success. #407 issue OPEN/cuatro comentarios sin evidencia nueva. Solo Personal; gates/cotas/timeouts intactos. Sin merge/Render ni datos reales. Siguiente: terminar escritor V2 con cotejos propios renovados y guardia C1 desde controlador tras fases durables; custodia/backup/roles/aceptación externa productivos siguen pendientes. Última lectura Render r291 sin workspace confirmado; no producción revalidada. Tarea activa.
+
+
 ## Checkpoint vigente r292 — 17 de diciembre de 2026, Colombia
 
 **Publicado en GitHub; preparación recuperable V2 completa en este alcance. Rotación/escritor V2 aún bloqueado.** Fuente `dfc5572e85242e2c925c93dbb9d87d9b02ed5756`, árbol `8a31342aafcd330fb502270ef06624a8900be11b`, padre `40d04068cefc95f4dd8df352cd3559cdceb17ee5`. PR389 OPEN/unmerged hacia feature/finanzas-personales/652126a03f19fbec3c529cad1e84bff11cd3699e; publicación con expected_sha/force=false y árboles cotejados. Solo Personal/pruebas/documentación; sin main, Empresarial, Blushéa ni dependencias nuevas.

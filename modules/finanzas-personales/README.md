@@ -1,5 +1,7 @@
 # GRUK Finanzas Personales
 
+**r293 en validación:** fases incoherentes de archivo rechazadas sin reparar; replay conserva catálogo nuevo y exige rotación global completa.40 casos nuevos/156 dirigidos; módulo3633 aprobadas/9 omitidas. [Plan, criterios y límites](FASES_DURABLES_ARCHIVO_CIERRES_V81.md). Escritor V2/#407 pendientes; sin merge/Render.
+
 **r292 verificado17-dic:** preparación de archivo V2 conservada antes de rotar, con confirmación/activación y sello vinculado; retoma tras recarga y descarga cifrada de revisión, sin activar ni registrar dinero. Fuente dfc5572, CI12/12 verde;35 nuevos casos, módulo3593 aprobadas/9 omitidas, Mongo117/117, backend33/33, Chromium18/18. Rotación V2 sigue bloqueada; descarga no incluye marca/base/MongoDB. [Informe, capturas y próximo paso](PREPARACION_ARCHIVO_RECUPERADO_V2_V81.md). #407 pendiente; sin merge/Render.
 
 **r292, en validación:** preparación recuperable de cierres V2 con confirmación y sesión activada, revisión completa antes de marca idempotente; retoma de solo lectura tras recarga y descarga cifrada de revisión. No archiva ni libera cupos; copia base/marca no incluidas en esa descarga.35 casos nuevos aprobados, integración CI pendiente. [Plan/evidencia/límites](PREPARACION_ARCHIVO_RECUPERADO_V2_V81.md). Sin merge/Render; #407 sigue abierto.
