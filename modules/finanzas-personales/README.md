@@ -1,5 +1,7 @@
 # GRUK Finanzas Personales
 
+**r298 en validación:** recuperar preparación desde copia aislada, con confirmación, originales preservados y bloqueo hasta GET propios nuevos.27 nuevos casos; intentos/acuses locales y replay sin duplicar fuentes. [Plan/criterios](ADOPCION_RESCATE_PREPARACION_V81.md). CI exacta pendiente; #407 sigue bloqueante, sin merge/Render.
+
 **r297 verificado18-dic:** copia cifrada de preparación/cuarentena y originales indexados; abrir sin writes, conservación aislada por dueño y retoma/reexportación idempotentes. Fuentea72cf2b/CI12de12verde;32 nuevos,3821 aprobadas/9 omitidas, Mongo117/117, backend33/33, Chromium18/18 y3 capturas. Adopción activa pendiente; no backup MongoDB. [Informe/criterios/siguiente](RESCATE_PREPARACION_PORTABLE_V81.md). #407 abierto; sin merge/Render.
 
 **r296 verificado18-dic:** diagnóstico105 escenarios Mongo/3fases/aborto integrado,18 nuevos casos. Fuente be09faa/CI12 de12 verde al primer intento; módulo3789 aprobadas/9 omitidas, Mongo117/117, backend33/33 y Chromium18/18. M009 incluye58s de espera HTTP real; variación temporal no corregida causalmente. [Informe/criterios/siguiente paso](DIAGNOSTICO_ENSAYO_MONGO_V81.md). #407 pendiente; sin merge/Render.

@@ -4,7 +4,7 @@
   const Traspasos=typeof module!=="undefined"&&module.exports?require("./finanzas-personales-transferencias"):raiz.TransferenciasPersonales;
   const Rest=typeof module!=="undefined"&&module.exports?require("./finanzas-personales-restitucion-v81"):raiz.RestitucionV81Personal;
   const activacionesBase=new Map(),activacionesBaseEnCurso=new Set();
-  function hayCuarentenaBase(token){try{const u=cargar(token).usuario,k="gruk.fp.baseCuarentena.v1:"+u,m=almacenamiento.getItem(k);if(m===null)return [":original",":instalacion",":acuse"].some(x=>almacenamiento.getItem(k+x)!==null);const a=activacionesBase.get(u);if(activacionesBaseEnCurso.has(u)||!a||a.token!==token||a.fuentes.some(([key,raw])=>almacenamiento.getItem(key)!==raw)||a.verificarDestino&&!a.verificarDestino()){activacionesBase.delete(u);return true;}return false;}catch{return true;}}
+  function hayCuarentenaBase(token){try{const u=cargar(token).usuario,k="gruk.fp.baseCuarentena.v1:"+u,m=almacenamiento.getItem(k);if(m===null)return almacenamiento.getItem("gruk.fp.baseCuarentena.contextoCotejo.v1:"+u)!==null||[":original",":instalacion",":acuse"].some(x=>almacenamiento.getItem(k+x)!==null);const a=activacionesBase.get(u);if(activacionesBaseEnCurso.has(u)||!a||a.token!==token||a.fuentes.some(([key,raw])=>almacenamiento.getItem(key)!==raw)||a.verificarDestino&&!a.verificarDestino()){activacionesBase.delete(u);return true;}return false;}catch{return true;}}
   function invalidarActivacionBaseV81(token){const s=cargar(token);if(!activacionesBase.delete(s.usuario))return false;cambio(s);return true;}
   async function activarCuarentenaBaseV81(token,confirmado=false,vigente=()=>true,cotejoV2=null){
    if(confirmado!==true)return false;

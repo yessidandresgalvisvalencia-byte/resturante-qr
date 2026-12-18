@@ -1,5 +1,13 @@
 # Matriz de aceptación y prioridad — revisión r110
 
+## Checkpoint r298 — recuperación de preparación en cuarentena, 18-dic-2026 Colombia
+
+Un bloque en validación: recuperar desde rescate propio previamente conservado, con confirmación y C1, solo campos ausentes/idénticos, sin reemplazar datos nuevos. Intento y acuse locales separados con huella/fecha cliente; contexto mutable invalida cotejos anteriores. Bloqueo antes de fuentes, incluidos intentos sin raíz por cuota. Replay preserva fuentes pero agrega intento y exige GET propios nuevos; respuestas tardías no restauran permiso. Activación normal posterior, nunca por copiar. Sin POST financiero ni cambios de caja/MongoDB. Auditoría local no independiente; respaldo/exportación del journal y capacidad máxima pendientes.
+
+27 nuevos27/27;54 puntos simulados sobre18 escrituras del ejemplo. Módulo local3848 aprobadas/9 omitidas/0 fallos (43290.381945ms), ci:personal349/4/0. CI exacta pendiente. Entrada d9d02e3aa8bcafbdf50c1c926b7447c726b8902c/árbol ed6f1ebcd5c2f85a3a3beb5b255909e2c40968dc/CI50322217082 success4/4. PR389 OPEN/unmerged/basefeature/finanzas-personales652126a03f19fbec3c529cad1e84bff11cd3699e. #407 abierto/cuatro comentarios, --enforce1. No gates/timeouts/cuotas/dependencias ampliados.
+
+[Informe/criterios/límites](ADOPCION_RESCATE_PREPARACION_V81.md), [evidencias/SHA](evidencias/ADOPCION_RESCATE_PREPARACION_R298.json). Siguiente CI/capturas, capacidad máxima y auditoría accesible/exportable de intentos. Evidencia productiva independiente de custodia/backup/permisos/recuperación/migración/carga/dispositivos/auditoría final pendiente. Sin merge/Render/datos reales/costos/productos excluidos. Tarea activa.
+
 ## Checkpoint vigente r297 — 18-dic-2026 Colombia
 
 Un bloque completo de copia cifrada de preparación/cuarentena y originales indexados. Huella de lecturas C1, fuente estable, AES-GCM/PBKDF2 existente; abrir sin writes y confirmar solo archivo separado por dueño, con retoma/reexportación/idempotencia y cuotas/conflictos preservados. No activa ni reanuda ni registra dinero; adopción al estado activo pendiente. No incluye otros diarios/huérfanos/MongoDB ni custodia independiente. Conservar archivo/frase aparte: sessionStorage aislado también puede perderse.

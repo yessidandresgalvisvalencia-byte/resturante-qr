@@ -1,0 +1,98 @@
+{
+  "revision": "r298",
+  "fechaColombia": "2026-12-18",
+  "alcance": "Personal; recuperar preparación local en cuarentena, sin efectos financieros",
+  "entrada": {
+    "sha": "d9d02e3aa8bcafbdf50c1c926b7447c726b8902c",
+    "tree": "ed6f1ebcd5c2f85a3a3beb5b255909e2c40968dc",
+    "ci": 50322217082,
+    "estado": "success4/4"
+  },
+  "publicacion": {
+    "sha": null,
+    "tree": null,
+    "ci": "pendiente"
+  },
+  "pr": 389,
+  "base": "feature/finanzas-personales",
+  "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "issue": 407,
+  "local": {
+    "nuevos": 27,
+    "dirigidos": {
+      "pass": 27,
+      "fail": 0,
+      "ms": 10045.32277
+    },
+    "fallosSimulados": {
+      "posicionesEscritura": 18,
+      "modos": 3,
+      "total": 54
+    },
+    "modulo": {
+      "tests": 3857,
+      "pass": 3848,
+      "skip": 9,
+      "fail": 0,
+      "ms": 43290.381945
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "skip": 4,
+      "fail": 0,
+      "ms": 3505.1411
+    }
+  },
+  "entorno": {
+    "nodeLocal": "v24.24.0",
+    "ciNodeMajor": 20
+  },
+  "fuentes": [
+    {
+      "path": "public/finanzas-personales-cierre-base-portable-v81.js",
+      "sha256": "c8ee1d0562e69b5cd8c98b802b67733422bb41734f48edbe6703205ed1578086"
+    },
+    {
+      "path": "public/finanzas-personales-base-cuarentena-v81.js",
+      "sha256": "8c173635c382a31cac78fae95030b0a39aa0b03500fec58f41ffaeb3e2162804"
+    },
+    {
+      "path": "public/finanzas-personales-control-mutaciones.js",
+      "sha256": "a5d6706580877d8f73e6066562744678469ef9c3b997ed5635252e2563d8990e"
+    },
+    {
+      "path": "public/finanzas-personales.html",
+      "sha256": "012a39939458e2784d2a201dfa33157c061b047560785a26182d067c2a24c911"
+    },
+    {
+      "path": "test/finanzas-personales/adopcionRescatePreparacionV81.test.js",
+      "sha256": "431fd94f3900cf020a458aae9b1c4389215258917a1cdbf00f9ebfcc4ce820bc"
+    },
+    {
+      "path": "test/finanzas-personales/rescatePreparacionPortableV81.test.js",
+      "sha256": "3b7336c54fb88f6918d4a52031393ebf22379bd5a207568f6f35a458b2607764"
+    },
+    {
+      "path": "test/finanzas-personales/browser/rotacion-preparada-v2.browser-helper.cjs",
+      "sha256": "8c4a391e493a8e0cf4ab513bff5ae836f260e27ffff994ed723e797a6a1c1cfd"
+    },
+    {
+      "path": "test/finanzas-personales/helpers/solicitudBaseConservadaV81Autorizada.js",
+      "sha256": "f5a03a3bf76a7b736484b8fe52a4f9f6e6316388577b65db86db426357d0565a"
+    }
+  ],
+  "enforceExit": 1,
+  "GETParaCopiar": 0,
+  "POSTFinancieros": 0,
+  "activacionAutomatica": false,
+  "intentoPorInvocacionConfirmada": true,
+  "fechaIntentoClienteNoCertificada": true,
+  "auditoriaIndependiente": false,
+  "backupJournalIndependiente": false,
+  "capacidadMaximaAdopcionVerificada": false,
+  "merge": false,
+  "renderDesplegado": false,
+  "produccionRevalidada": false,
+  "siguiente": "CI/capturas; capacidad máxima de adopción y auditoría de intentos accesible/exportable sin modificar originales. #407/evidencia productiva independiente pendientes."
+}
