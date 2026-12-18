@@ -45,6 +45,22 @@
    const r=await capturarRescate(t,{getItem:k=>m.get(k)??null},v);if(JSON.stringify(r.pares)!==JSON.stringify(p.pares))throw fallo();const huella=await digerir(JSON.stringify(p));if(!hex(huella)||!v())throw fallo();return{p,plan:{version:4,rescate:true,usuarioId:u,huella,filas:[],preparaciones:r.preparaciones,referencias:r.referencias,archivoPendiente:r.archivoPendiente,claves:r.pares.length,soloRevision:true,instalaControl:false,resuelvePendientes:false,modificaCaja:false,autorizaGasto:false,certificaRecuperacionProduccion:false}};
   }
   const ADOPCIONES="gruk.fp.cierreBase.adopcionRescate.v1:";
+  // Evidencia de un intento identificado; no enumera almacenamiento ni presume historial completo.
+  const VERSION_INTENTO="FP_INTENTO_RESCATE_LOCAL_V1";
+  async function validarIntentoRescate(t,p,v=()=>true){
+   const u=usuario(t);if(!v()||!campos(p,"acuseOriginal,decisionOriginal,usuarioId,version")||p.version!==VERSION_INTENTO||p.usuarioId!==u||typeof p.decisionOriginal!=="string"||bytes(p.decisionOriginal)>4096||p.acuseOriginal!==null&&(typeof p.acuseOriginal!=="string"||bytes(p.acuseOriginal)>4096))throw fallo();
+   const d=JSON.parse(p.decisionOriginal);if(!campos(d,"creadoEn,huellaRescate,intentoId,origen,usuarioId,version")||d.version!==1||d.usuarioId!==u||d.origen!=="CLIENTE_LOCAL"||!A.uuid(d.intentoId)||!hex(d.huellaRescate)||typeof d.creadoEn!=="string"||new Date(d.creadoEn).toISOString()!==d.creadoEn||JSON.stringify(d)!==p.decisionOriginal)throw fallo();
+   const huellaDecision=await digerir(p.decisionOriginal);if(!v()||!hex(huellaDecision))throw fallo();
+   if(p.acuseOriginal!==null){const a=JSON.parse(p.acuseOriginal);if(!campos(a,"estado,huellaDecision,huellaRescate,intentoId,usuarioId,version")||a.version!==1||a.usuarioId!==u||a.intentoId!==d.intentoId||a.huellaRescate!==d.huellaRescate||a.huellaDecision!==huellaDecision||a.estado!=="CONSERVADA_EN_CUARENTENA"||JSON.stringify(a)!==p.acuseOriginal)throw fallo();}
+   return{version:1,usuarioId:u,intentoId:d.intentoId,huellaRescate:d.huellaRescate,huellaDecision,creadoEn:d.creadoEn,origen:"CLIENTE_LOCAL",acuseConservado:p.acuseOriginal!==null,estado:p.acuseOriginal===null?"SIN_ACUSE_CONSERVADO":"ACUSE_LOCAL_CONSERVADO",soloEvidencia:true,historialCompleto:false,certificaEstadoActual:false,modificaCaja:false,autorizaGasto:false};
+  }
+  async function leerIntentoRescate(t,id,v=()=>true){
+   const u=usuario(t);if(!v()||!A.uuid(id))throw fallo();const kd=ADOPCIONES+u+":"+id,ka=kd+":acuse",decisionOriginal=almacenamiento.getItem(kd),acuseOriginal=almacenamiento.getItem(ka),p={version:VERSION_INTENTO,usuarioId:u,decisionOriginal,acuseOriginal},plan=await validarIntentoRescate(t,p,v);if(plan.intentoId!==id)throw fallo();exigir(v,[[kd,decisionOriginal],[ka,acuseOriginal]]);return{paquete:p,plan};
+  }
+  async function exportarIntentoRescate(t,id,frase,v=()=>true){
+   if(!A.uuid(id))throw fallo();return P.crear({crypto,diario:{extraer:async(t,v)=>(await leerIntentoRescate(t,id,v)).paquete}}).exportar(t,frase,v);
+  }
+  const copiaIntentoRescate=P.crear({crypto,diario:{planRecuperacion:validarIntentoRescate}});
   async function adoptarRescate(t,plan,confirmado=false,v=()=>true){
    if(confirmado!==true||!v())throw fallo();const original=plan?.paqueteOriginal,huella=plan?.huella,u=usuario(t);if(typeof original!=="string"||!hex(huella))throw fallo();
    return A.crearArchivo({almacenamiento,digerir}).exclusivo(u,async()=>{
@@ -272,7 +288,7 @@
    const r=await A.crearArchivo({almacenamiento,digerir}).incorporar(u,ds,rs,j.recibo,estable);
    if(!estable())throw fallo();return{...r,consultaPropiaNueva:true,revisionHuella:revision.huella};
   }
-  return{adoptarRescate,extraerRescate,exportarRescate:cifradoRescate.exportar,retomarRescates:(t,v=()=>true)=>retomar(t,v,RESCATES),archivarPreparacionV2,conservarPreparacionArchivoV2,retomarPreparacionesArchivoV2,prepararRevalidacionV2,verificarConservacionV2,extraerColeccion,exportarColeccion:cifradoColeccion.exportar,retomarColecciones:(t,v=()=>true)=>retomar(t,v,COLECCIONES),seleccionarRevisionColeccion,extraer,extraerPaginas,extraerRevision,exportarRevision,prepararArchivo,archivar,validar,exportarPaginas:cifradoPaginas.exportar,exportar:cifrado.exportar,abrir,conservar,retomar,incorporar};
+  return{leerIntentoRescate,exportarIntentoRescate,abrirIntentoRescate:copiaIntentoRescate.abrir,adoptarRescate,extraerRescate,exportarRescate:cifradoRescate.exportar,retomarRescates:(t,v=()=>true)=>retomar(t,v,RESCATES),archivarPreparacionV2,conservarPreparacionArchivoV2,retomarPreparacionesArchivoV2,prepararRevalidacionV2,verificarConservacionV2,extraerColeccion,exportarColeccion:cifradoColeccion.exportar,retomarColecciones:(t,v=()=>true)=>retomar(t,v,COLECCIONES),seleccionarRevisionColeccion,extraer,extraerPaginas,extraerRevision,exportarRevision,prepararArchivo,archivar,validar,exportarPaginas:cifradoPaginas.exportar,exportar:cifrado.exportar,abrir,conservar,retomar,incorporar};
  }
  function montar({documento,tokenActual,copia,guardarArchivo,confirmar,invalidar=()=>{}}){
   const $=id=>documento.getElementById(id),descargarRescate=$("cierreRescateDescargar"),retomarRescates=$("cierreRescateRetomar"),prepararV2=$("cierrePreparacionV2Conservar"),retomarV2=$("cierrePreparacionV2Retomar"),conservacionV2=$("cierreConservacionV2"),descargarColeccion=$("cierreColeccionDescargar"),retomarColecciones=$("cierreColeccionRetomar"),archivarCatalogo=$("cierreCopiaArchivarCatalogo"),descargarPaginas=$("cierreCopiaDescargarPaginas"),descargar=$("cierreCopiaDescargar"),abrir=$("cierreCopiaAbrir"),conservar=$("cierreCopiaConservar"),retomar=$("cierreCopiaRetomar"),frase=$("cierreCopiaFrase"),archivo=$("cierreCopiaArchivo"),estado=$("cierreCopiaEstado"),vista=$("cierreCopiaVista");if(![descargar,abrir,conservar,retomar,frase,archivo,estado,vista].every(Boolean))return null;
