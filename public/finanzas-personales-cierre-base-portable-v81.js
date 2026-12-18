@@ -61,6 +61,36 @@
    if(!A.uuid(id))throw fallo();return P.crear({crypto,diario:{extraer:async(t,v)=>(await leerIntentoRescate(t,id,v)).paquete}}).exportar(t,frase,v);
   }
   const copiaIntentoRescate=P.crear({crypto,diario:{planRecuperacion:validarIntentoRescate}});
+  const REFERENCIAS_INTENTO="gruk.fp.cierreBase.referenciasIntento.v1:";
+  function indiceIntentos(u,raw){
+   if(raw!==null&&(typeof raw!=="string"||bytes(raw)>16384))throw fallo();const i=raw===null?{version:1,usuarioId:u,entradas:[]}:JSON.parse(raw);
+   if(!campos(i,"entradas,usuarioId,version")||i.version!==1||i.usuarioId!==u||!Array.isArray(i.entradas)||i.entradas.length>100||raw!==null&&JSON.stringify(i)!==raw)throw fallo();const ids=new Set();
+   for(const e of i.entradas){if(!campos(e,"huellaDecision,intentoId")||!A.uuid(e.intentoId)||!hex(e.huellaDecision)||ids.has(e.intentoId))throw fallo();ids.add(e.intentoId);}return i;
+  }
+  async function validarReferenciaIntento(t,raw,v){
+   const u=usuario(t);if(typeof raw!=="string"||bytes(raw)>8192)throw fallo();const r=JSON.parse(raw);if(!campos(r,"decisionOriginal,huellaDecision,intentoId,usuarioId,version")||r.version!==1||r.usuarioId!==u||!A.uuid(r.intentoId)||!hex(r.huellaDecision)||JSON.stringify(r)!==raw)throw fallo();
+   const p=await validarIntentoRescate(t,{version:VERSION_INTENTO,usuarioId:u,decisionOriginal:r.decisionOriginal,acuseOriginal:null},v);if(p.intentoId!==r.intentoId||p.huellaDecision!==r.huellaDecision)throw fallo();return{r,plan:p};
+  }
+  async function capturarReferenciasIntento(t,v){
+   const u=usuario(t),ki=REFERENCIAS_INTENTO+u,kp=ki+":pendiente",pares=new Map(),leer=k=>{if(!v())throw fallo();const r=almacenamiento.getItem(k);if(pares.has(k)&&pares.get(k)!==r)throw fallo();pares.set(k,r);return r;},estable=()=>v()&&[...pares].every(([k,r])=>almacenamiento.getItem(k)===r),indice=indiceIntentos(u,leer(ki)),pendienteRaw=leer(kp),filas=[];
+   async function fuente(r){const kd=ADOPCIONES+u+":"+r.intentoId,ka=kd+":acuse",d=leer(kd);leer(ka);const l=await leerIntentoRescate(t,r.intentoId,estable);if(d!==r.decisionOriginal||l.paquete.decisionOriginal!==r.decisionOriginal||l.plan.huellaDecision!==r.huellaDecision||!estable())throw fallo();return l.plan;}
+   for(const e of indice.entradas){const raw=leer(ki+":original:"+e.intentoId),r=await validarReferenciaIntento(t,raw,estable);if(r.r.intentoId!==e.intentoId||r.r.huellaDecision!==e.huellaDecision)throw fallo();const p=await fuente(r.r);filas.push({...p,referenciaPendiente:false});}
+   let pendiente=null;if(pendienteRaw!==null){const r=await validarReferenciaIntento(t,pendienteRaw,estable);pendiente=r.r;const raw=leer(ki+":original:"+pendiente.intentoId);if(raw!==null&&raw!==pendienteRaw)throw fallo();const e=indice.entradas.find(e=>e.intentoId===pendiente.intentoId);if(e){if(e.huellaDecision!==pendiente.huellaDecision||raw!==pendienteRaw)throw fallo();}else{if(indice.entradas.length>=100)throw fallo();const p=await fuente(pendiente);filas.push({...p,referenciaPendiente:true});}}
+   if(!estable())throw fallo();return{u,ki,kp,indice,pendiente,pendienteRaw,filas,pares,estable};
+  }
+  async function listarReferenciasIntento(t,v=()=>true){const r=await capturarReferenciasIntento(t,v);return{version:1,usuarioId:r.u,filas:r.filas,referenciasGuardadas:r.indice.entradas.length,pendiente:r.filas.some(f=>f.referenciaPendiente),historialCompleto:false,modificaCaja:false,autorizaGasto:false};}
+  async function guardarReferenciaIntento(t,id,confirmado=false,v=()=>true){
+   if(confirmado!==true||!v()||!A.uuid(id))throw fallo();const u=usuario(t);return A.crearArchivo({almacenamiento,digerir}).exclusivo(u,async()=>{
+    const s=await capturarReferenciasIntento(t,v),kd=ADOPCIONES+u+":"+id,ka=kd+":acuse",decisionOriginal=almacenamiento.getItem(kd),acuseOriginal=almacenamiento.getItem(ka),l=await leerIntentoRescate(t,id,s.estable),r={version:1,usuarioId:u,intentoId:id,decisionOriginal:l.paquete.decisionOriginal,huellaDecision:l.plan.huellaDecision},raw=JSON.stringify(r),rk=s.ki+":original:"+id,anterior=almacenamiento.getItem(rk),conocidos=new Map(s.pares);conocidos.set(kd,decisionOriginal);conocidos.set(ka,acuseOriginal);conocidos.set(rk,anterior);
+    const estable=()=>s.estable()&&[...conocidos].every(([k,r])=>almacenamiento.getItem(k)===r),exigirAhora=()=>{if(!estable())throw fallo();};exigirAhora();if(anterior!==null&&anterior!==raw)throw fallo();const e=s.indice.entradas.find(e=>e.intentoId===id);
+    if(e){if(e.huellaDecision!==r.huellaDecision||anterior!==raw)throw fallo();return{version:1,intentoId:id,yaConservada:true,referenciasGuardadas:s.indice.entradas.length,pendiente:false,historialCompleto:false,modificaCaja:false,autorizaGasto:false};}
+    if(s.indice.entradas.length>=100||s.pendiente&&!s.indice.entradas.some(e=>e.intentoId===s.pendiente.intentoId)&&s.pendiente.intentoId!==id||s.pendiente?.intentoId===id&&s.pendienteRaw!==raw)throw fallo();
+    const escribir=(k,valor)=>{exigirAhora();if(conocidos.get(k)===valor)return;almacenamiento.setItem(k,valor);if(almacenamiento.getItem(k)!==valor)throw fallo();conocidos.set(k,valor);if(s.pares.has(k))s.pares.set(k,valor);exigirAhora();};
+    // El puntero conserva primero toda la referencia. No se borra al cerrar; el original separado permanece.
+    escribir(s.kp,raw);escribir(rk,raw);const indice={version:1,usuarioId:u,entradas:[...s.indice.entradas,{intentoId:id,huellaDecision:r.huellaDecision}]},nuevo=JSON.stringify(indice);indiceIntentos(u,nuevo);escribir(s.ki,nuevo);
+    const final=await capturarReferenciasIntento(t,estable);exigirAhora();if(final.indice.entradas.length!==indice.entradas.length||final.filas.some(f=>f.referenciaPendiente))throw fallo();return{version:1,intentoId:id,yaConservada:false,referenciasGuardadas:indice.entradas.length,pendiente:false,historialCompleto:false,modificaCaja:false,autorizaGasto:false};
+   });
+  }
   async function adoptarRescate(t,plan,confirmado=false,v=()=>true){
    if(confirmado!==true||!v())throw fallo();const original=plan?.paqueteOriginal,huella=plan?.huella,u=usuario(t);if(typeof original!=="string"||!hex(huella))throw fallo();
    return A.crearArchivo({almacenamiento,digerir}).exclusivo(u,async()=>{
@@ -288,7 +318,7 @@
    const r=await A.crearArchivo({almacenamiento,digerir}).incorporar(u,ds,rs,j.recibo,estable);
    if(!estable())throw fallo();return{...r,consultaPropiaNueva:true,revisionHuella:revision.huella};
   }
-  return{leerIntentoRescate,exportarIntentoRescate,abrirIntentoRescate:copiaIntentoRescate.abrir,adoptarRescate,extraerRescate,exportarRescate:cifradoRescate.exportar,retomarRescates:(t,v=()=>true)=>retomar(t,v,RESCATES),archivarPreparacionV2,conservarPreparacionArchivoV2,retomarPreparacionesArchivoV2,prepararRevalidacionV2,verificarConservacionV2,extraerColeccion,exportarColeccion:cifradoColeccion.exportar,retomarColecciones:(t,v=()=>true)=>retomar(t,v,COLECCIONES),seleccionarRevisionColeccion,extraer,extraerPaginas,extraerRevision,exportarRevision,prepararArchivo,archivar,validar,exportarPaginas:cifradoPaginas.exportar,exportar:cifrado.exportar,abrir,conservar,retomar,incorporar};
+  return{listarReferenciasIntento,guardarReferenciaIntento,leerIntentoRescate,exportarIntentoRescate,abrirIntentoRescate:copiaIntentoRescate.abrir,adoptarRescate,extraerRescate,exportarRescate:cifradoRescate.exportar,retomarRescates:(t,v=()=>true)=>retomar(t,v,RESCATES),archivarPreparacionV2,conservarPreparacionArchivoV2,retomarPreparacionesArchivoV2,prepararRevalidacionV2,verificarConservacionV2,extraerColeccion,exportarColeccion:cifradoColeccion.exportar,retomarColecciones:(t,v=()=>true)=>retomar(t,v,COLECCIONES),seleccionarRevisionColeccion,extraer,extraerPaginas,extraerRevision,exportarRevision,prepararArchivo,archivar,validar,exportarPaginas:cifradoPaginas.exportar,exportar:cifrado.exportar,abrir,conservar,retomar,incorporar};
  }
  function montar({documento,tokenActual,copia,guardarArchivo,confirmar,invalidar=()=>{},seleccionarIntento=()=>{}}){
   const $=id=>documento.getElementById(id),descargarRescate=$("cierreRescateDescargar"),retomarRescates=$("cierreRescateRetomar"),prepararV2=$("cierrePreparacionV2Conservar"),retomarV2=$("cierrePreparacionV2Retomar"),conservacionV2=$("cierreConservacionV2"),descargarColeccion=$("cierreColeccionDescargar"),retomarColecciones=$("cierreColeccionRetomar"),archivarCatalogo=$("cierreCopiaArchivarCatalogo"),descargarPaginas=$("cierreCopiaDescargarPaginas"),descargar=$("cierreCopiaDescargar"),abrir=$("cierreCopiaAbrir"),conservar=$("cierreCopiaConservar"),retomar=$("cierreCopiaRetomar"),frase=$("cierreCopiaFrase"),archivo=$("cierreCopiaArchivo"),estado=$("cierreCopiaEstado"),vista=$("cierreCopiaVista");if(![descargar,abrir,conservar,retomar,frase,archivo,estado,vista].every(Boolean))return null;
