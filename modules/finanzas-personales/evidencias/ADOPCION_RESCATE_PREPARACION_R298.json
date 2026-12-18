@@ -9,9 +9,17 @@
     "estado": "success4/4"
   },
   "publicacion": {
-    "sha": null,
-    "tree": null,
-    "ci": "pendiente"
+    "sha": "d389d7ba8cc0e63af0da7aa16dfc345074877b6a",
+    "tree": "aa84c3bd6863d94640989e023ad68ad5c1cba56a",
+    "parent": "d9d02e3aa8bcafbdf50c1c926b7447c726b8902c",
+    "lease": true,
+    "force": false,
+    "arbolLocalRemotoIgual": true,
+    "ci": "success12/12 intento1",
+    "runs": [
+      50333245805,
+      50333245735
+    ]
   },
   "pr": 389,
   "base": "feature/finanzas-personales",
@@ -94,5 +102,305 @@
   "merge": false,
   "renderDesplegado": false,
   "produccionRevalidada": false,
-  "siguiente": "CI/capturas; capacidad máxima de adopción y auditoría de intentos accesible/exportable sin modificar originales. #407/evidencia productiva independiente pendientes."
+  "siguiente": "Capacidad máxima de adopción y auditoría local de intentos accesible/exportable con originales y validación; sin borrar ni reescribir. Seguimiento CI y #407/evidencia productiva independiente pendientes.",
+  "ci": {
+    "sha": "d389d7ba8cc0e63af0da7aa16dfc345074877b6a",
+    "intento": 1,
+    "modulo": {
+      "tests": 3857,
+      "pass": 3848,
+      "skip": 9,
+      "fail": 0,
+      "ms": 150077.445324
+    },
+    "nucleo": {
+      "pass": 85,
+      "ms": 441.639481
+    },
+    "contratos": {
+      "pass": 61,
+      "ms": 518.883555
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "skip": 4,
+      "fail": 0,
+      "ms": 2096.569993
+    },
+    "mongo": {
+      "tests": 117,
+      "pass": 117,
+      "fail": 0,
+      "cancelled": 0,
+      "skip": 0,
+      "ms": 146376.895415
+    },
+    "backend": {
+      "tests": 33,
+      "pass": 33,
+      "fail": 0,
+      "cancelled": 0,
+      "skip": 0,
+      "ms": 95415.611999
+    },
+    "chromium": {
+      "tests": 18,
+      "pass": 18,
+      "fail": 0,
+      "cancelled": 0,
+      "skip": 0,
+      "ms": 134028.682487,
+      "recorridosAdopcion": [
+        {
+          "ancho": 390,
+          "destinoCoincidente": true,
+          "confirmacionExplicita": true,
+          "cancelacionSinCambios": true,
+          "intentoYAcuseConservados": true,
+          "fuentesOriginalesLiterales": true,
+          "adopcionEnCuarentena": true,
+          "sinGETNoActiva": true,
+          "GETAgregados": 0,
+          "POST": 0,
+          "redInterceptada": true,
+          "dispositivoFisico": false
+        },
+        {
+          "ancho": 768,
+          "destinoCoincidente": true,
+          "confirmacionExplicita": true,
+          "cancelacionSinCambios": true,
+          "intentoYAcuseConservados": true,
+          "fuentesOriginalesLiterales": true,
+          "adopcionEnCuarentena": true,
+          "sinGETNoActiva": true,
+          "GETAgregados": 0,
+          "POST": 0,
+          "redInterceptada": true,
+          "dispositivoFisico": false
+        },
+        {
+          "ancho": 1440,
+          "destinoCoincidente": true,
+          "confirmacionExplicita": true,
+          "cancelacionSinCambios": true,
+          "intentoYAcuseConservados": true,
+          "fuentesOriginalesLiterales": true,
+          "adopcionEnCuarentena": true,
+          "sinGETNoActiva": true,
+          "GETAgregados": 0,
+          "POST": 0,
+          "redInterceptada": true,
+          "dispositivoFisico": false
+        }
+      ],
+      "capturasRevisadasVisualmente": true
+    },
+    "HTTPAdopcion": {
+      "JWTReal": true,
+      "reciboFuenteHTTPReal": true,
+      "destinoInicialmenteAislado": true,
+      "camposAusentesRecuperados": true,
+      "intentosAppendOnly": 2,
+      "bloqueoPrevio": true,
+      "sinGETNoActiva": true,
+      "GETPropiosNuevos": 1,
+      "POSTAgregados": 0,
+      "activacionNormalPosterior": true,
+      "replayInvalidaCotejos": true,
+      "preparacionOriginalRecuperable": true,
+      "fuentesLocalesLiterales": true,
+      "BSONTrasCierreIntacto": true,
+      "custodiaIndependiente": false,
+      "datos": "sinteticos"
+    },
+    "diagnosticoMongo": {
+      "eventos": 218,
+      "version": 1,
+      "tipo": "CORTE",
+      "shaFuente": "d389d7ba8cc0e63af0da7aa16dfc345074877b6a",
+      "secuencia": 218,
+      "ms": 146094.404676,
+      "restanteMs": 33905.595323999994,
+      "causa": "FIN",
+      "limiteEnsayoMs": 180000,
+      "esperados": 105,
+      "registrados": 105,
+      "maxActivos": 1,
+      "abortado": false,
+      "emisionFallida": false,
+      "estados": {
+        "EN_COLA": 0,
+        "EN_CURSO": 0,
+        "TERMINADO": 105,
+        "ERROR": 0,
+        "CANCELADO": 0
+      },
+      "fases": [
+        {
+          "nombre": "PREPARACION",
+          "inicioMs": 0.06410600000000954,
+          "finMs": 14131.06557,
+          "duracionMs": 14131.001464
+        },
+        {
+          "nombre": "MIGRACION_Y_FLUJOS",
+          "inicioMs": 14131.204058000001,
+          "finMs": 145980.694306,
+          "duracionMs": 131849.490248
+        },
+        {
+          "nombre": "LIMPIEZA",
+          "inicioMs": 145980.908689,
+          "finMs": 146093.90583499998,
+          "duracionMs": 112.9971459999797
+        }
+      ],
+      "alcance": "Ensayo sintético; duración de callbacks no identifica CPU ni causa. TAP determina aprobación.",
+      "certificaPruebas": false,
+      "autorizaProduccion": false
+    },
+    "diagnosticoBackend": {
+      "eventos": 70,
+      "version": 1,
+      "tipo": "CORTE",
+      "causa": "FIN",
+      "shaFuente": "d389d7ba8cc0e63af0da7aa16dfc345074877b6a",
+      "secuencia": 70,
+      "ms": 94898.33369300001,
+      "limiteEnsayoMs": 120000,
+      "concurrenciaEsperada": 2,
+      "abortado": false,
+      "emisionFallida": false,
+      "registrados": 32,
+      "maxCasosActivos": 2,
+      "estados": {
+        "EN_COLA": 0,
+        "EN_CURSO": 0,
+        "TERMINADO": 32,
+        "ERROR": 0,
+        "CANCELADO": 0
+      },
+      "fases": [
+        {
+          "nombre": "PREPARACION",
+          "inicioMs": 0.13547400000004473,
+          "finMs": 6827.2801469999995,
+          "duracionMs": 6827.144673
+        },
+        {
+          "nombre": "LIMPIEZA",
+          "inicioMs": 94860.572922,
+          "finMs": 94898.23679800001,
+          "duracionMs": 37.663876000005985
+        }
+      ],
+      "certificaPruebas": false,
+      "autorizaProduccion": false,
+      "alcance": "Ensayo sintético. Cola y duración de callbacks no son CPU ni atribución causal; TAP determina aprobación."
+    },
+    "fallosSimulados": {
+      "posicionesEscritura": 18,
+      "modos": 3,
+      "total": 54
+    },
+    "jobs": [
+      {
+        "id": 155266181376,
+        "name": "browser-recuperacion-personal-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 155266181839,
+        "name": "probar-parche-proxy-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 155266181894,
+        "name": "redis-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 155266182008,
+        "name": "test-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 155266182015,
+        "name": "mongo-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 155266182047,
+        "name": "evaluar-remediacion-restante-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 155266182087,
+        "name": "mongo-privileges-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 155266182385,
+        "name": "probar-parches-http-v81",
+        "conclusion": "success"
+      }
+    ],
+    "securityJobs": [
+      {
+        "id": 155266180797,
+        "name": "pruebas-financieras",
+        "conclusion": "success"
+      },
+      {
+        "id": 155266181387,
+        "name": "auditoria-desarrollo",
+        "conclusion": "success"
+      },
+      {
+        "id": 155266181441,
+        "name": "concurrencia-mongo",
+        "conclusion": "success"
+      },
+      {
+        "id": 155266181646,
+        "name": "auditoria-dependencias",
+        "conclusion": "success"
+      }
+    ],
+    "npm": {
+      "produccionConocidas": 0,
+      "desarrolloModeradasPendientes": 2
+    }
+  },
+  "artefacto": {
+    "id": 17242936812,
+    "run": 50333245805,
+    "shaFuente": "d389d7ba8cc0e63af0da7aa16dfc345074877b6a",
+    "bytes": 8896262,
+    "archivos": 82,
+    "sha256": "767d4ef74860ec58ed42a16695ec24b8e926396c9c0bfe8c7aaae1f77ee7bab2",
+    "expiresAt": "2026-12-25T16:05:00Z",
+    "retencionDias": 7,
+    "custodiaIndependiente": false
+  },
+  "capturas": [
+    {
+      "path": "modules/finanzas-personales/evidencias/capturas/r298-adopcion-rescate-v81-390.png",
+      "bytes": 13289,
+      "sha256": "bae63e237b2f13dcc309a8086fa26f859ab3f2b46426496c50f77c115174e1c6"
+    },
+    {
+      "path": "modules/finanzas-personales/evidencias/capturas/r298-adopcion-rescate-v81-768.png",
+      "bytes": 15789,
+      "sha256": "fcd8f6948c765422524b70d4de5e44772277833c9f32692c9cd4001dadfab9c7"
+    },
+    {
+      "path": "modules/finanzas-personales/evidencias/capturas/r298-adopcion-rescate-v81-1440.png",
+      "bytes": 13305,
+      "sha256": "937c5db63066be84a93c71cd4eb5bf00291921e8b605bbb208c0d92ae7c5d269"
+    }
+  ],
+  "copiasTransportanJournalIntentos": false
 }
