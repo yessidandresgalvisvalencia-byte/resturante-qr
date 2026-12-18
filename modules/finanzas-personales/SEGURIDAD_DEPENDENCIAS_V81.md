@@ -1,5 +1,7 @@
 # GRUK Finanzas Personales V81 — Registro de riesgos de dependencias
 
+**Corte verificado r291:** fuente549a43d, CI12/12 verde; semver7.8.6 aplicado al lockfile de la rama Personal. Auditoría producción0 alertas conocidas/desarrollo2 moderadas minimatch/nodemon pendientes. Solo tres campos de semver; manifiesto/resto paquetes intactos, sin main ni código/despliegue Empresarial/Blushéa. [Informe/evidencias/límites](REMEDIACION_SEMVER_PERSONAL_V81.md). Sin merge/Render; no certifica seguridad absoluta ni producción ya remediada. Los cortes siguientes son históricos.
+
 **Corte r29117-dic:** semver7.8.6 aplicado en lockfile de rama Personal; auditoría local actual producción0/desarrollo2 moderadas (minimatch/nodemon). No modifica main ni despliega Empresarial. CI del SHA por confirmar. [Plan/aceptación y alcance](REMEDIACION_SEMVER_PERSONAL_V81.md). Cortes r290 siguientes son históricos.
 
 **Verificado r290:** candidato semver7.8.6 aprobado con3551 pruebas/9 omitidas y auditoría producción0 en copia aislada. No aplicado al árbol compartido: original semver7.7.4 mantiene una moderada y gate CI rojo (SHA5ed2e71,11/12 jobs). [Informe trazable](ENSAYO_SEMVER_AISLADO_V81.md). No hay autorización de liberación ni despliegue.

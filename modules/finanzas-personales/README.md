@@ -1,5 +1,7 @@
 # GRUK Finanzas Personales
 
+**r291 verificado17-dic:** semver7.8.6 aplicado en lockfile de la rama Personal, solo tres campos; fuente549a43d con CI12/12 verde. Producción npm0 alertas conocidas/desarrollo2 moderadas pendientes. Suite3558 aprobadas/9 omitidas, Mongo117/117, backend33/33 y Chromium18/18. Sin merge/Render ni cambios a main/productos excluidos. [Informe/criterios/siguiente paso](REMEDIACION_SEMVER_PERSONAL_V81.md), [evidencia](evidencias/REMEDIACION_SEMVER_R291.json). #407 y escritor V2 pendientes.
+
 **r291, en validación:** parche real semver7.8.6 en lockfile de la rama Personal (tres campos); auditoría local producción0/desarrollo2 moderadas. Ensayo idempotente para origen ya parcheado,50 dirigidos aprobados. [Plan/evidencia/pendientes](REMEDIACION_SEMVER_PERSONAL_V81.md). CI exacta pendiente; #407 y escritor V2 siguen abiertos; sin merge/Render.
 
 **Corte r290 verificado17-dic:** compatibilidad candidata semver7.8.6 aprobada en Personal; árbol original aún con una moderada7.7.4. Fuente5ed2e71, CI11/12 y gate de producción rojo. Suite fuente/candidato3551 aprobadas/9 omitidas; Mongo117/117, backend33/33, Chromium18/18. Sin merge/Render; #407 y escritor V2 pendientes. [Informe y siguiente paso](ENSAYO_SEMVER_AISLADO_V81.md), [evidencia](evidencias/ENSAYO_SEMVER_AISLADO_R290.json).
