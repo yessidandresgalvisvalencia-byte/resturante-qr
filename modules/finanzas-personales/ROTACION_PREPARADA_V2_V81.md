@@ -25,7 +25,13 @@ La UI agrega Archivar esta preparación seguido de su UUID al retomar; confirmac
 | Concurrencia y UI | Doble llamada/doble clic, cancelación, sesión durante confirmación; replay conserva datos nuevos | Chromium390/768/1440 con cancelación/cuota/recarga/reactivación |
 | Bloqueo y reactivación | Pendiente no activa; acuse no desbloquea; controlador normal con cotejos nuevos sí verifica | Sin relajar gates ni activar producción |
 
-75 casos nuevos;231/231 dirigidos (5733.978227ms); suite final3717:3708 aprobadas/9 omitidas/0 fallos (34313.149924ms), incluida reactivación rechazada durante parcial y operación financiera en vuelo. Las omisiones no cuentan como aprobaciones. ci:personal y CI fuente exacta se registran en el checkpoint final; HTTP/JWT/Mongo y Chromium pendientes al preparar publicación. No se instalaron/iniciaron Mongo o Chromium locales.
+76 casos nuevos;231/231 dirigidos (5733.978227ms); suite final3718:3709 aprobadas/9 omitidas/0 fallos (36822.446646ms), incluida reactivación rechazada durante parcial y operación financiera en vuelo. Las omisiones no cuentan como aprobaciones. ci:personal y CI fuente exacta se registran en el checkpoint final; HTTP/JWT/Mongo y Chromium pendientes al preparar publicación. No se instalaron/iniciaron Mongo o Chromium locales.
+
+## Integración y cuota real
+
+Primera publicación3ba0c8ab563f8695dcfddf13e7ebebfb10c11f40: CI V81 50252676989 con fallo en job154991644021. El caso HTTP nuevo recibió429 en consultarRotacionV2: cuota del usuario sintético compartido agotada; Mongo115 aprobadas/2 fallos contando el padre,0 omitidas. El escritor falló cerrado antes de completar. Chromium y suite principal de esa fuente pasaron; eso no equivale a CI integral verde.
+
+Corrección limitada al fixture: admite un solo429 inicial, exige Retry-After entero1..60, comprueba ausencia de recibo y fuentes locales sin cambios durante espera, espera la ventana indicada y vuelve a consultar la misma ruta con el mismo JWT. Otro429 falla la prueba. Registra GET físicos/cotejos solicitados/429/espera; no cambia usuario, rutas, reloj, contador, cuota, gates ni timeouts. Cliente de producción no obtiene reintento automático: test unitario429 confirma bloqueo y ausencia de rotación/efectos financieros. Se vuelve a exigir CI verde para el descendiente exacto.
 
 ## Límites y siguiente paso
 

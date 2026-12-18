@@ -18,13 +18,13 @@
   "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
   "issueBloqueante": 407,
   "local": {
-    "nuevos": 75,
+    "nuevos": 76,
     "moduloFinal": {
-      "tests": 3717,
-      "pass": 3708,
+      "tests": 3718,
+      "pass": 3709,
       "skip": 9,
       "fail": 0,
-      "ms": 34313.149924
+      "ms": 36822.446646
     },
     "dirigidos": {
       "pass": 231,
@@ -37,6 +37,11 @@
       "skip": 4,
       "fail": 0,
       "ms": 1545.822419
+    },
+    "rechazo429": {
+      "pass": 76,
+      "fail": 0,
+      "ms": 5298.98286
     }
   },
   "matriz": {
@@ -54,5 +59,21 @@
   "renderDesplegado": false,
   "produccionRevalidada": false,
   "custodiaIndependiente": false,
-  "siguiente": "Paquete portable completo para rescatar preparación/constancias/cuarentena tras pérdida de pestaña; destino aislado sin sobrescribir. #407/evidencia independiente siguen pendientes."
+  "siguiente": "Paquete portable completo para rescatar preparación/constancias/cuarentena tras pérdida de pestaña; destino aislado sin sobrescribir. #407/evidencia independiente siguen pendientes.",
+  "publicacionInicial": {
+    "sha": "3ba0c8ab563f8695dcfddf13e7ebebfb10c11f40",
+    "tree": "6ff9af3faad0ff4528237f6b9c7d12ca036495f3",
+    "ci": 50252676989,
+    "jobFallido": 154991644021,
+    "causa": "HTTP429 en usuario sintético compartido; cuota real agotada",
+    "mongo": {
+      "tests": 117,
+      "pass": 115,
+      "fail": 2,
+      "skip": 0,
+      "ms": 86642.438243
+    },
+    "produccionDesplegada": false
+  },
+  "correccion": "Solo fixture: un reintento de lectura respetando Retry-After1..60s, mismas ruta/JWT, sin cambiar cuotas/gates; cliente429 falla cerrado."
 }
