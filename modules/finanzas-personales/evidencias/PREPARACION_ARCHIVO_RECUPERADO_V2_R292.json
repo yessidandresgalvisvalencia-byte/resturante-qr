@@ -1,0 +1,73 @@
+{
+  "revision": "r292",
+  "fechaColombia": "2026-12-17",
+  "entradaSha": "40d04068cefc95f4dd8df352cd3559cdceb17ee5",
+  "entradaTree": "366f7d44556e5bb7299ac5fe89bb1413be99a595",
+  "pr": 389,
+  "rama": "integration/fp-hormiga-clasificacion-credito-v81",
+  "base": "feature/finanzas-personales",
+  "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "issue407": {
+    "state": "open",
+    "comments": 4,
+    "evidenciaIndependienteNueva": false
+  },
+  "alcance": "Conservación recuperable de preparación V2 y revisión cifrada; no escritor de rotación",
+  "estado": "EN_VALIDACION",
+  "criterios": [
+    "Confirmación/activación V2/cotejos propios y conservación C1",
+    "Revisión y su índice conservados antes de marca; originales/catalogo/control intactos",
+    "Cuota/readback/reintentos/concurrencia sin duplicación ni sobrescritura de contradicciones",
+    "Retomar propio sin activar/red/escrituras y descargar revisión cifrada",
+    "UI real/HTTP-JWT-Mongo/Chromium con cero POST financieros",
+    "CI exacta verde sin cambiar gates; no merge/Render"
+  ],
+  "local": {
+    "nuevos": {
+      "tests": 35,
+      "pass": 35,
+      "fail": 0,
+      "skip": 0,
+      "durationMs": 6673.125197
+    },
+    "compatibilidadInicial": {
+      "tests": 69,
+      "pass": 69,
+      "fail": 0,
+      "durationMs": 6956.658257
+    },
+    "enforceExit": 1,
+    "modulo": {
+      "tests": 3602,
+      "pass": 3593,
+      "fail": 0,
+      "skip": 9,
+      "durationMs": 48331.690527
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "fail": 0,
+      "skip": 4,
+      "durationMs": 4237.807542
+    },
+    "contratos": {
+      "tests": 18,
+      "pass": 18,
+      "fail": 0,
+      "skip": 0,
+      "durationMs": 275.32631
+    }
+  },
+  "ciFuente": null,
+  "archivoV2Habilitado": false,
+  "modificaCaja": false,
+  "autorizaGasto": false,
+  "backupCompletoMongo": false,
+  "descargaIncluyeMarcaPreparacion": false,
+  "descargaIncluyeCuarentenaBase": false,
+  "custodiaIndependiente": false,
+  "renderDesplegadoPorEsteLote": false,
+  "merge": false,
+  "siguientePaso": "Completar evidencia CI y luego escritor V2 con fases durables/guardia renovada/cotejos propios; resolver evidencia productiva #407."
+}

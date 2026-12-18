@@ -1,5 +1,18 @@
 # Matriz de aceptación y prioridad — revisión r110
 
+## Preparación recuperable de archivo V2, r292 — 17 de diciembre de 2026, Colombia
+
+HEAD de entrada40d04068cefc95f4dd8df352cd3559cdceb17ee5/árbol366f7d44556e5bb7299ac5fe89bb1413be99a595. PR389 OPEN/unmerged hacia feature/finanzas-personales/652126a03f19fbec3c529cad1e84bff11cd3699e; #407 issue OPEN/cuatro comentarios sin evidencia nueva. CI documental50210179006 success4/4 y fuente r291549a43d CI50208806010/50208806126 success12/12. Instrucciones/continuidad/plan y fecha/compra estricta revisados, sin repetir lo cubierto.
+
+Un bloque propuesto: conservar una preparación de cierres V2 antes de cualquier rotación. Exige confirmación, recuperación activada/cotejos propios de la sesión y conservación C1 completa; captura catálogo/control/sobres originales, conserva primero revisión paginada y su índice, luego marca ligada a propietario/archivo/revisión/origen/plan con SHA256. No cambia catálogo activo, control, raíces, recibos ni marca/índice/acuse de archivo. Reintento conserva UUID/huella y no duplica; cuota/escritura ignorada conserva parciales para reintentar, sin reparar contradicciones ni reconstruir una copia desaparecida desde datos activos.
+
+Retomar preparaciones indexadas es solo lectura del mismo usuario, incluso tras recarga sin activar ni consultar red. Valida revisión completa y sello/marca a través de awaits; ofrece descarga AES de la revisión usando el flujo existente. La descarga **no incluye la marca de preparación, la cuarentena base ni respaldo MongoDB**: conserva también copia base original y frase aparte. SessionStorage puede perderse al cerrar la pestaña. No es custodia independiente ni recuperación garantizada. Preparación no es autorización: escritor/rotación V2 continúa bloqueado, como prueban los tests; no se habilitó mediante banderas.
+
+35 casos nuevos aprobados (6673.125197ms): conservación/replay, recarga/exportación cifrada, otro propietario, confirmación, fallos antes/después/ignorados en copia/índice/marca, campos/sello alterados, fuentes cambiadas, sesión y concurrencia, UI/doble clic/cancelación/respuesta tardía. Compatibilidad dirigida anterior69/69; suite local3602:3593 aprobadas/9 omitidas/0 fallos (48331.690527ms), ci:personal349 aprobadas/4 omitidas/0 fallos (4237.807542ms) y contratos18/18 (275.32631ms). CI HTTP/JWT/Mongo y Chromium390/768/1440 pendientes al preparar el código. No se instalan Mongo/Chromium locales ni se amplían gates/cotas/timeouts. Código/HTML de Personal y pruebas solamente; dependencias y otros productos intactos.
+
+[Plan/criterios/límites](PREPARACION_ARCHIVO_RECUPERADO_V2_V81.md), [evidencia/SHA/siguiente paso](evidencias/PREPARACION_ARCHIVO_RECUPERADO_V2_R292.json). --enforce exit1/#407 abierto: custodia/anclas/backup-retención-acceso-restauración aislada-RPO/RTO, roles/índices/credenciales productivos, migración/carga/dispositivos/auditoría independiente e informe final pendientes. Última lectura Render r291: sin workspace seleccionado; no se elude, no producción revalidada. Sin merge/Render/datos reales/servicios/costos nuevos. Tarea activa.
+
+
 ## Checkpoint vigente r291 — 17 de diciembre de 2026, Colombia
 
 **Remediación aplicada en GitHub a la rama Personal; sin merge ni despliegue en Render.** Fuente `549a43d0da01409f81a02c8dd644c3ab579ea6f1`, árbol `f7dab2cda8e713c92db2221386c2882854e08cfc`, padre `f92f13b16a86f06dac9c58b98373d866b906146e`. PR389 OPEN/unmerged hacia feature/finanzas-personales, base652126a03f19fbec3c529cad1e84bff11cd3699e; publicación expected_sha/force=false y árboles cotejados.
