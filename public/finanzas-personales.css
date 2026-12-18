@@ -36,3 +36,8 @@
 .personalDeudas .historyItem small{display:block;margin-top:8px}
 .personalDeudas #histMas{margin-top:16px}
 @media(max-width:520px){.personalDeudas .historyFilters{grid-template-columns:1fr}.personalDeudas .historyFilters .wide,.personalDeudas .historyControls{grid-column:auto}.personalDeudas .historyControls{display:grid;grid-template-columns:1fr}.personalDeudas .historyItem{align-items:flex-start}.personalDeudas .historyItem>strong{white-space:normal;text-align:right}}
+
+/* Comprobantes de recuperación: etiquetas y acciones en líneas separadas. */
+#intentoRescatePanel label{display:block;margin-top:12px}
+#intentoRescatePanel button{display:block;margin:8px 0;max-width:100%;box-sizing:border-box}
+#intentoRescatePanel input{width:100%;min-width:0;box-sizing:border-box}

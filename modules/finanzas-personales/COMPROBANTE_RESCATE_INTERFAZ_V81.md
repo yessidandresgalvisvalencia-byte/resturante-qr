@@ -39,3 +39,7 @@ Liberación pendiente: #407/--enforce1, custodio/anclas/backups independientes c
 ## Fallo de CI inicial y corrección del ensayo
 
 Fuente inicial4d812b8d3594ab2526cbbacf786fc8ba190fab9a: browser155416450883/run50376418553 terminó17/18 aprobadas,1 fallo,0 canceladas/omitidas (101778.090629ms). El recorrido nuevo390px sí completó consulta/cancelación/descarga/reapertura/fuentes literales. Después falló espera30000ms en rotacion-preparada-v2.browser-helper.cjs:19:271: esperaba rechazo de activación sin GET, pero el nuevo subrecorrido había dejado el diálogo sintético en modo cancelar. No acredita el caso esperado ni768/1440px. Se corrige el modo de confirmación del fixture antes de la activación confirmada que debe rechazar falta de GET; permanecen todos los controles, aserciones, cuotas y timeouts. No cambia la aplicación ni cuenta como otro bloque. Verificar nueva fuente completa en CI y conservar este fallo como evidencia.
+
+## Revisión visual del mismo bloque
+
+La fuente20da9f30d302ff0aa21b323d24b3297c182850ac aprobó Chromium18/18 y el recorrido nuevo en390/768/1440, con capturas y hashes cotejados. La revisión visual mostró etiquetas contiguas al botón anterior en anchos medianos/grandes. Se agrega CSS limitado al panel para separar etiquetas/acciones y limitar campos al ancho disponible, más comprobación geométrica de esas dos etiquetas sin quitar aserciones previas. No cambia datos, lógica, límites ni cuenta como otro bloque. Verificar el SHA final y sus nuevas capturas; las capturas anteriores no se presentan como aceptación del CSS final.
