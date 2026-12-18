@@ -1,0 +1,58 @@
+{
+  "revision": "r294",
+  "fechaColombia": "2026-12-18",
+  "alcance": "Personal: archivo local preparado V2; no backup productivo",
+  "entrada": {
+    "sha": "f967c5cb2d916dacb85e154cce6a7d7547e2d055",
+    "tree": "bc87c5a19f05f860c0bc01821de88d397f964c9b",
+    "ci": 50244526242,
+    "estado": "success"
+  },
+  "publicacion": {
+    "sha": null,
+    "tree": null,
+    "ci": "pendiente"
+  },
+  "pr": 389,
+  "base": "feature/finanzas-personales",
+  "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "issueBloqueante": 407,
+  "local": {
+    "nuevos": 75,
+    "moduloFinal": {
+      "tests": 3717,
+      "pass": 3708,
+      "skip": 9,
+      "fail": 0,
+      "ms": 34313.149924
+    },
+    "dirigidos": {
+      "pass": 231,
+      "fail": 0,
+      "ms": 5733.978227
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "skip": 4,
+      "fail": 0,
+      "ms": 1545.822419
+    }
+  },
+  "matriz": {
+    "combinaciones": 32,
+    "aceptadas": 7,
+    "rechazadasSinReparar": 25
+  },
+  "fallosDeEscritura": 15,
+  "enforceExit": 1,
+  "integracionesPendientes": [
+    "HTTP/JWT/Mongo",
+    "Chromium390/768/1440"
+  ],
+  "merge": false,
+  "renderDesplegado": false,
+  "produccionRevalidada": false,
+  "custodiaIndependiente": false,
+  "siguiente": "Paquete portable completo para rescatar preparación/constancias/cuarentena tras pérdida de pestaña; destino aislado sin sobrescribir. #407/evidencia independiente siguen pendientes."
+}

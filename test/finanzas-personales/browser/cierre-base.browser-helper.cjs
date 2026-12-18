@@ -39,5 +39,6 @@ module.exports=async function({browser,ancho,ROOT,assets,token,u}){
  await require("./conservacion-recuperada-v2.browser-helper.cjs")({browser,ancho,ROOT,assets,token,u});
  await require("./revalidacion-cierres-archivados-v2.browser-helper.cjs")({browser,ancho,ROOT,assets,token,u});
  await require("./preparacion-archivo-recuperado-v2.browser-helper.cjs")({browser,ancho,ROOT,assets,token,u});
+ await require("./rotacion-preparada-v2.browser-helper.cjs")({browser,ancho,ROOT,assets,token,u});
  }finally{await context.close();}
 };

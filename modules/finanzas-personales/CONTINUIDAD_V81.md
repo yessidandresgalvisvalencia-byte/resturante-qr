@@ -1,5 +1,12 @@
 # Continuidad y aceptación de Finanzas Personales V81
 
+## Checkpoint r294 — archivo preparado V2,18 de diciembre de2026 Colombia
+
+Un bloque implementado en validación: archivarPreparacionV2 consume preparación r292 indexada propia, revalida origen/plan/C1 y hace GET nuevos de base y cierres adicionales en cada inicio/reanudación/replay. Invalida activación privada, exige control sin pendientes/en vuelo, conserva originales y acepta solo prefijos marca/decisión/índice/catálogo/acuse. Recarga reanuda mismo UUID; acuse no desbloquea: reactivación normal posterior con GET nuevos y guardia C1. UI con confirmación/doble clic/sesión. Entrada anterior V2 continúa rechazada. [Plan y criterios](ROTACION_PREPARADA_V2_V81.md), [evidencias/SHA](evidencias/ROTACION_PREPARADA_V2_R294.json).
+
+75 casos nuevos; suite final3717:3708 aprobadas/9 omitidas/0 fallos (34313.149924ms). Integraciones HTTP/JWT/Mongo y Chromium390/768/1440 pendientes de CI exacta. Entradaf967c5cb2d916dacb85e154cce6a7d7547e2d055/árbolbc87c5a19f05f860c0bc01821de88d397f964c9b; PR389 OPEN/unmerged/base feature/finanzas-personales/652126a03f19fbec3c529cad1e84bff11cd3699e, CI50244526242 success. #407 abierto/cuatro comentarios. Sin merge/Render/gates relajados/datos reales. Siguiente tras CI: paquete portable completo de preparación/constancias/cuarentena para rescate en destino aislado sin sobrescribir datos nuevos; custodia/backup/roles/aceptación productivos independientes pendientes. Tarea activa.
+
+
 ## Checkpoint vigente r293 — 18 de diciembre de 2026, Colombia
 
 **Publicado y verificado en GitHub; sin merge ni Render.** Fuente0092e8ef9e2f94d19e2a423b0d83263b3db44156, árbolcd185407abb4e76fd5ddb79a3117c39cc3ec0d54, padre2cf701005523737bef938a3d61aa61c9823e24dd. PR389 OPEN/unmerged hacia feature/finanzas-personales/base652126a03f19fbec3c529cad1e84bff11cd3699e; publicación expected_sha/force=false y árboles cotejados. Solo Personal, sin main/Empresarial/Blushéa/dependencias nuevas.
