@@ -1,5 +1,13 @@
 # Matriz de aceptación y prioridad — revisión r110
 
+## Checkpoint r297 — copia portable de preparación y cuarentena,18-dic-2026 Colombia
+
+Un bloque en validación: copia cifrada de preparación y originales indexados de base/cierres/cuarentena/instalación/recibos/revisiones/constancias, por huella de lecturas C1. Abre sin escribir; confirmación conserva solo archivo aparte por propietario, con retoma/reexportación/idempotencia y manejo de cuotas/conflictos. Sin GET/POST añadidos, sin activar ni reanudar ni modificar caja. Adopción al estado activo pendiente; no incluye otros diarios/huérfanos/MongoDB ni custodia independiente. SessionStorage aislado puede perderse: conservar archivo/frase aparte. AES-GCM/PBKDF2 y límites existentes intactos. Interfaz con descarga/retoma y cache de script actualizado.
+
+32 nuevos casos;152/152 dirigidos, módulo local3821 aprobadas/9 omitidas/0 fallos (41457.975626ms), ci:personal349/4/0 (3316.590078ms). CI exacta pendiente. Entrada cf239a431bf7b14194b65efe04e3b62dc61fe33d/árboldd6c1348cca996c9b39fe7454f5e9f090b338db7/CI50310062637 success4/4. PR389 OPEN/unmerged/basefeature/finanzas-personales652126a03f19fbec3c529cad1e84bff11cd3699e; #407 abierto/cuatro comentarios, --enforce1. Se priorizó pérdida de pestaña tras CI verde; seguimiento temporal sigue pendiente sin reducir espera de cuota ni gates.
+
+[Informe/criterios/límites](RESCATE_PREPARACION_PORTABLE_V81.md), [evidencias/SHA](evidencias/RESCATE_PREPARACION_PORTABLE_R297.json). Siguiente CI/capturas y adopción controlada desde evidencia aislada sin sobrescribir, dueño/confirmación/idempotencia/bloqueo previo/GET frescos. #407 y evidencia productiva independiente siguen pendientes. Sin merge/Render/datos reales/costos/productos excluidos. Tarea activa.
+
 ## Checkpoint vigente r296 — 18 de diciembre de2026 Colombia
 
 Un bloque completo de diagnóstico de ensayo Mongo, sin cambios a la aplicación:105 callbacks/3 fases/corte síncrono de aborto, salida mínima por ID y presupuesto restante del SHA exacto.18 nuevos casos, equivalencia estática de39214bytes/105 callbacks originales, límites180000/backend120000/job8min y cuotas/reloj intactos. **No corrige por sí mismo la fragilidad temporal.**

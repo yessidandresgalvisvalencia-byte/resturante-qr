@@ -1,0 +1,80 @@
+{
+  "revision": "r297",
+  "fechaColombia": "2026-12-18",
+  "alcance": "Personal; copia portable de preparación y conservación como evidencia aislada",
+  "entrada": {
+    "sha": "cf239a431bf7b14194b65efe04e3b62dc61fe33d",
+    "tree": "dd6c1348cca996c9b39fe7454f5e9f090b338db7",
+    "ci": 50310062637,
+    "estado": "success4/4"
+  },
+  "publicacion": {
+    "sha": null,
+    "tree": null,
+    "ci": "pendiente"
+  },
+  "pr": 389,
+  "base": "feature/finanzas-personales",
+  "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "issue": 407,
+  "local": {
+    "nuevos": 32,
+    "dirigidos": {
+      "tests": 152,
+      "pass": 152,
+      "fail": 0,
+      "ms": 5644.089419
+    },
+    "modulo": {
+      "tests": 3830,
+      "pass": 3821,
+      "skip": 9,
+      "fail": 0,
+      "ms": 41457.975626
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "skip": 4,
+      "fail": 0,
+      "ms": 3316.590078
+    }
+  },
+  "entorno": {
+    "localNode": "v24.24.0",
+    "ciNodeMajor": 20
+  },
+  "fuentes": [
+    {
+      "path": "public/finanzas-personales-cierre-base-portable-v81.js",
+      "sha256": "f5406c9106b17205050d747fb274a1482f0653433cfd84c7ac48078fc43468f8"
+    },
+    {
+      "path": "public/finanzas-personales.html",
+      "sha256": "6008064591d78d7225dfb45882278307fa0118b4628de0cc15945352ec2ddd1e"
+    },
+    {
+      "path": "test/finanzas-personales/rescatePreparacionPortableV81.test.js",
+      "sha256": "d921b181054d12504f5f35f08bd83eb3c6881cbb8981e0bdcee55660a723806e"
+    },
+    {
+      "path": "test/finanzas-personales/browser/rotacion-preparada-v2.browser-helper.cjs",
+      "sha256": "a187d5fa2575415e5634e6f15566eb4f1393ba64087c4629b0ee9d3b7101fd77"
+    },
+    {
+      "path": "test/finanzas-personales/helpers/solicitudBaseConservadaV81Autorizada.js",
+      "sha256": "14729d86739421c01e3d5015a2a6796b0b92f4debdb7bb2cb06f324ebe3d534d"
+    }
+  ],
+  "enforceExit": 1,
+  "GETAgregadosPorCopia": 0,
+  "POSTAgregadosPorCopia": 0,
+  "adopcionActiva": false,
+  "modificaCaja": false,
+  "custodiaIndependiente": false,
+  "backupCompletoMongo": false,
+  "merge": false,
+  "renderDesplegado": false,
+  "produccionRevalidada": false,
+  "siguiente": "CI/capturas y adopción explícita desde rescate aislado con dueño/confirmación/idempotencia, bloqueo previo/GET frescos, sin sobrescribir. #407/evidencia productiva independiente pendientes."
+}
