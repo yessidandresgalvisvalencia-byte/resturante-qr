@@ -96,7 +96,8 @@ function crearRouter({
   EmpresaModel = Empresa,
   SedeModel = Sede,
   UsuarioModel = Usuario,
-  autenticar = authMiddleware
+  autenticar = authMiddleware,
+  finanzasRouter = null
 } = {}) {
 
   const router = express.Router();
@@ -180,10 +181,15 @@ function crearRouter({
         });
       }
 
+      // GRUK_V2000_AUTORIZACION_COBROS_12JR1
+      // El rol procede del contexto autenticado.
+      // Nunca se obtiene del cuerpo de la solicitud.
       req.movilidadScope = Object.freeze({
         empresaId: auth.empresaId,
         sedeId: auth.sedeId,
         usuarioId: auth.usuarioId,
+        rol: auth.rol,
+        identityType: auth.identityType,
         moneda
       });
 
@@ -523,6 +529,14 @@ function crearRouter({
       });
     }
   });
+
+  // Finanzas del conductor: se monta aquí para heredar el control de acceso
+  // de arriba (autenticación, rol, actividad, sede y moneda).
+  router.use(
+    "/finanzas",
+    finanzasRouter ||
+      require("../core/movilidad/finanzas.routes").crearFinanzasRouter()
+  );
 
   return router;
 }

@@ -213,6 +213,334 @@
   </div>
 </section>
 
+<!-- GRUK Movilidad · Finanzas del conductor (inicio) -->
+<section class="mov-card" id="grukMovilidadFinanzas">
+  <h3>Finanzas del conductor</h3>
+  <p>
+    Registra tus obligaciones, tus ingresos y tus gastos. GRUK reparte cada
+    ingreso automáticamente y calcula cuánto debes cobrar por kilómetro.
+  </p>
+
+  <h4>1. Mis obligaciones y mi vehículo</h4>
+  <form id="grukFinPerfilForm" autocomplete="off">
+    <div class="mov-form-grid">
+      <label>El vehículo es
+        <select name="propiedad" required>
+          <option value="propio">Propio</option>
+          <option value="financiado">Financiado</option>
+          <option value="tercero">De otra persona (hay que liquidarle)</option>
+          <option value="arrendado">Arrendado</option>
+        </select>
+      </label>
+
+      <label>Arriendo mensual ($ COP)
+        <input name="arriendo" type="number" min="0" step="1" value="0" required>
+      </label>
+
+      <label data-fin-cuota hidden>Cuota mensual del vehículo ($ COP)
+        <input name="cuota" type="number" min="0" step="1" value="0">
+      </label>
+
+      <label data-fin-tercero hidden>Liquidación mensual a la otra persona ($ COP)
+        <input name="liquidacion" type="number" min="0" step="1" value="0">
+      </label>
+
+      <label data-fin-deuda hidden>Cuánto falta por pagar en total ($ COP)
+        <input name="saldoPendiente" type="number" min="0" step="1" value="0">
+      </label>
+
+      <label data-fin-deuda hidden>¿A quién se le paga?
+        <input name="acreedor" type="text" maxlength="120">
+      </label>
+
+      <label>Valor de una tanqueada ($ COP)
+        <input name="tanqueada" type="number" min="1" step="1" required>
+      </label>
+
+      <label>Kilómetros que dura esa tanqueada
+        <input name="autonomia" type="number" min="1" step="1" required>
+      </label>
+
+      <label>Kilómetros que recorres al mes
+        <input name="kmMensuales" type="number" min="1" step="1" required>
+      </label>
+    </div>
+
+    <details>
+      <summary>Distribución y tarifa (avanzado)</summary>
+      <div class="mov-form-grid">
+        <label>Ganancia del conductor (%) — mínimo 10
+          <input name="pctGanancia" type="number" min="10" max="100" step="0.01" value="10">
+        </label>
+        <label>Compensación al dueño (%)
+          <input name="pctDueno" type="number" min="0" max="100" step="0.01" value="6">
+        </label>
+        <label>Impuestos (%)
+          <input name="pctImpuestos" type="number" min="0" max="100" step="0.01" value="6">
+        </label>
+        <label>Gastos de operación (%) — automático
+          <input name="pctOperacion" type="number" value="78" readonly tabindex="-1">
+        </label>
+        <label>Cobro del km hacia la recogida (% de la tarifa normal)
+          <input name="factorRecogida" type="number" min="20" max="90" step="1" value="50">
+        </label>
+        <label>Tarifa mínima por viaje ($ COP)
+          <input name="minimaViaje" type="number" min="0" step="1" value="0">
+        </label>
+        <label>Redondear cobros hacia arriba a ($ COP)
+          <input name="redondeo" type="number" min="1" step="1" value="100">
+        </label>
+      </div>
+    </details>
+
+    <button type="submit" class="mov-primary">Guardar obligaciones</button>
+  </form>
+  <p id="grukFinPerfilEstado" role="status" aria-live="polite"></p>
+
+  <h4>2. Tarifa por kilómetro</h4>
+  <div class="mov-grid" id="grukFinTarifa"></div>
+  <p id="grukFinTarifaNota"></p>
+
+  <h4>3. Registrar un ingreso</h4>
+  <form id="grukFinIngresoForm" autocomplete="off">
+    <div class="mov-form-grid">
+      <label>Valor cobrado ($ COP)
+        <input name="monto" type="number" min="1" step="1" required>
+      </label>
+      <label>Tipo
+        <select name="tipo">
+          <option value="viaje">Viaje o domicilio</option>
+          <option value="propina">Propina</option>
+          <option value="otro">Otro</option>
+        </select>
+      </label>
+      <label>Descripción (opcional)
+        <input name="descripcion" type="text" maxlength="300">
+      </label>
+    </div>
+    <button type="submit" class="mov-primary">Registrar y distribuir</button>
+  </form>
+
+  <!-- GRUK_V2000_COBROS_UI_12M -->
+  <section class="mov-card" id="grukFinCobros"
+           aria-labelledby="grukFinCobrosTitulo">
+
+    <h3 id="grukFinCobrosTitulo">
+      Confirmación de cobros
+    </h3>
+
+    <p>
+      Confirma únicamente dinero efectivamente recibido.
+      Esta operación no vuelve a distribuir el ingreso
+      ni verifica depósitos bancarios.
+    </p>
+
+    <button type="button"
+            id="grukFinCobrosActualizar"
+            class="mov-primary">
+      Consultar ingresos registrados
+    </button>
+
+    <form id="grukFinCobroForm" autocomplete="off">
+      <div class="mov-form-grid">
+
+        <label>Ingreso registrado
+          <select name="ingresoId" required>
+            <option value="">Seleccionar ingreso</option>
+          </select>
+        </label>
+
+        <label>Método de pago
+          <select name="metodo" required>
+            <option value="">Seleccionar método</option>
+            <option value="efectivo">Efectivo</option>
+            <option value="transferencia">Transferencia</option>
+            <option value="tarjeta">Tarjeta</option>
+            <option value="nequi">Nequi</option>
+            <option value="daviplata">Daviplata</option>
+            <option value="otro">Otro</option>
+          </select>
+        </label>
+
+        <label id="grukFinCobroRecibido" hidden>
+          Efectivo recibido ($ COP)
+          <input name="recibido"
+                 type="number"
+                 min="0.01"
+                 step="0.01"
+                 disabled>
+        </label>
+
+        <label>Cliente (opcional)
+          <input name="cliente"
+                 type="text"
+                 maxlength="120">
+        </label>
+
+      </div>
+
+      <p id="grukFinCobroImporte"></p>
+
+      <p>
+        GRUK utilizará la cuenta compatible cuando exista
+        una asignación inequívoca. No se inventarán cuentas.
+      </p>
+
+      <label>
+        <input name="confirmacionCobro"
+               type="checkbox"
+               required>
+        Confirmo que recibí efectivamente este pago.
+      </label>
+
+      <button type="submit"
+              class="mov-primary"
+              id="grukFinCobroConfirmar">
+        Confirmar cobro
+      </button>
+
+    </form>
+
+    <p id="grukFinCobroEstado"
+       role="status"
+       aria-live="polite"></p>
+
+  </section>
+
+  <p id="grukFinIngresoEstado" role="status" aria-live="polite"></p>
+  <div class="mov-grid" id="grukFinIngresoReparto"></div>
+
+  <h4>4. Registrar un gasto del vehículo</h4>
+  <form id="grukFinGastoForm" autocomplete="off">
+    <div class="mov-form-grid">
+      <label>Categoría
+        <select name="categoria">
+          <option value="combustible">Combustible</option>
+          <option value="mantenimiento">Mantenimiento</option>
+          <option value="repuestos">Repuestos</option>
+          <option value="llantas">Llantas</option>
+          <option value="lavado">Lavado</option>
+          <option value="parqueadero">Parqueadero</option>
+          <option value="peajes">Peajes</option>
+          <option value="seguro">Seguro</option>
+          <option value="tecnomecanica">Tecnomecánica</option>
+          <option value="multas">Multas</option>
+          <option value="otro" selected>Otro</option>
+        </select>
+      </label>
+      <label>Valor ($ COP)
+        <input name="valor" type="number" min="1" step="1" required>
+      </label>
+      <label>Descripción (opcional)
+        <input name="descripcion" type="text" maxlength="300">
+      </label>
+    </div>
+    <button type="submit" class="mov-primary">Registrar gasto</button>
+  </form>
+  <p id="grukFinGastoEstado" role="status" aria-live="polite"></p>
+
+  <section aria-label="Sincronización financiera">
+    <h4>Sincronización financiera</h4>
+    <p>Los registros pendientes no forman parte del saldo confirmado
+       hasta que el servidor los valide.</p>
+    <button type="button"
+            class="mov-link"
+            id="grukFinSyncActualizar">
+      Sincronizar operaciones pendientes
+    </button>
+    <p id="grukFinSyncEstado"
+       role="status"
+       aria-live="polite"></p>
+  </section>
+
+  <h4>5. Mi cuenta virtual</h4>
+  <button type="button" class="mov-link" id="grukFinCuentaActualizar">Actualizar</button>
+  <div class="mov-grid" id="grukFinCuenta"></div>
+  <p id="grukFinCuentaExplicacion"></p>
+  <p id="grukFinCuentaAlertas" role="alert"></p>
+  <p>Es una distribución virtual: muestra cómo debería estar tu banco. No mueve dinero real.</p>
+
+  <section aria-labelledby="grukFinProyeccionTitulo">
+    <h4 id="grukFinProyeccionTitulo">
+      Proyección financiera mensual
+    </h4>
+
+    <p>
+      Estimación basada en las obligaciones registradas
+      y los movimientos de los últimos 30 días.
+      No constituye un saldo bancario ni una conciliación
+      contable.
+    </p>
+
+    <button type="button"
+      class="mov-link"
+      id="grukFinProyeccionActualizar">
+      Actualizar proyección
+    </button>
+
+    <p id="grukFinProyeccionEstado"
+      role="status" aria-live="polite"></p>
+
+    <div class="mov-grid"
+      id="grukFinProyeccionIndicadores"></div>
+
+    <h4>Obligaciones mensuales</h4>
+    <div class="mov-grid"
+      id="grukFinProyeccionObligaciones"></div>
+
+    <h4>Deuda pendiente del vehículo</h4>
+    <div class="mov-grid"
+      id="grukFinProyeccionDeuda"></div>
+
+    <h4>Distribución financiera recomendada</h4>
+    <div class="mov-grid"
+      id="grukFinProyeccionDistribucion"></div>
+
+    <p id="grukFinProyeccionMotivo"></p>
+
+    <div id="grukFinProyeccionAlertas"
+      role="status" aria-live="polite"></div>
+
+    <p>
+      Las recomendaciones no modifican porcentajes,
+      obligaciones ni movimientos históricos.
+    </p>
+  </section>
+
+  <h4>6. Cotizar un recorrido</h4>
+  <p>
+    Ningún kilómetro se pierde: se cobra el trayecto hasta la recogida
+    (a menor tarifa) y el trayecto con el pedido.
+  </p>
+  <button type="button" class="mov-link" id="grukFinGpsBoton">Activar mi ubicación en vivo</button>
+  <p id="grukFinGpsEstado" role="status" aria-live="polite">Ubicación en vivo apagada.</p>
+
+  <form id="grukFinCotizarForm" autocomplete="off">
+    <div class="mov-form-grid">
+      <label>Lugar de recogida (lat, lng o enlace de Google Maps)
+        <input name="recogida" type="text" maxlength="300" required
+          placeholder="6.2442, -75.5812">
+      </label>
+      <label>Nombre de la recogida (opcional)
+        <input name="recogidaNombre" type="text" maxlength="120">
+      </label>
+      <label>Si hay varios destinos
+        <select name="modo">
+          <option value="opciones">Compararlos como opciones</option>
+          <option value="ruta">Recorrerlos en orden (paradas)</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="grukFinDestinos"></div>
+    <button type="button" class="mov-link" id="grukFinAgregarDestino">Agregar destino</button>
+    <button type="submit" class="mov-primary">Cotizar</button>
+  </form>
+  <p id="grukFinCotizarEstado" role="status" aria-live="polite"></p>
+  <div id="grukFinCotizacion"></div>
+</section>
+<!-- GRUK Movilidad · Finanzas del conductor (fin) -->
+
 <section class="mov-card">
   <h3>Unidad productiva</h3>
   <p>Registra los vehículos utilizados para generar ingresos.</p>

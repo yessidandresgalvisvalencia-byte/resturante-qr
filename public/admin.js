@@ -910,6 +910,60 @@ async function inicializarModuloGRUK(nombreModulo) {
 
     await inicializarVehiculosMovilidadGRUK(root, contextoEmpresaGRUK);
     inicializarPresupuestoMovilidadGRUK(root);
+    if (typeof inicializarFinanzasMovilidadGRUK === "function") {
+      // GRUK_V2000_SESION_FINANCIERA_14G01
+
+      const scopeFinanzas = contextoEmpresaGRUK;
+      const tokenFinanzas = localStorage.getItem("grukAuthToken");
+
+      const contextoFinanzas = Object.freeze({
+        empresaId: scopeFinanzas.empresaId,
+        sedeId: scopeFinanzas.sedeId,
+        actorId: scopeFinanzas.usuarioId
+      });
+
+      const sesionFinancieraActiva = () =>
+        root.isConnected &&
+        adminReadyGRUK === true &&
+        contextoEmpresaGRUK === scopeFinanzas &&
+        Boolean(tokenFinanzas) &&
+        tokenFinanzas === localStorage.getItem("grukAuthToken") &&
+        GRUKModuleRegistry.enabled("movilidad", scopeFinanzas);
+
+      inicializarFinanzasMovilidadGRUK(root, {
+        context: contextoFinanzas,
+        isSessionCurrent: sesionFinancieraActiva,
+
+        authenticatedFetch(url, options = {}) {
+          if (!sesionFinancieraActiva()) {
+            throw Error("FINANZAS_SESSION_CHANGED");
+          }
+
+          const destino = new URL(url, location.origin);
+
+          if (
+            destino.origin !== location.origin ||
+            ![
+              "/api/movilidad/finanzas/ingresos",
+              "/api/movilidad/finanzas/gastos",
+              "/api/onboarding/me"
+            ].includes(destino.pathname)
+          ) {
+            throw Error("FINANZAS_ENDPOINT_INVALID");
+          }
+
+          const headers = new Headers(options.headers);
+          headers.set("Authorization", `Bearer ${tokenFinanzas}`);
+
+          return grukFetch(url, {
+            ...options,
+            headers,
+            cache: "no-store",
+            redirect: "error"
+          });
+        }
+      });
+    }
 
     for (const button of root.querySelectorAll(
       "[data-movilidad-destino]"
