@@ -1,6 +1,6 @@
 # GRUK Finanzas Personales
 
-**r295 en validación:** lote100 cotejado/archivado/reactivado en memoria con originales intactos;45 casos nuevos, planes equivalentes y guardias completas. [Plan/criterios/límites](COTEJO_LOTE_100_V81.md). CI exacta pendiente; sin merge/Render, #407 abierto.
+**r295 publicado18-dic:** cotejo por lote100 sintético,45 casos nuevos, módulo3771 aprobadas/9 omitidas, Chromium18/18 y3 capturas. CI Mongo intento1 agotó180s; reintento del mismo SHA aprobó12/12jobs, Mongo117/117 y backend33/33, sin ampliar límites; fragilidad temporal pendiente. [Informe/evidencia/siguiente paso](COTEJO_LOTE_100_V81.md). #407 bloqueante; sin merge/Render.
 
 **r294 verificado18-dic:** archivo preparado V2 con GET nuevos, Retry-After acotado, fases durables y reactivación normal posterior. Fuente ec85f0f/CI12 de12 verde;93 casos nuevos,3726 aprobadas/9 omitidas, Mongo117/117, backend33/33, Chromium18/18 y3 capturas. [Informe, criterios y siguiente paso](ROTACION_PREPARADA_V2_V81.md). Ensayo100 interrumpido sin aprobación y márgenes temporales estrechos pendientes; #407 abierto, sin merge/Render.
 

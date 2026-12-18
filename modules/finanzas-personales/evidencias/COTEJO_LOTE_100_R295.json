@@ -9,9 +9,16 @@
     "estado": "success4/4"
   },
   "publicacion": {
-    "sha": null,
-    "tree": null,
-    "ci": "pendiente"
+    "sha": "1f0a5f95a63ad2447f0021d4f1858a63fdf34e58",
+    "tree": "04cc80153290102a5fdbc551936b633e4c288833",
+    "parent": "47dcf0394b511f1b113d771bfcc5d77d0c0c04cd",
+    "lease": true,
+    "force": false,
+    "ci": "success12/12; V81 intento2 (solo job fallido reejecutado), seguridad intento1",
+    "runs": [
+      50261798817,
+      50261798805
+    ]
   },
   "pr": 389,
   "base": "feature/finanzas-personales",
@@ -98,12 +105,298 @@
   },
   "enforceExit": 1,
   "integracionesPendientes": [
-    "HTTP/JWT/Mongo",
-    "Chromium390/768/1440"
+    "estabilidad temporal de suites; fallo intento1 no remediado causalmente",
+    "dispositivos físicos/Safari/aceptación manual",
+    "carga/operación/custodia/recuperación productivas independientes"
   ],
   "merge": false,
   "renderDesplegado": false,
   "produccionRevalidada": false,
   "custodiaIndependiente": false,
-  "siguiente": "CI exacta y márgenes; paquete portable cifrado completo de preparación/constancias/cuarentena para rescate aislado sin sobrescribir. #407 y evidencia productiva independiente pendientes."
+  "siguiente": "Registrar reintento CI y fragilidad temporal. Corregir presupuesto/aislamiento de suites conservando cuotas, esperas reales y todas las aserciones. Completar paquete portable cifrado de preparación/constancias/cuarentena en destino aislado sin sobrescribir. #407 pendiente.",
+  "ci": {
+    "modulo": {
+      "tests": 3780,
+      "pass": 3771,
+      "skip": 9,
+      "fail": 0,
+      "ms": 143342.139561
+    },
+    "nucleo": {
+      "pass": 85,
+      "ms": 435.817047
+    },
+    "contratos": {
+      "pass": 61,
+      "ms": 537.012534
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "skip": 4,
+      "fail": 0,
+      "ms": 2672.061959
+    },
+    "max100": {
+      "referencias": 100,
+      "validacionesCompletasCotejo": 3,
+      "GETCotejoYReactivacion": 200,
+      "GETArchivoConCuota": 104,
+      "esperasSimuladas": 4,
+      "POST": 0,
+      "fixtureMs": 10313.745599,
+      "cotejoMs": 351.9019609999996,
+      "preparacionMs": 5187.537599000001,
+      "archivoMs": 2579.4652319999987,
+      "reactivacionMs": 2494.656357,
+      "totalMs": 22606.200401000002,
+      "originalesLiterales": true,
+      "reactivacionNormal": true,
+      "redSimulada": true,
+      "autorizaProduccion": false
+    },
+    "primerIntento": {
+      "run": 50261798817,
+      "attempt": 1,
+      "successJobs": 7,
+      "failureJobs": 1,
+      "job": 155022068512,
+      "tests": 117,
+      "pass": 112,
+      "fail": 3,
+      "cancelled": 2,
+      "skip": 0,
+      "ms": 180685.428611,
+      "limitePadreMs": 180000,
+      "padreMs": 180008.058476,
+      "causa": "testTimeoutFailure; backup aislado cancelado por padre; posteriores no iniciados",
+      "esperaRetryAfterMs": 56000,
+      "backendEjecutado": false,
+      "noCuentaVerde": true
+    },
+    "browser": {
+      "tests": 18,
+      "pass": 18,
+      "fail": 0,
+      "skip": 0,
+      "ms": 104237.868094,
+      "anchos": [
+        390,
+        768,
+        1440
+      ],
+      "referenciasPorAncho": 2,
+      "GETPropiosPorAncho": 9,
+      "HTTP429PorAncho": 1,
+      "POSTPorAncho": 0,
+      "reactivacionCotejoLote": true,
+      "redInterceptada": true,
+      "dispositivoFisico": false,
+      "sinOverflow": true,
+      "capturasRevisadasVisualmente": true
+    },
+    "auditoriaDependencias": {
+      "produccionConocidas": 0,
+      "desarrolloModeradasPendientes": 2
+    },
+    "reintento": {
+      "run": 50261798817,
+      "attempt": 2,
+      "job": 155144195086,
+      "sha": "1f0a5f95a63ad2447f0021d4f1858a63fdf34e58",
+      "sinCambiosFuente": true,
+      "mongo": {
+        "tests": 117,
+        "pass": 117,
+        "fail": 0,
+        "cancelled": 0,
+        "skip": 0,
+        "ms": 174530.734071,
+        "limiteMs": 180000,
+        "HTTP": {
+          "JWTReal": true,
+          "reciboFuenteHTTPReal": true,
+          "referencias": 1,
+          "GETPropios": 5,
+          "cotejosSolicitados": 4,
+          "HTTP429Respetados": 1,
+          "esperaRetryAfterMs": 56000,
+          "POSTAgregados": 0,
+          "cuotaAcusePreservaFuentes": true,
+          "recargaMismoArchivo": true,
+          "reactivacionNormalPosterior": true,
+          "reactivacionCotejoLote": true,
+          "replayConGETNuevo": true,
+          "otroPropietarioRechazado": true,
+          "BSONTrasCierreIntacto": true,
+          "custodiaIndependiente": false,
+          "datos": "sinteticos"
+        }
+      },
+      "backend": {
+        "tests": 33,
+        "pass": 33,
+        "fail": 0,
+        "cancelled": 0,
+        "skip": 0,
+        "ms": 114644.706189,
+        "diagnostico": {
+          "eventos": 70,
+          "secuencia": 70,
+          "ms": 113947.090667,
+          "limiteEnsayoMs": 120000,
+          "registrados": 32,
+          "maxCasosActivos": 2,
+          "estados": {
+            "EN_COLA": 0,
+            "EN_CURSO": 0,
+            "TERMINADO": 32,
+            "ERROR": 0,
+            "CANCELADO": 0
+          },
+          "abortado": false,
+          "emisionFallida": false
+        }
+      },
+      "jobs": [
+        {
+          "id": 155144195086,
+          "name": "mongo-privileges-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 155144197408,
+          "name": "test-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 155144198278,
+          "name": "mongo-integration-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 155144198776,
+          "name": "evaluar-remediacion-restante-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 155144254146,
+          "name": "redis-integration-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 155144261113,
+          "name": "probar-parche-proxy-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 155144269081,
+          "name": "browser-recuperacion-personal-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 155144271273,
+          "name": "probar-parches-http-v81",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "securityJobs": [
+      {
+        "id": 155022068280,
+        "name": "concurrencia-mongo",
+        "conclusion": "success"
+      },
+      {
+        "id": 155022068703,
+        "name": "auditoria-dependencias",
+        "conclusion": "success"
+      },
+      {
+        "id": 155022068760,
+        "name": "auditoria-desarrollo",
+        "conclusion": "success"
+      },
+      {
+        "id": 155022068899,
+        "name": "pruebas-financieras",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "artefacto": {
+    "id": 17210038757,
+    "run": 50261798817,
+    "bytes": 8783995,
+    "archivos": 76,
+    "sha256": "46fabcf1302ad1f658a2b4d774451a974c2d8380bea79749aec6c547f0f814cc",
+    "expiresAt": "2026-12-25T09:02:07Z",
+    "retencionDias": 7,
+    "custodiaIndependiente": false
+  },
+  "capturas": [
+    {
+      "path": "modules/finanzas-personales/evidencias/capturas/r295-cotejo-lote-v81-390.png",
+      "width": 390,
+      "bytes": 11571,
+      "sha256": "60b21d730e85b62440bc6450d293744faf8218c9a5173f56661ddbb845632f13",
+      "vista": "2 de 2 cotejados, copia en cuarentena, activación pendiente, no autoriza gasto ni registra dinero"
+    },
+    {
+      "path": "modules/finanzas-personales/evidencias/capturas/r295-cotejo-lote-v81-768.png",
+      "width": 768,
+      "bytes": 12789,
+      "sha256": "24f84c21404008c312dba81a0cea581ce8e52ec284fd4fca956a7add58c0c069",
+      "vista": "2 de 2 cotejados, copia en cuarentena, activación pendiente, no autoriza gasto ni registra dinero"
+    },
+    {
+      "path": "modules/finanzas-personales/evidencias/capturas/r295-cotejo-lote-v81-1440.png",
+      "width": 1440,
+      "bytes": 11377,
+      "sha256": "7fca1afe349cf148a09b723c628cee75f57bd1cfbfb344077446b61f46a46051",
+      "vista": "2 de 2 cotejados, copia en cuarentena, activación pendiente, no autoriza gasto ni registra dinero"
+    }
+  ],
+  "fuentes": [
+    {
+      "path": "public/finanzas-personales-base-cuarentena-v81.js",
+      "sha256": "b52e42c035424b84c8f8f78e4089b7b907461608c3253a5f79c2179bd6f6a6a1"
+    },
+    {
+      "path": "public/finanzas-personales-cierre-base-portable-v81.js",
+      "sha256": "53aa4ad89eda0397a737648796e19d9e3b736a71480d611d286ac3d99c469c1d"
+    },
+    {
+      "path": "public/finanzas-personales-cierre-base-v81.js",
+      "sha256": "72de042d17b0b47dc04db8f0b75876f1cc409260d8d9411a54b0d9c17b26e8bb"
+    },
+    {
+      "path": "public/finanzas-personales-instalacion-base-cierres-v2.js",
+      "sha256": "0ee6f43f9af9638680efa9b2601ba023454177b0fecf6df6c9f888ecc7dcc2a0"
+    },
+    {
+      "path": "public/finanzas-personales.html",
+      "sha256": "5a311563f8db2e2e703797a17a6bd0e77e29447d1bf3c66322fb94e0a29ce93b"
+    },
+    {
+      "path": "test/finanzas-personales/browser/rotacion-preparada-v2.browser-helper.cjs",
+      "sha256": "7e7edd82253ea4217beafcd5bc2150712c0516fe4ee4568839095947e413956c"
+    },
+    {
+      "path": "test/finanzas-personales/helpers/conservacionRecuperadaV2Fixture.cjs",
+      "sha256": "8e52fc9f0837b8aefbe30a73e2e23e23d8c61b154cae5de963e103a14d530250"
+    },
+    {
+      "path": "test/finanzas-personales/helpers/solicitudBaseConservadaV81Autorizada.js",
+      "sha256": "1655d6f045ecf0dca120d0109cf23cee95ed6081e3685317b3c4d84d8e3b10b1"
+    },
+    {
+      "path": "test/finanzas-personales/cotejoLoteCuarentenaV81.test.js",
+      "sha256": "bcc01d907c1273829cd342190dcde5cb2afaa802d901644f4a08c4c13d0c92ef"
+    },
+    {
+      "path": "test/finanzas-personales/planIncorporacionLoteCierresV81.test.js",
+      "sha256": "6e7b05d09a33b54ad77fb7de59ffd54e0957efe92a607761f57ea41bc2b6b845"
+    }
+  ]
 }
