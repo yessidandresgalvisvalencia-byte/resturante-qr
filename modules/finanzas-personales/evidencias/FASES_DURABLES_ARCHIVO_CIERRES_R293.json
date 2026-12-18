@@ -9,9 +9,92 @@
     "estado": "success"
   },
   "publicacion": {
-    "sha": null,
-    "tree": null,
-    "ci": "pendiente"
+    "sha": "0092e8ef9e2f94d19e2a423b0d83263b3db44156",
+    "tree": "cd185407abb4e76fd5ddb79a3117c39cc3ec0d54",
+    "padre": "2cf701005523737bef938a3d61aa61c9823e24dd",
+    "ci": "success",
+    "intento": 1,
+    "runs": [
+      50243592279,
+      50243592300
+    ],
+    "jobs": [
+      {
+        "id": 154961763490,
+        "name": "test-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154961763580,
+        "name": "mongo-integration-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154961763581,
+        "name": "redis-integration-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154961763637,
+        "name": "probar-parche-proxy-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154961763712,
+        "name": "browser-recuperacion-personal-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154961763761,
+        "name": "evaluar-remediacion-restante-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154961763798,
+        "name": "probar-parches-http-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154961763816,
+        "name": "mongo-privileges-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154961764813,
+        "name": "auditoria-dependencias",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154961765041,
+        "name": "pruebas-financieras",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154961765206,
+        "name": "auditoria-desarrollo",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154961765217,
+        "name": "concurrencia-mongo",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "lease": true,
+    "force": false,
+    "arbolLocalRemotoIgual": true
   },
   "pr": 389,
   "issueBloqueante": 407,
@@ -44,15 +127,116 @@
     "aceptadas": 7,
     "rechazadasSinReparar": 25
   },
-  "integracionesPendientes": [
-    "HTTP/JWT/Mongo tres fases incoherentes, cero solicitudes añadidas",
-    "Chromium390/768/1440 tres fases incoherentes por ancho"
-  ],
   "writerV2Habilitado": false,
   "merge": false,
   "renderDesplegado": false,
   "produccionRevalidada": false,
   "custodiaIndependiente": false,
   "siguiente": "Escritor V2 consumiendo preparación r292, cotejos propios nuevos, bloqueo financiero durante parcial y renovación C1 desde controlador; mantener #407/gates.",
-  "enforceExit": 1
+  "enforceExit": 1,
+  "ci": {
+    "modulo": {
+      "tests": 3642,
+      "pass": 3633,
+      "skip": 9,
+      "fail": 0,
+      "ms": 130153.959552
+    },
+    "nucleo": {
+      "pass": 85,
+      "fail": 0
+    },
+    "contratos": {
+      "pass": 61,
+      "fail": 0
+    },
+    "ciPersonal": {
+      "pass": 349,
+      "skip": 4,
+      "fail": 0,
+      "ms": 3551.99825
+    },
+    "mongoAutorizado": {
+      "pass": 117,
+      "fail": 0,
+      "ms": 82107.354432,
+      "job": 154961763816
+    },
+    "backendBrowser": {
+      "pass": 33,
+      "fail": 0,
+      "ms": 91829.379106,
+      "diagnostico": {
+        "eventos": 70,
+        "finMs": 91370.70539300001,
+        "limiteEnsayoMs": 120000,
+        "registrados": 32,
+        "max": 2,
+        "estados": {
+          "EN_COLA": 0,
+          "EN_CURSO": 0,
+          "TERMINADO": 32,
+          "ERROR": 0,
+          "CANCELADO": 0
+        },
+        "abortado": false,
+        "emisionFallida": false
+      }
+    },
+    "chromium": {
+      "pass": 18,
+      "fail": 0,
+      "ms": 101452.161875,
+      "anchos": [
+        390,
+        768,
+        1440
+      ],
+      "casosIncoherentesPorAncho": 3,
+      "POST": 0,
+      "GETRecibos": 0,
+      "redInterceptada": true,
+      "dispositivoFisico": false,
+      "artifact": {
+        "id": 17203340770,
+        "bytes": 8657849,
+        "files": 70,
+        "sha256": "fb741277b1bd7054a4ba5c63f0b51d65c7749fe77a8bb32283e773582995aa4b",
+        "expires": "2026-12-25T06:55:28Z"
+      }
+    },
+    "httpMongo": [
+      {
+        "JWTReal": true,
+        "reciboFuenteHTTPReal": true,
+        "fasesIncoherentesRechazadasSinReparar": 3,
+        "GETAgregados": 0,
+        "POSTAgregados": 0,
+        "fuentesLocalesIntactas": true,
+        "BSONTrasCierreIntacto": true,
+        "datos": "sinteticos"
+      }
+    ],
+    "npm": {
+      "produccionConocidas": 0,
+      "desarrolloModeradas": 2,
+      "pendiente": true
+    }
+  },
+  "sha256ArchivosCodigo": {
+    "public/finanzas-personales-cierre-base-portable-v81.js": "7968fc9f187d775319ca73a2211659ab0e372ac76e7e4ed4876a9d3c956233bd",
+    "public/finanzas-personales.html": "23154b2b14fffcb728a361a11942ffecfd8a4b224dcb2977ca081ff1d85ada45",
+    "test/finanzas-personales/fasesDurablesArchivoCierresV81.test.js": "35ef0df9d1597532a7dab0fd7ad0d3154726b0cc88b7e84560868883e582ed50",
+    "test/finanzas-personales/browser/archivado-catalogo-cierres.browser-helper.cjs": "4408fe7d1aa1d9ab348654977286089cf1464972eae448221ffcadc5160c587b",
+    "test/finanzas-personales/helpers/solicitudBaseConservadaV81Autorizada.js": "2f3e0013237e7e9df2be199c4e346ed7543fcc250d6ccf81c04d652dae8fbdc4"
+  },
+  "limites": [
+    "No escritor V2 habilitado",
+    "No producción verificada",
+    "Sin custodia independiente",
+    "Nueve omisiones locales/CI módulo y cuatro ci:personal no son aprobaciones",
+    "Ensayo sintético, no SLO/garantía ni aprobación física/Safari/manual",
+    "Retención de artefacto hasta2026-12-25T06:55:28Z no es backup independiente",
+    "Snapshots y mutex no ACID/CAS ante escritor no cooperativo; sello cliente no autentica administrador/XSS"
+  ]
 }
