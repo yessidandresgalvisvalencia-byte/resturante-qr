@@ -222,15 +222,32 @@ test("Coordinación financiera entre pestañas reales", async t => {
 
       await a.close();
 
-      await b.waitForFunction(async () => {
-        const estado = await navigator.locks.query();
+      // Esperar la liberación real del bloqueo desde Node.
+      // Evita evaluar una promesa como condición verdadera.
+      const limite = Date.now() + 30000;
+      let bloqueoLiberado = false;
 
-        return !estado.held.some(
-          lock => lock.name.startsWith(
-            "gruk-finanzas-sync-v1:"
-          )
-        );
-      });
+      while (Date.now() < limite) {
+        bloqueoLiberado = await b.evaluate(async () => {
+          const estado = await navigator.locks.query();
+
+          return !estado.held.some(
+            lock => lock.name.startsWith(
+              "gruk-finanzas-sync-v1:"
+            )
+          );
+        });
+
+        if (bloqueoLiberado === true) break;
+
+        await new Promise(resolve => setTimeout(resolve, 50));
+      }
+
+      assert.equal(
+        bloqueoLiberado,
+        true,
+        "El bloqueo debe liberarse al cerrar la pestaña"
+      );
 
       await iniciar(b);
 
