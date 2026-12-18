@@ -1,12 +1,16 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Checkpoint r296 — diagnóstico temporal Mongo,18-dic-2026 Colombia
+## Checkpoint vigente r296 — 18 de diciembre de2026 Colombia
 
-Un bloque en validación:105 callbacks existentes instrumentados por ID estático,3 fases, presupuesto restante y corte síncrono ante aborto; sin mensajes/resultados privados. TAP sigue determinando aprobación; cobertura completa exige105 terminados/máximo1activo/sin aborto ni fallo de emisor. Reconstrucción estática exacta39214bytes/SHA2564fd81ad7adfed518d11148f895dc491f4eb5bd741e607ca31f8c7cd40d6472fa prueba que no cambian las aserciones/guardias previas. No arregla por sí mismo la variación temporal. Timeout180000/backend120000/job8min/cuotas/reloj y todas las pruebas intactos.
+Un bloque completo de diagnóstico de ensayo Mongo, sin cambios a la aplicación:105 callbacks/3 fases/corte síncrono de aborto, salida mínima por ID y presupuesto restante del SHA exacto.18 nuevos casos, equivalencia estática de39214bytes/105 callbacks originales, límites180000/backend120000/job8min y cuotas/reloj intactos. **No corrige por sí mismo la fragilidad temporal.**
 
-18 nuevos18/18; módulo local3789 aprobadas/9 omitidas/0 fallos (42647.690002ms), ci:personal349/4/0 (3201.661761ms). CI fuente pendiente. Entrada62f6cd8c7dd2dce85119180f690b438afac40d21/árbol8430bfb8f055c22bdf16aa7513a597b562d37ced/CI50299220369 success4/4; PR389 OPEN/unmerged/basefeature/finanzas-personales652126a03f19fbec3c529cad1e84bff11cd3699e. #407 abierto/cuatro comentarios, --enforce1. [Plan/criterios/límites](DIAGNOSTICO_ENSAYO_MONGO_V81.md), [evidencias/SHA](evidencias/DIAGNOSTICO_ENSAYO_MONGO_R296.json).
+Fuente be09faa7f18196b5f3a3bc075381d3f32dd3f08b/árbol9c04acc86b158589e03f0bd743c85921ed8f82aa/padre62f6cd8c7dd2dce85119180f690b438afac40d21. CI50308562262 y50308562243 success12/12,intento1. Publicación lease/force=false/árbol local-remoto igual. PR389 OPEN/unmerged/basefeature/finanzas-personales652126a03f19fbec3c529cad1e84bff11cd3699e. #407 abierto/cuatro comentarios, sin evidencia independiente nueva; --enforce1.
 
-Siguiente: recoger diagnóstico CI, identificar tiempos dominantes y optimizar/aislar conservando esperas/cuotas/aserciones; paquete portable completo después. Custodia/backup/permisos y aceptación productivos independientes pendientes. Sin merge/Render/datos reales/costos/productos excluidos. Tarea activa.
+Local3789 aprobadas/9 omitidas/0 fallos (42647.690002ms); ci:personal349/4/0 (3201.661761ms). CI3789/9/0 (141093.653764ms), núcleo85/85, contratos61/61 y ci:personal349/4/0. Mongo117/117 (140464.965498ms), backend33/33 (91633.976814ms), Chromium18/18 interceptado (127904.27054ms). npm0producción/2moderadasdesarrollo pendientes.
+
+Diagnóstico218eventos/105TERMINADO/max1/0pendientes-error-cancelados/sin aborto ni emisor fallido; FIN140243.077011ms ante180000. Preparación12585.520038ms, migración/flujos127541.568829ms, limpieza115.035592ms. M00961746.039648ms incluye58000ms Retry-After real/5GET/1HTTP429/0POST agregado. M0157789.484176ms, M101backup5998.252613ms y M0665099.916875ms. No sumarlos como CPU ni atribuir mejora causal; fallo/reintento r295 siguen trazados. Backend70eventos/32TERMINADO/max2/sin aborto/emisor fallido, FIN91150.635543ms/120000. No físico/Safari/manual/custodia independiente.
+
+[Informe/criterios y siguiente](DIAGNOSTICO_ENSAYO_MONGO_V81.md), [evidencia/SHA/105filas](evidencias/DIAGNOSTICO_ENSAYO_MONGO_R296.json). Siguiente: diseñar aislamiento de la espera HTTP real respecto a acumulación de escenarios sin bajar gates/cuotas/aserciones ni crear costos; luego copia portable completa para rescate aislado sin sobrescribir. #407/--enforce/custodio/anclas/backups-retención-accesos-llaves-restauración aislada-RPO/RTO/permisos-índices-validadores/admin-app/migración/carga/compatibilidad/dispositivos/auditoría independiente reales pendientes. Salud/live/configuración Render actuales no revalidados; contexto previo sin workspace confirmado. Sin merge/Render/main/Empresarial/Blushéa/datos reales/borrados/restauraciones productivas/costos nuevos. Tarea activa.
 
 ## Checkpoint vigente r295 — 18 de diciembre de 2026, Colombia
 

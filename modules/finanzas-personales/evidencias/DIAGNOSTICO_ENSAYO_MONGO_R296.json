@@ -9,9 +9,17 @@
     "estado": "success4/4"
   },
   "publicacion": {
-    "sha": null,
-    "tree": null,
-    "ci": "pendiente"
+    "sha": "be09faa7f18196b5f3a3bc075381d3f32dd3f08b",
+    "tree": "9c04acc86b158589e03f0bd743c85921ed8f82aa",
+    "parent": "62f6cd8c7dd2dce85119180f690b438afac40d21",
+    "lease": true,
+    "force": false,
+    "arbolLocalRemotoIgual": true,
+    "ci": "success12/12 intento1",
+    "runs": [
+      50308562262,
+      50308562243
+    ]
   },
   "base": "feature/finanzas-personales",
   "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
@@ -76,5 +84,1184 @@
   "produccionRevalidada": false,
   "custodiaIndependiente": false,
   "corrigeCausaTemporal": false,
-  "siguiente": "Recoger diagnóstico CI; localizar tiempo dominante y optimizar/aislar sin bajar gates/cuotas/aserciones. Paquete portable completo y #407 pendientes."
+  "siguiente": "Diseñar aislamiento del recorrido HTTP con espera real respecto a acumulación de escenarios; conservar gates, cuotas, aserciones y sin servicios/costos nuevos. No afirmar causa ni estabilidad corregida. Completar paquete portable cifrado de preparación/constancias/cuarentena para rescate aislado sin sobrescribir; #407 y evidencia productiva independiente pendientes.",
+  "ci": {
+    "sha": "be09faa7f18196b5f3a3bc075381d3f32dd3f08b",
+    "intento": 1,
+    "modulo": {
+      "tests": 3798,
+      "pass": 3789,
+      "skip": 9,
+      "fail": 0,
+      "ms": 141093.653764
+    },
+    "nucleo": {
+      "pass": 85,
+      "ms": 408.226253
+    },
+    "contratos": {
+      "pass": 61,
+      "ms": 528.335693
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "skip": 4,
+      "fail": 0,
+      "ms": 2728.277545
+    },
+    "mongo": {
+      "tests": 117,
+      "pass": 117,
+      "fail": 0,
+      "cancelled": 0,
+      "skip": 0,
+      "ms": 140464.965498
+    },
+    "backend": {
+      "tests": 33,
+      "pass": 33,
+      "fail": 0,
+      "cancelled": 0,
+      "skip": 0,
+      "ms": 91633.976814
+    },
+    "chromium": {
+      "tests": 18,
+      "pass": 18,
+      "fail": 0,
+      "cancelled": 0,
+      "skip": 0,
+      "ms": 127904.27054,
+      "redInterceptada": true,
+      "dispositivoFisico": false
+    },
+    "diagnosticoMongo": {
+      "eventos": 218,
+      "fin": {
+        "version": 1,
+        "tipo": "CORTE",
+        "shaFuente": "be09faa7f18196b5f3a3bc075381d3f32dd3f08b",
+        "secuencia": 218,
+        "ms": 140243.077011,
+        "restanteMs": 39756.92298900001,
+        "causa": "FIN",
+        "limiteEnsayoMs": 180000,
+        "esperados": 105,
+        "registrados": 105,
+        "maxActivos": 1,
+        "abortado": false,
+        "emisionFallida": false,
+        "estados": {
+          "EN_COLA": 0,
+          "EN_CURSO": 0,
+          "TERMINADO": 105,
+          "ERROR": 0,
+          "CANCELADO": 0
+        },
+        "casos": [
+          {
+            "caso": "M105",
+            "estado": "TERMINADO",
+            "registradoMs": 1777.985034,
+            "iniciadoMs": 1778.2709770000001,
+            "finalizadoMs": 1804.1909110000001,
+            "colaMs": 0.28594300000008843,
+            "ejecucionMs": 25.919934000000012
+          },
+          {
+            "caso": "M001",
+            "estado": "TERMINADO",
+            "registradoMs": 12916.483198,
+            "iniciadoMs": 12916.684889,
+            "finalizadoMs": 13727.295095000001,
+            "colaMs": 0.2016910000002099,
+            "ejecucionMs": 810.6102060000012
+          },
+          {
+            "caso": "M002",
+            "estado": "TERMINADO",
+            "registradoMs": 13727.700687,
+            "iniciadoMs": 13727.850688,
+            "finalizadoMs": 14248.851158000001,
+            "colaMs": 0.15000099999997474,
+            "ejecucionMs": 521.0004700000009
+          },
+          {
+            "caso": "M003",
+            "estado": "TERMINADO",
+            "registradoMs": 14249.089753,
+            "iniciadoMs": 14249.166691,
+            "finalizadoMs": 15522.554569,
+            "colaMs": 0.07693800000015472,
+            "ejecucionMs": 1273.3878779999995
+          },
+          {
+            "caso": "M004",
+            "estado": "TERMINADO",
+            "registradoMs": 15522.902829,
+            "iniciadoMs": 15523.059683000001,
+            "finalizadoMs": 15566.453041,
+            "colaMs": 0.15685400000074878,
+            "ejecucionMs": 43.39335799999935
+          },
+          {
+            "caso": "M005",
+            "estado": "TERMINADO",
+            "registradoMs": 15566.701511000001,
+            "iniciadoMs": 15566.84483,
+            "finalizadoMs": 16956.728564999998,
+            "colaMs": 0.14331899999888265,
+            "ejecucionMs": 1389.8837349999976
+          },
+          {
+            "caso": "M006",
+            "estado": "TERMINADO",
+            "registradoMs": 16957.006934999998,
+            "iniciadoMs": 16957.181495999997,
+            "finalizadoMs": 17464.512767,
+            "colaMs": 0.17456099999981234,
+            "ejecucionMs": 507.33127100000274
+          },
+          {
+            "caso": "M007",
+            "estado": "TERMINADO",
+            "registradoMs": 17464.823096,
+            "iniciadoMs": 17464.96975,
+            "finalizadoMs": 18523.596515999998,
+            "colaMs": 0.14665400000012596,
+            "ejecucionMs": 1058.6267659999976
+          },
+          {
+            "caso": "M008",
+            "estado": "TERMINADO",
+            "registradoMs": 18524.032299,
+            "iniciadoMs": 18524.145766999998,
+            "finalizadoMs": 19021.943745999997,
+            "colaMs": 0.11346799999955692,
+            "ejecucionMs": 497.79797899999903
+          },
+          {
+            "caso": "M009",
+            "estado": "TERMINADO",
+            "registradoMs": 19022.276684999997,
+            "iniciadoMs": 19022.40452,
+            "finalizadoMs": 80768.444168,
+            "colaMs": 0.12783500000296044,
+            "ejecucionMs": 61746.039648000005
+          },
+          {
+            "caso": "M010",
+            "estado": "TERMINADO",
+            "registradoMs": 80768.654765,
+            "iniciadoMs": 80768.79217100001,
+            "finalizadoMs": 80964.21705600001,
+            "colaMs": 0.137406000008923,
+            "ejecucionMs": 195.42488500000036
+          },
+          {
+            "caso": "M011",
+            "estado": "TERMINADO",
+            "registradoMs": 80964.409327,
+            "iniciadoMs": 80964.508298,
+            "finalizadoMs": 81683.647553,
+            "colaMs": 0.09897099999943748,
+            "ejecucionMs": 719.1392550000019
+          },
+          {
+            "caso": "M012",
+            "estado": "TERMINADO",
+            "registradoMs": 81683.92332100001,
+            "iniciadoMs": 81684.11090500001,
+            "finalizadoMs": 81882.704417,
+            "colaMs": 0.18758399999933317,
+            "ejecucionMs": 198.5935119999922
+          },
+          {
+            "caso": "M013",
+            "estado": "TERMINADO",
+            "registradoMs": 81883.58933100001,
+            "iniciadoMs": 81883.763271,
+            "finalizadoMs": 82073.821735,
+            "colaMs": 0.17393999999330845,
+            "ejecucionMs": 190.05846400000155
+          },
+          {
+            "caso": "M014",
+            "estado": "TERMINADO",
+            "registradoMs": 82074.591396,
+            "iniciadoMs": 82074.696563,
+            "finalizadoMs": 82365.60406900001,
+            "colaMs": 0.10516700000152923,
+            "ejecucionMs": 290.9075060000032
+          },
+          {
+            "caso": "M015",
+            "estado": "TERMINADO",
+            "registradoMs": 82366.439991,
+            "iniciadoMs": 82366.569562,
+            "finalizadoMs": 90156.053738,
+            "colaMs": 0.12957099999766797,
+            "ejecucionMs": 7789.484175999998
+          },
+          {
+            "caso": "M016",
+            "estado": "TERMINADO",
+            "registradoMs": 90156.89340900001,
+            "iniciadoMs": 90157.034847,
+            "finalizadoMs": 90435.536303,
+            "colaMs": 0.14143799999146722,
+            "ejecucionMs": 278.50145599999814
+          },
+          {
+            "caso": "M017",
+            "estado": "TERMINADO",
+            "registradoMs": 90436.197627,
+            "iniciadoMs": 90436.29205100001,
+            "finalizadoMs": 90861.37661200001,
+            "colaMs": 0.09442400000989437,
+            "ejecucionMs": 425.08456099999603
+          },
+          {
+            "caso": "M018",
+            "estado": "TERMINADO",
+            "registradoMs": 90862.085546,
+            "iniciadoMs": 90862.196389,
+            "finalizadoMs": 90959.79452000001,
+            "colaMs": 0.11084300000220537,
+            "ejecucionMs": 97.5981310000061
+          },
+          {
+            "caso": "M019",
+            "estado": "TERMINADO",
+            "registradoMs": 90960.055271,
+            "iniciadoMs": 90960.16077700001,
+            "finalizadoMs": 91274.877504,
+            "colaMs": 0.10550600000715349,
+            "ejecucionMs": 314.7167269999918
+          },
+          {
+            "caso": "M020",
+            "estado": "TERMINADO",
+            "registradoMs": 91275.71309,
+            "iniciadoMs": 91275.86958900001,
+            "finalizadoMs": 91527.99093500001,
+            "colaMs": 0.15649900000425987,
+            "ejecucionMs": 252.1213459999999
+          },
+          {
+            "caso": "M021",
+            "estado": "TERMINADO",
+            "registradoMs": 91529.133526,
+            "iniciadoMs": 91529.23885800001,
+            "finalizadoMs": 91910.61352900001,
+            "colaMs": 0.10533200000645593,
+            "ejecucionMs": 381.37467099999776
+          },
+          {
+            "caso": "M022",
+            "estado": "TERMINADO",
+            "registradoMs": 91911.410453,
+            "iniciadoMs": 91911.53328500001,
+            "finalizadoMs": 92296.074238,
+            "colaMs": 0.12283200000820216,
+            "ejecucionMs": 384.5409529999888
+          },
+          {
+            "caso": "M023",
+            "estado": "TERMINADO",
+            "registradoMs": 92297.02335300001,
+            "iniciadoMs": 92297.16621000001,
+            "finalizadoMs": 92768.465786,
+            "colaMs": 0.14285699999891222,
+            "ejecucionMs": 471.29957599999034
+          },
+          {
+            "caso": "M024",
+            "estado": "TERMINADO",
+            "registradoMs": 92769.371291,
+            "iniciadoMs": 92769.495484,
+            "finalizadoMs": 93412.34304,
+            "colaMs": 0.12419299999601208,
+            "ejecucionMs": 642.8475560000079
+          },
+          {
+            "caso": "M025",
+            "estado": "TERMINADO",
+            "registradoMs": 93412.57444000001,
+            "iniciadoMs": 93412.68739600001,
+            "finalizadoMs": 94067.014116,
+            "colaMs": 0.11295599999721162,
+            "ejecucionMs": 654.3267199999973
+          },
+          {
+            "caso": "M026",
+            "estado": "TERMINADO",
+            "registradoMs": 94067.263202,
+            "iniciadoMs": 94067.377363,
+            "finalizadoMs": 94938.710294,
+            "colaMs": 0.11416100000496954,
+            "ejecucionMs": 871.3329309999972
+          },
+          {
+            "caso": "M027",
+            "estado": "TERMINADO",
+            "registradoMs": 94939.171489,
+            "iniciadoMs": 94939.311319,
+            "finalizadoMs": 95465.075331,
+            "colaMs": 0.1398300000000745,
+            "ejecucionMs": 525.7640119999996
+          },
+          {
+            "caso": "M028",
+            "estado": "TERMINADO",
+            "registradoMs": 95465.67486700001,
+            "iniciadoMs": 95465.81083100001,
+            "finalizadoMs": 95516.33975,
+            "colaMs": 0.13596400000096764,
+            "ejecucionMs": 50.5289189999894
+          },
+          {
+            "caso": "M029",
+            "estado": "TERMINADO",
+            "registradoMs": 95516.56233300001,
+            "iniciadoMs": 95516.65409600001,
+            "finalizadoMs": 96855.669141,
+            "colaMs": 0.09176300000399351,
+            "ejecucionMs": 1339.0150449999928
+          },
+          {
+            "caso": "M030",
+            "estado": "TERMINADO",
+            "registradoMs": 96855.938269,
+            "iniciadoMs": 96856.012184,
+            "finalizadoMs": 97391.38192100001,
+            "colaMs": 0.07391500000085216,
+            "ejecucionMs": 535.3697370000009
+          },
+          {
+            "caso": "M031",
+            "estado": "TERMINADO",
+            "registradoMs": 97391.58121100001,
+            "iniciadoMs": 97391.661451,
+            "finalizadoMs": 97917.264097,
+            "colaMs": 0.08023999999568332,
+            "ejecucionMs": 525.6026459999994
+          },
+          {
+            "caso": "M032",
+            "estado": "TERMINADO",
+            "registradoMs": 97917.502196,
+            "iniciadoMs": 97917.607917,
+            "finalizadoMs": 98565.05395900001,
+            "colaMs": 0.10572099999990314,
+            "ejecucionMs": 647.4460420000105
+          },
+          {
+            "caso": "M033",
+            "estado": "TERMINADO",
+            "registradoMs": 98565.343645,
+            "iniciadoMs": 98565.431675,
+            "finalizadoMs": 98920.273069,
+            "colaMs": 0.0880299999989802,
+            "ejecucionMs": 354.84139400000277
+          },
+          {
+            "caso": "M034",
+            "estado": "TERMINADO",
+            "registradoMs": 98920.47018300001,
+            "iniciadoMs": 98920.542797,
+            "finalizadoMs": 99485.122355,
+            "colaMs": 0.07261399998969864,
+            "ejecucionMs": 564.5795579999976
+          },
+          {
+            "caso": "M035",
+            "estado": "TERMINADO",
+            "registradoMs": 99485.33158900001,
+            "iniciadoMs": 99485.41899800001,
+            "finalizadoMs": 100055.460403,
+            "colaMs": 0.08740899999975227,
+            "ejecucionMs": 570.0414049999963
+          },
+          {
+            "caso": "M036",
+            "estado": "TERMINADO",
+            "registradoMs": 100055.74947800001,
+            "iniciadoMs": 100055.86643800001,
+            "finalizadoMs": 100694.042736,
+            "colaMs": 0.11695999999938067,
+            "ejecucionMs": 638.1762979999912
+          },
+          {
+            "caso": "M037",
+            "estado": "TERMINADO",
+            "registradoMs": 100694.289394,
+            "iniciadoMs": 100694.38029100001,
+            "finalizadoMs": 100962.13799,
+            "colaMs": 0.09089700000185985,
+            "ejecucionMs": 267.7576989999943
+          },
+          {
+            "caso": "M038",
+            "estado": "TERMINADO",
+            "registradoMs": 100962.360123,
+            "iniciadoMs": 100962.44989300001,
+            "finalizadoMs": 101325.574466,
+            "colaMs": 0.08977000000595581,
+            "ejecucionMs": 363.1245729999937
+          },
+          {
+            "caso": "M039",
+            "estado": "TERMINADO",
+            "registradoMs": 101325.813593,
+            "iniciadoMs": 101325.906915,
+            "finalizadoMs": 101545.493346,
+            "colaMs": 0.09332200000062585,
+            "ejecucionMs": 219.58643100000336
+          },
+          {
+            "caso": "M040",
+            "estado": "TERMINADO",
+            "registradoMs": 101545.721909,
+            "iniciadoMs": 101545.843674,
+            "finalizadoMs": 102255.47822100001,
+            "colaMs": 0.12176500000350643,
+            "ejecucionMs": 709.6345470000088
+          },
+          {
+            "caso": "M041",
+            "estado": "TERMINADO",
+            "registradoMs": 102255.701446,
+            "iniciadoMs": 102255.830757,
+            "finalizadoMs": 102718.267863,
+            "colaMs": 0.12931099999696016,
+            "ejecucionMs": 462.4371059999976
+          },
+          {
+            "caso": "M042",
+            "estado": "TERMINADO",
+            "registradoMs": 102718.53083100001,
+            "iniciadoMs": 102718.644346,
+            "finalizadoMs": 103187.02099,
+            "colaMs": 0.11351499999000225,
+            "ejecucionMs": 468.3766440000036
+          },
+          {
+            "caso": "M043",
+            "estado": "TERMINADO",
+            "registradoMs": 103187.29937200001,
+            "iniciadoMs": 103187.40891700001,
+            "finalizadoMs": 103261.821954,
+            "colaMs": 0.10954499999934342,
+            "ejecucionMs": 74.41303699999116
+          },
+          {
+            "caso": "M044",
+            "estado": "TERMINADO",
+            "registradoMs": 103262.04010700001,
+            "iniciadoMs": 103262.127492,
+            "finalizadoMs": 104064.161976,
+            "colaMs": 0.08738499999162741,
+            "ejecucionMs": 802.0344840000034
+          },
+          {
+            "caso": "M045",
+            "estado": "TERMINADO",
+            "registradoMs": 104064.378639,
+            "iniciadoMs": 104064.473754,
+            "finalizadoMs": 104576.68028500001,
+            "colaMs": 0.09511500000371598,
+            "ejecucionMs": 512.2065310000035
+          },
+          {
+            "caso": "M046",
+            "estado": "TERMINADO",
+            "registradoMs": 104576.938957,
+            "iniciadoMs": 104577.034774,
+            "finalizadoMs": 104950.72926000001,
+            "colaMs": 0.09581699999398552,
+            "ejecucionMs": 373.6944860000076
+          },
+          {
+            "caso": "M047",
+            "estado": "TERMINADO",
+            "registradoMs": 104951.056553,
+            "iniciadoMs": 104951.180533,
+            "finalizadoMs": 105251.807698,
+            "colaMs": 0.1239800000039395,
+            "ejecucionMs": 300.62716499999806
+          },
+          {
+            "caso": "M048",
+            "estado": "TERMINADO",
+            "registradoMs": 105252.018328,
+            "iniciadoMs": 105252.11315800001,
+            "finalizadoMs": 105493.989497,
+            "colaMs": 0.09483000000182074,
+            "ejecucionMs": 241.8763389999949
+          },
+          {
+            "caso": "M049",
+            "estado": "TERMINADO",
+            "registradoMs": 105494.166545,
+            "iniciadoMs": 105494.242184,
+            "finalizadoMs": 105847.146368,
+            "colaMs": 0.0756390000024112,
+            "ejecucionMs": 352.9041839999991
+          },
+          {
+            "caso": "M050",
+            "estado": "TERMINADO",
+            "registradoMs": 105847.335177,
+            "iniciadoMs": 105847.430525,
+            "finalizadoMs": 106298.670421,
+            "colaMs": 0.09534800000255927,
+            "ejecucionMs": 451.23989599999913
+          },
+          {
+            "caso": "M051",
+            "estado": "TERMINADO",
+            "registradoMs": 106298.902509,
+            "iniciadoMs": 106299.008916,
+            "finalizadoMs": 106879.95616100001,
+            "colaMs": 0.10640699999930803,
+            "ejecucionMs": 580.947245000003
+          },
+          {
+            "caso": "M052",
+            "estado": "TERMINADO",
+            "registradoMs": 106880.14293900001,
+            "iniciadoMs": 106880.22611500001,
+            "finalizadoMs": 107357.063175,
+            "colaMs": 0.08317600000009406,
+            "ejecucionMs": 476.83705999999074
+          },
+          {
+            "caso": "M053",
+            "estado": "TERMINADO",
+            "registradoMs": 107357.247013,
+            "iniciadoMs": 107357.34039900001,
+            "finalizadoMs": 107996.01253800001,
+            "colaMs": 0.09338600000774022,
+            "ejecucionMs": 638.6721390000021
+          },
+          {
+            "caso": "M054",
+            "estado": "TERMINADO",
+            "registradoMs": 107996.17545400001,
+            "iniciadoMs": 107996.26678,
+            "finalizadoMs": 108361.50856500001,
+            "colaMs": 0.09132599999429658,
+            "ejecucionMs": 365.2417850000056
+          },
+          {
+            "caso": "M055",
+            "estado": "TERMINADO",
+            "registradoMs": 108361.698178,
+            "iniciadoMs": 108361.800403,
+            "finalizadoMs": 108583.56307500001,
+            "colaMs": 0.10222499999508727,
+            "ejecucionMs": 221.76267200001166
+          },
+          {
+            "caso": "M056",
+            "estado": "TERMINADO",
+            "registradoMs": 108583.76567200001,
+            "iniciadoMs": 108583.84058100001,
+            "finalizadoMs": 109174.466803,
+            "colaMs": 0.07490900000266265,
+            "ejecucionMs": 590.6262219999917
+          },
+          {
+            "caso": "M057",
+            "estado": "TERMINADO",
+            "registradoMs": 109174.648331,
+            "iniciadoMs": 109174.720902,
+            "finalizadoMs": 109345.692356,
+            "colaMs": 0.07257099999696948,
+            "ejecucionMs": 170.97145399999863
+          },
+          {
+            "caso": "M058",
+            "estado": "TERMINADO",
+            "registradoMs": 109345.936331,
+            "iniciadoMs": 109346.02120500001,
+            "finalizadoMs": 109487.951054,
+            "colaMs": 0.08487400000740308,
+            "ejecucionMs": 141.92984899999283
+          },
+          {
+            "caso": "M059",
+            "estado": "TERMINADO",
+            "registradoMs": 109488.145457,
+            "iniciadoMs": 109488.214986,
+            "finalizadoMs": 110566.66584500001,
+            "colaMs": 0.06952900000032969,
+            "ejecucionMs": 1078.4508590000041
+          },
+          {
+            "caso": "M060",
+            "estado": "TERMINADO",
+            "registradoMs": 110566.949504,
+            "iniciadoMs": 110567.04505100001,
+            "finalizadoMs": 110866.85553100001,
+            "colaMs": 0.09554700000444427,
+            "ejecucionMs": 299.8104800000001
+          },
+          {
+            "caso": "M061",
+            "estado": "TERMINADO",
+            "registradoMs": 110867.062105,
+            "iniciadoMs": 110867.12718000001,
+            "finalizadoMs": 111105.21588100001,
+            "colaMs": 0.06507500000589062,
+            "ejecucionMs": 238.08870100000058
+          },
+          {
+            "caso": "M062",
+            "estado": "TERMINADO",
+            "registradoMs": 111105.403359,
+            "iniciadoMs": 111105.471573,
+            "finalizadoMs": 111344.36649700001,
+            "colaMs": 0.06821399999898858,
+            "ejecucionMs": 238.89492400000745
+          },
+          {
+            "caso": "M063",
+            "estado": "TERMINADO",
+            "registradoMs": 111344.616643,
+            "iniciadoMs": 111344.709281,
+            "finalizadoMs": 111408.89820800001,
+            "colaMs": 0.09263800000189804,
+            "ejecucionMs": 64.18892700001015
+          },
+          {
+            "caso": "M064",
+            "estado": "TERMINADO",
+            "registradoMs": 111409.071987,
+            "iniciadoMs": 111409.14078,
+            "finalizadoMs": 111582.64967,
+            "colaMs": 0.06879299999854993,
+            "ejecucionMs": 173.50888999999734
+          },
+          {
+            "caso": "M065",
+            "estado": "TERMINADO",
+            "registradoMs": 111582.86652400001,
+            "iniciadoMs": 111582.94251600001,
+            "finalizadoMs": 111974.87268300001,
+            "colaMs": 0.07599199999822304,
+            "ejecucionMs": 391.9301669999986
+          },
+          {
+            "caso": "M066",
+            "estado": "TERMINADO",
+            "registradoMs": 111975.083052,
+            "iniciadoMs": 111975.15558,
+            "finalizadoMs": 117075.072455,
+            "colaMs": 0.07252800000424031,
+            "ejecucionMs": 5099.916874999995
+          },
+          {
+            "caso": "M067",
+            "estado": "TERMINADO",
+            "registradoMs": 117075.404739,
+            "iniciadoMs": 117075.516627,
+            "finalizadoMs": 117663.358693,
+            "colaMs": 0.11188799999945331,
+            "ejecucionMs": 587.8420659999974
+          },
+          {
+            "caso": "M068",
+            "estado": "TERMINADO",
+            "registradoMs": 117663.639972,
+            "iniciadoMs": 117663.75197900001,
+            "finalizadoMs": 118058.47925300001,
+            "colaMs": 0.11200700000335928,
+            "ejecucionMs": 394.7272740000044
+          },
+          {
+            "caso": "M069",
+            "estado": "TERMINADO",
+            "registradoMs": 118058.791542,
+            "iniciadoMs": 118058.91114000001,
+            "finalizadoMs": 118367.17714,
+            "colaMs": 0.11959800000477117,
+            "ejecucionMs": 308.2659999999887
+          },
+          {
+            "caso": "M070",
+            "estado": "TERMINADO",
+            "registradoMs": 118367.441542,
+            "iniciadoMs": 118367.546606,
+            "finalizadoMs": 118513.509049,
+            "colaMs": 0.10506400000303984,
+            "ejecucionMs": 145.9624429999967
+          },
+          {
+            "caso": "M071",
+            "estado": "TERMINADO",
+            "registradoMs": 118513.694806,
+            "iniciadoMs": 118513.785654,
+            "finalizadoMs": 118756.18907600001,
+            "colaMs": 0.09084800000709947,
+            "ejecucionMs": 242.40342200000305
+          },
+          {
+            "caso": "M072",
+            "estado": "TERMINADO",
+            "registradoMs": 118756.406965,
+            "iniciadoMs": 118756.49727400001,
+            "finalizadoMs": 118954.222802,
+            "colaMs": 0.09030900000652764,
+            "ejecucionMs": 197.7255279999954
+          },
+          {
+            "caso": "M073",
+            "estado": "TERMINADO",
+            "registradoMs": 118954.434032,
+            "iniciadoMs": 118954.517382,
+            "finalizadoMs": 119898.41927900001,
+            "colaMs": 0.08335000000079162,
+            "ejecucionMs": 943.9018970000034
+          },
+          {
+            "caso": "M074",
+            "estado": "TERMINADO",
+            "registradoMs": 119898.625054,
+            "iniciadoMs": 119898.69338000001,
+            "finalizadoMs": 120939.474165,
+            "colaMs": 0.06832600000780076,
+            "ejecucionMs": 1040.7807849999954
+          },
+          {
+            "caso": "M075",
+            "estado": "TERMINADO",
+            "registradoMs": 120939.664911,
+            "iniciadoMs": 120939.73268500001,
+            "finalizadoMs": 120995.888389,
+            "colaMs": 0.06777400001010392,
+            "ejecucionMs": 56.15570399998978
+          },
+          {
+            "caso": "M076",
+            "estado": "TERMINADO",
+            "registradoMs": 120996.098991,
+            "iniciadoMs": 120996.18697600001,
+            "finalizadoMs": 121636.60216000001,
+            "colaMs": 0.08798500000557397,
+            "ejecucionMs": 640.4151839999977
+          },
+          {
+            "caso": "M077",
+            "estado": "TERMINADO",
+            "registradoMs": 121636.95641,
+            "iniciadoMs": 121637.042241,
+            "finalizadoMs": 122236.285105,
+            "colaMs": 0.08583100000396371,
+            "ejecucionMs": 599.2428639999998
+          },
+          {
+            "caso": "M078",
+            "estado": "TERMINADO",
+            "registradoMs": 122236.634814,
+            "iniciadoMs": 122236.786445,
+            "finalizadoMs": 122891.422051,
+            "colaMs": 0.15163100000063423,
+            "ejecucionMs": 654.6356059999962
+          },
+          {
+            "caso": "M079",
+            "estado": "TERMINADO",
+            "registradoMs": 122892.20388300001,
+            "iniciadoMs": 122892.297865,
+            "finalizadoMs": 123073.146535,
+            "colaMs": 0.0939819999912288,
+            "ejecucionMs": 180.84867000000668
+          },
+          {
+            "caso": "M080",
+            "estado": "TERMINADO",
+            "registradoMs": 123073.351078,
+            "iniciadoMs": 123073.419661,
+            "finalizadoMs": 123238.61665000001,
+            "colaMs": 0.068583000000217,
+            "ejecucionMs": 165.19698900000367
+          },
+          {
+            "caso": "M081",
+            "estado": "TERMINADO",
+            "registradoMs": 123238.91525,
+            "iniciadoMs": 123239.020327,
+            "finalizadoMs": 123317.14502200001,
+            "colaMs": 0.10507700000016484,
+            "ejecucionMs": 78.12469500000589
+          },
+          {
+            "caso": "M082",
+            "estado": "TERMINADO",
+            "registradoMs": 123317.35237800001,
+            "iniciadoMs": 123317.44840800001,
+            "finalizadoMs": 124168.50030900001,
+            "colaMs": 0.09603000000061002,
+            "ejecucionMs": 851.0519009999989
+          },
+          {
+            "caso": "M083",
+            "estado": "TERMINADO",
+            "registradoMs": 124169.247623,
+            "iniciadoMs": 124169.354225,
+            "finalizadoMs": 124289.079656,
+            "colaMs": 0.10660199999983888,
+            "ejecucionMs": 119.72543099999893
+          },
+          {
+            "caso": "M084",
+            "estado": "TERMINADO",
+            "registradoMs": 124289.27809,
+            "iniciadoMs": 124289.356455,
+            "finalizadoMs": 124514.50994500001,
+            "colaMs": 0.07836499999393709,
+            "ejecucionMs": 225.15349000001152
+          },
+          {
+            "caso": "M085",
+            "estado": "TERMINADO",
+            "registradoMs": 124514.81008800001,
+            "iniciadoMs": 124514.914082,
+            "finalizadoMs": 124950.814821,
+            "colaMs": 0.10399399999005254,
+            "ejecucionMs": 435.90073900000425
+          },
+          {
+            "caso": "M086",
+            "estado": "TERMINADO",
+            "registradoMs": 124951.110084,
+            "iniciadoMs": 124951.217311,
+            "finalizadoMs": 125458.03555100001,
+            "colaMs": 0.10722700000042096,
+            "ejecucionMs": 506.8182400000078
+          },
+          {
+            "caso": "M087",
+            "estado": "TERMINADO",
+            "registradoMs": 125458.27627100001,
+            "iniciadoMs": 125458.361523,
+            "finalizadoMs": 126552.32421600001,
+            "colaMs": 0.08525199998985045,
+            "ejecucionMs": 1093.9626930000086
+          },
+          {
+            "caso": "M088",
+            "estado": "TERMINADO",
+            "registradoMs": 126552.643022,
+            "iniciadoMs": 126552.77952600001,
+            "finalizadoMs": 127283.39765900001,
+            "colaMs": 0.13650400000915397,
+            "ejecucionMs": 730.6181329999963
+          },
+          {
+            "caso": "M089",
+            "estado": "TERMINADO",
+            "registradoMs": 127283.674683,
+            "iniciadoMs": 127283.795841,
+            "finalizadoMs": 127624.08926000001,
+            "colaMs": 0.12115799999446608,
+            "ejecucionMs": 340.2934190000087
+          },
+          {
+            "caso": "M090",
+            "estado": "TERMINADO",
+            "registradoMs": 127624.319869,
+            "iniciadoMs": 127624.403476,
+            "finalizadoMs": 128120.79083900001,
+            "colaMs": 0.08360700000775978,
+            "ejecucionMs": 496.38736300000164
+          },
+          {
+            "caso": "M091",
+            "estado": "TERMINADO",
+            "registradoMs": 128121.36314300001,
+            "iniciadoMs": 128121.44960200001,
+            "finalizadoMs": 128284.445923,
+            "colaMs": 0.08645899999828544,
+            "ejecucionMs": 162.99632099999872
+          },
+          {
+            "caso": "M092",
+            "estado": "TERMINADO",
+            "registradoMs": 128284.70625500001,
+            "iniciadoMs": 128284.83008300001,
+            "finalizadoMs": 129189.467554,
+            "colaMs": 0.1238279999961378,
+            "ejecucionMs": 904.6374709999945
+          },
+          {
+            "caso": "M093",
+            "estado": "TERMINADO",
+            "registradoMs": 129189.69701300001,
+            "iniciadoMs": 129189.81753700001,
+            "finalizadoMs": 129884.51488300001,
+            "colaMs": 0.12052399999811314,
+            "ejecucionMs": 694.6973460000008
+          },
+          {
+            "caso": "M094",
+            "estado": "TERMINADO",
+            "registradoMs": 129884.771189,
+            "iniciadoMs": 129884.86105600001,
+            "finalizadoMs": 130132.1327,
+            "colaMs": 0.08986700000241399,
+            "ejecucionMs": 247.2716439999931
+          },
+          {
+            "caso": "M095",
+            "estado": "TERMINADO",
+            "registradoMs": 130132.36468700001,
+            "iniciadoMs": 130132.460282,
+            "finalizadoMs": 130787.91733600001,
+            "colaMs": 0.09559499999159016,
+            "ejecucionMs": 655.4570540000132
+          },
+          {
+            "caso": "M096",
+            "estado": "TERMINADO",
+            "registradoMs": 130788.147521,
+            "iniciadoMs": 130788.233771,
+            "finalizadoMs": 131778.83179,
+            "colaMs": 0.08624999999301508,
+            "ejecucionMs": 990.5980189999973
+          },
+          {
+            "caso": "M097",
+            "estado": "TERMINADO",
+            "registradoMs": 131779.10230899998,
+            "iniciadoMs": 131779.20768,
+            "finalizadoMs": 132326.592584,
+            "colaMs": 0.10537100001238286,
+            "ejecucionMs": 547.3849040000059
+          },
+          {
+            "caso": "M098",
+            "estado": "TERMINADO",
+            "registradoMs": 132326.911731,
+            "iniciadoMs": 132327.035874,
+            "finalizadoMs": 132743.304218,
+            "colaMs": 0.1241429999936372,
+            "ejecucionMs": 416.268344000011
+          },
+          {
+            "caso": "M099",
+            "estado": "TERMINADO",
+            "registradoMs": 132743.539371,
+            "iniciadoMs": 132743.62154999998,
+            "finalizadoMs": 133210.852709,
+            "colaMs": 0.08217899998999201,
+            "ejecucionMs": 467.2311590000172
+          },
+          {
+            "caso": "M100",
+            "estado": "TERMINADO",
+            "registradoMs": 133211.192402,
+            "iniciadoMs": 133211.312358,
+            "finalizadoMs": 133746.558689,
+            "colaMs": 0.11995600000955164,
+            "ejecucionMs": 535.2463310000021
+          },
+          {
+            "caso": "M101",
+            "estado": "TERMINADO",
+            "registradoMs": 133746.798694,
+            "iniciadoMs": 133746.882399,
+            "finalizadoMs": 139745.13501199998,
+            "colaMs": 0.08370499999728054,
+            "ejecucionMs": 5998.25261299999
+          },
+          {
+            "caso": "M102",
+            "estado": "TERMINADO",
+            "registradoMs": 139746.08393199998,
+            "iniciadoMs": 139746.181946,
+            "finalizadoMs": 139906.355674,
+            "colaMs": 0.09801400001742877,
+            "ejecucionMs": 160.1737279999943
+          },
+          {
+            "caso": "M103",
+            "estado": "TERMINADO",
+            "registradoMs": 139907.12132099998,
+            "iniciadoMs": 139907.246185,
+            "finalizadoMs": 140029.849342,
+            "colaMs": 0.1248640000121668,
+            "ejecucionMs": 122.60315700000501
+          },
+          {
+            "caso": "M104",
+            "estado": "TERMINADO",
+            "registradoMs": 140030.13999999998,
+            "iniciadoMs": 140030.23966599998,
+            "finalizadoMs": 140125.039035,
+            "colaMs": 0.09966599999461323,
+            "ejecucionMs": 94.79936900001485
+          }
+        ],
+        "fases": [
+          {
+            "nombre": "PREPARACION",
+            "inicioMs": 0.060638000000011516,
+            "finMs": 12585.580676000001,
+            "duracionMs": 12585.520038
+          },
+          {
+            "nombre": "MIGRACION_Y_FLUJOS",
+            "inicioMs": 12585.781518,
+            "finMs": 140127.350347,
+            "duracionMs": 127541.568829
+          },
+          {
+            "nombre": "LIMPIEZA",
+            "inicioMs": 140127.577969,
+            "finMs": 140242.613561,
+            "duracionMs": 115.03559200000018
+          }
+        ],
+        "alcance": "Ensayo sintético; duración de callbacks no identifica CPU ni causa. TAP determina aprobación.",
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      }
+    },
+    "HTTP": {
+      "JWTReal": true,
+      "reciboFuenteHTTPReal": true,
+      "referencias": 1,
+      "GETPropios": 5,
+      "cotejosSolicitados": 4,
+      "HTTP429Respetados": 1,
+      "esperaRetryAfterMs": 58000,
+      "POSTAgregados": 0,
+      "cuotaAcusePreservaFuentes": true,
+      "recargaMismoArchivo": true,
+      "reactivacionNormalPosterior": true,
+      "reactivacionCotejoLote": true,
+      "replayConGETNuevo": true,
+      "otroPropietarioRechazado": true,
+      "BSONTrasCierreIntacto": true,
+      "custodiaIndependiente": false,
+      "datos": "sinteticos"
+    },
+    "diagnosticoBackend": {
+      "version": 1,
+      "tipo": "CORTE",
+      "causa": "FIN",
+      "shaFuente": "be09faa7f18196b5f3a3bc075381d3f32dd3f08b",
+      "secuencia": 70,
+      "ms": 91150.63554300001,
+      "limiteEnsayoMs": 120000,
+      "concurrenciaEsperada": 2,
+      "abortado": false,
+      "emisionFallida": false,
+      "registrados": 32,
+      "maxCasosActivos": 2,
+      "estados": {
+        "EN_COLA": 0,
+        "EN_CURSO": 0,
+        "TERMINADO": 32,
+        "ERROR": 0,
+        "CANCELADO": 0
+      },
+      "fases": [
+        {
+          "nombre": "PREPARACION",
+          "inicioMs": 0.08447699999999259,
+          "finMs": 9104.550551,
+          "duracionMs": 9104.466074
+        },
+        {
+          "nombre": "LIMPIEZA",
+          "inicioMs": 91117.59043400001,
+          "finMs": 91150.546835,
+          "duracionMs": 32.956400999988546
+        }
+      ],
+      "certificaPruebas": false,
+      "autorizaProduccion": false,
+      "alcance": "Ensayo sintético. Cola y duración de callbacks no son CPU ni atribución causal; TAP determina aprobación."
+    },
+    "jobs": [
+      {
+        "id": 155180602513,
+        "name": "probar-parche-proxy-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 155180602856,
+        "name": "mongo-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 155180602877,
+        "name": "probar-parches-http-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 155180602886,
+        "name": "mongo-privileges-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 155180603029,
+        "name": "browser-recuperacion-personal-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 155180603084,
+        "name": "test-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 155180603107,
+        "name": "redis-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 155180603127,
+        "name": "evaluar-remediacion-restante-v81",
+        "conclusion": "success"
+      }
+    ],
+    "securityJobs": [
+      {
+        "id": 155180601998,
+        "name": "concurrencia-mongo",
+        "conclusion": "success"
+      },
+      {
+        "id": 155180602378,
+        "name": "auditoria-desarrollo",
+        "conclusion": "success"
+      },
+      {
+        "id": 155180602417,
+        "name": "pruebas-financieras",
+        "conclusion": "success"
+      },
+      {
+        "id": 155180602468,
+        "name": "auditoria-dependencias",
+        "conclusion": "success"
+      }
+    ],
+    "npm": {
+      "produccionConocidas": 0,
+      "desarrolloModeradasPendientes": 2
+    }
+  },
+  "entorno": {
+    "localNode": "v24.24.0",
+    "sistema": "Linux",
+    "arquitectura": "x86_64",
+    "ciNodeMajor": 20,
+    "mongoIntegracion": "contenedor efímero local de GitHub Actions; no producción"
+  }
 }
