@@ -16,7 +16,7 @@ for (const [name, change] of [
   ["lock antiguo", x => { x.lockfileVersion = 2; }],
   ["sin paquetes", x => { delete x.packages; }],
   ["sin semver", x => { delete x.packages["node_modules/semver"]; }],
-  ["baseline nuevo", x => { x.packages["node_modules/semver"].version = "7.8.6"; }],
+  ["parche parcial", x => { x.packages["node_modules/semver"].version = "7.8.6"; }],
   ["registro distinto", x => { x.packages["node_modules/semver"].resolved = "https://otro.example/a.tgz"; }],
   ["sin integridad", x => { delete x.packages["node_modules/semver"].integrity; }],
   ["enlace", x => { x.packages["node_modules/semver"].link = true; }],
@@ -26,6 +26,33 @@ test("auditoría vacía válida y hallazgos ajenos conservados en el informe", (
   assert.equal(P.auditoria(audit(), true).total, 0);
   const x = audit(); x.vulnerabilities.otro = { severity: "moderate" }; x.metadata.vulnerabilities.moderate = x.metadata.vulnerabilities.total = 1;
   assert.equal(P.auditoria(x, true).moderate, 1);
+});
+test("parche completo es idempotente y devuelve copia independiente sin cambiar otros paquetes", () => {
+  const x = P.candidato(baseline()), raw = JSON.stringify(x), y = P.candidato(x);
+  assert.deepEqual(y, x); assert.notEqual(y, x); assert.notEqual(y.packages, x.packages);
+  assert.equal(JSON.stringify(x), raw);
+});
+for (const [name, change] of [
+  ["versión no revisada", x => { x.packages["node_modules/semver"].version = "7.8.7"; }],
+  ["resolución antigua", x => { x.packages["node_modules/semver"].resolved = baseline().packages["node_modules/semver"].resolved; }],
+  ["integridad antigua", x => { x.packages["node_modules/semver"].integrity = P.ORIGINAL_INTEGRITY; }],
+  ["copia anidada", x => { x.packages["node_modules/otro/node_modules/semver"] = x.packages["node_modules/semver"]; }],
+  ["enlace", x => { x.packages["node_modules/semver"].link = true; }]
+]) test("estado ya parcheado rechaza " + name + " sin alterar fuentes", () => {
+  const x = P.candidato(baseline()); change(x); const raw = JSON.stringify(x);
+  assert.throws(() => P.candidato(x)); assert.equal(JSON.stringify(x), raw);
+});
+test("preparación repetida del origen ya parcheado declara cero cambios y conserva ambos archivos", t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "fp-semver-parchado-test-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true })); // Solo esta fixture sintética.
+  const source = path.join(root, "source"), dest = path.join(root, "candidate"), raw = JSON.stringify(P.candidato(baseline()), null, 2) + "\n";
+  fs.mkdirSync(source); fs.mkdirSync(dest);
+  for (const dir of [source, dest]) { fs.writeFileSync(path.join(dir, "package.json"), '{"name":"fixture"}\n'); fs.writeFileSync(path.join(dir, "package-lock.json"), raw); }
+  const first = P.preparar(source, dest), again = P.preparar(source, dest);
+  assert.deepEqual(first, again); assert.equal(first.yaParcheado, true); assert.equal(first.versionOrigen, "7.8.6");
+  assert.deepEqual(first.paquetesCambiados, []); assert.equal(first.lockOriginalSha256, first.lockCandidatoSha256);
+  assert.match(first.alcance, /no acredita producción/);
+  for (const dir of [source, dest]) assert.equal(fs.readFileSync(path.join(dir, "package-lock.json"), "utf8"), raw);
 });
 for (const [name, change] of [
   ["error npm", x => { x.error = { code: "ENETWORK" }; }],

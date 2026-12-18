@@ -14,11 +14,12 @@ function candidato(lock) {
   const keys = Object.keys(lock.packages).filter(k => /(^|\/)node_modules\/semver$/.test(k));
   assert.deepEqual(keys, ["node_modules/semver"], "No admitir copias anidadas sin revisión");
   const original = lock.packages[keys[0]];
-  assert.equal(original.version, "7.7.4", "Baseline cambió: revisar antes de ensayar");
-  assert.equal(original.resolved, "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz");
-  assert.equal(original.integrity, ORIGINAL_INTEGRITY, "Integridad original distinta");
+  assert.ok(["7.7.4", VERSION].includes(original.version), "Baseline cambió: revisar antes de ensayar");
+  assert.equal(original.resolved, `https://registry.npmjs.org/semver/-/semver-${original.version}.tgz`);
+  assert.equal(original.integrity, original.version === VERSION ? INTEGRITY : ORIGINAL_INTEGRITY, "Integridad original distinta");
   assert.equal(original.link, undefined, "No admitir enlaces");
   const copy = structuredClone(lock);
+  if (original.version === VERSION) return copy;
   Object.assign(copy.packages[keys[0]], {
     version: VERSION, resolved: `https://registry.npmjs.org/semver/-/semver-${VERSION}.tgz`, integrity: INTEGRITY
   });
@@ -85,11 +86,12 @@ function preparar(source, destination) {
     assert.ok(fs.lstatSync(path.join(dest, file)).isFile() && !fs.lstatSync(path.join(dest, file)).isSymbolicLink(), "Archivo regular obligatorio en la copia");
     assert.deepEqual(fs.readFileSync(path.join(dest, file)), before[i], "La copia no coincide con el origen");
   });
-  const lock = candidato(JSON.parse(before[1]));
+  const sourceLock = JSON.parse(before[1]), yaParcheado = sourceLock.packages?.["node_modules/semver"]?.version === VERSION;
+  const lock = candidato(sourceLock);
   const raw = JSON.stringify(lock, null, 2) + "\n";
   fs.writeFileSync(path.join(dest, "package-lock.json"), raw);
   files.forEach((file, i) => assert.deepEqual(fs.readFileSync(path.join(origin, file)), before[i], "Origen modificado"));
-  const evidence = { alcance: "candidato aislado Personal; no remediación del árbol compartido", version: VERSION, integrity: INTEGRITY, manifestOriginalSha256: hash(before[0]), lockOriginalSha256: hash(before[1]), lockCandidatoSha256: hash(raw), paquetesCambiados: ["node_modules/semver"], origenIntacto: true };
+  const evidence = { alcance: yaParcheado ? "regresión aislada de la dependencia ya parcheada en la rama Personal; no acredita producción" : "candidato aislado Personal; no remediación del árbol compartido", version: VERSION, integrity: INTEGRITY, versionOrigen: sourceLock.packages["node_modules/semver"].version, yaParcheado, manifestOriginalSha256: hash(before[0]), lockOriginalSha256: hash(before[1]), lockCandidatoSha256: hash(raw), paquetesCambiados: yaParcheado ? [] : ["node_modules/semver"], origenIntacto: true };
   fs.writeFileSync(path.join(dest, "semver-candidato-evidencia.json"), JSON.stringify(evidence, null, 2) + "\n");
   return evidence;
 }

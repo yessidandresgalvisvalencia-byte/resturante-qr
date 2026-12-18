@@ -1,0 +1,208 @@
+{
+  "revision": "r291",
+  "fechaColombia": "2026-12-17",
+  "entradaSha": "f92f13b16a86f06dac9c58b98373d866b906146e",
+  "entradaTree": "2287a9f6c50ac0ec2117ebc2bcc7aab858908cc6",
+  "rama": "integration/fp-hormiga-clasificacion-credito-v81",
+  "base": "feature/finanzas-personales",
+  "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "pr": 389,
+  "issueBloqueante": 407,
+  "alcance": "Remediación efectiva de dependencia en la rama Personal; no main/Empresarial/Blushea ni producción",
+  "criterios": [
+    "Un único paquete y tres propiedades del lockfile cambian",
+    "Parche npm ci reproducible e integridad7.8.6 fijada; JWT sintético normal/fallos",
+    "Ensayo soporta origen antiguo y ya parcheado de forma idempotente, rechaza versiones/URL/integridad/nesting/enlaces inesperados",
+    "Catálogo/artefactos históricos no se reescriben; perfil de r290 reconstruye base en memoria",
+    "Auditoría de producción sin alertas conocidas y CI verde del SHA exacto sin cambiar gates",
+    "Regresiones Personal completas y checkpoint verificable, sin merge/Render"
+  ],
+  "diffLock": {
+    "antesSha256": "de477b3bbfb2c41e80bf9c455c968396187c01139fbea9fe9adcb5655f5386e5",
+    "despuesSha256": "ccbe528a19dffbac85a4dcded2c56f2dde2bab33bb8f62c14f00c83b1e46d5c5",
+    "paquetes": [
+      "node_modules/semver"
+    ],
+    "campos": [
+      "integrity",
+      "resolved",
+      "version"
+    ],
+    "versionAntes": "7.7.4",
+    "versionDespues": "7.8.6",
+    "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+    "otrosPaquetesIntactos": true,
+    "manifiestoSha256": "976ae5f33128f3dc44d13582fa03f3c8f53b3dfe289fcb40c67675c80b3ddb7b"
+  },
+  "local": {
+    "dirigidos": {
+      "tests": 50,
+      "pass": 50,
+      "fail": 0,
+      "skip": 0,
+      "durationMs": 736.99932
+    },
+    "jwtSmoke": {
+      "pass": 5,
+      "datos": "sinteticos"
+    },
+    "enforceExit": 1,
+    "modulo": {
+      "tests": 3567,
+      "pass": 3558,
+      "fail": 0,
+      "skip": 9,
+      "durationMs": 63374.822371
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "fail": 0,
+      "skip": 4,
+      "durationMs": 5388.896694
+    },
+    "contratos": {
+      "tests": 18,
+      "pass": 18,
+      "fail": 0,
+      "skip": 0,
+      "durationMs": 300.389237
+    },
+    "npmCiExit": 0,
+    "instalado": {
+      "jsonwebtoken": "9.0.3",
+      "semver": "7.8.6",
+      "nodemon": "3.1.14",
+      "overridesNuevos": false
+    }
+  },
+  "auditLocal": {
+    "prod": {
+      "sha256": "e3aff2af2f2ebe3bbb880fb3cfca6fcb138cff998b789a09917e1c86651fb9c2",
+      "informe": {
+        "auditReportVersion": 2,
+        "vulnerabilities": {},
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 0,
+            "high": 0,
+            "critical": 0,
+            "total": 0
+          },
+          "dependencies": {
+            "prod": 219,
+            "dev": 26,
+            "optional": 1,
+            "peer": 0,
+            "peerOptional": 0,
+            "total": 244
+          }
+        }
+      }
+    },
+    "dev": {
+      "sha256": "2be2950863927ab6cde8da323606ace560f9cb1034047f1d2eeac685f9f47d40",
+      "informe": {
+        "auditReportVersion": 2,
+        "vulnerabilities": {
+          "minimatch": {
+            "name": "minimatch",
+            "severity": "moderate",
+            "isDirect": false,
+            "via": [
+              {
+                "source": 1244623,
+                "name": "minimatch",
+                "dependency": "minimatch",
+                "title": "minimatch has potential denial of service via globparts amplification",
+                "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+                "severity": "moderate",
+                "cwe": [
+                  "CWE-405"
+                ],
+                "cvss": {
+                  "score": 0,
+                  "vectorString": null
+                },
+                "range": ">=7.0.0 <11.0.1"
+              },
+              {
+                "source": 1251034,
+                "name": "minimatch",
+                "dependency": "minimatch",
+                "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+                "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+                "severity": "moderate",
+                "cwe": [
+                  "CWE-116"
+                ],
+                "cvss": {
+                  "score": 5.4,
+                  "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+                },
+                "range": ">=7.4.0 <=11.0.7"
+              }
+            ],
+            "effects": [
+              "nodemon"
+            ],
+            "range": "7.0.0 - 11.0.7",
+            "nodes": [
+              "node_modules/minimatch"
+            ],
+            "fixAvailable": {
+              "name": "nodemon",
+              "version": "3.1.11",
+              "isSemVerMajor": true
+            }
+          },
+          "nodemon": {
+            "name": "nodemon",
+            "severity": "moderate",
+            "isDirect": true,
+            "via": [
+              "minimatch"
+            ],
+            "effects": [],
+            "range": ">=3.1.12",
+            "nodes": [
+              "node_modules/nodemon"
+            ],
+            "fixAvailable": {
+              "name": "nodemon",
+              "version": "3.1.11",
+              "isSemVerMajor": true
+            }
+          }
+        },
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 2,
+            "high": 0,
+            "critical": 0,
+            "total": 2
+          },
+          "dependencies": {
+            "prod": 219,
+            "dev": 26,
+            "optional": 1,
+            "peer": 0,
+            "peerOptional": 0,
+            "total": 244
+          }
+        }
+      }
+    }
+  },
+  "estado": "EN_VALIDACION_ANTES_DE_PUBLICAR",
+  "ciFuente": null,
+  "merge": false,
+  "renderDesplegado": false,
+  "certificacionExterna": false,
+  "custodiaIndependiente": false,
+  "siguientePaso": "Confirmar CI del SHA publicado; seguir escritor V2 recuperable y evidencia real #407. No liberar con criterios productivos pendientes."
+}
