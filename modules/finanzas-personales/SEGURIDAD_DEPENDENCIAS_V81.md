@@ -1,5 +1,7 @@
 # GRUK Finanzas Personales V81 — Registro de riesgos de dependencias
 
+**Verificado r290:** candidato semver7.8.6 aprobado con3551 pruebas/9 omitidas y auditoría producción0 en copia aislada. No aplicado al árbol compartido: original semver7.7.4 mantiene una moderada y gate CI rojo (SHA5ed2e71,11/12 jobs). [Informe trazable](ENSAYO_SEMVER_AISLADO_V81.md). No hay autorización de liberación ni despliegue.
+
 **Corte actual17-dic-2026:** producción1 moderada semver7.7.4; desarrollo3 moderadas semver/minimatch/nodemon, altas0/críticas0. Los cortes siguientes son históricos. [Ensayo aislado7.8.6 y seguimiento r290](ENSAYO_SEMVER_AISLADO_V81.md); parche no aplicado al lockfile compartido.
 
 Fecha de diagnóstico: 2026-10-17. Fuente: workflow **Finanzas Personales V81 - Precision e Integridad**, commit `350018dd`, paso `npm audit --omit=dev --json`.

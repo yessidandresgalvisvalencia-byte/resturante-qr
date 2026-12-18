@@ -51,12 +51,109 @@
     "skip": 0,
     "durationMs": 224.547719
   },
-  "ciFuente": null,
+  "ciFuente": {
+    "runs": [
+      {
+        "id": 50206449932,
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "5ed2e71ff285bb6df609465db1fafe94105a7a60",
+        "html_url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50206449932",
+        "run_attempt": 1
+      },
+      {
+        "id": 50206449941,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "5ed2e71ff285bb6df609465db1fafe94105a7a60",
+        "html_url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50206449941",
+        "run_attempt": 1
+      }
+    ],
+    "jobs": [
+      {
+        "id": 154839994060,
+        "name": "probar-parches-http-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154839994283,
+        "name": "evaluar-remediacion-restante-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154839994393,
+        "name": "mongo-privileges-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154839994442,
+        "name": "mongo-integration-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154839994443,
+        "name": "redis-integration-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154839994445,
+        "name": "probar-parche-proxy-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154839994488,
+        "name": "browser-recuperacion-personal-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154839994554,
+        "name": "test-v81",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 154839994007,
+        "name": "concurrencia-mongo",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154839994388,
+        "name": "auditoria-dependencias",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154839994432,
+        "name": "pruebas-financieras",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154839994458,
+        "name": "auditoria-desarrollo",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "success": 11,
+    "failure": 1,
+    "fallo": "test-v81: npm audit --omit=dev --audit-level=low, semver7.7.4, moderada1",
+    "verde": false
+  },
   "enforceExit": 1,
   "merge": false,
   "renderDesplegado": false,
   "custodiaIndependiente": false,
-  "siguientePaso": "Confirmar suite/CI del perfil candidato; remediación real del árbol fuente pendiente. Continuar escritor V2 recuperable y evidencia productiva #407.",
+  "siguientePaso": "Resolver remediación real de semver sin modificar productos excluidos y obtener CI verde del SHA exacto; continuar escritor V2 recuperable y evidencia real #407.",
   "auditoriasOriginalesVerificadas": {
     "produccion": {
       "zipSha256": "67578947e3ad7233944624028e95bf65597f743316706fe8421725918a001ddb",
@@ -242,8 +339,8 @@
       }
     }
   },
-  "bloquesFuncionalesCompletosAprobados": 0,
-  "estado": "PERFIL_CANDIDATO_PERSONAL_EN_VERIFICACION",
+  "bloquesFuncionalesCompletosAprobados": 1,
+  "estado": "COMPATIBILIDAD_CANDIDATO_PERSONAL_APROBADA_RELEASE_BLOQUEADA",
   "localContratos": {
     "tests": 18,
     "pass": 18,
@@ -324,5 +421,233 @@
     "fail": 0,
     "skip": 9,
     "durationMs": 73276.486684
+  },
+  "artefactoCandidatoVerificado": {
+    "zipSha256": "cd3e3619c68538d0dad62cae704855574b6ecabfcff1b5dbbfdd9b6e3fd9375d",
+    "archivos": [
+      {
+        "nombre": "package-lock.json",
+        "bytes": 108577,
+        "sha256": "ccbe528a19dffbac85a4dcded2c56f2dde2bab33bb8f62c14f00c83b1e46d5c5"
+      },
+      {
+        "nombre": "semver-audit-candidato.json",
+        "bytes": 363,
+        "sha256": "e3aff2af2f2ebe3bbb880fb3cfca6fcb138cff998b789a09917e1c86651fb9c2"
+      },
+      {
+        "nombre": "semver-audit-original.json",
+        "bytes": 1189,
+        "sha256": "e3b4fd18cdb3d5b936c4fbca1f1a85d4b1502a6b3a93630ad35e11d26001dcba"
+      },
+      {
+        "nombre": "semver-candidato-evidencia.json",
+        "bytes": 583,
+        "sha256": "fdceda56e02a49b69380687046cc49987b06b042cea6109549a5adee668b6c4f"
+      },
+      {
+        "nombre": "semver-test-personal.tap",
+        "bytes": 746403,
+        "sha256": "48d46590ffe62c1aab9c83e7ab65fb6b289fcaf09081ae03b0ae8af5ab347682"
+      },
+      {
+        "nombre": "semver-verificacion.json",
+        "bytes": 157,
+        "sha256": "590488f92f34fae211506c137d13717cae7eee6784e5112f394d0de978d0953e"
+      }
+    ],
+    "json": {
+      "semver-audit-candidato.json": {
+        "auditReportVersion": 2,
+        "vulnerabilities": {},
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 0,
+            "high": 0,
+            "critical": 0,
+            "total": 0
+          },
+          "dependencies": {
+            "prod": 219,
+            "dev": 26,
+            "optional": 1,
+            "peer": 0,
+            "peerOptional": 0,
+            "total": 244
+          }
+        }
+      },
+      "semver-audit-original.json": {
+        "auditReportVersion": 2,
+        "vulnerabilities": {
+          "semver": {
+            "name": "semver",
+            "severity": "moderate",
+            "isDirect": false,
+            "via": [
+              {
+                "source": 1253088,
+                "name": "semver",
+                "dependency": "semver",
+                "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+                "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+                "severity": "moderate",
+                "cwe": [
+                  "CWE-400",
+                  "CWE-770"
+                ],
+                "cvss": {
+                  "score": 6.2,
+                  "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                },
+                "range": ">=7.0.0 <7.8.6"
+              }
+            ],
+            "effects": [],
+            "range": "7.0.0 - 7.8.5",
+            "nodes": [
+              "node_modules/semver"
+            ],
+            "fixAvailable": true
+          }
+        },
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 1,
+            "high": 0,
+            "critical": 0,
+            "total": 1
+          },
+          "dependencies": {
+            "prod": 219,
+            "dev": 26,
+            "optional": 1,
+            "peer": 0,
+            "peerOptional": 0,
+            "total": 244
+          }
+        }
+      },
+      "semver-candidato-evidencia.json": {
+        "alcance": "candidato aislado Personal; no remediación del árbol compartido",
+        "version": "7.8.6",
+        "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+        "manifestOriginalSha256": "976ae5f33128f3dc44d13582fa03f3c8f53b3dfe289fcb40c67675c80b3ddb7b",
+        "lockOriginalSha256": "de477b3bbfb2c41e80bf9c455c968396187c01139fbea9fe9adcb5655f5386e5",
+        "lockCandidatoSha256": "ccbe528a19dffbac85a4dcded2c56f2dde2bab33bb8f62c14f00c83b1e46d5c5",
+        "paquetesCambiados": [
+          "node_modules/semver"
+        ],
+        "origenIntacto": true
+      },
+      "semver-verificacion.json": {
+        "version": "7.8.6",
+        "jwt": "cinco comprobaciones aprobadas",
+        "datos": "sintéticos",
+        "auditoria": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      }
+    },
+    "tap": {
+      "tests": 3560,
+      "pass": 3551,
+      "fail": 0,
+      "skipped": 9,
+      "durationMs": 126316.292996
+    },
+    "id": 17186786469,
+    "sourceSha": "5ed2e71ff285bb6df609465db1fafe94105a7a60",
+    "run": 50206449932,
+    "expiresAt": "2026-12-25T02:07:25Z",
+    "custodiaIndependiente": false
+  },
+  "bloque": "Compatibilidad aislada Personal con perfil de lock verificable; no remediación del árbol fuente",
+  "fuenteSha": "5ed2e71ff285bb6df609465db1fafe94105a7a60",
+  "fuenteTree": "c2b99e6755f64169cf3ddbd2a6425225991ee347",
+  "ciPruebas": {
+    "mongo": {
+      "tests": 117,
+      "pass": 117,
+      "fail": 0,
+      "durationMs": 81562.195989
+    },
+    "backend": {
+      "tests": 33,
+      "pass": 33,
+      "fail": 0,
+      "durationMs": 92056.139399,
+      "finMs": 91614.795845,
+      "capMs": 120000,
+      "concurrenciaMax": 2,
+      "estados": {
+        "EN_COLA": 0,
+        "EN_CURSO": 0,
+        "TERMINADO": 32,
+        "ERROR": 0,
+        "CANCELADO": 0
+      },
+      "abortado": false,
+      "emisionFallida": false
+    },
+    "chromium": {
+      "tests": 18,
+      "pass": 18,
+      "fail": 0,
+      "durationMs": 97114.533216,
+      "anchos": [
+        390,
+        768,
+        1440
+      ],
+      "dispositivosFisicos": false,
+      "SafariManual": false
+    },
+    "fuenteModulo": {
+      "tests": 3560,
+      "pass": 3551,
+      "fail": 0,
+      "skip": 9,
+      "durationMs": 76285.841316
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "fail": 0,
+      "skip": 4,
+      "durationMs": 3486.080101
+    },
+    "core": {
+      "tests": 85,
+      "pass": 85
+    },
+    "contratos": {
+      "tests": 61,
+      "pass": 61
+    }
+  },
+  "ciRemediacionRunner": {
+    "tests": 3560,
+    "pass": 3551,
+    "fail": 0,
+    "skip": 9,
+    "durationMs": 126719.466984,
+    "produccionVulnerabilidades": 0,
+    "soloRunner": true
+  },
+  "cierreDocumental": {
+    "parentSha": "5ed2e71ff285bb6df609465db1fafe94105a7a60",
+    "alcance": "solo documentación/evidencias; no altera código/gates",
+    "ciCodigoVerde": false,
+    "checkpointVerdeNoAutorizaRelease": true
   }
 }

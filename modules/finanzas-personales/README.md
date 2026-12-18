@@ -1,5 +1,7 @@
 # GRUK Finanzas Personales
 
+**Corte r290 verificado17-dic:** compatibilidad candidata semver7.8.6 aprobada en Personal; árbol original aún con una moderada7.7.4. Fuente5ed2e71, CI11/12 y gate de producción rojo. Suite fuente/candidato3551 aprobadas/9 omitidas; Mongo117/117, backend33/33, Chromium18/18. Sin merge/Render; #407 y escritor V2 pendientes. [Informe y siguiente paso](ENSAYO_SEMVER_AISLADO_V81.md), [evidencia](evidencias/ENSAYO_SEMVER_AISLADO_R290.json).
+
 **Actualización r290:** perfil candidato Personal separado que reconstruye en memoria el lock histórico y verifica exactamente tres cambios semver;26 casos del ensayo/17 matriz dirigidos aprobados. Suite ampliada fuente/candidato3551 aprobadas/9 omitidas/0 fallos; CI nueva pendiente. La dependencia del producto sigue afectada y el gate de producción se conserva rojo. [Evidencia y límites](ENSAYO_SEMVER_AISLADO_V81.md).
 
 **Seguimiento seguridad r290 (17-dic):** producción una moderada nueva en semver7.7.4; desarrollo tres moderadas. Ensayo semver7.8.6 aislado en CI Personal, sin cambiar lockfile compartido: [plan, criterios y límites](ENSAYO_SEMVER_AISLADO_V81.md). Candidato no aprobado: nueve fallos por lock histórico distinto; gate producción bloqueado por la moderada. No remediación productiva ni autorización de merge/Render.
