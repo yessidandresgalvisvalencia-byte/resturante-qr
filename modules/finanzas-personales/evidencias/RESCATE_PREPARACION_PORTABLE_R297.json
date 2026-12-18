@@ -47,7 +47,7 @@
   "fuentes": [
     {
       "path": "public/finanzas-personales-cierre-base-portable-v81.js",
-      "sha256": "f5406c9106b17205050d747fb274a1482f0653433cfd84c7ac48078fc43468f8"
+      "sha256": "b48a7aebacf11d217bd094a81b0d21625263ea92c1c7d6124f0d67eea934b572"
     },
     {
       "path": "public/finanzas-personales.html",
@@ -76,5 +76,10 @@
   "merge": false,
   "renderDesplegado": false,
   "produccionRevalidada": false,
-  "siguiente": "CI/capturas y adopción explícita desde rescate aislado con dueño/confirmación/idempotencia, bloqueo previo/GET frescos, sin sobrescribir. #407/evidencia productiva independiente pendientes."
+  "siguiente": "CI/capturas y adopción explícita desde rescate aislado con dueño/confirmación/idempotencia, bloqueo previo/GET frescos, sin sobrescribir. #407/evidencia productiva independiente pendientes.",
+  "publicacionInicial": {
+    "sha": "3a02eb6ea46e2374b89c40a200093d8598a4f558",
+    "tree": "6169f01d116b7dc9d8a98539e6083ea652696cde",
+    "motivoAjuste": "Texto de interfaz evita confundir claves de almacenamiento con contraseñas; funcionamiento intacto"
+  }
 }
