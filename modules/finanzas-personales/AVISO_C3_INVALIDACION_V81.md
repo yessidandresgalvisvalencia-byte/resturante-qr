@@ -19,7 +19,7 @@ Corrección: invalidar siempre cancela respuestas anteriores mediante la revisi�
 | Invalidación repetida | Tres invalidaciones mantienen bloqueo y no recrean asesoría |
 | Estado actual | Cambio de propietario y confirmación posterior propia retiran aviso viejo; no alteran historial |
 | Asesoría normal/obsoleta | Regresiones previas de consulta normal, sesión, revisión y respuesta tardía siguen pasando |
-| Integración | Chromium contra HTTP/JWT/Mongo ejecuta invalidación real después del bloqueo: aviso visible,0POST/consulta y solicitud original literal |
+| Integración | Chromium contra HTTP/JWT/Mongo pulsa Actualizar y espera aria-busy=false después del bloqueo: aviso visible,0POST/consulta y solicitud original literal |
 | Gates | CI de SHA exacto, sin cambios de timeout/concurrencia/cuotas ni omitir casos; --enforce sigue cerrado por #407 |
 
 Bloque único: cuatro casos nuevos en archivo existente; ampliación del escenario backend existente, sin contarlo como otro caso TAP. Dirigido inicial59/59 (475.590517ms), dirigido final y CI exacta se completan en checkpoint. Suite amplia local iniciada antes del cuarto caso nuevo; no confundir su conteo con CI final. Sin nuevas dependencias ni cambios de workflow/backend financiero.
@@ -31,3 +31,5 @@ No se declara curada toda intermitencia ni reducción causal de tiempos/SLO. Pre
 #407 sigue pendiente: custodio real/anclas/backups independientes-retención-acceso-claves separados/restauración aislada/RPO-RTO y roles/índices/validadores de producción, migración, compatibilidad y dispositivos reales. Último npm0alertas producción/2moderadas desarrollo pendientes de nueva CI. Sin auditoría externa inventada, garantías absolutas ni métricas productivas. Metadatos dirty de GitHub sin causa demostrada: no forzar merge/rebase. Sin merge/Render/main/Empresarial/Blushéa, datos reales, borrados/restauraciones productivas ni costos nuevos. Tarea activa.
 
 Suite local inicial3943:3932aprobadas/9omitidas/2fallos (137116.068194ms): dos contratos de huella histórica del ensayo browser señalaban la adición de la regresión. Se actualizan longitud/SHA256/Git-blob al escenario ampliado y se añade comprobación inversa exacta: quitar únicamente el bloque nuevo debe reproducir los273505bytes/SHA256 anteriores. No se cambió normalizador ni se retiró aserción previa, timeout o gate. Nuevo test de preservación hace cinco casos nuevos totales (cuatro comportamiento y uno evidencia).
+
+CI de4aae762 aprobó suite3936/9omitidas y siete jobs V81, pero backend falló31/33 (dos fallos,0cancelaciones,105365.614793ms): el nuevo ensayo llamó función privada no exportada (ReferenceError) y el gate de cobertura rechazó el caso incompleto. Se corrige el fixture usando botón Actualizar real y espera de fin de carga, sin exponer API interna ni modificar código de producto/gates/tiempos. Contratos de huella e inversa exacta se actualizan al mismo bloque corregido.
