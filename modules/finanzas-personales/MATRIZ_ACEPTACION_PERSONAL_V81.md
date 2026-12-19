@@ -1,5 +1,12 @@
 # Matriz de aceptación y prioridad — revisión r110
 
+## Checkpoint r305 en validación — 19 de diciembre de 2026, Colombia
+
+Un bloque: archivo de referencias cifrado separado (un archivo/2MiB por dueño), apertura en memoria tras recarga y descarga literal. Reutiliza AES existente; valida frase/dueño/contrato antes de guardar y en replay. Una sola clave nueva; no persiste frase/paquete descifrado, no sustituye copias previas ni fuentes activas. Confirmación, cuota/interrupción, sesión, doble clic, contradicciones y originales comprobados. Entrada13da850f61d2b744eb3aee87c321f3f8db3611c7; base652126a03f19fbec3c529cad1e84bff11cd3699e; PR389 abierto/#407 issue abierto. 54/54 dirigidos iniciales; CI/fuente exactos pendientes hasta checkpoint. [Plan, aceptación y límites](ARCHIVO_REFERENCIAS_CIFRADO_V81.md).
+
+No resuelve cifrado de copias previas, ciclo de versiones/retención, pérdida de frase/pestaña, backup independiente ni producción. #407/--enforce1 siguen bloqueando; sin merge ni Render. Siguiente: CI exacta/documentación; versiones cifradas/retención explícitas sin perder originales, perfilado causal del presupuesto y evidencia independiente. Tarea activa.
+
+
 ## Checkpoint vigente r304 — 18 de diciembre de 2026, Colombia
 
 Un bloque completo: conservar/retomar/reexportar copias importadas del catálogo de referencias en ámbito separado, sin instalar ni sobrescribir fuentes activas, controles o caja. Confirmación estricta, owner/huella/paquete canónico, snapshots, replay sin writes y recuperación parcial por misma copia. Tres escrituras verificadas: pendiente con original literal → original separado si falta → índice; no borrar puntero, no rollback destructivo ni limpieza. Hasta20versiones/8MiB de originales,1MiB por paquete/100referencias/302pares; no cuota nativa certificada.

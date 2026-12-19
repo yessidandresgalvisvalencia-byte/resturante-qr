@@ -1,5 +1,12 @@
 # GRUK Finanzas Personales
 
+## Checkpoint r305 en validación — 19 de diciembre de 2026, Colombia
+
+Un bloque: archivo de referencias cifrado separado (un archivo/2MiB por dueño), apertura en memoria tras recarga y descarga literal. Reutiliza AES existente; valida frase/dueño/contrato antes de guardar y en replay. Una sola clave nueva; no persiste frase/paquete descifrado, no sustituye copias previas ni fuentes activas. Confirmación, cuota/interrupción, sesión, doble clic, contradicciones y originales comprobados. Entrada13da850f61d2b744eb3aee87c321f3f8db3611c7; base652126a03f19fbec3c529cad1e84bff11cd3699e; PR389 abierto/#407 issue abierto. 54/54 dirigidos iniciales; CI/fuente exactos pendientes hasta checkpoint. [Plan, aceptación y límites](ARCHIVO_REFERENCIAS_CIFRADO_V81.md).
+
+No resuelve cifrado de copias previas, ciclo de versiones/retención, pérdida de frase/pestaña, backup independiente ni producción. #407/--enforce1 siguen bloqueando; sin merge ni Render. Siguiente: CI exacta/documentación; versiones cifradas/retención explícitas sin perder originales, perfilado causal del presupuesto y evidencia independiente. Tarea activa.
+
+
 **r304 verificado18-dic:** conservar/retomar/reexportar copias de referencias aparte, sin instalar fuentes/caja;21 nuevos,128/128 dirigidos. Fuentec45d909 CI12/12 intento1;3957/9omitidas, Mongo117, backend33, Chromium18 y3capturas revisadas. Metadatos locales en texto plano, presupuesto/cuota nativa/#407 pendientes; sin merge/Render. [Informe](COPIAS_REFERENCIAS_CONSERVADAS_V81.md) y [evidencia](evidencias/COPIAS_REFERENCIAS_CONSERVADAS_R304.json).
 
 **r303 verificado18-dic:** corregida carrera que borraba aviso C3 bloqueado tras actualizar; sin consulta/caja, con estado actual y descarte de respuestas antiguas. Fuente67071a0: CI12/12 (V81intento2);3936/9omitidas, Mongo117, backend33, Chromium18.5 nuevos,81/81 regresión. Fallos previos conservados; presupuesto global/#407/cuota nativa pendientes. Sin merge/Render. [Informe](AVISO_C3_INVALIDACION_V81.md) y [evidencia](evidencias/AVISO_C3_INVALIDACION_R303.json).

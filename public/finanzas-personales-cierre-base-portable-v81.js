@@ -92,6 +92,28 @@
    if(JSON.stringify(exacta)!==JSON.stringify(p)||!v())throw fallo();const lista=await cp.listarReferenciasIntento(t,v),huella=await digerir(JSON.stringify(p));if(!v()||!hex(huella))throw fallo();return{version:1,usuarioId:u,huella,...lista,soloRevision:true,instalaControl:false,restauraFuentes:false,certificaRecuperacionProduccion:false};
   }
   const copiaReferenciasIntento=P.crear({crypto,diario:{extraer:extraerReferenciasIntento,planRecuperacion:validarCopiaReferenciasIntento}});
+  // Un archivo cifrado por dueño: nunca sustituye una copia previa ni conserva frase/paquete.
+  const ARCHIVO_REFERENCIAS="gruk.fp.cierreBase.archivoReferenciasCifrado.v1:",MAX_ARCHIVO_REFERENCIAS=2*1024*1024;
+  function archivoReferencias(raw){if(typeof raw!=="string"||bytes(raw)<1||bytes(raw)>MAX_ARCHIVO_REFERENCIAS)throw fallo();return raw;}
+  async function abrirArchivoReferenciasCifrado(t,frase,v=()=>true){
+   const k=ARCHIVO_REFERENCIAS+usuario(t);exigir(v);const raw=archivoReferencias(almacenamiento.getItem(k)),estable=()=>v()&&almacenamiento.getItem(k)===raw;
+   const r=await copiaReferenciasIntento.abrir(t,raw,frase,estable);exigir(estable);return r;
+  }
+  async function extraerArchivoReferenciasCifrado(t,frase,v=()=>true){
+   const k=ARCHIVO_REFERENCIAS+usuario(t);exigir(v);const raw=archivoReferencias(almacenamiento.getItem(k)),estable=()=>v()&&almacenamiento.getItem(k)===raw;
+   await abrirArchivoReferenciasCifrado(t,frase,estable);exigir(estable);return raw;
+  }
+  async function conservarArchivoReferenciasCifrado(t,raw,frase,confirmado=false,v=()=>true){
+   if(confirmado!==true)throw fallo();const u=usuario(t);exigir(v);archivoReferencias(raw);
+   return A.crearArchivo({almacenamiento,digerir}).exclusivo(u,async()=>{
+    const k=ARCHIVO_REFERENCIAS+u,anterior=almacenamiento.getItem(k),estable=()=>v()&&almacenamiento.getItem(k)===anterior;exigir(estable);
+    // También valida el replay: un literal idéntico no omite dueño, frase o integridad.
+    await copiaReferenciasIntento.abrir(t,raw,frase,estable);exigir(estable);
+    if(anterior!==null&&anterior!==raw)throw fallo();
+    if(anterior===null){almacenamiento.setItem(k,raw);exigir(v,[[k,raw]]);}
+    return{version:1,usuarioId:u,yaConservada:anterior!==null,cifradoConservado:true,modificaCaja:false,restauraFuentes:false,certificaRecuperacionProduccion:false};
+   });
+  }
   const COPIAS_REFERENCIAS="gruk.fp.cierreBase.copiasReferencias.v1:";
   async function capturarCopiasReferencias(t,v=()=>true){
    const u=usuario(t),i=await leerIndice(t,v,COPIAS_REFERENCIAS);if(i.raw!==null&&JSON.stringify(i.a)!==i.raw)throw fallo();const pares=new Map([[i.k,i.raw]]),leer=k=>{if(!v())throw fallo();const raw=almacenamiento.getItem(k);if(pares.has(k)&&pares.get(k)!==raw)throw fallo();pares.set(k,raw);return raw;},estable=()=>v()&&[...pares].every(([k,r])=>almacenamiento.getItem(k)===r),filas=[];
@@ -355,7 +377,7 @@
    const r=await A.crearArchivo({almacenamiento,digerir}).incorporar(u,ds,rs,j.recibo,estable);
    if(!estable())throw fallo();return{...r,consultaPropiaNueva:true,revisionHuella:revision.huella};
   }
-  return{retomarCopiasReferencias,conservarCopiaReferencias,exportarCopiaReferenciasConservada,extraerReferenciasIntento,validarCopiaReferenciasIntento,exportarReferenciasIntento:copiaReferenciasIntento.exportar,abrirReferenciasIntento:copiaReferenciasIntento.abrir,listarReferenciasIntento,guardarReferenciaIntento,leerIntentoRescate,exportarIntentoRescate,abrirIntentoRescate:copiaIntentoRescate.abrir,adoptarRescate,extraerRescate,exportarRescate:cifradoRescate.exportar,retomarRescates:(t,v=()=>true)=>retomar(t,v,RESCATES),archivarPreparacionV2,conservarPreparacionArchivoV2,retomarPreparacionesArchivoV2,prepararRevalidacionV2,verificarConservacionV2,extraerColeccion,exportarColeccion:cifradoColeccion.exportar,retomarColecciones:(t,v=()=>true)=>retomar(t,v,COLECCIONES),seleccionarRevisionColeccion,extraer,extraerPaginas,extraerRevision,exportarRevision,prepararArchivo,archivar,validar,exportarPaginas:cifradoPaginas.exportar,exportar:cifrado.exportar,abrir,conservar,retomar,incorporar};
+  return{conservarArchivoReferenciasCifrado,abrirArchivoReferenciasCifrado,extraerArchivoReferenciasCifrado,retomarCopiasReferencias,conservarCopiaReferencias,exportarCopiaReferenciasConservada,extraerReferenciasIntento,validarCopiaReferenciasIntento,exportarReferenciasIntento:copiaReferenciasIntento.exportar,abrirReferenciasIntento:copiaReferenciasIntento.abrir,listarReferenciasIntento,guardarReferenciaIntento,leerIntentoRescate,exportarIntentoRescate,abrirIntentoRescate:copiaIntentoRescate.abrir,adoptarRescate,extraerRescate,exportarRescate:cifradoRescate.exportar,retomarRescates:(t,v=()=>true)=>retomar(t,v,RESCATES),archivarPreparacionV2,conservarPreparacionArchivoV2,retomarPreparacionesArchivoV2,prepararRevalidacionV2,verificarConservacionV2,extraerColeccion,exportarColeccion:cifradoColeccion.exportar,retomarColecciones:(t,v=()=>true)=>retomar(t,v,COLECCIONES),seleccionarRevisionColeccion,extraer,extraerPaginas,extraerRevision,exportarRevision,prepararArchivo,archivar,validar,exportarPaginas:cifradoPaginas.exportar,exportar:cifrado.exportar,abrir,conservar,retomar,incorporar};
  }
  function montar({documento,tokenActual,copia,guardarArchivo,confirmar,invalidar=()=>{},seleccionarIntento=()=>{}}){
   const $=id=>documento.getElementById(id),descargarRescate=$("cierreRescateDescargar"),retomarRescates=$("cierreRescateRetomar"),prepararV2=$("cierrePreparacionV2Conservar"),retomarV2=$("cierrePreparacionV2Retomar"),conservacionV2=$("cierreConservacionV2"),descargarColeccion=$("cierreColeccionDescargar"),retomarColecciones=$("cierreColeccionRetomar"),archivarCatalogo=$("cierreCopiaArchivarCatalogo"),descargarPaginas=$("cierreCopiaDescargarPaginas"),descargar=$("cierreCopiaDescargar"),abrir=$("cierreCopiaAbrir"),conservar=$("cierreCopiaConservar"),retomar=$("cierreCopiaRetomar"),frase=$("cierreCopiaFrase"),archivo=$("cierreCopiaArchivo"),estado=$("cierreCopiaEstado"),vista=$("cierreCopiaVista");if(![descargar,abrir,conservar,retomar,frase,archivo,estado,vista].every(Boolean))return null;
