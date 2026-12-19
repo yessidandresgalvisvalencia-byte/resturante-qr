@@ -467,10 +467,11 @@ jobs:
       - name: Probar navegador contra rutas reales y MongoDB autorizado
         env:
           FP_BROWSER_RECURSOS_DIAGNOSTICO: "1"
+          FP_BROWSER_PERFIL_MUESTREO: "1"
           NODE_ENV: test
           FP_BROWSER_BACKEND_MONGO_URI: mongodb://127.0.0.1:27018/gruk_v81_test_browser_personal
           FP_PLAYWRIGHT_MODULE: ${{ runner.temp }}/fp-browser-backend/node_modules/playwright
-        run: node --test test/finanzas-personales/browser/backend-recuperacion.browser.cjs
+        run: node --import ./test/finanzas-personales/helpers/precargarPerfilMuestreoBrowserPersonal.mjs --test test/finanzas-personales/browser/backend-recuperacion.browser.cjs
       - name: Limpiar MongoDB con autorización
         if: always()
         run: docker rm -f mongo-v81-auth-test || true

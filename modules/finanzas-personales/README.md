@@ -1,5 +1,11 @@
 # GRUK Finanzas Personales
 
+## Checkpoint r309 en validación — 19 de diciembre de 2026, Colombia
+
+Un bloque: perfil por muestreo V8 principal del ensayo backend aislado, categorías constantes/hoja/pila inclusiva, sin rutas/símbolos/secretos ni perfil crudo exportado. Los pesos temporales NO son CPU del proceso ni hilos nativos/hijos; no atribuyen casos concurrentes ni arreglo causal del timeout.27nuevas,62/62 dirigidas; local4059/9omitidas/0fallos-cancelaciones (212759.562934ms), ci:personal349/4omitidas (4791.423071ms); CI exacta pendiente. Entrada0ccdc1a05e2e1aebc10c0336346a86190a286b35/base652126a03f19fbec3c529cad1e84bff11cd3699e; PR389/#407 abiertos. Backend/normalizador/golden/casos/autenticación/límites/concurrencia/gates intactos. [Plan/aceptación/límites](PERFIL_MUESTREO_ENSAYO_V81.md).
+
+Siguiente: interpretar categorías del SHA exacto y seleccionar hipótesis/cambio causal verificable; claves/retención y evidencia independiente real #407. Sin merge/Render/datos reales. Tarea activa.
+
 ## Checkpoint vigente r308 — 19 de diciembre de 2026, Colombia
 
 Un bloque completo de observabilidad del ensayo backend: CPU, utilización y retraso del bucle, memoria actual del proceso Node; optin solo en paso backend CI, whitelist segura, fallos y cierre idempotente sin suprimir aserciones. [Plan, aceptación y resultados](RECURSOS_PROCESO_ENSAYO_V81.md); [evidencia reproducible del SHA](evidencias/RECURSOS_PROCESO_ENSAYO_R308.json).

@@ -1,0 +1,54 @@
+"use strict";
+const path=require("node:path"),{fileURLToPath}=require("node:url");
+const INTERVALO_US=1000,MAX_NODOS=100000,MAX_MUESTRAS=1000000;
+const CATEGORIAS=Object.freeze(["RAIZ","INACTIVO","RECOLECCION","PROGRAMA","NODE_INTERNO","BCRYPT_PRINCIPAL","MONGOOSE","MONGODB_BSON","PLAYWRIGHT","PERSONAL","ENSAYO_PERSONAL","OTRAS_DEPENDENCIAS","OTRO"]);
+const entero=n=>Number.isSafeInteger(n)&&n>=0;
+function categoria(frame,raiz){
+ if(!frame||typeof frame.url!=="string"||typeof frame.functionName!=="string")throw Error();
+ if(frame.url===""){const especiales={"(root)":"RAIZ","(idle)":"INACTIVO","(garbage collector)":"RECOLECCION","(program)":"PROGRAMA"};return Object.hasOwn(especiales,frame.functionName)?especiales[frame.functionName]:"OTRO";}
+ if(frame.url.startsWith("node:"))return "NODE_INTERNO";
+ let archivo;try{archivo=frame.url.startsWith("file:")?fileURLToPath(frame.url):frame.url;}catch{return "OTRO";}
+ if(!path.isAbsolute(archivo))return "OTRO";
+ archivo=path.resolve(archivo);const relativo=path.relative(raiz,archivo).split(path.sep).join("/");
+ if(relativo.startsWith("modules/finanzas-personales/"))return "PERSONAL";
+ if(relativo.startsWith("test/finanzas-personales/"))return "ENSAYO_PERSONAL";
+ const paquete=archivo.split(path.sep).join("/").match(/\/node_modules\/([^/]+)\//)?.[1];
+ if(paquete==="bcrypt")return "BCRYPT_PRINCIPAL";
+ if(paquete==="mongoose")return "MONGOOSE";
+ if(["mongodb","bson"].includes(paquete))return "MONGODB_BSON";
+ if(["playwright","playwright-core"].includes(paquete))return "PLAYWRIGHT";
+ return paquete?"OTRAS_DEPENDENCIAS":"OTRO";
+}
+// Solo pesos temporales del aislado V8. No son process.cpuUsage ni CPU de hilos nativos.
+function resumirPerfil(profile,{raiz=process.cwd()}={}){
+ try{
+  if(typeof raiz!=="string"||!path.isAbsolute(raiz)||!profile||!Array.isArray(profile.nodes)||profile.nodes.length<1||profile.nodes.length>MAX_NODOS||!Array.isArray(profile.samples)||profile.samples.length>MAX_MUESTRAS||!Array.isArray(profile.timeDeltas)||profile.samples.length!==profile.timeDeltas.length||!entero(profile.startTime)||!entero(profile.endTime)||profile.endTime<profile.startTime)throw Error();
+  raiz=path.resolve(raiz);const nodos=new Map(),padres=new Map(),grupos=Object.fromEntries(CATEGORIAS.map(c=>[c,{categoria:c,muestrasHoja:0,pesoHojaUs:0,pesoPilaUs:0}]));
+  for(const n of profile.nodes){if(!n||!entero(n.id)||nodos.has(n.id)||!Array.isArray(n.children??[]))throw Error();nodos.set(n.id,{id:n.id,categoria:categoria(n.callFrame,raiz),hijos:n.children??[]});}
+  for(const n of nodos.values())for(const id of n.hijos){if(!entero(id)||!nodos.has(id)||padres.has(id)||id===n.id)throw Error();padres.set(id,n.id);}
+  // Validar árbol completo aun si una rama no tiene muestras. Evitar ciclos y profundidad ilimitada.
+  const ancestros=new Map();
+  for(const id of nodos.keys()){
+   const visitados=new Set();let cursor=id,cadena=[];
+   while(cursor!==undefined){if(visitados.has(cursor)||cadena.length>=2048)throw Error();visitados.add(cursor);cadena.push(nodos.get(cursor).categoria);cursor=padres.get(cursor);}
+   ancestros.set(id,[...new Set(cadena)]);
+  }
+  if([...nodos.keys()].filter(id=>!padres.has(id)).length!==1)throw Error();
+  let pesoTotalUs=0;
+  for(let i=0;i<profile.samples.length;i++){
+   const id=profile.samples[i],peso=profile.timeDeltas[i],n=nodos.get(id);if(!n||!entero(peso)||!entero(pesoTotalUs+peso))throw Error();pesoTotalUs+=peso;
+   const hoja=grupos[n.categoria];hoja.muestrasHoja++;hoja.pesoHojaUs+=peso;
+   for(const c of ancestros.get(id))grupos[c].pesoPilaUs+=peso;
+  }
+  return{version:1,disponible:true,ambito:"AISLADO_V8_PRINCIPAL_SIN_HILOS_NATIVOS_NI_HIJOS",intervaloSolicitadoUs:INTERVALO_US,duracionPerfilUs:profile.endTime-profile.startTime,muestras:profile.samples.length,pesoTotalUs,grupos:CATEGORIAS.map(c=>grupos[c]),pesosSonCpu:false,pilasSonAditivas:false,atribuyeCaso:false,incluyeObservador:true,certificaPruebas:false,autorizaProduccion:false};
+ }catch{throw Error("PERFIL_MUESTREO_INVALIDO");}
+}
+function crearPerfilMuestreo({sesion,raiz=process.cwd()}={}){
+ if(!sesion||typeof sesion.connect!=="function"||typeof sesion.post!=="function"||typeof sesion.disconnect!=="function")throw TypeError("PERFIL_MUESTREO_CONFIGURACION_INVALIDA");
+ let iniciado=false,terminado=false,inicioPromesa,finPromesa,desconectado=false;
+ function desconectar(){if(desconectado)return;desconectado=true;sesion.disconnect();}
+ function iniciar(){if(inicioPromesa)return inicioPromesa;if(terminado)return Promise.reject(Error("PERFIL_MUESTREO_CERRADO"));inicioPromesa=(async()=>{try{sesion.connect();await sesion.post("Profiler.enable");await sesion.post("Profiler.setSamplingInterval",{interval:INTERVALO_US});await sesion.post("Profiler.start");iniciado=true;return true;}catch{terminado=true;try{desconectar();}catch{}throw Error("PERFIL_MUESTREO_NO_DISPONIBLE");}})();return inicioPromesa;}
+ function finalizar(){if(finPromesa)return finPromesa;finPromesa=(async()=>{try{if(inicioPromesa)await inicioPromesa;if(!iniciado||terminado)throw Error();terminado=true;const r=await sesion.post("Profiler.stop");const dto=resumirPerfil(r.profile,{raiz});await sesion.post("Profiler.disable");desconectar();return dto;}catch{terminado=true;try{desconectar();}catch{}throw Error("PERFIL_MUESTREO_NO_DISPONIBLE");}})();return finPromesa;}
+ return{iniciar,finalizar};
+}
+module.exports={resumirPerfil,crearPerfilMuestreo,CATEGORIAS,INTERVALO_US,MAX_NODOS,MAX_MUESTRAS};
