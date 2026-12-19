@@ -1,6 +1,6 @@
 "use strict";
 const path=require("node:path"),{fileURLToPath}=require("node:url");
-const INTERVALO_US=1000,MAX_NODOS=100000,MAX_MUESTRAS=1000000;
+const INTERVALO_US=1000,VENTANA_MS=30000,MAX_NODOS=100000,MAX_MUESTRAS=1000000;
 const CATEGORIAS=Object.freeze(["RAIZ","INACTIVO","RECOLECCION","PROGRAMA","NODE_INTERNO","BCRYPT_PRINCIPAL","MONGOOSE","MONGODB_BSON","PLAYWRIGHT","PERSONAL","ENSAYO_PERSONAL","OTRAS_DEPENDENCIAS","OTRO"]);
 const entero=n=>Number.isSafeInteger(n)&&n>=0;
 function categoria(frame,raiz){
@@ -51,4 +51,14 @@ function crearPerfilMuestreo({sesion,raiz=process.cwd()}={}){
  function finalizar(){if(finPromesa)return finPromesa;finPromesa=(async()=>{try{if(inicioPromesa)await inicioPromesa;if(!iniciado||terminado)throw Error();terminado=true;const r=await sesion.post("Profiler.stop");const dto=resumirPerfil(r.profile,{raiz});await sesion.post("Profiler.disable");desconectar();return dto;}catch{terminado=true;try{desconectar();}catch{}throw Error("PERFIL_MUESTREO_NO_DISPONIBLE");}})();return finPromesa;}
  return{iniciar,finalizar};
 }
-module.exports={resumirPerfil,crearPerfilMuestreo,CATEGORIAS,INTERVALO_US,MAX_NODOS,MAX_MUESTRAS};
+function crearCortePerfil({perfil,emitir,fallar,programar=setTimeout,cancelar=clearTimeout}){
+ if(typeof perfil?.finalizar!=="function"||[emitir,fallar,programar,cancelar].some(f=>typeof f!=="function"))throw TypeError("PERFIL_MUESTREO_CONFIGURACION_INVALIDA");
+ let cierre=null,emitido=false,temporizador;
+ function finalizar(corte="BUCLE_VACIO"){
+  if(cierre)return cierre;
+  cierre=(async()=>{try{cancelar(temporizador);const dto=await perfil.finalizar();emitir({...dto,corte,abarcaTodoEnsayo:corte==="BUCLE_VACIO"});emitido=true;}catch{fallar();try{emitir({version:1,disponible:false,codigo:"PERFIL_MUESTREO_NO_DISPONIBLE",certificaPruebas:false,autorizaProduccion:false});emitido=true;}catch{}}})();return cierre;
+ }
+ temporizador=programar(()=>{void finalizar("VENTANA_30S");},VENTANA_MS);temporizador.unref();
+ return{finalizar:()=>finalizar(),sinSalida:()=>!emitido};
+}
+module.exports={resumirPerfil,crearPerfilMuestreo,crearCortePerfil,CATEGORIAS,INTERVALO_US,VENTANA_MS,MAX_NODOS,MAX_MUESTRAS};
