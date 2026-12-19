@@ -10,6 +10,13 @@
  function crear({almacenamiento,control,usuarioDeToken,digerir,api,crypto=root.crypto,esperarLimite=async(ms,v)=>{for(let falta=ms;falta>0;falta-=1000){if(!v())throw fallo();await new Promise(r=>root.setTimeout(r,Math.min(1000,falta)));}if(!v())throw fallo();}}){
   const usuario=t=>{const u=usuarioDeToken(t);if(typeof u!=="string"||!/^[a-f0-9]{24}$/.test(u))throw fallo();return u;},kc=u=>"gruk.fp.operacionesPendientes.v81:"+u,ka=u=>"gruk.fp.baseCierre.catalogo.v1:"+u,kd=(u,id)=>"gruk.fp.baseCierre.decision.v1:"+u+":"+id,kr=(u,id)=>"gruk.fp.baseCierre.recibo.v1:"+u+":"+id;
   const exigir=(v,pares=[])=>{if(!v()||pares.some(([k,r])=>almacenamiento.getItem(k)!==r))throw fallo();};
+  // Conserva la identidad del adaptador para el mutex; nunca limpia ni revierte escrituras parciales.
+  function guardarLocal(k,raw){
+   const error=codigo=>Object.assign(fallo(),{code:codigo});
+   try{almacenamiento.setItem(k,raw);}catch(e){throw error(e?.name==="QuotaExceededError"||e?.name==="NS_ERROR_DOM_QUOTA_REACHED"?"CUOTA_LOCAL_AGOTADA":"ESCRITURA_LOCAL_NO_DISPONIBLE");}
+   let leido;try{leido=almacenamiento.getItem(k);}catch{throw error("ESCRITURA_LOCAL_SIN_VERIFICAR");}
+   if(leido!==raw)throw error("ESCRITURA_LOCAL_NO_CONFIRMADA");
+  }
   async function validarPaginas(t,p,vigente){
    const u=usuario(t);if(!campos(p,"alcance,catalogoOriginal,controlOriginal,huellaFinal,paginas,referenciasTotal,usuarioId,version")||p.version!==VERSION_PAGINAS||p.alcance!==ALCANCE_PAGINAS||p.usuarioId!==u||![p.controlOriginal,p.catalogoOriginal].every(x=>x===null||typeof x==="string")||!hex(p.huellaFinal)||!Number.isSafeInteger(p.referenciasTotal)||p.referenciasTotal<0||p.referenciasTotal>200||!Array.isArray(p.paginas)||p.paginas.length!==Math.max(1,Math.ceil(p.referenciasTotal/TAM_PAGINA)))throw fallo();
    let anterior=await digerir(JSON.stringify([VERSION_PAGINAS,ALCANCE_PAGINAS,u,p.controlOriginal,p.catalogoOriginal,p.referenciasTotal,p.paginas.length]));if(!hex(anterior)||!vigente())throw fallo();const entradas=[],paginas=[];
@@ -110,7 +117,7 @@
     // También valida el replay: un literal idéntico no omite dueño, frase o integridad.
     await copiaReferenciasIntento.abrir(t,raw,frase,estable);exigir(estable);
     if(anterior!==null&&anterior!==raw)throw fallo();
-    if(anterior===null){almacenamiento.setItem(k,raw);exigir(v,[[k,raw]]);}
+    if(anterior===null){guardarLocal(k,raw);exigir(v,[[k,raw]]);}
     return{version:1,usuarioId:u,yaConservada:anterior!==null,cifradoConservado:true,modificaCaja:false,restauraFuentes:false,certificaRecuperacionProduccion:false};
    });
   }
@@ -133,7 +140,7 @@
     const c=await capturarVersionesCifradas(t,v),k=c.i.k+":original:"+h,previo=almacenamiento.getItem(k),e=c.i.a.entradas.find(e=>e.huella===h),conocidos=new Map(c.pares);conocidos.set(k,previo);
     const estable=()=>c.estable()&&[...conocidos].every(([key,r])=>almacenamiento.getItem(key)===r),ahora=()=>exigir(estable);ahora();if(previo!==null&&previo!==raw||e&&(previo!==raw||e.bytes!==bytes(raw)))throw fallo();
     if(!e){if(c.i.a.entradas.length>=20||c.i.total+bytes(raw)>MAX||c.pendiente&&!c.i.a.entradas.some(e=>e.huella===c.pendiente.huella)&&c.pendiente.huella!==h)throw fallo();
-     const escribir=(key,r)=>{ahora();if(conocidos.get(key)===r)return;almacenamiento.setItem(key,r);if(almacenamiento.getItem(key)!==r)throw fallo();conocidos.set(key,r);if(c.pares.has(key))c.pares.set(key,r);ahora();};
+     const escribir=(key,r)=>{ahora();if(conocidos.get(key)===r)return;guardarLocal(key,r);if(almacenamiento.getItem(key)!==r)throw fallo();conocidos.set(key,r);if(c.pares.has(key))c.pares.set(key,r);ahora();};
      escribir(c.kp,raw);escribir(k,raw);escribir(c.i.k,JSON.stringify({...c.i.a,entradas:[...c.i.a.entradas,{huella:h,bytes:bytes(raw)}]}));
     }
     const final=await capturarVersionesCifradas(t,estable);ahora();if(!final.filas.some(f=>f.huella===h&&f.raw===raw&&!f.pendienteConservacion))throw fallo();return{huella:h,bytes:bytes(raw),yaConservada:!!e,pendienteConservacion:false,modificaCaja:false,restauraFuentes:false};
@@ -160,7 +167,7 @@
    return A.crearArchivo({almacenamiento,digerir}).exclusivo(u,async()=>{
     const plan=await validarCopiaReferenciasIntento(t,JSON.parse(raw),v);if(plan.huella!==h)throw fallo();const c=await capturarCopiasReferencias(t,v),k=c.i.k+":original:"+h,previo=almacenamiento.getItem(k),e=c.i.a.entradas.find(e=>e.huella===h),conocidos=new Map(c.pares);conocidos.set(k,previo);const estable=()=>c.estable()&&[...conocidos].every(([key,r])=>almacenamiento.getItem(key)===r),exigirAhora=()=>{if(!estable())throw fallo();};exigirAhora();if(previo!==null&&previo!==raw||e&&(previo!==raw||e.bytes!==bytes(raw)))throw fallo();
     if(!e){if(c.i.a.entradas.length>=20||c.i.total+bytes(raw)>MAX||c.pendiente&&!c.i.a.entradas.some(e=>e.huella===c.pendiente.plan.huella)&&c.pendiente.plan.huella!==h)throw fallo();
-     const escribir=(key,r)=>{exigirAhora();if(conocidos.get(key)===r)return;almacenamiento.setItem(key,r);if(almacenamiento.getItem(key)!==r)throw fallo();conocidos.set(key,r);if(c.pares.has(key))c.pares.set(key,r);exigirAhora();};
+     const escribir=(key,r)=>{exigirAhora();if(conocidos.get(key)===r)return;guardarLocal(key,r);if(almacenamiento.getItem(key)!==r)throw fallo();conocidos.set(key,r);if(c.pares.has(key))c.pares.set(key,r);exigirAhora();};
      escribir(c.kp,raw);escribir(k,raw);escribir(c.i.k,JSON.stringify({...c.i.a,entradas:[...c.i.a.entradas,{huella:h,bytes:bytes(raw)}]}));
     }
     const final=await capturarCopiasReferencias(t,estable);exigirAhora();const fila=final.filas.find(f=>f.plan.huella===h&&!f.pendienteConservacion);if(!fila||fila.paqueteOriginal!==raw)throw fallo();return{...fila,yaConservada:!!e};
@@ -175,7 +182,7 @@
     const estable=()=>s.estable()&&[...conocidos].every(([k,r])=>almacenamiento.getItem(k)===r),exigirAhora=()=>{if(!estable())throw fallo();};exigirAhora();if(anterior!==null&&anterior!==raw)throw fallo();const e=s.indice.entradas.find(e=>e.intentoId===id);
     if(e){if(e.huellaDecision!==r.huellaDecision||anterior!==raw)throw fallo();return{version:1,intentoId:id,yaConservada:true,referenciasGuardadas:s.indice.entradas.length,pendiente:false,historialCompleto:false,modificaCaja:false,autorizaGasto:false};}
     if(s.indice.entradas.length>=100||s.pendiente&&!s.indice.entradas.some(e=>e.intentoId===s.pendiente.intentoId)&&s.pendiente.intentoId!==id||s.pendiente?.intentoId===id&&s.pendienteRaw!==raw)throw fallo();
-    const escribir=(k,valor)=>{exigirAhora();if(conocidos.get(k)===valor)return;almacenamiento.setItem(k,valor);if(almacenamiento.getItem(k)!==valor)throw fallo();conocidos.set(k,valor);if(s.pares.has(k))s.pares.set(k,valor);exigirAhora();};
+    const escribir=(k,valor)=>{exigirAhora();if(conocidos.get(k)===valor)return;guardarLocal(k,valor);if(almacenamiento.getItem(k)!==valor)throw fallo();conocidos.set(k,valor);if(s.pares.has(k))s.pares.set(k,valor);exigirAhora();};
     // El puntero conserva primero toda la referencia. No se borra al cerrar; el original separado permanece.
     escribir(s.kp,raw);escribir(rk,raw);const indice={version:1,usuarioId:u,entradas:[...s.indice.entradas,{intentoId:id,huellaDecision:r.huellaDecision}]},nuevo=JSON.stringify(indice);indiceIntentos(u,nuevo);escribir(s.ki,nuevo);
     const final=await capturarReferenciasIntento(t,estable);exigirAhora();if(final.indice.entradas.length!==indice.entradas.length||final.filas.some(f=>f.referenciaPendiente))throw fallo();return{version:1,intentoId:id,yaConservada:false,referenciasGuardadas:indice.entradas.length,pendiente:false,historialCompleto:false,modificaCaja:false,autorizaGasto:false};

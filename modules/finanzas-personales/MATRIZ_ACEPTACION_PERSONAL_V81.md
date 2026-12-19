@@ -1,5 +1,12 @@
 # Matriz de aceptación y prioridad — revisión r110
 
+## Checkpoint r307 en validación — 19 de diciembre de 2026, Colombia
+
+Un bloque: fallos seguros de escritura local de referencias/copias/archivos/versiones, lectura inmediata y guías de cuota/guardado no confirmado sin borrar fuentes ni parciales. Conserva identidad del adaptador/mutex y sesión.16casos nuevos (10API+6UI),60/60 dirigidos y116/116 compatibilidad previa. Ensayo de100 referencias y cuota nativa preparado en Chromium/sessionStorage real con relleno solo sintético; no se afirma aprobación antes de CI. Entrada9b3297027d2ea6d4ad0d6f81493037d71df53902/base652126a03f19fbec3c529cad1e84bff11cd3699e, PR389/#407 abiertos. [Plan/aceptación/límites](CUOTA_LOCAL_REFERENCIAS_V81.md).
+
+Siguiente: CI exacta/evidencia nativa, perfilado causal y política de claves/retención; custodia independiente/roles/backup/recuperación reales de #407 siguen pendientes. Sin merge ni Render; gates intactos. Tarea activa.
+
+
 ## Checkpoint vigente r306 — 19 de diciembre de 2026, Colombia
 
 Un bloque completo: versiones cifradas separadas de referencias, inventario/selección tras recarga, apertura con frase de cada archivo y descarga literal. Hasta20/8MiB de originales y2MiB por archivo; puntero adicional duplica ciphertext y cuota real puede ser menor. Pendiente → original si falta → índice, con lecturas exactas/estables; conservar originales y completar mismo archivo, sin borrados ni rollback destructivo. Replay valida frase/dueño y no escribe. No cambia archivo único r305, copias previas posiblemente planas, fuentes activas, control o caja. Inventario valida formato/huellas locales pero no autentica dueño cifrado/contenido: soloInventario:true/contenidoVerificado:false; abrir/descargar exige AES existente y contrato/propietario. No deduplica por contenido descifrado ni infiere orden financiero, fecha o historial completo. Mutex cooperativo, sin CAS contra escritor externo.
