@@ -22,7 +22,7 @@ UI: dos acciones nuevas en panel del comprobante, usa frase/archivo existentes. 
 | Interfaz | Confirmar/cancelar, descarga/apertura, frase retirada, doble clic, logout y archivo cambiando |
 | Integración | CI HTTP/JWT/Mongo origen real sintético y Chromium390/768/1440,0HTTP añadido/BSON intacto |
 
-Local inicial39/39; dirigido final42/42 (2353.825509ms), con10tests de API y32de UI (15casos nuevos total). Suite amplia iniciada antes de agregar los tres últimos casos; reportar sus cifras por separado y CI exacta final. ci:personal349aprobadas/4omitidas/0fallos(3447.3882ms). --enforce1 por evidencia real de permisos/anclas/cobertura pendiente. Resultados de CI, SHA, artefactos y límites se completan en checkpoint hijo del código; no afirmar integración antes de aprobarlos.
+Local inicial39/39; dirigido final42/42 (2353.825509ms), con10tests de API y32de UI (15casos nuevos total). Suite amplia inicial3937:3926aprobadas/9omitidas/2fallos (136960.980233ms), por dos contratos que aún exigían caché r301. Se actualizaron a la versión compatible r302, sin retirar comprobaciones; los tres últimos casos se validaron dirigidos. CI exacta final debe aprobar la suite completa. ci:personal349aprobadas/4omitidas/0fallos(3447.3882ms). --enforce1 por evidencia real de permisos/anclas/cobertura pendiente. Resultados de CI, SHA, artefactos y límites se completan en checkpoint hijo del código; no afirmar integración antes de aprobarlos.
 
 ## Límites y siguiente paso
 
