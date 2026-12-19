@@ -1,5 +1,7 @@
 # GRUK Finanzas Personales
 
+**r302 verificado18-dic:** copia cifrada de referencias/comprobantes y revisión aislada sin instalar fuentes/caja. Fuente357568a:12/12 CI (V81intento2);3931/9omitidas, Mongo117, backend33, Chromium18.15 nuevos. Fallos previos conservados; intermitencia C3/cuota nativa/#407 pendientes. Sin merge/Render. [Informe](COPIA_REFERENCIAS_INTENTO_V81.md) y [evidencia](evidencias/COPIA_REFERENCIAS_INTENTO_R302.json).
+
 **r301 publicado y verificado18-dic:** referencias propias explícitas recuperables (máx100), confirmación y lista/selección sin mover dinero;30 nuevos tests. Fuente059c890: V81 8/8 intento2 y Seguridad4/4 intento1;3916 aprobadas/9 omitidas, Mongo117, backend33, Chromium18. Primer timeout conservado; pendiente copia cifrada del catálogo, cuota/presupuesto y #407. Sin merge ni Render. [Informe](REFERENCIAS_INTENTO_RECUPERABLES_V81.md) y [evidencia](evidencias/REFERENCIAS_INTENTO_RECUPERABLES_R301.json).
 
 **r300 verificado18-dic:** interfaz de comprobantes propios: consulta, descarga cifrada y apertura sin instalar ni mover dinero; protege sesión/doble clic y muestra originales. Fuente ddc8718: V81 8/8 intento1, Seguridad4/4 intento3 tras fallos checkout;21 nuevos,3886 aprobadas/9 omitidas, Mongo117/117, backend33/33, Chromium18/18 y3capturas. [Informe y siguiente](COMPROBANTE_RESCATE_INTERFAZ_V81.md). Índice/cuota-capacidad100/#407 pendientes; dirty contradice compare base ancestro. Sin merge/Render.

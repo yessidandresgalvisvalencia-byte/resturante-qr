@@ -1,0 +1,587 @@
+{
+  "revision": "r302",
+  "fechaColombia": "2026-12-18",
+  "ambito": "SOLO_FINANZAS_PERSONALES",
+  "entrada": {
+    "sha": "d0bc3d84a064658fb189f2afe398a0c34cda2295",
+    "arbol": "1df281355472d1ef9f0885d06c7ca1011c3b08d7",
+    "PR": 389,
+    "base": "feature/finanzas-personales",
+    "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "issue407": "OPEN"
+  },
+  "fuente": {
+    "sha": "357568a1afc00b60d8ca3c6a0fb9d41225412073",
+    "arbol": "25d0cba8967213d32f85313854e81acba686a601",
+    "implementacionInicial": "96f2dfd9dd282c6e6207f6cb58ded933ee933a44",
+    "publicacionLease": true,
+    "force": false
+  },
+  "bloques": 1,
+  "nuevosTests": 15,
+  "local": {
+    "dirigidas": {
+      "tests": 42,
+      "pass": 42,
+      "fail": 0,
+      "skipped": 0,
+      "duration_ms": 2353.825509
+    },
+    "API10Final": {
+      "pass": 10,
+      "duration_ms": 1366.291692
+    },
+    "regresionCache": {
+      "pass": 117,
+      "duration_ms": 10760.765412
+    },
+    "suiteInicial": {
+      "tests": 3937,
+      "pass": 3926,
+      "fail": 2,
+      "skipped": 9,
+      "cancelled": 0,
+      "duration_ms": 136960.980233,
+      "motivo": "Contratos de caché r301 actualizados a exigir r302 sin quitar comprobaciones; CI final debe verificar"
+    },
+    "ciPersonal": {
+      "pass": 349,
+      "skipped": 4,
+      "fail": 0,
+      "duration_ms": 3447.3882
+    },
+    "enforce": {
+      "exit": 1,
+      "pendiente": "Privilegios/anclas/cobertura real"
+    }
+  },
+  "alcance": {
+    "copiaCatalogoExplicito": true,
+    "incluyeComprobantesDisponibles": true,
+    "incluyePendiente": true,
+    "aperturaEnMemoriaSinLeerDestino": true,
+    "instalaFuentes": false,
+    "restauraFuentes": false,
+    "instalaControl": false,
+    "modificaCaja": false,
+    "GETPOSTAgregados": 0,
+    "maxReferencias": 100,
+    "maxPares": 302,
+    "maxPlanoBytes": 1048576,
+    "historialCompleto": false,
+    "custodiaIndependiente": false,
+    "algoritmoExistente": "AES-256-GCM/PBKDF2-SHA256/600000",
+    "dependenciasNuevas": false
+  },
+  "CI": {
+    "estado": "SUCCESS",
+    "runs": [
+      {
+        "id": 50427977706,
+        "sha": "357568a1afc00b60d8ca3c6a0fb9d41225412073",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50427977706",
+        "jobs": [
+          {
+            "id": 155594138298,
+            "name": "auditoria-dependencias",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "id": 155594138678,
+            "name": "pruebas-financieras",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "id": 155594138722,
+            "name": "auditoria-desarrollo",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "id": 155594138724,
+            "name": "concurrencia-mongo",
+            "conclusion": "success",
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "id": 50427977721,
+        "sha": "357568a1afc00b60d8ca3c6a0fb9d41225412073",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 2,
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50427977721",
+        "jobs": [
+          {
+            "id": 155596334987,
+            "name": "mongo-privileges-v81",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "id": 155596336153,
+            "name": "probar-parche-proxy-v81",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "id": 155596336589,
+            "name": "redis-integration-v81",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "id": 155596366886,
+            "name": "probar-parches-http-v81",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "id": 155596368638,
+            "name": "mongo-integration-v81",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "id": 155596369285,
+            "name": "test-v81",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "id": 155596371370,
+            "name": "evaluar-remediacion-restante-v81",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "id": 155596385655,
+            "name": "browser-recuperacion-personal-v81",
+            "conclusion": "success",
+            "status": "completed"
+          }
+        ]
+      }
+    ],
+    "npmProduccionAlertas": 0,
+    "npmDesarrolloModeradas": 2,
+    "chromium": {
+      "tests": 18,
+      "pass": 18,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 112656.495492,
+      "marcadores": [
+        {
+          "ancho": 390,
+          "AESReal": true,
+          "cancelacionSinCambios": true,
+          "fraseErradaRechazada": true,
+          "revisionAislada": true,
+          "originalesLiterales": true,
+          "fraseRetirada": true,
+          "GETAgregados": 0,
+          "POST": 0,
+          "overflow": false,
+          "redInterceptada": true,
+          "dispositivoFisico": false
+        },
+        {
+          "ancho": 768,
+          "AESReal": true,
+          "cancelacionSinCambios": true,
+          "fraseErradaRechazada": true,
+          "revisionAislada": true,
+          "originalesLiterales": true,
+          "fraseRetirada": true,
+          "GETAgregados": 0,
+          "POST": 0,
+          "overflow": false,
+          "redInterceptada": true,
+          "dispositivoFisico": false
+        },
+        {
+          "ancho": 1440,
+          "AESReal": true,
+          "cancelacionSinCambios": true,
+          "fraseErradaRechazada": true,
+          "revisionAislada": true,
+          "originalesLiterales": true,
+          "fraseRetirada": true,
+          "GETAgregados": 0,
+          "POST": 0,
+          "overflow": false,
+          "redInterceptada": true,
+          "dispositivoFisico": false
+        }
+      ]
+    },
+    "modulo": {
+      "tests": 3940,
+      "pass": 3931,
+      "skipped": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "duration_ms": 128133.031697
+    },
+    "core": {
+      "pass": 85,
+      "duration_ms": 278.443867
+    },
+    "contratos": {
+      "pass": 61,
+      "duration_ms": 323.130384
+    },
+    "ciPersonal": {
+      "pass": 349,
+      "skipped": 4,
+      "fail": 0,
+      "duration_ms": 2218.732093
+    },
+    "capacidad100": {
+      "referencias": 100,
+      "pares": 302,
+      "planoBytes": 130277,
+      "Map": true,
+      "cuotaReal": false
+    },
+    "mongo": {
+      "tests": 117,
+      "pass": 117,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 140094.533181
+    },
+    "backend": {
+      "tests": 33,
+      "pass": 33,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 91863.860893
+    },
+    "diagnosticos": [
+      {
+        "marcador": "FP_MONGO_DIAGNOSTICO",
+        "version": 1,
+        "tipo": "CORTE",
+        "shaFuente": "357568a1afc00b60d8ca3c6a0fb9d41225412073",
+        "secuencia": 218,
+        "ms": 139876.25505,
+        "restanteMs": 40123.74494999999,
+        "causa": "FIN",
+        "limiteEnsayoMs": 180000,
+        "esperados": 105,
+        "registrados": 105,
+        "maxActivos": 1,
+        "abortado": false,
+        "emisionFallida": false,
+        "estados": {
+          "EN_COLA": 0,
+          "EN_CURSO": 0,
+          "TERMINADO": 105,
+          "ERROR": 0,
+          "CANCELADO": 0
+        },
+        "fases": [
+          {
+            "nombre": "PREPARACION",
+            "inicioMs": 0.06317400000000362,
+            "finMs": 12587.437141,
+            "duracionMs": 12587.373967
+          },
+          {
+            "nombre": "MIGRACION_Y_FLUJOS",
+            "inicioMs": 12587.602714999999,
+            "finMs": 139761.52943000002,
+            "duracionMs": 127173.92671500002
+          },
+          {
+            "nombre": "LIMPIEZA",
+            "inicioMs": 139761.701479,
+            "finMs": 139875.906729,
+            "duracionMs": 114.20524999999907
+          }
+        ],
+        "alcance": "Ensayo sintético; duración de callbacks no identifica CPU ni causa. TAP determina aprobación.",
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "marcador": "FP_BROWSER_DIAGNOSTICO",
+        "version": 1,
+        "tipo": "CORTE",
+        "causa": "FIN",
+        "shaFuente": "357568a1afc00b60d8ca3c6a0fb9d41225412073",
+        "secuencia": 70,
+        "ms": 91408.36275999999,
+        "limiteEnsayoMs": 120000,
+        "concurrenciaEsperada": 2,
+        "abortado": false,
+        "emisionFallida": false,
+        "registrados": 32,
+        "maxCasosActivos": 2,
+        "estados": {
+          "EN_COLA": 0,
+          "EN_CURSO": 0,
+          "TERMINADO": 32,
+          "ERROR": 0,
+          "CANCELADO": 0
+        },
+        "fases": [
+          {
+            "nombre": "PREPARACION",
+            "inicioMs": 0.08233099999995375,
+            "finMs": 8877.348173,
+            "duracionMs": 8877.265842
+          },
+          {
+            "nombre": "LIMPIEZA",
+            "inicioMs": 91374.92466199999,
+            "finMs": 91408.293677,
+            "duracionMs": 33.369015000003856
+          }
+        ],
+        "certificaPruebas": false,
+        "autorizaProduccion": false,
+        "alcance": "Ensayo sintético. Cola y duración de callbacks no son CPU ni atribución causal; TAP determina aprobación."
+      }
+    ],
+    "integracion": {
+      "JWTReal": true,
+      "reciboOrigenHTTPReal": true,
+      "AESReal": true,
+      "destinoVacioSinWrites": true,
+      "otroDuenoRechazado": true,
+      "originalesLiterales": true,
+      "BSONIntacto": true,
+      "GETAgregados": 0,
+      "POST": 0,
+      "datos": "sinteticos"
+    }
+  },
+  "limites": {
+    "cuotaNativa100": false,
+    "SLO": false,
+    "certificaRecuperacionProduccion": false,
+    "dispositivoFisico": false,
+    "backupIntegral": false,
+    "Render": false,
+    "merge": false,
+    "datosReales": false,
+    "costosNuevos": false
+  },
+  "siguiente": "Diagnosticar causalmente fallo intermitente de aviso C3/temporización CI sin ampliar presupuestos; conservación/reanudación de catálogo importado en ámbito separado, cuota nativa100 y evidencia independiente #407.",
+  "incidenciaCIInicial": {
+    "sha": "96f2dfd9dd282c6e6207f6cb58ded933ee933a44",
+    "run": 50427895102,
+    "jobsFallidos": [
+      {
+        "job": 155593867133,
+        "name": "evaluar-remediacion-restante-v81",
+        "lines": [
+          "2026-12-19T01:54:11.1698161Z ##[error]Process completed with exit code 1."
+        ]
+      },
+      {
+        "job": 155593867361,
+        "name": "probar-parche-proxy-v81",
+        "lines": [
+          "2026-12-19T01:54:00.3947056Z not ok 76 - HTML carga componentes de adopción compatibles y UI exige confirmación/GET explícitos",
+          "2026-12-19T01:54:01.0490619Z not ok 3167 - rescate HTML ofrece exportación y retoma con revisión aparte y cache actualizada",
+          "2026-12-19T01:54:18.4437634Z # tests 3940",
+          "2026-12-19T01:54:18.4437980Z # pass 3929",
+          "2026-12-19T01:54:18.4438157Z # fail 2",
+          "2026-12-19T01:54:18.4438314Z # cancelled 0",
+          "2026-12-19T01:54:18.4438506Z # skipped 9",
+          "2026-12-19T01:54:18.4438849Z # duration_ms 162447.020863",
+          "2026-12-19T01:54:18.4504004Z ##[error]Process completed with exit code 1."
+        ]
+      },
+      {
+        "job": 155593867465,
+        "name": "probar-parches-http-v81",
+        "lines": [
+          "2026-12-19T01:53:31.4438330Z not ok 76 - HTML carga componentes de adopción compatibles y UI exige confirmación/GET explícitos",
+          "2026-12-19T01:53:38.9289871Z not ok 3167 - rescate HTML ofrece exportación y retoma con revisión aparte y cache actualizada",
+          "2026-12-19T01:53:57.8079759Z # tests 3940",
+          "2026-12-19T01:53:57.8080057Z # pass 3929",
+          "2026-12-19T01:53:57.8080200Z # fail 2",
+          "2026-12-19T01:53:57.8080355Z # cancelled 0",
+          "2026-12-19T01:53:57.8080508Z # skipped 9",
+          "2026-12-19T01:53:57.8080806Z # duration_ms 130167.208697",
+          "2026-12-19T01:53:57.8143981Z ##[error]Process completed with exit code 1."
+        ]
+      },
+      {
+        "job": 155593867469,
+        "name": "test-v81",
+        "lines": [
+          "2026-12-19T01:53:24.0060081Z not ok 3167 - rescate HTML ofrece exportación y retoma con revisión aparte y cache actualizada",
+          "2026-12-19T01:53:33.2515229Z # tests 3940",
+          "2026-12-19T01:53:33.2515450Z # pass 3929",
+          "2026-12-19T01:53:33.2515556Z # fail 2",
+          "2026-12-19T01:53:33.2515662Z # cancelled 0",
+          "2026-12-19T01:53:33.2515773Z # skipped 9",
+          "2026-12-19T01:53:33.2516086Z # duration_ms 123450.255969",
+          "2026-12-19T01:53:33.2599791Z ##[error]Process completed with exit code 1.",
+          "2026-12-19T01:53:33.5374597Z # tests 85",
+          "2026-12-19T01:53:33.5374935Z # pass 85",
+          "2026-12-19T01:53:33.5375101Z # fail 0",
+          "2026-12-19T01:53:33.5375394Z # cancelled 0",
+          "2026-12-19T01:53:33.5375571Z # skipped 0",
+          "2026-12-19T01:53:33.5378482Z # duration_ms 246.982209",
+          "2026-12-19T01:53:33.8596536Z # tests 61",
+          "2026-12-19T01:53:33.8596869Z # pass 61",
+          "2026-12-19T01:53:33.8597041Z # fail 0",
+          "2026-12-19T01:53:33.8597208Z # cancelled 0",
+          "2026-12-19T01:53:33.8597384Z # skipped 0",
+          "2026-12-19T01:53:33.8597738Z # duration_ms 283.868185"
+        ]
+      }
+    ],
+    "corregidoEn": "357568a1afc00b60d8ca3c6a0fb9d41225412073"
+  },
+  "incidenciaBackendIntento1": {
+    "sha": "357568a1afc00b60d8ca3c6a0fb9d41225412073",
+    "run": 50427977721,
+    "job": 155594138955,
+    "mongo": {
+      "tests": 117,
+      "pass": 117,
+      "fail": 0,
+      "cancelled": 0,
+      "duration_ms": 161149.567492
+    },
+    "backend": {
+      "tests": 33,
+      "pass": 26,
+      "fail": 1,
+      "cancelled": 6,
+      "duration_ms": 120690.889703
+    },
+    "errorCaso": "CUENTA_POR_COBRAR_DECLARADA_VISIBLE_SIN_CAJA: page.waitForFunction timeout30000; backend-recuperacion.browser.cjs:96:1971",
+    "errorPadre": "testTimeoutFailure120000ms",
+    "diagnosticos": [
+      {
+        "marcador": "FP_MONGO_DIAGNOSTICO",
+        "version": 1,
+        "tipo": "CORTE",
+        "shaFuente": "357568a1afc00b60d8ca3c6a0fb9d41225412073",
+        "secuencia": 218,
+        "ms": 160844.975634,
+        "restanteMs": 19155.024365999998,
+        "causa": "FIN",
+        "limiteEnsayoMs": 180000,
+        "esperados": 105,
+        "registrados": 105,
+        "maxActivos": 1,
+        "abortado": false,
+        "emisionFallida": false,
+        "estados": {
+          "EN_COLA": 0,
+          "EN_CURSO": 0,
+          "TERMINADO": 105,
+          "ERROR": 0,
+          "CANCELADO": 0
+        },
+        "fases": [
+          {
+            "nombre": "PREPARACION",
+            "inicioMs": 0.09884600000000887,
+            "finMs": 15053.369393,
+            "duracionMs": 15053.270547
+          },
+          {
+            "nombre": "MIGRACION_Y_FLUJOS",
+            "inicioMs": 15053.550951,
+            "finMs": 160727.01930100002,
+            "duracionMs": 145673.46835
+          },
+          {
+            "nombre": "LIMPIEZA",
+            "inicioMs": 160727.284332,
+            "finMs": 160844.414427,
+            "duracionMs": 117.13009500000044
+          }
+        ],
+        "alcance": "Ensayo sintético; duración de callbacks no identifica CPU ni causa. TAP determina aprobación.",
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "marcador": "FP_BROWSER_DIAGNOSTICO",
+        "version": 1,
+        "tipo": "CORTE",
+        "causa": "ABORTO",
+        "shaFuente": "357568a1afc00b60d8ca3c6a0fb9d41225412073",
+        "secuencia": 59,
+        "ms": 119990.69333800001,
+        "limiteEnsayoMs": 120000,
+        "concurrenciaEsperada": 2,
+        "abortado": true,
+        "emisionFallida": false,
+        "registrados": 32,
+        "maxCasosActivos": 2,
+        "estados": {
+          "EN_COLA": 3,
+          "EN_CURSO": 2,
+          "TERMINADO": 26,
+          "ERROR": 1,
+          "CANCELADO": 0
+        },
+        "fases": [
+          {
+            "nombre": "PREPARACION",
+            "inicioMs": 0.09566100000000688,
+            "finMs": 9122.656548,
+            "duracionMs": 9122.560887000001
+          }
+        ],
+        "certificaPruebas": false,
+        "autorizaProduccion": false,
+        "alcance": "Ensayo sintético. Cola y duración de callbacks no son CPU ni atribución causal; TAP determina aprobación."
+      }
+    ],
+    "reintentoSoloFallidosMismoSHA": true,
+    "codigoGatesCuotasTimeoutsCambiados": false,
+    "noCorrigeCausalmenteFragilidad": true
+  },
+  "artefacto": {
+    "zipBytes": 9792863,
+    "sha256": "d9a7c11cb74bdc0e0628329a10eaf96a5d0d94f21f460257f154a9c86197f49c",
+    "archivos": 88,
+    "capturas": [
+      {
+        "path": "modules/finanzas-personales/evidencias/capturas/r302-referencias-intento-v81-390.png",
+        "bytes": 118311,
+        "sha256": "313303dadc3430e617046b82b5184a237e30882436a4b72e69266b9dba40752c"
+      },
+      {
+        "path": "modules/finanzas-personales/evidencias/capturas/r302-referencias-intento-v81-768.png",
+        "bytes": 134658,
+        "sha256": "55b6146ba7dcc5057b100a6aa72c8df80c936e3baf6d84c933a40f32f16722d2"
+      },
+      {
+        "path": "modules/finanzas-personales/evidencias/capturas/r302-referencias-intento-v81-1440.png",
+        "bytes": 130307,
+        "sha256": "cd36243ee10bde343f7c3ee4c1ea9820a7032192912f1e0aa5f6d9a7f78e14dc"
+      }
+    ],
+    "id": 17285265988,
+    "venceUTC": "2026-12-26T01:54:45Z",
+    "retencionDias": 7,
+    "mismaCuenta": true,
+    "custodiaIndependiente": false,
+    "tresCapturasInspeccionadas": true
+  },
+  "publicacionCheckpoint": "Commit documental hijo de fuente; resolver SHA en Git y PR389"
+}

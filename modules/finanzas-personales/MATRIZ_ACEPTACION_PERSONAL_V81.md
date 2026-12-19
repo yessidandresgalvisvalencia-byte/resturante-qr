@@ -1,5 +1,21 @@
 # Matriz de aceptación y prioridad — revisión r110
 
+## Checkpoint vigente r302 — 18 de diciembre de 2026, Colombia
+
+Un bloque completo: copia cifrada del catálogo explícito de referencias propias, comprobantes disponibles y pendiente; apertura en memoria aislada que muestra originales sin leer/escribir destino, instalar fuentes ni cambiar caja. Confirmación, cancelación, frase retirada, doble clic y respuestas tardías aisladas por sesión/archivo/revisión. Máximo100 referencias/302pares/1MiB; no historial completo ni respaldo de preparación/MongoDB.
+
+Fuente `357568a1afc00b60d8ca3c6a0fb9d41225412073`, árbol `25d0cba8967213d32f85313854e81acba686a601`, implementación inicial `96f2dfd9dd282c6e6207f6cb58ded933ee933a44`, entrada `d0bc3d84a064658fb189f2afe398a0c34cda2295`. Base feature/finanzas-personales652126a03f19fbec3c529cad1e84bff11cd3699e; PR389 abierto/sin fusionar. Lease/force:false y árboles local/remoto iguales. Este checkpoint documental es hijo de la fuente.
+
+15casos nuevos;42/42 dirigidos,117/117 regresión de caché. CI exacta: [Seguridad50427977706](https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50427977706)4/4 intento1; [V8150427977721](https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50427977721)8/8 intento2. Módulo3931aprobadas/9omitidas/0fallos-cancelaciones (128133.031697ms), núcleo85/85, contratos61/61, ci:personal349/4omitidas. Mongo117/117 (140094.533181ms), backend33/33 (91863.860893ms), Chromium18/18 (112656.495492ms). AES/HTTP/JWT/Mongo: dueño ajeno rechazado, destino vacío sin writes, BSON/originales intactos,0HTTP añadido.
+
+Fallos conservados: suite local inicial3937 tuvo3926aprobadas/9omitidas/2fallos por contratos que exigían caché r301; corregidos a exigir r302. CI inicial96f2dfd falló4jobs, tres muestran esos dos contratos. En fuente357568a, Mongo117 aprobó pero backend intento1 tuvo26aprobadas/1fallo/6canceladas: espera30000ms del aviso C3 de operaciones pendientes y posterior presupuesto120000ms. Se reintentó solo fallidos, mismo SHA, sin cambiar código/gates/tiempos/cuotas. Segundo intento verde no identifica ni corrige causalmente la intermitencia.
+
+Tres capturas390/768/1440px verificadas CRC/SHA e inspección visual; botones nuevos legibles, geometría sin overflow observado. ZIP9792863bytes/88archivos SHA256`d9a7c11cb74bdc0e0628329a10eaf96a5d0d94f21f460257f154a9c86197f49c`, artefacto17285265988, vence2026-12-26T01:54:45Z, retención7d/misma cuenta sin custodia independiente. Paquete100 en Map:130277bytes/302pares; no cuota nativa, SLO ni dispositivo físico.
+
+Informe/aceptación en [COPIA_REFERENCIAS_INTENTO_V81.md](COPIA_REFERENCIAS_INTENTO_V81.md), resultados/IDs/hashes/diagnósticos en [evidencia r302](evidencias/COPIA_REFERENCIAS_INTENTO_R302.json). #407/--enforce1, custodio/anclas/backups-retención-acceso-claves separados/restauración aislada-RPO/RTO y roles/índices/validadores productivos siguen pendientes. npm0alertas producción/2moderadas desarrollo. Metadatos dirty sin causa demostrada; no forzar integración. Sin main/Empresarial/Blushéa, Render, datos reales ni costos nuevos.
+
+Siguiente: diagnosticar causalmente la intermitencia del aviso C3/presupuesto CI sin ampliar límites; después conservación/reanudación explícita del catálogo importado en ámbito separado, cuota nativa100 y evidencia real independiente de #407. Apertura actual no reinstala fuentes ni continúa pendientes automáticamente. Tarea activa; revisar HEAD/instrucciones/CI antes de reanudar.
+
 ## Checkpoint vigente r301 — 18 de diciembre de 2026, Colombia
 
 Un bloque completo: guardar con confirmación y listar referencias de comprobantes propios por UUID, máximo 100. Índice explícito, sin enumerar almacenamiento ni afirmar historial completo. Escrituras pendiente → original inmutable → índice; fallos parciales se retoman confirmando el mismo UUID. Cancelación y replay no escriben; sesión, propietario, literal y hash se validan; contradicciones bloquean sin reparar fuentes. Interfaz permite seleccionar sin consultar. Sin nuevos GET/POST ni efectos financieros.
