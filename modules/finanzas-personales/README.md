@@ -1,5 +1,7 @@
 # GRUK Finanzas Personales
 
+**r304 verificado18-dic:** conservar/retomar/reexportar copias de referencias aparte, sin instalar fuentes/caja;21 nuevos,128/128 dirigidos. Fuentec45d909 CI12/12 intento1;3957/9omitidas, Mongo117, backend33, Chromium18 y3capturas revisadas. Metadatos locales en texto plano, presupuesto/cuota nativa/#407 pendientes; sin merge/Render. [Informe](COPIAS_REFERENCIAS_CONSERVADAS_V81.md) y [evidencia](evidencias/COPIAS_REFERENCIAS_CONSERVADAS_R304.json).
+
 **r303 verificado18-dic:** corregida carrera que borraba aviso C3 bloqueado tras actualizar; sin consulta/caja, con estado actual y descarte de respuestas antiguas. Fuente67071a0: CI12/12 (V81intento2);3936/9omitidas, Mongo117, backend33, Chromium18.5 nuevos,81/81 regresión. Fallos previos conservados; presupuesto global/#407/cuota nativa pendientes. Sin merge/Render. [Informe](AVISO_C3_INVALIDACION_V81.md) y [evidencia](evidencias/AVISO_C3_INVALIDACION_R303.json).
 
 **r302 verificado18-dic:** copia cifrada de referencias/comprobantes y revisión aislada sin instalar fuentes/caja. Fuente357568a:12/12 CI (V81intento2);3931/9omitidas, Mongo117, backend33, Chromium18.15 nuevos. Fallos previos conservados; intermitencia C3/cuota nativa/#407 pendientes. Sin merge/Render. [Informe](COPIA_REFERENCIAS_INTENTO_V81.md) y [evidencia](evidencias/COPIA_REFERENCIAS_INTENTO_R302.json).
