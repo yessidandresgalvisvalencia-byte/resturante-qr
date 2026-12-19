@@ -1,8 +1,9 @@
 "use strict";
 const path=require("node:path"),{fileURLToPath}=require("node:url");
+const {crearVentanaCpu,ventanaCpuSegura}=require("./ventanaCpuPerfilBrowserPersonal");
 const INTERVALO_US=1000,VENTANA_MS=30000,MAX_NODOS=100000,MAX_MUESTRAS=1000000;
 const CATEGORIAS=Object.freeze(["RAIZ","INACTIVO","RECOLECCION","PROGRAMA","NODE_INTERNO","BCRYPT_PRINCIPAL","MONGOOSE","MONGODB_BSON","PLAYWRIGHT","PERSONAL","ENSAYO_PERSONAL","OTRAS_DEPENDENCIAS","OTRO"]);
-const DETALLES=Object.freeze(["ESTRUCTURA","NODOS","RELACIONES","ANCESTROS","RAIZ","MUESTRAS","PESOS","PESO_NO_ENTERO","PESO_NEGATIVO","SUMA_PESO_INSEGURA"]),ETAPAS=Object.freeze(["CONECTAR","HABILITAR","INTERVALO","INICIAR","DETENER","RESUMIR","DESHABILITAR","DESCONECTAR"]);
+const DETALLES=Object.freeze(["ESTRUCTURA","NODOS","RELACIONES","ANCESTROS","RAIZ","MUESTRAS","PESOS","PESO_NO_ENTERO","PESO_NEGATIVO","SUMA_PESO_INSEGURA","ORDEN_CPU","RELOJ_CPU","CONTADOR_CPU"]),ETAPAS=Object.freeze(["CONECTAR","HABILITAR","INTERVALO","INICIAR","DETENER","RESUMIR","DESHABILITAR","DESCONECTAR","MEDIR_CPU"]);
 const entero=n=>Number.isSafeInteger(n)&&n>=0;
 function categoria(frame,raiz){
  if(!frame||typeof frame.url!=="string"||typeof frame.functionName!=="string")throw Error();
@@ -45,12 +46,13 @@ function resumirPerfil(profile,{raiz=process.cwd()}={}){
   return{version:1,disponible:true,ambito:"AISLADO_V8_PRINCIPAL_SIN_HILOS_NATIVOS_NI_HIJOS",intervaloSolicitadoUs:INTERVALO_US,duracionPerfilUs:profile.endTime-profile.startTime,muestras:profile.samples.length,pesoTotalUs,grupos:CATEGORIAS.map(c=>grupos[c]),pesosSonCpu:false,pilasSonAditivas:false,atribuyeCaso:false,incluyeObservador:true,certificaPruebas:false,autorizaProduccion:false};
  }catch{throw Object.assign(Error("PERFIL_MUESTREO_INVALIDO"),{detalle});}
 }
-function crearPerfilMuestreo({sesion,raiz=process.cwd()}={}){
+function crearPerfilMuestreo({sesion,raiz=process.cwd(),ventanaCpu=crearVentanaCpu()}={}){
  if(!sesion||typeof sesion.connect!=="function"||typeof sesion.post!=="function"||typeof sesion.disconnect!=="function")throw TypeError("PERFIL_MUESTREO_CONFIGURACION_INVALIDA");
+ if(typeof ventanaCpu?.tomar!=="function"||typeof ventanaCpu?.resumen!=="function")throw TypeError("PERFIL_MUESTREO_CONFIGURACION_INVALIDA");
  let iniciado=false,terminado=false,inicioPromesa,finPromesa,desconectado=false;
  function desconectar(){if(desconectado)return;desconectado=true;sesion.disconnect();}
- function iniciar(){if(inicioPromesa)return inicioPromesa;if(terminado)return Promise.reject(Error("PERFIL_MUESTREO_CERRADO"));inicioPromesa=(async()=>{try{sesion.connect();await sesion.post("Profiler.enable");await sesion.post("Profiler.setSamplingInterval",{interval:INTERVALO_US});await sesion.post("Profiler.start");iniciado=true;return true;}catch{terminado=true;try{desconectar();}catch{}throw Error("PERFIL_MUESTREO_NO_DISPONIBLE");}})();return inicioPromesa;}
- function finalizar(){if(finPromesa)return finPromesa;finPromesa=(async()=>{let etapa="DETENER";try{if(inicioPromesa)await inicioPromesa;if(!iniciado||terminado)throw Error();terminado=true;const r=await sesion.post("Profiler.stop");etapa="RESUMIR";const dto=resumirPerfil(r.profile,{raiz});etapa="DESHABILITAR";await sesion.post("Profiler.disable");etapa="DESCONECTAR";desconectar();return dto;}catch(e){terminado=true;try{desconectar();}catch{}throw Object.assign(Error("PERFIL_MUESTREO_NO_DISPONIBLE"),{etapa,detalle:DETALLES.includes(e?.detalle)?e.detalle:"NO_CLASIFICADO"});}})();return finPromesa;}
+ function iniciar(){if(inicioPromesa)return inicioPromesa;if(terminado)return Promise.reject(Error("PERFIL_MUESTREO_CERRADO"));inicioPromesa=(async()=>{let etapa="CONECTAR";try{sesion.connect();etapa="HABILITAR";await sesion.post("Profiler.enable");etapa="INTERVALO";await sesion.post("Profiler.setSamplingInterval",{interval:INTERVALO_US});etapa="MEDIR_CPU";ventanaCpu.tomar("ANTES_INICIAR");etapa="INICIAR";await sesion.post("Profiler.start");etapa="MEDIR_CPU";ventanaCpu.tomar("DESPUES_INICIAR");iniciado=true;return true;}catch(e){terminado=true;try{desconectar();}catch{}throw Object.assign(Error("PERFIL_MUESTREO_NO_DISPONIBLE"),{etapa,detalle:DETALLES.includes(e?.detalle)?e.detalle:"NO_CLASIFICADO"});}})();return inicioPromesa;}
+ function finalizar(){if(finPromesa)return finPromesa;finPromesa=(async()=>{let etapa="DETENER";try{if(inicioPromesa)await inicioPromesa;if(!iniciado||terminado)throw Error();terminado=true;etapa="MEDIR_CPU";ventanaCpu.tomar("ANTES_DETENER");etapa="DETENER";const r=await sesion.post("Profiler.stop");etapa="MEDIR_CPU";ventanaCpu.tomar("DESPUES_DETENER");const ventana=ventanaCpuSegura(ventanaCpu.resumen());etapa="RESUMIR";const dto=resumirPerfil(r.profile,{raiz});etapa="DESHABILITAR";await sesion.post("Profiler.disable");etapa="DESCONECTAR";desconectar();return{...dto,ventanaCpuProceso:ventana};}catch(e){terminado=true;try{desconectar();}catch{}throw Object.assign(Error("PERFIL_MUESTREO_NO_DISPONIBLE"),{etapa,detalle:DETALLES.includes(e?.detalle)?e.detalle:"NO_CLASIFICADO"});}})();return finPromesa;}
  return{iniciar,finalizar};
 }
 function crearCortePerfil({perfil,emitir,fallar,programar=setTimeout,cancelar=clearTimeout}){

@@ -1,5 +1,11 @@
 # Continuidad y aceptación de Finanzas Personales V81
 
+## Checkpoint r310 en validación — 19 de diciembre de 2026, Colombia
+
+Un bloque de cuatro lecturas CPU/reloj alrededor de start/stop V8: interior/exterior/bordes observados no atómicos, whitelist y conservación, fallo cerrado e idempotencia. Incluye hilos nativos del proceso pero no los atribuye; pesos V8 siguen sin ser CPU.19nuevas/dirigida final101/101 (3976.095878ms),ci:personal349/4omitidas (7328.322828ms); amplia4082/9omitidas/0fallos-cancelaciones (225875.907658ms); CI exacta pendiente. Entrada521a553cadc471f752a526ecb2019f080d049aec/base652126a03f19fbec3c529cad1e84bff11cd3699e; PR389/#407 abiertos. [Plan/criterios/límites](VENTANA_CPU_PERFIL_V81.md). No afirma resolver timeout o rechazo anterior. Backend/normalizador/golden/casos/autenticación/límites/gates intactos.
+
+Siguiente: interpretar ventanas del SHA exacto sin restar pesos V8 ni asignar CPU a bcrypt; investigación causal y claves/retención/evidencia independiente real #407. Sin merge/Render/datos reales. Tarea activa.
+
 ## Checkpoint vigente r309 — 19 de diciembre de 2026, Colombia
 
 Un bloque completo: perfil por muestreo V8 del ensayo sintético, categorías fijas/hojas/pilas inclusivas, corte parcial objetivo30s sin detener pruebas, ciclo idempotente y códigos seguros ante fallo.31pruebas nuevas; tres turnos reales mantienen45ms solicitados y exigencia de muestra. [Plan, aceptación, fallos y lectura limitada](PERFIL_MUESTREO_ENSAYO_V81.md); [evidencia del SHA](evidencias/PERFIL_MUESTREO_ENSAYO_R309.json).
