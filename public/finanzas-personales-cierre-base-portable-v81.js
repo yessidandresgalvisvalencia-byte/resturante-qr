@@ -114,6 +114,37 @@
     return{version:1,usuarioId:u,yaConservada:anterior!==null,cifradoConservado:true,modificaCaja:false,restauraFuentes:false,certificaRecuperacionProduccion:false};
    });
   }
+  const VERSIONES_CIFRADAS="gruk.fp.cierreBase.versionesReferenciasCifradas.v1:";
+  async function capturarVersionesCifradas(t,v=()=>true){
+   exigir(v);const u=usuario(t),i=await leerIndice(t,v,VERSIONES_CIFRADAS);if(i.raw!==null&&JSON.stringify(i.a)!==i.raw)throw fallo();
+   const pares=new Map([[i.k,i.raw]]),leer=k=>{exigir(v);const raw=almacenamiento.getItem(k);if(pares.has(k)&&pares.get(k)!==raw)throw fallo();pares.set(k,raw);return raw;},estable=()=>v()&&[...pares].every(([k,raw])=>almacenamiento.getItem(k)===raw),filas=[];
+   async function revisar(raw){archivoReferencias(raw);const sobre=JSON.parse(raw);if(!campos(sobre,"cifrado,datos,iteraciones,iv,kdf,sal,version")||sobre.version!=="GRUK_FP_DIARIO_LOCAL_AES_GCM_V1"||sobre.cifrado!=="AES-256-GCM"||sobre.kdf!=="PBKDF2-SHA256"||sobre.iteraciones!==600000)throw fallo();for(const [s,min,max]of [[sobre.sal,16,16],[sobre.iv,12,12],[sobre.datos,17,MAX+16]]){if(typeof s!=="string"||s.length%4||!/^[A-Za-z0-9+/]*={0,2}$/.test(s))throw fallo();const b=atob(s);if(btoa(b)!==s||b.length<min||b.length>max)throw fallo();}const huella=await digerir(raw);exigir(estable);if(!hex(huella))throw fallo();return{huella,bytes:bytes(raw),raw};}
+   for(const e of i.a.entradas){const f=await revisar(leer(i.k+":original:"+e.huella));if(f.huella!==e.huella||f.bytes!==e.bytes)throw fallo();filas.push({...f,pendienteConservacion:false});}
+   const kp=i.k+":pendiente",pendienteRaw=leer(kp);let pendiente=null;
+   if(pendienteRaw!==null){pendiente=await revisar(pendienteRaw);const raw=leer(i.k+":original:"+pendiente.huella),e=i.a.entradas.find(e=>e.huella===pendiente.huella);if(raw!==null&&raw!==pendienteRaw||e&&(raw!==pendienteRaw||e.bytes!==pendiente.bytes))throw fallo();if(!e){if(i.a.entradas.length>=20||i.total+pendiente.bytes>MAX)throw fallo();filas.push({...pendiente,pendienteConservacion:true});}}
+   exigir(estable);return{u,i,kp,pendienteRaw,pendiente,filas,pares,estable};
+  }
+  // Inventario por huellas locales: no autentica contenido, dueño cifrado ni historia completa.
+  async function listarVersionesReferenciasCifradas(t,v=()=>true){const c=await capturarVersionesCifradas(t,v);return c.filas.map(({huella,bytes,pendienteConservacion})=>({huella,bytes,pendienteConservacion,soloInventario:true,contenidoVerificado:false}));}
+  async function conservarVersionReferenciasCifrada(t,raw,frase,confirmado=false,v=()=>true){
+   if(confirmado!==true)throw fallo();exigir(v);const u=usuario(t);archivoReferencias(raw);
+   return A.crearArchivo({almacenamiento,digerir}).exclusivo(u,async()=>{
+    await copiaReferenciasIntento.abrir(t,raw,frase,v);exigir(v);const h=await digerir(raw);if(!hex(h))throw fallo();exigir(v);
+    const c=await capturarVersionesCifradas(t,v),k=c.i.k+":original:"+h,previo=almacenamiento.getItem(k),e=c.i.a.entradas.find(e=>e.huella===h),conocidos=new Map(c.pares);conocidos.set(k,previo);
+    const estable=()=>c.estable()&&[...conocidos].every(([key,r])=>almacenamiento.getItem(key)===r),ahora=()=>exigir(estable);ahora();if(previo!==null&&previo!==raw||e&&(previo!==raw||e.bytes!==bytes(raw)))throw fallo();
+    if(!e){if(c.i.a.entradas.length>=20||c.i.total+bytes(raw)>MAX||c.pendiente&&!c.i.a.entradas.some(e=>e.huella===c.pendiente.huella)&&c.pendiente.huella!==h)throw fallo();
+     const escribir=(key,r)=>{ahora();if(conocidos.get(key)===r)return;almacenamiento.setItem(key,r);if(almacenamiento.getItem(key)!==r)throw fallo();conocidos.set(key,r);if(c.pares.has(key))c.pares.set(key,r);ahora();};
+     escribir(c.kp,raw);escribir(k,raw);escribir(c.i.k,JSON.stringify({...c.i.a,entradas:[...c.i.a.entradas,{huella:h,bytes:bytes(raw)}]}));
+    }
+    const final=await capturarVersionesCifradas(t,estable);ahora();if(!final.filas.some(f=>f.huella===h&&f.raw===raw&&!f.pendienteConservacion))throw fallo();return{huella:h,bytes:bytes(raw),yaConservada:!!e,pendienteConservacion:false,modificaCaja:false,restauraFuentes:false};
+   });
+  }
+  async function abrirVersionReferenciasCifrada(t,h,frase,v=()=>true){
+   if(!hex(h))throw fallo();const c=await capturarVersionesCifradas(t,v),f=c.filas.find(f=>f.huella===h);if(!f)throw fallo();const r=await copiaReferenciasIntento.abrir(t,f.raw,frase,c.estable);exigir(c.estable);return{...r,versionCifrada:h,pendienteConservacion:f.pendienteConservacion};
+  }
+  async function extraerVersionReferenciasCifrada(t,h,frase,v=()=>true){
+   if(!hex(h))throw fallo();const c=await capturarVersionesCifradas(t,v),f=c.filas.find(f=>f.huella===h);if(!f)throw fallo();await abrirVersionReferenciasCifrada(t,h,frase,c.estable);exigir(c.estable);return f.raw;
+  }
   const COPIAS_REFERENCIAS="gruk.fp.cierreBase.copiasReferencias.v1:";
   async function capturarCopiasReferencias(t,v=()=>true){
    const u=usuario(t),i=await leerIndice(t,v,COPIAS_REFERENCIAS);if(i.raw!==null&&JSON.stringify(i.a)!==i.raw)throw fallo();const pares=new Map([[i.k,i.raw]]),leer=k=>{if(!v())throw fallo();const raw=almacenamiento.getItem(k);if(pares.has(k)&&pares.get(k)!==raw)throw fallo();pares.set(k,raw);return raw;},estable=()=>v()&&[...pares].every(([k,r])=>almacenamiento.getItem(k)===r),filas=[];
@@ -377,7 +408,7 @@
    const r=await A.crearArchivo({almacenamiento,digerir}).incorporar(u,ds,rs,j.recibo,estable);
    if(!estable())throw fallo();return{...r,consultaPropiaNueva:true,revisionHuella:revision.huella};
   }
-  return{conservarArchivoReferenciasCifrado,abrirArchivoReferenciasCifrado,extraerArchivoReferenciasCifrado,retomarCopiasReferencias,conservarCopiaReferencias,exportarCopiaReferenciasConservada,extraerReferenciasIntento,validarCopiaReferenciasIntento,exportarReferenciasIntento:copiaReferenciasIntento.exportar,abrirReferenciasIntento:copiaReferenciasIntento.abrir,listarReferenciasIntento,guardarReferenciaIntento,leerIntentoRescate,exportarIntentoRescate,abrirIntentoRescate:copiaIntentoRescate.abrir,adoptarRescate,extraerRescate,exportarRescate:cifradoRescate.exportar,retomarRescates:(t,v=()=>true)=>retomar(t,v,RESCATES),archivarPreparacionV2,conservarPreparacionArchivoV2,retomarPreparacionesArchivoV2,prepararRevalidacionV2,verificarConservacionV2,extraerColeccion,exportarColeccion:cifradoColeccion.exportar,retomarColecciones:(t,v=()=>true)=>retomar(t,v,COLECCIONES),seleccionarRevisionColeccion,extraer,extraerPaginas,extraerRevision,exportarRevision,prepararArchivo,archivar,validar,exportarPaginas:cifradoPaginas.exportar,exportar:cifrado.exportar,abrir,conservar,retomar,incorporar};
+  return{listarVersionesReferenciasCifradas,conservarVersionReferenciasCifrada,abrirVersionReferenciasCifrada,extraerVersionReferenciasCifrada,conservarArchivoReferenciasCifrado,abrirArchivoReferenciasCifrado,extraerArchivoReferenciasCifrado,retomarCopiasReferencias,conservarCopiaReferencias,exportarCopiaReferenciasConservada,extraerReferenciasIntento,validarCopiaReferenciasIntento,exportarReferenciasIntento:copiaReferenciasIntento.exportar,abrirReferenciasIntento:copiaReferenciasIntento.abrir,listarReferenciasIntento,guardarReferenciaIntento,leerIntentoRescate,exportarIntentoRescate,abrirIntentoRescate:copiaIntentoRescate.abrir,adoptarRescate,extraerRescate,exportarRescate:cifradoRescate.exportar,retomarRescates:(t,v=()=>true)=>retomar(t,v,RESCATES),archivarPreparacionV2,conservarPreparacionArchivoV2,retomarPreparacionesArchivoV2,prepararRevalidacionV2,verificarConservacionV2,extraerColeccion,exportarColeccion:cifradoColeccion.exportar,retomarColecciones:(t,v=()=>true)=>retomar(t,v,COLECCIONES),seleccionarRevisionColeccion,extraer,extraerPaginas,extraerRevision,exportarRevision,prepararArchivo,archivar,validar,exportarPaginas:cifradoPaginas.exportar,exportar:cifrado.exportar,abrir,conservar,retomar,incorporar};
  }
  function montar({documento,tokenActual,copia,guardarArchivo,confirmar,invalidar=()=>{},seleccionarIntento=()=>{}}){
   const $=id=>documento.getElementById(id),descargarRescate=$("cierreRescateDescargar"),retomarRescates=$("cierreRescateRetomar"),prepararV2=$("cierrePreparacionV2Conservar"),retomarV2=$("cierrePreparacionV2Retomar"),conservacionV2=$("cierreConservacionV2"),descargarColeccion=$("cierreColeccionDescargar"),retomarColecciones=$("cierreColeccionRetomar"),archivarCatalogo=$("cierreCopiaArchivarCatalogo"),descargarPaginas=$("cierreCopiaDescargarPaginas"),descargar=$("cierreCopiaDescargar"),abrir=$("cierreCopiaAbrir"),conservar=$("cierreCopiaConservar"),retomar=$("cierreCopiaRetomar"),frase=$("cierreCopiaFrase"),archivo=$("cierreCopiaArchivo"),estado=$("cierreCopiaEstado"),vista=$("cierreCopiaVista");if(![descargar,abrir,conservar,retomar,frase,archivo,estado,vista].every(Boolean))return null;

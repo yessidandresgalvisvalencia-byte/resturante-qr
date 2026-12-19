@@ -1,5 +1,12 @@
 # Continuidad y aceptación de Finanzas Personales V81
 
+## Checkpoint r306 en validación — 19 de diciembre de 2026, Colombia
+
+Un bloque: versiones cifradas separadas de referencias, selección/apertura tras recarga y descarga literal con frase/propietario de cada archivo. Hasta20/8MiB de originales y2MiB por archivo; tres escrituras recuperables, originales previos intactos, replay sin writes y pendiente retomable solo con mismo archivo. Inventario por huellas locales no autentica contenido/dueño: cada apertura usa AES existente y contrato completo, sin instalar fuentes ni caja. Entrada204ad70b993bc5cacfbe5c12b39564f487a2e8aa, base652126a03f19fbec3c529cad1e84bff11cd3699e; PR389/#407 abiertos.22nuevos (18API+4UI),62/62 dirigidos; fallo inicial de formato de pendiente corregido. CI/fuente exactos pendientes hasta checkpoint. [Plan/aceptación/límites](VERSIONES_REFERENCIAS_CIFRADAS_V81.md).
+
+No elimina ni cifra automáticamente copias previas, no implementa retención durable ni custodia independiente. #407/--enforce1 siguen bloqueando; sin merge ni Render. Siguiente: CI/evidencia, perfilado causal/cuota nativa100 y gestión de claves/retención con consentimiento; evidencia independiente real. Tarea activa.
+
+
 ## Checkpoint vigente r305 — 19 de diciembre de 2026, Colombia
 
 Un bloque completo: archivo de referencias cifrado local, apertura solo en memoria tras recarga y descarga del literal original. Un archivo/2MiB por dueño, confirmación, frase/dueño/contrato antes de guardar y en replay; una sola clave nueva sin frase ni paquete descifrado. Rechaza reemplazar incluso un archivo inválido previo. Cuota antes/después/ignorada conserva solo lo durable, sin rollback ni borrado. Mutex cooperativo; no CAS contra escritor ajeno. Fuentes activas y copias anteriores intactas, sin caja ni HTTP financiero nuevos. UI por sesión, doble clic/respuestas tardías, limpieza/logout retiran vista y conservan ciphertext. No queda seleccionada una apertura cifrada para guardado plano anterior.
