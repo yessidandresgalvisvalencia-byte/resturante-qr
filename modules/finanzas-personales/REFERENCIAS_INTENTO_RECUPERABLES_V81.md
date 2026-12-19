@@ -1,5 +1,21 @@
 # Referencias recuperables de comprobantes propios — r301
 
+## Checkpoint vigente r301 — 18 de diciembre de 2026, Colombia
+
+Un bloque completo: guardar con confirmación y listar referencias de comprobantes propios por UUID, máximo 100. Índice explícito, sin enumerar almacenamiento ni afirmar historial completo. Escrituras pendiente → original inmutable → índice; fallos parciales se retoman confirmando el mismo UUID. Cancelación y replay no escriben; sesión, propietario, literal y hash se validan; contradicciones bloquean sin reparar fuentes. Interfaz permite seleccionar sin consultar. Sin nuevos GET/POST ni efectos financieros.
+
+Fuente publicada `059c8906420c4b798c559f4ca976db721542466f`, árbol `defa884b23f17ed1c29c4de821be799af09cb9d0`, padre `a03dc708d99b2050a82085671e3f3be7142806ed`. Base feature/finanzas-personales `652126a03f19fbec3c529cad1e84bff11cd3699e`; PR389 abierto, sin integrar. Publicación con lease y force:false. Este checkpoint documental es hijo de la fuente y conserva su evidencia.
+
+Aceptación del bloque: API24/24, interfaz27/27 (30 casos nuevos); 9 escenarios de fallo de escritura incluidos, límite100/101 sin truncar, originales literales, aislamiento/sesión/replay y recarga aprobados. CI del SHA exacto: [V81, intento2, 8/8](https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50386227515) y [Seguridad, intento1, 4/4](https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50386227466). Módulo3916 aprobadas/9 omitidas/0 fallos (207115.205972ms), core85/85, contratos61/61; ci:personal349/4 omitidas; Mongo117/117 (134914.898468ms), backend33/33 (87882.872705ms), Chromium18/18 (116752.142456ms). Ensayo JWT/HTTP/Mongo confirma BSON intacto y cero consultas/escrituras financieras agregadas.
+
+Incidencia conservada: V81 intento1 aprobó Mongo117 pero backend tuvo30 aprobadas/3 canceladas por presupuesto120000ms; no se cuenta aprobado. Reintento individual devolvió403 porque workflow seguía activo; al terminar se reintentaron únicamente fallidos, mismo SHA, sin cambios de código/gates/timeout/cuotas. Segundo intento verde no corrige causalmente la fragilidad. Diagnósticos, métricas, IDs y límites en [evidencia r301](evidencias/REFERENCIAS_INTENTO_RECUPERABLES_R301.json).
+
+Capturas de390/768/1440px verificadas por firma/CRC/SHA e inspección visual; tres PNG versionados bajo evidencias/capturas/r301-referencias-intento-v81-*.png, sin overflow observado. ZIP9674462bytes/88archivos SHA256 `929aa2bc977754c9a8a465317293ba902a7ea3615b059d2e45d161f00de0cdaf`, artefacto17266304498, vence25-dic20:56:08UTC: retención7d misma cuenta, sin custodia independiente ni dispositivos físicos.
+
+Límites y gates: #407 abierto; --enforce sale1 por evidencia real pendiente. Roles/índices/anclas y copias independientes/restauración aislada productiva no certificados. Producción0 alertas npm; desarrollo2 moderadas pendientes. 100 referencias se midieron en Map (13765bytes de índice), sin certificar cuota nativa; preparación100 continúa pendiente de perfilado y presupuesto. El catálogo aún no viaja en copia cifrada; sessionStorage puede perderse; no hay CAS contra escritores no cooperativos. GitHub informa dirty/mergeable:false sin rutas de conflicto demostradas. Sin merge, Render, datos reales ni costos nuevos.
+
+Siguiente bloque: exportación cifrada del catálogo y rescate aislado sin sobrescribir fuentes; después perfilado causal de CI y cuota nativa100, resolver metadatos de integración y obtener evidencia independiente real de #407. Mantener gates y revisar HEAD/CI/instrucciones antes de reanudar.
+
 18 de diciembre de 2026, Colombia. Solo Personal. Entrada a03dc708d99b2050a82085671e3f3be7142806ed, árbol4ac04cf31d93fb0ad358bb704cf25bb8bb2fc4e5; PR389 abierto/sin fusionar hacia feature/finanzas-personales/base652126a03f19fbec3c529cad1e84bff11cd3699e. CI de entrada50380324647 success. #407 es issue abierto/cuatro comentarios históricos, sin nueva evidencia independiente. Instrucciones suministradas, continuidad, matriz y CI revisados; no AGENTS.md físico. Gasto inteligente sigue exigiendo saldo conciliado, obligaciones confirmadas, fecha futura verificable e importe del próximo ingreso; no se repitieron cambios ya cubiertos.
 
 ## Un bloque funcional
