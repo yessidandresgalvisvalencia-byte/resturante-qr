@@ -1,5 +1,12 @@
 # Continuidad y aceptación de Finanzas Personales V81
 
+## Checkpoint r308 en validación — 19 de diciembre de 2026, Colombia
+
+Un bloque de observabilidad: CPU/ELU/memoria actual/histograma nativo20ms del proceso Node del ensayo, optin solo en paso backend CI. Whitelist segura, fallos/cierre/aborto sin secretos ni aserciones suprimidas; no atribuye CPU a casos concurrentes o hijos.20nuevos,41/41 dirigidos; baseline21/21. Backend protegido/normalizador/casos32/límites120000/180000ms/concurrencia2/cuotas/gates intactos. No se afirma resuelto el timeout. Entrada9f4580fbdf3a66844e20aa03c7caabee136a6ebf/base652126a03f19fbec3c529cad1e84bff11cd3699e, PR389/#407 abiertos. [Plan/aceptación/límites](RECURSOS_PROCESO_ENSAYO_V81.md). Suite amplia y CI exacta pendientes hasta checkpoint.
+
+Siguiente: interpretar recursos y seleccionar hipótesis/cambio causal verificable; claves/retención y evidencia independiente real de #407. Sin merge ni Render, código financiero y datos reales intactos. Tarea activa.
+
+
 ## Checkpoint vigente r307 — 19 de diciembre de 2026, Colombia
 
 Un bloque completo: escrituras de referencias, copias separadas, archivo único y versiones cifradas con lectura inmediata/códigos seguros; cuota agotada, escritura no disponible/no confirmada o sin verificación. No filtra mensaje interno/clave/frase/cause, no borra ni hace rollback destructivo; conserva parciales e identidad del adaptador/mutex. UI distingue fallos y orienta listar/abrir/descargar lo verificable antes de retomar mismo archivo/UUID, sin sugerir borrados ni afirmar éxito financiero. Frase retirada y errores tardíos descartados por sesión. No cambia adopción/rotación/ledger ni toda la gestión de errores de la aplicación.

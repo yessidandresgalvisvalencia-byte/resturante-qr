@@ -466,6 +466,7 @@ jobs:
           "$RUNNER_TEMP/fp-browser-backend/node_modules/.bin/playwright" install --with-deps chromium
       - name: Probar navegador contra rutas reales y MongoDB autorizado
         env:
+          FP_BROWSER_RECURSOS_DIAGNOSTICO: "1"
           NODE_ENV: test
           FP_BROWSER_BACKEND_MONGO_URI: mongodb://127.0.0.1:27018/gruk_v81_test_browser_personal
           FP_PLAYWRIGHT_MODULE: ${{ runner.temp }}/fp-browser-backend/node_modules/playwright
