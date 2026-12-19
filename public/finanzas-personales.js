@@ -219,7 +219,9 @@ function invalidarTrasRecuperarDiario(){
 function invalidarAutorizacionDisponible(){
  $("evaluarCompra")?.onclick?.invalidar?.();
  if(typeof revisionPreguntaPersonal!=="undefined")revisionPreguntaPersonal++;
- const consejo=$("answer");if(consejo)consejo.textContent="No actualizado. Consulta de nuevo tras verificar tus operaciones.";
+ // Invalidar siempre retira asesoría y cancela respuestas anteriores. El bloqueo actual sigue visible.
+ let bloqueoActual=false;try{bloqueoActual=!!token&&!$("app").hidden&&typeof api==="function"&&api.estadoFinanciero?.()?.bloqueada===true;}catch{bloqueoActual=!!token&&!$("app").hidden;}
+ const consejo=$("answer");if(consejo)consejo.textContent=bloqueoActual?"Hay operaciones financieras pendientes o sin verificar. Confirma su resultado antes de consultar recomendaciones.":"No actualizado. Consulta de nuevo tras verificar tus operaciones.";
  for(const id of ["hDisponibleHoy","hDisponible"]){const el=$(id);if(el)el.textContent="No actualizado";}
  const decisiones=$("homeDecisions");if(decisiones)decisiones.textContent="Pendiente de verificar los datos actuales. No hay una recomendación de gasto confirmada.";
  const explicacion=$("metricExplanation");if(explicacion)explicacion.hidden=true;
