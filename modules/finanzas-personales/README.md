@@ -2,9 +2,9 @@
 
 ## Checkpoint r311 en validación — 19 de diciembre de 2026, Colombia
 
-Un bloque prioritario de protección de respaldos: FD3 exige lectura32bytes/EOF/identidad-metadatos-permisos estables y conteos válidos, sin reparar/escribir originales. Fallos cierran descriptores, limpian copias y bloquean servicios previos a efectos.24nuevas/dirigida55/55; primera pasada arnés31/24fallos por require relativo corregida. ci:personal349/4omitidas (5400.311342ms); amplia4106/9omitidas/0fallos-cancelaciones (237303.595165ms); CI exacta pendiente. Entradae80bcc4820026b8270b18c2fa9e156e77a2ac7cb/base652126a03f19fbec3c529cad1e84bff11cd3699e; PR389/#407 abiertos. [Plan/aceptación/límites](LECTURA_ESTABLE_LLAVE_RESPALDO_V81.md). Se prioriza riesgo concreto de recuperación; métricas CPU/timeout/rechazo anteriores siguen pendientes, sin declarar arreglo.
+Dos bloques: FD3 estable/32bytes/EOF/metadatos y rechazo previo a servicios; cronología V8 reconstruida/ordenada con muestras conservadas y anomalías explícitas.24+8pruebas nuevas; FD3 dirigida55/55 y conjunta89/89. Fuente inicial088e5aee21d319beb44daa057da6ee9c8773721f tuvo módulo4106/9omitidas pero perfil RESUMIR/PESO_NEGATIVO; no CI verde. Corrección temporal sustentada en protocolo/modelo CPU DevTools, sin truncar/clamp/descartar ni tocar gates. [Llave/aceptación](LECTURA_ESTABLE_LLAVE_RESPALDO_V81.md), [cronología/fuentes/límites](CRONOLOGIA_PERFIL_V81.md). Nueva amplia/CI exacta pendientes. Base652126a03f19fbec3c529cad1e84bff11cd3699e; PR389/#407 abiertos.
 
-Siguiente: custodia/retención y material de recuperación por descriptor con evidencia real; no certificados de recuperación, merge/Render/datos reales. Gates y escenarios intactos. Tarea activa.
+Siguiente: validar datos temporales del SHA corregido y conservar evidencia; custodia/retención y material de recuperación. Timeout/reloj físico no resueltos por normalizar orden. Sin merge/Render/datos reales, escenarios/presupuestos intactos. Tarea activa.
 
 ## Checkpoint vigente r310 — 19 de diciembre de 2026, Colombia
 

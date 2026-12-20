@@ -3,7 +3,7 @@ const path=require("node:path"),{fileURLToPath}=require("node:url");
 const {crearVentanaCpu,ventanaCpuSegura}=require("./ventanaCpuPerfilBrowserPersonal");
 const INTERVALO_US=1000,VENTANA_MS=30000,MAX_NODOS=100000,MAX_MUESTRAS=1000000;
 const CATEGORIAS=Object.freeze(["RAIZ","INACTIVO","RECOLECCION","PROGRAMA","NODE_INTERNO","BCRYPT_PRINCIPAL","MONGOOSE","MONGODB_BSON","PLAYWRIGHT","PERSONAL","ENSAYO_PERSONAL","OTRAS_DEPENDENCIAS","OTRO"]);
-const DETALLES=Object.freeze(["ESTRUCTURA","NODOS","RELACIONES","ANCESTROS","RAIZ","MUESTRAS","PESOS","PESO_NO_ENTERO","PESO_NEGATIVO","SUMA_PESO_INSEGURA","ORDEN_CPU","RELOJ_CPU","CONTADOR_CPU"]),ETAPAS=Object.freeze(["CONECTAR","HABILITAR","INTERVALO","INICIAR","DETENER","RESUMIR","DESHABILITAR","DESCONECTAR","MEDIR_CPU"]);
+const DETALLES=Object.freeze(["ESTRUCTURA","NODOS","RELACIONES","ANCESTROS","RAIZ","MUESTRAS","PESOS","PESO_NO_ENTERO","PESO_NEGATIVO","SUMA_PESO_INSEGURA","TIMESTAMP_INSEGURO","TIMESTAMP_FUERA_VENTANA","ORDEN_CPU","RELOJ_CPU","CONTADOR_CPU"]),ETAPAS=Object.freeze(["CONECTAR","HABILITAR","INTERVALO","INICIAR","DETENER","RESUMIR","DESHABILITAR","DESCONECTAR","MEDIR_CPU"]);
 const entero=n=>Number.isSafeInteger(n)&&n>=0;
 function categoria(frame,raiz){
  if(!frame||typeof frame.url!=="string"||typeof frame.functionName!=="string")throw Error();
@@ -37,13 +37,26 @@ function resumirPerfil(profile,{raiz=process.cwd()}={}){
    ancestros.set(id,[...new Set(cadena)]);
   }
   detalle="RAIZ";if([...nodos.keys()].filter(id=>!padres.has(id)).length!==1)throw Error();
-  let pesoTotalUs=0;
+  // CDP expresa deltas adyacentes: reconstruir puntos, no truncar deltas negativos.
+  // Mantener muestra/timestamp asociados y ordenar como el modelo de CPU de DevTools.
+  const puntos=[];let timestamp=0,negativos=0,deltaMinimoUs=null;
   for(let i=0;i<profile.samples.length;i++){
-   const id=profile.samples[i],peso=profile.timeDeltas[i],n=nodos.get(id);detalle="MUESTRAS";if(!n)throw Error();detalle="PESO_NO_ENTERO";if(!Number.isSafeInteger(peso))throw Error();detalle="PESO_NEGATIVO";if(peso<0)throw Error();detalle="SUMA_PESO_INSEGURA";if(!entero(pesoTotalUs+peso))throw Error();pesoTotalUs+=peso;
+   const id=profile.samples[i],delta=profile.timeDeltas[i];detalle="MUESTRAS";if(!nodos.has(id))throw Error();detalle="PESO_NO_ENTERO";if(!Number.isSafeInteger(delta))throw Error();
+   detalle="TIMESTAMP_INSEGURO";if(!Number.isSafeInteger(timestamp+delta))throw Error();timestamp+=delta;
+   detalle="TIMESTAMP_FUERA_VENTANA";if(timestamp<0||timestamp>profile.endTime-profile.startTime)throw Error();
+   if(delta<0)negativos++;deltaMinimoUs=deltaMinimoUs===null?delta:Math.min(deltaMinimoUs,delta);puntos.push({id,timestamp,indice:i});
+  }
+  puntos.sort((a,b)=>a.timestamp-b.timestamp||a.indice-b.indice);
+  let pesoTotalUs=0,reordenadas=0,tiemposIguales=0;
+  for(let i=0;i<puntos.length;i++){
+   const punto=puntos[i],id=punto.id,n=nodos.get(id),peso=punto.timestamp-pesoTotalUs;
+   detalle="SUMA_PESO_INSEGURA";if(!entero(peso)||!entero(pesoTotalUs+peso))throw Error();pesoTotalUs+=peso;
+   if(punto.indice!==i)reordenadas++;if(i>0&&punto.timestamp===puntos[i-1].timestamp)tiemposIguales++;
    const hoja=grupos[n.categoria];hoja.muestrasHoja++;hoja.pesoHojaUs+=peso;
    for(const c of ancestros.get(id))grupos[c].pesoPilaUs+=peso;
   }
-  return{version:1,disponible:true,ambito:"AISLADO_V8_PRINCIPAL_SIN_HILOS_NATIVOS_NI_HIJOS",intervaloSolicitadoUs:INTERVALO_US,duracionPerfilUs:profile.endTime-profile.startTime,muestras:profile.samples.length,pesoTotalUs,grupos:CATEGORIAS.map(c=>grupos[c]),pesosSonCpu:false,pilasSonAditivas:false,atribuyeCaso:false,incluyeObservador:true,certificaPruebas:false,autorizaProduccion:false};
+  const cronologia={version:1,metodo:"TIMESTAMPS_RELATIVOS_ORDENADOS",deltasNegativos:negativos,deltaMinimoUs,muestrasReordenadas:reordenadas,tiemposIguales,ultimoTimestampEntradaUs:timestamp,ultimoTimestampOrdenadoUs:pesoTotalUs,sinPesoFinalUs:profile.endTime-profile.startTime-pesoTotalUs,requiereRevisionTemporal:negativos>0||reordenadas>0,certificaCronologiaFisica:false};
+  return{version:1,disponible:true,ambito:"AISLADO_V8_PRINCIPAL_SIN_HILOS_NATIVOS_NI_HIJOS",intervaloSolicitadoUs:INTERVALO_US,duracionPerfilUs:profile.endTime-profile.startTime,muestras:profile.samples.length,pesoTotalUs,grupos:CATEGORIAS.map(c=>grupos[c]),cronologia,pesosSonCpu:false,pilasSonAditivas:false,atribuyeCaso:false,incluyeObservador:true,certificaPruebas:false,autorizaProduccion:false};
  }catch{throw Object.assign(Error("PERFIL_MUESTREO_INVALIDO"),{detalle});}
 }
 function crearPerfilMuestreo({sesion,raiz=process.cwd(),ventanaCpu=crearVentanaCpu()}={}){
