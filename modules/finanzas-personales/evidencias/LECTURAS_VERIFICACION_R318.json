@@ -1,0 +1,59 @@
+{
+  "ejecucion": "r318",
+  "fechaColombia": "2026-12-20",
+  "alcance": "Finanzas Personales; lecturas del verificador posterior de restauración aislada",
+  "entrada": {
+    "sha": "3cc783722b1bef5f5ffa030a2a255e83a3b016d4",
+    "arbol": "f9380f2dbcbb710661a192a709a8a1c364f5f501",
+    "pr": 389,
+    "base": "feature/finanzas-personales",
+    "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "ci": 50598617155,
+    "issue407": "OPEN; cuatro comentarios históricos; sin evidencia independiente nueva"
+  },
+  "bloques": 1,
+  "pruebasNuevas": 19,
+  "dirigida": {
+    "aprobadas": 49,
+    "fallos": 0,
+    "omitidas": 0,
+    "ms": 3119.640647
+  },
+  "gate": {
+    "comando": "node scripts/gruk-personal-ledger-mutability-audit.js --enforce",
+    "exit": 1,
+    "motivo": "Roles Mongo efectivos, anclajes independientes y cobertura completa de escrituras pendientes; #407"
+  },
+  "protegidos": {
+    "backendBlob": "bb3c9bdcd09fb02f2467a2582301ae3d7b838fb4",
+    "normalizadorBlob": "2976b7e2a80bcfabec94bcd585d6f4e6227a199a",
+    "modificados": false
+  },
+  "limites": [
+    "Catálogo fuera de snapshot financiero; cotejos puntuales con escritores detenidos",
+    "No prueba custodia/RTO/RPO/roles productivos ni certifica integridad financiera",
+    "Cierre solicitado no garantiza cierre físico si el driver falla",
+    "Inventarios de índices aún usan toArray; siguiente bloque"
+  ],
+  "publicacion": {
+    "fuente": "PENDIENTE",
+    "ciFuente": "PENDIENTE"
+  },
+  "siguientePaso": "Confirmar suite y CI exacto; checkpoint. Acotar lecturas de índices sin ocultar extras; evidencia real independiente #407 pendiente",
+  "render": "SIN DESPLEGAR",
+  "integracionFeature": "NO REALIZADA",
+  "ciPersonalLocal": {
+    "aprobadas": 349,
+    "omitidas": 4,
+    "fallos": 0,
+    "ms": 5806.958516
+  },
+  "suiteLocal": {
+    "total": 4252,
+    "aprobadas": 4243,
+    "omitidas": 9,
+    "fallos": 0,
+    "canceladas": 0,
+    "ms": 219864.810155
+  }
+}

@@ -198,18 +198,17 @@ async function verificarEnsayoRestaurado({uri,auth,archivo,clave}){
  const destinos=p.colecciones.map(c=>Politica.nombreDestino(p.version,c.nombre)),cuarentena=p.colecciones.filter(c=>Politica.nombreDestino(p.version,c.nombre)!==c.nombre).map(c=>({origen:c.nombre,destino:Politica.nombreDestino(p.version,c.nombre)})),nombres=["__gruk_restore_guard",...destinos];
  let cliente,session;
  const texto=x=>BSON.EJSON.stringify(x,{relaxed:false});
- async function catalogoDestino(db){
-  const rows=await db.listCollections({},{nameOnly:false,authorizedCollections:false,maxTimeMS:5000}).toArray();
-  if(!Array.isArray(rows)||rows.length!==nombres.length||new Set(rows.map(x=>x?.name)).size!==nombres.length||rows.some(x=>!x||!nombres.includes(x.name)||x.type!=="collection"||Object.keys(x.options||{}).length||!x.info?.uuid))throw Error();
-  return texto(rows.map(x=>({nombre:x.name,uuid:x.info.uuid})).sort((a,b)=>a.nombre.localeCompare(b.nombre)));
- }
+ async function catalogoDestino(db){return catalogoCierreRestauracion(db,nombres);}
  async function guardia(db,sesion){
-  const cursor=db.collection("__gruk_restore_guard").find({},{...(sesion?{session:sesion}:{}),raw:true,limit:2,maxTimeMS:5000}).sort({_id:1});let rows;
-  try{rows=await cursor.toArray();}finally{await cursor.close();}
-  if(!Array.isArray(rows)||rows.length!==1||!Buffer.isBuffer(rows[0]))throw Error();
-  const g=BSON.deserialize(rows[0]),campos=cuarentena.length?"_id,archivoHash,cuarentena,estado,habilitaProduccion,restauracionMs":"_id,archivoHash,estado,restauracionMs";
+  const cursor=db.collection("__gruk_restore_guard").find({},{...(sesion?{session:sesion}:{}),raw:true,limit:2,batchSize:1,maxTimeMS:5000});let rawGuard,cantidad=0;
+  try{cursor.sort({_id:1});for await(const raw of cursor){
+   if(++cantidad>1||!Buffer.isBuffer(raw)||raw.length<5||raw.length>65536)throw Error();
+   rawGuard=Buffer.from(raw);
+  }}finally{await cursor.close();}
+  if(cantidad!==1)throw Error();
+  const g=BSON.deserialize(rawGuard),campos=cuarentena.length?"_id,archivoHash,cuarentena,estado,habilitaProduccion,restauracionMs":"_id,archivoHash,estado,restauracionMs";
   if(Object.keys(g).sort().join(",")!==campos||g._id!=="ensayo"||g.archivoHash!==archivoHash||g.estado!==(cuarentena.length?"VERIFICADO_EN_CUARENTENA":"VERIFICADO")||!Number.isSafeInteger(g.restauracionMs)||g.restauracionMs<0||cuarentena.length&&(g.habilitaProduccion!==false||texto(g.cuarentena)!==texto(cuarentena)))throw Error();
-  return rows[0].toString("base64");
+  return rawGuard.toString("base64");
  }
  try{
   try{
@@ -222,8 +221,8 @@ async function verificarEnsayoRestaurado({uri,auth,archivo,clave}){
    await session.withTransaction(async()=>{
     guardiaOriginal=await guardia(db,session);let bytes=0,total=0;
     for(let i=0;i<destinos.length;i++){
-     const c=p.colecciones[i],cursor=db.collection(destinos[i]).find({},{session,raw:true,limit:MAX_DOCS+1,maxTimeMS:5000}).sort({_id:1}),h=crypto.createHash("sha256");let cantidad=0;
-     try{for await(const raw of cursor){if(!Buffer.isBuffer(raw)||++cantidad>MAX_DOCS||(bytes+=raw.length)>MAX_BYTES)throw Error();h.update(raw);}}finally{await cursor.close();}
+     const c=p.colecciones[i],cursor=db.collection(destinos[i]).find({},{session,raw:true,limit:MAX_DOCS+1,batchSize:1,maxTimeMS:5000}),h=crypto.createHash("sha256");let cantidad=0;
+     try{cursor.sort({_id:1});for await(const raw of cursor){if(!Buffer.isBuffer(raw)||++cantidad>MAX_DOCS||(bytes+=raw.length)>MAX_BYTES)throw Error();h.update(raw);}}finally{await cursor.close();}
      if(cantidad!==c.documentos.length||h.digest("hex")!==c.hash)throw Error();total+=cantidad;
     }
     documentos=total;
