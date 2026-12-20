@@ -1,5 +1,9 @@
 # Matriz de aceptación y prioridad — revisión r110
 
+## Checkpoint r314 — lectura acotada de restauraciones, 20 de diciembre de 2026, Colombia
+
+Un bloque: verificar documentos restaurados por cursor, sin acumularlos con toArray, con límites de filas/bytes, BSON e índices exactos y cierre ante fallos. 13 pruebas nuevas, 33/33 dirigidas. [Aceptación y límites](LECTURA_RESTAURACION_ACOTADA_V81.md), [evidencia/SHA/siguiente paso](evidencias/LECTURA_RESTAURACION_R314.json). Entrada `84a349f3c251435d0de6f98cbc5bae296dfe4784`, árbol `b4acce19b03b8dc49436ca034759cbca1ee7f02f`; PR389 abierto/base personal `652126a03f19fbec3c529cad1e84bff11cd3699e`. #407 issue abierto/cuatro comentarios sin evidencia externa nueva. Publicación con lease/force:false/árbol igual; revisar HEAD/CI al retomar. No es snapshot integral ni RTO productivo. Sin merge ni Render; custodio/recuperación/aceptación reales pendientes.
+
 ## Checkpoint r313 — contexto estable de respaldos, 19 de diciembre de 2026, Colombia
 
 Un bloque: copia y limpieza de llave en archivar/verificar/reverificar, cotejo archivo nombrado–descriptor e identidad/ruta canónica del directorio antes de recibos. 19 pruebas nuevas; 58/58 dirigidas. [Aceptación y límites](CONTEXTO_ARCHIVOS_RESPALDO_V81.md), [evidencia/SHA/siguiente paso](evidencias/CONTEXTO_ARCHIVOS_R313.json). Entrada `fde8c448358f9e049a7e2444fce3443af7175a2a`, árbol `6af198b206a3b44fbaa0e456e040e1ecd39692d2`, base personal `652126a03f19fbec3c529cad1e84bff11cd3699e`. PR389 abierto/#407 issue abierto/cuatro comentarios sin evidencia externa nueva. Publicar con lease, force:false e igualdad de árbol; revisar HEAD/CI al retomar. Sin merge ni Render; custodio/recuperación reales y demás gates siguen pendientes. No es snapshot atómico ni garantía futura; conservar originales ante fallos.

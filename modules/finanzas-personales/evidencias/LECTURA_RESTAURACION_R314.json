@@ -1,0 +1,87 @@
+{
+  "revision": "r314",
+  "fechaColombia": "2026-12-20",
+  "alcance": "Finanzas Personales: verificación acotada de documentos al restaurar a ensayo aislado",
+  "entrada": {
+    "head": "84a349f3c251435d0de6f98cbc5bae296dfe4784",
+    "tree": "b4acce19b03b8dc49436ca034759cbca1ee7f02f",
+    "base": "feature/finanzas-personales",
+    "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "pr": 389,
+    "prEstado": "open",
+    "bloqueador": 407,
+    "tipo": "issue",
+    "estado": "open",
+    "comentarios": 4,
+    "ultimoCambio": "2026-10-21T00:54:19Z",
+    "evidenciaIndependienteNueva": false,
+    "ciHeadEntrada": {
+      "run": 50582679112,
+      "conclusion": "success"
+    }
+  },
+  "bloques": [
+    {
+      "nombre": "Lectura acotada y cierre verificable de documentos restaurados",
+      "implementado": true,
+      "pruebasNuevas": 13,
+      "integracion": "restaurarEnEnsayo y adaptador existente; BSON real, Mongo simulado, carrera exclusiva y reintentos sin limpiar",
+      "aceptacion": "LECTURA_RESTAURACION_ACOTADA_V81.md"
+    }
+  ],
+  "pruebasLocales": {
+    "dirigidas": {
+      "total": 33,
+      "aprobadas": 33,
+      "fallos": 0,
+      "omitidas": 0,
+      "ms": 2912.929103
+    },
+    "primeraPasada": {
+      "total": 33,
+      "aprobadas": 31,
+      "fallos": 2,
+      "ms": 2196.687028,
+      "causa": "Arnés nuevo no capturaba resultado del adaptador conDestino; corregida captura sin relajar aserciones"
+    },
+    "modulo": "en ejecución; completar checkpoint",
+    "ciPersonal": {
+      "aprobadas": 349,
+      "omitidas": 4,
+      "fallos": 0,
+      "ms": 6016.805592
+    },
+    "comandos": [
+      "node --test test/finanzas-personales/lecturaRestauracionAcotadaPersonal.test.js test/finanzas-personales/respaldoTarjetaPersonal.test.js test/finanzas-personales/archivoRespaldoPersonal.test.js test/finanzas-personales/ensayoRespaldoAislado.test.js",
+      "node --test test/finanzas-personales/*.test.js",
+      "npm run ci:personal"
+    ]
+  },
+  "gate": {
+    "comando": "node scripts/gruk-personal-ledger-mutability-audit.js --enforce",
+    "exit": 1,
+    "desactivado": false,
+    "motivo": "Faltan evidencias de permisos MongoDB, anclajes independientes y cobertura completa de escrituras; #407"
+  },
+  "publicacion": {
+    "fuente": "registrar en checkpoint hijo sin autorreferencia",
+    "ciFuente": "pendiente de publicar y confirmar SHA exacto"
+  },
+  "limites": [
+    "Pruebas nuevas: BSON sintético real, Mongo simulado; no restauración operativa independiente ni datos reales",
+    "No snapshot transaccional global del destino ni garantía tras última verificación",
+    "No acredita RTO/RPO, custodia independiente, retención o cobertura productiva",
+    "batchSize1 puede aumentar viajes de red; no demuestra SLO ni memoria total constante"
+  ],
+  "protegidos": {
+    "casosConcurrenciaPresupuestosGates": "sin cambios",
+    "backendBlob": "bb3c9bdcd09fb02f2467a2582301ae3d7b838fb4",
+    "normalizadorBlob": "2976b7e2a80bcfabec94bcd585d6f4e6227a199a"
+  },
+  "integradoFeature": false,
+  "render": {
+    "desplegado": false,
+    "verificado": false
+  },
+  "siguientePaso": "Confirmar CI exacto y checkpoint; continuar matriz de recuperación/aislamiento. Obtener evidencia independiente real #407 antes de integrar/desplegar."
+}

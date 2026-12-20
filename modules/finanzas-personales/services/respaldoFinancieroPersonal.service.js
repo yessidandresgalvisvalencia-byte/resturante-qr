@@ -126,7 +126,7 @@ async function restaurarEnEnsayo({uri,auth,archivo,clave}){
   await db.createCollection("__gruk_restore_guard");
   const guard=db.collection("__gruk_restore_guard");
   await guard.insertOne({_id:"ensayo",estado:"INCOMPLETO",archivoHash:sha(archivo)});
-  const cuarentena=[];
+  const cuarentena=[];let bytesVerificados=0;
   for(const c of p.colecciones){
    const destino=Politica.nombreDestino(p.version,c.nombre);if(destino!==c.nombre)cuarentena.push({origen:c.nombre,destino});
    await db.createCollection(destino);
@@ -134,9 +134,14 @@ async function restaurarEnEnsayo({uri,auth,archivo,clave}){
     const {key,...opciones}=i;await db.collection(destino).createIndex(key,opciones);
    }
    if(c.documentos.length)await db.collection(destino).insertMany(c.documentos.map(raw=>BSON.deserialize(Buffer.from(raw,"base64"),{promoteValues:false})),{ordered:true});
-   const rows=await db.collection(destino).find({},{raw:true,maxTimeMS:5000}).sort({_id:1}).toArray();
-   const h=crypto.createHash("sha256");for(const b of rows)h.update(b);
-   if(rows.length!==c.documentos.length||h.digest("hex")!==c.hash||
+   // No acumular documentos restaurados en memoria antes de comprobar su cota.
+   const cursor=db.collection(destino).find({},{raw:true,limit:MAX_DOCS+1,batchSize:1,maxTimeMS:5000}),h=crypto.createHash("sha256");let cantidad=0;
+   try{cursor.sort({_id:1});for await(const raw of cursor){
+    if(!Buffer.isBuffer(raw)||cantidad>=c.documentos.length||cantidad>=MAX_DOCS||(bytesVerificados+=raw.length)>MAX_BYTES)
+     throw problema("Lectura restaurada fuera del alcance verificable; conservar destino en cuarentena");
+    cantidad++;h.update(raw);
+   }}finally{await cursor.close();}
+   if(cantidad!==c.documentos.length||h.digest("hex")!==c.hash||
     JSON.stringify(indicesNormales(await db.collection(destino).listIndexes({maxTimeMS:5000}).toArray()))!==JSON.stringify(c.indices))
     throw problema("Restauración no coincide con documentos o índices originales");
   }
