@@ -71,10 +71,10 @@
     "force": false,
     "arbolLocalIgualRemoto": true
   },
-  "ci": "Pendiente verificar nuevo SHA con aislamiento del orden; fallo inicial conservado",
+  "ci": "SUCCESS12/12 del SHA8a144fd78980cecf6a23ad9c93306fbd009cd79e, intento1, con fallo inicial608dee3 conservado",
   "render": "SIN DESPLEGAR",
   "integracionFeature": "NO REALIZADA",
-  "siguientePaso": "Confirmar suite/CI/10 TAP nativos, checkpoint; recuperación operativa medida en copia nueva, diagnóstico de estabilidad y #407 externos",
+  "siguientePaso": "Confirmar CI del checkpoint documental; ensayo de recuperación operativa medido en copia nueva y diagnóstico de estabilidad temporal. #407/custodio/retención/roles productivos/migración/dispositivos reales siguen pendientes.",
   "suiteLocal": {
     "total": 4409,
     "aprobadas": 4400,
@@ -230,6 +230,171 @@
       "ms": 208.357132,
       "yaml": "PyYAML válido,8jobs/job8min/9pasos",
       "jsYaml": "No disponible localmente; no se añadió dependencia"
+    },
+    "publicacion": {
+      "sha": "8a144fd78980cecf6a23ad9c93306fbd009cd79e",
+      "arbol": "0f059f9d88476a93a2bc26150916f4be121c4c08",
+      "padre": "608dee34d27055e43bf174f449b307436413e777",
+      "lease": true,
+      "force": false,
+      "arbolLocalIgualRemoto": true
     }
+  },
+  "ciFinal": {
+    "sha": "8a144fd78980cecf6a23ad9c93306fbd009cd79e",
+    "arbol": "0f059f9d88476a93a2bc26150916f4be121c4c08",
+    "seguridad": {
+      "run": 50650884111,
+      "aprobados": 4,
+      "intento": 1,
+      "evidencia": [
+        {
+          "job": 156291955894,
+          "nombre": "auditoria-desarrollo",
+          "lineas": [
+            "2026-12-20T16:33:22.6417254Z 2 moderate severity vulnerabilities"
+          ]
+        },
+        {
+          "job": 156291956144,
+          "nombre": "auditoria-dependencias",
+          "lineas": [
+            "2026-12-20T16:33:19.8467349Z found 0 vulnerabilities"
+          ]
+        },
+        {
+          "job": 156291956264,
+          "nombre": "pruebas-financieras",
+          "lineas": [
+            "2026-12-20T16:33:20.1355088Z found 0 vulnerabilities",
+            "2026-12-20T16:33:22.7864283Z # tests 353",
+            "2026-12-20T16:33:22.7864637Z # pass 349",
+            "2026-12-20T16:33:22.7864801Z # fail 0",
+            "2026-12-20T16:33:22.7864978Z # cancelled 0",
+            "2026-12-20T16:33:22.7865159Z # skipped 4",
+            "2026-12-20T16:33:22.7866905Z # duration_ms 1950.452706"
+          ]
+        }
+      ]
+    },
+    "v81": {
+      "run": 50650884035,
+      "aprobados": 8,
+      "intento": 1,
+      "jobMongo": 156291955864
+    },
+    "mongo117": {
+      "aprobadas": 117,
+      "fallos": 0,
+      "omitidas": 0,
+      "ms": 154448.463415
+    },
+    "backend33": {
+      "aprobadas": 33,
+      "fallos": 0,
+      "canceladas": 0,
+      "omitidas": 0,
+      "ms": 97502.766625
+    },
+    "nativo10": {
+      "aprobadas": 10,
+      "fallos": 0,
+      "omitidas": 0,
+      "ms": 6719.101247,
+      "informeObservado": {
+        "archivoYCopiaCotejados": true,
+        "metricas": {
+          "inicioCapturaDeclarado": "2026-12-20T16:38:09.429Z",
+          "finCapturaDeclarado": "2026-12-20T16:38:09.569Z",
+          "intervaloCapturaRelojCivilMs": 140,
+          "verificacionAntesMs": 165,
+          "verificacionDespuesMs": 146,
+          "edadRespaldoAntesMs": 1641,
+          "edadRespaldoDespuesMs": 1800,
+          "restauracionMs": null,
+          "rpoProduccionMs": null,
+          "rtoProduccionMs": null
+        },
+        "alcance": {
+          "colecciones": 68,
+          "documentos": 4,
+          "archivoBytes": 17922,
+          "copiaCoincideConArchivo": true,
+          "coleccionIndice": "fin_activos_patrimoniales",
+          "documentosIndice": 3,
+          "gruposDuplicados": 1,
+          "documentosExcedentes": 1,
+          "estadoIndice": "DIVERGENTE"
+        },
+        "retencionDeclarada": true,
+        "retencionProveedorVerificada": false,
+        "cliExit": 2,
+        "fuenteArchivoLiterales": true,
+        "habilitaProduccion": false,
+        "certificaRtoProduccion": false
+      }
+    },
+    "modulo": {
+      "total": 4410,
+      "aprobadas": 4401,
+      "omitidas": 9,
+      "fallos": 0,
+      "ms": 184881.071013,
+      "core": 85,
+      "contratos": 61
+    },
+    "chromium18": {
+      "aprobadas": 18,
+      "ms": 135974.421844
+    },
+    "evidenciaModuloBrowser": [
+      {
+        "job": 156291955988,
+        "lineas": [
+          "2026-12-20T16:36:30.9624579Z # tests 4410",
+          "2026-12-20T16:36:30.9625089Z # pass 4401",
+          "2026-12-20T16:36:30.9625364Z # fail 0",
+          "2026-12-20T16:36:30.9625632Z # cancelled 0",
+          "2026-12-20T16:36:30.9625916Z # skipped 9",
+          "2026-12-20T16:36:30.9626433Z # duration_ms 184881.071013",
+          "2026-12-20T16:36:31.4013138Z # tests 85",
+          "2026-12-20T16:36:31.4013617Z # pass 85",
+          "2026-12-20T16:36:31.4013859Z # fail 0",
+          "2026-12-20T16:36:31.4014098Z # cancelled 0",
+          "2026-12-20T16:36:31.4014350Z # skipped 0",
+          "2026-12-20T16:36:31.4018821Z # duration_ms 322.585042",
+          "2026-12-20T16:36:31.8467668Z # tests 61",
+          "2026-12-20T16:36:31.8468201Z # pass 61",
+          "2026-12-20T16:36:31.8468444Z # fail 0",
+          "2026-12-20T16:36:31.8468692Z # cancelled 0",
+          "2026-12-20T16:36:31.8468961Z # skipped 0",
+          "2026-12-20T16:36:31.8472771Z # duration_ms 407.341885"
+        ]
+      },
+      {
+        "job": 156291955950,
+        "lineas": [
+          "2026-12-20T16:35:52.8743930Z # tests 18",
+          "2026-12-20T16:35:52.8746664Z # pass 18",
+          "2026-12-20T16:35:52.8746826Z # fail 0",
+          "2026-12-20T16:35:52.8746983Z # cancelled 0",
+          "2026-12-20T16:35:52.8747158Z # skipped 0",
+          "2026-12-20T16:35:52.8748958Z # duration_ms 135974.421844"
+        ]
+      }
+    ],
+    "causalidad": "No demostrada; orden distinto y entornos variables. Una aprobación no resuelve estabilidad temporal ni acredita SLO/RPO/RTO productivos"
+  },
+  "resultadoBloque": "1 bloque,38 unidades y1 subcaso nativo nuevos aprobados; informe no certificador integrado",
+  "dependencias": {
+    "conocidasProduccion": 0,
+    "moderadasDesarrolloPendientes": 2,
+    "modificadas": false
+  },
+  "checkpoint": {
+    "tipo": "Sólo documentación",
+    "padre": "8a144fd78980cecf6a23ad9c93306fbd009cd79e",
+    "identidad": "Commit que contiene este registro; consultar Git/PR, sin autorreferencia SHA imposible",
+    "ciPropio": "Confirmar tras publicación"
   }
 }
