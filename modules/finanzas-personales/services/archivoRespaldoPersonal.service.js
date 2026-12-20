@@ -88,33 +88,34 @@ async function cotejarInterno({directorio,sha256,clave,uri,auth}={},informe=fals
 }
 async function cotejarIndiceEnsayoArchivado(opciones){return cotejarInterno(opciones);}
 async function informarConservacionEnsayoArchivado(opciones){return cotejarInterno(opciones,true);}
-async function ensayarRecuperacionArchivada({directorio,sha256,clave,uri,lector,restaurador,confirmarDestinoNuevo}={}){
+async function ensayarRecuperacionArchivada({directorio,sha256,clave,uri,lector,restaurador,confirmarDestinoNuevo,signal,presupuestoMs=60000}={}){
  const error=()=>Object.assign(Error("Ensayo de recuperación no confirmado; conservar archivo y destino sin sobrescribir"),{code:"ENSAYO_RECUPERACION_ARCHIVO_RECHAZADO"});
  const copiarAuth=x=>{if(!x||Object.keys(x).sort().join(",")!=="password,username"||typeof x.username!=="string"||!x.username.trim()||x.username.length>100||/[\x00-\x1f\x7f]/.test(x.username)||typeof x.password!=="string"||x.password.length<16||x.password.length>512||/[\x00-\x1f\x7f]/.test(x.password))throw error();return{username:x.username,password:x.password};};
  const {performance}=require("node:perf_hooks"),inicio=performance.now(),entero=n=>Number.isSafeInteger(n)&&n>=0;
- let dir,llave,authLectura,authRestauracion,cliente;
+ let dir,llave,authLectura,authRestauracion,cliente,control;
  try{
   if(confirmarDestinoNuevo!==true||typeof sha256!=="string"||!/^[a-f0-9]{64}$/.test(sha256))throw error();
+  control=require("./controlEnsayoRecuperacionPersonal.service").crear({signal,presupuestoMs});control.comprobar();
   const base=B.validarDestino(uri);authLectura=copiarAuth(lector);authRestauracion=copiarAuth(restaurador);
   if(authLectura.username===authRestauracion.username||authLectura.password===authRestauracion.password)throw error();
-  llave=copiarClave(clave);dir=await carpeta(directorio);const r=await leer(directorio,sha256,llave);
+  llave=copiarClave(clave);dir=await carpeta(directorio);const r=await leer(directorio,sha256,llave);control.comprobar();
   if(!r.p.colecciones.some(c=>c.nombre===require("./preflightIndiceLegadoActivoPersonal.service").COLECCION))throw error();
-  await validarCarpetaAbierta(directorio,dir);
+  await validarCarpetaAbierta(directorio,dir);control.comprobar();
   const {MongoClient}=require("mongoose").mongo,Politica=require("./politicaRecuperacionPersonal.service");
   // Comprobar el lector y su cierre ANTES de permitir cualquier escritura.
-  cliente=new MongoClient(uri,{auth:authLectura,authSource:base,directConnection:true,serverSelectionTimeoutMS:5000});await cliente.connect();
-  const estado=await cliente.db(base).command({connectionStatus:1,showPrivileges:true});
+  cliente=new MongoClient(uri,{auth:authLectura,authSource:base,directConnection:true,serverSelectionTimeoutMS:5000});control.comprobar();await cliente.connect();control.comprobar();
+  const estado=await cliente.db(base).command({connectionStatus:1,showPrivileges:true});control.comprobar();
   require("../security/lectorRespaldoPersonal.service").validarLectura(estado,base,["__gruk_restore_guard",...r.p.colecciones.map(c=>Politica.nombreDestino(r.p.version,c.nombre))]);
-  await cliente.close();cliente=undefined;
-  const t=performance.now(),restaurado=await B.restaurarEnEnsayo({uri,auth:authRestauracion,archivo:r.archivo,clave:llave}),restauracionYCierreObservadosMs=Math.ceil(performance.now()-t),total=r.p.colecciones.reduce((n,c)=>n+c.documentos.length,0);
+  await cliente.close();cliente=undefined;control.comprobar();
+  const t=performance.now(),restaurado=await B.restaurarEnEnsayo({uri,auth:authRestauracion,archivo:r.archivo,clave:llave,signal,presupuestoMs,limiteMonotonicoMs:control.limiteMonotonicoMs}),restauracionYCierreObservadosMs=Math.ceil(performance.now()-t),total=r.p.colecciones.reduce((n,c)=>n+c.documentos.length,0);control.comprobar();
   if(restaurado?.verificado!==true||restaurado.colecciones!==r.p.colecciones.length||restaurado.documentos!==total||![restaurado.restauracionMs,restaurado.edadRespaldoMs,restauracionYCierreObservadosMs].every(entero)||restaurado.restauracionMs>restauracionYCierreObservadosMs||restaurado.habilitaProduccion===true||restaurado.certificaRpoProduccion!==false||restaurado.certificaCustodiaIndependiente!==false)throw error();
-  const informe=await informarConservacionEnsayoArchivado({directorio,sha256,clave:llave,uri,auth:authLectura});
-  const fin=await leer(directorio,sha256,llave);if(!fin.archivo.equals(r.archivo))throw error();await validarCarpetaAbierta(directorio,dir);
+  const informe=await informarConservacionEnsayoArchivado({directorio,sha256,clave:llave,uri,auth:authLectura});control.comprobar();
+  const fin=await leer(directorio,sha256,llave);control.comprobar();if(!fin.archivo.equals(r.archivo))throw error();await validarCarpetaAbierta(directorio,dir);control.comprobar();
   const hastaCotejoMs=Math.ceil(performance.now()-inicio);if(!entero(hastaCotejoMs)||hastaCotejoMs<restauracionYCierreObservadosMs)throw error();
   return{version:"FP_ENSAYO_RECUPERACION_ARCHIVADA_V1",estado:"RECUPERADO_EN_ENSAYO_SIN_PROMOCION",sha256,informe,
-   metricasEnsayo:{restauracionReportadaMs:restaurado.restauracionMs,restauracionYCierreObservadosMs,hastaCotejoMs,rpoProduccionMs:null,rtoProduccionMs:null},
+   metricasEnsayo:{presupuestoCooperativoMs:presupuestoMs,restauracionReportadaMs:restaurado.restauracionMs,restauracionYCierreObservadosMs,hastaCotejoMs,rpoProduccionMs:null,rtoProduccionMs:null},
    requiereRevision:true,credencialesDistintas:true,autorizaBorrado:false,habilitaDDL:false,habilitaProduccion:false,certificaMigracion:false,certificaIntegridadFinanciera:false,certificaEstadoOperativo:false,certificaCustodiaIndependiente:false,certificaRpoProduccion:false,certificaRtoProduccion:false};
- }catch{throw error();}finally{let cierreFallido=false;if(cliente)try{await cliente.close();}catch{cierreFallido=true;}if(llave)llave.fill(0);for(const a of [authLectura,authRestauracion])if(a){a.username="";a.password="";}if(dir)try{await dir.close();}catch{cierreFallido=true;}if(cierreFallido)throw error();}
+ }catch{throw error();}finally{let cierreFallido=false;if(cliente)try{await cliente.close();}catch{cierreFallido=true;}if(llave)llave.fill(0);for(const a of [authLectura,authRestauracion])if(a){a.username="";a.password="";}if(dir)try{await dir.close();}catch{cierreFallido=true;}try{control?.comprobar();}catch{cierreFallido=true;}finally{control?.liberar();}if(cierreFallido)throw error();}
 }
 async function capturarYArchivar({directorio,...opciones}={}){const r=await B.crearRespaldo(opciones);return{...await archivarRespaldo({directorio,archivo:r.archivo,clave:opciones.clave}),capturaMs:r.resumen.capturaMs};}
 async function inventariarArchivos({directorio,clave,ahora=new Date()}={}){

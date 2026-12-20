@@ -160,31 +160,35 @@ async function catalogoCierreRestauracion(db,nombres){
  if(vistos.size!==esperados.size)throw problema("Catálogo de restauración incompleto; conservar destino en cuarentena");
  return JSON.stringify(identidades.sort((a,b)=>a[0].localeCompare(b[0])));
 }
-async function restaurarEnEnsayo({uri,auth,archivo,clave}){
+async function restaurarEnEnsayo({uri,auth,archivo,clave,signal,presupuestoMs,limiteMonotonicoMs}){
  const base=validarDestino(uri);claveValida(clave);
  if(!Buffer.isBuffer(archivo)||archivo.length>MAX_BYTES*2)throw problema("Archivo de respaldo inválido");
  const original=Buffer.from(archivo),p=descifrar(original,clave),archivoHash=sha(original),t=performance.now();
  const cliente=new MongoClient(uri,{auth,authSource:base,directConnection:true,serverSelectionTimeoutMS:5000});
+ let control;const comprobar=()=>{try{control?.comprobar();}catch{throw problema("Ensayo interrumpido; conservar destino en cuarentena");}};
  try{
-  await cliente.connect();const db=cliente.db(base);
-  await catalogoCierreRestauracion(db,[]);
+  if(signal!==undefined||presupuestoMs!==undefined||limiteMonotonicoMs!==undefined)control=require("./controlEnsayoRecuperacionPersonal.service").crear({signal,presupuestoMs,limiteMonotonicoMs});
+  comprobar();await cliente.connect();comprobar();const db=cliente.db(base);
+  await catalogoCierreRestauracion(db,[]);comprobar();
   // createCollection actúa como reclamación exclusiva. Un error deja el destino
   // en cuarentena, sin borrar nada ni sobrescribir una base preexistente.
-  await db.createCollection("__gruk_restore_guard");
+  comprobar();await db.createCollection("__gruk_restore_guard");comprobar();
   const guard=db.collection("__gruk_restore_guard");
-  const inicial={_id:"ensayo",estado:"INCOMPLETO",archivoHash},insercion=await guard.insertOne({...inicial});
+  const inicial={_id:"ensayo",estado:"INCOMPLETO",archivoHash},insercion=await guard.insertOne({...inicial});comprobar();
   if(insercion?.acknowledged!==true||insercion.insertedId!=="ensayo")throw problema("Creación del guard no confirmada; conservar destino en cuarentena");
   const cuarentena=[];let bytesVerificados=0;
   for(const c of p.colecciones){
+   comprobar();
    const destino=Politica.nombreDestino(p.version,c.nombre);if(destino!==c.nombre)cuarentena.push({origen:c.nombre,destino});
-   await db.createCollection(destino);
+   await db.createCollection(destino);comprobar();
    for(const i of c.indices)if(i.name!=="_id_"){
-    const {key,...opciones}=i;await db.collection(destino).createIndex(key,opciones);
+    const {key,...opciones}=i;comprobar();await db.collection(destino).createIndex(key,opciones);comprobar();
    }
-   if(c.documentos.length)await db.collection(destino).insertMany(c.documentos.map(raw=>BSON.deserialize(Buffer.from(raw,"base64"),{promoteValues:false})),{ordered:true});
+   if(c.documentos.length){comprobar();await db.collection(destino).insertMany(c.documentos.map(raw=>BSON.deserialize(Buffer.from(raw,"base64"),{promoteValues:false})),{ordered:true});comprobar();}
    // No acumular documentos restaurados en memoria antes de comprobar su cota.
    const cursor=db.collection(destino).find({},{raw:true,limit:MAX_DOCS+1,batchSize:1,maxTimeMS:5000}),h=crypto.createHash("sha256");let cantidad=0;
    try{cursor.sort({_id:1});for await(const raw of cursor){
+    comprobar();
     if(!Buffer.isBuffer(raw)||cantidad>=c.documentos.length||cantidad>=MAX_DOCS||(bytesVerificados+=raw.length)>MAX_BYTES)
      throw problema("Lectura restaurada fuera del alcance verificable; conservar destino en cuarentena");
     cantidad++;h.update(raw);
@@ -192,21 +196,22 @@ async function restaurarEnEnsayo({uri,auth,archivo,clave}){
    if(cantidad!==c.documentos.length||h.digest("hex")!==c.hash||
     JSON.stringify(await indicesAcotados(db.collection(destino)))!==JSON.stringify(c.indices))
     throw problema("Restauración no coincide con documentos o índices originales");
+   comprobar();
   }
-  const restauracionMs=Math.ceil(performance.now()-t),nombres=["__gruk_restore_guard",...p.colecciones.map(c=>Politica.nombreDestino(p.version,c.nombre))],catalogo=await catalogoCierreRestauracion(db,nombres);
-  await comprobarGuardRestauracion(guard,inicial);
+  comprobar();const restauracionMs=Math.ceil(performance.now()-t),nombres=["__gruk_restore_guard",...p.colecciones.map(c=>Politica.nombreDestino(p.version,c.nombre))],catalogo=await catalogoCierreRestauracion(db,nombres);
+  await comprobarGuardRestauracion(guard,inicial);comprobar();
   const cierre={estado:cuarentena.length?"VERIFICADO_EN_CUARENTENA":"VERIFICADO",restauracionMs,...(cuarentena.length?{cuarentena,habilitaProduccion:false}:{})};
-  const resultado=await guard.updateOne({...inicial},{$set:cierre},{upsert:false});
+  comprobar();const resultado=await guard.updateOne({...inicial},{$set:cierre},{upsert:false});comprobar();
   if(resultado?.acknowledged!==true||resultado.matchedCount!==1||resultado.modifiedCount!==1||resultado.upsertedCount!==0||resultado.upsertedId!=null)
    throw problema("Finalización del guard no confirmada; conservar y reverificar destino sin sobrescribir");
-  await comprobarGuardRestauracion(guard,{...inicial,...cierre});
+  await comprobarGuardRestauracion(guard,{...inicial,...cierre});comprobar();
   if(catalogo!==await catalogoCierreRestauracion(db,nombres))throw problema("Identidad de catálogo cambió; conservar y reverificar destino en cuarentena");
-  return {verificado:true,colecciones:p.colecciones.length,documentos:p.colecciones.reduce((n,c)=>n+c.documentos.length,0),
+  comprobar();return {verificado:true,colecciones:p.colecciones.length,documentos:p.colecciones.reduce((n,c)=>n+c.documentos.length,0),
    restauracionMs,edadRespaldoMs:Math.max(0,Date.now()-Date.parse(p.fin)),...(cuarentena.length?{cuarentena,habilitaProduccion:false,requiereRevisionOperativa:true}:{}),certificaRpoProduccion:false,certificaCustodiaIndependiente:false};
  }catch(e){
   if(e.code==="RESPALDO_PERSONAL_RECHAZADO")throw e;
   throw problema("No se pudo completar la restauración; conservar destino en cuarentena");
- }finally{try{await cliente.close();}catch{throw problema("No se pudo cerrar el cliente de ensayo; conservar y reverificar el destino sin sobrescribir");}}
+ }finally{try{try{await cliente.close();}catch{throw problema("No se pudo cerrar el cliente de ensayo; conservar y reverificar el destino sin sobrescribir");}comprobar();}finally{control?.liberar();}}
 }
 // Revisión posterior, solo lectura. Contrasta una base de ensayo detenida con el
 // archivo autenticado; no promueve cuarentena ni certifica cadenas financieras.
