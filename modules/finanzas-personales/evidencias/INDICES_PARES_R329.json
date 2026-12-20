@@ -30,7 +30,7 @@
   "gateEnforceExit": 1,
   "autorizaProduccion": false,
   "certificaEstabilidad": false,
-  "siguientePaso": "Confirmar CI del SHA exacto, observar inventarios nativos y margen Mongo sin recortar Retry-After ni gates; requisitos reales de #407 pendientes",
+  "siguientePaso": "Revisar HEAD/CI/#407 al retomar. Conservar fallos y Retry-After reales; no atribuir diferencia temporal entre runners a este cambio. Continuar estabilidad con medición controlada de captura/reverificación y bloques de protección de datos, y exigir evidencias externas reales de #407 antes de merge/Render.",
   "baselineCI": {
     "sha": "5e36ebd5dc7d76d5e811896d16d655aa6bc608a9",
     "job": 156398883952,
@@ -67,5 +67,279 @@
       "durationMs": 200702.90442
     }
   },
-  "integracionNativa": "Aserciones adicionales en fixture13TAP existente, pendientes de CI exacta; observador pasivo de listIndexes y cero escrituras durante captura"
+  "integracionNativa": "Aserciones adicionales del fixture existente13/13 aprobadas;136 listIndexes completados, máximo2 comandos en vuelo, cero escrituras durante captura; snapshot y restauración/reverificación posteriores conservados",
+  "publicacionFuente": {
+    "sha": "436879fd48e297dccf4dd5a1aa400e6f9abadc27",
+    "tree": "366c8089a0f59ca99c772fcca230e168864fa0f7",
+    "parent": "0d2adfc47ff9bd085a19c0fab715668ce4e8124c",
+    "lease": true,
+    "force": false,
+    "arbolLocalIgualRemoto": true,
+    "ciSeguridad": 50690870514,
+    "ciV81": 50690870482,
+    "estado": "CI12/12 aprobada para SHA exacto, intento1"
+  },
+  "dependenciasFuente": {
+    "produccionVulnerabilidades": 0,
+    "desarrolloModeradas": 2,
+    "jobs": [
+      156417614345,
+      156417614076
+    ]
+  },
+  "ciFuenteVerificada": {
+    "runs": [
+      {
+        "id": 50690870514,
+        "headSha": "436879fd48e297dccf4dd5a1aa400e6f9abadc27",
+        "attempt": 1,
+        "conclusion": "success"
+      },
+      {
+        "id": 50690870482,
+        "headSha": "436879fd48e297dccf4dd5a1aa400e6f9abadc27",
+        "attempt": 1,
+        "conclusion": "success"
+      }
+    ],
+    "jobs": [
+      {
+        "id": 156417614076,
+        "name": "auditoria-desarrollo",
+        "conclusion": "success"
+      },
+      {
+        "id": 156417614266,
+        "name": "pruebas-financieras",
+        "conclusion": "success"
+      },
+      {
+        "id": 156417614345,
+        "name": "auditoria-dependencias",
+        "conclusion": "success"
+      },
+      {
+        "id": 156417614441,
+        "name": "concurrencia-mongo",
+        "conclusion": "success"
+      },
+      {
+        "id": 156417613974,
+        "name": "browser-recuperacion-personal-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 156417614264,
+        "name": "probar-parches-http-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 156417614268,
+        "name": "mongo-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 156417614269,
+        "name": "redis-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 156417614312,
+        "name": "probar-parche-proxy-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 156417614320,
+        "name": "test-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 156417614336,
+        "name": "mongo-privileges-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 156417614374,
+        "name": "evaluar-remediacion-restante-v81",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "nativo": {
+    "job": 156417614336,
+    "indices": {
+      "listIndexes": 136,
+      "terminados": 136,
+      "fallos": 0,
+      "maxComandos": 2,
+      "findSnapshot": 1,
+      "escrituras": 0,
+      "colecciones": 68,
+      "comandosPendientes": 0,
+      "BSONFuenteConservado": true,
+      "limiteLectores": 2,
+      "certificaEstabilidad": false,
+      "habilitaProduccion": false
+    },
+    "mongoDiagnostico": {
+      "causa": "FIN",
+      "registrados": 105,
+      "esperados": 105,
+      "maxActivos": 1,
+      "estados": {
+        "EN_COLA": 0,
+        "EN_CURSO": 0,
+        "TERMINADO": 105,
+        "ERROR": 0,
+        "CANCELADO": 0
+      },
+      "fases": [
+        {
+          "nombre": "PREPARACION",
+          "inicioMs": 0.11506199999999467,
+          "finMs": 12447.821758,
+          "duracionMs": 12447.706696
+        },
+        {
+          "nombre": "MIGRACION_Y_FLUJOS",
+          "inicioMs": 12448.000839,
+          "finMs": 141291.714541,
+          "duracionMs": 128843.713702
+        },
+        {
+          "nombre": "LIMPIEZA",
+          "inicioMs": 141291.890655,
+          "finMs": 141407.383937,
+          "duracionMs": 115.49328200001037
+        }
+      ],
+      "M009": {
+        "caso": "M009",
+        "estado": "TERMINADO",
+        "registradoMs": 18787.952263,
+        "iniciadoMs": 18788.047474,
+        "finalizadoMs": 82536.044484,
+        "colaMs": 0.09521099999983562,
+        "ejecucionMs": 63747.99701
+      },
+      "M101": {
+        "caso": "M101",
+        "estado": "TERMINADO",
+        "registradoMs": 134517.603701,
+        "iniciadoMs": 134517.706386,
+        "finalizadoMs": 140930.712387,
+        "colaMs": 0.10268500001984648,
+        "ejecucionMs": 6413.006001000002
+      }
+    },
+    "cuotaReal": {
+      "GETPropios": 5,
+      "cotejosSolicitados": 4,
+      "HTTP429Respetados": 1,
+      "esperaRetryAfterMs": 57000,
+      "POSTAgregados": 0
+    }
+  },
+  "margenShaPublicado": {
+    "version": "FP_MARGEN_TAP_V1",
+    "shaFuente": "436879fd48e297dccf4dd5a1aa400e6f9abadc27",
+    "jobId": 156417614336,
+    "intento": 1,
+    "logSha256": "7be52aab8e56072b0aafd0824619af99ead373ae5201d2a1d3e9db766f3b5512",
+    "ensayos": [
+      {
+        "ensayo": "MONGO",
+        "posicionProceso": 1,
+        "limitePadreMs": 180000,
+        "resultadoPadreTap": "ok",
+        "duracionPadreMs": 141414.479726,
+        "margenObservadoPadreMs": 38585.52027400001,
+        "duracionProcesoTapMs": 141642.206773,
+        "tiempoFueraPadreMs": 227.72704700002214,
+        "resumenTap": {
+          "tests": 117,
+          "suites": 0,
+          "pass": 117,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 141642.206773
+        }
+      },
+      {
+        "ensayo": "BACKEND",
+        "posicionProceso": 2,
+        "limitePadreMs": 120000,
+        "resultadoPadreTap": "ok",
+        "duracionPadreMs": 92586.782219,
+        "margenObservadoPadreMs": 27413.217781,
+        "duracionProcesoTapMs": 93079.056718,
+        "tiempoFueraPadreMs": 492.2744990000065,
+        "resumenTap": {
+          "tests": 33,
+          "suites": 0,
+          "pass": 33,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 93079.056718
+        }
+      },
+      {
+        "ensayo": "PREFLIGHT",
+        "posicionProceso": 3,
+        "limitePadreMs": 60000,
+        "resultadoPadreTap": "ok",
+        "duracionPadreMs": 10916.505829,
+        "margenObservadoPadreMs": 49083.494171,
+        "duracionProcesoTapMs": 11067.491382,
+        "tiempoFueraPadreMs": 150.98555300000044,
+        "resumenTap": {
+          "tests": 13,
+          "suites": 0,
+          "pass": 13,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 11067.491382
+        }
+      }
+    ],
+    "procedenciaDeclaradaNoAutenticada": true,
+    "atribuyeCausa": false,
+    "certificaEstabilidad": false,
+    "certificaPruebas": false,
+    "autorizaProduccion": false
+  },
+  "ciFuente": {
+    "suiteModulo": {
+      "tests": 4534,
+      "pass": 4525,
+      "skipped": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "durationMs": 188756.396589,
+      "job": 156417614320
+    },
+    "core": {
+      "tests": 85,
+      "pass": 85,
+      "durationMs": 326.299982
+    },
+    "contratos": {
+      "tests": 61,
+      "pass": 61,
+      "durationMs": 390.883827
+    },
+    "chromium": {
+      "tests": 18,
+      "pass": 18,
+      "durationMs": 159359.320015,
+      "job": 156417613974
+    },
+    "estado": "Completa12/12, intento1"
+  }
 }
