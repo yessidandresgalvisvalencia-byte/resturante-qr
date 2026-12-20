@@ -1,0 +1,72 @@
+{
+  "ejecucion": "r319",
+  "fechaColombia": "2026-12-20",
+  "alcance": "Finanzas Personales; inventarios de índices en captura/restauración/verificación",
+  "entrada": {
+    "sha": "bdfd09572ebbed57588c0d0abf16938a6311e2b1",
+    "arbol": "ebd3cc54d66abac3e3f708ea9284b593761160a0",
+    "pr": 389,
+    "base": "feature/finanzas-personales",
+    "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "ci": 50614703556,
+    "issue407": "OPEN; cuatro comentarios históricos; sin evidencia independiente nueva"
+  },
+  "bloques": 1,
+  "pruebasNuevas": 35,
+  "dirigida": {
+    "aprobadas": 73,
+    "fallos": 0,
+    "omitidas": 0,
+    "ms": 4631.968619
+  },
+  "ensayoLocalInicial": {
+    "aprobadas": 72,
+    "fallos": 1,
+    "ms": 3805.014715,
+    "correccion": "Escenario de concurrencia parte de índices reales y luego añade extra; se conserva expectativa de dos cotejos; sin cambio de producto para ocultar fallo"
+  },
+  "cotas": {
+    "indicesPorColeccion": 100,
+    "bytesBsonPorEspecificacion": 65536,
+    "bytesBsonPorColeccion": 1048576,
+    "batchSize": 1,
+    "maxTimeMS": 5000
+  },
+  "gate": {
+    "comando": "node scripts/gruk-personal-ledger-mutability-audit.js --enforce",
+    "exit": 1,
+    "motivo": "Roles efectivos Mongo, anclajes independientes y cobertura completa de escrituras pendientes; #407"
+  },
+  "protegidos": {
+    "backendBlob": "bb3c9bdcd09fb02f2467a2582301ae3d7b838fb4",
+    "normalizadorBlob": "2976b7e2a80bcfabec94bcd585d6f4e6227a199a",
+    "modificados": false
+  },
+  "limites": [
+    "Cotas por colección, posteriores a decodificación/serialización temporal; no RAM/RTO físicos",
+    "Especificaciones grandes antiguas se rechazan sin borrar ni recortar; revisión de capacidad pendiente",
+    "Normalización preexistente no acredita todas las opciones de MongoDB; siguiente revisar rechazo de opciones no admitidas",
+    "Sin evidencia real de custodia/roles productivos/recuperación independiente"
+  ],
+  "publicacion": {
+    "fuente": "PENDIENTE",
+    "ciFuente": "PENDIENTE"
+  },
+  "siguientePaso": "Confirmar suite/CI exacto y checkpoint. Revisar opciones de índice no admitidas antes de normalizar, sin ignorarlas ni reparar fuentes. #407 independiente pendiente",
+  "render": "SIN DESPLEGAR",
+  "integracionFeature": "NO REALIZADA",
+  "ciPersonalLocal": {
+    "aprobadas": 349,
+    "omitidas": 4,
+    "fallos": 0,
+    "ms": 5603.113076
+  },
+  "suiteLocal": {
+    "total": 4287,
+    "aprobadas": 4278,
+    "omitidas": 9,
+    "fallos": 0,
+    "canceladas": 0,
+    "ms": 220277.827818
+  }
+}
