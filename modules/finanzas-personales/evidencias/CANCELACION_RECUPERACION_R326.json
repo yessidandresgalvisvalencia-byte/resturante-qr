@@ -64,12 +64,17 @@
     "No RPO/RTO/SLO productivos ni independencia/custodia/retención acreditados"
   ],
   "publicacion": {
-    "estado": "PENDIENTE"
+    "fuente": "cbb0dd3bdafb9a5146a6c58906ac69daecf6811c",
+    "arbol": "e61e8ba6dbcb295e9f8d908ae78a4ef50490bbb3",
+    "padre": "1a27b32456983ae19bd3e92018598ff534e27c10",
+    "lease": true,
+    "force": false,
+    "arbolLocalIgualRemoto": true
   },
-  "ci": "PENDIENTE SHA exacto",
+  "ci": "SUCCESS12/12 del SHAcbb0dd3bdafb9a5146a6c58906ac69daecf6811c, intento1",
   "render": "SIN DESPLEGAR",
   "integracionFeature": "NO REALIZADA",
-  "siguientePaso": "Confirmar suite/CI/12 TAP nativos y checkpoint; resolución read-only de copia completa tras respuesta perdida/cancelación tardía y estabilidad/#407 externos pendientes",
+  "siguientePaso": "Verificar CI del checkpoint; resolución read-only de copia completa tras cancelación tardía/respuesta perdida con evidencia nativa, sin otra escritura. Estabilidad y #407/custodio/roles/retención/recuperación reales pendientes.",
   "suiteLocal": {
     "total": 4477,
     "aprobadas": 4468,
@@ -85,5 +90,149 @@
     "ms": 11892.215742
   },
   "sintaxisDiff": "PASS",
-  "revisionGastoInteligente": "Fecha/horizonte/importes/conciliación/obligaciones estrictos revisados, sin repetir implementación"
+  "revisionGastoInteligente": "Fecha/horizonte/importes/conciliación/obligaciones estrictos revisados, sin repetir implementación",
+  "casosNativosNuevosAprobados": 1,
+  "casosNativosTotalesAprobados": 12,
+  "ciFinal": {
+    "sha": "cbb0dd3bdafb9a5146a6c58906ac69daecf6811c",
+    "arbol": "e61e8ba6dbcb295e9f8d908ae78a4ef50490bbb3",
+    "seguridad": {
+      "run": 50659865963,
+      "aprobados": 4,
+      "intento": 1,
+      "evidencia": [
+        {
+          "job": 156320020646,
+          "nombre": "pruebas-financieras",
+          "lineas": [
+            "2026-12-20T17:57:33.4416620Z found 0 vulnerabilities",
+            "2026-12-20T17:57:37.2231910Z # tests 353",
+            "2026-12-20T17:57:37.2232309Z # pass 349",
+            "2026-12-20T17:57:37.2232517Z # fail 0",
+            "2026-12-20T17:57:37.2232701Z # cancelled 0",
+            "2026-12-20T17:57:37.2232894Z # skipped 4",
+            "2026-12-20T17:57:37.2235274Z # duration_ms 2802.968544"
+          ]
+        },
+        {
+          "job": 156320021003,
+          "nombre": "auditoria-dependencias",
+          "lineas": [
+            "2026-12-20T17:57:32.5801079Z found 0 vulnerabilities"
+          ]
+        },
+        {
+          "job": 156320021047,
+          "nombre": "auditoria-desarrollo",
+          "lineas": [
+            "2026-12-20T17:57:29.3137958Z 2 moderate severity vulnerabilities"
+          ]
+        }
+      ]
+    },
+    "v81": {
+      "run": 50659866029,
+      "aprobados": 8,
+      "intento": 1,
+      "jobMongo": 156320020893
+    },
+    "mongo117": {
+      "aprobadas": 117,
+      "fallos": 0,
+      "omitidas": 0,
+      "ms": 172016.04586
+    },
+    "backend33": {
+      "aprobadas": 33,
+      "fallos": 0,
+      "canceladas": 0,
+      "omitidas": 0,
+      "ms": 112356.914421
+    },
+    "nativo12": {
+      "aprobadas": 12,
+      "fallos": 0,
+      "omitidas": 0,
+      "ms": 12972.120293,
+      "observado": {
+        "abortoPrevioSinColecciones": true,
+        "guardInsertadoAntesAbort": true,
+        "escriturasPosterioresAlAborto": 0,
+        "guardConservado": "INCOMPLETO",
+        "reintentoNoSobrescribe": true,
+        "lecturaNoAcredita": true,
+        "fuenteArchivoLiterales": true,
+        "habilitaProduccion": false,
+        "certificaCustodiaIndependiente": false
+      },
+      "contexto": "Aborto tras commandSucceeded del insert real del guard; observador no modifica comandos/resultados"
+    },
+    "modulo": {
+      "total": 4477,
+      "aprobadas": 4468,
+      "omitidas": 9,
+      "fallos": 0,
+      "ms": 250137.895409,
+      "core": 85,
+      "contratos": 61,
+      "evidencia": {
+        "job": 156320020935,
+        "lineas": [
+          "2026-12-20T18:01:48.4416970Z # tests 4477",
+          "2026-12-20T18:01:48.4417415Z # pass 4468",
+          "2026-12-20T18:01:48.4417626Z # fail 0",
+          "2026-12-20T18:01:48.4418064Z # cancelled 0",
+          "2026-12-20T18:01:48.4418301Z # skipped 9",
+          "2026-12-20T18:01:48.4418742Z # duration_ms 250137.895409",
+          "2026-12-20T18:01:48.8965008Z # tests 85",
+          "2026-12-20T18:01:48.8965620Z # pass 85",
+          "2026-12-20T18:01:48.8965915Z # fail 0",
+          "2026-12-20T18:01:48.8966409Z # cancelled 0",
+          "2026-12-20T18:01:48.8966846Z # skipped 0",
+          "2026-12-20T18:01:48.8972337Z # duration_ms 412.057799",
+          "2026-12-20T18:01:49.4610050Z # tests 61",
+          "2026-12-20T18:01:49.4611673Z # pass 61",
+          "2026-12-20T18:01:49.4612078Z # fail 0",
+          "2026-12-20T18:01:49.4612441Z # cancelled 0",
+          "2026-12-20T18:01:49.4612836Z # skipped 0",
+          "2026-12-20T18:01:49.4616857Z # duration_ms 520.133777"
+        ]
+      }
+    },
+    "chromium18": {
+      "aprobadas": 18,
+      "ms": 161206.962014,
+      "evidencia": {
+        "job": 156320021097,
+        "lineas": [
+          "2026-12-20T18:00:33.7304080Z # tests 18",
+          "2026-12-20T18:00:33.7304873Z # pass 18",
+          "2026-12-20T18:00:33.7305266Z # fail 0",
+          "2026-12-20T18:00:33.7305653Z # cancelled 0",
+          "2026-12-20T18:00:33.7306071Z # skipped 0",
+          "2026-12-20T18:00:33.7309863Z # duration_ms 161206.962014"
+        ]
+      }
+    }
+  },
+  "resultadoBloque": "1 bloque,32 unidades y1 subcaso nativo nuevos aprobados; cancelación cooperativa, no timeout duro/RTO",
+  "estabilidadTemporal": {
+    "resuelta": false,
+    "limitesMongoBackendMs": [
+      180000,
+      120000
+    ],
+    "observacion": "Aprobados con margen reducido; duraciones TAP incluyen overhead. No causalidad/holgura/SLO garantizados"
+  },
+  "dependencias": {
+    "conocidasProduccion": 0,
+    "moderadasDesarrolloPendientes": 2,
+    "modificadas": false
+  },
+  "checkpoint": {
+    "tipo": "Sólo documentación",
+    "padre": "cbb0dd3bdafb9a5146a6c58906ac69daecf6811c",
+    "identidad": "Commit que contiene este registro; consultar Git/PR, sin autorreferencia SHA imposible",
+    "ciPropio": "Confirmar después de publicar"
+  }
 }
