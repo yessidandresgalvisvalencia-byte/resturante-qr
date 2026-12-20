@@ -1,0 +1,92 @@
+{
+  "ejecucion": "r327",
+  "fechaColombia": "2026-12-20",
+  "bloques": 1,
+  "tipo": "Verificación funcional end-to-end de flujo existente; no código productivo nuevo",
+  "alcance": "Finanzas Personales; copia completa tras cancelación tardía, resolución sólo por lectura sin repetir escritura",
+  "entrada": {
+    "sha": "1dd5c07897a208512be32f872c08a92b9bd5598c",
+    "arbol": "f735b83835da9140c98b8fd753a2165f63c6dd9f",
+    "pr": 389,
+    "base": "feature/finanzas-personales",
+    "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "ci": 50660743565,
+    "issue407": "OPEN/cuatro comentarios/updated2026-10-21T00:54:19Z, sin evidencia independiente nueva"
+  },
+  "casosUnitariosNuevos": 3,
+  "casosNativosNuevosPrevistos": 1,
+  "casosNativosTotalesPrevistos": 13,
+  "dirigida": {
+    "aprobadas": 78,
+    "fallos": 0,
+    "omitidas": 0,
+    "ms": 2197.207756
+  },
+  "ciPersonalLocal": {
+    "aprobadas": 349,
+    "omitidas": 4,
+    "fallos": 0,
+    "ms": 4397.44248
+  },
+  "criterios": [
+    "Cancelar después de update real del guard final, sin informe de éxito original",
+    "Consultar2API+2CLI con lector y FD3+FD4, no FD5/restaurador",
+    "Cotejo completo sin escrituras, BSON/índices/UUID literales",
+    "Nueva restauración rechaza ocupado, writer no puede ser lector, parcial no acreditado",
+    "Espía de restauración unitario permanece0 ante informes repetidos/fallidos",
+    "Conservar todos los casos/gates/tiempos/perfiles protegidos"
+  ],
+  "fixtureNativo": {
+    "basesAdicionales": 1,
+    "cancelacionTrasGuardFinal": true,
+    "observador": "Monitor de comandos, no modifica comandos/resultados",
+    "lecturasApiPrevistas": 2,
+    "lecturasCliPrevistas": 2,
+    "uuidIncluido": true
+  },
+  "producto": {
+    "modificado": false,
+    "archivoServiceBlob": "cdc8ba0f34adb58259bd8cc7adadf7ceee6e34ba",
+    "respaldoServiceBlob": "b0db9b0f8268267f928996b58da25a0b1115c403",
+    "cliBlob": "3dd76fdd50933173d70c1f4c2eb8b55b1776023c"
+  },
+  "gate": {
+    "comando": "node scripts/gruk-personal-ledger-mutability-audit.js --enforce",
+    "exit": 1,
+    "motivo": "Roles/anclajes/cobertura incompletos; #407"
+  },
+  "protegidos": {
+    "backendBlob": "bb3c9bdcd09fb02f2467a2582301ae3d7b838fb4",
+    "normalizadorBlob": "2976b7e2a80bcfabec94bcd585d6f4e6227a199a",
+    "workflowBlob": "21a02a70f702a506d812a6986a412c7a5076baec",
+    "modificados": false,
+    "jobMinutos": 8,
+    "mongoMs": 180000,
+    "backendMs": 120000,
+    "fixtureMs": 60000,
+    "concurrencia": 2
+  },
+  "limites": [
+    "Cancelación tardía observada, no corte real de red/host/partición/SIGKILL",
+    "Fidelidad presente no acredita éxito entregado del comando anterior",
+    "Cotejos puntuales, no transacción global/estado futuro/durabilidad independiente",
+    "No RPO/RTO/SLO/custodia/retención/producción certificados"
+  ],
+  "publicacion": {
+    "estado": "PENDIENTE"
+  },
+  "ci": "PENDIENTE SHA exacto",
+  "render": "SIN DESPLEGAR",
+  "integracionFeature": "NO REALIZADA",
+  "siguientePaso": "Confirmar suite/CI/13 TAP nativos y checkpoint; priorizar margen temporal del CI y requisitos operativos externos #407 sin bajar controles",
+  "suiteLocal": {
+    "total": 4480,
+    "aprobadas": 4471,
+    "omitidas": 9,
+    "fallos": 0,
+    "canceladas": 0,
+    "ms": 200976.402469
+  },
+  "sintaxisDiff": "PASS",
+  "revisionGastoInteligente": "Horizonte/fecha futura/importes/conciliación/obligaciones estrictos revisados, sin repetir implementación"
+}
