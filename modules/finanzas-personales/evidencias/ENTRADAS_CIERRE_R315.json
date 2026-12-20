@@ -28,6 +28,13 @@
       "pruebasNuevas": 15,
       "integracion": "captura snapshot, guard del archivo autenticado, restauración/cierre y reintentos sin sobrescribir",
       "aceptacion": "ENTRADAS_CIERRE_RECUPERACION_V81.md"
+    },
+    {
+      "nombre": "Listados tardíos no sobrescriben la resolución de recibos de calendario",
+      "implementado": true,
+      "pruebasNuevas": 7,
+      "integracion": "UI calendario, recibo404/reenvío401/cancelación/sesión y mismo ensayo nativo protegido",
+      "aceptacion": "CONCURRENCIA_RECIBO_CALENDARIO_V81.md"
     }
   ],
   "pruebasLocales": {
@@ -52,8 +59,24 @@
       "ms": 3359.239653,
       "causa": "Arnés noRaw sin fila: añadida fila sintética manteniendo aserciones"
     },
-    "moduloInicial": "Iniciado antes del último ajuste; no evidencia exacta de fuente final",
-    "moduloFinal": "pendiente de verificación exacta",
+    "moduloInicial": {
+      "total": 4184,
+      "aprobadas": 4175,
+      "omitidas": 9,
+      "fallos": 0,
+      "canceladas": 0,
+      "ms": 218282.016464,
+      "alcance": "Iniciado antes del último ajuste de tamaño y caso15; no evidencia exacta de fuente final"
+    },
+    "moduloFinal": {
+      "total": 4185,
+      "aprobadas": 4176,
+      "omitidas": 9,
+      "fallos": 0,
+      "canceladas": 0,
+      "ms": 219133.174246,
+      "alcance": "Iniciado tras publicar fuente6db241d; sin cambios de código posteriores"
+    },
     "ciPersonalFinal": {
       "aprobadas": 349,
       "omitidas": 4,
@@ -64,7 +87,27 @@
       "node --test test/finanzas-personales/entradasCierreRecuperacionPersonal.test.js test/finanzas-personales/lecturaRestauracionAcotadaPersonal.test.js test/finanzas-personales/respaldoTarjetaPersonal.test.js test/finanzas-personales/archivoRespaldoPersonal.test.js test/finanzas-personales/contextoArchivoRespaldoPersonal.test.js",
       "node --test test/finanzas-personales/*.test.js",
       "npm run ci:personal"
-    ]
+    ],
+    "calendarioBaseline": {
+      "total": 6,
+      "aprobadas": 1,
+      "fallos": 5,
+      "ms": 200.322688
+    },
+    "calendarioFinal": {
+      "total": 82,
+      "aprobadas": 82,
+      "omitidas": 0,
+      "fallos": 0,
+      "ms": 3889.495182
+    },
+    "moduloTrasCalendario": "en ejecución; SHA corregido requiere CI exacto",
+    "ciPersonalTrasCalendario": {
+      "aprobadas": 349,
+      "omitidas": 4,
+      "fallos": 0,
+      "ms": 4966.02538
+    }
   },
   "gate": {
     "comando": "node scripts/gruk-personal-ledger-mutability-audit.js --enforce",
@@ -73,8 +116,47 @@
     "motivo": "Faltan evidencias de permisos MongoDB, anclajes independientes y cobertura completa de escrituras; #407"
   },
   "publicacion": {
-    "fuente": "registrar en checkpoint hijo sin autorreferencia",
-    "ciFuente": "pendiente de publicar y confirmar SHA exacto"
+    "fuente": "6db241dffa666ea601be57c962f0494dc3b45819",
+    "tree": "52e009dc29ddcd438944539697995f6c051ab42e",
+    "parent": "0ee00562af8ec9ccd93e1d11d5dbf998032c3433",
+    "rama": "integration/fp-hormiga-clasificacion-credito-v81",
+    "lease": true,
+    "force": false,
+    "igualdadArbolLocalRemoto": true,
+    "ciFuente": "Primer SHA con fallo; no verde. Pendiente publicar corrección de calendario y verificar CI exacto",
+    "checkpoint": "commit documental hijo de la fuente, SHA observable en Git, sin autorreferencia",
+    "primeraFuente": "6db241dffa666ea601be57c962f0494dc3b45819",
+    "primerTree": "52e009dc29ddcd438944539697995f6c051ab42e",
+    "ciPrimeraFuente": {
+      "run": 50593033289,
+      "job": 156110923481,
+      "attempt": 1,
+      "conclusion": "failure",
+      "backend": {
+        "total": 33,
+        "aprobadas": 28,
+        "fallos": 1,
+        "canceladas": 4,
+        "ms": 120662.959883
+      },
+      "mongo": {
+        "aprobadas": 117,
+        "ms": 152053.192436
+      },
+      "caso": "CALENDARIO_HTTP_INCIERTO_Y_RECHAZO_ANTIGUO",
+      "espera": "page.waitForFunction, recibo original confirmado, línea87:1303",
+      "timeoutCasoMs": 30000,
+      "timeoutGlobalMs": 120000,
+      "ejecucionCasoMs": 32598.614056,
+      "correccion": "Carrera de producto reproducida con promesas; se invalidan listados previos al resolver, sin modificar ensayo ni gates",
+      "limite": "No demuestra causa única de variabilidad ni SLO resuelto",
+      "trabajos": {
+        "total": 12,
+        "aprobados": 11,
+        "fallidos": 1
+      }
+    },
+    "fuenteCorregida": "pendiente de publicación y comprobación"
   },
   "protegidos": {
     "backendBlob": "bb3c9bdcd09fb02f2467a2582301ae3d7b838fb4",
@@ -92,5 +174,5 @@
     "desplegado": false,
     "verificado": false
   },
-  "siguientePaso": "Confirmar SHA/CI y checkpoint. Revisar finalización del guard y recibos ante concurrencia/resultado ambiguo con datos sintéticos. Evidencia independiente real #407 sigue pendiente antes de integrar/desplegar."
+  "siguientePaso": "Publicar corrección del calendario y confirmar CI exacto sin reducir casos/budgets/autenticación; conservar fallo6db241d. Cerrar checkpoint. Después revisar finalización del guard/recibos ante concurrencia con datos sintéticos; evidencia independiente real #407 pendiente."
 }
