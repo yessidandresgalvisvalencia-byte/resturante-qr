@@ -127,6 +127,22 @@ async function comprobarGuardRestauracion(guard,esperado){
  if(cantidad!==1||Object.keys(actual).sort().join(",")!==Object.keys(esperado).sort().join(",")||Object.keys(esperado).some(k=>BSON.EJSON.stringify(actual[k],{relaxed:false})!==BSON.EJSON.stringify(esperado[k],{relaxed:false})))
   throw problema("Guard de ensayo no verificable; conservar destino en cuarentena");
 }
+// Catálogo completo del destino: sin filtro que oculte colecciones inesperadas.
+// Son cotejos puntuales; no sustituyen detener escritores ni un snapshot global.
+async function catalogoCierreRestauracion(db,nombres){
+ const esperados=new Set(nombres),vistos=new Set(),uuids=new Set(),identidades=[];
+ const cursor=db.listCollections({},{nameOnly:false,authorizedCollections:false,batchSize:1,maxTimeMS:5000});
+ try{for await(const row of cursor){
+  if(!nombres.length)throw problema("La base de ensayo debe estar completamente vacía");
+  if(vistos.size>=nombres.length||!row||!esperados.has(row.name)||vistos.has(row.name)||row.type!=="collection"||!row.options||typeof row.options!=="object"||Array.isArray(row.options)||Object.keys(row.options).length||!(row.info?.uuid instanceof BSON.Binary)||row.info.uuid.sub_type!==4||row.info.uuid.length()!==16)
+   throw problema("Catálogo de restauración no verificable; conservar destino en cuarentena");
+  const uuid=BSON.EJSON.stringify(row.info.uuid,{relaxed:false});
+  if(uuids.has(uuid))throw problema("Identidad de colección repetida; conservar destino en cuarentena");
+  vistos.add(row.name);uuids.add(uuid);identidades.push([row.name,uuid]);
+ }}finally{await cursor.close();}
+ if(vistos.size!==esperados.size)throw problema("Catálogo de restauración incompleto; conservar destino en cuarentena");
+ return JSON.stringify(identidades.sort((a,b)=>a[0].localeCompare(b[0])));
+}
 async function restaurarEnEnsayo({uri,auth,archivo,clave}){
  const base=validarDestino(uri);claveValida(clave);
  if(!Buffer.isBuffer(archivo)||archivo.length>MAX_BYTES*2)throw problema("Archivo de respaldo inválido");
@@ -134,7 +150,7 @@ async function restaurarEnEnsayo({uri,auth,archivo,clave}){
  const cliente=new MongoClient(uri,{auth,authSource:base,directConnection:true,serverSelectionTimeoutMS:5000});
  try{
   await cliente.connect();const db=cliente.db(base);
-  if((await db.listCollections({},{nameOnly:true}).toArray()).length)throw problema("La base de ensayo debe estar completamente vacía");
+  await catalogoCierreRestauracion(db,[]);
   // createCollection actúa como reclamación exclusiva. Un error deja el destino
   // en cuarentena, sin borrar nada ni sobrescribir una base preexistente.
   await db.createCollection("__gruk_restore_guard");
@@ -160,13 +176,14 @@ async function restaurarEnEnsayo({uri,auth,archivo,clave}){
     JSON.stringify(indicesNormales(await db.collection(destino).listIndexes({maxTimeMS:5000}).toArray()))!==JSON.stringify(c.indices))
     throw problema("Restauración no coincide con documentos o índices originales");
   }
-  const restauracionMs=Math.ceil(performance.now()-t);
+  const restauracionMs=Math.ceil(performance.now()-t),nombres=["__gruk_restore_guard",...p.colecciones.map(c=>Politica.nombreDestino(p.version,c.nombre))],catalogo=await catalogoCierreRestauracion(db,nombres);
   await comprobarGuardRestauracion(guard,inicial);
   const cierre={estado:cuarentena.length?"VERIFICADO_EN_CUARENTENA":"VERIFICADO",restauracionMs,...(cuarentena.length?{cuarentena,habilitaProduccion:false}:{})};
   const resultado=await guard.updateOne({...inicial},{$set:cierre},{upsert:false});
   if(resultado?.acknowledged!==true||resultado.matchedCount!==1||resultado.modifiedCount!==1||resultado.upsertedCount!==0||resultado.upsertedId!=null)
    throw problema("Finalización del guard no confirmada; conservar y reverificar destino sin sobrescribir");
   await comprobarGuardRestauracion(guard,{...inicial,...cierre});
+  if(catalogo!==await catalogoCierreRestauracion(db,nombres))throw problema("Identidad de catálogo cambió; conservar y reverificar destino en cuarentena");
   return {verificado:true,colecciones:p.colecciones.length,documentos:p.colecciones.reduce((n,c)=>n+c.documentos.length,0),
    restauracionMs,edadRespaldoMs:Math.max(0,Date.now()-Date.parse(p.fin)),...(cuarentena.length?{cuarentena,habilitaProduccion:false,requiereRevisionOperativa:true}:{}),certificaRpoProduccion:false,certificaCustodiaIndependiente:false};
  }catch(e){

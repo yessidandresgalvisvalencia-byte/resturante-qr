@@ -1,0 +1,59 @@
+{
+  "ejecucion": "r317",
+  "fechaColombia": "2026-12-20",
+  "alcance": "Finanzas Personales exclusivamente; cierre de catálogo de ensayo aislado",
+  "entrada": {
+    "sha": "16c9702458050b745b1d3b54ce5bfc694146aaed",
+    "arbol": "0aa81b01963dd0f48dad7ae697d6e8ad2d95cf59",
+    "pr": 389,
+    "base": "feature/finanzas-personales",
+    "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "ci": 50597111435,
+    "issue407": "OPEN; cuatro comentarios históricos; sin evidencia independiente nueva"
+  },
+  "bloques": 1,
+  "pruebasNuevas": 18,
+  "dirigida": {
+    "aprobadas": 18,
+    "fallos": 0,
+    "omitidas": 0,
+    "ms": 1334.68463
+  },
+  "gate": {
+    "comando": "node scripts/gruk-personal-ledger-mutability-audit.js --enforce",
+    "exit": 1,
+    "motivo": "Roles efectivos Mongo, anclajes independientes y cobertura completa de escrituras pendientes; #407"
+  },
+  "protegidos": {
+    "backendBlob": "bb3c9bdcd09fb02f2467a2582301ae3d7b838fb4",
+    "normalizadorBlob": "2976b7e2a80bcfabec94bcd585d6f4e6227a199a",
+    "modificados": false
+  },
+  "limites": [
+    "Cotejos puntuales; sin snapshot global ni garantía ante administrador comprometido",
+    "UUID estable no prueba estabilidad permanente de datos/índices",
+    "Requiere escritores detenidos y revisión posterior de sólo lectura",
+    "Sin evidencia de custodia/RTO/roles reales de producción"
+  ],
+  "publicacion": {
+    "fuente": "PENDIENTE",
+    "ciFuente": "PENDIENTE"
+  },
+  "siguientePaso": "Publicar con lease, confirmar CI exacto y checkpoint; acotar verificación posterior de sólo lectura sin perder detección de filas extras; #407 independiente pendiente",
+  "render": "SIN DESPLEGAR",
+  "integracionFeature": "NO REALIZADA",
+  "ciPersonalLocal": {
+    "aprobadas": 349,
+    "omitidas": 4,
+    "fallos": 0,
+    "ms": 6899.222386
+  },
+  "suiteLocal": {
+    "total": 4233,
+    "aprobadas": 4224,
+    "omitidas": 9,
+    "fallos": 0,
+    "canceladas": 0,
+    "ms": 213227.838119
+  }
+}
