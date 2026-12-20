@@ -1,6 +1,7 @@
 "use strict";
 const crypto=require("node:crypto"),{performance}=require("node:perf_hooks");
 const Politica=require("./politicaRecuperacionPersonal.service");
+const Indices=require("./politicaIndicesRespaldoPersonal.service");
 const {MongoClient,BSON}=require("mongoose").mongo;
 const COLECCIONES=Object.freeze([
  "fin_transacciones_personales","fin_eventos_compensatorios_personales_v1","decisionproofpersonals",
@@ -23,6 +24,7 @@ function validarContenido(p){
  for(const c of p.colecciones){
   if(!alcance.includes(c.nombre)||!Array.isArray(c.documentos)||c.documentos.length>MAX_DOCS||
    !Array.isArray(c.indices)||c.indices.length>100||typeof c.hash!=="string")throw problema("Colección fuera del alcance verificable");
+  for(const i of c.indices)Indices.validarIndice(i);
   if(new Set(c.indices.map(i=>i.name)).size!==c.indices.length||!c.indices.some(i=>i.name==="_id_"&&JSON.stringify(i.key)==='{"_id":1}'))throw problema("Índices del respaldo inválidos");
   for(const i of c.indices)if(typeof i.name!=="string"||!i.key||!Object.keys(i.key).length||
    Object.values(i.key).some(v=>![1,-1,"hashed"].includes(v))||i.expireAfterSeconds!==undefined)
@@ -70,6 +72,7 @@ async function indicesAcotados(coleccion){
   const cursor=coleccion.listIndexes({batchSize:1,maxTimeMS:5000}),rows=[],nombres=new Set();let bytes=0;
   try{for await(const row of cursor){
    if(rows.length>=100||!row||typeof row!=="object"||Array.isArray(row)||typeof row.name!=="string"||!row.name||nombres.has(row.name))throw Error();
+   Indices.validarIndice(row,{servidor:true});
    const raw=BSON.serialize(row);
    if(raw.length>65536||(bytes+=raw.length)>1048576)throw Error();
    nombres.add(row.name);rows.push(BSON.deserialize(raw));

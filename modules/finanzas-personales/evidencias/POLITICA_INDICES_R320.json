@@ -1,0 +1,76 @@
+{
+  "ejecucion": "r320",
+  "fechaColombia": "2026-12-20",
+  "alcance": "Finanzas Personales; política de metadatos de índices y declaración del índice legado de ActivoPatrimonial",
+  "entrada": {
+    "sha": "ca8e1487e49d40b1c1c16d060f4f153f7be92e2d",
+    "arbol": "53eccc7389c967fa5a4f31b11b0a8fd69aa45f3e",
+    "pr": 389,
+    "base": "feature/finanzas-personales",
+    "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "ci": 50622042343,
+    "issue407": "OPEN; cuatro comentarios históricos; sin evidencia independiente nueva"
+  },
+  "bloques": 1,
+  "pruebasNuevas": 30,
+  "dirigida": {
+    "aprobadas": 102,
+    "fallos": 0,
+    "omitidas": 0,
+    "ms": 6109.562446
+  },
+  "ensayoInicial": {
+    "total": 100,
+    "aprobadas": 51,
+    "fallos": 49,
+    "ms": 1032.853642,
+    "causa": "Definiciones de campos Mongoose no serializables en un predicado de índice de ActivoPatrimonial; múltiples preparaciones fallaban por el mismo defecto",
+    "correccion": "Declaración con sólo legacyId tipo objectId; validadores de documento preservados, sin DDL real ni relajación de política"
+  },
+  "ciPersonalLocal": {
+    "aprobadas": 349,
+    "omitidas": 4,
+    "fallos": 0,
+    "ms": 5805.550559
+  },
+  "migracionIndiceLegado": {
+    "estado": "PENDIENTE",
+    "operacionesProductivasEjecutadas": false,
+    "requisitos": [
+      "Inventario efectivo/predicado/privilegios",
+      "Duplicados por usuario/legacyId en copia aislada",
+      "Plan no destructivo verificado antes de liberar; sin drop/reindex automático"
+    ]
+  },
+  "gate": {
+    "comando": "node scripts/gruk-personal-ledger-mutability-audit.js --enforce",
+    "exit": 1,
+    "motivo": "Evidencia de roles Mongo/anclajes independientes/cobertura de escrituras pendiente; #407"
+  },
+  "protegidos": {
+    "backendBlob": "bb3c9bdcd09fb02f2467a2582301ae3d7b838fb4",
+    "normalizadorBlob": "2976b7e2a80bcfabec94bcd585d6f4e6227a199a",
+    "modificados": false
+  },
+  "limites": [
+    "Subconjunto explícito; no gramática completa MongoDB ni equivalencia física de índices",
+    "No recupera metadatos perdidos por capturas previas",
+    "Cambiar esquema no migra ni verifica índices existentes",
+    "No certifica custodia, RTO/RPO, roles ni recuperación productiva"
+  ],
+  "publicacion": {
+    "fuente": "PENDIENTE",
+    "ciFuente": "PENDIENTE"
+  },
+  "siguientePaso": "Confirmar suite/CI y checkpoint; preflight de índices históricos y plan explícito de migración sin DDL/reparaciones. #407 independiente pendiente",
+  "render": "SIN DESPLEGAR",
+  "integracionFeature": "NO REALIZADA",
+  "suiteLocal": {
+    "total": 4317,
+    "aprobadas": 4308,
+    "omitidas": 9,
+    "fallos": 0,
+    "canceladas": 0,
+    "ms": 231655.119709
+  }
+}
