@@ -1,0 +1,97 @@
+{
+  "ejecucion": "r325",
+  "fechaColombia": "2026-12-20",
+  "bloques": 1,
+  "alcance": "Finanzas Personales; recuperación medida de archivo en base nueva aislada, sin promoción",
+  "entrada": {
+    "sha": "ad33e9ba20bbb0aee091b1b14a8b6ee0c4bc44aa",
+    "arbol": "83bab1818c53e6bf419cbe34be371d523825bc75",
+    "pr": 389,
+    "base": "feature/finanzas-personales",
+    "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "ci": 50651638086,
+    "issue407": "OPEN/cuatro comentarios/updated2026-10-21T00:54:19Z, sin evidencia independiente nueva"
+  },
+  "casosUnitariosNuevos": 35,
+  "casosNativosNuevosPrevistos": 1,
+  "casosNativosTotalesPrevistos": 11,
+  "dirigida": {
+    "aprobadas": 108,
+    "fallos": 0,
+    "omitidas": 0,
+    "ms": 3926.352457
+  },
+  "ensayoInicial": {
+    "total": 68,
+    "aprobadas": 67,
+    "fallos": 1,
+    "ms": 3068.543483,
+    "causa": "SyntaxError en fixture MongoClient.db; casos del archivo no cargaron; se corrigió cierre sin relajar producto"
+  },
+  "ensayoIntermedio": {
+    "aprobadas": 106,
+    "fallos": 0,
+    "ms": 2852.309428
+  },
+  "ciPersonalLocal": {
+    "aprobadas": 349,
+    "omitidas": 4,
+    "fallos": 0,
+    "ms": 5476.912313
+  },
+  "criterios": [
+    "Confirmación/destino nuevo aislado/archivo privado auténtico antes de conectar",
+    "Lector read-only verificado y cerrado antes de restaurar; pares de credenciales distintos",
+    "Restauración existente/acuse estricto/copia e informe cotejados/archivo releído",
+    "Métricas monotónicas con alcance explícito; RPO/RTO productivos null",
+    "Fallos/cierre rechazan salida y conservan archivo/copia parcial; sin limpieza ni reparación",
+    "CLI exacto FD3+FD4+FD5, exit2 revisión/exit1 rechazo; respuesta perdida por lectura"
+  ],
+  "fixtureNativo": {
+    "basesAdicionales": 3,
+    "carreraDosSolicitudes": true,
+    "denegacionUpdateGuard": 13,
+    "parcialConservado": true,
+    "credencialesCoLocalizadas": "Sólo fixture sintético, no custodia independiente"
+  },
+  "gate": {
+    "comando": "node scripts/gruk-personal-ledger-mutability-audit.js --enforce",
+    "exit": 1,
+    "motivo": "Roles/anclajes/cobertura sin evidencia completa; #407"
+  },
+  "protegidos": {
+    "backendBlob": "bb3c9bdcd09fb02f2467a2582301ae3d7b838fb4",
+    "normalizadorBlob": "2976b7e2a80bcfabec94bcd585d6f4e6227a199a",
+    "workflowBlob": "21a02a70f702a506d812a6986a412c7a5076baec",
+    "modificados": false,
+    "jobMinutos": 8,
+    "mongoMs": 180000,
+    "backendMs": 120000,
+    "fixtureMs": 60000,
+    "concurrencia": 2
+  },
+  "limites": [
+    "Ensayo aislado, no recuperación operativa/productiva ni certificación externa",
+    "Cotejos puntuales, no transacción global; detener escritores",
+    "Credenciales distintas no prueban independencia humana/custodio/proveedor",
+    "Puede quedar copia parcial o completa no confirmada; no hay rollback destructivo",
+    "Métricas observadas no acreditan CPU/RPO/RTO/SLO; estabilidad pendiente"
+  ],
+  "publicacion": {
+    "estado": "PENDIENTE"
+  },
+  "ci": "PENDIENTE SHA exacto",
+  "render": "SIN DESPLEGAR",
+  "integracionFeature": "NO REALIZADA",
+  "siguientePaso": "Confirmar suite/CI/11 TAP nativos y checkpoint; presupuesto/cancelación/respuesta perdida con conservación, diagnóstico de estabilidad; #407 externos siguen pendientes",
+  "suiteLocal": {
+    "total": 4445,
+    "aprobadas": 4436,
+    "omitidas": 9,
+    "fallos": 0,
+    "canceladas": 0,
+    "ms": 224729.960956
+  },
+  "sintaxisDiff": "PASS",
+  "revisionGastoInteligente": "Fecha/horizonte/importes/conciliación/obligaciones estrictos revisados, sin repetir implementación"
+}

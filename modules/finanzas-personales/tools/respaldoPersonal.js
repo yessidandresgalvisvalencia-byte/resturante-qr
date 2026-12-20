@@ -7,14 +7,15 @@ function validarLectura(...args){try{return lector.validarLectura(...args);}catc
 function configuracion(args,env){
  if(args.length===1&&args[0]==="preflight-indice-legado"){const uri=env.PERSONAL_BACKUP_ENSAYO_URI,base=require("../services/respaldoFinancieroPersonal.service").validarDestino(uri,env.NODE_ENV);return{modo:"preflight-indice-legado",uri,base};}
  const inventario=args.length===1&&args[0]==="inventariar";
+ const recuperacion=args.length===3&&args[0]==="ensayar-recuperacion"&&/^[a-f0-9]{64}$/.test(args[1])&&args[2]==="--confirmar-destino-nuevo";
  const informe=args.length===2&&args[0]==="informar-conservacion-ensayo"&&/^[a-f0-9]{64}$/.test(args[1]);
  const cotejo=args.length===2&&args[0]==="cotejar-indice-ensayo"&&/^[a-f0-9]{64}$/.test(args[1]);
  const ensayo=args.length===2&&args[0]==="reverificar-ensayo"&&/^[a-f0-9]{64}$/.test(args[1]);
  const verificar=args.length===2&&args[0]==="verificar"&&/^[a-f0-9]{64}$/.test(args[1]);
  const capturar=args.length===2&&args[0]==="capturar"&&args[1]==="--confirmar-captura";
- if(!verificar&&!capturar&&!ensayo&&!cotejo&&!informe&&!inventario||typeof env.PERSONAL_BACKUP_DIR!=="string"||!path.isAbsolute(env.PERSONAL_BACKUP_DIR))throw error();
+ if(!verificar&&!capturar&&!ensayo&&!cotejo&&!informe&&!recuperacion&&!inventario||typeof env.PERSONAL_BACKUP_DIR!=="string"||!path.isAbsolute(env.PERSONAL_BACKUP_DIR))throw error();
  if(inventario)return{modo:"inventariar",directorio:env.PERSONAL_BACKUP_DIR};
- if(ensayo||cotejo||informe){const uri=env.PERSONAL_BACKUP_ENSAYO_URI;require("../services/respaldoFinancieroPersonal.service").validarDestino(uri,env.NODE_ENV);return{modo:informe?"informar-conservacion-ensayo":cotejo?"cotejar-indice-ensayo":"reverificar-ensayo",sha256:args[1],directorio:env.PERSONAL_BACKUP_DIR,uri};}
+ if(ensayo||cotejo||informe||recuperacion){const uri=env.PERSONAL_BACKUP_ENSAYO_URI;require("../services/respaldoFinancieroPersonal.service").validarDestino(uri,env.NODE_ENV);return{modo:recuperacion?"ensayar-recuperacion":informe?"informar-conservacion-ensayo":cotejo?"cotejar-indice-ensayo":"reverificar-ensayo",sha256:args[1],directorio:env.PERSONAL_BACKUP_DIR,uri};}
  if(verificar)return{modo:"verificar",sha256:args[1],directorio:env.PERSONAL_BACKUP_DIR};
  const base=env.PERSONAL_BACKUP_DB,uri=env.PERSONAL_BACKUP_MONGO_URI,retenerHasta=env.PERSONAL_BACKUP_RETENER_HASTA;
  if(typeof base!=="string"||!/^[A-Za-z0-9_-]{1,64}$/.test(base)||["admin","local","config"].includes(base)||typeof uri!=="string"||!uri||uri===env.PERSONAL_MONGO_URI||uri===env.PERSONAL_MONGO_PROVISION_URI||typeof retenerHasta!=="string"||!Number.isFinite(Date.parse(retenerHasta))||new Date(retenerHasta).toISOString()!==retenerHasta||Date.parse(retenerHasta)<=Date.now())throw error();
@@ -35,19 +36,20 @@ function leerClave(){
   return clave;
  }catch{clave.fill(0);throw error();}finally{extra.fill(0);}
 }
-function leerCredencial(){
- const st=fs.fstatSync(4);if(typeof process.getuid!=="function"||!st.isFile()||st.uid!==process.getuid()||!Number.isSafeInteger(st.size)||st.size<1||st.size>4096||st.nlink!==1||(st.mode&0o7777)!==0o600)throw error();
- const raw=Buffer.alloc(st.size);try{let pos=0;while(pos<raw.length){const n=fs.readSync(4,raw,pos,raw.length-pos,pos);if(!Number.isSafeInteger(n)||n<1||n>raw.length-pos)throw error();pos+=n;}
-  const extra=Buffer.alloc(1),fin=fs.fstatSync(4);if(fs.readSync(4,extra,0,1,pos)!==0||["dev","ino","size","mtimeMs","ctimeMs"].some(k=>st[k]!==fin[k])||!fin.isFile()||fin.uid!==st.uid||fin.nlink!==1||(fin.mode&0o7777)!==0o600)throw error();
+function leerCredencial(fd=4){
+ const st=fs.fstatSync(fd);if(typeof process.getuid!=="function"||!st.isFile()||st.uid!==process.getuid()||!Number.isSafeInteger(st.size)||st.size<1||st.size>4096||st.nlink!==1||(st.mode&0o7777)!==0o600)throw error();
+ const raw=Buffer.alloc(st.size);try{let pos=0;while(pos<raw.length){const n=fs.readSync(fd,raw,pos,raw.length-pos,pos);if(!Number.isSafeInteger(n)||n<1||n>raw.length-pos)throw error();pos+=n;}
+  const extra=Buffer.alloc(1),fin=fs.fstatSync(fd);if(fs.readSync(fd,extra,0,1,pos)!==0||["dev","ino","size","mtimeMs","ctimeMs"].some(k=>st[k]!==fin[k])||!fin.isFile()||fin.uid!==st.uid||fin.nlink!==1||(fin.mode&0o7777)!==0o600)throw error();
   const x=JSON.parse(raw.toString("utf8"));if(!x||Object.keys(x).sort().join(",")!=="password,username"||typeof x.username!=="string"||!x.username.trim()||x.username.length>100||/[\x00-\x1f\x7f]/.test(x.username)||typeof x.password!=="string"||x.password.length<16||x.password.length>512||/[\x00-\x1f\x7f]/.test(x.password))throw error();return x;
  }finally{raw.fill(0);}
 }
 async function main(args=process.argv.slice(2),env=process.env){
  const preflight=Array.isArray(args)&&args[0]==="preflight-indice-legado";
- let clave,cliente,descriptorCerrado=preflight,credencialAbierta=preflight||Array.isArray(args)&&["reverificar-ensayo","cotejar-indice-ensayo","informar-conservacion-ensayo"].includes(args[0]);try{
+ let clave,cliente,restauradorAbierto=Array.isArray(args)&&args[0]==="ensayar-recuperacion",descriptorCerrado=preflight,credencialAbierta=preflight||Array.isArray(args)&&["reverificar-ensayo","cotejar-indice-ensayo","informar-conservacion-ensayo","ensayar-recuperacion"].includes(args[0]);try{
   const c=configuracion(args,env);
   if(c.modo==="preflight-indice-legado"){const auth=leerCredencial();fs.closeSync(4);credencialAbierta=false;try{const {MongoClient}=require("mongoose").mongo;cliente=new MongoClient(c.uri,{auth,authSource:c.base,directConnection:true,serverSelectionTimeoutMS:5000});await cliente.connect();return await require("../services/preflightIndiceLegadoActivoPersonal.service").inspeccionar({cliente,base:c.base});}finally{auth.username="";auth.password="";}}
   clave=leerClave();fs.closeSync(3);descriptorCerrado=true;
+  if(c.modo==="ensayar-recuperacion"){const lector=leerCredencial();let restaurador;try{fs.closeSync(4);credencialAbierta=false;restaurador=leerCredencial(5);fs.closeSync(5);restauradorAbierto=false;return await A.ensayarRecuperacionArchivada({directorio:c.directorio,sha256:c.sha256,clave,uri:c.uri,lector,restaurador,confirmarDestinoNuevo:true});}finally{lector.username="";lector.password="";if(restaurador){restaurador.username="";restaurador.password="";}}}
   if(c.modo==="reverificar-ensayo"||c.modo==="cotejar-indice-ensayo"||c.modo==="informar-conservacion-ensayo"){credencialAbierta=true;const auth=leerCredencial();try{fs.closeSync(4);credencialAbierta=false;const metodo=c.modo==="informar-conservacion-ensayo"?A.informarConservacionEnsayoArchivado:c.modo==="cotejar-indice-ensayo"?A.cotejarIndiceEnsayoArchivado:A.verificarEnsayoArchivado;return await metodo({directorio:c.directorio,sha256:c.sha256,clave,uri:c.uri,auth});}finally{auth.username="";auth.password="";}}
   if(c.modo==="inventariar")return await A.inventariarArchivos({directorio:c.directorio,clave});
   if(c.modo==="verificar")return await A.verificarArchivo({directorio:c.directorio,sha256:c.sha256,clave});
@@ -55,7 +57,7 @@ async function main(args=process.argv.slice(2),env=process.env){
   cliente=new MongoClient(c.uri,{appName:"gruk-personal-backup",serverSelectionTimeoutMS:5000});await cliente.connect();
   const db=cliente.db(c.base),estado=await db.command({connectionStatus:1,showPrivileges:true});validarLectura(estado,c.base,COLECCIONES);
   return await A.capturarYArchivar({directorio:c.directorio,cliente,base:c.base,clave,retenerHasta:c.retenerHasta});
- }catch{throw error();}finally{if(credencialAbierta)try{fs.closeSync(4);}catch{}if(clave)clave.fill(0);if(!descriptorCerrado)try{fs.closeSync(3);}catch{}if(cliente)try{await cliente.close();}catch{throw error();}}
+ }catch{throw error();}finally{if(restauradorAbierto)try{fs.closeSync(5);}catch{}if(credencialAbierta)try{fs.closeSync(4);}catch{}if(clave)clave.fill(0);if(!descriptorCerrado)try{fs.closeSync(3);}catch{}if(cliente)try{await cliente.close();}catch{throw error();}}
 }
-if(require.main===module)main().then(r=>{process.stdout.write(JSON.stringify(r)+"\n");if(r.estado==="REQUIERE_REVISION"||["preflight-indice-legado","cotejar-indice-ensayo","informar-conservacion-ensayo"].includes(process.argv[2])&&r.requiereRevision===true)process.exitCode=2;}).catch(()=>{process.stderr.write("RESPALDO_OPERATIVO_RECHAZADO: conservar originales y revisar configuración\n");process.exitCode=1;});
+if(require.main===module)main().then(r=>{process.stdout.write(JSON.stringify(r)+"\n");if(r.estado==="REQUIERE_REVISION"||["preflight-indice-legado","cotejar-indice-ensayo","informar-conservacion-ensayo","ensayar-recuperacion"].includes(process.argv[2])&&r.requiereRevision===true)process.exitCode=2;}).catch(()=>{process.stderr.write("RESPALDO_OPERATIVO_RECHAZADO: conservar originales y revisar configuración\n");process.exitCode=1;});
 module.exports={main,configuracion,validarLectura};
