@@ -317,7 +317,7 @@
   ],
   "certificaEstabilidad": false,
   "autorizaProduccion": false,
-  "siguientePaso": "Verificar CI del SHA publicado y seleccionar una hipótesis causal antes de modificar código productivo; resolver evidencia externa de #407",
+  "siguientePaso": "Priorizar diagnóstico causal del padre Mongo (margen observado2041.194036ms) y después backend7905.275691ms; conservar casos/timeouts/concurrencia/roles y contrastar cronología en fallos/reintento del mismo SHA. Resolver requisitos reales externos de #407; sin merge/Render hasta todos los criterios.",
   "validacionLocal": {
     "dirigidas": {
       "tests": 31,
@@ -343,7 +343,331 @@
       "fail": 0,
       "cancelled": 0,
       "durationMs": 204146.883946,
-      "limite": "Snapshot anterior a la última prueba de contrato; dirigida final31 aprobada y CI final prevista4511 pendientes del SHA publicado"
+      "limite": "Snapshot local anterior a la última prueba de contrato; dirigida final31/31 y CI final4511 verificados"
     }
-  }
+  },
+  "contextoObservadorHistorico": [
+    {
+      "caso": "r323_fallo",
+      "ultimoCorte": {
+        "causa": "ABORTO",
+        "ms": 119991.16810000001,
+        "estados": {
+          "EN_COLA": 2,
+          "EN_CURSO": 2,
+          "TERMINADO": 28,
+          "ERROR": 0,
+          "CANCELADO": 0
+        },
+        "fases": [
+          {
+            "nombre": "PREPARACION",
+            "duracionMs": 9498.955713000001
+          }
+        ],
+        "cpuTotalUs": 97243549,
+        "bucleFraccionActiva": 0.5722904948404727,
+        "p99RetrasoBucleMs": 28.524543
+      },
+      "limite": "Observador antes del cierre TAP: sus estados no equivalen a las cancelaciones finales del runner, CPU de proceso no atribuye casos/causa e incluye observador"
+    },
+    {
+      "caso": "r323_reintento_mismo_sha",
+      "ultimoCorte": {
+        "causa": "FIN",
+        "ms": 89181.78235400001,
+        "estados": {
+          "EN_COLA": 0,
+          "EN_CURSO": 0,
+          "TERMINADO": 32,
+          "ERROR": 0,
+          "CANCELADO": 0
+        },
+        "fases": [
+          {
+            "nombre": "PREPARACION",
+            "duracionMs": 6801.943595
+          },
+          {
+            "nombre": "LIMPIEZA",
+            "duracionMs": 43.54845100000966
+          }
+        ],
+        "cpuTotalUs": 69914098,
+        "bucleFraccionActiva": 0.6081942770285785,
+        "p99RetrasoBucleMs": 27.164671
+      },
+      "limite": "Observador antes del cierre TAP: sus estados no equivalen a las cancelaciones finales del runner, CPU de proceso no atribuye casos/causa e incluye observador"
+    },
+    {
+      "caso": "r324_fallo",
+      "ultimoCorte": {
+        "causa": "ABORTO",
+        "ms": 119991.080054,
+        "estados": {
+          "EN_COLA": 1,
+          "EN_CURSO": 2,
+          "TERMINADO": 29,
+          "ERROR": 0,
+          "CANCELADO": 0
+        },
+        "fases": [
+          {
+            "nombre": "PREPARACION",
+            "duracionMs": 10217.413182
+          }
+        ],
+        "cpuTotalUs": 97268336,
+        "bucleFraccionActiva": 0.5792187237492202,
+        "p99RetrasoBucleMs": 28.262399
+      },
+      "limite": "Observador antes del cierre TAP: sus estados no equivalen a las cancelaciones finales del runner, CPU de proceso no atribuye casos/causa e incluye observador"
+    },
+    {
+      "caso": "r327",
+      "ultimoCorte": {
+        "causa": "FIN",
+        "ms": 95788.25176099999,
+        "estados": {
+          "EN_COLA": 0,
+          "EN_CURSO": 0,
+          "TERMINADO": 32,
+          "ERROR": 0,
+          "CANCELADO": 0
+        },
+        "fases": [
+          {
+            "nombre": "PREPARACION",
+            "duracionMs": 8277.15035
+          },
+          {
+            "nombre": "LIMPIEZA",
+            "duracionMs": 29.77971499999694
+          }
+        ],
+        "cpuTotalUs": 79829990,
+        "bucleFraccionActiva": 0.6088299789480721,
+        "p99RetrasoBucleMs": 27.361279
+      },
+      "limite": "Observador antes del cierre TAP: sus estados no equivalen a las cancelaciones finales del runner, CPU de proceso no atribuye casos/causa e incluye observador"
+    }
+  ],
+  "publicacionFuente": {
+    "sha": "5e36ebd5dc7d76d5e811896d16d655aa6bc608a9",
+    "tree": "168ee2e347cc03d42520c672522efbca14e325d9",
+    "parent": "2eb8c1119fb8de1815f141c8396d8ca3dd5da175",
+    "lease": true,
+    "force": false,
+    "arbolLocalIgualRemoto": true,
+    "ciSeguridad": 50684979073,
+    "ciV81": 50684979082,
+    "estado": "CI12/12 aprobada para SHA exacto, intento1"
+  },
+  "dependenciasFuente": {
+    "produccionVulnerabilidades": 0,
+    "desarrolloModeradas": 2,
+    "jobs": [
+      156398883930,
+      156398883703
+    ]
+  },
+  "informeShaPublicado": {
+    "version": "FP_MARGEN_TAP_V1",
+    "shaFuente": "5e36ebd5dc7d76d5e811896d16d655aa6bc608a9",
+    "jobId": 156398883952,
+    "intento": 1,
+    "logSha256": "eb47b88126a414bf301de54f169db37f203e761d8dfe7343fdd1a32d8d656f1b",
+    "ensayos": [
+      {
+        "ensayo": "MONGO",
+        "posicionProceso": 1,
+        "limitePadreMs": 180000,
+        "resultadoPadreTap": "ok",
+        "duracionPadreMs": 177958.805964,
+        "margenObservadoPadreMs": 2041.1940360000008,
+        "duracionProcesoTapMs": 178277.36488,
+        "tiempoFueraPadreMs": 318.55891600000905,
+        "resumenTap": {
+          "tests": 117,
+          "suites": 0,
+          "pass": 117,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 178277.36488
+        }
+      },
+      {
+        "ensayo": "BACKEND",
+        "posicionProceso": 2,
+        "limitePadreMs": 120000,
+        "resultadoPadreTap": "ok",
+        "duracionPadreMs": 112094.724309,
+        "margenObservadoPadreMs": 7905.275691000003,
+        "duracionProcesoTapMs": 112702.838705,
+        "tiempoFueraPadreMs": 608.1143960000045,
+        "resumenTap": {
+          "tests": 33,
+          "suites": 0,
+          "pass": 33,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 112702.838705
+        }
+      },
+      {
+        "ensayo": "PREFLIGHT",
+        "posicionProceso": 3,
+        "limitePadreMs": 60000,
+        "resultadoPadreTap": "ok",
+        "duracionPadreMs": 18860.612865,
+        "margenObservadoPadreMs": 41139.387135,
+        "duracionProcesoTapMs": 19059.263322,
+        "tiempoFueraPadreMs": 198.65045699999973,
+        "resumenTap": {
+          "tests": 13,
+          "suites": 0,
+          "pass": 13,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 19059.263322
+        }
+      }
+    ],
+    "procedenciaDeclaradaNoAutenticada": true,
+    "atribuyeCausa": false,
+    "certificaEstabilidad": false,
+    "certificaPruebas": false,
+    "autorizaProduccion": false
+  },
+  "ciFuenteVerificada": {
+    "runs": [
+      {
+        "id": 50684979073,
+        "headSha": "5e36ebd5dc7d76d5e811896d16d655aa6bc608a9",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50684979082,
+        "headSha": "5e36ebd5dc7d76d5e811896d16d655aa6bc608a9",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "jobs": [
+      {
+        "id": 156398883703,
+        "name": "auditoria-desarrollo",
+        "conclusion": "success"
+      },
+      {
+        "id": 156398883930,
+        "name": "auditoria-dependencias",
+        "conclusion": "success"
+      },
+      {
+        "id": 156398883932,
+        "name": "concurrencia-mongo",
+        "conclusion": "success"
+      },
+      {
+        "id": 156398883981,
+        "name": "pruebas-financieras",
+        "conclusion": "success"
+      },
+      {
+        "id": 156398883952,
+        "name": "mongo-privileges-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 156398884206,
+        "name": "browser-recuperacion-personal-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 156398884217,
+        "name": "mongo-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 156398884222,
+        "name": "test-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 156398884230,
+        "name": "redis-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 156398884255,
+        "name": "evaluar-remediacion-restante-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 156398884307,
+        "name": "probar-parches-http-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 156398884321,
+        "name": "probar-parche-proxy-v81",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "ciFuente": {
+    "suiteModulo": {
+      "tests": 4511,
+      "pass": 4502,
+      "skipped": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "durationMs": 151206.511192,
+      "job": 156398884222
+    },
+    "core": {
+      "tests": 85,
+      "pass": 85,
+      "durationMs": 275.743631
+    },
+    "contratos": {
+      "tests": 61,
+      "pass": 61,
+      "durationMs": 317.782045
+    },
+    "chromium": {
+      "tests": 18,
+      "pass": 18,
+      "durationMs": 127904.536245,
+      "job": 156398884206
+    },
+    "estado": "Completa12/12, intento1",
+    "mongoBackendPreflight": {
+      "job": 156398883952,
+      "tests": [
+        117,
+        33,
+        13
+      ],
+      "pass": [
+        117,
+        33,
+        13
+      ],
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "siguientePasoCheckpoint": "Este checkpoint documental se publica como hijo de la fuente; confirmar su CI propio y HEAD antes de retomar. Priorizar margen Mongo y mantener bloqueos reales de #407."
 }
