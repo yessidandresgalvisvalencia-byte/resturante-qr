@@ -59,10 +59,248 @@
     "No certifica custodia, RTO/RPO, roles ni recuperación productiva"
   ],
   "publicacion": {
-    "fuente": "PENDIENTE",
-    "ciFuente": "PENDIENTE"
+    "fuente": "e0dfe2fb512c056650acfac11aa5fb83089f0995",
+    "arbol": "504dc546deef4e9b2d52f8e18c03336a8f5ce04e",
+    "padre": "ca8e1487e49d40b1c1c16d060f4f153f7be92e2d",
+    "lease": true,
+    "force": false,
+    "arbolLocalIgualRemoto": true,
+    "ciFuente": {
+      "runs": [
+        {
+          "id": 50628104115,
+          "nombre": "GRUK Finanzas Personales - Seguridad y Pruebas",
+          "sha": "e0dfe2fb512c056650acfac11aa5fb83089f0995",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50628104115"
+        },
+        {
+          "id": 50628104039,
+          "nombre": "Finanzas Personales V81 - Precision e Integridad",
+          "sha": "e0dfe2fb512c056650acfac11aa5fb83089f0995",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50628104039"
+        }
+      ],
+      "jobs": [
+        {
+          "run": 50628104115,
+          "id": 156220514904,
+          "name": "auditoria-dependencias",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50628104115,
+          "id": 156220515289,
+          "name": "concurrencia-mongo",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50628104115,
+          "id": 156220515321,
+          "name": "pruebas-financieras",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50628104115,
+          "id": 156220515387,
+          "name": "auditoria-desarrollo",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50628104039,
+          "id": 156220514982,
+          "name": "test-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50628104039,
+          "id": 156220515248,
+          "name": "evaluar-remediacion-restante-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50628104039,
+          "id": 156220515256,
+          "name": "mongo-integration-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50628104039,
+          "id": 156220515259,
+          "name": "mongo-privileges-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50628104039,
+          "id": 156220515261,
+          "name": "probar-parche-proxy-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50628104039,
+          "id": 156220515290,
+          "name": "probar-parches-http-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50628104039,
+          "id": 156220515366,
+          "name": "browser-recuperacion-personal-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50628104039,
+          "id": 156220515423,
+          "name": "redis-integration-v81",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "metricasLog": [
+        {
+          "job": 156220514904,
+          "nombre": "auditoria-dependencias",
+          "lineas": [
+            "2026-12-20T12:57:50.5129135Z found 0 vulnerabilities"
+          ]
+        },
+        {
+          "job": 156220515321,
+          "nombre": "pruebas-financieras",
+          "lineas": [
+            "2026-12-20T12:57:51.0828014Z found 0 vulnerabilities",
+            "2026-12-20T12:57:55.7980479Z # tests 353",
+            "2026-12-20T12:57:55.7981237Z # pass 349",
+            "2026-12-20T12:57:55.7981639Z # fail 0",
+            "2026-12-20T12:57:55.7982005Z # cancelled 0",
+            "2026-12-20T12:57:55.7982401Z # skipped 4",
+            "2026-12-20T12:57:55.7988359Z # duration_ms 3574.013884"
+          ]
+        },
+        {
+          "job": 156220515387,
+          "nombre": "auditoria-desarrollo",
+          "lineas": [
+            "2026-12-20T12:57:47.4118673Z 2 moderate severity vulnerabilities"
+          ]
+        },
+        {
+          "job": 156220514982,
+          "nombre": "test-v81",
+          "lineas": [
+            "2026-12-20T13:00:35.4431065Z # tests 4317",
+            "2026-12-20T13:00:35.4431389Z # pass 4308",
+            "2026-12-20T13:00:35.4431552Z # fail 0",
+            "2026-12-20T13:00:35.4431707Z # cancelled 0",
+            "2026-12-20T13:00:35.4431868Z # skipped 9",
+            "2026-12-20T13:00:35.4432194Z # duration_ms 152069.375385",
+            "2026-12-20T13:00:35.7569565Z # tests 85",
+            "2026-12-20T13:00:35.7569897Z # pass 85",
+            "2026-12-20T13:00:35.7570050Z # fail 0",
+            "2026-12-20T13:00:35.7570203Z # cancelled 0",
+            "2026-12-20T13:00:35.7570366Z # skipped 0",
+            "2026-12-20T13:00:35.7570843Z # duration_ms 276.631565",
+            "2026-12-20T13:00:36.1171342Z # tests 61",
+            "2026-12-20T13:00:36.1171664Z # pass 61",
+            "2026-12-20T13:00:36.1171817Z # fail 0",
+            "2026-12-20T13:00:36.1171976Z # cancelled 0",
+            "2026-12-20T13:00:36.1172139Z # skipped 0",
+            "2026-12-20T13:00:36.1172590Z # duration_ms 320.878099"
+          ]
+        },
+        {
+          "job": 156220515366,
+          "nombre": "browser-recuperacion-personal-v81",
+          "lineas": [
+            "2026-12-20T13:00:53.6989275Z # tests 18",
+            "2026-12-20T13:00:53.6990345Z # pass 18",
+            "2026-12-20T13:00:53.6990755Z # fail 0",
+            "2026-12-20T13:00:53.6991192Z # cancelled 0",
+            "2026-12-20T13:00:53.6991827Z # skipped 0",
+            "2026-12-20T13:00:53.6992879Z # duration_ms 162046.151959"
+          ]
+        },
+        {
+          "job": 156220515259,
+          "nombre": "mongo-privileges-v81",
+          "lineas": [
+            "2026-12-20T13:00:55.6220306Z # tests 117",
+            "2026-12-20T13:00:55.6220677Z # pass 117",
+            "2026-12-20T13:00:55.6220857Z # fail 0",
+            "2026-12-20T13:00:55.6221037Z # cancelled 0",
+            "2026-12-20T13:00:55.6221230Z # skipped 0",
+            "2026-12-20T13:00:55.6221765Z # duration_ms 177724.074226",
+            "2026-12-20T13:03:18.5671481Z # tests 33",
+            "2026-12-20T13:03:18.5675665Z # pass 33",
+            "2026-12-20T13:03:18.5675990Z # fail 0",
+            "2026-12-20T13:03:18.5676300Z # cancelled 0",
+            "2026-12-20T13:03:18.5676635Z # skipped 0",
+            "2026-12-20T13:03:18.5678723Z # duration_ms 115843.733098"
+          ]
+        }
+      ],
+      "totales": {
+        "trabajosAprobados": 12,
+        "trabajos": 12,
+        "modulo": {
+          "total": 4317,
+          "aprobadas": 4308,
+          "omitidas": 9,
+          "fallos": 0,
+          "ms": 152069.375385
+        },
+        "core": {
+          "aprobadas": 85,
+          "ms": 276.631565
+        },
+        "contratos": {
+          "aprobadas": 61,
+          "ms": 320.878099
+        },
+        "ciPersonal": {
+          "aprobadas": 349,
+          "omitidas": 4,
+          "ms": 3574.013884
+        },
+        "mongoEnsayo": {
+          "aprobadas": 117,
+          "ms": 177724.074226,
+          "presupuestoMs": 180000
+        },
+        "backendEnsayo": {
+          "aprobadas": 33,
+          "ms": 115843.733098,
+          "presupuestoMs": 120000
+        },
+        "chromium": {
+          "aprobadas": 18,
+          "ms": 162046.151959
+        },
+        "dependencias": {
+          "produccionConocidas": 0,
+          "desarrolloModeradas": 2,
+          "nota": "Auditorías del SHA exacto; no certifican ausencia de vulnerabilidades"
+        }
+      }
+    }
   },
-  "siguientePaso": "Confirmar suite/CI y checkpoint; preflight de índices históricos y plan explícito de migración sin DDL/reparaciones. #407 independiente pendiente",
+  "siguientePaso": "Lote implementado y CI exacto12/12; confirmar checkpoint documental. Preflight de índices históricos y plan explícito de migración sin DDL/reparaciones. Verificación de roles/índices y custodia real #407 pendientes antes de integrar/desplegar. Vigilar margen reducido de tiempos Mongo/backend sin ampliar presupuestos.",
   "render": "SIN DESPLEGAR",
   "integracionFeature": "NO REALIZADA",
   "suiteLocal": {
