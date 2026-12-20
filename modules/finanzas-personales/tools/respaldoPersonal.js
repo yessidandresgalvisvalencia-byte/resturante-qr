@@ -5,10 +5,12 @@ const error=()=>Object.assign(Error("Respaldo personal no completado; revisar co
 const lector=require("../security/lectorRespaldoPersonal.service");
 function validarLectura(...args){try{return lector.validarLectura(...args);}catch{throw error();}}
 function configuracion(args,env){
+ const inventario=args.length===1&&args[0]==="inventariar";
  const ensayo=args.length===2&&args[0]==="reverificar-ensayo"&&/^[a-f0-9]{64}$/.test(args[1]);
  const verificar=args.length===2&&args[0]==="verificar"&&/^[a-f0-9]{64}$/.test(args[1]);
  const capturar=args.length===2&&args[0]==="capturar"&&args[1]==="--confirmar-captura";
- if(!verificar&&!capturar&&!ensayo||typeof env.PERSONAL_BACKUP_DIR!=="string"||!path.isAbsolute(env.PERSONAL_BACKUP_DIR))throw error();
+ if(!verificar&&!capturar&&!ensayo&&!inventario||typeof env.PERSONAL_BACKUP_DIR!=="string"||!path.isAbsolute(env.PERSONAL_BACKUP_DIR))throw error();
+ if(inventario)return{modo:"inventariar",directorio:env.PERSONAL_BACKUP_DIR};
  if(ensayo){const uri=env.PERSONAL_BACKUP_ENSAYO_URI;require("../services/respaldoFinancieroPersonal.service").validarDestino(uri,env.NODE_ENV);return{modo:"reverificar-ensayo",sha256:args[1],directorio:env.PERSONAL_BACKUP_DIR,uri};}
  if(verificar)return{modo:"verificar",sha256:args[1],directorio:env.PERSONAL_BACKUP_DIR};
  const base=env.PERSONAL_BACKUP_DB,uri=env.PERSONAL_BACKUP_MONGO_URI,retenerHasta=env.PERSONAL_BACKUP_RETENER_HASTA;
@@ -41,6 +43,7 @@ async function main(args=process.argv.slice(2),env=process.env){
  let clave,cliente,descriptorCerrado=false,credencialAbierta=Array.isArray(args)&&args[0]==="reverificar-ensayo";try{
   const c=configuracion(args,env);clave=leerClave();fs.closeSync(3);descriptorCerrado=true;
   if(c.modo==="reverificar-ensayo"){credencialAbierta=true;const auth=leerCredencial();fs.closeSync(4);credencialAbierta=false;try{return await A.verificarEnsayoArchivado({directorio:c.directorio,sha256:c.sha256,clave,uri:c.uri,auth});}finally{auth.username="";auth.password="";}}
+  if(c.modo==="inventariar")return await A.inventariarArchivos({directorio:c.directorio,clave});
   if(c.modo==="verificar")return await A.verificarArchivo({directorio:c.directorio,sha256:c.sha256,clave});
   const {MongoClient}=require("mongoose").mongo,{COLECCIONES}=require("../services/respaldoFinancieroPersonal.service");
   cliente=new MongoClient(c.uri,{appName:"gruk-personal-backup",serverSelectionTimeoutMS:5000});await cliente.connect();
@@ -48,5 +51,5 @@ async function main(args=process.argv.slice(2),env=process.env){
   return await A.capturarYArchivar({directorio:c.directorio,cliente,base:c.base,clave,retenerHasta:c.retenerHasta});
  }catch{throw error();}finally{if(credencialAbierta)try{fs.closeSync(4);}catch{}if(clave)clave.fill(0);if(!descriptorCerrado)try{fs.closeSync(3);}catch{}if(cliente)try{await cliente.close();}catch{throw error();}}
 }
-if(require.main===module)main().then(r=>process.stdout.write(JSON.stringify(r)+"\n")).catch(()=>{process.stderr.write("RESPALDO_OPERATIVO_RECHAZADO: conservar originales y revisar configuración\n");process.exitCode=1;});
+if(require.main===module)main().then(r=>{process.stdout.write(JSON.stringify(r)+"\n");if(r.estado==="REQUIERE_REVISION")process.exitCode=2;}).catch(()=>{process.stderr.write("RESPALDO_OPERATIVO_RECHAZADO: conservar originales y revisar configuración\n");process.exitCode=1;});
 module.exports={main,configuracion,validarLectura};

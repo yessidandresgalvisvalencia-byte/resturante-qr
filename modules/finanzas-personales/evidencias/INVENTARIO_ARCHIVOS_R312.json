@@ -1,0 +1,72 @@
+{
+  "revision": "r312",
+  "fechaColombia": "2026-12-19",
+  "alcance": "Finanzas Personales; inventario local de respaldos autenticado y CLI offline FD3",
+  "entrada": {
+    "head": "c2b92f388d5f052030e574956ea42b8cb77c7c9d",
+    "tree": "c3ffc180d97e9d36811fff3488d1d8991699e818",
+    "base": "feature/finanzas-personales",
+    "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "pr": 389,
+    "prEstado": "open",
+    "bloqueador": 407,
+    "bloqueadorTipo": "issue",
+    "bloqueadorEstado": "open",
+    "custodiaIndependienteNueva": false
+  },
+  "bloques": [
+    {
+      "nombre": "Descubrimiento, autenticación e inventario no destructivo de archivos personales",
+      "implementado": true,
+      "pruebasNuevas": 15,
+      "integracion": "CLI inventariar, sin MongoDB ni FD4, códigos 0/2/1",
+      "aceptacion": "INVENTARIO_ARCHIVOS_RESPALDO_V81.md"
+    }
+  ],
+  "pruebasLocales": {
+    "dirigidas": {
+      "total": 39,
+      "aprobadas": 39,
+      "fallos": 0,
+      "omitidas": 0,
+      "ms": 2408.879557
+    },
+    "ciPersonal": {
+      "aprobadas": 349,
+      "omitidas": 4,
+      "fallos": 0,
+      "ms": 5284.850187
+    },
+    "modulo": {
+      "estado": "en ejecución al publicar fuente; resultado se incorporará en checkpoint documental"
+    }
+  },
+  "gate": {
+    "comando": "node scripts/gruk-personal-ledger-mutability-audit.js --enforce",
+    "exit": 1,
+    "motivo": "Faltan evidencias de permisos MongoDB, anclajes independientes y cobertura completa de escrituras; #407",
+    "desactivado": false
+  },
+  "protegidos": {
+    "backendBlob": "bb3c9bdcd09fb02f2467a2582301ae3d7b838fb4",
+    "normalizadorBlob": "2976b7e2a80bcfabec94bcd585d6f4e6227a199a",
+    "casosConcurrenciaPresupuestoGates": "sin cambios"
+  },
+  "publicacion": {
+    "fuente": "se registra en checkpoint hijo para evitar autorreferencia",
+    "ciFuente": "pendiente de publicación y comprobación del SHA exacto"
+  },
+  "limites": [
+    "Sólo datos sintéticos: no lectura ni captura ni restauración real",
+    "No es snapshot atómico; metadatos no garantizan permanencia posterior",
+    "No prueba custodia independiente, retención inmutable, cobertura de base ni RTO/RPO producción",
+    "No borra ni autoriza borrar respaldos vencidos",
+    "Hasta 100 entradas; hasta 32 MiB por archivo; sin paginación"
+  ],
+  "render": {
+    "desplegado": false,
+    "verificado": false
+  },
+  "integradoFeature": false,
+  "siguientePaso": "Confirmar CI exacto y guardar checkpoint; continuar recuperación independiente; obtener evidencia real autorizada de capturas, custodio y ensayo antes de integrar o desplegar"
+}

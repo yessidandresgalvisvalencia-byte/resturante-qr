@@ -1,5 +1,9 @@
 # Matriz de aceptación y prioridad — revisión r110
 
+## Checkpoint r312 — inventario de respaldos, 19 de diciembre de 2026, Colombia
+
+Bloque: inventario local autenticado y CLI FD3 sin MongoDB; descubre SHA, reporta corruptos/desconocidos sin divulgar nombres y conserva respaldos vencidos. Límite 100 entradas; sin limpieza ni restauración. [Aceptación, uso y límites](INVENTARIO_ARCHIVOS_RESPALDO_V81.md), [evidencia y siguiente paso](evidencias/INVENTARIO_ARCHIVOS_R312.json). Entrada HEAD `c2b92f388d5f052030e574956ea42b8cb77c7c9d`, árbol `c3ffc180d97e9d36811fff3488d1d8991699e818`; PR389 abierto/base personal, #407 issue abierto sin evidencia independiente nueva. Publicación mediante lease; revisar HEAD y CI exactos al reanudar. Fuente y checkpoint se registran en evidencia sin autorreferencia circular. No merge ni Render; producción y custodia siguen pendientes.
+
 ## Checkpoint vigente r311 — 19 de diciembre de 2026, Colombia
 
 Dos bloques completos: lectura estable de llave por FD3 antes de cualquier servicio y cronología V8 reconstruida/ordenada conservando todas las muestras.24+8pruebas nuevas. [Llave/aceptación/límites](LECTURA_ESTABLE_LLAVE_RESPALDO_V81.md), [cronología/fuentes primarias](CRONOLOGIA_PERFIL_V81.md), [evidencia del SHA y fallos](evidencias/LECTURA_LLAVE_CRONOLOGIA_R311.json).
