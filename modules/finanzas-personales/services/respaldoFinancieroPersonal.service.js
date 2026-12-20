@@ -81,6 +81,7 @@ async function indicesAcotados(coleccion){
   return indicesNormales(rows);
  }catch{throw problema("Inventario de índices no verificable; conservar fuentes y destino sin reparar");}
 }
+const {leerIndicesEnPares}=require("./lecturaIndicesRespaldoPersonal.service");
 async function catalogo(db){
  const rows=await db.listCollections({name:{$in:COLECCIONES}},{nameOnly:false,maxTimeMS:5000}).toArray();
  if(rows.length!==COLECCIONES.length||rows.some(c=>c.type!=="collection"||Object.keys(c.options||{}).length))
@@ -100,13 +101,12 @@ async function crearRespaldo({cliente,base,clave,retenerHasta}){
  verificarCoberturaProtegida();Politica.verificarClasificacion({colecciones:COLECCIONES});
  if(!cliente||typeof base!=="string"||!base||!iso(retenerHasta)||Date.parse(retenerHasta)<=Date.now())
   throw problema("Conexión, base y retención explícitas requeridas");
- const inicio=new Date(),t=performance.now(),db=cliente.db(base),antes=await catalogo(db),indices={};
- for(const nombre of COLECCIONES)indices[nombre]=await indicesAcotados(db.collection(nombre));
+ const inicio=new Date(),t=performance.now(),db=cliente.db(base),antes=await catalogo(db),indices=await leerIndicesEnPares(db,COLECCIONES,indicesAcotados);
  const session=cliente.startSession();let colecciones;
  try{
   await session.withTransaction(async()=>{
    const resultado=[];let bytes=0;
-   for(const nombre of COLECCIONES){
+   for(const [i,nombre] of COLECCIONES.entries()){
     const cursor=db.collection(nombre).find({},{session,raw:true,limit:MAX_DOCS+1,maxTimeMS:5000}).sort({_id:1});
     const hash=crypto.createHash("sha256"),documentos=[];
     try{for await(const raw of cursor){
@@ -114,13 +114,14 @@ async function crearRespaldo({cliente,base,clave,retenerHasta}){
      bytes+=raw.length;if(bytes>MAX_BYTES)throw problema("Respaldo supera capacidad verificable");
      hash.update(raw);documentos.push(raw.toString("base64"));
     }}finally{await cursor.close();}
-    resultado.push({nombre,indices:indices[nombre],documentos,hash:hash.digest("hex")});
+    resultado.push({nombre,indices:indices[i],documentos,hash:hash.digest("hex")});
    }
    colecciones=resultado;
   },{readConcern:{level:"snapshot"},readPreference:"primary"});
  }finally{await session.endSession();}
  if(antes!==await catalogo(db))throw problema("El catálogo cambió durante la captura");
- for(const nombre of COLECCIONES)if(JSON.stringify(indices[nombre])!==JSON.stringify(await indicesAcotados(db.collection(nombre))))
+ const indicesFinales=await leerIndicesEnPares(db,COLECCIONES,indicesAcotados);
+ for(let i=0;i<COLECCIONES.length;i++)if(JSON.stringify(indices[i])!==JSON.stringify(indicesFinales[i]))
   throw problema("Los índices cambiaron durante la captura");
  const fin=new Date(),payload={version:VERSION_ACTUAL,inicio:inicio.toISOString(),fin:fin.toISOString(),retenerHasta,colecciones};
  const archivo=cifrar(payload,clave);
@@ -234,10 +235,9 @@ async function verificarEnsayoRestaurado({uri,auth,archivo,clave}){
  }
  try{
   try{
-   cliente=new MongoClient(uri,{auth,authSource:base,directConnection:true,serverSelectionTimeoutMS:5000});await cliente.connect();const db=cliente.db(base);require("../security/lectorRespaldoPersonal.service").validarLectura(await db.command({connectionStatus:1,showPrivileges:true}),base,nombres);const antes=await catalogoDestino(db),indices=[];
+   cliente=new MongoClient(uri,{auth,authSource:base,directConnection:true,serverSelectionTimeoutMS:5000});await cliente.connect();const db=cliente.db(base);require("../security/lectorRespaldoPersonal.service").validarLectura(await db.command({connectionStatus:1,showPrivileges:true}),base,nombres);const antes=await catalogoDestino(db),indices=await leerIndicesEnPares(db,destinos,indicesAcotados);
    for(let i=0;i<destinos.length;i++){
-    const ix=await indicesAcotados(db.collection(destinos[i]));
-    if(texto(ix)!==texto(p.colecciones[i].indices))throw Error();indices.push(texto(ix));
+    if(texto(indices[i])!==texto(p.colecciones[i].indices))throw Error();
    }
    session=cliente.startSession();let guardiaOriginal,documentos;
    await session.withTransaction(async()=>{
@@ -250,7 +250,8 @@ async function verificarEnsayoRestaurado({uri,auth,archivo,clave}){
     documentos=total;
    },{readConcern:{level:"snapshot"},readPreference:"primary"});
    if(guardiaOriginal!==await guardia(db)||antes!==await catalogoDestino(db))throw Error();
-   for(let i=0;i<destinos.length;i++)if(indices[i]!==texto(await indicesAcotados(db.collection(destinos[i]))))throw Error();
+   const indicesFinales=await leerIndicesEnPares(db,destinos,indicesAcotados);
+   for(let i=0;i<destinos.length;i++)if(texto(indices[i])!==texto(indicesFinales[i]))throw Error();
    return{version:"FP_VERIFICACION_ENSAYO_RESTAURADO_V1",estado:"COINCIDE_CON_ARCHIVO_EN_CUARENTENA",privilegiosLecturaVerificados:true,revisionOutbox:require("./revisionOutboxRestauradaPersonal.service").diagnosticar(p),archivoHash,versionRespaldo:p.version,colecciones:destinos.length,documentos,verificacionMs:Math.ceil(performance.now()-t),edadRespaldoMs:Math.max(0,Date.now()-Date.parse(p.fin)),habilitaProduccion:false,certificaIntegridadFinanciera:false,certificaEstadoOperativo:false,certificaRpoProduccion:false,certificaCustodiaIndependiente:false};
   }finally{try{if(session)await session.endSession();}finally{if(cliente)await cliente.close();}}
  }catch{throw problema("Ensayo restaurado no verificable; conservar archivo y destino en cuarentena");}

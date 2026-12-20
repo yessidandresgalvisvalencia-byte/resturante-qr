@@ -1,3 +1,5 @@
+> r329: [inventarios de índices del respaldo en pares y checkpoint](INDICES_RESPALDO_EN_PARES_V81.md), [evidencia](evidencias/INDICES_PARES_R329.json). Conserva cotejos/snapshot y espera lectores ante fallos; CI exacta y estabilidad por confirmar.
+
 > r328: [diagnóstico reproducible del margen TAP y checkpoint](MARGEN_TIEMPO_TAP_V81.md), [evidencia](evidencias/MARGEN_TAP_R328.json). El fallo histórico y su reintento se conservan; no acredita estabilidad ni habilita producción.
 
 # GRUK Finanzas Personales

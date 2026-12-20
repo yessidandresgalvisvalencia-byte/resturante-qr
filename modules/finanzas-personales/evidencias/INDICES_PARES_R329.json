@@ -1,0 +1,71 @@
+{
+  "ejecucion": "r329",
+  "entradaSha": "0d2adfc47ff9bd085a19c0fab715668ce4e8124c",
+  "entradaTree": "81b57c642b325d5cb40acc52eb0b29752464aa12",
+  "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "experimentoControlado": {
+    "tipo": "IO sintética liberada por turnos, mismo BSON/origen/lector",
+    "resultados": [
+      {
+        "version": "anterior",
+        "activos": 0,
+        "max": 1,
+        "abiertos": 136,
+        "cerrados": 136,
+        "colecciones": 68
+      },
+      {
+        "version": "actual",
+        "activos": 0,
+        "max": 2,
+        "abiertos": 136,
+        "cerrados": 136,
+        "colecciones": 68
+      }
+    ],
+    "payloadColeccionesIgual": true,
+    "sinAtribucionDeLatenciaNativa": true,
+    "noMideSLO": true
+  },
+  "gateEnforceExit": 1,
+  "autorizaProduccion": false,
+  "certificaEstabilidad": false,
+  "siguientePaso": "Confirmar CI del SHA exacto, observar inventarios nativos y margen Mongo sin recortar Retry-After ni gates; requisitos reales de #407 pendientes",
+  "baselineCI": {
+    "sha": "5e36ebd5dc7d76d5e811896d16d655aa6bc608a9",
+    "job": 156398883952,
+    "padreMongoMs": 177958.805964,
+    "margenMongoMs": 2041.194036,
+    "M009Ms": 64567.137862,
+    "retryAfterRealMs": 56000,
+    "M101Ms": 14832.227276
+  },
+  "validacionLocal": {
+    "nuevas": 23,
+    "dirigida": {
+      "tests": 70,
+      "pass": 70,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 3020.173364
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "skipped": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "durationMs": 4963.327384
+    },
+    "suiteAmplia": {
+      "tests": 4534,
+      "pass": 4525,
+      "skipped": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "durationMs": 200702.90442
+    }
+  },
+  "integracionNativa": "Aserciones adicionales en fixture13TAP existente, pendientes de CI exacta; observador pasivo de listIndexes y cero escrituras durante captura"
+}
