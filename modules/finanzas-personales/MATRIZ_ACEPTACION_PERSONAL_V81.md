@@ -1,10 +1,20 @@
 # Matriz de aceptación y prioridad — revisión r110
 
-## Checkpoint r310 en validación — 19 de diciembre de 2026, Colombia
+## Checkpoint vigente r310 — 19 de diciembre de 2026, Colombia
 
-Un bloque de cuatro lecturas CPU/reloj alrededor de start/stop V8: interior/exterior/bordes observados no atómicos, whitelist y conservación, fallo cerrado e idempotencia. Incluye hilos nativos del proceso pero no los atribuye; pesos V8 siguen sin ser CPU.19nuevas/dirigida final101/101 (3976.095878ms),ci:personal349/4omitidas (7328.322828ms); amplia4082/9omitidas/0fallos-cancelaciones (225875.907658ms); CI exacta pendiente. Entrada521a553cadc471f752a526ecb2019f080d049aec/base652126a03f19fbec3c529cad1e84bff11cd3699e; PR389/#407 abiertos. [Plan/criterios/límites](VENTANA_CPU_PERFIL_V81.md). No afirma resolver timeout o rechazo anterior. Backend/normalizador/golden/casos/autenticación/límites/gates intactos.
+Un bloque completo: cuatro lecturas de CPU/reloj alrededor de start/stop V8, intervalos interior/exterior/bordes observados no atómicos, conservación, whitelist y fallo cerrado.19pruebas nuevas; integración nativa y eventos idempotentes. [Plan/aceptación/resultados/límites](VENTANA_CPU_PERFIL_V81.md); [datos y jobs del SHA](evidencias/VENTANA_CPU_PERFIL_R310.json).
 
-Siguiente: interpretar ventanas del SHA exacto sin restar pesos V8 ni asignar CPU a bcrypt; investigación causal y claves/retención/evidencia independiente real #407. Sin merge/Render/datos reales. Tarea activa.
+Fuente `593427c87e56a3f59c1e7d8a53cbf8e33bc4863e`, árbol `5b8d585206150189b680ea344b68de3e069c9a97`, padre/entrada `521a553cadc471f752a526ecb2019f080d049aec`; base feature/finanzas-personales `652126a03f19fbec3c529cad1e84bff11cd3699e`. PR389 abierto/sin merge. Este checkpoint documental es hijo de la fuente, con igualdad de árboles y publicación con lease/force:false; verificar HEAD/CI al reanudar. Instrucciones/pendientes/CI y gasto inteligente revisados: ingreso futuro/importe/conciliación/obligaciones ya estrictos, sin repetir. #407 issue abierto/cuatro comentarios, sin evidencia independiente real nueva.
+
+Local dirigida101/101 (3976.095878ms), amplia4091:4082aprobadas/9omitidas/0fallos-cancelaciones (225875.907658ms), ci:personal349/4omitidas (7328.322828ms). CI fuente exacta: [V81 50556488870](https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50556488870)8/8 y [Seguridad 50556488883](https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50556488883)4/4, ambos intento1. Módulo4082/9omitidas (143673.549936ms), núcleo85/85 (280.632241ms), contratos61/61 (334.074589ms), ci:personal349/4omitidas (3685.780287ms), Mongo117/117 (132131.717261ms), backend33/33 (83392.328004ms), Chromium18/18 (164410.968115ms). npm0alertas conocidas producción/2moderadas desarrollo; --enforce1 conserva bloqueo.
+
+Perfil parcial válido del SHA,27495muestras/1000us, duración30006268us/peso hoja30005571us. CPU interior27194073us en30000.219635ms; exterior27330192us en30078.649989ms. Durante bordes: inicio5781usCPU/5.771160ms, cierre130338usCPU/72.659194ms; sumaCPU interior+bordes=exterior, sin restar pesos V8. Son lecturas agregadas de proceso con hilos nativos y trabajo concurrente: NO costo exclusivo del inspector, bcrypt, un hilo o callback. Pueden superar un núcleo y no se recortan. Las lecturas no son atómicas ni cotas certificadas de la ventana V8 exacta; excluye hijos Chromium/MongoDB. Pesos V8 incluyen inactividad y no son CPU, inclusivos se superponen.
+
+Recursos al FIN: CPU63476736us en82939.401690ms observados del callback, otra ventana; no prueba mejora causal frente a ejecuciones previas. Rechazo anterior del perfil6bc9cca y timeout histórico conservados/sin causa corregida demostrada. Ningún perfil disponible certifica TAP, SLO ni producción.
+
+Backend protegido/normalizador/golden274154bytes/SHA256dcd4fd3345adfa8217f6184972b42cfbe84a97d80397fdda972ff8dee5ed7c7d intactos; workflow intacto,32callbacks/33TAP,120000/180000ms,concurrencia2,48altas/bcrypt12,cuotas/gates. Sin cambios financieros/UI, aprobación nueva de dispositivos, datos reales, merge/Render o servicios/costos nuevos.
+
+Siguiente: diseñar medición específica de hilos nativos/preparación con evidencia propia; no atribuir CPU a bcrypt ni restar pesos V8. Si recurre rechazo, conservar código seguro y reproducir sin reintentos ciegos ni relajar validación. Continuar claves/retención y evidencia independiente real #407: custodio/anclas, backups completos independientes/retención/acceso/claves/restauración aislada/RPO-RTO, roles/índices/validadores/migración/compatibilidad/dispositivos y aceptación operativa. Tarea activa.
 
 ## Checkpoint vigente r309 — 19 de diciembre de 2026, Colombia
 
