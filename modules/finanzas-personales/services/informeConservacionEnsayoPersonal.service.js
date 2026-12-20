@@ -1,0 +1,23 @@
+"use strict";
+// Presentación de evidencia ya cotejada. No conecta, restaura, firma ni certifica.
+const falla=()=>Object.assign(Error("Evidencia de conservación incompleta"),{code:"INFORME_CONSERVACION_RECHAZADO"});
+const entero=n=>Number.isSafeInteger(n)&&n>=0;
+const iso=s=>typeof s==="string"&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString()===s;
+function construir({paquete,archivoBytes,cotejo,antes,despues}={}){
+ if(!paquete||!cotejo||!entero(archivoBytes)||archivoBytes===0||![paquete.inicio,paquete.fin,paquete.retenerHasta].every(iso))throw falla();
+ const intervalo=Date.parse(paquete.fin)-Date.parse(paquete.inicio);
+ if(!entero(intervalo)||Date.parse(paquete.retenerHasta)<=Date.parse(paquete.fin)||cotejo.version!=="FP_COTEJO_INDICE_ENSAYO_ARCHIVADO_V1"||cotejo.estado!=="COPIA_COTEJADA_SIN_PROMOCION"||typeof cotejo.sha256!=="string"||!/^[a-f0-9]{64}$/.test(cotejo.sha256)||cotejo.versionRespaldo!==paquete.version||!Number.isSafeInteger(paquete.version)||paquete.version<1||!Array.isArray(paquete.colecciones)||paquete.colecciones.length!==cotejo.colecciones||!entero(cotejo.documentosArchivo)||cotejo.copiaCoincideConArchivo!==true||cotejo.conteosIndiceCoincidenConArchivo!==true)throw falla();
+ if(!paquete.colecciones.length||paquete.colecciones.some(c=>!c||!Array.isArray(c.documentos))||paquete.colecciones.reduce((n,c)=>n+c.documentos.length,0)!==cotejo.documentosArchivo)throw falla();
+ if(["habilitaDDL","habilitaProduccion","certificaMigracion","certificaIntegridadFinanciera","certificaEstadoOperativo","certificaCustodiaIndependiente","certificaRpoProduccion"].some(k=>cotejo[k]!==false)||typeof cotejo.requiereRevision!=="boolean"||!["AUSENTE","MULTIPLES","NOMBRE_DISTINTO","DIVERGENTE","NO_ADMITIDO","COINCIDE"].includes(cotejo.estadoIndice)||![cotejo.documentos,cotejo.gruposDuplicados,cotejo.documentosExcedentes].every(entero)||cotejo.documentos>cotejo.documentosArchivo||cotejo.gruposDuplicados>cotejo.documentosExcedentes||cotejo.gruposDuplicados>cotejo.documentos-cotejo.documentosExcedentes||(cotejo.gruposDuplicados===0)!==(cotejo.documentosExcedentes===0)||cotejo.requiereRevision!==(cotejo.estadoIndice!=="COINCIDE"||cotejo.gruposDuplicados>0))throw falla();
+ for(const v of [antes,despues])if(!v||v.version!=="FP_VERIFICACION_ENSAYO_RESTAURADO_V1"||v.estado!=="COINCIDE_CON_ARCHIVO_EN_CUARENTENA"||v.archivoHash!==cotejo.sha256||v.versionRespaldo!==paquete.version||v.colecciones!==cotejo.colecciones||v.documentos!==cotejo.documentosArchivo||v.privilegiosLecturaVerificados!==true||![v.verificacionMs,v.edadRespaldoMs].every(entero)||["habilitaProduccion","certificaIntegridadFinanciera","certificaEstadoOperativo","certificaCustodiaIndependiente","certificaRpoProduccion"].some(k=>v[k]!==false))throw falla();
+ if(despues.edadRespaldoMs<antes.edadRespaldoMs)throw falla();
+ return{version:"FP_INFORME_CONSERVACION_ENSAYO_V1",estado:"ENSAYO_COTEJADO_NO_CERTIFICADO",sha256:cotejo.sha256,versionRespaldo:paquete.version,
+  alcance:{colecciones:cotejo.colecciones,documentos:cotejo.documentosArchivo,archivoBytes,copiaCoincideConArchivo:true,coleccionIndice:"fin_activos_patrimoniales",documentosIndice:cotejo.documentos,gruposDuplicados:cotejo.gruposDuplicados,documentosExcedentes:cotejo.documentosExcedentes,estadoIndice:cotejo.estadoIndice},
+  metricasObservadas:{inicioCapturaDeclarado:paquete.inicio,finCapturaDeclarado:paquete.fin,intervaloCapturaRelojCivilMs:intervalo,verificacionAntesMs:antes.verificacionMs,verificacionDespuesMs:despues.verificacionMs,edadRespaldoAntesMs:antes.edadRespaldoMs,edadRespaldoDespuesMs:despues.edadRespaldoMs,restauracionMs:null,rpoProduccionMs:null,rtoProduccionMs:null},
+  retencion:{hastaDeclarada:paquete.retenerHasta,verificadaEnProveedor:false,autorizaBorrado:false},
+  requiereRevision:true,requiereRevisionIndice:cotejo.requiereRevision,
+  pendientes:["CUSTODIO_INDEPENDIENTE_REAL","RETENCION_DURABLE_ACCESO_LLAVES_SEPARADAS","ROLES_INDICES_PRODUCTIVOS","RPO_RTO_RESTAURACION_OPERATIVA","MIGRACION_HISTORICA_AUDITADA","DISPOSITIVOS_COMPATIBILIDAD_OPERATIVA"],
+  limites:["Cotejos puntuales, sin transacción global ni garantía de estado futuro","Intervalo civil declarado no equivale a CPU ni duración monotónica de captura","Edad de archivo no equivale a RPO; verificación no equivale a RTO ni mide restauración","Credenciales de ensayo y archivo auténtico no prueban custodia independiente ni completitud externa"],
+  habilitaDDL:false,habilitaProduccion:false,certificaMigracion:false,certificaIntegridadFinanciera:false,certificaEstadoOperativo:false,certificaCustodiaIndependiente:false,certificaRpoProduccion:false,certificaRtoProduccion:false};
+}
+module.exports={construir};

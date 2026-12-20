@@ -1,0 +1,89 @@
+{
+  "ejecucion": "r324",
+  "fechaColombia": "2026-12-20",
+  "bloques": 1,
+  "alcance": "Finanzas Personales; informe generado desde archivo/copia cotejados, sin certificación/promoción",
+  "entrada": {
+    "sha": "140fae8478c84d6b55f020a87083f6e4cd559ad7",
+    "arbol": "730fedcd91d348eaeb9ea1f96b97305d5e2e8111",
+    "pr": 389,
+    "base": "feature/finanzas-personales",
+    "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "ci": 50648723167,
+    "issue407": "OPEN; cuatro comentarios; updated2026-10-21T00:54:19Z, sin evidencia independiente nueva"
+  },
+  "casosUnitariosNuevos": 37,
+  "casosNativosNuevosPrevistos": 1,
+  "casosNativosTotalesPrevistos": 10,
+  "dirigida": {
+    "aprobadas": 77,
+    "fallos": 0,
+    "omitidas": 0,
+    "ms": 3295.876405
+  },
+  "dirigidaInicial": {
+    "aprobadas": 73,
+    "fallos": 0,
+    "ms": 3183.144448
+  },
+  "criterios": [
+    "Cotejo real de archivo/copia/diagnóstico, nunca certificado suministrado por CLI",
+    "Métricas enteras seguras/versiones/hash/alcance/fechas/flags estrictos",
+    "Sólo agregados permitidos, sin secretos/BSON/IDs",
+    "Restauración/RPO/RTO no medidos null, retención declarada no verificada",
+    "Errores/cierre rechazan salida, conservan originales y limpian buffers propios",
+    "Modo cerrado FD3+FD4: exit2 revisión, exit1 error"
+  ],
+  "gate": {
+    "comando": "node scripts/gruk-personal-ledger-mutability-audit.js --enforce",
+    "exit": 1,
+    "motivo": "Roles/anclajes/cobertura de escrituras incompletos; #407"
+  },
+  "protegidos": {
+    "backendBlob": "bb3c9bdcd09fb02f2467a2582301ae3d7b838fb4",
+    "normalizadorBlob": "2976b7e2a80bcfabec94bcd585d6f4e6227a199a",
+    "modificados": false,
+    "jobMinutos": 8,
+    "mongoMs": 180000,
+    "backendMs": 120000,
+    "fixtureMs": 60000,
+    "concurrencia": 2
+  },
+  "pendientesExternos": [
+    "Custodio independiente real",
+    "Retención durable/accesos/llaves segregados",
+    "Roles/índices Mongo productivos",
+    "RPO/RTO y restauración operativa medidos",
+    "Migración histórica auditable",
+    "Dispositivos/compatibilidad"
+  ],
+  "limites": [
+    "Snapshots puntuales, no transacción global",
+    "Informe interno no certifica independencia/completitud externa",
+    "Intervalo civil/edad/verificación no equivalen a CPU/restauración/RPO/RTO",
+    "Timeout r323 conservado, causa/estabilidad no resueltas"
+  ],
+  "publicacion": {
+    "estado": "PENDIENTE"
+  },
+  "ci": "PENDIENTE SHA exacto",
+  "render": "SIN DESPLEGAR",
+  "integracionFeature": "NO REALIZADA",
+  "siguientePaso": "Confirmar suite/CI/10 TAP nativos, checkpoint; recuperación operativa medida en copia nueva, diagnóstico de estabilidad y #407 externos",
+  "suiteLocal": {
+    "total": 4409,
+    "aprobadas": 4400,
+    "omitidas": 9,
+    "fallos": 0,
+    "canceladas": 0,
+    "ms": 232095.612042
+  },
+  "ciPersonalLocal": {
+    "aprobadas": 349,
+    "omitidas": 4,
+    "fallos": 0,
+    "ms": 5599.759326
+  },
+  "revisionGastoInteligente": "Fecha/horizonte e importes/conciliación/obligaciones estrictos revisados, sin repetir implementación",
+  "sintaxisDiff": "PASS"
+}

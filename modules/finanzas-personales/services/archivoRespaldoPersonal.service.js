@@ -68,7 +68,7 @@ async function verificarEnsayoArchivado({directorio,sha256,clave,uri,auth}={}){
   await validarCarpetaAbierta(directorio,dir);return resultado;
  }catch{throw falla();}finally{if(llave)llave.fill(0);if(dir)try{await dir.close();}catch{throw falla();}}
 }
-async function cotejarIndiceEnsayoArchivado({directorio,sha256,clave,uri,auth}={}){
+async function cotejarInterno({directorio,sha256,clave,uri,auth}={},informe=false){
  let dir,llave,cliente,credencial;try{
   if(typeof sha256!=="string"||!/^[a-f0-9]{64}$/.test(sha256)||!auth||typeof auth.username!=="string"||typeof auth.password!=="string")throw falla();
   const base=B.validarDestino(uri),{MongoClient,BSON}=require("mongoose").mongo,S=require("./preflightIndiceLegadoActivoPersonal.service");
@@ -78,13 +78,16 @@ async function cotejarIndiceEnsayoArchivado({directorio,sha256,clave,uri,auth}={
   for(const raw of fuente.documentos){const x=BSON.deserialize(Buffer.from(raw,"base64"));if(!(x.legacyId instanceof BSON.ObjectId))continue;if(!(x.usuarioId instanceof BSON.ObjectId))throw falla();documentos++;const par=x.usuarioId.toHexString()+":"+x.legacyId.toHexString(),n=pares.get(par)||0;pares.set(par,n+1);if(n){documentosExcedentes++;if(n===1)gruposDuplicados++;}}
   const estadoIndiceEsperado=S.clasificar(fuente.indices),esperado={documentos,gruposDuplicados,documentosExcedentes},total=r.p.colecciones.reduce((n,c)=>n+c.documentos.length,0);
   const verificar=async()=>{const v=await B.verificarEnsayoRestaurado({uri,auth:credencial,archivo:r.archivo,clave:llave});if(v?.version!=="FP_VERIFICACION_ENSAYO_RESTAURADO_V1"||v.estado!=="COINCIDE_CON_ARCHIVO_EN_CUARENTENA"||v.archivoHash!==sha256||v.versionRespaldo!==r.p.version||v.colecciones!==r.p.colecciones.length||v.documentos!==total||v.privilegiosLecturaVerificados!==true||v.habilitaProduccion!==false||["certificaIntegridadFinanciera","certificaEstadoOperativo","certificaCustodiaIndependiente","certificaRpoProduccion"].some(k=>v[k]!==false))throw falla();return v;};
-  await validarCarpetaAbierta(directorio,dir);await verificar();
+  await validarCarpetaAbierta(directorio,dir);const antes=await verificar();
   cliente=new MongoClient(uri,{auth:credencial,authSource:base,directConnection:true,serverSelectionTimeoutMS:5000});await cliente.connect();const diagnostico=await S.inspeccionar({cliente,base});
   if(diagnostico?.version!=="FP_PREFLIGHT_INDICE_LEGADO_ACTIVO_V1"||diagnostico.coleccion!==S.COLECCION||diagnostico.indiceEsperado!==S.NOMBRE||!["AUSENTE","MULTIPLES","NOMBRE_DISTINTO","DIVERGENTE","NO_ADMITIDO","COINCIDE"].includes(diagnostico.estadoIndice)||diagnostico.estadoIndice!==estadoIndiceEsperado||typeof diagnostico.requiereRevision!=="boolean"||diagnostico.habilitaDDL!==false||diagnostico.habilitaProduccion!==false||diagnostico.certificaMigracion!==false||diagnostico.certificaCustodiaIndependiente!==false||Object.keys(esperado).some(k=>diagnostico[k]!==esperado[k])||diagnostico.requiereRevision!==(diagnostico.estadoIndice!=="COINCIDE"||gruposDuplicados>0))throw falla();
-  await verificar();const fin=await leer(directorio,sha256,llave);if(!fin.archivo.equals(r.archivo))throw falla();await validarCarpetaAbierta(directorio,dir);
-  return{version:"FP_COTEJO_INDICE_ENSAYO_ARCHIVADO_V1",estado:"COPIA_COTEJADA_SIN_PROMOCION",sha256,versionRespaldo:r.p.version,colecciones:r.p.colecciones.length,documentosArchivo:total,copiaCoincideConArchivo:true,conteosIndiceCoincidenConArchivo:true,estadoIndice:diagnostico.estadoIndice,...esperado,requiereRevision:diagnostico.requiereRevision,habilitaDDL:false,habilitaProduccion:false,certificaMigracion:false,certificaIntegridadFinanciera:false,certificaEstadoOperativo:false,certificaCustodiaIndependiente:false,certificaRpoProduccion:false};
+  const despues=await verificar();const fin=await leer(directorio,sha256,llave);if(!fin.archivo.equals(r.archivo))throw falla();await validarCarpetaAbierta(directorio,dir);
+  const cotejo={version:"FP_COTEJO_INDICE_ENSAYO_ARCHIVADO_V1",estado:"COPIA_COTEJADA_SIN_PROMOCION",sha256,versionRespaldo:r.p.version,colecciones:r.p.colecciones.length,documentosArchivo:total,copiaCoincideConArchivo:true,conteosIndiceCoincidenConArchivo:true,estadoIndice:diagnostico.estadoIndice,...esperado,requiereRevision:diagnostico.requiereRevision,habilitaDDL:false,habilitaProduccion:false,certificaMigracion:false,certificaIntegridadFinanciera:false,certificaEstadoOperativo:false,certificaCustodiaIndependiente:false,certificaRpoProduccion:false};
+  return informe?require("./informeConservacionEnsayoPersonal.service").construir({paquete:r.p,archivoBytes:r.archivo.length,cotejo,antes,despues}):cotejo;
  }catch{throw falla();}finally{let cierreFallido=false;if(cliente)try{await cliente.close();}catch{cierreFallido=true;}if(credencial){credencial.username="";credencial.password="";}if(llave)llave.fill(0);if(dir)try{await dir.close();}catch{cierreFallido=true;}if(cierreFallido)throw falla();}
 }
+async function cotejarIndiceEnsayoArchivado(opciones){return cotejarInterno(opciones);}
+async function informarConservacionEnsayoArchivado(opciones){return cotejarInterno(opciones,true);}
 async function capturarYArchivar({directorio,...opciones}={}){const r=await B.crearRespaldo(opciones);return{...await archivarRespaldo({directorio,archivo:r.archivo,clave:opciones.clave}),capturaMs:r.resumen.capturaMs};}
 async function inventariarArchivos({directorio,clave,ahora=new Date()}={}){
  let dir,llave;try{
@@ -103,4 +106,4 @@ async function inventariarArchivos({directorio,clave,ahora=new Date()}={}){
   return{version:1,estado:todosArchivosVerificados?"INVENTARIO_VERIFICADO":"REQUIERE_REVISION",evaluadoEn:new Date(instante).toISOString(),entradas,noReconocidos,archivos,todosArchivosVerificados,autorizaBorrado:false,certificaCustodiaIndependiente:false,certificaRetencionInmutable:false,certificaRpoProduccion:false,certificaCoberturaCompletaBase:false};
  }catch{throw falla();}finally{if(llave)llave.fill(0);if(dir)await dir.close().catch(()=>{});}
 }
-module.exports={archivarRespaldo,verificarArchivo,verificarEnsayoArchivado,capturarYArchivar,inventariarArchivos,cotejarIndiceEnsayoArchivado};
+module.exports={archivarRespaldo,verificarArchivo,verificarEnsayoArchivado,capturarYArchivar,inventariarArchivos,cotejarIndiceEnsayoArchivado,informarConservacionEnsayoArchivado};
