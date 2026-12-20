@@ -1,0 +1,349 @@
+{
+  "ejecucion": "r328",
+  "fechaColombia": "2026-12-20",
+  "entradaSha": "2eb8c1119fb8de1815f141c8396d8ca3dd5da175",
+  "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "alcance": "Diagnóstico offline de márgenes TAP padre/proceso; no es prueba causal ni gate de liberación",
+  "procedencia": "Logs recuperados del conector GitHub; SHA/job/intento declarados por el operador y cotejados con documentación versionada; el lector no autentica GitHub",
+  "informes": [
+    {
+      "caso": "r323_fallo",
+      "informe": {
+        "version": "FP_MARGEN_TAP_V1",
+        "shaFuente": "a2d40567a87371f4402ec5071b22a94b7ee969ee",
+        "jobId": 156279592596,
+        "intento": 1,
+        "logSha256": "95e5872cd0e80ddb76867158b0645be0a5094a08c5282cf6850b7692b0f8d888",
+        "ensayos": [
+          {
+            "ensayo": "MONGO",
+            "posicionProceso": 1,
+            "limitePadreMs": 180000,
+            "resultadoPadreTap": "ok",
+            "duracionPadreMs": 175172.974573,
+            "margenObservadoPadreMs": 4827.025426999986,
+            "duracionProcesoTapMs": 175462.026452,
+            "tiempoFueraPadreMs": 289.0518789999769,
+            "resumenTap": {
+              "tests": 117,
+              "suites": 0,
+              "pass": 117,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0,
+              "todo": 0,
+              "duration_ms": 175462.026452
+            }
+          },
+          {
+            "ensayo": "BACKEND",
+            "posicionProceso": 3,
+            "limitePadreMs": 120000,
+            "resultadoPadreTap": "not ok",
+            "duracionPadreMs": 120010.504012,
+            "margenObservadoPadreMs": -10.504012000004877,
+            "duracionProcesoTapMs": 120760.004642,
+            "tiempoFueraPadreMs": 749.500629999995,
+            "resumenTap": {
+              "tests": 33,
+              "suites": 0,
+              "pass": 28,
+              "fail": 0,
+              "cancelled": 5,
+              "skipped": 0,
+              "todo": 0,
+              "duration_ms": 120760.004642
+            }
+          },
+          {
+            "ensayo": "PREFLIGHT",
+            "posicionProceso": 2,
+            "limitePadreMs": 60000,
+            "resultadoPadreTap": "ok",
+            "duracionPadreMs": 6739.240494,
+            "margenObservadoPadreMs": 53260.759506,
+            "duracionProcesoTapMs": 6955.278782,
+            "tiempoFueraPadreMs": 216.03828800000065,
+            "resumenTap": {
+              "tests": 9,
+              "suites": 0,
+              "pass": 9,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0,
+              "todo": 0,
+              "duration_ms": 6955.278782
+            }
+          }
+        ],
+        "procedenciaDeclaradaNoAutenticada": true,
+        "atribuyeCausa": false,
+        "certificaEstabilidad": false,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      }
+    },
+    {
+      "caso": "r323_reintento_mismo_sha",
+      "informe": {
+        "version": "FP_MARGEN_TAP_V1",
+        "shaFuente": "a2d40567a87371f4402ec5071b22a94b7ee969ee",
+        "jobId": 156282958071,
+        "intento": 2,
+        "logSha256": "768ef12b113e3e20d6c197b194f3c927e07e8ee4fdd1a7b3a72e70fb495123a4",
+        "ensayos": [
+          {
+            "ensayo": "MONGO",
+            "posicionProceso": 1,
+            "limitePadreMs": 180000,
+            "resultadoPadreTap": "ok",
+            "duracionPadreMs": 141185.077795,
+            "margenObservadoPadreMs": 38814.92220500001,
+            "duracionProcesoTapMs": 141411.397584,
+            "tiempoFueraPadreMs": 226.31978900000104,
+            "resumenTap": {
+              "tests": 117,
+              "suites": 0,
+              "pass": 117,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0,
+              "todo": 0,
+              "duration_ms": 141411.397584
+            }
+          },
+          {
+            "ensayo": "BACKEND",
+            "posicionProceso": 3,
+            "limitePadreMs": 120000,
+            "resultadoPadreTap": "ok",
+            "duracionPadreMs": 89196.163806,
+            "margenObservadoPadreMs": 30803.836194000003,
+            "duracionProcesoTapMs": 89698.552006,
+            "tiempoFueraPadreMs": 502.38820000000123,
+            "resumenTap": {
+              "tests": 33,
+              "suites": 0,
+              "pass": 33,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0,
+              "todo": 0,
+              "duration_ms": 89698.552006
+            }
+          },
+          {
+            "ensayo": "PREFLIGHT",
+            "posicionProceso": 2,
+            "limitePadreMs": 60000,
+            "resultadoPadreTap": "ok",
+            "duracionPadreMs": 4668.873575,
+            "margenObservadoPadreMs": 55331.126425,
+            "duracionProcesoTapMs": 4826.627034,
+            "tiempoFueraPadreMs": 157.75345900000048,
+            "resumenTap": {
+              "tests": 9,
+              "suites": 0,
+              "pass": 9,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0,
+              "todo": 0,
+              "duration_ms": 4826.627034
+            }
+          }
+        ],
+        "procedenciaDeclaradaNoAutenticada": true,
+        "atribuyeCausa": false,
+        "certificaEstabilidad": false,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      }
+    },
+    {
+      "caso": "r324_fallo",
+      "informe": {
+        "version": "FP_MARGEN_TAP_V1",
+        "shaFuente": "608dee34d27055e43bf174f449b307436413e777",
+        "jobId": 156288851646,
+        "intento": 1,
+        "logSha256": "fba5a67a85385dd631b2e585afa9ec4ca3fae1172af757d718a23fff58025bdc",
+        "ensayos": [
+          {
+            "ensayo": "MONGO",
+            "posicionProceso": 1,
+            "limitePadreMs": 180000,
+            "resultadoPadreTap": "ok",
+            "duracionPadreMs": 173418.936,
+            "margenObservadoPadreMs": 6581.064000000013,
+            "duracionProcesoTapMs": 173786.587263,
+            "tiempoFueraPadreMs": 367.651263000007,
+            "resumenTap": {
+              "tests": 117,
+              "suites": 0,
+              "pass": 117,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0,
+              "todo": 0,
+              "duration_ms": 173786.587263
+            }
+          },
+          {
+            "ensayo": "BACKEND",
+            "posicionProceso": 3,
+            "limitePadreMs": 120000,
+            "resultadoPadreTap": "not ok",
+            "duracionPadreMs": 120012.668857,
+            "margenObservadoPadreMs": -12.668856999996933,
+            "duracionProcesoTapMs": 120879.098183,
+            "tiempoFueraPadreMs": 866.4293259999977,
+            "resumenTap": {
+              "tests": 33,
+              "suites": 0,
+              "pass": 29,
+              "fail": 0,
+              "cancelled": 4,
+              "skipped": 0,
+              "todo": 0,
+              "duration_ms": 120879.098183
+            }
+          },
+          {
+            "ensayo": "PREFLIGHT",
+            "posicionProceso": 2,
+            "limitePadreMs": 60000,
+            "resultadoPadreTap": "ok",
+            "duracionPadreMs": 8475.878024,
+            "margenObservadoPadreMs": 51524.121976,
+            "duracionProcesoTapMs": 8702.221759,
+            "tiempoFueraPadreMs": 226.34373500000038,
+            "resumenTap": {
+              "tests": 10,
+              "suites": 0,
+              "pass": 10,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0,
+              "todo": 0,
+              "duration_ms": 8702.221759
+            }
+          }
+        ],
+        "procedenciaDeclaradaNoAutenticada": true,
+        "atribuyeCausa": false,
+        "certificaEstabilidad": false,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      }
+    },
+    {
+      "caso": "r327",
+      "informe": {
+        "version": "FP_MARGEN_TAP_V1",
+        "shaFuente": "07b07bf74cc7435a99a9a66514c1a1db1fff1850",
+        "jobId": 156378044362,
+        "intento": 1,
+        "logSha256": "993a36f642a454bd3141c4e761f36c4866c29011c33bd60925113150aee88eb9",
+        "ensayos": [
+          {
+            "ensayo": "MONGO",
+            "posicionProceso": 1,
+            "limitePadreMs": 180000,
+            "resultadoPadreTap": "ok",
+            "duracionPadreMs": 151640.067538,
+            "margenObservadoPadreMs": 28359.932461999997,
+            "duracionProcesoTapMs": 151869.838027,
+            "tiempoFueraPadreMs": 229.77048899998772,
+            "resumenTap": {
+              "tests": 117,
+              "suites": 0,
+              "pass": 117,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0,
+              "todo": 0,
+              "duration_ms": 151869.838027
+            }
+          },
+          {
+            "ensayo": "BACKEND",
+            "posicionProceso": 2,
+            "limitePadreMs": 120000,
+            "resultadoPadreTap": "ok",
+            "duracionPadreMs": 95803.723648,
+            "margenObservadoPadreMs": 24196.276352,
+            "duracionProcesoTapMs": 96342.261943,
+            "tiempoFueraPadreMs": 538.5382950000057,
+            "resumenTap": {
+              "tests": 33,
+              "suites": 0,
+              "pass": 33,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0,
+              "todo": 0,
+              "duration_ms": 96342.261943
+            }
+          },
+          {
+            "ensayo": "PREFLIGHT",
+            "posicionProceso": 3,
+            "limitePadreMs": 60000,
+            "resultadoPadreTap": "ok",
+            "duracionPadreMs": 11345.952035,
+            "margenObservadoPadreMs": 48654.047965,
+            "duracionProcesoTapMs": 11496.245396,
+            "tiempoFueraPadreMs": 150.293361,
+            "resumenTap": {
+              "tests": 13,
+              "suites": 0,
+              "pass": 13,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0,
+              "todo": 0,
+              "duration_ms": 11496.245396
+            }
+          }
+        ],
+        "procedenciaDeclaradaNoAutenticada": true,
+        "atribuyeCausa": false,
+        "certificaEstabilidad": false,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      }
+    }
+  ],
+  "certificaEstabilidad": false,
+  "autorizaProduccion": false,
+  "siguientePaso": "Verificar CI del SHA publicado y seleccionar una hipótesis causal antes de modificar código productivo; resolver evidencia externa de #407",
+  "validacionLocal": {
+    "dirigidas": {
+      "tests": 31,
+      "pass": 31,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 967.4436
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "skipped": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "durationMs": 4883.573341
+    },
+    "gateEnforceExit": 1,
+    "suiteAmplia": {
+      "tests": 4510,
+      "pass": 4501,
+      "skipped": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "durationMs": 204146.883946,
+      "limite": "Snapshot anterior a la última prueba de contrato; dirigida final31 aprobada y CI final prevista4511 pendientes del SHA publicado"
+    }
+  }
+}

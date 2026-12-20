@@ -1,3 +1,5 @@
+> r328: [diagnóstico reproducible del margen TAP y checkpoint](MARGEN_TIEMPO_TAP_V81.md), [evidencia](evidencias/MARGEN_TAP_R328.json). El fallo histórico y su reintento se conservan; no acredita estabilidad ni habilita producción.
+
 # GRUK Finanzas Personales
 
 ## Checkpoint r316 — finalización verificable del guard, 20 de diciembre de 2026, Colombia
