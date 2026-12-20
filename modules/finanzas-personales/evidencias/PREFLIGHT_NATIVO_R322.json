@@ -1,0 +1,85 @@
+{
+  "ejecucion": "r322",
+  "fechaColombia": "2026-12-20",
+  "alcance": "Finanzas Personales; ensayo nativo específico del preflight/CLI en Mongo autorizado del CI existente",
+  "entrada": {
+    "sha": "68c9d227ebff2bb9355e52021cb6113a6e18c8d6",
+    "arbol": "125dd693d0b1d647251cc9a383c42d6937c1aa28",
+    "pr": 389,
+    "base": "feature/finanzas-personales",
+    "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "ci": 50635165983,
+    "issue407": "OPEN; cuatro comentarios históricos; sin evidencia independiente nueva"
+  },
+  "bloques": 1,
+  "casosGuardNuevos": 4,
+  "casosNativosPrevistos": 8,
+  "casosNativosResultado": "PENDIENTE CI EXACTO",
+  "dirigida": {
+    "aprobadas": 31,
+    "fallos": 0,
+    "omitidas": 0,
+    "ms": 893.847547
+  },
+  "ciPersonalLocal": {
+    "aprobadas": 349,
+    "omitidas": 4,
+    "fallos": 0,
+    "ms": 5204.345153
+  },
+  "controlNegativoLocal": {
+    "exit": 1,
+    "codigo": "ENSAYO_INDICE_LOCAL_RECHAZADO",
+    "conexionIntentada": false,
+    "motivo": "Tupla de autorización ausente; se rechaza antes de conectar"
+  },
+  "scopeFixture": {
+    "servidor": "Contenedor Mongo7 autorizado existente del CI; loopback27018",
+    "basesSinteticas": 3,
+    "reusarBasesOcupadas": false,
+    "limpiarBases": false,
+    "usuariosProductivos": false,
+    "serviciosNuevos": false
+  },
+  "criterios": [
+    "Lector read real deniega3 escrituras y conserva BSON",
+    "Writer readWrite rechazado antes de inventario con monitor de comandos",
+    "Índice divergente/duplicados y coincidente separados",
+    "5001 filas rechazadas sin parcial",
+    "CLI Node real FD4 privado, exit2/0/1 y no secretos",
+    "Cotejo final literal de BSON e inventarios sintéticos"
+  ],
+  "gate": {
+    "comando": "node scripts/gruk-personal-ledger-mutability-audit.js --enforce",
+    "exit": 1,
+    "motivo": "Roles/anclajes/cobertura completa sin evidencia; #407"
+  },
+  "protegidos": {
+    "backendBlob": "bb3c9bdcd09fb02f2467a2582301ae3d7b838fb4",
+    "normalizadorBlob": "2976b7e2a80bcfabec94bcd585d6f4e6227a199a",
+    "modificados": false,
+    "jobMongoMinutos": 8,
+    "mongoExistenteMs": 180000,
+    "backendExistenteMs": 120000
+  },
+  "limites": [
+    "No es una migración histórica ni prueba producción/custodia/roles productivos",
+    "Fixture nativo sólo en contenedor autorizado del CI; resultado pendiente hasta CI exacto",
+    "Límites/puntos de cotejo de r321 no garantizan estado futuro ni recuperación productiva"
+  ],
+  "publicacion": {
+    "fuente": "PENDIENTE",
+    "ciFuente": "PENDIENTE"
+  },
+  "siguientePaso": "Verificar fuente y paso nativo obligatorio en CI; checkpoint. Cotejar fidelidad de archivo/copia/informe sin promover ni reparar; #407 real pendiente",
+  "render": "SIN DESPLEGAR",
+  "integracionFeature": "NO REALIZADA",
+  "suiteLocal": {
+    "total": 4348,
+    "aprobadas": 4339,
+    "omitidas": 9,
+    "fallos": 0,
+    "canceladas": 0,
+    "ms": 232381.320215
+  }
+}

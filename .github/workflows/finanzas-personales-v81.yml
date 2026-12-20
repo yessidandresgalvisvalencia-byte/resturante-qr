@@ -460,6 +460,13 @@ jobs:
           GRUK_V81_TEST_MONGO_AUTH_URI: mongodb://127.0.0.1:27018/gruk_v81_test_privilegios
           GRUK_REQUIRE_PRIVILEGIOS_MONGO_TEST: "1"
         run: node --test test/gruk/ledger-personal-db-privileges.test.js test/finanzas-personales/privilegiosLedgerMongoV81.integration.test.js
+      - name: Probar preflight de índice legado con lector real sin migración
+        env:
+          NODE_ENV: test
+          GRUK_REQUIRE_PREFLIGHT_INDICE_TEST: "1"
+          GRUK_PREFLIGHT_INDICE_TEST_CONFIRM: SOLO_PRUEBAS_SINTETICAS
+          GRUK_PREFLIGHT_INDICE_TEST_URI: mongodb://127.0.0.1:27018/gruk_v81_restore_test_3220000000000000
+        run: node --test test/finanzas-personales/integracion/preflight-indice-legado.mongo.cjs
       - name: Instalar Chromium para navegador contra backend autorizado
         run: |
           npm install --ignore-scripts --no-save --package-lock=false --prefix "$RUNNER_TEMP/fp-browser-backend" playwright@1.62.1
