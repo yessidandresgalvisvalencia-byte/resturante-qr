@@ -1,0 +1,90 @@
+{
+  "revision": "r316",
+  "fechaColombia": "2026-12-20",
+  "alcance": "Finanzas Personales: creación/finalización/lectura del guard del ensayo de restauración",
+  "entrada": {
+    "head": "fe9c2767a2381ca9a6c258432da5328020093139",
+    "tree": "fd1c1ee412e5c29c2af8a82fdceae97d9a82fde4",
+    "base": "feature/finanzas-personales",
+    "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "pr": 389,
+    "prEstado": "open",
+    "bloqueador": 407,
+    "tipo": "issue",
+    "estado": "open",
+    "comentarios": 4,
+    "ultimoCambio": "2026-10-21T00:54:19Z",
+    "evidenciaIndependienteNueva": false,
+    "ciHeadEntrada": {
+      "run": 50594881308,
+      "conclusion": "success"
+    },
+    "servicioBlob": "3767a2d9f77f07de49abd7a87f9bae23788c5d34"
+  },
+  "bloques": [
+    {
+      "nombre": "Finalización verificable del guard sin recibo falso ante carreras/ambigüedad",
+      "implementado": true,
+      "pruebasNuevas": 23,
+      "integracion": "Captura→ensayo existente, CAS literal y protocolo de driver, lectura acotada y compatibilidad V35",
+      "aceptacion": "FINALIZACION_GUARD_RESTAURACION_V81.md"
+    }
+  ],
+  "pruebasLocales": {
+    "baseline": {
+      "total": 23,
+      "aprobadas": 1,
+      "fallos": 22,
+      "ms": 1993.940481,
+      "metodo": "Servicio anterior al cambio, adaptador con protocolo real de ack/filtrado CAS"
+    },
+    "dirigidas": {
+      "total": 68,
+      "aprobadas": 68,
+      "fallos": 0,
+      "omitidas": 0,
+      "ms": 3616.363202
+    },
+    "modulo": "en ejecución; completar checkpoint",
+    "ciPersonal": {
+      "aprobadas": 349,
+      "omitidas": 4,
+      "fallos": 0,
+      "ms": 5540.677455
+    },
+    "comandos": [
+      "node --test test/finanzas-personales/finalizacionGuardRestauracionPersonal.test.js test/finanzas-personales/lecturaRestauracionAcotadaPersonal.test.js test/finanzas-personales/entradasCierreRecuperacionPersonal.test.js test/finanzas-personales/respaldoTarjetaPersonal.test.js test/finanzas-personales/archivoRespaldoPersonal.test.js",
+      "node --test test/finanzas-personales/*.test.js",
+      "npm run ci:personal"
+    ]
+  },
+  "gate": {
+    "comando": "node scripts/gruk-personal-ledger-mutability-audit.js --enforce",
+    "exit": 1,
+    "desactivado": false,
+    "motivo": "Faltan evidencias de permisos MongoDB, anclajes independientes y cobertura completa de escrituras; #407"
+  },
+  "publicacion": {
+    "fuente": "registrar SHA en checkpoint hijo sin autorreferencia",
+    "ciFuente": "pendiente de publicar y verificar SHA exacto"
+  },
+  "protegidos": {
+    "backendBlob": "bb3c9bdcd09fb02f2467a2582301ae3d7b838fb4",
+    "normalizadorBlob": "2976b7e2a80bcfabec94bcd585d6f4e6227a199a",
+    "casosConcurrenciaPresupuestosGates": "sin cambios"
+  },
+  "limites": [
+    "Unidad con Mongo simulado/BSON sintético real; no datos ni restauración operativa reales",
+    "No transacción global, anclaje independiente, guard inmutable ni conservación futura",
+    "CAS de estado/huella no protege todo el catálogo ni administrador con escritura coherente",
+    "Resultado ambiguo puede dejar guard verificado; no se limpia ni se reintenta automáticamente",
+    "restauracionMs sigue siendo fase de datos, no RTO extremo a extremo",
+    "Se necesita lectura del guard en credenciales del operador; sin modificar roles/credenciales productivos"
+  ],
+  "integradoFeature": false,
+  "render": {
+    "desplegado": false,
+    "verificado": false
+  },
+  "siguientePaso": "Confirmar CI exacto y checkpoint. Revisar catálogo/colecciones del destino ante cambios concurrentes con datos sintéticos. Evidencias independientes reales #407 pendientes antes de integrar/desplegar."
+}

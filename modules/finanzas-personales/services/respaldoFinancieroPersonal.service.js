@@ -118,6 +118,15 @@ function validarDestino(uri,env=process.env.NODE_ENV){
   throw problema("Restauración limitada a base nueva de ensayo en loopback:27018");
  return u.pathname.slice(1);
 }
+async function comprobarGuardRestauracion(guard,esperado){
+ const cursor=guard.find({},{raw:true,limit:2,batchSize:1,maxTimeMS:5000});let actual,cantidad=0;
+ try{cursor.sort({_id:1});for await(const raw of cursor){
+  if(++cantidad>1||!Buffer.isBuffer(raw)||raw.length<5||raw.length>65536)throw problema("Guard de ensayo no verificable; conservar destino en cuarentena");
+  actual=BSON.deserialize(raw);
+ }}finally{await cursor.close();}
+ if(cantidad!==1||Object.keys(actual).sort().join(",")!==Object.keys(esperado).sort().join(",")||Object.keys(esperado).some(k=>BSON.EJSON.stringify(actual[k],{relaxed:false})!==BSON.EJSON.stringify(esperado[k],{relaxed:false})))
+  throw problema("Guard de ensayo no verificable; conservar destino en cuarentena");
+}
 async function restaurarEnEnsayo({uri,auth,archivo,clave}){
  const base=validarDestino(uri);claveValida(clave);
  if(!Buffer.isBuffer(archivo)||archivo.length>MAX_BYTES*2)throw problema("Archivo de respaldo inválido");
@@ -130,7 +139,8 @@ async function restaurarEnEnsayo({uri,auth,archivo,clave}){
   // en cuarentena, sin borrar nada ni sobrescribir una base preexistente.
   await db.createCollection("__gruk_restore_guard");
   const guard=db.collection("__gruk_restore_guard");
-  await guard.insertOne({_id:"ensayo",estado:"INCOMPLETO",archivoHash});
+  const inicial={_id:"ensayo",estado:"INCOMPLETO",archivoHash},insercion=await guard.insertOne({...inicial});
+  if(insercion?.acknowledged!==true||insercion.insertedId!=="ensayo")throw problema("Creación del guard no confirmada; conservar destino en cuarentena");
   const cuarentena=[];let bytesVerificados=0;
   for(const c of p.colecciones){
    const destino=Politica.nombreDestino(p.version,c.nombre);if(destino!==c.nombre)cuarentena.push({origen:c.nombre,destino});
@@ -151,7 +161,12 @@ async function restaurarEnEnsayo({uri,auth,archivo,clave}){
     throw problema("Restauración no coincide con documentos o índices originales");
   }
   const restauracionMs=Math.ceil(performance.now()-t);
-  await guard.updateOne({_id:"ensayo"},{$set:{estado:cuarentena.length?"VERIFICADO_EN_CUARENTENA":"VERIFICADO",restauracionMs,...(cuarentena.length?{cuarentena,habilitaProduccion:false}:{})}});
+  await comprobarGuardRestauracion(guard,inicial);
+  const cierre={estado:cuarentena.length?"VERIFICADO_EN_CUARENTENA":"VERIFICADO",restauracionMs,...(cuarentena.length?{cuarentena,habilitaProduccion:false}:{})};
+  const resultado=await guard.updateOne({...inicial},{$set:cierre},{upsert:false});
+  if(resultado?.acknowledged!==true||resultado.matchedCount!==1||resultado.modifiedCount!==1||resultado.upsertedCount!==0||resultado.upsertedId!=null)
+   throw problema("Finalización del guard no confirmada; conservar y reverificar destino sin sobrescribir");
+  await comprobarGuardRestauracion(guard,{...inicial,...cierre});
   return {verificado:true,colecciones:p.colecciones.length,documentos:p.colecciones.reduce((n,c)=>n+c.documentos.length,0),
    restauracionMs,edadRespaldoMs:Math.max(0,Date.now()-Date.parse(p.fin)),...(cuarentena.length?{cuarentena,habilitaProduccion:false,requiereRevisionOperativa:true}:{}),certificaRpoProduccion:false,certificaCustodiaIndependiente:false};
  }catch(e){

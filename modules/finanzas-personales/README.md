@@ -1,5 +1,9 @@
 # GRUK Finanzas Personales
 
+## Checkpoint r316 — finalización verificable del guard, 20 de diciembre de 2026, Colombia
+
+Un bloque: creación confirmada del marcador, lecturas acotadas pre/post y CAS de estado/huella sin upsert; no hay recibo ante resultados ambiguos, carreras o guard alterado. 23 pruebas nuevas; baseline1 aprobada/22 fallos, dirigida68/68. [Aceptación/límites/siguiente paso](FINALIZACION_GUARD_RESTAURACION_V81.md), [evidencia/SHA](evidencias/FINALIZACION_GUARD_R316.json). Entrada `fe9c2767a2381ca9a6c258432da5328020093139`, árbol `fd1c1ee412e5c29c2af8a82fdceae97d9a82fde4`; base personal `652126a03f19fbec3c529cad1e84bff11cd3699e`, PR389 abierto/#407 issue abierto/cuatro comentarios sin evidencia externa nueva. Publicación con lease/force:false/árbol igual; revisar HEAD/CI al retomar. Guard puede quedar verificado ante resultado ambiguo: conservar y reverificar, nunca limpiar para repetir. No snapshot global ni custodia independiente. Sin merge/Render; aceptación operativa real pendiente.
+
 ## Checkpoint r315 — recuperación y concurrencia de calendario, 20 de diciembre de 2026, Colombia
 
 Ampliación r315: **dos bloques/22 pruebas nuevas**. El primer SHA6db241d no quedó verde: backend falló en la espera de confirmación de calendario y luego límite global. Carrera de listado tardío reproducida5/6 fallos, corregida en el producto; calendario82/82. [Diagnóstico/aceptación/límites](CONCURRENCIA_RECIBO_CALENDARIO_V81.md). Se conserva evidencia del fallo; mismo ensayo/casos/concurrencia/budgets/autenticación. Fuente corregida `0c633546715b8d8ceb2e249b33e90f47d990580b`, CI12/12 verificado. El checkpoint documental requiere comprobar su propio CI después de publicar. Sin merge ni Render.
