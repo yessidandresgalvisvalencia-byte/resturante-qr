@@ -19,8 +19,16 @@ function configuracion(args,env){
  return{modo:"capturar",directorio:env.PERSONAL_BACKUP_DIR,base,uri,retenerHasta};
 }
 function leerClave(){
- const st=fs.fstatSync(3);if(typeof process.getuid!=="function"||!st.isFile()||st.uid!==process.getuid()||st.size!==32||st.nlink!==1||(st.mode&0o7777)!==0o600)throw error();
- const clave=Buffer.alloc(32);try{let n=0;while(n<32){const leidos=fs.readSync(3,clave,n,32-n,n);if(!leidos)throw error();n+=leidos;}return clave;}catch{clave.fill(0);throw error();}
+ const privado=s=>s.isFile()&&s.uid===process.getuid()&&s.size===32&&s.nlink===1&&(s.mode&0o7777)===0o600;
+ const st=fs.fstatSync(3);if(typeof process.getuid!=="function"||!privado(st)||![st.dev,st.ino].every(n=>Number.isSafeInteger(n)&&n>=0)||![st.mtimeMs,st.ctimeMs].every(Number.isFinite))throw error();
+ const antes=Object.fromEntries(["dev","ino","size","mtimeMs","ctimeMs"].map(k=>[k,st[k]])),clave=Buffer.alloc(32),extra=Buffer.alloc(1);
+ try{
+  let n=0;while(n<32){const leidos=fs.readSync(3,clave,n,32-n,n);if(!Number.isSafeInteger(leidos)||leidos<1||leidos>32-n)throw error();n+=leidos;}
+  // Mismo descriptor, EOF exacto y metadatos estables; no reparar ni reabrir la llave.
+  const eof=fs.readSync(3,extra,0,1,32),fin=fs.fstatSync(3);
+  if(eof!==0||!privado(fin)||Object.keys(antes).some(k=>antes[k]!==fin[k]))throw error();
+  return clave;
+ }catch{clave.fill(0);throw error();}finally{extra.fill(0);}
 }
 function leerCredencial(){
  const st=fs.fstatSync(4);if(typeof process.getuid!=="function"||!st.isFile()||st.uid!==process.getuid()||!Number.isSafeInteger(st.size)||st.size<1||st.size>4096||st.nlink!==1||(st.mode&0o7777)!==0o600)throw error();

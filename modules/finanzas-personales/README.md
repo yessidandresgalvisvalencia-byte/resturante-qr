@@ -1,5 +1,11 @@
 # GRUK Finanzas Personales
 
+## Checkpoint r311 en validación — 19 de diciembre de 2026, Colombia
+
+Un bloque prioritario de protección de respaldos: FD3 exige lectura32bytes/EOF/identidad-metadatos-permisos estables y conteos válidos, sin reparar/escribir originales. Fallos cierran descriptores, limpian copias y bloquean servicios previos a efectos.24nuevas/dirigida55/55; primera pasada arnés31/24fallos por require relativo corregida. ci:personal349/4omitidas (5400.311342ms); amplia4106/9omitidas/0fallos-cancelaciones (237303.595165ms); CI exacta pendiente. Entradae80bcc4820026b8270b18c2fa9e156e77a2ac7cb/base652126a03f19fbec3c529cad1e84bff11cd3699e; PR389/#407 abiertos. [Plan/aceptación/límites](LECTURA_ESTABLE_LLAVE_RESPALDO_V81.md). Se prioriza riesgo concreto de recuperación; métricas CPU/timeout/rechazo anteriores siguen pendientes, sin declarar arreglo.
+
+Siguiente: custodia/retención y material de recuperación por descriptor con evidencia real; no certificados de recuperación, merge/Render/datos reales. Gates y escenarios intactos. Tarea activa.
+
 ## Checkpoint vigente r310 — 19 de diciembre de 2026, Colombia
 
 Un bloque completo: cuatro lecturas de CPU/reloj alrededor de start/stop V8, intervalos interior/exterior/bordes observados no atómicos, conservación, whitelist y fallo cerrado.19pruebas nuevas; integración nativa y eventos idempotentes. [Plan/aceptación/resultados/límites](VENTANA_CPU_PERFIL_V81.md); [datos y jobs del SHA](evidencias/VENTANA_CPU_PERFIL_R310.json).
