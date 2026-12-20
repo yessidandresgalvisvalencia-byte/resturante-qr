@@ -1,0 +1,93 @@
+{
+  "ejecucion": "r323",
+  "fechaColombia": "2026-12-20",
+  "alcance": "Finanzas Personales; cotejo archivo autenticado/copia restaurada/informe con CLI FD3+FD4",
+  "entrada": {
+    "sha": "5f9151022c635b9822fa41f98c4ace40648c8fb9",
+    "arbol": "a51f688c4db06f4213a64a0c78443fecbbd2a98b",
+    "pr": 389,
+    "base": "feature/finanzas-personales",
+    "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "ci": 50641457744,
+    "issue407": "OPEN; cuatro comentarios históricos; sin evidencia independiente nueva"
+  },
+  "bloques": 1,
+  "casosUnitariosNuevos": 24,
+  "casosNativosNuevosPrevistos": 1,
+  "casosNativosTotalesPrevistos": 9,
+  "resultadoNativo": "PENDIENTE CI EXACTO",
+  "dirigida": {
+    "aprobadas": 45,
+    "fallos": 0,
+    "omitidas": 0,
+    "ms": 3771.715834
+  },
+  "ciPersonalLocal": {
+    "aprobadas": 349,
+    "omitidas": 4,
+    "fallos": 0,
+    "ms": 5617.113744
+  },
+  "ensayoInicial": {
+    "total": 44,
+    "aprobadas": 35,
+    "fallos": 9,
+    "ms": 2193.100134,
+    "correccion": "Propietario del escenario ahora ObjectId; se añadió rechazo de propietario textual sin relajar validación"
+  },
+  "criterios": [
+    "Archivo privado autenticado y cobertura real de colección",
+    "Estado/conteos derivados del BSON original coinciden con diagnóstico",
+    "Copia completa reverificada antes/después y archivo releído al final",
+    "Fidelidad no habilita migración; flags productivos false",
+    "Errores/cierres preservan originales y limpian buffers propios",
+    "CLI aislado FD3+FD4 con exit0/2/1, sin secretos"
+  ],
+  "fixtureNativo": {
+    "basesAdicionales": 2,
+    "coleccionesFuente": 68,
+    "tipos": [
+      "ObjectId",
+      "Date",
+      "Long",
+      "Decimal128"
+    ],
+    "operacionesProductivas": false,
+    "alteracionDeCopia": "Intencional sintética para verificar rechazo; no reparada"
+  },
+  "gate": {
+    "comando": "node scripts/gruk-personal-ledger-mutability-audit.js --enforce",
+    "exit": 1,
+    "motivo": "Roles/anclajes/cobertura de escrituras sin evidencia completa; #407"
+  },
+  "protegidos": {
+    "backendBlob": "bb3c9bdcd09fb02f2467a2582301ae3d7b838fb4",
+    "normalizadorBlob": "2976b7e2a80bcfabec94bcd585d6f4e6227a199a",
+    "modificados": false,
+    "jobMongoMinutos": 8,
+    "mongoMs": 180000,
+    "backendMs": 120000,
+    "fixtureNativoMs": 60000
+  },
+  "limites": [
+    "Cotejos puntuales; no transacción global/administrador comprometido/estado futuro",
+    "Sólo alcance y representación del archivo; no reconstruye metadatos perdidos",
+    "Copia fiel puede requerir revisión y no certifica contabilidad/migración/custodia",
+    "Fixture sintético con roles reales en CI pendiente hasta resultado exacto; no producción"
+  ],
+  "publicacion": {
+    "fuente": "PENDIENTE",
+    "ciFuente": "PENDIENTE"
+  },
+  "siguientePaso": "Confirmar suite/CI y nueve TAP nativos, checkpoint. Informe de conservación/restauración con métricas observadas y límites; #407 real pendiente",
+  "render": "SIN DESPLEGAR",
+  "integracionFeature": "NO REALIZADA",
+  "suiteLocal": {
+    "total": 4372,
+    "aprobadas": 4363,
+    "omitidas": 9,
+    "fallos": 0,
+    "canceladas": 0,
+    "ms": 248045.050738
+  }
+}
