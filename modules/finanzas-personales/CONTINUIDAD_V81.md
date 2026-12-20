@@ -1,5 +1,9 @@
 # Continuidad y aceptación de Finanzas Personales V81
 
+## Checkpoint r315 — entradas y cierre de recuperación, 20 de diciembre de 2026, Colombia
+
+Un bloque: llave estable/limpiada durante captura, copia de archivo autenticado/huella antes de esperas y error de cierre de cliente de ensayo normalizado. 15 pruebas nuevas; baseline anterior5/10 fallos, final64/64 dirigidas. [Aceptación, reproducción y límites](ENTRADAS_CIERRE_RECUPERACION_V81.md), [evidencia/SHA/siguiente paso](evidencias/ENTRADAS_CIERRE_R315.json). Entrada `0ee00562af8ec9ccd93e1d11d5dbf998032c3433`, árbol `f6d9dfd6a7011277df9a6ce6f2768b7f6e67559e`; PR389 abierto/base personal `652126a03f19fbec3c529cad1e84bff11cd3699e`, #407 issue abierto/cuatro comentarios sin evidencia nueva. Publicación con lease/force:false/árbol igual; revisar HEAD/CI al retomar. Cierre fallido puede dejar guard verificado; conservar/reverificar sin sobrescribir. Sin merge ni Render; custodia/recuperación reales pendientes.
+
 ## Checkpoint r314 — lectura acotada de restauraciones, 20 de diciembre de 2026, Colombia
 
 Un bloque: verificar documentos restaurados por cursor, sin acumularlos con toArray, con límites de filas/bytes, BSON e índices exactos y cierre ante fallos. 13 pruebas nuevas, 33/33 dirigidas. [Aceptación y límites](LECTURA_RESTAURACION_ACOTADA_V81.md), [evidencia/SHA/siguiente paso](evidencias/LECTURA_RESTAURACION_R314.json). Entrada `84a349f3c251435d0de6f98cbc5bae296dfe4784`, árbol `b4acce19b03b8dc49436ca034759cbca1ee7f02f`; PR389 abierto/base personal `652126a03f19fbec3c529cad1e84bff11cd3699e`. #407 issue abierto/cuatro comentarios sin evidencia externa nueva. Publicación con lease/force:false/árbol igual; revisar HEAD/CI al retomar. No es snapshot integral ni RTO productivo. Sin merge ni Render; custodio/recuperación/aceptación reales pendientes.

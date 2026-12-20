@@ -1,0 +1,96 @@
+{
+  "revision": "r315",
+  "fechaColombia": "2026-12-20",
+  "alcance": "Finanzas Personales: entradas estables de captura/restauración y fallo de cierre seguro en ensayo",
+  "entrada": {
+    "head": "0ee00562af8ec9ccd93e1d11d5dbf998032c3433",
+    "tree": "f6d9dfd6a7011277df9a6ce6f2768b7f6e67559e",
+    "servicioBlob": "e77b5ed0fddce441eb3a6477dfe34d889f068210",
+    "base": "feature/finanzas-personales",
+    "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "pr": 389,
+    "prEstado": "open",
+    "bloqueador": 407,
+    "tipo": "issue",
+    "estado": "open",
+    "comentarios": 4,
+    "ultimoCambio": "2026-10-21T00:54:19Z",
+    "evidenciaIndependienteNueva": false,
+    "ciHeadEntrada": {
+      "run": 50588689490,
+      "conclusion": "success"
+    }
+  },
+  "bloques": [
+    {
+      "nombre": "Contrato estable de entradas y cierre de recuperación",
+      "implementado": true,
+      "pruebasNuevas": 15,
+      "integracion": "captura snapshot, guard del archivo autenticado, restauración/cierre y reintentos sin sobrescribir",
+      "aceptacion": "ENTRADAS_CIERRE_RECUPERACION_V81.md"
+    }
+  ],
+  "pruebasLocales": {
+    "baselineServicioAnterior": {
+      "total": 15,
+      "aprobadas": 5,
+      "fallos": 10,
+      "ms": 2376.254169,
+      "metodo": "Servicio del blob de entrada cargado mediante Module._compile/require.cache en proceso aislado, sin reemplazar repositorio; mismas pruebas finales"
+    },
+    "dirigidas": {
+      "total": 64,
+      "aprobadas": 64,
+      "fallos": 0,
+      "omitidas": 0,
+      "ms": 5552.168815
+    },
+    "intermedia": {
+      "total": 63,
+      "aprobadas": 62,
+      "fallos": 1,
+      "ms": 3359.239653,
+      "causa": "Arnés noRaw sin fila: añadida fila sintética manteniendo aserciones"
+    },
+    "moduloInicial": "Iniciado antes del último ajuste; no evidencia exacta de fuente final",
+    "moduloFinal": "pendiente de verificación exacta",
+    "ciPersonalFinal": {
+      "aprobadas": 349,
+      "omitidas": 4,
+      "fallos": 0,
+      "ms": 2858.20107
+    },
+    "comandos": [
+      "node --test test/finanzas-personales/entradasCierreRecuperacionPersonal.test.js test/finanzas-personales/lecturaRestauracionAcotadaPersonal.test.js test/finanzas-personales/respaldoTarjetaPersonal.test.js test/finanzas-personales/archivoRespaldoPersonal.test.js test/finanzas-personales/contextoArchivoRespaldoPersonal.test.js",
+      "node --test test/finanzas-personales/*.test.js",
+      "npm run ci:personal"
+    ]
+  },
+  "gate": {
+    "comando": "node scripts/gruk-personal-ledger-mutability-audit.js --enforce",
+    "exit": 1,
+    "desactivado": false,
+    "motivo": "Faltan evidencias de permisos MongoDB, anclajes independientes y cobertura completa de escrituras; #407"
+  },
+  "publicacion": {
+    "fuente": "registrar en checkpoint hijo sin autorreferencia",
+    "ciFuente": "pendiente de publicar y confirmar SHA exacto"
+  },
+  "protegidos": {
+    "backendBlob": "bb3c9bdcd09fb02f2467a2582301ae3d7b838fb4",
+    "normalizadorBlob": "2976b7e2a80bcfabec94bcd585d6f4e6227a199a",
+    "casosConcurrenciaPresupuestosGates": "sin cambios"
+  },
+  "limites": [
+    "Mongo simulado/BSON sintético real; no datos, llaves, respaldos o bases reales",
+    "No snapshot físico ni borrado certificado de memoria",
+    "Cierre fallido no certifica recurso liberado; guard puede permanecer verificado, requiere revisión autorizada sin sobrescribir",
+    "No custodia independiente, retención, cobertura ni RPO/RTO productivos"
+  ],
+  "integradoFeature": false,
+  "render": {
+    "desplegado": false,
+    "verificado": false
+  },
+  "siguientePaso": "Confirmar SHA/CI y checkpoint. Revisar finalización del guard y recibos ante concurrencia/resultado ambiguo con datos sintéticos. Evidencia independiente real #407 sigue pendiente antes de integrar/desplegar."
+}

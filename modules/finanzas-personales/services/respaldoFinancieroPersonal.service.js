@@ -78,7 +78,9 @@ function verificarCoberturaProtegida({colecciones=COLECCIONES,protegidas=require
  return{version:1,colecciones:colecciones.length,historialProtegido:protegidas.length,referenciasRecuperacion:referencias.length,coberturaProtegidaCompleta:true,certificaRespaldoCompletoAplicacion:false};
 }
 async function crearRespaldo({cliente,base,clave,retenerHasta}){
- claveValida(clave);verificarCoberturaProtegida();Politica.verificarClasificacion({colecciones:COLECCIONES});
+ claveValida(clave);clave=Buffer.from(clave);
+ try{
+ verificarCoberturaProtegida();Politica.verificarClasificacion({colecciones:COLECCIONES});
  if(!cliente||typeof base!=="string"||!base||!iso(retenerHasta)||Date.parse(retenerHasta)<=Date.now())
   throw problema("Conexión, base y retención explícitas requeridas");
  const inicio=new Date(),t=performance.now(),db=cliente.db(base),antes=await catalogo(db),indices={};
@@ -107,6 +109,7 @@ async function crearRespaldo({cliente,base,clave,retenerHasta}){
  const archivo=cifrar(payload,clave);
  return {archivo,resumen:{sha256:sha(archivo),colecciones:colecciones.length,documentos:colecciones.reduce((n,c)=>n+c.documentos.length,0),
   bytes:archivo.length,capturaMs:Math.ceil(performance.now()-t),retenerHasta,certificaCustodiaIndependiente:false}};
+ }finally{clave.fill(0);}
 }
 function validarDestino(uri,env=process.env.NODE_ENV){
  let u;try{u=new URL(uri);}catch{throw problema("Destino de ensayo inválido");}
@@ -116,7 +119,9 @@ function validarDestino(uri,env=process.env.NODE_ENV){
  return u.pathname.slice(1);
 }
 async function restaurarEnEnsayo({uri,auth,archivo,clave}){
- const base=validarDestino(uri),p=descifrar(archivo,clave),t=performance.now();
+ const base=validarDestino(uri);claveValida(clave);
+ if(!Buffer.isBuffer(archivo)||archivo.length>MAX_BYTES*2)throw problema("Archivo de respaldo inválido");
+ const original=Buffer.from(archivo),p=descifrar(original,clave),archivoHash=sha(original),t=performance.now();
  const cliente=new MongoClient(uri,{auth,authSource:base,directConnection:true,serverSelectionTimeoutMS:5000});
  try{
   await cliente.connect();const db=cliente.db(base);
@@ -125,7 +130,7 @@ async function restaurarEnEnsayo({uri,auth,archivo,clave}){
   // en cuarentena, sin borrar nada ni sobrescribir una base preexistente.
   await db.createCollection("__gruk_restore_guard");
   const guard=db.collection("__gruk_restore_guard");
-  await guard.insertOne({_id:"ensayo",estado:"INCOMPLETO",archivoHash:sha(archivo)});
+  await guard.insertOne({_id:"ensayo",estado:"INCOMPLETO",archivoHash});
   const cuarentena=[];let bytesVerificados=0;
   for(const c of p.colecciones){
    const destino=Politica.nombreDestino(p.version,c.nombre);if(destino!==c.nombre)cuarentena.push({origen:c.nombre,destino});
@@ -152,7 +157,7 @@ async function restaurarEnEnsayo({uri,auth,archivo,clave}){
  }catch(e){
   if(e.code==="RESPALDO_PERSONAL_RECHAZADO")throw e;
   throw problema("No se pudo completar la restauración; conservar destino en cuarentena");
- }finally{await cliente.close();}
+ }finally{try{await cliente.close();}catch{throw problema("No se pudo cerrar el cliente de ensayo; conservar y reverificar el destino sin sobrescribir");}}
 }
 // Revisión posterior, solo lectura. Contrasta una base de ensayo detenida con el
 // archivo autenticado; no promueve cuarentena ni certifica cadenas financieras.
