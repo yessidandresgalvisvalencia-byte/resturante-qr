@@ -12,7 +12,9 @@
     "bloqueador": 407,
     "bloqueadorTipo": "issue",
     "bloqueadorEstado": "open",
-    "custodiaIndependienteNueva": false
+    "custodiaIndependienteNueva": false,
+    "comentarios407": 4,
+    "ultimoComentario407": "2026-10-21T00:54:19Z"
   },
   "bloques": [
     {
@@ -38,7 +40,12 @@
       "ms": 5284.850187
     },
     "modulo": {
-      "estado": "en ejecución al publicar fuente; resultado se incorporará en checkpoint documental"
+      "total": 4138,
+      "aprobadas": 4129,
+      "fallos": 0,
+      "canceladas": 0,
+      "omitidas": 9,
+      "ms": 226144.723199
     }
   },
   "gate": {
@@ -53,8 +60,161 @@
     "casosConcurrenciaPresupuestoGates": "sin cambios"
   },
   "publicacion": {
-    "fuente": "se registra en checkpoint hijo para evitar autorreferencia",
-    "ciFuente": "pendiente de publicación y comprobación del SHA exacto"
+    "fuente": "79b1f1724f71791cc78a0cc8ca6a7aca34ce158c",
+    "tree": "e1e1d96af1e1a93b41a7cfb8b41328d6c6796c00",
+    "parent": "c2b92f388d5f052030e574956ea42b8cb77c7c9d",
+    "rama": "integration/fp-hormiga-clasificacion-credito-v81",
+    "lease": true,
+    "force": false,
+    "igualdadArbolLocalRemoto": true,
+    "ciFuente": {
+      "runs": [
+        {
+          "id": 50567351656,
+          "nombre": "Finanzas Personales V81 - Precision e Integridad",
+          "sha": "79b1f1724f71791cc78a0cc8ca6a7aca34ce158c",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50567351656"
+        },
+        {
+          "id": 50567351648,
+          "nombre": "GRUK Finanzas Personales - Seguridad y Pruebas",
+          "sha": "79b1f1724f71791cc78a0cc8ca6a7aca34ce158c",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50567351648"
+        }
+      ],
+      "jobs": [
+        {
+          "run": 50567351656,
+          "id": 156031129139,
+          "name": "evaluar-remediacion-restante-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50567351656,
+          "id": 156031129321,
+          "name": "probar-parche-proxy-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50567351656,
+          "id": 156031129323,
+          "name": "mongo-integration-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50567351656,
+          "id": 156031129349,
+          "name": "mongo-privileges-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50567351656,
+          "id": 156031129383,
+          "name": "browser-recuperacion-personal-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50567351656,
+          "id": 156031129393,
+          "name": "probar-parches-http-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50567351656,
+          "id": 156031129453,
+          "name": "test-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50567351656,
+          "id": 156031129465,
+          "name": "redis-integration-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50567351648,
+          "id": 156031128853,
+          "name": "auditoria-desarrollo",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50567351648,
+          "id": 156031129092,
+          "name": "pruebas-financieras",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50567351648,
+          "id": 156031129149,
+          "name": "concurrencia-mongo",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50567351648,
+          "id": 156031129150,
+          "name": "auditoria-dependencias",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "metricas": {
+        "modulo": {
+          "total": 4138,
+          "aprobadas": 4129,
+          "omitidas": 9,
+          "fallos": 0,
+          "ms": 194979.218564
+        },
+        "core": {
+          "aprobadas": 85,
+          "ms": 354.64143
+        },
+        "contratos": {
+          "aprobadas": 61,
+          "ms": 423.825126
+        },
+        "ciPersonal": {
+          "aprobadas": 349,
+          "omitidas": 4,
+          "ms": 3539.962622
+        },
+        "mongoAutorizadoEnsayo": {
+          "aprobadas": 117,
+          "ms": 140446.634856
+        },
+        "backendRutasRealesEnsayo": {
+          "aprobadas": 33,
+          "ms": 93405.735361
+        },
+        "chromium": {
+          "aprobadas": 18,
+          "ms": 125937.961273
+        },
+        "dependencias": {
+          "produccionConocidas": 0,
+          "desarrolloModeradas": 2,
+          "nota": "según auditorías del SHA, no certifica ausencia de vulnerabilidades"
+        }
+      }
+    },
+    "checkpoint": "commit documental hijo de la fuente, SHA observable en Git; no autorreferencia"
   },
   "limites": [
     "Sólo datos sintéticos: no lectura ni captura ni restauración real",

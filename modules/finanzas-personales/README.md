@@ -4,6 +4,8 @@
 
 Bloque: inventario local autenticado y CLI FD3 sin MongoDB; descubre SHA, reporta corruptos/desconocidos sin divulgar nombres y conserva respaldos vencidos. Límite 100 entradas; sin limpieza ni restauración. [Aceptación, uso y límites](INVENTARIO_ARCHIVOS_RESPALDO_V81.md), [evidencia y siguiente paso](evidencias/INVENTARIO_ARCHIVOS_R312.json). Entrada HEAD `c2b92f388d5f052030e574956ea42b8cb77c7c9d`, árbol `c3ffc180d97e9d36811fff3488d1d8991699e818`; PR389 abierto/base personal, #407 issue abierto sin evidencia independiente nueva. Publicación mediante lease; revisar HEAD y CI exactos al reanudar. Fuente y checkpoint se registran en evidencia sin autorreferencia circular. No merge ni Render; producción y custodia siguen pendientes.
 
+Fuente r312 `79b1f1724f71791cc78a0cc8ca6a7aca34ce158c`, árbol `e1e1d96af1e1a93b41a7cfb8b41328d6c6796c00`. Local: 39/39 dirigidas; 4129 aprobadas/9 omitidas en suite amplia; ci:personal 349/4 omitidas, sin fallos. Gate --enforce exit 1 mantenido por evidencia independiente faltante. CI exacto y checkpoint en evidencia; no equivale a despliegue.
+
 ## Checkpoint vigente r311 — 19 de diciembre de 2026, Colombia
 
 Dos bloques completos: lectura estable de llave por FD3 antes de cualquier servicio y cronología V8 reconstruida/ordenada conservando todas las muestras.24+8pruebas nuevas. [Llave/aceptación/límites](LECTURA_ESTABLE_LLAVE_RESPALDO_V81.md), [cronología/fuentes primarias](CRONOLOGIA_PERFIL_V81.md), [evidencia del SHA y fallos](evidencias/LECTURA_LLAVE_CRONOLOGIA_R311.json).
@@ -295,3 +297,5 @@ Se añadió `test/gruk/ledger-v81-mongo-idempotencia-real.test.js` para comproba
 [Reverificación posterior del ensayo restaurado](REVERIFICAR_RESTAURACION_CUARENTENA_V81.md): contrasta archivo autenticado y destino aislado mediante lectura snapshot, conserva cuarentena y no habilita producción. Ensayo físico y evidencias independientes pendientes.
 
 [Operación de reverificación del ensayo](OPERACION_REVERIFICACION_ENSAYO_V81.md): archivo privado, llave FD3 y credencial lectora FD4; rechaza privilegios de escritura antes de consultar datos. No restaura ni promueve cuarentena. Ensayo Mongo físico pendiente.
+
+Cierre CI r312: fuente 79b1f1724f71791cc78a0cc8ca6a7aca34ce158c, 12/12 trabajos aprobados en intento 1: V81 50567351656 (8) y Seguridad 50567351648 (4). Módulo 4129/9 omitidas; core85; contratos61; Mongo de ensayo117; backend33; Chromium18. Auditoría npm: 0 conocidas en producción y 2 moderadas en desarrollo; sin cambiar dependencias. El checkpoint documental requiere confirmar su propio CI tras publicar. Sin merge ni Render, sin levantar #407.
