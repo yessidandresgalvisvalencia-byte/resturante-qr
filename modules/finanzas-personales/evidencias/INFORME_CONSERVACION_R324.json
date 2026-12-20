@@ -12,7 +12,7 @@
     "ci": 50648723167,
     "issue407": "OPEN; cuatro comentarios; updated2026-10-21T00:54:19Z, sin evidencia independiente nueva"
   },
-  "casosUnitariosNuevos": 37,
+  "casosUnitariosNuevos": 38,
   "casosNativosNuevosPrevistos": 1,
   "casosNativosTotalesPrevistos": 10,
   "dirigida": {
@@ -64,9 +64,14 @@
     "Timeout r323 conservado, causa/estabilidad no resueltas"
   ],
   "publicacion": {
-    "estado": "PENDIENTE"
+    "fuente": "608dee34d27055e43bf174f449b307436413e777",
+    "arbol": "3de3c6556f874e1786bb2bd26e8f323e5ce9421e",
+    "padre": "140fae8478c84d6b55f020a87083f6e4cd559ad7",
+    "lease": true,
+    "force": false,
+    "arbolLocalIgualRemoto": true
   },
-  "ci": "PENDIENTE SHA exacto",
+  "ci": "Pendiente verificar nuevo SHA con aislamiento del orden; fallo inicial conservado",
   "render": "SIN DESPLEGAR",
   "integracionFeature": "NO REALIZADA",
   "siguientePaso": "Confirmar suite/CI/10 TAP nativos, checkpoint; recuperación operativa medida en copia nueva, diagnóstico de estabilidad y #407 externos",
@@ -85,5 +90,146 @@
     "ms": 5599.759326
   },
   "revisionGastoInteligente": "Fecha/horizonte e importes/conciliación/obligaciones estrictos revisados, sin repetir implementación",
-  "sintaxisDiff": "PASS"
+  "sintaxisDiff": "PASS",
+  "casosNativosNuevosAprobados": 1,
+  "casosNativosTotalesAprobados": 10,
+  "ciInicial": {
+    "fuente": "608dee34d27055e43bf174f449b307436413e777",
+    "arbol": "3de3c6556f874e1786bb2bd26e8f323e5ce9421e",
+    "seguridad": {
+      "run": 50649897469,
+      "aprobados": 4
+    },
+    "v81": {
+      "run": 50649897495,
+      "aprobados": 7,
+      "fallidos": 1,
+      "job": 156288851646
+    },
+    "mongo117": {
+      "aprobadas": 117,
+      "ms": 173786.587263
+    },
+    "nativo10": {
+      "aprobadas": 10,
+      "ms": 8702.221759,
+      "informeObservado": {
+        "archivoYCopiaCotejados": true,
+        "metricas": {
+          "inicioCapturaDeclarado": "2026-12-20T16:27:25.356Z",
+          "finCapturaDeclarado": "2026-12-20T16:27:25.519Z",
+          "intervaloCapturaRelojCivilMs": 163,
+          "verificacionAntesMs": 223,
+          "verificacionDespuesMs": 191,
+          "edadRespaldoAntesMs": 2245,
+          "edadRespaldoDespuesMs": 2451,
+          "restauracionMs": null,
+          "rpoProduccionMs": null,
+          "rtoProduccionMs": null
+        },
+        "alcance": {
+          "colecciones": 68,
+          "documentos": 4,
+          "archivoBytes": 17922,
+          "copiaCoincideConArchivo": true,
+          "coleccionIndice": "fin_activos_patrimoniales",
+          "documentosIndice": 3,
+          "gruposDuplicados": 1,
+          "documentosExcedentes": 1,
+          "estadoIndice": "DIVERGENTE"
+        },
+        "retencionDeclarada": true,
+        "retencionProveedorVerificada": false,
+        "cliExit": 2,
+        "fuenteArchivoLiterales": true,
+        "habilitaProduccion": false,
+        "certificaRtoProduccion": false
+      }
+    },
+    "backend33": {
+      "aprobadas": 29,
+      "fallos": 0,
+      "canceladas": 4,
+      "omitidas": 0,
+      "ms": 120879.098183,
+      "motivo": "testTimeoutFailure:120000ms"
+    },
+    "diagnostico": {
+      "shaFuente": "608dee34d27055e43bf174f449b307436413e777",
+      "causa": "ABORTO",
+      "limiteEnsayoMs": 120000,
+      "concurrenciaEsperada": 2,
+      "maxCasosActivos": 2,
+      "registrados": 32,
+      "estados": {
+        "EN_COLA": 1,
+        "EN_CURSO": 2,
+        "TERMINADO": 29,
+        "ERROR": 0,
+        "CANCELADO": 0
+      },
+      "recursosProceso": {
+        "version": 1,
+        "disponible": true,
+        "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+        "desdeInicioMs": 119996.219761,
+        "cpu": {
+          "usuarioUs": 93361780,
+          "sistemaUs": 3906556,
+          "totalUs": 97268336,
+          "nucleosEquivalentes": 0.8105950020236654
+        },
+        "bucle": {
+          "activoMs": 69503.93758999999,
+          "ociosoMs": 50492.075557000004,
+          "fraccionActiva": 0.5792187237492202
+        },
+        "memoriaActualBytes": {
+          "rss": 499720192,
+          "heapTotal": 379023360,
+          "heapUsed": 345374080,
+          "external": 33957994,
+          "arrayBuffers": 30127411
+        },
+        "retrasoBucleMs": {
+          "muestras": 5785,
+          "resolucionMs": 20,
+          "minimo": 19.054592,
+          "maximo": 218.890239,
+          "media": 20.737601228003456,
+          "p50": 20.217855,
+          "p95": 23.724031,
+          "p99": 28.262399
+        },
+        "atribuyeCaso": false,
+        "incluyeObservador": true,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      }
+    },
+    "modulo": {
+      "aprobadas": 4400,
+      "omitidas": 9,
+      "ms": 150870.36906
+    },
+    "chromium18": {
+      "aprobadas": 18,
+      "ms": 157405.134201
+    },
+    "causalidad": "No determinada; no inferir causa del perfil o del orden sin evidencia"
+  },
+  "ajusteIntegracion": {
+    "cambio": "Ensayo adicional de archivo/copia después del backend; obligatorio incluso ante fallo previo mediante !cancelled()",
+    "motivo": "Evitar precargar catálogo/carga adicional antes del benchmark protegido; no se afirma causalidad ni estabilidad resuelta",
+    "tiemposCasosConcurrenciaPerfilSinCambios": true,
+    "continueOnError": false,
+    "guardNuevo": 1,
+    "validacion": {
+      "contratosYGuards": 22,
+      "fallos": 0,
+      "ms": 208.357132,
+      "yaml": "PyYAML válido,8jobs/job8min/9pasos",
+      "jsYaml": "No disponible localmente; no se añadió dependencia"
+    }
+  }
 }
