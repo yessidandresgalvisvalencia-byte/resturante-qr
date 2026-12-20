@@ -1,0 +1,76 @@
+{
+  "revision": "r313",
+  "fechaColombia": "2026-12-19",
+  "alcance": "Finanzas Personales exclusivamente: contexto de llaves, archivos y directorio en recibos de respaldo",
+  "entrada": {
+    "head": "fde8c448358f9e049a7e2444fce3443af7175a2a",
+    "tree": "6af198b206a3b44fbaa0e456e040e1ecd39692d2",
+    "base": "feature/finanzas-personales",
+    "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "pr": 389,
+    "prEstado": "open",
+    "bloqueador": 407,
+    "tipoBloqueador": "issue",
+    "estadoBloqueador": "open",
+    "comentarios407": 4,
+    "ultimoCambio407": "2026-10-21T00:54:19Z",
+    "evidenciaIndependienteNueva": false,
+    "ciHeadEntrada": {
+      "run": 50568203946,
+      "conclusion": "success"
+    }
+  },
+  "bloques": [
+    {
+      "nombre": "Contexto estable de archivos y llaves para recibos de respaldo",
+      "implementado": true,
+      "pruebasNuevas": 19,
+      "integracion": "Archivador existente y CLI; regresiones con archivos nativos sintéticos, sin nuevos comandos",
+      "aceptacion": "CONTEXTO_ARCHIVOS_RESPALDO_V81.md"
+    }
+  ],
+  "pruebasLocales": {
+    "dirigidas": {
+      "total": 58,
+      "aprobadas": 58,
+      "fallos": 0,
+      "omitidas": 0,
+      "ms": 2512.978239
+    },
+    "modulo": "en ejecución; incorporar en checkpoint",
+    "ciPersonal": {
+      "aprobadas": 349,
+      "omitidas": 4,
+      "fallos": 0,
+      "ms": 4955.410324
+    }
+  },
+  "gate": {
+    "comando": "node scripts/gruk-personal-ledger-mutability-audit.js --enforce",
+    "exit": 1,
+    "motivo": "Faltan evidencias de permisos MongoDB, anclajes independientes y cobertura completa de escrituras; #407",
+    "desactivado": false
+  },
+  "protegidos": {
+    "backendBlob": "bb3c9bdcd09fb02f2467a2582301ae3d7b838fb4",
+    "normalizadorBlob": "2976b7e2a80bcfabec94bcd585d6f4e6227a199a",
+    "casosConcurrenciaPresupuestosGates": "sin cambios"
+  },
+  "publicacion": {
+    "fuente": "registrar SHA en checkpoint hijo sin autorreferencia",
+    "ciFuente": "pendiente de publicación y comprobación exacta"
+  },
+  "limites": [
+    "Las consultas nuevas de ensayo usan adaptador sin Mongo; filesystem y bytes sintéticos reales",
+    "No snapshot atómico ni protección frente a cambios posteriores/administrador/OS comprometido",
+    "No prueba borrado de todas las copias de llave del runtime/OS",
+    "No datos reales, retención futura, custodia independiente ni RTO/RPO producción",
+    "Un rechazo conserva todos los originales y no repara ni reintenta automáticamente"
+  ],
+  "render": {
+    "desplegado": false,
+    "verificado": false
+  },
+  "integradoFeature": false,
+  "siguientePaso": "Confirmar CI exacto y checkpoint; continuar recuperación/aislamiento sintéticos. Evidencia independiente real de #407, custodia y restauración aislada sigue pendiente antes de liberar."
+}

@@ -1,5 +1,9 @@
 # Continuidad y aceptación de Finanzas Personales V81
 
+## Checkpoint r313 — contexto estable de respaldos, 19 de diciembre de 2026, Colombia
+
+Un bloque: copia y limpieza de llave en archivar/verificar/reverificar, cotejo archivo nombrado–descriptor e identidad/ruta canónica del directorio antes de recibos. 19 pruebas nuevas; 58/58 dirigidas. [Aceptación y límites](CONTEXTO_ARCHIVOS_RESPALDO_V81.md), [evidencia/SHA/siguiente paso](evidencias/CONTEXTO_ARCHIVOS_R313.json). Entrada `fde8c448358f9e049a7e2444fce3443af7175a2a`, árbol `6af198b206a3b44fbaa0e456e040e1ecd39692d2`, base personal `652126a03f19fbec3c529cad1e84bff11cd3699e`. PR389 abierto/#407 issue abierto/cuatro comentarios sin evidencia externa nueva. Publicar con lease, force:false e igualdad de árbol; revisar HEAD/CI al retomar. Sin merge ni Render; custodio/recuperación reales y demás gates siguen pendientes. No es snapshot atómico ni garantía futura; conservar originales ante fallos.
+
 ## Checkpoint r312 — inventario de respaldos, 19 de diciembre de 2026, Colombia
 
 Bloque: inventario local autenticado y CLI FD3 sin MongoDB; descubre SHA, reporta corruptos/desconocidos sin divulgar nombres y conserva respaldos vencidos. Límite 100 entradas; sin limpieza ni restauración. [Aceptación, uso y límites](INVENTARIO_ARCHIVOS_RESPALDO_V81.md), [evidencia y siguiente paso](evidencias/INVENTARIO_ARCHIVOS_R312.json). Entrada HEAD `c2b92f388d5f052030e574956ea42b8cb77c7c9d`, árbol `c3ffc180d97e9d36811fff3488d1d8991699e818`; PR389 abierto/base personal, #407 issue abierto sin evidencia independiente nueva. Publicación mediante lease; revisar HEAD y CI exactos al reanudar. Fuente y checkpoint se registran en evidencia sin autorreferencia circular. No merge ni Render; producción y custodia siguen pendientes.

@@ -4,6 +4,11 @@ const B=require("./respaldoFinancieroPersonal.service");
 const MAX=32*1024*1024,hash=b=>crypto.createHash("sha256").update(b).digest("hex");
 const falla=()=>Object.assign(Error("Archivo de respaldo no verificado; conservar originales y revisar el destino"),{code:"ARCHIVO_RESPALDO_NO_VERIFICADO"});
 function privado(s,tipo){return s[tipo]()&&s.uid===process.getuid()&&(s.mode&0o7777)===(tipo==="isFile"?0o600:0o700)&&(tipo!=="isFile"||s.nlink===1);}
+function copiarClave(clave){if(!Buffer.isBuffer(clave)||clave.length!==32)throw falla();return Buffer.from(clave);}
+async function validarCarpetaAbierta(directorio,dir){
+ const abierta=await dir.stat(),actual=await fs.lstat(directorio);
+ if(await fs.realpath(directorio)!==directorio||!privado(abierta,"isDirectory")||!privado(actual,"isDirectory")||actual.ino!==abierta.ino||actual.dev!==abierta.dev)throw falla();
+}
 function autenticar(archivo,clave){
  const e=JSON.parse(archivo.toString());
  if(!e||Object.keys(e).sort().join(",")!=="algoritmo,cifrado,etiqueta,iv,version"||!Buffer.from(JSON.stringify(e)).equals(archivo)||["iv","cifrado","etiqueta"].some(k=>typeof e[k]!=="string"||!e[k]||Buffer.from(e[k],"base64").toString("base64")!==e[k]))throw falla();
@@ -28,43 +33,46 @@ async function leer(directorio,id,clave,sincronizar=false){
   const p=autenticar(archivo,clave);
   // Sincronizar el mismo descriptor leído, no reabrir un nombre sustituible.
   if(sincronizar){await fd.sync();if(!estable(st,await fd.stat()))throw falla();}
+  // El descriptor leído y el nombre deben seguir identificando el mismo archivo.
+  if(!estable(st,await fd.stat())||!estable(st,await fs.lstat(path.join(directorio,id+".gruk-backup"))))throw falla();
   return{archivo,p};
  }finally{await fd.close();}
 }
 
 const recibo=(id,archivo,p,repetido)=>({version:1,sha256:id,bytes:archivo.length,versionRespaldo:p.version,colecciones:p.colecciones.length,documentos:p.colecciones.reduce((n,c)=>n+c.documentos.length,0),retenerHasta:p.retenerHasta,repetido,verificado:true,sincronizadoLocal:true,certificaCustodiaIndependiente:false,certificaRetencionInmutable:false,certificaRpoProduccion:false});
 async function archivarRespaldo({directorio,archivo,clave}={}){
- let dir,fd;try{
+ let dir,fd,llave;try{
   // Copia defensiva: un llamador no puede cambiar el búfer mientras se escribe.
   if(!Buffer.isBuffer(archivo)||!archivo.length||archivo.length>MAX)throw falla();
-  archivo=Buffer.from(archivo);const p=autenticar(archivo,clave),id=hash(archivo);dir=await carpeta(directorio);
+  llave=copiarClave(clave);archivo=Buffer.from(archivo);const p=autenticar(archivo,llave),id=hash(archivo);dir=await carpeta(directorio);
   let repetido=false;
   try{fd=await fs.open(path.join(directorio,id+".gruk-backup"),C.O_WRONLY|C.O_CREAT|C.O_EXCL|C.O_NOFOLLOW,0o600);}
   catch(e){if(e.code!=="EEXIST")throw e;repetido=true;}
   if(!repetido){await fd.writeFile(archivo);await fd.sync();await fd.close();fd=null;}
-  const verificado=await leer(directorio,id,clave,true);
+  const verificado=await leer(directorio,id,llave,true);
   if(!verificado.archivo.equals(archivo))throw falla();
-  const actual=await fs.lstat(directorio),abierta=await dir.stat();if(actual.ino!==abierta.ino||actual.dev!==abierta.dev||!privado(actual,"isDirectory"))throw falla();
-  await dir.sync();return recibo(id,archivo,p,repetido);
- }catch{throw falla();}finally{if(fd)await fd.close().catch(()=>{});if(dir)await dir.close().catch(()=>{});}
+  await validarCarpetaAbierta(directorio,dir);
+  await dir.sync();await validarCarpetaAbierta(directorio,dir);return recibo(id,archivo,p,repetido);
+ }catch{throw falla();}finally{if(llave)llave.fill(0);if(fd)await fd.close().catch(()=>{});if(dir)await dir.close().catch(()=>{});}
 }
 async function verificarArchivo({directorio,sha256,clave}={}){
- let dir;try{if(typeof sha256!=="string"||!/^[a-f0-9]{64}$/.test(sha256))throw falla();dir=await carpeta(directorio);const r=await leer(directorio,sha256,clave);return{version:1,sha256,bytes:r.archivo.length,versionRespaldo:r.p.version,colecciones:r.p.colecciones.length,retenerHasta:r.p.retenerHasta,verificado:true,certificaRetencionInmutable:false,certificaCustodiaIndependiente:false};}catch{throw falla();}finally{if(dir)await dir.close().catch(()=>{});}
+ let dir,llave;try{if(typeof sha256!=="string"||!/^[a-f0-9]{64}$/.test(sha256))throw falla();llave=copiarClave(clave);dir=await carpeta(directorio);const r=await leer(directorio,sha256,llave);await validarCarpetaAbierta(directorio,dir);return{version:1,sha256,bytes:r.archivo.length,versionRespaldo:r.p.version,colecciones:r.p.colecciones.length,retenerHasta:r.p.retenerHasta,verificado:true,certificaRetencionInmutable:false,certificaCustodiaIndependiente:false};}catch{throw falla();}finally{if(llave)llave.fill(0);if(dir)await dir.close().catch(()=>{});}
 }
 async function verificarEnsayoArchivado({directorio,sha256,clave,uri,auth}={}){
- let dir;try{
+ let dir,llave;try{
   if(typeof sha256!=="string"||!/^[a-f0-9]{64}$/.test(sha256))throw falla();
   // Validar destino antes de leer el archivo, nunca aceptar producción.
-  B.validarDestino(uri);dir=await carpeta(directorio);const r=await leer(directorio,sha256,clave);
-  const actual=await fs.lstat(directorio),abierta=await dir.stat();if(actual.ino!==abierta.ino||actual.dev!==abierta.dev||!privado(actual,"isDirectory"))throw falla();
-  return await B.verificarEnsayoRestaurado({uri,auth,archivo:r.archivo,clave});
- }catch{throw falla();}finally{if(dir)try{await dir.close();}catch{throw falla();}}
+  B.validarDestino(uri);llave=copiarClave(clave);dir=await carpeta(directorio);const r=await leer(directorio,sha256,llave);
+  await validarCarpetaAbierta(directorio,dir);
+  const resultado=await B.verificarEnsayoRestaurado({uri,auth,archivo:r.archivo,clave:llave});
+  await validarCarpetaAbierta(directorio,dir);return resultado;
+ }catch{throw falla();}finally{if(llave)llave.fill(0);if(dir)try{await dir.close();}catch{throw falla();}}
 }
 async function capturarYArchivar({directorio,...opciones}={}){const r=await B.crearRespaldo(opciones);return{...await archivarRespaldo({directorio,archivo:r.archivo,clave:opciones.clave}),capturaMs:r.resumen.capturaMs};}
 async function inventariarArchivos({directorio,clave,ahora=new Date()}={}){
  let dir,llave;try{
   if(!Buffer.isBuffer(clave)||clave.length!==32||!(ahora instanceof Date)||!Number.isFinite(ahora.getTime()))throw falla();
-  llave=Buffer.from(clave);const instante=ahora.getTime();dir=await carpeta(directorio);const antes=await dir.stat(),ids=[];let entradas=0,noReconocidos=0;
+  llave=copiarClave(clave);const instante=ahora.getTime();dir=await carpeta(directorio);const antes=await dir.stat(),ids=[];let entradas=0,noReconocidos=0;
   // Enumeración acotada, sin cargar un directorio arbitrariamente grande.
   const lista=await fs.opendir(directorio);
   for await(const entrada of lista){if(++entradas>100)throw falla();if(/^[a-f0-9]{64}\.gruk-backup$/.test(entrada.name))ids.push(entrada.name.slice(0,64));else noReconocidos++;}
