@@ -14,7 +14,18 @@
   "bloques": 1,
   "casosGuardNuevos": 4,
   "casosNativosPrevistos": 8,
-  "casosNativosResultado": "PENDIENTE CI EXACTO",
+  "casosNativosResultado": {
+    "estado": "APROBADO_EN_CI_AISLADO",
+    "sha": "4966abdbdb85370b1eb20f17666ed7a6b222a2e9",
+    "run": 50640297868,
+    "job": 156258754562,
+    "total": 8,
+    "aprobadas": 8,
+    "fallos": 0,
+    "omitidas": 0,
+    "ms": 2461.631825,
+    "datos": "Tres bases sintéticas nuevas; no producción ni migración histórica"
+  },
   "dirigida": {
     "aprobadas": 31,
     "fallos": 0,
@@ -64,14 +75,282 @@
   },
   "limites": [
     "No es una migración histórica ni prueba producción/custodia/roles productivos",
-    "Fixture nativo sólo en contenedor autorizado del CI; resultado pendiente hasta CI exacto",
+    "Fixture nativo completado en contenedor autorizado del CI; no prueba producción/custodia/roles productivos",
     "Límites/puntos de cotejo de r321 no garantizan estado futuro ni recuperación productiva"
   ],
   "publicacion": {
-    "fuente": "PENDIENTE",
-    "ciFuente": "PENDIENTE"
+    "fuente": "4966abdbdb85370b1eb20f17666ed7a6b222a2e9",
+    "arbol": "75618f19f04fb6c6ac7e461089f8556d688a8e6a",
+    "padre": "68c9d227ebff2bb9355e52021cb6113a6e18c8d6",
+    "lease": true,
+    "force": false,
+    "arbolLocalIgualRemoto": true,
+    "ciFuente": {
+      "runs": [
+        {
+          "id": 50640297815,
+          "nombre": "GRUK Finanzas Personales - Seguridad y Pruebas",
+          "sha": "4966abdbdb85370b1eb20f17666ed7a6b222a2e9",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50640297815"
+        },
+        {
+          "id": 50640297868,
+          "nombre": "Finanzas Personales V81 - Precision e Integridad",
+          "sha": "4966abdbdb85370b1eb20f17666ed7a6b222a2e9",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50640297868"
+        }
+      ],
+      "jobs": [
+        {
+          "run": 50640297815,
+          "id": 156258753532,
+          "name": "pruebas-financieras",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50640297815,
+          "id": 156258753722,
+          "name": "auditoria-dependencias",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50640297815,
+          "id": 156258753729,
+          "name": "concurrencia-mongo",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50640297815,
+          "id": 156258753851,
+          "name": "auditoria-desarrollo",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50640297868,
+          "id": 156258754109,
+          "name": "browser-recuperacion-personal-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50640297868,
+          "id": 156258754384,
+          "name": "redis-integration-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50640297868,
+          "id": 156258754407,
+          "name": "evaluar-remediacion-restante-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50640297868,
+          "id": 156258754525,
+          "name": "probar-parches-http-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50640297868,
+          "id": 156258754542,
+          "name": "probar-parche-proxy-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50640297868,
+          "id": 156258754562,
+          "name": "mongo-privileges-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50640297868,
+          "id": 156258754564,
+          "name": "test-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 50640297868,
+          "id": 156258754723,
+          "name": "mongo-integration-v81",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "pasoNativo": {
+        "job": 156258754562,
+        "nombre": "Probar preflight de índice legado con lector real sin migración",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      "metricasLog": [
+        {
+          "job": 156258753532,
+          "nombre": "pruebas-financieras",
+          "lineas": [
+            "2026-12-20T14:55:16.3987108Z found 0 vulnerabilities",
+            "2026-12-20T14:55:20.4621087Z # tests 353",
+            "2026-12-20T14:55:20.4621670Z # pass 349",
+            "2026-12-20T14:55:20.4621971Z # fail 0",
+            "2026-12-20T14:55:20.4622255Z # cancelled 0",
+            "2026-12-20T14:55:20.4622553Z # skipped 4",
+            "2026-12-20T14:55:20.4624880Z # duration_ms 2987.378443"
+          ]
+        },
+        {
+          "job": 156258753722,
+          "nombre": "auditoria-dependencias",
+          "lineas": [
+            "2026-12-20T14:55:30.7783442Z found 0 vulnerabilities"
+          ]
+        },
+        {
+          "job": 156258753851,
+          "nombre": "auditoria-desarrollo",
+          "lineas": [
+            "2026-12-20T14:55:27.4314634Z 2 moderate severity vulnerabilities"
+          ]
+        },
+        {
+          "job": 156258754564,
+          "nombre": "test-v81",
+          "lineas": [
+            "2026-12-20T14:57:39.5954879Z # tests 4348",
+            "2026-12-20T14:57:39.5955102Z # pass 4339",
+            "2026-12-20T14:57:39.5955209Z # fail 0",
+            "2026-12-20T14:57:39.5955324Z # cancelled 0",
+            "2026-12-20T14:57:39.5955442Z # skipped 9",
+            "2026-12-20T14:57:39.5955681Z # duration_ms 144393.676087",
+            "2026-12-20T14:57:39.8835809Z # tests 85",
+            "2026-12-20T14:57:39.8836029Z # pass 85",
+            "2026-12-20T14:57:39.8836140Z # fail 0",
+            "2026-12-20T14:57:39.8836250Z # cancelled 0",
+            "2026-12-20T14:57:39.8836367Z # skipped 0",
+            "2026-12-20T14:57:39.8836699Z # duration_ms 251.26383",
+            "2026-12-20T14:57:40.2071557Z # tests 61",
+            "2026-12-20T14:57:40.2071936Z # pass 61",
+            "2026-12-20T14:57:40.2072100Z # fail 0",
+            "2026-12-20T14:57:40.2072286Z # cancelled 0",
+            "2026-12-20T14:57:40.2072470Z # skipped 0",
+            "2026-12-20T14:57:40.2081326Z # duration_ms 292.948445"
+          ]
+        },
+        {
+          "job": 156258754109,
+          "nombre": "browser-recuperacion-personal-v81",
+          "lineas": [
+            "2026-12-20T14:58:12.4756691Z # tests 18",
+            "2026-12-20T14:58:12.4757449Z # pass 18",
+            "2026-12-20T14:58:12.4757805Z # fail 0",
+            "2026-12-20T14:58:12.4758183Z # cancelled 0",
+            "2026-12-20T14:58:12.4758594Z # skipped 0",
+            "2026-12-20T14:58:12.4763992Z # duration_ms 159130.072071"
+          ]
+        },
+        {
+          "job": 156258754562,
+          "nombre": "mongo-privileges-v81",
+          "lineas": [
+            "2026-12-20T14:57:40.8054944Z # tests 117",
+            "2026-12-20T14:57:40.8055329Z # pass 117",
+            "2026-12-20T14:57:40.8055491Z # fail 0",
+            "2026-12-20T14:57:40.8055677Z # cancelled 0",
+            "2026-12-20T14:57:40.8056008Z # skipped 0",
+            "2026-12-20T14:57:40.8056363Z # duration_ms 137971.307659",
+            "2026-12-20T14:57:43.2761238Z # FP_PREFLIGHT_INDICE_NATIVO_R322 {\"basesSinteticas\":3,\"rolReadDeniegaTresEscrituras\":true,\"writerRechazado\":true,\"divergenteConDuplicados\":true,\"coincideSinDuplicados\":true,\"limite5001Rechazado\":true,\"cliExit\":[2,0,1],\"bsonConservado\":true,\"habilitaProduccion\":false,\"certificaMigracion\":false}",
+            "2026-12-20T14:57:43.3026846Z # tests 8",
+            "2026-12-20T14:57:43.3027736Z # pass 8",
+            "2026-12-20T14:57:43.3027892Z # fail 0",
+            "2026-12-20T14:57:43.3028057Z # cancelled 0",
+            "2026-12-20T14:57:43.3028235Z # skipped 0",
+            "2026-12-20T14:57:43.3031482Z # duration_ms 2461.631825",
+            "2026-12-20T14:59:30.6110314Z # tests 33",
+            "2026-12-20T14:59:30.6110680Z # pass 33",
+            "2026-12-20T14:59:30.6110836Z # fail 0",
+            "2026-12-20T14:59:30.6110990Z # cancelled 0",
+            "2026-12-20T14:59:30.6111159Z # skipped 0",
+            "2026-12-20T14:59:30.6113608Z # duration_ms 87121.897288"
+          ],
+          "casosNativos": [
+            "2026-12-20T14:57:41.1954878Z     ok 1 - índice histórico divergente conserva duplicados y sólo devuelve conteos",
+            "2026-12-20T14:57:41.2060148Z     ok 2 - índice coincidente distingue propietarios y mantiene migración sin certificar",
+            "2026-12-20T14:57:41.2107632Z     ok 3 - rol read real deniega INSERT UPDATE DELETE sin alterar documentos",
+            "2026-12-20T14:57:41.2336653Z     ok 4 - lector con write efectivo es rechazado antes del inventario",
+            "2026-12-20T14:57:43.2566464Z     ok 5 - 5001 documentos reales rechazan sin emitir resultado parcial",
+            "2026-12-20T14:57:43.2568158Z     ok 6 - CLI real usa credencial FD4 privada y devuelve exit2/0/1 sin URI ni secretos",
+            "2026-12-20T14:57:43.2824688Z     ok 7 - inventarios y BSON de las tres copias permanecen literales al terminar",
+            "2026-12-20T14:57:43.2826957Z ok 1 - preflight nativo con Mongo autorizado: copia sintética conservada, roles separados y CLI FD4"
+          ]
+        }
+      ],
+      "totales": {
+        "trabajosAprobados": 12,
+        "trabajos": 12,
+        "modulo": {
+          "total": 4348,
+          "aprobadas": 4339,
+          "omitidas": 9,
+          "fallos": 0,
+          "ms": 144393.676087
+        },
+        "core": {
+          "aprobadas": 85,
+          "ms": 251.26383
+        },
+        "contratos": {
+          "aprobadas": 61,
+          "ms": 292.948445
+        },
+        "ciPersonal": {
+          "aprobadas": 349,
+          "omitidas": 4,
+          "ms": 2987.378443
+        },
+        "mongoExistente": {
+          "aprobadas": 117,
+          "ms": 137971.307659,
+          "presupuestoMs": 180000
+        },
+        "preflightNativo": {
+          "aprobadas": 8,
+          "fallos": 0,
+          "omitidas": 0,
+          "ms": 2461.631825,
+          "presupuestoMs": 60000
+        },
+        "backendExistente": {
+          "aprobadas": 33,
+          "ms": 87121.897288,
+          "presupuestoMs": 120000
+        },
+        "chromium": {
+          "aprobadas": 18,
+          "ms": 159130.072071
+        },
+        "dependencias": {
+          "produccionConocidas": 0,
+          "desarrolloModeradas": 2,
+          "nota": "Auditorías del SHA exacto; no certifican ausencia de vulnerabilidades"
+        }
+      }
+    }
   },
-  "siguientePaso": "Verificar fuente y paso nativo obligatorio en CI; checkpoint. Cotejar fidelidad de archivo/copia/informe sin promover ni reparar; #407 real pendiente",
+  "siguientePaso": "Lote y CI exacto12/12 con paso nativo8/8 aprobados; confirmar checkpoint documental. Cotejar fidelidad de archivo autenticado/copia restaurada/informe sin promover ni reparar. #407/inventario/migración/custodia reales pendientes antes de integrar/desplegar.",
   "render": "SIN DESPLEGAR",
   "integracionFeature": "NO REALIZADA",
   "suiteLocal": {
@@ -81,5 +360,6 @@
     "fallos": 0,
     "canceladas": 0,
     "ms": 232381.320215
-  }
+  },
+  "casosNuevosAprobados": 12
 }
