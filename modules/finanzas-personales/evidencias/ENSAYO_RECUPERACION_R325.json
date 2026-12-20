@@ -78,12 +78,17 @@
     "Métricas observadas no acreditan CPU/RPO/RTO/SLO; estabilidad pendiente"
   ],
   "publicacion": {
-    "estado": "PENDIENTE"
+    "fuente": "2e3cbf16dd7300dd4cedd7e03502792bbce08e48",
+    "arbol": "dea38f76a074725cce3dbf06d70b7226f3c4e947",
+    "padre": "ad33e9ba20bbb0aee091b1b14a8b6ee0c4bc44aa",
+    "lease": true,
+    "force": false,
+    "arbolLocalIgualRemoto": true
   },
-  "ci": "PENDIENTE SHA exacto",
+  "ci": "SUCCESS12/12 del SHA2e3cbf16dd7300dd4cedd7e03502792bbce08e48, intento1",
   "render": "SIN DESPLEGAR",
   "integracionFeature": "NO REALIZADA",
-  "siguientePaso": "Confirmar suite/CI/11 TAP nativos y checkpoint; presupuesto/cancelación/respuesta perdida con conservación, diagnóstico de estabilidad; #407 externos siguen pendientes",
+  "siguientePaso": "Verificar CI del checkpoint; presupuesto/cancelación y resolución read-only de respuesta perdida sin borrar parciales; diagnóstico de estabilidad y requisitos externos reales de #407 pendientes.",
   "suiteLocal": {
     "total": 4445,
     "aprobadas": 4436,
@@ -93,5 +98,172 @@
     "ms": 224729.960956
   },
   "sintaxisDiff": "PASS",
-  "revisionGastoInteligente": "Fecha/horizonte/importes/conciliación/obligaciones estrictos revisados, sin repetir implementación"
+  "revisionGastoInteligente": "Fecha/horizonte/importes/conciliación/obligaciones estrictos revisados, sin repetir implementación",
+  "casosNativosNuevosAprobados": 1,
+  "casosNativosTotalesAprobados": 11,
+  "evidenciaFuncionalCI": {
+    "sha": "2e3cbf16dd7300dd4cedd7e03502792bbce08e48",
+    "jobMongo": 156299478129,
+    "mongo117": {
+      "aprobadas": 117,
+      "ms": 177834.669559
+    },
+    "backend33": {
+      "aprobadas": 33,
+      "fallos": 0,
+      "canceladas": 0,
+      "omitidas": 0,
+      "ms": 115128.498728
+    },
+    "nativo11": {
+      "aprobadas": 11,
+      "fallos": 0,
+      "omitidas": 0,
+      "ms": 12510.679651,
+      "observado": {
+        "sha256": "b398786d906949321a378542ba5806c0e1e2f0623d30c51170a57ce2a0189fbb",
+        "metricasEnsayo": {
+          "restauracionReportadaMs": 471,
+          "restauracionYCierreObservadosMs": 546,
+          "hastaCotejoMs": 967,
+          "rpoProduccionMs": null,
+          "rtoProduccionMs": null
+        },
+        "alcance": {
+          "colecciones": 68,
+          "documentos": 4,
+          "archivoBytes": 17922,
+          "copiaCoincideConArchivo": true,
+          "coleccionIndice": "fin_activos_patrimoniales",
+          "documentosIndice": 3,
+          "gruposDuplicados": 1,
+          "documentosExcedentes": 1,
+          "estadoIndice": "DIVERGENTE"
+        },
+        "lectorWriteRechazadoAntesDeCopia": true,
+        "destinoOcupadoNoSobrescrito": true,
+        "carreraUnaCopiaConfirmada": true,
+        "parcialConservado": true,
+        "parcialNoAcreditado": true,
+        "cliExit": [
+          2,
+          1
+        ],
+        "fuenteArchivoLiterales": true,
+        "habilitaProduccion": false,
+        "certificaCustodiaIndependiente": false
+      },
+      "contexto": "Dos solicitudes concurrentes mismo destino; una confirma y otra rechaza. Copia nueva sintética, no producción."
+    },
+    "modulo": {
+      "total": 4445,
+      "aprobadas": 4436,
+      "omitidas": 9,
+      "fallos": 0,
+      "ms": 253573.851752,
+      "core": 85,
+      "contratos": 61
+    },
+    "chromium18": {
+      "aprobadas": 18,
+      "ms": 127421.190439
+    },
+    "evidenciaSeguridad": [
+      {
+        "job": 156299477914,
+        "nombre": "auditoria-desarrollo",
+        "lineas": [
+          "2026-12-20T16:55:53.7749961Z 2 moderate severity vulnerabilities"
+        ]
+      },
+      {
+        "job": 156299478118,
+        "nombre": "pruebas-financieras",
+        "lineas": [
+          "2026-12-20T16:55:51.6566125Z found 0 vulnerabilities",
+          "2026-12-20T16:55:54.4977092Z # tests 353",
+          "2026-12-20T16:55:54.4977607Z # pass 349",
+          "2026-12-20T16:55:54.4977796Z # fail 0",
+          "2026-12-20T16:55:54.4978002Z # cancelled 0",
+          "2026-12-20T16:55:54.4978205Z # skipped 4",
+          "2026-12-20T16:55:54.4980131Z # duration_ms 2114.638845"
+        ]
+      },
+      {
+        "job": 156299478283,
+        "nombre": "auditoria-dependencias",
+        "lineas": [
+          "2026-12-20T16:55:52.5017496Z found 0 vulnerabilities"
+        ]
+      }
+    ],
+    "evidenciaModuloBrowser": [
+      {
+        "job": 156299478208,
+        "lineas": [
+          "2026-12-20T17:00:09.7194158Z # tests 4445",
+          "2026-12-20T17:00:09.7194551Z # pass 4436",
+          "2026-12-20T17:00:09.7194757Z # fail 0",
+          "2026-12-20T17:00:09.7194948Z # cancelled 0",
+          "2026-12-20T17:00:09.7195166Z # skipped 9",
+          "2026-12-20T17:00:09.7195573Z # duration_ms 253573.851752",
+          "2026-12-20T17:00:10.1907154Z # tests 85",
+          "2026-12-20T17:00:10.1908858Z # pass 85",
+          "2026-12-20T17:00:10.1909050Z # fail 0",
+          "2026-12-20T17:00:10.1909240Z # cancelled 0",
+          "2026-12-20T17:00:10.1909457Z # skipped 0",
+          "2026-12-20T17:00:10.1915173Z # duration_ms 425.611215",
+          "2026-12-20T17:00:10.7659379Z # tests 61",
+          "2026-12-20T17:00:10.7660016Z # pass 61",
+          "2026-12-20T17:00:10.7660331Z # fail 0",
+          "2026-12-20T17:00:10.7660646Z # cancelled 0",
+          "2026-12-20T17:00:10.7661182Z # skipped 0",
+          "2026-12-20T17:00:10.7661959Z # duration_ms 518.917703"
+        ]
+      },
+      {
+        "job": 156299478242,
+        "lineas": [
+          "2026-12-20T16:58:25.6306351Z # tests 18",
+          "2026-12-20T16:58:25.6306874Z # pass 18",
+          "2026-12-20T16:58:25.6307077Z # fail 0",
+          "2026-12-20T16:58:25.6307277Z # cancelled 0",
+          "2026-12-20T16:58:25.6307524Z # skipped 0",
+          "2026-12-20T16:58:25.6308149Z # duration_ms 127421.190439"
+        ]
+      }
+    ]
+  },
+  "estabilidadTemporal": {
+    "resuelta": false,
+    "mongoMargenSobreDuracionTotalMs": 2165.3304409999982,
+    "backendMargenSobreDuracionTotalMs": 4871.501271999994,
+    "limite": "Los límites se aplican al padre; duraciones TAP incluyen overhead. No inferir causalidad, holgura garantizada ni SLO productivo."
+  },
+  "ciFinal": {
+    "sha": "2e3cbf16dd7300dd4cedd7e03502792bbce08e48",
+    "seguridad": {
+      "run": 50653290774,
+      "aprobados": 4,
+      "intento": 1
+    },
+    "v81": {
+      "run": 50653290780,
+      "aprobados": 8,
+      "intento": 1
+    },
+    "sourceTree": "dea38f76a074725cce3dbf06d70b7226f3c4e947"
+  },
+  "resultadoBloque": "1 bloque;35 unidades y1 subcaso nativo nuevos aprobados, sin certificación operativa/productiva",
+  "dependencias": {
+    "conocidasProduccion": 0,
+    "moderadasDesarrolloPendientes": 2,
+    "modificadas": false
+  },
+  "checkpoint": {
+    "tipo": "Sólo documentación",
+    "padre": "2e3cbf16dd7300dd4cedd7e03502792bbce08e48",
+    "identidad": "Commit que contiene este registro; consultar Git/PR, sin autorreferencia SHA imposible",
+    "ciPropio": "Confirmar después de publicar"
+  }
 }
