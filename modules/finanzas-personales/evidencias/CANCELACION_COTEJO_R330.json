@@ -1,0 +1,41 @@
+{
+  "ejecucion": "r330",
+  "fechaColombia": "2026-12-20",
+  "entradaSha": "4f7f0631f6cdbafc038d47a8edcdcf5336d20c49",
+  "entradaTree": "b9251a9c1c454a80777026bd1057ca3c2a9989a5",
+  "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "entradaCI": 50691651185,
+  "alcance": "Cancelación cooperativa compartida durante cotejo/reverificación/preflight de recuperación; conservar copias y esperar lecturas en vuelo",
+  "validacionLocal": {
+    "nuevasUnidades": 29,
+    "dirigida": {
+      "tests": 191,
+      "pass": 191,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 9189.048013
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "skipped": 4,
+      "fail": 0,
+      "durationMs": 5184.111008
+    },
+    "suiteAmplia": {
+      "tests": 4563,
+      "pass": 4554,
+      "skipped": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "durationMs": 213924.099737
+    }
+  },
+  "nativo": "Subcaso nuevo previsto:14TAP, cancelar tras listIndexes real, no iniciar snapshot ni nuevos lotes, cliente/listeners cerrados y copia/archivo/fuente conservados; pendiente SHA exacto",
+  "gateEnforceExit": 1,
+  "certificaCustodiaIndependiente": false,
+  "certificaRtoProduccion": false,
+  "habilitaProduccion": false,
+  "siguientePaso": "Confirmar CI exacta y evidencia nativa; mantener originales, límites y bloqueos reales de #407; no merge/Render hasta todos los criterios"
+}

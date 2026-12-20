@@ -67,17 +67,18 @@ function indicesNormales(indices){
  })).sort((a,b)=>a.name.localeCompare(b.name));
 }
 // Cotas de metadatos por colección. Nunca truncar un inventario para hacerlo coincidir.
-async function indicesAcotados(coleccion){
+async function indicesAcotados(coleccion,comprobar=()=>{}){
  try{
+  comprobar();
   const cursor=coleccion.listIndexes({batchSize:1,maxTimeMS:5000}),rows=[],nombres=new Set();let bytes=0;
-  try{for await(const row of cursor){
+  try{for await(const row of cursor){comprobar();
    if(rows.length>=100||!row||typeof row!=="object"||Array.isArray(row)||typeof row.name!=="string"||!row.name||nombres.has(row.name))throw Error();
    Indices.validarIndice(row,{servidor:true});
    const raw=BSON.serialize(row);
    if(raw.length>65536||(bytes+=raw.length)>1048576)throw Error();
-   nombres.add(row.name);rows.push(BSON.deserialize(raw));
+   nombres.add(row.name);rows.push(BSON.deserialize(raw));comprobar();
   }}finally{await cursor.close();}
-  if(!nombres.has("_id_"))throw Error();
+  comprobar();if(!nombres.has("_id_"))throw Error();
   return indicesNormales(rows);
  }catch{throw problema("Inventario de índices no verificable; conservar fuentes y destino sin reparar");}
 }
@@ -147,18 +148,19 @@ async function comprobarGuardRestauracion(guard,esperado){
 }
 // Catálogo completo del destino: sin filtro que oculte colecciones inesperadas.
 // Son cotejos puntuales; no sustituyen detener escritores ni un snapshot global.
-async function catalogoCierreRestauracion(db,nombres){
+async function catalogoCierreRestauracion(db,nombres,comprobar=()=>{}){
+ comprobar();
  const esperados=new Set(nombres),vistos=new Set(),uuids=new Set(),identidades=[];
  const cursor=db.listCollections({},{nameOnly:false,authorizedCollections:false,batchSize:1,maxTimeMS:5000});
- try{for await(const row of cursor){
+ try{for await(const row of cursor){comprobar();
   if(!nombres.length)throw problema("La base de ensayo debe estar completamente vacía");
   if(vistos.size>=nombres.length||!row||!esperados.has(row.name)||vistos.has(row.name)||row.type!=="collection"||!row.options||typeof row.options!=="object"||Array.isArray(row.options)||Object.keys(row.options).length||!(row.info?.uuid instanceof BSON.Binary)||row.info.uuid.sub_type!==4||row.info.uuid.length()!==16)
    throw problema("Catálogo de restauración no verificable; conservar destino en cuarentena");
   const uuid=BSON.EJSON.stringify(row.info.uuid,{relaxed:false});
   if(uuids.has(uuid))throw problema("Identidad de colección repetida; conservar destino en cuarentena");
-  vistos.add(row.name);uuids.add(uuid);identidades.push([row.name,uuid]);
+  vistos.add(row.name);uuids.add(uuid);identidades.push([row.name,uuid]);comprobar();
  }}finally{await cursor.close();}
- if(vistos.size!==esperados.size)throw problema("Catálogo de restauración incompleto; conservar destino en cuarentena");
+ comprobar();if(vistos.size!==esperados.size)throw problema("Catálogo de restauración incompleto; conservar destino en cuarentena");
  return JSON.stringify(identidades.sort((a,b)=>a[0].localeCompare(b[0])));
 }
 async function restaurarEnEnsayo({uri,auth,archivo,clave,signal,presupuestoMs,limiteMonotonicoMs}){
@@ -216,43 +218,55 @@ async function restaurarEnEnsayo({uri,auth,archivo,clave,signal,presupuestoMs,li
 }
 // Revisión posterior, solo lectura. Contrasta una base de ensayo detenida con el
 // archivo autenticado; no promueve cuarentena ni certifica cadenas financieras.
-async function verificarEnsayoRestaurado({uri,auth,archivo,clave}){
+async function verificarEnsayoRestaurado({uri,auth,archivo,clave,signal,presupuestoMs,limiteMonotonicoMs}){
+ if(signal===undefined&&presupuestoMs===undefined&&limiteMonotonicoMs===undefined)return verificarEnsayoInterno({uri,auth,archivo,clave});
+ let control;
+ try{
+  control=require("./controlEnsayoRecuperacionPersonal.service").crear({signal,presupuestoMs,limiteMonotonicoMs});control.comprobar();
+  return await verificarEnsayoInterno({uri,auth,archivo,clave,comprobar:()=>control.comprobar()});
+ }catch{throw problema("Ensayo restaurado no verificable; conservar archivo y destino en cuarentena");}
+ finally{try{control?.comprobar();}catch{throw problema("Ensayo restaurado no verificable; conservar archivo y destino en cuarentena");}finally{control?.liberar();}}
+}
+async function verificarEnsayoInterno({uri,auth,archivo,clave,comprobar=()=>{}}){
+ comprobar();
  const base=validarDestino(uri),original=Buffer.isBuffer(archivo)?Buffer.from(archivo):archivo,p=descifrar(original,clave),archivoHash=sha(original),t=performance.now();
  const destinos=p.colecciones.map(c=>Politica.nombreDestino(p.version,c.nombre)),cuarentena=p.colecciones.filter(c=>Politica.nombreDestino(p.version,c.nombre)!==c.nombre).map(c=>({origen:c.nombre,destino:Politica.nombreDestino(p.version,c.nombre)})),nombres=["__gruk_restore_guard",...destinos];
  let cliente,session;
  const texto=x=>BSON.EJSON.stringify(x,{relaxed:false});
- async function catalogoDestino(db){return catalogoCierreRestauracion(db,nombres);}
+ async function catalogoDestino(db){return catalogoCierreRestauracion(db,nombres,comprobar);}
  async function guardia(db,sesion){
+  comprobar();
   const cursor=db.collection("__gruk_restore_guard").find({},{...(sesion?{session:sesion}:{}),raw:true,limit:2,batchSize:1,maxTimeMS:5000});let rawGuard,cantidad=0;
-  try{cursor.sort({_id:1});for await(const raw of cursor){
+  try{cursor.sort({_id:1});for await(const raw of cursor){comprobar();
    if(++cantidad>1||!Buffer.isBuffer(raw)||raw.length<5||raw.length>65536)throw Error();
    rawGuard=Buffer.from(raw);
   }}finally{await cursor.close();}
-  if(cantidad!==1)throw Error();
+  comprobar();if(cantidad!==1)throw Error();
   const g=BSON.deserialize(rawGuard),campos=cuarentena.length?"_id,archivoHash,cuarentena,estado,habilitaProduccion,restauracionMs":"_id,archivoHash,estado,restauracionMs";
   if(Object.keys(g).sort().join(",")!==campos||g._id!=="ensayo"||g.archivoHash!==archivoHash||g.estado!==(cuarentena.length?"VERIFICADO_EN_CUARENTENA":"VERIFICADO")||!Number.isSafeInteger(g.restauracionMs)||g.restauracionMs<0||cuarentena.length&&(g.habilitaProduccion!==false||texto(g.cuarentena)!==texto(cuarentena)))throw Error();
   return rawGuard.toString("base64");
  }
  try{
   try{
-   cliente=new MongoClient(uri,{auth,authSource:base,directConnection:true,serverSelectionTimeoutMS:5000});await cliente.connect();const db=cliente.db(base);require("../security/lectorRespaldoPersonal.service").validarLectura(await db.command({connectionStatus:1,showPrivileges:true}),base,nombres);const antes=await catalogoDestino(db),indices=await leerIndicesEnPares(db,destinos,indicesAcotados);
+   comprobar();cliente=new MongoClient(uri,{auth,authSource:base,directConnection:true,serverSelectionTimeoutMS:5000});await cliente.connect();comprobar();const db=cliente.db(base);require("../security/lectorRespaldoPersonal.service").validarLectura(await db.command({connectionStatus:1,showPrivileges:true}),base,nombres);comprobar();const antes=await catalogoDestino(db),indices=await leerIndicesEnPares(db,destinos,c=>indicesAcotados(c,comprobar),comprobar);
    for(let i=0;i<destinos.length;i++){
     if(texto(indices[i])!==texto(p.colecciones[i].indices))throw Error();
    }
-   session=cliente.startSession();let guardiaOriginal,documentos;
+   comprobar();session=cliente.startSession();let guardiaOriginal,documentos;
    await session.withTransaction(async()=>{
+    comprobar();
     guardiaOriginal=await guardia(db,session);let bytes=0,total=0;
-    for(let i=0;i<destinos.length;i++){
+    for(let i=0;i<destinos.length;i++){comprobar();
      const c=p.colecciones[i],cursor=db.collection(destinos[i]).find({},{session,raw:true,limit:MAX_DOCS+1,batchSize:1,maxTimeMS:5000}),h=crypto.createHash("sha256");let cantidad=0;
-     try{cursor.sort({_id:1});for await(const raw of cursor){if(!Buffer.isBuffer(raw)||++cantidad>MAX_DOCS||(bytes+=raw.length)>MAX_BYTES)throw Error();h.update(raw);}}finally{await cursor.close();}
+     try{cursor.sort({_id:1});for await(const raw of cursor){comprobar();if(!Buffer.isBuffer(raw)||++cantidad>MAX_DOCS||(bytes+=raw.length)>MAX_BYTES)throw Error();h.update(raw);}}finally{await cursor.close();}comprobar();
      if(cantidad!==c.documentos.length||h.digest("hex")!==c.hash)throw Error();total+=cantidad;
     }
     documentos=total;
    },{readConcern:{level:"snapshot"},readPreference:"primary"});
    if(guardiaOriginal!==await guardia(db)||antes!==await catalogoDestino(db))throw Error();
-   const indicesFinales=await leerIndicesEnPares(db,destinos,indicesAcotados);
+   const indicesFinales=await leerIndicesEnPares(db,destinos,c=>indicesAcotados(c,comprobar),comprobar);
    for(let i=0;i<destinos.length;i++)if(texto(indices[i])!==texto(indicesFinales[i]))throw Error();
-   return{version:"FP_VERIFICACION_ENSAYO_RESTAURADO_V1",estado:"COINCIDE_CON_ARCHIVO_EN_CUARENTENA",privilegiosLecturaVerificados:true,revisionOutbox:require("./revisionOutboxRestauradaPersonal.service").diagnosticar(p),archivoHash,versionRespaldo:p.version,colecciones:destinos.length,documentos,verificacionMs:Math.ceil(performance.now()-t),edadRespaldoMs:Math.max(0,Date.now()-Date.parse(p.fin)),habilitaProduccion:false,certificaIntegridadFinanciera:false,certificaEstadoOperativo:false,certificaRpoProduccion:false,certificaCustodiaIndependiente:false};
+   comprobar();return{version:"FP_VERIFICACION_ENSAYO_RESTAURADO_V1",estado:"COINCIDE_CON_ARCHIVO_EN_CUARENTENA",privilegiosLecturaVerificados:true,revisionOutbox:require("./revisionOutboxRestauradaPersonal.service").diagnosticar(p),archivoHash,versionRespaldo:p.version,colecciones:destinos.length,documentos,verificacionMs:Math.ceil(performance.now()-t),edadRespaldoMs:Math.max(0,Date.now()-Date.parse(p.fin)),habilitaProduccion:false,certificaIntegridadFinanciera:false,certificaEstadoOperativo:false,certificaRpoProduccion:false,certificaCustodiaIndependiente:false};
   }finally{try{if(session)await session.endSession();}finally{if(cliente)await cliente.close();}}
  }catch{throw problema("Ensayo restaurado no verificable; conservar archivo y destino en cuarentena");}
 }
