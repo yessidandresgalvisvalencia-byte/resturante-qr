@@ -15,7 +15,7 @@
   "casosUnitariosNuevos": 24,
   "casosNativosNuevosPrevistos": 1,
   "casosNativosTotalesPrevistos": 9,
-  "resultadoNativo": "PENDIENTE CI EXACTO",
+  "resultadoNativo": "9/9 aprobados sin fallos/omisiones en ambos intentos; intento2:4826.627034ms",
   "dirigida": {
     "aprobadas": 45,
     "fallos": 0,
@@ -73,13 +73,18 @@
     "Cotejos puntuales; no transacción global/administrador comprometido/estado futuro",
     "Sólo alcance y representación del archivo; no reconstruye metadatos perdidos",
     "Copia fiel puede requerir revisión y no certifica contabilidad/migración/custodia",
-    "Fixture sintético con roles reales en CI pendiente hasta resultado exacto; no producción"
+    "Fixture sintético con roles reales en CI del SHA fuente; no producción"
   ],
   "publicacion": {
-    "fuente": "PENDIENTE",
-    "ciFuente": "PENDIENTE"
+    "fuente": "a2d40567a87371f4402ec5071b22a94b7ee969ee",
+    "arbol": "2baf2774074ac92872790b3779a65262ba58dce6",
+    "padre": "5f9151022c635b9822fa41f98c4ace40648c8fb9",
+    "lease": true,
+    "force": false,
+    "arbolLocalIgualRemoto": true,
+    "ciFuente": "SUCCESS12/12: Seguridad50646947555 intento1=4/4; V8150646947528 intento2=8/8, conservando fallo inicial"
   },
-  "siguientePaso": "Confirmar suite/CI y nueve TAP nativos, checkpoint. Informe de conservación/restauración con métricas observadas y límites; #407 real pendiente",
+  "siguientePaso": "Checkpoint documental hijo de a2d40567a87371f4402ec5071b22a94b7ee969ee; verificar su CI. Después informe de conservación/restauración con métricas observadas y límites, estudiar estabilidad temporal sin modificar presupuestos. #407 real pendiente.",
   "render": "SIN DESPLEGAR",
   "integracionFeature": "NO REALIZADA",
   "suiteLocal": {
@@ -89,5 +94,547 @@
     "fallos": 0,
     "canceladas": 0,
     "ms": 248045.050738
+  },
+  "casosNativosNuevosAprobados": 1,
+  "casosNativosTotalesAprobados": 9,
+  "ciFuenteInicial": {
+    "sha": "a2d40567a87371f4402ec5071b22a94b7ee969ee",
+    "seguridad": {
+      "run": 50646947555,
+      "aprobados": 4
+    },
+    "v81": {
+      "run": 50646947528,
+      "intento": 1,
+      "aprobados": 7,
+      "fallidos": 1,
+      "job": 156279592596
+    },
+    "mongo117": {
+      "aprobadas": 117,
+      "ms": 175462.026452
+    },
+    "nativo9": {
+      "aprobadas": 9,
+      "ms": 6955.278782
+    },
+    "backend33": {
+      "total": 33,
+      "aprobadas": 28,
+      "fallos": 0,
+      "canceladas": 5,
+      "ms": 120760.004642,
+      "motivo": "testTimeoutFailure:120000ms"
+    },
+    "diagnostico": {
+      "corte": [
+        {
+          "version": 1,
+          "tipo": "CORTE",
+          "causa": "ABORTO",
+          "shaFuente": "a2d40567a87371f4402ec5071b22a94b7ee969ee",
+          "secuencia": 61,
+          "ms": 119991.16810000001,
+          "limiteEnsayoMs": 120000,
+          "concurrenciaEsperada": 2,
+          "abortado": true,
+          "emisionFallida": false,
+          "registrados": 32,
+          "maxCasosActivos": 2,
+          "estados": {
+            "EN_COLA": 2,
+            "EN_CURSO": 2,
+            "TERMINADO": 28,
+            "ERROR": 0,
+            "CANCELADO": 0
+          },
+          "fases": [
+            {
+              "nombre": "PREPARACION",
+              "inicioMs": 0.11405500000000757,
+              "finMs": 9499.069768000001,
+              "duracionMs": 9498.955713000001
+            }
+          ],
+          "http": {
+            "duracionObservadaMs": 119998.89538399999,
+            "iniciadas": 6260,
+            "terminadas": 6256,
+            "pendientesAlCorte": 4,
+            "maxPendientes": 14,
+            "grupos": [
+              {
+                "grupo": "GET OTRA_API",
+                "solicitudes": 1045,
+                "sumaMs": 31208.708058999928,
+                "maxMs": 400.843200000003,
+                "p50Ms": 22.66230099999666,
+                "p95Ms": 71.453082,
+                "estados": {
+                  "2xx": 1014,
+                  "CERRADA": 13,
+                  "4xx": 18
+                }
+              },
+              {
+                "grupo": "GET RESUMEN",
+                "solicitudes": 172,
+                "sumaMs": 27005.488858,
+                "maxMs": 378.9851330000092,
+                "p50Ms": 145.06097299999965,
+                "p95Ms": 240.3831119999959,
+                "estados": {
+                  "2xx": 155,
+                  "CERRADA": 15,
+                  "4xx": 2
+                }
+              },
+              {
+                "grupo": "GET HOME",
+                "solicitudes": 172,
+                "sumaMs": 24471.322854000005,
+                "maxMs": 357.3555500000075,
+                "p50Ms": 133.9409059999998,
+                "p95Ms": 221.83962999998766,
+                "estados": {
+                  "2xx": 157,
+                  "CERRADA": 14,
+                  "4xx": 1
+                }
+              },
+              {
+                "grupo": "GET ESTATICO",
+                "solicitudes": 3817,
+                "sumaMs": 21652.78719600022,
+                "maxMs": 80.30111000000034,
+                "p50Ms": 4.2076579999993555,
+                "p95Ms": 15.247354999999516,
+                "estados": {
+                  "5xx": 1,
+                  "2xx": 3816
+                }
+              },
+              {
+                "grupo": "POST LOGIN",
+                "solicitudes": 77,
+                "sumaMs": 21112.98945700004,
+                "maxMs": 403.23657199999434,
+                "p50Ms": 274.03848199999993,
+                "p95Ms": 294.6158069999947,
+                "estados": {
+                  "2xx": 76,
+                  "4xx": 1
+                }
+              },
+              {
+                "grupo": "GET PATRIMONIO",
+                "solicitudes": 172,
+                "sumaMs": 19715.227765000007,
+                "maxMs": 251.8649460000015,
+                "p50Ms": 109.08914099999674,
+                "p95Ms": 179.02220999999554,
+                "estados": {
+                  "2xx": 160,
+                  "CERRADA": 11,
+                  "4xx": 1
+                }
+              },
+              {
+                "grupo": "POST REGISTRO",
+                "solicitudes": 48,
+                "sumaMs": 14425.987621000002,
+                "maxMs": 413.537918,
+                "p50Ms": 279.11671600000045,
+                "p95Ms": 394.60299399999894,
+                "estados": {
+                  "2xx": 48
+                }
+              },
+              {
+                "grupo": "GET DIARIO",
+                "solicitudes": 173,
+                "sumaMs": 6048.081231999991,
+                "maxMs": 126.85217499999271,
+                "p50Ms": 31.870153999996546,
+                "p95Ms": 57.39296599999943,
+                "estados": {
+                  "2xx": 172,
+                  "4xx": 1
+                }
+              },
+              {
+                "grupo": "GET PRESTAMOS",
+                "solicitudes": 285,
+                "sumaMs": 5285.670094000008,
+                "maxMs": 201.11809699999867,
+                "p50Ms": 15.926963999998407,
+                "p95Ms": 28.478887999997823,
+                "estados": {
+                  "4xx": 17,
+                  "2xx": 267,
+                  "CERRADA": 1
+                }
+              },
+              {
+                "grupo": "GET INTEGRIDAD",
+                "solicitudes": 172,
+                "sumaMs": 3156.1368300000413,
+                "maxMs": 97.86128699999244,
+                "p50Ms": 16.48848500000895,
+                "p95Ms": 26.463794000001144,
+                "estados": {
+                  "2xx": 169,
+                  "CERRADA": 2,
+                  "4xx": 1
+                }
+              },
+              {
+                "grupo": "POST OTRA_API",
+                "solicitudes": 42,
+                "sumaMs": 1151.0438770000255,
+                "maxMs": 79.48956600000383,
+                "p50Ms": 28.154534999994212,
+                "p95Ms": 57.024368999991566,
+                "estados": {
+                  "2xx": 36,
+                  "4xx": 4,
+                  "5xx": 2
+                }
+              },
+              {
+                "grupo": "POST TRANSACCIONES",
+                "solicitudes": 25,
+                "sumaMs": 772.1739230000385,
+                "maxMs": 69.57117700000526,
+                "p50Ms": 31.41564500000095,
+                "p95Ms": 64.1824629999901,
+                "estados": {
+                  "2xx": 25
+                }
+              },
+              {
+                "grupo": "POST PRESTAMOS",
+                "solicitudes": 29,
+                "sumaMs": 725.6230449999948,
+                "maxMs": 77.46784100000514,
+                "p50Ms": 19.049925999999687,
+                "p95Ms": 70.28370500000165,
+                "estados": {
+                  "5xx": 8,
+                  "2xx": 20,
+                  "4xx": 1
+                }
+              },
+              {
+                "grupo": "GET TRANSACCIONES",
+                "solicitudes": 15,
+                "sumaMs": 266.6187720000162,
+                "maxMs": 46.504601000007824,
+                "p50Ms": 17.38343100000202,
+                "p95Ms": 46.504601000007824,
+                "estados": {
+                  "2xx": 11,
+                  "4xx": 4
+                }
+              },
+              {
+                "grupo": "PATCH TRANSACCIONES",
+                "solicitudes": 5,
+                "sumaMs": 241.41856399999233,
+                "maxMs": 136.15456299998914,
+                "p50Ms": 24.905056000003242,
+                "p95Ms": 136.15456299998914,
+                "estados": {
+                  "2xx": 4,
+                  "4xx": 1
+                }
+              },
+              {
+                "grupo": "DELETE TRANSACCIONES",
+                "solicitudes": 3,
+                "sumaMs": 211.93104900000617,
+                "maxMs": 146.69960100000026,
+                "p50Ms": 36.429644000003464,
+                "p95Ms": 146.69960100000026,
+                "estados": {
+                  "2xx": 3
+                }
+              },
+              {
+                "grupo": "PATCH PRESTAMOS",
+                "solicitudes": 3,
+                "sumaMs": 55.5821719999949,
+                "maxMs": 20.219127999997,
+                "p50Ms": 17.7180939999962,
+                "p95Ms": 20.219127999997,
+                "estados": {
+                  "4xx": 1,
+                  "2xx": 1,
+                  "5xx": 1
+                }
+              },
+              {
+                "grupo": "DELETE PRESTAMOS",
+                "solicitudes": 1,
+                "sumaMs": 39.805168000000776,
+                "maxMs": 39.805168000000776,
+                "p50Ms": 39.805168000000776,
+                "p95Ms": 39.805168000000776,
+                "estados": {
+                  "2xx": 1
+                }
+              }
+            ]
+          },
+          "recursosProceso": {
+            "version": 1,
+            "disponible": true,
+            "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+            "desdeInicioMs": 119995.204847,
+            "cpu": {
+              "usuarioUs": 93356791,
+              "sistemaUs": 3886758,
+              "totalUs": 97243549,
+              "nucleosEquivalentes": 0.8103952914117734
+            },
+            "bucle": {
+              "activoMs": 68671.99407,
+              "ociosoMs": 51322.999188,
+              "fraccionActiva": 0.5722904948404727
+            },
+            "memoriaActualBytes": {
+              "rss": 411758592,
+              "heapTotal": 289796096,
+              "heapUsed": 129209496,
+              "external": 23665007,
+              "arrayBuffers": 19838151
+            },
+            "retrasoBucleMs": {
+              "muestras": 5783,
+              "resolucionMs": 20,
+              "minimo": 18.300928,
+              "maximo": 233.308159,
+              "media": 20.744683902472765,
+              "p50": 20.217855,
+              "p95": 23.789567,
+              "p99": 28.524543
+            },
+            "atribuyeCaso": false,
+            "incluyeObservador": true,
+            "certificaPruebas": false,
+            "autorizaProduccion": false
+          },
+          "certificaPruebas": false,
+          "autorizaProduccion": false,
+          "alcance": "Ensayo sintético. Cola y duración de callbacks no son CPU ni atribución causal; TAP determina aprobación."
+        }
+      ],
+      "perfil": [
+        {
+          "version": 1,
+          "disponible": true,
+          "ambito": "AISLADO_V8_PRINCIPAL_SIN_HILOS_NATIVOS_NI_HIJOS",
+          "intervaloSolicitadoUs": 1000,
+          "duracionPerfilUs": 30011480,
+          "muestras": 27393,
+          "pesoTotalUs": 30010240,
+          "cronologia": {
+            "version": 1,
+            "metodo": "TIMESTAMPS_RELATIVOS_ORDENADOS",
+            "deltasNegativos": 1,
+            "deltaMinimoUs": -5,
+            "muestrasReordenadas": 2,
+            "tiemposIguales": 0,
+            "ultimoTimestampEntradaUs": 30010240,
+            "ultimoTimestampOrdenadoUs": 30010240,
+            "sinPesoFinalUs": 1240,
+            "requiereRevisionTemporal": true,
+            "certificaCronologiaFisica": false
+          },
+          "pesosSonCpu": false,
+          "pilasSonAditivas": false,
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false,
+          "ventanaCpuProceso": {
+            "version": 1,
+            "ambito": "PROCESO_NODE_SIN_HIJOS",
+            "lecturasNoAtomicas": true,
+            "interior": {
+              "duracionObservadaMs": 30001.678004,
+              "cpu": {
+                "usuarioUs": 31751610,
+                "sistemaUs": 1219947,
+                "totalUs": 32971557,
+                "nucleosEquivalentes": 1.0989904296554358
+              }
+            },
+            "exterior": {
+              "duracionObservadaMs": 30103.879586,
+              "cpu": {
+                "usuarioUs": 31840499,
+                "sistemaUs": 1233224,
+                "totalUs": 33073723,
+                "nucleosEquivalentes": 1.098653178754447
+              }
+            },
+            "bordes": {
+              "inicio": {
+                "duracionObservadaMs": 9.648311999999997,
+                "cpu": {
+                  "usuarioUs": 8477,
+                  "sistemaUs": 1174,
+                  "totalUs": 9651,
+                  "nucleosEquivalentes": 1.000278597955788
+                }
+              },
+              "fin": {
+                "duracionObservadaMs": 92.55327000000034,
+                "cpu": {
+                  "usuarioUs": 80412,
+                  "sistemaUs": 12103,
+                  "totalUs": 92515,
+                  "nucleosEquivalentes": 0.9995865083967282
+                }
+              }
+            },
+            "incluyeHilosNativos": true,
+            "incluyeObservador": true,
+            "atribuyeHilo": false,
+            "atribuyeFuncion": false,
+            "pesosV8SonCpu": false,
+            "certificaPruebas": false,
+            "autorizaProduccion": false
+          },
+          "corte": "VENTANA_30S",
+          "abarcaTodoEnsayo": false,
+          "shaFuente": "a2d40567a87371f4402ec5071b22a94b7ee969ee",
+          "grupos": [
+            {
+              "categoria": "RAIZ",
+              "pesoHojaUs": 0,
+              "pesoPilaUs": 30010240
+            },
+            {
+              "categoria": "INACTIVO",
+              "pesoHojaUs": 18219376,
+              "pesoPilaUs": 18219376
+            },
+            {
+              "categoria": "RECOLECCION",
+              "pesoHojaUs": 629688,
+              "pesoPilaUs": 629688
+            },
+            {
+              "categoria": "PROGRAMA",
+              "pesoHojaUs": 321911,
+              "pesoPilaUs": 321911
+            },
+            {
+              "categoria": "NODE_INTERNO",
+              "pesoHojaUs": 3535022,
+              "pesoPilaUs": 10393136
+            },
+            {
+              "categoria": "BCRYPT_PRINCIPAL",
+              "pesoHojaUs": 1094,
+              "pesoPilaUs": 4287
+            },
+            {
+              "categoria": "MONGOOSE",
+              "pesoHojaUs": 680879,
+              "pesoPilaUs": 1731763
+            },
+            {
+              "categoria": "MONGODB_BSON",
+              "pesoHojaUs": 2181708,
+              "pesoPilaUs": 3827769
+            },
+            {
+              "categoria": "PLAYWRIGHT",
+              "pesoHojaUs": 1515383,
+              "pesoPilaUs": 2603462
+            },
+            {
+              "categoria": "PERSONAL",
+              "pesoHojaUs": 565298,
+              "pesoPilaUs": 2337312
+            },
+            {
+              "categoria": "ENSAYO_PERSONAL",
+              "pesoHojaUs": 46563,
+              "pesoPilaUs": 1289467
+            },
+            {
+              "categoria": "OTRAS_DEPENDENCIAS",
+              "pesoHojaUs": 491892,
+              "pesoPilaUs": 1455172
+            },
+            {
+              "categoria": "OTRO",
+              "pesoHojaUs": 1821426,
+              "pesoPilaUs": 7746195
+            }
+          ]
+        }
+      ]
+    },
+    "causalidad": "No determinada. Recursos sólo Node/ventana V8 parcial; no atribuir a Mongo/Chromium/host ni a código nuevo sin evidencia."
+  },
+  "reintento": {
+    "job": 156282958071,
+    "sha": "a2d40567a87371f4402ec5071b22a94b7ee969ee",
+    "estado": "SUCCESS",
+    "justificacion": "Una repetición diagnóstica del único job fallido; mismo SHA, fixture, orden, presupuestos, casos, concurrencia y perfil. Conservar ambos resultados.",
+    "controlesDebilitados": false,
+    "intentoWorkflow": 2,
+    "mongo117": {
+      "aprobadas": 117,
+      "fallos": 0,
+      "omitidas": 0,
+      "ms": 141411.397584
+    },
+    "nativo9": {
+      "aprobadas": 9,
+      "fallos": 0,
+      "omitidas": 0,
+      "ms": 4826.627034
+    },
+    "backend33": {
+      "aprobadas": 33,
+      "fallos": 0,
+      "canceladas": 0,
+      "omitidas": 0,
+      "ms": 89698.552006
+    },
+    "conclusion": "Aprobación del mismo SHA con controles intactos; causalidad/estabilidad temporal sin resolver. No certifica rendimiento productivo."
+  },
+  "ciModulo": {
+    "total": 4372,
+    "aprobadas": 4363,
+    "omitidas": 9,
+    "fallos": 0,
+    "canceladas": 0,
+    "ms": 153181.667855,
+    "core": 85,
+    "contratos": 61,
+    "chromium": 18,
+    "seguridadPersonal": {
+      "aprobadas": 349,
+      "omitidas": 4,
+      "fallos": 0
+    }
+  },
+  "dependencias": {
+    "conocidasProduccion": 0,
+    "moderadasDesarrolloPendientes": 2,
+    "modificadas": false
+  },
+  "checkpoint": {
+    "tipo": "Sólo documentación",
+    "padre": "a2d40567a87371f4402ec5071b22a94b7ee969ee",
+    "identidad": "Commit que contiene este registro; consultar Git/PR, sin autorreferencia SHA imposible",
+    "ciPropio": "Confirmar tras publicación"
   }
 }
