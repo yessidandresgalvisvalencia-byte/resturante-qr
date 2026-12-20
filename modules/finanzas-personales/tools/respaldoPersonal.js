@@ -5,6 +5,7 @@ const error=()=>Object.assign(Error("Respaldo personal no completado; revisar co
 const lector=require("../security/lectorRespaldoPersonal.service");
 function validarLectura(...args){try{return lector.validarLectura(...args);}catch{throw error();}}
 function configuracion(args,env){
+ if(args.length===1&&args[0]==="preflight-indice-legado"){const uri=env.PERSONAL_BACKUP_ENSAYO_URI,base=require("../services/respaldoFinancieroPersonal.service").validarDestino(uri,env.NODE_ENV);return{modo:"preflight-indice-legado",uri,base};}
  const inventario=args.length===1&&args[0]==="inventariar";
  const ensayo=args.length===2&&args[0]==="reverificar-ensayo"&&/^[a-f0-9]{64}$/.test(args[1]);
  const verificar=args.length===2&&args[0]==="verificar"&&/^[a-f0-9]{64}$/.test(args[1]);
@@ -40,8 +41,11 @@ function leerCredencial(){
  }finally{raw.fill(0);}
 }
 async function main(args=process.argv.slice(2),env=process.env){
- let clave,cliente,descriptorCerrado=false,credencialAbierta=Array.isArray(args)&&args[0]==="reverificar-ensayo";try{
-  const c=configuracion(args,env);clave=leerClave();fs.closeSync(3);descriptorCerrado=true;
+ const preflight=Array.isArray(args)&&args[0]==="preflight-indice-legado";
+ let clave,cliente,descriptorCerrado=preflight,credencialAbierta=preflight||Array.isArray(args)&&args[0]==="reverificar-ensayo";try{
+  const c=configuracion(args,env);
+  if(c.modo==="preflight-indice-legado"){const auth=leerCredencial();fs.closeSync(4);credencialAbierta=false;try{const {MongoClient}=require("mongoose").mongo;cliente=new MongoClient(c.uri,{auth,authSource:c.base,directConnection:true,serverSelectionTimeoutMS:5000});await cliente.connect();return await require("../services/preflightIndiceLegadoActivoPersonal.service").inspeccionar({cliente,base:c.base});}finally{auth.username="";auth.password="";}}
+  clave=leerClave();fs.closeSync(3);descriptorCerrado=true;
   if(c.modo==="reverificar-ensayo"){credencialAbierta=true;const auth=leerCredencial();fs.closeSync(4);credencialAbierta=false;try{return await A.verificarEnsayoArchivado({directorio:c.directorio,sha256:c.sha256,clave,uri:c.uri,auth});}finally{auth.username="";auth.password="";}}
   if(c.modo==="inventariar")return await A.inventariarArchivos({directorio:c.directorio,clave});
   if(c.modo==="verificar")return await A.verificarArchivo({directorio:c.directorio,sha256:c.sha256,clave});
@@ -51,5 +55,5 @@ async function main(args=process.argv.slice(2),env=process.env){
   return await A.capturarYArchivar({directorio:c.directorio,cliente,base:c.base,clave,retenerHasta:c.retenerHasta});
  }catch{throw error();}finally{if(credencialAbierta)try{fs.closeSync(4);}catch{}if(clave)clave.fill(0);if(!descriptorCerrado)try{fs.closeSync(3);}catch{}if(cliente)try{await cliente.close();}catch{throw error();}}
 }
-if(require.main===module)main().then(r=>{process.stdout.write(JSON.stringify(r)+"\n");if(r.estado==="REQUIERE_REVISION")process.exitCode=2;}).catch(()=>{process.stderr.write("RESPALDO_OPERATIVO_RECHAZADO: conservar originales y revisar configuración\n");process.exitCode=1;});
+if(require.main===module)main().then(r=>{process.stdout.write(JSON.stringify(r)+"\n");if(r.estado==="REQUIERE_REVISION"||process.argv[2]==="preflight-indice-legado"&&r.requiereRevision===true)process.exitCode=2;}).catch(()=>{process.stderr.write("RESPALDO_OPERATIVO_RECHAZADO: conservar originales y revisar configuración\n");process.exitCode=1;});
 module.exports={main,configuracion,validarLectura};

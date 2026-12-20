@@ -1,0 +1,69 @@
+{
+  "ejecucion": "r321",
+  "fechaColombia": "2026-12-20",
+  "alcance": "Finanzas Personales; inspección de sólo lectura de índice legado y duplicados en aislamiento, CLI FD4",
+  "entrada": {
+    "sha": "963632087977af9e3dc4f912b546f6b1a349fd8f",
+    "arbol": "755a3592503f2ea15b224e382a131c9df675a47e",
+    "pr": 389,
+    "base": "feature/finanzas-personales",
+    "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "ci": 50629218643,
+    "issue407": "OPEN; cuatro comentarios históricos; sin evidencia independiente nueva"
+  },
+  "bloques": 1,
+  "pruebasNuevas": 27,
+  "dirigida": {
+    "aprobadas": 41,
+    "fallos": 0,
+    "omitidas": 0,
+    "ms": 4162.880813
+  },
+  "ciPersonalLocal": {
+    "aprobadas": 349,
+    "omitidas": 4,
+    "fallos": 0,
+    "ms": 4689.997405
+  },
+  "operacionRealEjecutada": false,
+  "migracionEjecutada": false,
+  "criterios": [
+    "Privilegios de sólo lectura pre/post",
+    "Catálogo completo acotado y cotejo pre/post",
+    "Snapshot de hasta5000 registros proyectados por usuario+legacyId ObjectId; sin IDs en salida",
+    "Estados divergentes y duplicados sólo generan plan; sin DDL",
+    "CLI aislado FD4 sin FD3 ni archivo, exit0/2/1; cliente/cursor/sesión cerrados mediante finally"
+  ],
+  "gate": {
+    "comando": "node scripts/gruk-personal-ledger-mutability-audit.js --enforce",
+    "exit": 1,
+    "motivo": "Roles/anclajes/cobertura de escrituras sin evidencia completa; #407"
+  },
+  "protegidos": {
+    "backendBlob": "bb3c9bdcd09fb02f2467a2582301ae3d7b838fb4",
+    "normalizadorBlob": "2976b7e2a80bcfabec94bcd585d6f4e6227a199a",
+    "modificados": false
+  },
+  "limites": [
+    "Driver/CLI VM simulados con datos sintéticos; ensayo nativo específico pendiente",
+    "Catálogo/permisos fuera de snapshot financiero; cotejos puntuales con escritores detenidos",
+    "No verifica archivo, guard o completitud/origen de la copia",
+    "No identifica propietarios/pares en salida; sólo conteos del dominio ObjectId",
+    "No certifica migración, custodia, roles ni recuperación productiva"
+  ],
+  "publicacion": {
+    "fuente": "PENDIENTE",
+    "ciFuente": "PENDIENTE"
+  },
+  "siguientePaso": "Confirmar suite/CI y checkpoint; ensayo nativo aislado con lector real, índice histórico y duplicados sintéticos. #407/inventario/migración reales pendientes",
+  "render": "SIN DESPLEGAR",
+  "integracionFeature": "NO REALIZADA",
+  "suiteLocal": {
+    "total": 4344,
+    "aprobadas": 4335,
+    "omitidas": 9,
+    "fallos": 0,
+    "canceladas": 0,
+    "ms": 232240.286846
+  }
+}
