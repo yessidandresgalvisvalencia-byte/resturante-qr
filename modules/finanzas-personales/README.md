@@ -1,10 +1,24 @@
 # GRUK Finanzas Personales
 
-## Checkpoint r311 en validación — 19 de diciembre de 2026, Colombia
+## Checkpoint vigente r311 — 19 de diciembre de 2026, Colombia
 
-Dos bloques: FD3 estable/32bytes/EOF/metadatos y rechazo previo a servicios; cronología V8 reconstruida/ordenada con muestras conservadas y anomalías explícitas.24+8pruebas nuevas; FD3 dirigida55/55 y conjunta89/89. Fuente inicial088e5aee21d319beb44daa057da6ee9c8773721f tuvo módulo4106/9omitidas pero perfil RESUMIR/PESO_NEGATIVO; no CI verde. Corrección temporal sustentada en protocolo/modelo CPU DevTools, sin truncar/clamp/descartar ni tocar gates. [Llave/aceptación](LECTURA_ESTABLE_LLAVE_RESPALDO_V81.md), [cronología/fuentes/límites](CRONOLOGIA_PERFIL_V81.md). Nueva amplia/CI exacta pendientes. Base652126a03f19fbec3c529cad1e84bff11cd3699e; PR389/#407 abiertos.
+Dos bloques completos: lectura estable de llave por FD3 antes de cualquier servicio y cronología V8 reconstruida/ordenada conservando todas las muestras.24+8pruebas nuevas. [Llave/aceptación/límites](LECTURA_ESTABLE_LLAVE_RESPALDO_V81.md), [cronología/fuentes primarias](CRONOLOGIA_PERFIL_V81.md), [evidencia del SHA y fallos](evidencias/LECTURA_LLAVE_CRONOLOGIA_R311.json).
 
-Siguiente: validar datos temporales del SHA corregido y conservar evidencia; custodia/retención y material de recuperación. Timeout/reloj físico no resueltos por normalizar orden. Sin merge/Render/datos reales, escenarios/presupuestos intactos. Tarea activa.
+Fuente `ecb02ab2ed98692ccb2155d86d61a7501c10d8ea`, árbol `28f672f06838db60ae2eb79f4259eabd6216c84a`, padre `088e5aee21d319beb44daa057da6ee9c8773721f`; entrada `e80bcc4820026b8270b18c2fa9e156e77a2ac7cb`, base feature/finanzas-personales `652126a03f19fbec3c529cad1e84bff11cd3699e`. PR389 abierto/sin merge. Este checkpoint documental es hijo de la fuente y usa lease/force:false e igualdad de árboles; revisar HEAD/CI al reanudar. Instrucciones/pendientes/CI y gasto inteligente revisados: futuro ingreso/importe/conciliación/obligaciones ya estrictos, no repetidos. #407 issue abierto/cuatro comentarios, sin evidencia externa real nueva.
+
+FD3:32bytes/EOF/identidad-metadatos-permisos estables/conteos seguros. Rechaza cambios tras lectura antes de capturar, verificar o leer credencial de ensayo; cierra FD3/FD4 según modo y limpia copias de llave/extra sin escribir originales. atime puede variar; no se reabre/repara llave. Carreras/IO se inyectaron; CLI offline estable usa archivos/descriptores reales sintéticos, captura usa Mongo simulado y archivo real. No garantiza retención futura, borrado de toda copia runtime/OS o custodia independiente.
+
+Cronología: deltas adyacentes se acumulan en timestamps relativos, con enteros/prefijos dentro de ventana/referencias/grafo/capacidad válidos; orden estable del par timestamp/muestra. No clamp/descartar/imputar ni promediar cola. Campos explícitos de regresiones/reordenamientos/tramo final sin peso; pesos no son CPU e inclusivos no aditivos. Se conserva entrada cruda en memoria, sin rutas/símbolos/IDs exportados. No certifica cronología física ni causa de V8.
+
+Local FD3:55/55 (2253.606082ms); conjunta89/89 (2932.689943ms); amplia4123:4114aprobadas/9omitidas/0fallos-cancelaciones (222006.322227ms); ci:personal349/4omitidas (5400.311342ms). Primera pasada local31/24fallos de55 por require relativo del arnés nuevo, corregida sin cambiar aserciones. Amplia inicial antes del bloque temporal4106/9omitidas (237303.595165ms).
+
+CI fuente exacta: [V81 50563437760](https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50563437760)8/8 y [Seguridad 50563437769](https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50563437769)4/4, ambos intento1 de este SHA. Módulo4114/9omitidas (140077.110192ms), núcleo85/85 (257.736689ms), contratos61/61 (307.384001ms), ci:personal349/4omitidas (2810.997076ms), Mongo117/117 (157953.523506ms), backend33/33 (105603.141744ms), Chromium18/18 (162817.931726ms). npm0alertas conocidas producción/2moderadas desarrollo; --enforce1 conserva bloqueo.
+
+Fallo inicial088e5ae preservado: módulo4106/9omitidas, núcleo85/85/contratos61/61, Mongo117/117; backend34:33pass/1fail/0cancel (115195.720711ms), RESUMIR/PESO_NEGATIVO. No fue timeout ni CI verde. Se corrigió la suposición del parser según protocolo/modelo DevTools, no se relajaron gates financieros. Perfil final27298muestras, peso30008641us/duración30009288us,0deltas negativos/reordenamientos y647us finales sin peso estimado. Los casos controlados validan regresiones; el vector nativo anterior no se conservó y no se afirma reproducción exacta ni causa física/timeout resueltos.
+
+Backend/normalizador/golden274154bytes/SHA256dcd4fd3345adfa8217f6184972b42cfbe84a97d80397fdda972ff8dee5ed7c7d intactos; workflow,32callbacks/33TAP,120000/180000ms,concurrencia2,48altas/bcrypt12,cuotas/gates. Sin cambios financieros/UI, revisión nueva de dispositivos, datos reales, merge/Render o servicios/costos nuevos.
+
+Siguiente: custodia/retención y material de recuperación por descriptor con evidencia real y restauración aislada autorizada, conservando originales. Mantener anomalías temporales si reaparecen; no declarar reloj/timeout resueltos ni reducir validación, casos, presupuestos o autenticación. #407: custodio/anclas, backups completos independientes/retención/acceso/claves/restauración aislada/RPO-RTO, roles/índices/validadores/migración/compatibilidad/dispositivos y aceptación operativa pendientes. Tarea activa.
 
 ## Checkpoint vigente r310 — 19 de diciembre de 2026, Colombia
 
