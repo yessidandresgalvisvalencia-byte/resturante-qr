@@ -73,12 +73,17 @@
     "No RPO/RTO/SLO/custodia/retención/producción certificados"
   ],
   "publicacion": {
-    "estado": "PENDIENTE"
+    "fuente": "07b07bf74cc7435a99a9a66514c1a1db1fff1850",
+    "arbol": "99b6a20461e3cca59f13807626a14fdc69468a19",
+    "padre": "1dd5c07897a208512be32f872c08a92b9bd5598c",
+    "lease": true,
+    "force": false,
+    "arbolLocalIgualRemoto": true
   },
-  "ci": "PENDIENTE SHA exacto",
+  "ci": "SUCCESS12/12 del SHA07b07bf74cc7435a99a9a66514c1a1db1fff1850, intento1",
   "render": "SIN DESPLEGAR",
   "integracionFeature": "NO REALIZADA",
-  "siguientePaso": "Confirmar suite/CI/13 TAP nativos y checkpoint; priorizar margen temporal del CI y requisitos operativos externos #407 sin bajar controles",
+  "siguientePaso": "Verificar CI del checkpoint; priorizar diagnóstico de margen temporal de Mongo/backend sin modificar límites/casos/perfil/golden, y requisitos externos reales #407. No añadir otra API de lectura ya existente.",
   "suiteLocal": {
     "total": 4480,
     "aprobadas": 4471,
@@ -88,5 +93,183 @@
     "ms": 200976.402469
   },
   "sintaxisDiff": "PASS",
-  "revisionGastoInteligente": "Horizonte/fecha futura/importes/conciliación/obligaciones estrictos revisados, sin repetir implementación"
+  "revisionGastoInteligente": "Horizonte/fecha futura/importes/conciliación/obligaciones estrictos revisados, sin repetir implementación",
+  "casosNativosNuevosAprobados": 1,
+  "casosNativosTotalesAprobados": 13,
+  "evidenciaFuncionalCI": {
+    "sha": "07b07bf74cc7435a99a9a66514c1a1db1fff1850",
+    "jobMongo": 156378044362,
+    "mongo117": {
+      "aprobadas": 117,
+      "ms": 151869.838027
+    },
+    "backend33": {
+      "aprobadas": 33,
+      "fallos": 0,
+      "canceladas": 0,
+      "omitidas": 0,
+      "ms": 96342.261943
+    },
+    "nativo13": {
+      "aprobadas": 13,
+      "fallos": 0,
+      "omitidas": 0,
+      "ms": 11496.245396,
+      "observado": {
+        "guardFinalConfirmado": 1,
+        "cancelacionTardia": true,
+        "escriturasTrasAbort": 0,
+        "lecturasApi": 2,
+        "escriturasLectura": 0,
+        "lecturasCli": 2,
+        "cliExit": 2,
+        "fd5NoRequerido": true,
+        "bsonIndicesUUIDConservados": true,
+        "restauracionRepetidaRechazada": true,
+        "lectorWriteRechazado": true,
+        "parcialNoAcreditado": true,
+        "fuenteArchivoLiterales": true,
+        "sha256": "35292896f0af3f62f08d4c2c296db0052147a6f3d328f7feba8b8d3f8bf9bea8",
+        "habilitaProduccion": false,
+        "certificaEstadoOperativo": false
+      },
+      "contexto": "Cancelación tras update real confirmado del guard; dos consultas API monitorizadas y dos CLI sólo FD3/FD4. No corte de red real."
+    },
+    "modulo": {
+      "total": 4480,
+      "aprobadas": 4471,
+      "omitidas": 9,
+      "fallos": 0,
+      "ms": 219427.270927,
+      "core": 85,
+      "contratos": 61
+    },
+    "chromium18": {
+      "aprobadas": 18,
+      "ms": 163825.929993
+    },
+    "evidenciaLogs": [
+      {
+        "job": 156378044362,
+        "lineas": [
+          "2026-12-20T20:54:25.3345474Z # tests 117",
+          "2026-12-20T20:54:25.3346005Z # pass 117",
+          "2026-12-20T20:54:25.3346258Z # fail 0",
+          "2026-12-20T20:54:25.3346706Z # cancelled 0",
+          "2026-12-20T20:54:25.3347024Z # skipped 0",
+          "2026-12-20T20:54:25.3347576Z # duration_ms 151869.838027",
+          "2026-12-20T20:56:37.8746953Z # tests 33",
+          "2026-12-20T20:56:37.8747365Z # pass 33",
+          "2026-12-20T20:56:37.8747564Z # fail 0",
+          "2026-12-20T20:56:37.8747768Z # cancelled 0",
+          "2026-12-20T20:56:37.8747965Z # skipped 0",
+          "2026-12-20T20:56:37.8750497Z # duration_ms 96342.261943",
+          "2026-12-20T20:56:48.7149783Z # FP_RESOLUCION_LECTURA_NATIVA_R327 {\"guardFinalConfirmado\":1,\"cancelacionTardia\":true,\"escriturasTrasAbort\":0,\"lecturasApi\":2,\"escriturasLectura\":0,\"lecturasCli\":2,\"cliExit\":2,\"fd5NoRequerido\":true,\"bsonIndicesUUIDConservados\":true,\"restauracionRepetidaRechazada\":true,\"lectorWriteRechazado\":true,\"parcialNoAcreditado\":true,\"fuenteArchivoLiterales\":true,\"sha256\":\"35292896f0af3f62f08d4c2c296db0052147a6f3d328f7feba8b8d3f8bf9bea8\",\"habilitaProduccion\":false,\"certificaEstadoOperativo\":false}",
+          "2026-12-20T20:56:49.4032859Z # tests 13",
+          "2026-12-20T20:56:49.4033361Z # pass 13",
+          "2026-12-20T20:56:49.4045156Z # fail 0",
+          "2026-12-20T20:56:49.4050148Z # cancelled 0",
+          "2026-12-20T20:56:49.4050370Z # skipped 0",
+          "2026-12-20T20:56:49.4050790Z # duration_ms 11496.245396"
+        ]
+      },
+      {
+        "job": 156378044662,
+        "lineas": [
+          "2026-12-20T20:55:28.2499484Z # tests 4480",
+          "2026-12-20T20:55:28.2499958Z # pass 4471",
+          "2026-12-20T20:55:28.2500208Z # fail 0",
+          "2026-12-20T20:55:28.2500441Z # cancelled 0",
+          "2026-12-20T20:55:28.2500703Z # skipped 9",
+          "2026-12-20T20:55:28.2501189Z # duration_ms 219427.270927",
+          "2026-12-20T20:55:28.6703130Z # tests 85",
+          "2026-12-20T20:55:28.6704035Z # pass 85",
+          "2026-12-20T20:55:28.6704387Z # fail 0",
+          "2026-12-20T20:55:28.6704987Z # cancelled 0",
+          "2026-12-20T20:55:28.6705420Z # skipped 0",
+          "2026-12-20T20:55:28.6710922Z # duration_ms 377.396",
+          "2026-12-20T20:55:29.1895300Z # tests 61",
+          "2026-12-20T20:55:29.1895828Z # pass 61",
+          "2026-12-20T20:55:29.1896088Z # fail 0",
+          "2026-12-20T20:55:29.1896376Z # cancelled 0",
+          "2026-12-20T20:55:29.1902418Z # skipped 0",
+          "2026-12-20T20:55:29.1911110Z # duration_ms 471.060742"
+        ]
+      }
+    ],
+    "evidenciaSeguridad": [
+      {
+        "job": 156378044120,
+        "nombre": "auditoria-desarrollo",
+        "lineas": [
+          "2026-12-20T20:51:44.7673866Z 2 moderate severity vulnerabilities"
+        ]
+      },
+      {
+        "job": 156378044441,
+        "nombre": "pruebas-financieras",
+        "lineas": [
+          "2026-12-20T20:51:46.4200920Z found 0 vulnerabilities",
+          "2026-12-20T20:51:50.4503178Z # tests 353",
+          "2026-12-20T20:51:50.4503727Z # pass 349",
+          "2026-12-20T20:51:50.4504014Z # fail 0",
+          "2026-12-20T20:51:50.4504301Z # cancelled 0",
+          "2026-12-20T20:51:50.4504531Z # skipped 4",
+          "2026-12-20T20:51:50.4507081Z # duration_ms 3004.084027"
+        ]
+      },
+      {
+        "job": 156378044490,
+        "nombre": "auditoria-dependencias",
+        "lineas": [
+          "2026-12-20T20:51:55.9293012Z found 0 vulnerabilities"
+        ]
+      }
+    ],
+    "evidenciaBrowser": {
+      "job": 156378044738,
+      "lineas": [
+        "2026-12-20T20:54:47.9392645Z # tests 18",
+        "2026-12-20T20:54:47.9393150Z # pass 18",
+        "2026-12-20T20:54:47.9393800Z # fail 0",
+        "2026-12-20T20:54:47.9394246Z # cancelled 0",
+        "2026-12-20T20:54:47.9394727Z # skipped 0",
+        "2026-12-20T20:54:47.9400819Z # duration_ms 163825.929993"
+      ]
+    }
+  },
+  "ciFinal": {
+    "sha": "07b07bf74cc7435a99a9a66514c1a1db1fff1850",
+    "arbol": "99b6a20461e3cca59f13807626a14fdc69468a19",
+    "seguridad": {
+      "run": 50678354647,
+      "aprobados": 4,
+      "intento": 1
+    },
+    "v81": {
+      "run": 50678354649,
+      "aprobados": 8,
+      "intento": 1
+    }
+  },
+  "resultadoBloque": "1 bloque de verificación funcional;3 unidades y1 subcaso nativo nuevos aprobados, sin duplicar APIs/producto",
+  "dependencias": {
+    "conocidasProduccion": 0,
+    "moderadasDesarrolloPendientes": 2,
+    "modificadas": false
+  },
+  "estabilidadTemporal": {
+    "resuelta": false,
+    "limitesMongoBackendMs": [
+      180000,
+      120000
+    ],
+    "observacion": "No inferir causalidad/holgura/SLO garantizados de un pase ni de duraciones TAP con overhead"
+  },
+  "checkpoint": {
+    "tipo": "Sólo documentación",
+    "padre": "07b07bf74cc7435a99a9a66514c1a1db1fff1850",
+    "identidad": "Commit que contiene este registro; consultar Git/PR, sin autorreferencia SHA imposible",
+    "ciPropio": "Confirmar después de publicar"
+  }
 }
