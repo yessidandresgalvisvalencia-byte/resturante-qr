@@ -59,7 +59,7 @@ async function archivarRespaldo({directorio,archivo,clave,signal,presupuestoMs,l
  }catch{throw falla();}finally{let falloCierre=false;if(llave)llave.fill(0);if(fd)try{await fd.close();}catch{falloCierre=true;}if(dir)try{await dir.close();}catch{falloCierre=true;}try{comprobar();}catch{falloCierre=true;}finally{control?.liberar();}if(falloCierre)throw falla();}
 }
 async function verificarArchivo({directorio,sha256,clave}={}){
- let dir,llave;try{if(typeof sha256!=="string"||!/^[a-f0-9]{64}$/.test(sha256))throw falla();llave=copiarClave(clave);dir=await carpeta(directorio);const r=await leer(directorio,sha256,llave);await validarCarpetaAbierta(directorio,dir);return{version:1,sha256,bytes:r.archivo.length,versionRespaldo:r.p.version,colecciones:r.p.colecciones.length,retenerHasta:r.p.retenerHasta,verificado:true,certificaRetencionInmutable:false,certificaCustodiaIndependiente:false};}catch{throw falla();}finally{if(llave)llave.fill(0);if(dir)await dir.close().catch(()=>{});}
+ let dir,llave;try{if(typeof sha256!=="string"||!/^[a-f0-9]{64}$/.test(sha256))throw falla();llave=copiarClave(clave);dir=await carpeta(directorio);const r=await leer(directorio,sha256,llave);await validarCarpetaAbierta(directorio,dir);return{version:1,sha256,bytes:r.archivo.length,versionRespaldo:r.p.version,colecciones:r.p.colecciones.length,retenerHasta:r.p.retenerHasta,verificado:true,certificaRetencionInmutable:false,certificaCustodiaIndependiente:false};}catch{throw falla();}finally{if(llave)llave.fill(0);if(dir)try{await dir.close();}catch{throw falla();}}
 }
 async function verificarEnsayoArchivado({directorio,sha256,clave,uri,auth,signal,presupuestoMs,limiteMonotonicoMs}={}){
  let dir,llave,control;const comprobar=()=>control?.comprobar();try{
@@ -147,6 +147,6 @@ async function inventariarArchivos({directorio,clave,ahora=new Date()}={}){
   if(await fs.realpath(directorio)!==directorio||[abierta,actual].some(s=>!privado(s,"isDirectory")||["dev","ino","mtimeMs","ctimeMs"].some(k=>s[k]!==antes[k])))throw falla();
   const todosArchivosVerificados=archivos.length>0&&noReconocidos===0&&archivos.every(a=>a.verificado);
   return{version:1,estado:todosArchivosVerificados?"INVENTARIO_VERIFICADO":"REQUIERE_REVISION",evaluadoEn:new Date(instante).toISOString(),entradas,noReconocidos,archivos,todosArchivosVerificados,autorizaBorrado:false,certificaCustodiaIndependiente:false,certificaRetencionInmutable:false,certificaRpoProduccion:false,certificaCoberturaCompletaBase:false};
- }catch{throw falla();}finally{if(llave)llave.fill(0);if(dir)await dir.close().catch(()=>{});}
+ }catch{throw falla();}finally{if(llave)llave.fill(0);if(dir)try{await dir.close();}catch{throw falla();}}
 }
 module.exports={archivarRespaldo,verificarArchivo,verificarEnsayoArchivado,capturarYArchivar,inventariarArchivos,cotejarIndiceEnsayoArchivado,informarConservacionEnsayoArchivado,ensayarRecuperacionArchivada};

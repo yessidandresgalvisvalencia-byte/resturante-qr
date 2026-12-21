@@ -1,3 +1,5 @@
+> r333: [cierre verificable de lectura de respaldos](CIERRE_LECTURA_ARCHIVO_V81.md), [evidencia/checkpoint](evidencias/CIERRE_LECTURA_R333.json). Ocho pruebas nuevas; #407 pendiente, sin merge/Render.
+
 > r332: [llave estable entre captura y archivo](LLAVE_CAPTURA_ESTABLE_V81.md), [evidencia/checkpoint](evidencias/LLAVE_CAPTURA_R332.json). CI fuente12/12; #407/estabilidad pendientes.
 
 > r331: [cancelación de captura y archivo de respaldos](CANCELACION_CAPTURA_ARCHIVO_V81.md), [evidencia/checkpoint](evidencias/CANCELACION_CAPTURA_R331.json). Conserva archivos completos/parciales y espera operaciones en vuelo; CI fuente12/12, #407/estabilidad pendientes.

@@ -1,0 +1,39 @@
+{
+  "ejecucion": "r333",
+  "ambito": "Finanzas Personales V81",
+  "entradaSha": "f987552243d9b05e7a266f766ba26554f5b266c4",
+  "entradaArbol": "89d2e13708c1e99140f57902d96add6de3234411",
+  "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "pr": 389,
+  "issue407": "abierto; cuatro comentarios históricos sin evidencia externa nueva",
+  "bloques": 1,
+  "pruebasNuevas": 8,
+  "dirigida": {
+    "pass": 40,
+    "fail": 0,
+    "durationMs": 3426.688864
+  },
+  "gateLiberacion": {
+    "exit": 1,
+    "motivo": "permisos MongoDB, anclajes independientes y cobertura completa de escrituras no acreditados"
+  },
+  "ciFuente": "pendiente",
+  "ciCheckpoint": "pendiente",
+  "merge": false,
+  "renderDesplegado": false,
+  "certificaCustodiaIndependiente": false,
+  "siguientePaso": "Confirmar CI exacta; revisar cierres/entradas operativas y evidencia independiente real #407.",
+  "local": {
+    "total": 4602,
+    "pass": 4593,
+    "skip": 9,
+    "fail": 0,
+    "durationMs": 223527.322725
+  },
+  "ciPersonalLocal": {
+    "pass": 349,
+    "skip": 4,
+    "fail": 0,
+    "durationMs": 6363.379546
+  }
+}
