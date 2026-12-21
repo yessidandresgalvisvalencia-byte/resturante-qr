@@ -58,8 +58,11 @@ async function archivarRespaldo({directorio,archivo,clave,signal,presupuestoMs,l
   await dir.sync();comprobar();await validarCarpetaAbierta(directorio,dir);comprobar();return recibo(id,archivo,p,repetido);
  }catch{throw falla();}finally{let falloCierre=false;if(llave)llave.fill(0);if(fd)try{await fd.close();}catch{falloCierre=true;}if(dir)try{await dir.close();}catch{falloCierre=true;}try{comprobar();}catch{falloCierre=true;}finally{control?.liberar();}if(falloCierre)throw falla();}
 }
-async function verificarArchivo({directorio,sha256,clave}={}){
- let dir,llave;try{if(typeof sha256!=="string"||!/^[a-f0-9]{64}$/.test(sha256))throw falla();llave=copiarClave(clave);dir=await carpeta(directorio);const r=await leer(directorio,sha256,llave);await validarCarpetaAbierta(directorio,dir);return{version:1,sha256,bytes:r.archivo.length,versionRespaldo:r.p.version,colecciones:r.p.colecciones.length,retenerHasta:r.p.retenerHasta,verificado:true,certificaRetencionInmutable:false,certificaCustodiaIndependiente:false};}catch{throw falla();}finally{if(llave)llave.fill(0);if(dir)try{await dir.close();}catch{throw falla();}}
+async function verificarArchivo({directorio,sha256,clave,signal,presupuestoMs,limiteMonotonicoMs}={}){
+ let dir,llave,control;const comprobar=()=>control?.comprobar();try{
+  if(signal!==undefined||presupuestoMs!==undefined||limiteMonotonicoMs!==undefined)control=require("./controlEnsayoRecuperacionPersonal.service").crear({signal,presupuestoMs,limiteMonotonicoMs});comprobar();
+  if(typeof sha256!=="string"||!/^[a-f0-9]{64}$/.test(sha256))throw falla();llave=copiarClave(clave);dir=await carpeta(directorio);comprobar();const r=await leer(directorio,sha256,llave,false,comprobar);comprobar();await validarCarpetaAbierta(directorio,dir);comprobar();return{version:1,sha256,bytes:r.archivo.length,versionRespaldo:r.p.version,colecciones:r.p.colecciones.length,retenerHasta:r.p.retenerHasta,verificado:true,certificaRetencionInmutable:false,certificaCustodiaIndependiente:false};
+ }catch{throw falla();}finally{try{if(llave)llave.fill(0);if(dir)await dir.close();comprobar();}catch{throw falla();}finally{control?.liberar();}}
 }
 async function verificarEnsayoArchivado({directorio,sha256,clave,uri,auth,signal,presupuestoMs,limiteMonotonicoMs}={}){
  let dir,llave,control;const comprobar=()=>control?.comprobar();try{
@@ -132,21 +135,22 @@ async function capturarYArchivar({directorio,signal,presupuestoMs,limiteMonotoni
   const r=await B.crearRespaldo({...opciones,clave:llave,...limites});comprobar();const archivo=await archivarRespaldo({directorio,archivo:r.archivo,clave:llave,...limites});comprobar();return{...archivo,capturaMs:r.resumen.capturaMs};
  }catch(e){if(conControl)throw falla();throw e;}finally{if(llave)llave.fill(0);try{comprobar();}catch{throw falla();}finally{control?.liberar();}}
 }
-async function inventariarArchivos({directorio,clave,ahora=new Date()}={}){
- let dir,llave;try{
+async function inventariarArchivos({directorio,clave,ahora=new Date(),signal,presupuestoMs,limiteMonotonicoMs}={}){
+ let dir,llave,control;const comprobar=()=>control?.comprobar();try{
+  if(signal!==undefined||presupuestoMs!==undefined||limiteMonotonicoMs!==undefined)control=require("./controlEnsayoRecuperacionPersonal.service").crear({signal,presupuestoMs,limiteMonotonicoMs});comprobar();
   if(!Buffer.isBuffer(clave)||clave.length!==32||!(ahora instanceof Date)||!Number.isFinite(ahora.getTime()))throw falla();
-  llave=copiarClave(clave);const instante=ahora.getTime();dir=await carpeta(directorio);const antes=await dir.stat(),ids=[];let entradas=0,noReconocidos=0;
+  llave=copiarClave(clave);const instante=ahora.getTime();dir=await carpeta(directorio);comprobar();const antes=await dir.stat(),ids=[];comprobar();let entradas=0,noReconocidos=0;
   // Enumeración acotada, sin cargar un directorio arbitrariamente grande.
   const lista=await fs.opendir(directorio);
-  for await(const entrada of lista){if(++entradas>100)throw falla();if(/^[a-f0-9]{64}\.gruk-backup$/.test(entrada.name))ids.push(entrada.name.slice(0,64));else noReconocidos++;}
-  const archivos=[];for(const sha256 of ids.sort()){
-   try{const {archivo,p}=await leer(directorio,sha256,llave);archivos.push({sha256,verificado:true,bytes:archivo.length,versionRespaldo:p.version,retenerHasta:p.retenerHasta,retencionDeclarada:Date.parse(p.retenerHasta)>instante?"VIGENTE":"VENCIDA"});}
-   catch{archivos.push({sha256,verificado:false,codigo:"ARCHIVO_RESPALDO_NO_VERIFICADO"});}
+  for await(const entrada of lista){comprobar();if(++entradas>100)throw falla();if(/^[a-f0-9]{64}\.gruk-backup$/.test(entrada.name))ids.push(entrada.name.slice(0,64));else noReconocidos++;}
+  comprobar();const archivos=[];for(const sha256 of ids.sort()){comprobar();
+   try{const {archivo,p}=await leer(directorio,sha256,llave,false,comprobar);comprobar();archivos.push({sha256,verificado:true,bytes:archivo.length,versionRespaldo:p.version,retenerHasta:p.retenerHasta,retencionDeclarada:Date.parse(p.retenerHasta)>instante?"VIGENTE":"VENCIDA"});}
+   catch{comprobar();archivos.push({sha256,verificado:false,codigo:"ARCHIVO_RESPALDO_NO_VERIFICADO"});}
   }
-  const abierta=await dir.stat(),actual=await fs.lstat(directorio);
+  comprobar();const abierta=await dir.stat(),actual=await fs.lstat(directorio);comprobar();
   if(await fs.realpath(directorio)!==directorio||[abierta,actual].some(s=>!privado(s,"isDirectory")||["dev","ino","mtimeMs","ctimeMs"].some(k=>s[k]!==antes[k])))throw falla();
-  const todosArchivosVerificados=archivos.length>0&&noReconocidos===0&&archivos.every(a=>a.verificado);
+  comprobar();const todosArchivosVerificados=archivos.length>0&&noReconocidos===0&&archivos.every(a=>a.verificado);
   return{version:1,estado:todosArchivosVerificados?"INVENTARIO_VERIFICADO":"REQUIERE_REVISION",evaluadoEn:new Date(instante).toISOString(),entradas,noReconocidos,archivos,todosArchivosVerificados,autorizaBorrado:false,certificaCustodiaIndependiente:false,certificaRetencionInmutable:false,certificaRpoProduccion:false,certificaCoberturaCompletaBase:false};
- }catch{throw falla();}finally{if(llave)llave.fill(0);if(dir)try{await dir.close();}catch{throw falla();}}
+ }catch{throw falla();}finally{try{if(llave)llave.fill(0);if(dir)await dir.close();comprobar();}catch{throw falla();}finally{control?.liberar();}}
 }
 module.exports={archivarRespaldo,verificarArchivo,verificarEnsayoArchivado,capturarYArchivar,inventariarArchivos,cotejarIndiceEnsayoArchivado,informarConservacionEnsayoArchivado,ensayarRecuperacionArchivada};

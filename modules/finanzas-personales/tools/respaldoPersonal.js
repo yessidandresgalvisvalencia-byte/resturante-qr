@@ -14,9 +14,10 @@ function configuracion(args,env){
  const verificar=args.length===2&&args[0]==="verificar"&&/^[a-f0-9]{64}$/.test(args[1]);
  const capturar=args.length===2&&args[0]==="capturar"&&args[1]==="--confirmar-captura";
  if(!verificar&&!capturar&&!ensayo&&!cotejo&&!informe&&!recuperacion&&!inventario||typeof env.PERSONAL_BACKUP_DIR!=="string"||!path.isAbsolute(env.PERSONAL_BACKUP_DIR))throw error();
- if(inventario)return{modo:"inventariar",directorio:env.PERSONAL_BACKUP_DIR};
+ const presupuestoLectura=()=>{const valor=env.PERSONAL_BACKUP_LECTURA_PRESUPUESTO_MS;if(valor!==undefined&&(typeof valor!=="string"||!/^[1-9][0-9]{0,4}$/.test(valor)||Number(valor)>60000))throw error();return valor===undefined?60000:Number(valor);};
+ if(inventario)return{modo:"inventariar",directorio:env.PERSONAL_BACKUP_DIR,presupuestoMs:presupuestoLectura()};
  if(ensayo||cotejo||informe||recuperacion){const uri=env.PERSONAL_BACKUP_ENSAYO_URI;require("../services/respaldoFinancieroPersonal.service").validarDestino(uri,env.NODE_ENV);const valor=env.PERSONAL_BACKUP_ENSAYO_PRESUPUESTO_MS;if(recuperacion&&valor!==undefined&&(typeof valor!=="string"||!/^[1-9][0-9]{0,4}$/.test(valor)||Number(valor)>60000))throw error();return{...(recuperacion?{presupuestoMs:valor===undefined?60000:Number(valor)}:{}),modo:recuperacion?"ensayar-recuperacion":informe?"informar-conservacion-ensayo":cotejo?"cotejar-indice-ensayo":"reverificar-ensayo",sha256:args[1],directorio:env.PERSONAL_BACKUP_DIR,uri};}
- if(verificar)return{modo:"verificar",sha256:args[1],directorio:env.PERSONAL_BACKUP_DIR};
+ if(verificar)return{modo:"verificar",sha256:args[1],directorio:env.PERSONAL_BACKUP_DIR,presupuestoMs:presupuestoLectura()};
  const base=env.PERSONAL_BACKUP_DB,uri=env.PERSONAL_BACKUP_MONGO_URI,retenerHasta=env.PERSONAL_BACKUP_RETENER_HASTA;
  if(typeof base!=="string"||!/^[A-Za-z0-9_-]{1,64}$/.test(base)||["admin","local","config"].includes(base)||typeof uri!=="string"||!uri||uri===env.PERSONAL_MONGO_URI||uri===env.PERSONAL_MONGO_PROVISION_URI||typeof retenerHasta!=="string"||!Number.isFinite(Date.parse(retenerHasta))||new Date(retenerHasta).toISOString()!==retenerHasta||Date.parse(retenerHasta)<=Date.now())throw error();
  const u=new URL(uri);
@@ -47,23 +48,23 @@ function leerCredencial(fd=4){
 }
 async function main(args=process.argv.slice(2),env=process.env,{signal}={}){
  const preflight=Array.isArray(args)&&args[0]==="preflight-indice-legado";
- let clave,cliente,controlCaptura,restauradorAbierto=Array.isArray(args)&&args[0]==="ensayar-recuperacion",descriptorCerrado=preflight,credencialAbierta=preflight||Array.isArray(args)&&["reverificar-ensayo","cotejar-indice-ensayo","informar-conservacion-ensayo","ensayar-recuperacion"].includes(args[0]);const comprobar=()=>controlCaptura?.comprobar();try{
+ let clave,cliente,controlOperacion,restauradorAbierto=Array.isArray(args)&&args[0]==="ensayar-recuperacion",descriptorCerrado=preflight,credencialAbierta=preflight||Array.isArray(args)&&["reverificar-ensayo","cotejar-indice-ensayo","informar-conservacion-ensayo","ensayar-recuperacion"].includes(args[0]);const comprobar=()=>controlOperacion?.comprobar();try{
   const c=configuracion(args,env);
-  if(c.modo==="capturar"){controlCaptura=require("../services/controlEnsayoRecuperacionPersonal.service").crear({signal,presupuestoMs:c.presupuestoMs});comprobar();}
+  if(["capturar","verificar","inventariar"].includes(c.modo)){controlOperacion=require("../services/controlEnsayoRecuperacionPersonal.service").crear({signal,presupuestoMs:c.presupuestoMs});comprobar();}
   if(c.modo==="preflight-indice-legado"){const auth=leerCredencial();fs.closeSync(4);credencialAbierta=false;try{const {MongoClient}=require("mongoose").mongo;cliente=new MongoClient(c.uri,{auth,authSource:c.base,directConnection:true,serverSelectionTimeoutMS:5000});await cliente.connect();return await require("../services/preflightIndiceLegadoActivoPersonal.service").inspeccionar({cliente,base:c.base});}finally{auth.username="";auth.password="";}}
-  clave=leerClave();fs.closeSync(3);descriptorCerrado=true;
+  clave=leerClave();fs.closeSync(3);descriptorCerrado=true;comprobar();
   if(c.modo==="ensayar-recuperacion"){const lector=leerCredencial();let restaurador;try{fs.closeSync(4);credencialAbierta=false;restaurador=leerCredencial(5);fs.closeSync(5);restauradorAbierto=false;return await A.ensayarRecuperacionArchivada({directorio:c.directorio,sha256:c.sha256,clave,uri:c.uri,lector,restaurador,confirmarDestinoNuevo:true,signal,presupuestoMs:c.presupuestoMs});}finally{lector.username="";lector.password="";if(restaurador){restaurador.username="";restaurador.password="";}}}
   if(c.modo==="reverificar-ensayo"||c.modo==="cotejar-indice-ensayo"||c.modo==="informar-conservacion-ensayo"){credencialAbierta=true;const auth=leerCredencial();try{fs.closeSync(4);credencialAbierta=false;const metodo=c.modo==="informar-conservacion-ensayo"?A.informarConservacionEnsayoArchivado:c.modo==="cotejar-indice-ensayo"?A.cotejarIndiceEnsayoArchivado:A.verificarEnsayoArchivado;return await metodo({directorio:c.directorio,sha256:c.sha256,clave,uri:c.uri,auth});}finally{auth.username="";auth.password="";}}
-  if(c.modo==="inventariar")return await A.inventariarArchivos({directorio:c.directorio,clave});
-  if(c.modo==="verificar")return await A.verificarArchivo({directorio:c.directorio,sha256:c.sha256,clave});
+  if(c.modo==="inventariar")return await A.inventariarArchivos({directorio:c.directorio,clave,signal,presupuestoMs:c.presupuestoMs,limiteMonotonicoMs:controlOperacion.limiteMonotonicoMs});
+  if(c.modo==="verificar")return await A.verificarArchivo({directorio:c.directorio,sha256:c.sha256,clave,signal,presupuestoMs:c.presupuestoMs,limiteMonotonicoMs:controlOperacion.limiteMonotonicoMs});
   const {MongoClient}=require("mongoose").mongo,{COLECCIONES}=require("../services/respaldoFinancieroPersonal.service");
   comprobar();cliente=new MongoClient(c.uri,{appName:"gruk-personal-backup",serverSelectionTimeoutMS:5000});await cliente.connect();comprobar();
   const db=cliente.db(c.base),estado=await db.command({connectionStatus:1,showPrivileges:true});comprobar();validarLectura(estado,c.base,COLECCIONES);comprobar();
-  const r=await A.capturarYArchivar({directorio:c.directorio,cliente,base:c.base,clave,retenerHasta:c.retenerHasta,signal,presupuestoMs:c.presupuestoMs,limiteMonotonicoMs:controlCaptura.limiteMonotonicoMs});comprobar();return r;
- }catch{throw error();}finally{let falloCierre=false;if(restauradorAbierto)try{fs.closeSync(5);}catch{}if(credencialAbierta)try{fs.closeSync(4);}catch{}if(clave)clave.fill(0);if(!descriptorCerrado)try{fs.closeSync(3);}catch{}if(cliente)try{await cliente.close();}catch{falloCierre=true;}try{comprobar();}catch{falloCierre=true;}finally{controlCaptura?.liberar();}if(falloCierre)throw error();}
+  const r=await A.capturarYArchivar({directorio:c.directorio,cliente,base:c.base,clave,retenerHasta:c.retenerHasta,signal,presupuestoMs:c.presupuestoMs,limiteMonotonicoMs:controlOperacion.limiteMonotonicoMs});comprobar();return r;
+ }catch{throw error();}finally{let falloCierre=false;if(restauradorAbierto)try{fs.closeSync(5);}catch{}if(credencialAbierta)try{fs.closeSync(4);}catch{}if(clave)clave.fill(0);if(!descriptorCerrado)try{fs.closeSync(3);}catch{}if(cliente)try{await cliente.close();}catch{falloCierre=true;}try{comprobar();}catch{falloCierre=true;}finally{controlOperacion?.liberar();}if(falloCierre)throw error();}
 }
 async function ejecutarCLI(args=process.argv.slice(2),env=process.env){
- const control=Array.isArray(args)&&["ensayar-recuperacion","capturar"].includes(args[0])?new AbortController():undefined,cancelar=()=>control?.abort();
+ const control=Array.isArray(args)&&["ensayar-recuperacion","capturar","verificar","inventariar"].includes(args[0])?new AbortController():undefined,cancelar=()=>control?.abort();
  if(control){process.on("SIGINT",cancelar);process.on("SIGTERM",cancelar);}
  try{const r=await main(args,env,{signal:control?.signal});process.stdout.write(JSON.stringify(r)+"\n");if(r.estado==="REQUIERE_REVISION"||["preflight-indice-legado","cotejar-indice-ensayo","informar-conservacion-ensayo","ensayar-recuperacion"].includes(args[0])&&r.requiereRevision===true)process.exitCode=2;}
  catch{process.stderr.write("RESPALDO_OPERATIVO_RECHAZADO: conservar originales y revisar configuración\n");process.exitCode=1;}

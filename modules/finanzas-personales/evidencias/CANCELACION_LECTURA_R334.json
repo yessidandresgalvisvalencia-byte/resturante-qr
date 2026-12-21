@@ -1,0 +1,45 @@
+{
+  "ejecucion": "r334",
+  "ambito": "Finanzas Personales V81",
+  "entradaSha": "26af1f0e6d884af04f43127211a6d661f7afeb66",
+  "entradaArbol": "2fe556ce3f2316ba7ad718f817a36d3fb0eea184",
+  "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "pr": 389,
+  "issue407": "abierto/cuatro comentarios históricos sin evidencia independiente nueva",
+  "bloques": 1,
+  "pruebasNuevas": 24,
+  "dirigidas": {
+    "api": {
+      "pass": 45,
+      "fail": 0,
+      "durationMs": 2588.021351
+    },
+    "cli": {
+      "pass": 15,
+      "fail": 0,
+      "durationMs": 433.794497
+    }
+  },
+  "gateLiberacionExit": 1,
+  "ciFuente": "pendiente",
+  "ciCheckpoint": "pendiente",
+  "merge": false,
+  "renderDesplegado": false,
+  "certificaCustodiaIndependiente": false,
+  "rpoProduccionMs": null,
+  "rtoProduccionMs": null,
+  "siguientePaso": "Confirmar CI; revisión de entradas/cierres restantes y evidencia independiente real #407.",
+  "local": {
+    "total": 4626,
+    "pass": 4617,
+    "skip": 9,
+    "fail": 0,
+    "durationMs": 225196.642677
+  },
+  "ciPersonalLocal": {
+    "pass": 349,
+    "skip": 4,
+    "fail": 0,
+    "durationMs": 5988.431965
+  }
+}

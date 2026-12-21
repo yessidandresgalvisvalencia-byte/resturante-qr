@@ -1,0 +1,23 @@
+# Cancelación de lectura offline — r334
+
+20 de diciembre de2026, Colombia. Exclusivamente Finanzas Personales. Entrada real `26af1f0e6d884af04f43127211a6d661f7afeb66`, árbol `2fe556ce3f2316ba7ad718f817a36d3fb0eea184`; CI50725161750 success. Fuente previa466be87fd7a639e199133630209d5aeff6172021 con CI12/12, sin repetir el cierre r333. PR389 abierto/no fusionado; rama integration/fp-hormiga-clasificacion-credito-v81 y base feature/finanzas-personales652126a03f19fbec3c529cad1e84bff11cd3699e. Instrucciones/pendientes/CI/#407 revisados; issue407 abierto/cuatro comentarios históricos sin nueva evidencia externa, no AGENTS.md físico. Fecha/importe del próximo ingreso y admisión estricta de compras ya implementados: no se repiten.
+
+## Un bloque funcional
+
+VerificarArchivo e inventariarArchivos admiten signal, presupuestoMs y limiteMonotonicoMs opcionales. Comparten el control cooperativo existente durante apertura, enumeración, bloques de lectura de1MiB, verificaciones finales y cierre. Conservar comportamiento sin opciones; no agregar timers, Promise.race ni cancelar físicamente IO. Una operación en vuelo se espera y sus descriptores se cierran antes de rechazar. Cancelación/vencimiento del inventario no se convierten en resultado parcial REQUIERE_REVISION: rechazan toda la operación. Un archivo individual ilegible sigue requiriendo revisión si el control sigue vigente. Nunca borrar, reparar o reescribir una copia para reintentar.
+
+CLI verificar/inventariar instala y retira sólo sus handlers SIGINT/SIGTERM, comparte un límite absoluto desde antes de leer FD3 hasta el cierre final y no emite recibo tardío. PERSONAL_BACKUP_LECTURA_PRESUPUESTO_MS acepta sólo string decimal canónico1..60000, predeterminado60000; independiente de captura y ensayo. API sin opciones conserva su modalidad anterior. La llave heredada se cierra y su copia en memoria se limpia; el cierre confirmado r333 no se relaja. No se conecta a Mongo para operaciones offline ni se modifica su configuración.
+
+## Criterios y evidencia
+
+24 pruebas nuevas:15 de API y9 de CLI. Casos normales; señal/presupuesto/límite inválidos antes de abrir; aborto al abrir carpeta; lectura en vuelo con barrera; vencimiento absoluto con reloj inyectado sobre el control real; aborto al cerrar archivo/directorio; cancelación de enumeración con cierre de iterador. CLI valida señal/límite compartidos, SIGINT/SIGTERM repetidos, API en vuelo esperada, cero stdout tardío, aborto previo o al cerrar FD3, parser estricto y handlers ajenos preservados. Comprobar listeners propios retirados, cero conexión Mongo offline y copia de llave limpia.
+
+Filesystem privado real/sintético y paquetes válidos construidos por servicios reales sobre Mongo simulado. Conservación de bytes, inode/dev/tamaño/permisos/mtime/ctime/listado y llave del llamador; reverificación posterior sin reescritura. Lectura puede cambiar atime. API/control/CLI en VM para inyectar fallos/señales/reloj; no es prueba de disco averiado ni de RPO/RTO productivos. CLI nativa offline existente y fixture Mongo nativa permanecen obligatorias en CI, sin añadir otro callback nativo. DirigidaAPI45/45 (2588.021351ms) y CLI15/15 (433.794497ms); incluyen casos previos. Suite amplia/ci:personal y CI exacta por confirmar. Evidencia estructurada en evidencias/CANCELACION_LECTURA_R334.json.
+
+Publicar lote personal con HEAD/base/PR fresco, expected_sha y force:false, árboles local/remoto iguales; confirmar CI exacta y checkpoint hijo documental. Sin cambios de workflow/backend protegido/golden/límites/concurrencia/gates. Backend bb3c9bdcd09fb02f2467a2582301ae3d7b838fb4, workflow21a02a70f702a506d812a6986a412c7a5076baec conservados.
+
+Gate --enforce exit1 mantenido: faltan permisos MongoDB reales/anclas independientes/cobertura de escrituras. #407/custodio real/copias independientes/retención/acceso/restauración aislada y métricas/migración/índices/compatibilidad/dispositivos/aceptación operativa pendientes de evidencia real. Dos moderadas desarrollo conocidas pendientes. No acredita pérdida imposible, recuperación garantizada ni estabilidad productiva. Sin merge a feature, main/Empresarial/Blushéa, Render, datos reales, borrados o costos nuevos.
+
+Siguiente: verificar CI y checkpoint; revisar entradas/cierres restantes de operaciones de recuperación y obtener evidencia independiente real de #407. Tarea activa; documentación versionada permite retomar sin historial del chat ni temporales.
+
+Validación local final: módulo4626 totales/4617 aprobadas/9 omitidas/0 fallos (225196.642677ms); ci:personal349/4 omitidas/0 fallos (5988.431965ms). CI exacta por verificar tras publicar.
