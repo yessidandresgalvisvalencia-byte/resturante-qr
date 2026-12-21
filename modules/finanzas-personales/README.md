@@ -1,3 +1,5 @@
+> r337: [base real y conflictos de integración](INTEGRACION_BASE_REAL_V81.md), [evidencia](evidencias/INTEGRACION_BASE_REAL_R337.json). Base git/ref1bc33d8 frente a SHA histórico del PR652126a; tres conflictos compartidos pendientes. Cero bloques funcionales nuevos; sin merge/Render.
+
 > r336: [presupuesto completo de recuperación](PRESUPUESTO_RECUPERACION_COMPLETO_V81.md), [evidencia/checkpoint](evidencias/PRESUPUESTO_RECUPERACION_R336.json). Límite desde antes de credenciales hasta cotejo final; #407 pendiente, sin merge/Render.
 
 > r335: [cancelación CLI de diagnóstico de ensayos](CANCELACION_CLI_DIAGNOSTICO_V81.md), [evidencia/checkpoint](evidencias/CANCELACION_CLI_DIAGNOSTICO_R335.json). Conserva originales y espera recursos; #407 pendiente, sin merge/Render.
