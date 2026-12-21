@@ -65,7 +65,152 @@
     "presupuestosSinCambios": true,
     "productoSinCambios": true
   },
-  "ciFuente": null,
+  "ciFuente": {
+    "sha": "88fae528b4ab025e5e85a01479a8915bacd6685d",
+    "arbol": "046bb084d766090a1ec301821cee64a731287d4e",
+    "padre": "d719c8bb98f3a7f3ac1bffcdd6e7c3bc661ef62a",
+    "v81Run": 50772702672,
+    "seguridadRun": 50772702631,
+    "intento": 1,
+    "conclusion": "success",
+    "browserJob": 156679086886,
+    "chromium": {
+      "aprobadas": 18,
+      "fallos": 0,
+      "omitidas": 0,
+      "duracionMs": 128629.23354
+    },
+    "webkit": {
+      "aprobadas": 10,
+      "fallos": 0,
+      "omitidas": 0,
+      "duracionMs": 19984.25813
+    },
+    "modulo": {
+      "aprobadas": 4663,
+      "omitidas": 9,
+      "fallos": 0,
+      "duracionMs": 207031.329938
+    },
+    "core": 85,
+    "contratos": 61,
+    "cruces": {
+      "casos": [
+        {
+          "origen": "chromium",
+          "destino": "webkit",
+          "ancho": 390,
+          "cierre": false
+        },
+        {
+          "origen": "chromium",
+          "destino": "webkit",
+          "ancho": 768,
+          "cierre": true
+        },
+        {
+          "origen": "webkit",
+          "destino": "chromium",
+          "ancho": 1440,
+          "cierre": false
+        },
+        {
+          "origen": "webkit",
+          "destino": "chromium",
+          "ancho": 390,
+          "cierre": true
+        }
+      ],
+      "versiones": {
+        "chromium": "151.0.7922.34",
+        "webkit": "26.5"
+      },
+      "playwright": "1.62.1",
+      "navegadoresCerrados": true,
+      "cifrado": "AES-256-GCM",
+      "soloGETExplicitoTrasInstalacion": true,
+      "backendReal": false,
+      "dispositivosFisicos": false,
+      "certificaCustodiaIndependiente": false,
+      "habilitaProduccion": false
+    },
+    "capturas": {
+      "capturas": [
+        {
+          "file": "cruces/chromium-webkit-aplicada-390/restitucion-v81-390.png",
+          "motorCaptura": "chromium",
+          "bytes": 181522,
+          "sha256": "a4f02963b28de0ae2ab203d271e88fae689576239a8aaef0b2216c466b1088ab"
+        },
+        {
+          "file": "cruces/chromium-webkit-cierre-768/restitucion-v81-768.png",
+          "motorCaptura": "chromium",
+          "bytes": 187464,
+          "sha256": "d5d8e4df0a7c07073076e5872d9a77d7cce3b04ca2cbe95ba3a594472a534275"
+        },
+        {
+          "file": "cruces/webkit-chromium-aplicada-1440/restitucion-v81-1440.png",
+          "motorCaptura": "webkit",
+          "bytes": 204615,
+          "sha256": "a78cd71110411f6b49dedee952524b8baaa668d098a7cca50c9ba04f76612ad5"
+        },
+        {
+          "file": "cruces/webkit-chromium-cierre-390/restitucion-v81-390.png",
+          "motorCaptura": "webkit",
+          "bytes": 212232,
+          "sha256": "1ac75e786fd636879be09715c72afbaf0c112eb106993770b594933dbede16a2"
+        }
+      ],
+      "datos": "sinteticos"
+    },
+    "artifact": {
+      "id": 17424829275,
+      "name": "fp-recuperacion-browser-88fae528b4ab025e5e85a01479a8915bacd6685d",
+      "size_in_bytes": 14277910,
+      "url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/17424829275",
+      "archive_download_url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/17424829275/zip",
+      "expired": false,
+      "created_at": "2026-12-21T09:46:53Z",
+      "expires_at": "2026-12-28T09:46:52Z",
+      "updated_at": "2026-12-21T09:46:53Z",
+      "digest": "sha256:9941d98448545a433d60fc4b07acbbcd88f353a120760ddb06b85846184ab262",
+      "workflow_run": {
+        "id": 50772702672,
+        "repository_id": 1175653258,
+        "head_repository_id": 1175653258,
+        "head_branch": "integration/fp-hormiga-clasificacion-credito-v81",
+        "head_sha": "88fae528b4ab025e5e85a01479a8915bacd6685d"
+      }
+    },
+    "npmProduccionConocidas": 0,
+    "npmDesarrolloModeradasPendientes": 2,
+    "publicacion": {
+      "lease": true,
+      "force": false,
+      "arbolLocalRemotoIgual": true
+    },
+    "mongoJob": 156679086411,
+    "mongo": {
+      "aprobadas": 117,
+      "fallos": 0,
+      "omitidas": 0,
+      "duracionMs": 142560.41952
+    },
+    "backend": {
+      "aprobadas": 33,
+      "fallos": 0,
+      "omitidas": 0,
+      "duracionMs": 92619.819791
+    },
+    "nativo": {
+      "aprobadas": 15,
+      "fallos": 0,
+      "omitidas": 0,
+      "duracionMs": 12459.617715
+    },
+    "jobsV81": 8,
+    "jobsSeguridad": 4
+  },
   "esperado": {
     "chromiumTAP": 18,
     "webkitTAP": 10,
@@ -82,5 +227,6 @@
     "Tres conflictos de base real compartida fuera del alcance Personal",
     "Aceptacion de dispositivos fisicos y migracion/compatibilidad integral pendientes"
   ],
-  "siguiente": "Publicar con lease y arbol identico; verificar CI exacto, Chromium18 y WebKit10 con cuatro casos cruzados. Conservar fallos y corregir sin relajar controles. Documentar fuente y resultados en checkpoint hijo. Sin merge ni Render."
+  "siguiente": "Verificar HEAD/base/CI e instrucciones al retomar; avanzar aceptación física y evidencia operativa real de #407 (custodio, roles/índices, copias independientes, retención/acceso/restauración, RPO/RTO y migración). Reconciliar tres conflictos compartidos sólo con alcance coordinado; no repetir cobertura cerrada, merge artificial ni despliegue parcial.",
+  "checkpointDocumental": "Hijo de fuente; identidad del commit en Git/PR. CI propio debe comprobarse tras publicar, sin autoacreditarlo."
 }

@@ -23,3 +23,15 @@ El ensayo usa HTML/JavaScript reales y red interceptada, sin backend o datos pro
 ## Checkpoint recuperable
 
 Publicar candidato con parent de entrada/expected_sha/force:false y árbol remoto igual al local; releer HEAD y base real antes. Confirmar CI del SHA publicado, Chromium18/WebKit10, versiones/marcadores y capturas; conservar fallos antes de corregir. Tras validar, checkpoint documental hijo con fuente, árbol, CI y límites; identidad propia en Git/PR y su CI confirmado después de publicar. Siguiente: continuar aceptación física/operativa real y compatibilidad sin repetir bloques cerrados. Tarea activa, sin promesa de ejecución ininterrumpida.
+
+## Cierre verificado
+
+Fuente `88fae528b4ab025e5e85a01479a8915bacd6685d`, árbol `046bb084d766090a1ec301821cee64a731287d4e`, padre `d719c8bb98f3a7f3ac1bffcdd6e7c3bc661ef62a`. Publicado con lease/force:false, refs rerevisadas y árbol local/remoto igual. [V81 50772702672](https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50772702672)8/8 y [Seguridad 50772702631](https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50772702631)4/4, success intento1 para la fuente exacta. No fallos/reintentos en este lote.
+
+Job navegador156679086886: Chromium18/18 (128629.23354ms), WebKit10/10 (19984.25813ms), cero fallos/omisiones/cancelaciones. Los cuatro casos cruzados y los cuatro casos de cuotas previos aprobaron. Chromium151.0.7922.34/WebKit26.5/Playwright1.62.1. Se confirmó cierre de ambos navegadores antes del marcador de éxito. Son descargas reales y mismos bytes importados en motor opuesto, con estado INCIERTA conservado, recuperación por GET explícito, reimportación sin retroceso y cero reenvíos financieros desde destino. No se atribuye el backend autorizado a WebKit.
+
+Cuatro capturas de panel de origen con rutas/bytes/hashes en JSON. Artefacto17424829275:14277910bytes, digest SHA256 `9941d98448545a433d60fc4b07acbbcd88f353a120760ddb06b85846184ab262`; vence2026-12-28T09:46:52Z, retención7d. No es backup independiente de usuarios ni prueba de retención de producción. Evidencia y huellas quedan versionadas tras expiración.
+
+Suite CI4672 totales/4663 aprobadas/9 omitidas/0 fallos (207031.329938ms), core85/85 y contratos61/61. Job autorizado156679086411: Mongo117/117 (142560.41952ms), backend33/33 (92619.819791ms), nativo15/15 (12459.617715ms), sin fallos/omisiones/cancelaciones. Auditoría producción0 conocidas; desarrollo2 moderadas pendientes. --enforce1 intacto. Un bloque de verificación, cero funciones financieras nuevas. Estos tiempos no acreditan SLO ni estabilidad temporal de CI.
+
+Checkpoint hijo sólo documental: README, este informe y JSON; identidad del propio SHA en Git/PR y CI propio confirmado tras publicar. Siguiente: aceptación física y evidencia operativa real de #407, y reconciliación coordinada de base compartida sin tocar módulos excluidos. No integración a feature/Render ni datos reales; no aumento de planes o contratación. Mantener tarea activa y revisar instrucciones/HEAD/CI al retomar.
