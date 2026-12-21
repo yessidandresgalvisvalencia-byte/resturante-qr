@@ -19,15 +19,100 @@
     "fail": 0,
     "durationMs": 5111.345755
   },
-  "localFinal": "en curso",
-  "fixtureNativa": "15TAP existentes reforzados; pendiente CI exacta",
+  "localFinal": {
+    "total": 4671,
+    "pass": 4662,
+    "skip": 9,
+    "fail": 0,
+    "durationMs": 207322.391873
+  },
+  "fixtureNativa": {
+    "marcador": "FP_PRESUPUESTO_RECUPERACION_NATIVO_R336",
+    "limiteVencidoSinConexion": true,
+    "coleccionesNuevasTrasVencimiento": 0,
+    "apiLimiteHeredado": true,
+    "presupuestoCliMs": 59000,
+    "cliExit": 2,
+    "fuenteArchivoLiteral": true,
+    "copiaParcialConservada": true,
+    "habilitaProduccion": false,
+    "certificaCustodiaIndependiente": false
+  },
   "gateLiberacionExit": 1,
-  "ciFuente": "pendiente",
-  "ciCheckpoint": "pendiente",
+  "ciFuente": {
+    "estado": "success",
+    "intento": 1,
+    "v81Run": 50746139797,
+    "seguridadRun": 50746139761,
+    "jobsAprobados": 12,
+    "modulo": {
+      "total": 4671,
+      "pass": 4662,
+      "skip": 9,
+      "fail": 0,
+      "durationMs": 154491.765889
+    },
+    "nucleoPass": 85,
+    "contratosPass": 61,
+    "chromium": "success",
+    "mongoJob": 156592255825,
+    "mongo": {
+      "pass": 117,
+      "fail": 0,
+      "skip": 0,
+      "cancelled": 0,
+      "durationMs": 165575.743598
+    },
+    "backend": {
+      "pass": 33,
+      "fail": 0,
+      "skip": 0,
+      "cancelled": 0,
+      "durationMs": 111996.112951
+    },
+    "fixtureNativa": {
+      "pass": 15,
+      "fail": 0,
+      "skip": 0,
+      "cancelled": 0,
+      "durationMs": 15517.762197
+    },
+    "vulnerabilidadesConocidasProduccion": 0,
+    "moderadasDesarrolloPendientes": 2
+  },
+  "ciCheckpoint": "Hijo documental: confirmar CI propia tras publicar, identidad en Git/PR",
   "merge": false,
   "renderDesplegado": false,
   "certificaCustodiaIndependiente": false,
   "rpoProduccionMs": null,
   "rtoProduccionMs": null,
-  "siguientePaso": "Confirmar CI; revisar matriz de aceptación/requisitos operativos y evidencia independiente real #407."
+  "siguientePaso": "Identificar conflictos PR389 en checkout aislado y resolver sólo Personal sobre integración, sin mover feature/main; revisar matriz/evidencias operativas reales de #407. Repetir CI del SHA resultante.",
+  "fuenteSha": "201dbab4d49d95788827b91711cd48e984e73f2c",
+  "fuenteArbol": "93abe26b82b2b616fa8b1e23cc6d4c4b26c9ee9e",
+  "metricasEnsayoApi": {
+    "presupuestoCooperativoMs": 60000,
+    "restauracionReportadaMs": 510,
+    "restauracionYCierreObservadosMs": 560,
+    "hastaCotejoMs": 932,
+    "rpoProduccionMs": null,
+    "rtoProduccionMs": null,
+    "colecciones": 68,
+    "documentos": 4,
+    "archivoBytes": 17922,
+    "alcanceTemporal": "Desde API; excluye lectura CLI. Límite monotónico local puede acortar presupuesto solicitado."
+  },
+  "publicacion": {
+    "lease": true,
+    "force": false,
+    "arbolLocalIgualRemoto": true,
+    "padreArbolConfirmadoPorGitApi": true
+  },
+  "integracionPendiente": {
+    "headEvaluado": "201dbab4d49d95788827b91711cd48e984e73f2c",
+    "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "mergeable": false,
+    "mergeableState": "dirty",
+    "fuente": "GitHub REST pulls/389",
+    "causaArchivos": "pendiente de identificar; no atribuir al lote sin cotejo"
+  }
 }
