@@ -21,14 +21,55 @@
     }
   },
   "gateLiberacionExit": 1,
-  "ciFuente": "pendiente",
-  "ciCheckpoint": "pendiente",
+  "ciFuente": {
+    "estado": "success tras reintento dirigido",
+    "v81Run": 50730582559,
+    "v81Intento": 2,
+    "seguridadRun": 50730582612,
+    "seguridadIntento": 1,
+    "jobsAprobados": 12,
+    "modulo": {
+      "total": 4626,
+      "pass": 4617,
+      "skip": 9,
+      "fail": 0,
+      "durationMs": 160446.827027
+    },
+    "nucleoPass": 85,
+    "contratosPass": 61,
+    "chromium": "success",
+    "mongoJobReintento": 156546867862,
+    "mongo": {
+      "pass": 117,
+      "fail": 0,
+      "skip": 0,
+      "cancelled": 0,
+      "durationMs": 137549.094821
+    },
+    "backend": {
+      "pass": 33,
+      "fail": 0,
+      "skip": 0,
+      "cancelled": 0,
+      "durationMs": 86113.445106
+    },
+    "fixtureNativa": {
+      "pass": 15,
+      "fail": 0,
+      "skip": 0,
+      "cancelled": 0,
+      "durationMs": 10108.189633
+    },
+    "vulnerabilidadesConocidasProduccion": 0,
+    "moderadasDesarrolloPendientes": 2
+  },
+  "ciCheckpoint": "Hijo documental: confirmar CI propia tras publicar, identidad en Git/PR",
   "merge": false,
   "renderDesplegado": false,
   "certificaCustodiaIndependiente": false,
   "rpoProduccionMs": null,
   "rtoProduccionMs": null,
-  "siguientePaso": "Confirmar CI; revisión de entradas/cierres restantes y evidencia independiente real #407.",
+  "siguientePaso": "Cubrir señal y plazo desde CLI de preflight-indice-legado/reverificar-ensayo/cotejar-indice-ensayo/informar-conservacion-ensayo; obtener evidencia independiente real #407.",
   "local": {
     "total": 4626,
     "pass": 4617,
@@ -41,5 +82,36 @@
     "skip": 4,
     "fail": 0,
     "durationMs": 5988.431965
+  },
+  "fuenteSha": "96253ead3cd2763a4314c05f43d19b224623147a",
+  "fuenteArbol": "ff66652155b301f89ba2ea053c2d2a58accf990b",
+  "ciIntento1": {
+    "run": 50730582559,
+    "jobMongo": 156543300272,
+    "conclusion": "cancelled",
+    "timeoutMinutosConfigurado": 8,
+    "mongo": {
+      "pass": 117,
+      "fail": 0,
+      "skip": 0,
+      "durationMs": 173809.0475
+    },
+    "backend": "incompleto: sin resumen final",
+    "preflight": "no ejecutado",
+    "instalacionNavegador": {
+      "inicioUTC": "2026-12-21T04:51:12.2117007Z",
+      "ultimaDescargaUTC": "2026-12-21T04:55:29.1082427Z",
+      "descargaAptReportada": "22.7 MB in 3min 17s (115 kB/s)"
+    },
+    "cancelacionUTC": "2026-12-21T04:56:07.9304274Z",
+    "v81OtrosJobsPass": 7,
+    "seguridadPass": 4,
+    "estabilidadAcreditada": false
+  },
+  "reintento": "Único job Mongo, mismo SHA sin cambios de límites/gates; success. Primer intento cancelado conservado; no acredita estabilidad.",
+  "publicacion": {
+    "lease": true,
+    "force": false,
+    "arbolLocalIgualRemoto": true
   }
 }
