@@ -1,3 +1,5 @@
+> r336: [presupuesto completo de recuperación](PRESUPUESTO_RECUPERACION_COMPLETO_V81.md), [evidencia/checkpoint](evidencias/PRESUPUESTO_RECUPERACION_R336.json). Límite desde antes de credenciales hasta cotejo final; #407 pendiente, sin merge/Render.
+
 > r335: [cancelación CLI de diagnóstico de ensayos](CANCELACION_CLI_DIAGNOSTICO_V81.md), [evidencia/checkpoint](evidencias/CANCELACION_CLI_DIAGNOSTICO_R335.json). Conserva originales y espera recursos; #407 pendiente, sin merge/Render.
 
 > r334: [cancelación de lectura offline](CANCELACION_LECTURA_OFFLINE_V81.md), [evidencia/checkpoint](evidencias/CANCELACION_LECTURA_R334.json). Verificación e inventario conservan originales; #407 pendiente, sin merge/Render.

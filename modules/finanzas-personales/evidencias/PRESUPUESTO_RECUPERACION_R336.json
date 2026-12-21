@@ -1,0 +1,33 @@
+{
+  "ejecucion": "r336",
+  "ambito": "Finanzas Personales V81",
+  "entradaSha": "621d4d1890a35198b316fcd295396652da9955f0",
+  "entradaArbol": "97f12d8142f809be447d62953e805bfa7c726e8e",
+  "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "pr": 389,
+  "issue407": "abierto/cuatro comentarios históricos sin nueva evidencia independiente",
+  "bloques": 1,
+  "pruebasNuevas": 20,
+  "dirigida": {
+    "pass": 71,
+    "fail": 0,
+    "durationMs": 3339.219997
+  },
+  "ciPersonalLocal": {
+    "pass": 349,
+    "skip": 4,
+    "fail": 0,
+    "durationMs": 5111.345755
+  },
+  "localFinal": "en curso",
+  "fixtureNativa": "15TAP existentes reforzados; pendiente CI exacta",
+  "gateLiberacionExit": 1,
+  "ciFuente": "pendiente",
+  "ciCheckpoint": "pendiente",
+  "merge": false,
+  "renderDesplegado": false,
+  "certificaCustodiaIndependiente": false,
+  "rpoProduccionMs": null,
+  "rtoProduccionMs": null,
+  "siguientePaso": "Confirmar CI; revisar matriz de aceptación/requisitos operativos y evidencia independiente real #407."
+}
