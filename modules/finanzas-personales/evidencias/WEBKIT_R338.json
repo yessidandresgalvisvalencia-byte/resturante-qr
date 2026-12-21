@@ -30,7 +30,57 @@
     "browserEjecutado": false,
     "motivo": "binarios no instalados"
   },
-  "ciFuente": null,
+  "ciFuente": {
+    "sha": "ae6bc34ba6b318597b77c7df2371fddcc9700a26",
+    "arbol": "1c352fe3237aac557186e13a5b71b3a8259f2228",
+    "padre": "2265cee8ba0522c5a65ff7feac450da120c3a81d",
+    "publicacion": {
+      "lease": true,
+      "force": false,
+      "arbolLocalRemotoIgual": true
+    },
+    "v81Run": 50765265425,
+    "seguridadRun": 50765265466,
+    "intento": 1,
+    "conclusion": "success",
+    "modulo": {
+      "aprobadas": 4663,
+      "omitidas": 9,
+      "fallos": 0,
+      "duracionMs": 266663.725366
+    },
+    "core": 85,
+    "contratos": 61,
+    "browserJob": 156654328538,
+    "chromium": {
+      "aprobadas": 18,
+      "fallos": 0,
+      "duracionMs": 126942.769101
+    },
+    "webkit": {
+      "aprobadas": 5,
+      "fallos": 0,
+      "duracionMs": 5832.367195
+    },
+    "mongoJob": 156654328788,
+    "mongo": {
+      "aprobadas": 117,
+      "duracionMs": 144788.954248
+    },
+    "backend": {
+      "aprobadas": 33,
+      "duracionMs": 94376.283536
+    },
+    "nativo": {
+      "aprobadas": 15,
+      "duracionMs": 12537.393141
+    },
+    "npmProduccionConocidas": 0,
+    "npmDesarrolloModeradasPendientes": 2,
+    "jobsV81": 8,
+    "jobsSeguridad": 4,
+    "omisionesBrowser": 0
+  },
   "preservacion": {
     "workflowSha256": "6bae948522560b53d98f0580f6a61b3300a745b21e2f8fb4197ecc80e8938009",
     "workflowBlob": "fd6551f27928213feaab82040f8ffb5fe5235a1b",
@@ -51,5 +101,72 @@
     "Tres conflictos con base real; reconciliacion compartida fuera de alcance",
     "Dispositivos fisicos y aceptacion integral pendientes"
   ],
-  "siguiente": "Ejecutar CI del SHA publicado, verificar Chromium18 y WebKit5 con capturas; conservar fallos y corregir sin debilitar gates. Luego checkpoint con SHA y resultados."
+  "siguiente": "Verificar HEAD/base/CI al retomar; avanzar aceptación operativa con custodio/roles/backups/retención/restauración reales y dispositivos físicos. Reconciliar tres conflictos compartidos sólo con alcance autorizado, sin descartar cambios de base ni merge artificial. No repetir cobertura ya cerrada ni desplegar parcial.",
+  "observacionesBrowserCI": {
+    "source": "ae6bc34ba6b318597b77c7df2371fddcc9700a26",
+    "tree": "1c352fe3237aac557186e13a5b71b3a8259f2228",
+    "webkit": {
+      "motor": "webkit",
+      "version": "26.5",
+      "playwright": "1.62.1",
+      "escenarios": 4,
+      "anchos": [
+        390,
+        768,
+        1440
+      ],
+      "browserCerrado": true,
+      "red": "interceptada",
+      "datos": "sinteticos",
+      "backendReal": false,
+      "dispositivosFisicos": false,
+      "certificaSafariProduccion": false,
+      "habilitaProduccion": false
+    },
+    "capturas": {
+      "capturas": [
+        {
+          "file": "recuperacion-390-aplicada.png",
+          "bytes": 261810,
+          "sha256": "09e402b46ca8f09e927b71037ae4c21e11b4624f3f0308639fa600c36c8402bf"
+        },
+        {
+          "file": "recuperacion-768-ANULACION_SUPERADA.png",
+          "bytes": 247963,
+          "sha256": "32fea845307d1fc0584e710fc1d49e97c5b4a4aec871479609c5afb556066e98"
+        },
+        {
+          "file": "recuperacion-1440-CALENDARIO_NO_VIGENTE.png",
+          "bytes": 234665,
+          "sha256": "8fa4307594074bb5ddbb35bd3aa13a2c5d482b0921eddf31f8c7fcec7228747e"
+        },
+        {
+          "file": "recuperacion-390-recibo-ajeno.png",
+          "bytes": 268206,
+          "sha256": "9423910950c38f99114d49b656f15d4c02732e9db2cd56c0372215e4c5ed9294"
+        }
+      ],
+      "datos": "sinteticos"
+    },
+    "artifact": {
+      "id": 17422446583,
+      "name": "fp-recuperacion-browser-ae6bc34ba6b318597b77c7df2371fddcc9700a26",
+      "size_in_bytes": 13477093,
+      "url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/17422446583",
+      "archive_download_url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/17422446583/zip",
+      "expired": false,
+      "created_at": "2026-12-21T09:03:02Z",
+      "expires_at": "2026-12-28T09:03:01Z",
+      "updated_at": "2026-12-21T09:03:02Z",
+      "digest": "sha256:7a774afcc6a3f0b251db6371d04c23884eea013eef71a63b7aef23aff3a06ef6",
+      "workflow_run": {
+        "id": 50765265425,
+        "repository_id": 1175653258,
+        "head_repository_id": 1175653258,
+        "head_branch": "integration/fp-hormiga-clasificacion-credito-v81",
+        "head_sha": "ae6bc34ba6b318597b77c7df2371fddcc9700a26"
+      }
+    }
+  },
+  "checkpointDocumental": "Hijo de fuente; identidad en Git y PR. CI propio consultable por ese SHA, no autoacreditado antes de publicar."
 }
