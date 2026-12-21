@@ -3,7 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises"), path = require("node:path"), crypto = require("node:crypto");
 const modulo = process.env.FP_PLAYWRIGHT_MODULE || "playwright";
-const {webkit} = require(modulo);
+const {webkit,chromium} = require(modulo);
 const {escenario, CASOS_RECUPERACION} = require("./recuperacion-cuotas.escenario.cjs");
 
 test("recuperación Personal en WebKit: recibo perdido, cierre, aislamiento y tres tamaños", {timeout:120000}, async t => {
@@ -52,4 +52,54 @@ test("recuperación Personal en WebKit: recibo perdido, cierre, aislamiento y tr
     certificaSafariProduccion:false,
     habilitaProduccion:false
   }));
+});
+
+const {escenarioRestitucion} = require("./restitucion-portable.escenario.cjs");
+test("copias de restitución Personal entre Chromium y WebKit conservan originales y no reenvían caja", {timeout:120000}, async t => {
+  let chrome, wk;
+  const evidencia = process.env.FP_BROWSER_EVIDENCE_DIR;
+  const casos = [
+    {origen:"chromium",destino:"webkit",ancho:390,cierre:false},
+    {origen:"chromium",destino:"webkit",ancho:768,cierre:true},
+    {origen:"webkit",destino:"chromium",ancho:1440,cierre:false},
+    {origen:"webkit",destino:"chromium",ancho:390,cierre:true}
+  ];
+  const completados = [];
+  let versiones;
+  try {
+    chrome = await chromium.launch({headless:true});
+    wk = await webkit.launch({headless:true});
+    assert.equal(chrome.browserType().name(),"chromium");
+    assert.equal(wk.browserType().name(),"webkit");
+    versiones = {chromium:chrome.version(),webkit:wk.version()};
+    const motores = {chromium:chrome,webkit:wk};
+    for (const caso of casos) {
+      await t.test(JSON.stringify(caso), async () => {
+        if (evidencia) process.env.FP_BROWSER_EVIDENCE_DIR = path.join(evidencia,"cruces",`${caso.origen}-${caso.destino}-${caso.cierre?"cierre":"aplicada"}-${caso.ancho}`);
+        try {
+          await escenarioRestitucion(motores[caso.origen],caso.ancho,caso.cierre,motores[caso.destino]);
+          completados.push(caso);
+          console.log("FP_COPIA_CRUZADA_CASO_R339",JSON.stringify({...caso,descargaReal:true,importacionInciertaConservada:true,reimportacionSinRetroceso:true,origenLiteral:true,red:"interceptada",datos:"sinteticos"}));
+        } finally {
+          if (evidencia===undefined) delete process.env.FP_BROWSER_EVIDENCE_DIR;
+          else process.env.FP_BROWSER_EVIDENCE_DIR = evidencia;
+        }
+      });
+    }
+  } finally {
+    const cierres = await Promise.allSettled([chrome,wk].filter(Boolean).map(b=>b.close()));
+    assert.ok(cierres.every(c=>c.status==="fulfilled"),"Los dos motores deben cerrar antes del resultado final");
+  }
+  assert.equal(completados.length,casos.length);
+  if (evidencia) {
+    const capturas = [];
+    for (const caso of casos) {
+      const file = path.join("cruces",`${caso.origen}-${caso.destino}-${caso.cierre?"cierre":"aplicada"}-${caso.ancho}`,`restitucion-v81-${caso.ancho}.png`);
+      const png = await fs.readFile(path.join(evidencia,file));
+      assert.ok(png.length>8&&png.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));
+      capturas.push({file,motorCaptura:caso.origen,bytes:png.length,sha256:crypto.createHash("sha256").update(png).digest("hex")});
+    }
+    console.log("FP_COPIAS_CRUZADAS_CAPTURAS_R339",JSON.stringify({capturas,datos:"sinteticos"}));
+  }
+  console.log("FP_COPIAS_CRUZADAS_R339",JSON.stringify({casos:completados,versiones,playwright:require(modulo+"/package.json").version,navegadoresCerrados:true,cifrado:"AES-256-GCM",soloGETExplicitoTrasInstalacion:true,backendReal:false,dispositivosFisicos:false,certificaCustodiaIndependiente:false,habilitaProduccion:false}));
 });

@@ -1,3 +1,5 @@
+> r339: [copias cifradas entre motores](COPIAS_CRUZADAS_MOTORES_V81.md), [evidencia/checkpoint](evidencias/COPIAS_CRUZADAS_R339.json). Cuatro casos de recuperación cruzada; CI exacto pendiente. #407/base compartida/dispositivos pendientes; sin merge/Render.
+
 > r338: [recuperación WebKit](RECUPERACION_WEBKIT_V81.md), [evidencia/checkpoint](evidencias/WEBKIT_R338.json). Fuente `ae6bc34`, CI12/12 intento1; Chromium18/WebKit5, cuatro escenarios sintéticos. Safari físico/#407/base compartida pendientes. Sin merge/Render.
 
 > r337: [base real y conflictos de integración](INTEGRACION_BASE_REAL_V81.md), [evidencia](evidencias/INTEGRACION_BASE_REAL_R337.json). Base git/ref1bc33d8 frente a SHA histórico del PR652126a; tres conflictos compartidos pendientes. Cero bloques funcionales nuevos; sin merge/Render.
