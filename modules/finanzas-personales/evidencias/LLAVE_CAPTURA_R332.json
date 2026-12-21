@@ -25,5 +25,110 @@
       "skipped": 4,
       "durationMs": 4793.449239
     }
+  },
+  "fuente": {
+    "sha": "dc3aa24562cbbed5c5a4ae1f4c5cdd22124593b9",
+    "tree": "fdb568f179690e9f225f6057bb60ae573fef4f62",
+    "lease": true,
+    "force": false
+  },
+  "nativo": {
+    "cambioTrasListIndexesReal": true,
+    "capturaArchivadaConLlaveInicial": true,
+    "llaveLlamadorNoReescrita": true,
+    "verificado": true,
+    "colecciones": 68,
+    "documentos": 4,
+    "certificaCustodiaIndependiente": false
+  },
+  "ci": {
+    "runs": [
+      50717327291,
+      50717327304
+    ],
+    "jobs": [
+      {
+        "id": 156501366595,
+        "name": "evaluar-remediacion-restante-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 156501366912,
+        "name": "mongo-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 156501366948,
+        "name": "mongo-privileges-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 156501366957,
+        "name": "test-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 156501366960,
+        "name": "probar-parche-proxy-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 156501366974,
+        "name": "redis-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 156501367015,
+        "name": "probar-parches-http-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 156501367045,
+        "name": "browser-recuperacion-personal-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 156501366318,
+        "name": "auditoria-dependencias",
+        "conclusion": "success"
+      },
+      {
+        "id": 156501366550,
+        "name": "concurrencia-mongo",
+        "conclusion": "success"
+      },
+      {
+        "id": 156501366588,
+        "name": "pruebas-financieras",
+        "conclusion": "success"
+      },
+      {
+        "id": 156501366593,
+        "name": "auditoria-desarrollo",
+        "conclusion": "success"
+      }
+    ],
+    "resultado": "12/12, SHA exacto, intento1",
+    "modulo": {
+      "tests": 4594,
+      "pass": 4585,
+      "skipped": 9,
+      "fail": 0,
+      "durationMs": 193826.584162
+    },
+    "mongo": {
+      "pass": 117,
+      "durationMs": 175370.481724
+    },
+    "backend": {
+      "pass": 33,
+      "durationMs": 104440.409985
+    },
+    "fixture": {
+      "pass": 15,
+      "durationMs": 14636.071801
+    },
+    "vulnerabilidadesProduccion": 0,
+    "moderadasDesarrollo": 2
   }
 }
