@@ -103,3 +103,22 @@ test("copias de restitución Personal entre Chromium y WebKit conservan original
   }
   console.log("FP_COPIAS_CRUZADAS_R339",JSON.stringify({casos:completados,versiones,playwright:require(modulo+"/package.json").version,navegadoresCerrados:true,cifrado:"AES-256-GCM",soloGETExplicitoTrasInstalacion:true,backendReal:false,dispositivosFisicos:false,certificaCustodiaIndependiente:false,habilitaProduccion:false}));
 });
+
+const comprobarRechazos=require("./rechazos-copia-portable.browser-helper.cjs");
+test("copias Personal no verificables se rechazan en ambos motores sin reemplazar originales",{timeout:120000},async t=>{
+ let chrome,wk,versiones;
+ const evidencia=process.env.FP_BROWSER_EVIDENCE_DIR,completados=[];
+ const casos=[{origen:"chromium",destino:"webkit",ancho:390,cierre:false},{origen:"webkit",destino:"chromium",ancho:768,cierre:true}];
+ try{
+  chrome=await chromium.launch({headless:true});wk=await webkit.launch({headless:true});
+  assert.equal(chrome.browserType().name(),"chromium");assert.equal(wk.browserType().name(),"webkit");
+  versiones={chromium:chrome.version(),webkit:wk.version()};const motores={chromium:chrome,webkit:wk};
+  for(const caso of casos)await t.test(JSON.stringify(caso),async()=>{
+   if(evidencia)process.env.FP_BROWSER_EVIDENCE_DIR=path.join(evidencia,"rechazos",caso.origen+"-"+caso.destino);
+   try{await escenarioRestitucion(motores[caso.origen],caso.ancho,caso.cierre,motores[caso.destino],comprobarRechazos);completados.push(caso);}
+   finally{if(evidencia===undefined)delete process.env.FP_BROWSER_EVIDENCE_DIR;else process.env.FP_BROWSER_EVIDENCE_DIR=evidencia;}
+  });
+ }finally{const cierres=await Promise.allSettled([chrome,wk].filter(Boolean).map(b=>b.close()));assert.ok(cierres.every(c=>c.status==="fulfilled"),"Ambos motores deben cerrar");}
+ assert.equal(completados.length,2);
+ console.log("FP_RECHAZOS_MOTORES_R340",JSON.stringify({casos:completados,versiones,playwright:require(modulo+"/package.json").version,rechazosVerificados:10,navegadoresCerrados:true,recuperacionValidaPosterior:true,backendReal:false,dispositivosFisicos:false,certificaCustodiaIndependiente:false,habilitaProduccion:false}));
+});

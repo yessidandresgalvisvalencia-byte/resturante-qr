@@ -1,0 +1,82 @@
+{
+  "ejecucion": "r340",
+  "fechaColombia": "2026-12-21",
+  "entrada": "14594c0ab1744b1e4bc1d6198638fee241cd81da",
+  "arbolEntrada": "260a6a295dffecd738cf8fd27a54276c3ac5d2cc",
+  "baseReal": "1bc33d8518ef7f3d319f98126cbc87540a47fba4",
+  "baseHistoricaPR": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "pr389": "abierto sin merge",
+  "issue407": "abierto, cuatro comentarios históricos sin evidencia nueva",
+  "bloque": "rechazo conservador de copias en motores reales antes de recuperación válida",
+  "funcionesFinancierasNuevas": 0,
+  "casos": [
+    "FRASE_INCORRECTA",
+    "ARCHIVO_INCOMPLETO",
+    "VERSION_NO_COMPATIBLE",
+    "OTRO_PROPIETARIO",
+    "DIARIO_EXISTENTE"
+  ],
+  "direcciones": [
+    {
+      "origen": "chromium",
+      "destino": "webkit",
+      "ancho": 390,
+      "cierre": false
+    },
+    {
+      "origen": "webkit",
+      "destino": "chromium",
+      "ancho": 768,
+      "cierre": true
+    }
+  ],
+  "local": {
+    "dirigidas": {
+      "aprobadas": 39,
+      "fallos": 0,
+      "duracionMs": 2047.632306
+    },
+    "ciPersonal": {
+      "aprobadas": 349,
+      "omitidas": 4,
+      "fallos": 0,
+      "duracionMs": 2332.292257
+    },
+    "enforceExit": 1,
+    "browserEjecutado": false,
+    "suiteCompletaRepetida": false,
+    "motivo": "Cambios exclusivamente de ensayos browser; motores/suite completa se verificarán en CI exacto"
+  },
+  "conservacion": {
+    "helperAnteriorSha256": "e155b08407400ee27bad437dd26471d5074f8ce2419bec5890b9ff4ebe2a6fda",
+    "helperReconstruible": true,
+    "hookOptativoSinCambioEnEscenariosPrevios": true,
+    "webkitPrevioLiteral": true,
+    "workflowBlobSinCambios": "fd6551f27928213feaab82040f8ffb5fe5235a1b",
+    "lockBlobSinCambios": "6452733ea98a9eca283886ae4ae32986dcaf0199",
+    "selectorHtmlBlobSinCambios": "1d6573a700549c18e27be1dd7fda7de00bc356c9",
+    "backendBlobSinCambios": "bb3c9bdcd09fb02f2467a2582301ae3d7b838fb4",
+    "chromiumSinCambios": true,
+    "productoSinCambios": true,
+    "limitesSinCambios": true
+  },
+  "ciFuente": null,
+  "esperado": {
+    "chromiumTAP": 18,
+    "webkitTAP": 13,
+    "secuenciasNuevas": 2,
+    "rechazos": 10,
+    "capturasDeRechazoDestino": 10
+  },
+  "produccion": false,
+  "custodiaIndependiente": false,
+  "dispositivosFisicos": false,
+  "rpoProduccion": null,
+  "rtoProduccion": null,
+  "bloqueos": [
+    "#407: custodio, roles/índices y recuperación operativa independientes reales pendientes",
+    "Tres conflictos con base real en archivos compartidos fuera de alcance Personal",
+    "Dispositivos físicos y aceptación integral pendientes"
+  ],
+  "siguiente": "Publicar con lease y árbol idéntico. Verificar CI exacto y diez rechazos más recuperación válida posterior, Chromium18/WebKit13. Conservar fallos; corregir sin relajar controles. Checkpoint hijo con SHA/evidencias. Sin merge ni Render."
+}

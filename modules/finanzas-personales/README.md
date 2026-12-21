@@ -1,3 +1,5 @@
+> r340: [rechazos de copias entre motores](RECHAZO_COPIAS_MOTORES_V81.md), [evidencia/checkpoint](evidencias/RECHAZOS_COPIAS_R340.json). Diez rechazos y recuperación válida posterior previstos; CI exacto pendiente. #407/base compartida/físicos pendientes; sin merge/Render.
+
 > r339: [copias cifradas entre motores](COPIAS_CRUZADAS_MOTORES_V81.md), [evidencia/checkpoint](evidencias/COPIAS_CRUZADAS_R339.json). Fuente `88fae52`, CI12/12 intento1; cuatro cruces, Chromium18/WebKit10. #407/base compartida/dispositivos pendientes; sin merge/Render.
 
 > r338: [recuperación WebKit](RECUPERACION_WEBKIT_V81.md), [evidencia/checkpoint](evidencias/WEBKIT_R338.json). Fuente `ae6bc34`, CI12/12 intento1; Chromium18/WebKit5, cuatro escenarios sintéticos. Safari físico/#407/base compartida pendientes. Sin merge/Render.
