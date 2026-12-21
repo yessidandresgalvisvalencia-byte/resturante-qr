@@ -1,4 +1,4 @@
-> r330: [cancelación del cotejo de recuperación y checkpoint](CANCELACION_COTEJO_RECUPERACION_V81.md), [evidencia](evidencias/CANCELACION_COTEJO_R330.json). Señal/límite compartidos durante las lecturas; conserva copia y espera operaciones en vuelo. CI exacta pendiente.
+> r330: [cancelación del cotejo de recuperación y checkpoint](CANCELACION_COTEJO_RECUPERACION_V81.md), [evidencia](evidencias/CANCELACION_COTEJO_R330.json). Señal/límite compartidos durante las lecturas; conserva copia y espera operaciones en vuelo. CI fuente12/12; #407/estabilidad pendientes.
 
 > r329: [inventarios de índices del respaldo en pares y checkpoint](INDICES_RESPALDO_EN_PARES_V81.md), [evidencia](evidencias/INDICES_PARES_R329.json). Conserva cotejos/snapshot y espera lectores ante fallos; CI fuente12/12, estabilidad/#407 pendientes.
 
