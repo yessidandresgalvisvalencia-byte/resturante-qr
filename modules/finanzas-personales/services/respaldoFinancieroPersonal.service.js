@@ -83,8 +83,10 @@ async function indicesAcotados(coleccion,comprobar=()=>{}){
  }catch{throw problema("Inventario de índices no verificable; conservar fuentes y destino sin reparar");}
 }
 const {leerIndicesEnPares}=require("./lecturaIndicesRespaldoPersonal.service");
-async function catalogo(db){
+async function catalogo(db,comprobar=()=>{}){
+ comprobar();
  const rows=await db.listCollections({name:{$in:COLECCIONES}},{nameOnly:false,maxTimeMS:5000}).toArray();
+ comprobar();
  if(rows.length!==COLECCIONES.length||rows.some(c=>c.type!=="collection"||Object.keys(c.options||{}).length))
   throw problema("Se requieren todas las colecciones ordinarias del alcance sin opciones especiales");
  return BSON.EJSON.stringify(rows.map(c=>({nombre:c.name,uuid:c.info?.uuid})).sort((a,b)=>a.nombre.localeCompare(b.nombre)),{relaxed:false});
@@ -96,39 +98,43 @@ function verificarCoberturaProtegida({colecciones=COLECCIONES,protegidas=require
  if(!lista(colecciones)||!lista(protegidas)||!lista(referencias)||[...protegidas,...referencias].some(n=>!colecciones.includes(n)))throw problema("Manifiesto no cubre todo el historial protegido");
  return{version:1,colecciones:colecciones.length,historialProtegido:protegidas.length,referenciasRecuperacion:referencias.length,coberturaProtegidaCompleta:true,certificaRespaldoCompletoAplicacion:false};
 }
-async function crearRespaldo({cliente,base,clave,retenerHasta}){
+async function crearRespaldo({cliente,base,clave,retenerHasta,signal,presupuestoMs,limiteMonotonicoMs}){
  claveValida(clave);clave=Buffer.from(clave);
+ const conControl=signal!==undefined||presupuestoMs!==undefined||limiteMonotonicoMs!==undefined;let control;const comprobar=()=>control?.comprobar();
  try{
+ if(conControl)control=require("./controlEnsayoRecuperacionPersonal.service").crear({signal,presupuestoMs,limiteMonotonicoMs});comprobar();
  verificarCoberturaProtegida();Politica.verificarClasificacion({colecciones:COLECCIONES});
  if(!cliente||typeof base!=="string"||!base||!iso(retenerHasta)||Date.parse(retenerHasta)<=Date.now())
   throw problema("Conexión, base y retención explícitas requeridas");
- const inicio=new Date(),t=performance.now(),db=cliente.db(base),antes=await catalogo(db),indices=await leerIndicesEnPares(db,COLECCIONES,indicesAcotados);
- const session=cliente.startSession();let colecciones;
+ const inicio=new Date(),t=performance.now(),db=cliente.db(base),antes=await catalogo(db,comprobar),indices=await leerIndicesEnPares(db,COLECCIONES,c=>indicesAcotados(c,comprobar),comprobar);
+ comprobar();const session=cliente.startSession();let colecciones;
  try{
   await session.withTransaction(async()=>{
+   comprobar();
    const resultado=[];let bytes=0;
-   for(const [i,nombre] of COLECCIONES.entries()){
+   for(const [i,nombre] of COLECCIONES.entries()){comprobar();
     const cursor=db.collection(nombre).find({},{session,raw:true,limit:MAX_DOCS+1,maxTimeMS:5000}).sort({_id:1});
     const hash=crypto.createHash("sha256"),documentos=[];
-    try{for await(const raw of cursor){
+    try{for await(const raw of cursor){comprobar();
      if(!Buffer.isBuffer(raw)||documentos.length>=MAX_DOCS)throw problema("Lectura de respaldo incompleta o no BSON");
      bytes+=raw.length;if(bytes>MAX_BYTES)throw problema("Respaldo supera capacidad verificable");
-     hash.update(raw);documentos.push(raw.toString("base64"));
-    }}finally{await cursor.close();}
+     hash.update(raw);documentos.push(raw.toString("base64"));comprobar();
+    }}finally{await cursor.close();}comprobar();
     resultado.push({nombre,indices:indices[i],documentos,hash:hash.digest("hex")});
    }
    colecciones=resultado;
   },{readConcern:{level:"snapshot"},readPreference:"primary"});
- }finally{await session.endSession();}
- if(antes!==await catalogo(db))throw problema("El catálogo cambió durante la captura");
- const indicesFinales=await leerIndicesEnPares(db,COLECCIONES,indicesAcotados);
+ }finally{await session.endSession();}comprobar();
+ if(antes!==await catalogo(db,comprobar))throw problema("El catálogo cambió durante la captura");
+ const indicesFinales=await leerIndicesEnPares(db,COLECCIONES,c=>indicesAcotados(c,comprobar),comprobar);
  for(let i=0;i<COLECCIONES.length;i++)if(JSON.stringify(indices[i])!==JSON.stringify(indicesFinales[i]))
   throw problema("Los índices cambiaron durante la captura");
  const fin=new Date(),payload={version:VERSION_ACTUAL,inicio:inicio.toISOString(),fin:fin.toISOString(),retenerHasta,colecciones};
- const archivo=cifrar(payload,clave);
+ comprobar();const archivo=cifrar(payload,clave);comprobar();
  return {archivo,resumen:{sha256:sha(archivo),colecciones:colecciones.length,documentos:colecciones.reduce((n,c)=>n+c.documentos.length,0),
   bytes:archivo.length,capturaMs:Math.ceil(performance.now()-t),retenerHasta,certificaCustodiaIndependiente:false}};
- }finally{clave.fill(0);}
+ }catch(e){if(conControl)throw problema("Captura no confirmada; conservar fuentes y archivos");throw e;}
+ finally{clave.fill(0);try{control?.comprobar();}catch{throw problema("Captura no confirmada; conservar fuentes y archivos");}finally{control?.liberar();}}
 }
 function validarDestino(uri,env=process.env.NODE_ENV){
  let u;try{u=new URL(uri);}catch{throw problema("Destino de ensayo inválido");}

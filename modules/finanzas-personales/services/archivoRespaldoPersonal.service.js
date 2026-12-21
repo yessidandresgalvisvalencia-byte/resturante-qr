@@ -21,39 +21,42 @@ async function carpeta(directorio){
  try{const actual=await fd.stat();if(!privado(actual,"isDirectory")||actual.ino!==st.ino||actual.dev!==st.dev)throw falla();return fd;}catch(e){await fd.close();throw e;}
 }
 const estable=(a,b)=>privado(b,"isFile")&&["dev","ino","size","mtimeMs","ctimeMs"].every(k=>a[k]===b[k]);
-async function leer(directorio,id,clave,sincronizar=false){
+async function leer(directorio,id,clave,sincronizar=false,comprobar=()=>{}){
+ comprobar();
  // NONBLOCK evita esperar al abrir una tubería antes de poder rechazar su tipo.
  const fd=await fs.open(path.join(directorio,id+".gruk-backup"),C.O_RDONLY|C.O_NOFOLLOW|C.O_NONBLOCK);
  try{
-  const st=await fd.stat();if(!privado(st,"isFile")||!Number.isSafeInteger(st.size)||st.size<1||st.size>MAX)throw falla();
+  const st=await fd.stat();comprobar();if(!privado(st,"isFile")||!Number.isSafeInteger(st.size)||st.size<1||st.size>MAX)throw falla();
   // Tamaño fijo validado; nunca readFile sobre un objeto que pueda crecer.
   const archivo=Buffer.alloc(st.size);let pos=0;
-  while(pos<archivo.length){const {bytesRead}=await fd.read(archivo,pos,Math.min(1024*1024,archivo.length-pos),pos);if(!Number.isSafeInteger(bytesRead)||bytesRead<1||bytesRead>Math.min(1024*1024,archivo.length-pos))throw falla();pos+=bytesRead;}
+  while(pos<archivo.length){comprobar();const {bytesRead}=await fd.read(archivo,pos,Math.min(1024*1024,archivo.length-pos),pos);comprobar();if(!Number.isSafeInteger(bytesRead)||bytesRead<1||bytesRead>Math.min(1024*1024,archivo.length-pos))throw falla();pos+=bytesRead;}
   const extra=Buffer.alloc(1);if((await fd.read(extra,0,1,pos)).bytesRead!==0||!estable(st,await fd.stat())||hash(archivo)!==id)throw falla();
-  const p=autenticar(archivo,clave);
+  comprobar();const p=autenticar(archivo,clave);comprobar();
   // Sincronizar el mismo descriptor leído, no reabrir un nombre sustituible.
-  if(sincronizar){await fd.sync();if(!estable(st,await fd.stat()))throw falla();}
+  if(sincronizar){comprobar();await fd.sync();comprobar();if(!estable(st,await fd.stat()))throw falla();}
   // El descriptor leído y el nombre deben seguir identificando el mismo archivo.
   if(!estable(st,await fd.stat())||!estable(st,await fs.lstat(path.join(directorio,id+".gruk-backup"))))throw falla();
-  return{archivo,p};
- }finally{await fd.close();}
+  comprobar();return{archivo,p};
+ }finally{await fd.close();comprobar();}
 }
 
 const recibo=(id,archivo,p,repetido)=>({version:1,sha256:id,bytes:archivo.length,versionRespaldo:p.version,colecciones:p.colecciones.length,documentos:p.colecciones.reduce((n,c)=>n+c.documentos.length,0),retenerHasta:p.retenerHasta,repetido,verificado:true,sincronizadoLocal:true,certificaCustodiaIndependiente:false,certificaRetencionInmutable:false,certificaRpoProduccion:false});
-async function archivarRespaldo({directorio,archivo,clave}={}){
- let dir,fd,llave;try{
+async function archivarRespaldo({directorio,archivo,clave,signal,presupuestoMs,limiteMonotonicoMs}={}){
+ let dir,fd,llave,control;const comprobar=()=>control?.comprobar();try{
+  if(signal!==undefined||presupuestoMs!==undefined||limiteMonotonicoMs!==undefined)control=require("./controlEnsayoRecuperacionPersonal.service").crear({signal,presupuestoMs,limiteMonotonicoMs});comprobar();
   // Copia defensiva: un llamador no puede cambiar el búfer mientras se escribe.
   if(!Buffer.isBuffer(archivo)||!archivo.length||archivo.length>MAX)throw falla();
-  llave=copiarClave(clave);archivo=Buffer.from(archivo);const p=autenticar(archivo,llave),id=hash(archivo);dir=await carpeta(directorio);
+  llave=copiarClave(clave);archivo=Buffer.from(archivo);const p=autenticar(archivo,llave),id=hash(archivo);comprobar();dir=await carpeta(directorio);comprobar();
   let repetido=false;
   try{fd=await fs.open(path.join(directorio,id+".gruk-backup"),C.O_WRONLY|C.O_CREAT|C.O_EXCL|C.O_NOFOLLOW,0o600);}
   catch(e){if(e.code!=="EEXIST")throw e;repetido=true;}
-  if(!repetido){await fd.writeFile(archivo);await fd.sync();await fd.close();fd=null;}
-  const verificado=await leer(directorio,id,llave,true);
+  // Una escritura ya iniciada se espera y sincroniza antes de atender el aborto.
+  if(!repetido){comprobar();await fd.writeFile(archivo);await fd.sync();await fd.close();fd=null;comprobar();}
+  const verificado=await leer(directorio,id,llave,true,comprobar);
   if(!verificado.archivo.equals(archivo))throw falla();
-  await validarCarpetaAbierta(directorio,dir);
-  await dir.sync();await validarCarpetaAbierta(directorio,dir);return recibo(id,archivo,p,repetido);
- }catch{throw falla();}finally{if(llave)llave.fill(0);if(fd)await fd.close().catch(()=>{});if(dir)await dir.close().catch(()=>{});}
+  await validarCarpetaAbierta(directorio,dir);comprobar();
+  await dir.sync();comprobar();await validarCarpetaAbierta(directorio,dir);comprobar();return recibo(id,archivo,p,repetido);
+ }catch{throw falla();}finally{let falloCierre=false;if(llave)llave.fill(0);if(fd)try{await fd.close();}catch{falloCierre=true;}if(dir)try{await dir.close();}catch{falloCierre=true;}try{comprobar();}catch{falloCierre=true;}finally{control?.liberar();}if(falloCierre)throw falla();}
 }
 async function verificarArchivo({directorio,sha256,clave}={}){
  let dir,llave;try{if(typeof sha256!=="string"||!/^[a-f0-9]{64}$/.test(sha256))throw falla();llave=copiarClave(clave);dir=await carpeta(directorio);const r=await leer(directorio,sha256,llave);await validarCarpetaAbierta(directorio,dir);return{version:1,sha256,bytes:r.archivo.length,versionRespaldo:r.p.version,colecciones:r.p.colecciones.length,retenerHasta:r.p.retenerHasta,verificado:true,certificaRetencionInmutable:false,certificaCustodiaIndependiente:false};}catch{throw falla();}finally{if(llave)llave.fill(0);if(dir)await dir.close().catch(()=>{});}
@@ -120,7 +123,14 @@ async function ensayarRecuperacionArchivada({directorio,sha256,clave,uri,lector,
    requiereRevision:true,credencialesDistintas:true,autorizaBorrado:false,habilitaDDL:false,habilitaProduccion:false,certificaMigracion:false,certificaIntegridadFinanciera:false,certificaEstadoOperativo:false,certificaCustodiaIndependiente:false,certificaRpoProduccion:false,certificaRtoProduccion:false};
  }catch{throw error();}finally{let cierreFallido=false;if(cliente)try{await cliente.close();}catch{cierreFallido=true;}if(llave)llave.fill(0);for(const a of [authLectura,authRestauracion])if(a){a.username="";a.password="";}if(dir)try{await dir.close();}catch{cierreFallido=true;}try{control?.comprobar();}catch{cierreFallido=true;}finally{control?.liberar();}if(cierreFallido)throw error();}
 }
-async function capturarYArchivar({directorio,...opciones}={}){const r=await B.crearRespaldo(opciones);return{...await archivarRespaldo({directorio,archivo:r.archivo,clave:opciones.clave}),capturaMs:r.resumen.capturaMs};}
+async function capturarYArchivar({directorio,signal,presupuestoMs,limiteMonotonicoMs,...opciones}={}){
+ let control;const conControl=signal!==undefined||presupuestoMs!==undefined||limiteMonotonicoMs!==undefined,comprobar=()=>control?.comprobar();
+ try{
+  if(signal!==undefined||presupuestoMs!==undefined||limiteMonotonicoMs!==undefined)control=require("./controlEnsayoRecuperacionPersonal.service").crear({signal,presupuestoMs,limiteMonotonicoMs});comprobar();
+  const limites=control?{signal,presupuestoMs:control.presupuestoMs,limiteMonotonicoMs:control.limiteMonotonicoMs}:{};
+  const r=await B.crearRespaldo({...opciones,...limites});comprobar();const archivo=await archivarRespaldo({directorio,archivo:r.archivo,clave:opciones.clave,...limites});comprobar();return{...archivo,capturaMs:r.resumen.capturaMs};
+ }catch(e){if(conControl)throw falla();throw e;}finally{try{comprobar();}catch{throw falla();}finally{control?.liberar();}}
+}
 async function inventariarArchivos({directorio,clave,ahora=new Date()}={}){
  let dir,llave;try{
   if(!Buffer.isBuffer(clave)||clave.length!==32||!(ahora instanceof Date)||!Number.isFinite(ahora.getTime()))throw falla();

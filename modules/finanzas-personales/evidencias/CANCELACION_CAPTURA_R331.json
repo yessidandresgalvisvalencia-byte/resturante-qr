@@ -1,0 +1,41 @@
+{
+  "ejecucion": "r331",
+  "fechaColombia": "2026-12-20",
+  "entradaSha": "07569308d6b86e35ad81b4fb0ecc1e8caab95502",
+  "entradaTree": "3ead12c0921f13feeb3190ad61ada36ef3f64b24",
+  "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "entradaCI": 50698122110,
+  "alcance": "Cancelación cooperativa de captura Mongo y archivo privado, con mismo límite hasta cierre; sin borrar/reparar archivos existentes",
+  "validacionLocal": {
+    "nuevasUnidades": 26,
+    "dirigida": {
+      "tests": 132,
+      "pass": 132,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 2832.903424
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "skipped": 4,
+      "fail": 0,
+      "durationMs": 4324.046495
+    },
+    "suiteAmplia": {
+      "tests": 4589,
+      "pass": 4580,
+      "skipped": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "durationMs": 203556.854602
+    }
+  },
+  "nativo": "Subcaso nuevo previsto en fixture15TAP, lector real/aborto tras listIndexes, ningún archivo nuevo, fuente/archivo anterior conservados, captura posterior y repetición sin sobrescribir; pendiente SHA exacto",
+  "gateEnforceExit": 1,
+  "certificaCustodiaIndependiente": false,
+  "certificaRtoProduccion": false,
+  "habilitaProduccion": false,
+  "siguientePaso": "Confirmar CI exacta y evidencia nativa; revisar estabilidad de llave entre captura/archivo y continuar requisitos reales de #407; sin merge/Render hasta todos los criterios"
+}

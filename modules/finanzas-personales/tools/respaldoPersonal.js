@@ -22,7 +22,9 @@ function configuracion(args,env){
  const u=new URL(uri);
  if(u.hash||[...u.searchParams.keys()].some(k=>["tlsinsecure","tlsallowinvalidcertificates","tlsallowinvalidhostnames"].includes(k.toLowerCase()))||[...u.searchParams].some(([k,v])=>["tls","ssl"].includes(k.toLowerCase())&&v!=="true")||!((u.protocol==="mongodb+srv:"&&!u.port)||(u.protocol==="mongodb:"&&u.hostname==="127.0.0.1"&&u.port==="27018")))throw error();
  if(u.pathname!=="/"+base)throw error();
- return{modo:"capturar",directorio:env.PERSONAL_BACKUP_DIR,base,uri,retenerHasta};
+ const valor=env.PERSONAL_BACKUP_CAPTURA_PRESUPUESTO_MS;
+ if(valor!==undefined&&(typeof valor!=="string"||!/^[1-9][0-9]{0,4}$/.test(valor)||Number(valor)>60000))throw error();
+ return{modo:"capturar",directorio:env.PERSONAL_BACKUP_DIR,base,uri,retenerHasta,presupuestoMs:valor===undefined?60000:Number(valor)};
 }
 function leerClave(){
  const privado=s=>s.isFile()&&s.uid===process.getuid()&&s.size===32&&s.nlink===1&&(s.mode&0o7777)===0o600;
@@ -45,8 +47,9 @@ function leerCredencial(fd=4){
 }
 async function main(args=process.argv.slice(2),env=process.env,{signal}={}){
  const preflight=Array.isArray(args)&&args[0]==="preflight-indice-legado";
- let clave,cliente,restauradorAbierto=Array.isArray(args)&&args[0]==="ensayar-recuperacion",descriptorCerrado=preflight,credencialAbierta=preflight||Array.isArray(args)&&["reverificar-ensayo","cotejar-indice-ensayo","informar-conservacion-ensayo","ensayar-recuperacion"].includes(args[0]);try{
+ let clave,cliente,controlCaptura,restauradorAbierto=Array.isArray(args)&&args[0]==="ensayar-recuperacion",descriptorCerrado=preflight,credencialAbierta=preflight||Array.isArray(args)&&["reverificar-ensayo","cotejar-indice-ensayo","informar-conservacion-ensayo","ensayar-recuperacion"].includes(args[0]);const comprobar=()=>controlCaptura?.comprobar();try{
   const c=configuracion(args,env);
+  if(c.modo==="capturar"){controlCaptura=require("../services/controlEnsayoRecuperacionPersonal.service").crear({signal,presupuestoMs:c.presupuestoMs});comprobar();}
   if(c.modo==="preflight-indice-legado"){const auth=leerCredencial();fs.closeSync(4);credencialAbierta=false;try{const {MongoClient}=require("mongoose").mongo;cliente=new MongoClient(c.uri,{auth,authSource:c.base,directConnection:true,serverSelectionTimeoutMS:5000});await cliente.connect();return await require("../services/preflightIndiceLegadoActivoPersonal.service").inspeccionar({cliente,base:c.base});}finally{auth.username="";auth.password="";}}
   clave=leerClave();fs.closeSync(3);descriptorCerrado=true;
   if(c.modo==="ensayar-recuperacion"){const lector=leerCredencial();let restaurador;try{fs.closeSync(4);credencialAbierta=false;restaurador=leerCredencial(5);fs.closeSync(5);restauradorAbierto=false;return await A.ensayarRecuperacionArchivada({directorio:c.directorio,sha256:c.sha256,clave,uri:c.uri,lector,restaurador,confirmarDestinoNuevo:true,signal,presupuestoMs:c.presupuestoMs});}finally{lector.username="";lector.password="";if(restaurador){restaurador.username="";restaurador.password="";}}}
@@ -54,13 +57,13 @@ async function main(args=process.argv.slice(2),env=process.env,{signal}={}){
   if(c.modo==="inventariar")return await A.inventariarArchivos({directorio:c.directorio,clave});
   if(c.modo==="verificar")return await A.verificarArchivo({directorio:c.directorio,sha256:c.sha256,clave});
   const {MongoClient}=require("mongoose").mongo,{COLECCIONES}=require("../services/respaldoFinancieroPersonal.service");
-  cliente=new MongoClient(c.uri,{appName:"gruk-personal-backup",serverSelectionTimeoutMS:5000});await cliente.connect();
-  const db=cliente.db(c.base),estado=await db.command({connectionStatus:1,showPrivileges:true});validarLectura(estado,c.base,COLECCIONES);
-  return await A.capturarYArchivar({directorio:c.directorio,cliente,base:c.base,clave,retenerHasta:c.retenerHasta});
- }catch{throw error();}finally{if(restauradorAbierto)try{fs.closeSync(5);}catch{}if(credencialAbierta)try{fs.closeSync(4);}catch{}if(clave)clave.fill(0);if(!descriptorCerrado)try{fs.closeSync(3);}catch{}if(cliente)try{await cliente.close();}catch{throw error();}}
+  comprobar();cliente=new MongoClient(c.uri,{appName:"gruk-personal-backup",serverSelectionTimeoutMS:5000});await cliente.connect();comprobar();
+  const db=cliente.db(c.base),estado=await db.command({connectionStatus:1,showPrivileges:true});comprobar();validarLectura(estado,c.base,COLECCIONES);comprobar();
+  const r=await A.capturarYArchivar({directorio:c.directorio,cliente,base:c.base,clave,retenerHasta:c.retenerHasta,signal,presupuestoMs:c.presupuestoMs,limiteMonotonicoMs:controlCaptura.limiteMonotonicoMs});comprobar();return r;
+ }catch{throw error();}finally{let falloCierre=false;if(restauradorAbierto)try{fs.closeSync(5);}catch{}if(credencialAbierta)try{fs.closeSync(4);}catch{}if(clave)clave.fill(0);if(!descriptorCerrado)try{fs.closeSync(3);}catch{}if(cliente)try{await cliente.close();}catch{falloCierre=true;}try{comprobar();}catch{falloCierre=true;}finally{controlCaptura?.liberar();}if(falloCierre)throw error();}
 }
 async function ejecutarCLI(args=process.argv.slice(2),env=process.env){
- const control=Array.isArray(args)&&args[0]==="ensayar-recuperacion"?new AbortController():undefined,cancelar=()=>control?.abort();
+ const control=Array.isArray(args)&&["ensayar-recuperacion","capturar"].includes(args[0])?new AbortController():undefined,cancelar=()=>control?.abort();
  if(control){process.on("SIGINT",cancelar);process.on("SIGTERM",cancelar);}
  try{const r=await main(args,env,{signal:control?.signal});process.stdout.write(JSON.stringify(r)+"\n");if(r.estado==="REQUIERE_REVISION"||["preflight-indice-legado","cotejar-indice-ensayo","informar-conservacion-ensayo","ensayar-recuperacion"].includes(args[0])&&r.requiereRevision===true)process.exitCode=2;}
  catch{process.stderr.write("RESPALDO_OPERATIVO_RECHAZADO: conservar originales y revisar configuración\n");process.exitCode=1;}
