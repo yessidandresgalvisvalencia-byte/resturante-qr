@@ -506,6 +506,15 @@ jobs:
           FP_BROWSER_EVIDENCE_DIR: ${{ runner.temp }}/fp-browser-evidencias
           FP_BROWSER_LOG_SCREENSHOTS: '1'
         run: node --test test/finanzas-personales/browser/recuperacion.browser.cjs
+      - name: Instalar WebKit de ensayo Personal en el entorno aislado existente
+        if: ${{ !cancelled() }}
+        run: '"$RUNNER_TEMP/fp-browser/node_modules/.bin/playwright" install --with-deps webkit'
+      - name: Probar recuperacion Personal en WebKit con datos sinteticos
+        if: ${{ !cancelled() }}
+        env:
+          FP_PLAYWRIGHT_MODULE: ${{ runner.temp }}/fp-browser/node_modules/playwright
+          FP_BROWSER_EVIDENCE_DIR: ${{ runner.temp }}/fp-browser-evidencias/webkit
+        run: node --test test/finanzas-personales/browser/recuperacion-webkit.browser.cjs
       - name: Conservar capturas sinteticas
         if: always()
         uses: actions/upload-artifact@v4

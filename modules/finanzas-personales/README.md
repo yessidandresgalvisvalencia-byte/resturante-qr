@@ -1,3 +1,5 @@
+> r338: [recuperación WebKit](RECUPERACION_WEBKIT_V81.md), [evidencia/checkpoint](evidencias/WEBKIT_R338.json). Cuatro escenarios sintéticos en tres tamaños; CI exacto pendiente, Safari físico/#407 pendientes. Sin merge/Render.
+
 > r337: [base real y conflictos de integración](INTEGRACION_BASE_REAL_V81.md), [evidencia](evidencias/INTEGRACION_BASE_REAL_R337.json). Base git/ref1bc33d8 frente a SHA histórico del PR652126a; tres conflictos compartidos pendientes. Cero bloques funcionales nuevos; sin merge/Render.
 
 > r336: [presupuesto completo de recuperación](PRESUPUESTO_RECUPERACION_COMPLETO_V81.md), [evidencia/checkpoint](evidencias/PRESUPUESTO_RECUPERACION_R336.json). Límite desde antes de credenciales hasta cotejo final; #407 pendiente, sin merge/Render.
