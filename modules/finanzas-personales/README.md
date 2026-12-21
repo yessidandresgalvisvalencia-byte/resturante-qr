@@ -1,3 +1,5 @@
+> r335: [cancelación CLI de diagnóstico de ensayos](CANCELACION_CLI_DIAGNOSTICO_V81.md), [evidencia/checkpoint](evidencias/CANCELACION_CLI_DIAGNOSTICO_R335.json). Conserva originales y espera recursos; #407 pendiente, sin merge/Render.
+
 > r334: [cancelación de lectura offline](CANCELACION_LECTURA_OFFLINE_V81.md), [evidencia/checkpoint](evidencias/CANCELACION_LECTURA_R334.json). Verificación e inventario conservan originales; #407 pendiente, sin merge/Render.
 
 > r333: [cierre verificable de lectura de respaldos](CIERRE_LECTURA_ARCHIVO_V81.md), [evidencia/checkpoint](evidencias/CIERRE_LECTURA_R333.json). Ocho pruebas nuevas; #407 pendiente, sin merge/Render.

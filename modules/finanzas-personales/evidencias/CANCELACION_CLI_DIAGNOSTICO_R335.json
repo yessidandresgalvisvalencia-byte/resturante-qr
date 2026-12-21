@@ -1,0 +1,46 @@
+{
+  "ejecucion": "r335",
+  "ambito": "Finanzas Personales V81",
+  "entradaSha": "aa5c5323c4d9115f7dd342c91fd51ba9d3543026",
+  "entradaArbol": "ed9c4d670be22ff043b5c21d67f263a1c5daa1b1",
+  "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "pr": 389,
+  "issue407": "abierto/cuatro comentarios sin evidencia independiente nueva",
+  "bloques": 1,
+  "pruebasNuevas": 25,
+  "dirigida": {
+    "pass": 98,
+    "fail": 0,
+    "durationMs": 2700.284221
+  },
+  "fixtureNativa": "15TAP existentes reforzados, cuatro CLI con presupuesto explícito; pendiente CI",
+  "gateLiberacionExit": 1,
+  "ciFuente": "pendiente",
+  "ciCheckpoint": "pendiente",
+  "merge": false,
+  "renderDesplegado": false,
+  "certificaCustodiaIndependiente": false,
+  "rpoProduccionMs": null,
+  "rtoProduccionMs": null,
+  "siguientePaso": "Confirmar CI/nativo; revisar cierres/entradas de recuperación y requisitos independientes reales #407.",
+  "localInicial": {
+    "total": 4651,
+    "pass": 4639,
+    "fail": 3,
+    "skip": 9,
+    "durationMs": 226250.412726,
+    "motivo": "Arnés previo de reverificación: objeto esperado sin presupuesto y require relativo del nuevo control no resuelto. Corregidos sin relajar validaciones; suite completa se repite."
+  },
+  "ciPersonalLocal": {
+    "pass": 349,
+    "skip": 4,
+    "fail": 0,
+    "durationMs": 5152.48714
+  },
+  "dirigidaFinal": {
+    "pass": 105,
+    "fail": 0,
+    "durationMs": 2759.57801
+  },
+  "localFinal": "Suite amplia repetida en curso tras corregir sólo arnés; contrastar resultados antes de cerrar"
+}
