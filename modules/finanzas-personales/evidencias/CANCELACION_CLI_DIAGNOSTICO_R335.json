@@ -13,16 +13,70 @@
     "fail": 0,
     "durationMs": 2700.284221
   },
-  "fixtureNativa": "15TAP existentes reforzados, cuatro CLI con presupuesto explícito; pendiente CI",
+  "fixtureNativa": {
+    "marcador": "FP_DIAGNOSTICO_CLI_NATIVO_R335",
+    "modos": [
+      "preflight-indice-legado",
+      "reverificar-ensayo",
+      "cotejar-indice-ensayo",
+      "informar-conservacion-ensayo"
+    ],
+    "presupuestoDiagnosticoMs": 59000,
+    "credencialesFd4Privadas": true,
+    "cliConservaFuenteYArchivo": true,
+    "copiaAlteradaRechazadaSinReparar": true,
+    "habilitaProduccion": false,
+    "certificaCustodiaIndependiente": false
+  },
   "gateLiberacionExit": 1,
-  "ciFuente": "pendiente",
-  "ciCheckpoint": "pendiente",
+  "ciFuente": {
+    "estado": "success",
+    "intento": 1,
+    "v81Run": 50738935593,
+    "seguridadRun": 50738935557,
+    "jobsAprobados": 12,
+    "modulo": {
+      "total": 4651,
+      "pass": 4642,
+      "skip": 9,
+      "fail": 0,
+      "durationMs": 143088.080432
+    },
+    "nucleoPass": 85,
+    "contratosPass": 61,
+    "chromium": "success",
+    "mongoJob": 156569415968,
+    "mongo": {
+      "pass": 117,
+      "fail": 0,
+      "skip": 0,
+      "cancelled": 0,
+      "durationMs": 167312.825861
+    },
+    "backend": {
+      "pass": 33,
+      "fail": 0,
+      "skip": 0,
+      "cancelled": 0,
+      "durationMs": 116000.277495
+    },
+    "fixtureNativa": {
+      "pass": 15,
+      "fail": 0,
+      "skip": 0,
+      "cancelled": 0,
+      "durationMs": 17028.788958
+    },
+    "vulnerabilidadesConocidasProduccion": 0,
+    "moderadasDesarrolloPendientes": 2
+  },
+  "ciCheckpoint": "Hijo documental: confirmar CI propia tras publicar; identidad en Git/PR",
   "merge": false,
   "renderDesplegado": false,
   "certificaCustodiaIndependiente": false,
   "rpoProduccionMs": null,
   "rtoProduccionMs": null,
-  "siguientePaso": "Confirmar CI/nativo; revisar cierres/entradas de recuperación y requisitos independientes reales #407.",
+  "siguientePaso": "Revisar alcance del presupuesto de ensayar-recuperacion antes de FD3/FD4/FD5 y propagación de límite absoluto hasta API; continuar evidencia independiente real #407.",
   "localInicial": {
     "total": 4651,
     "pass": 4639,
@@ -42,5 +96,18 @@
     "fail": 0,
     "durationMs": 2759.57801
   },
-  "localFinal": "Suite amplia repetida en curso tras corregir sólo arnés; contrastar resultados antes de cerrar"
+  "localFinal": {
+    "total": 4651,
+    "pass": 4642,
+    "skip": 9,
+    "fail": 0,
+    "durationMs": 203883.545373
+  },
+  "fuenteSha": "f9f4757a659ce9b04703de6d62ce4cf8b0b09959",
+  "fuenteArbol": "0235778125936651e3831919be3460098a468cb9",
+  "publicacion": {
+    "lease": true,
+    "force": false,
+    "arbolLocalIgualRemoto": true
+  }
 }
