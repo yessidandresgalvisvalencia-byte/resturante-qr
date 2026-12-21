@@ -124,12 +124,13 @@ async function ensayarRecuperacionArchivada({directorio,sha256,clave,uri,lector,
  }catch{throw error();}finally{let cierreFallido=false;if(cliente)try{await cliente.close();}catch{cierreFallido=true;}if(llave)llave.fill(0);for(const a of [authLectura,authRestauracion])if(a){a.username="";a.password="";}if(dir)try{await dir.close();}catch{cierreFallido=true;}try{control?.comprobar();}catch{cierreFallido=true;}finally{control?.liberar();}if(cierreFallido)throw error();}
 }
 async function capturarYArchivar({directorio,signal,presupuestoMs,limiteMonotonicoMs,...opciones}={}){
- let control;const conControl=signal!==undefined||presupuestoMs!==undefined||limiteMonotonicoMs!==undefined,comprobar=()=>control?.comprobar();
+ let control,llave;const conControl=signal!==undefined||presupuestoMs!==undefined||limiteMonotonicoMs!==undefined,comprobar=()=>control?.comprobar();
  try{
   if(signal!==undefined||presupuestoMs!==undefined||limiteMonotonicoMs!==undefined)control=require("./controlEnsayoRecuperacionPersonal.service").crear({signal,presupuestoMs,limiteMonotonicoMs});comprobar();
+  llave=copiarClave(opciones.clave);
   const limites=control?{signal,presupuestoMs:control.presupuestoMs,limiteMonotonicoMs:control.limiteMonotonicoMs}:{};
-  const r=await B.crearRespaldo({...opciones,...limites});comprobar();const archivo=await archivarRespaldo({directorio,archivo:r.archivo,clave:opciones.clave,...limites});comprobar();return{...archivo,capturaMs:r.resumen.capturaMs};
- }catch(e){if(conControl)throw falla();throw e;}finally{try{comprobar();}catch{throw falla();}finally{control?.liberar();}}
+  const r=await B.crearRespaldo({...opciones,clave:llave,...limites});comprobar();const archivo=await archivarRespaldo({directorio,archivo:r.archivo,clave:llave,...limites});comprobar();return{...archivo,capturaMs:r.resumen.capturaMs};
+ }catch(e){if(conControl)throw falla();throw e;}finally{if(llave)llave.fill(0);try{comprobar();}catch{throw falla();}finally{control?.liberar();}}
 }
 async function inventariarArchivos({directorio,clave,ahora=new Date()}={}){
  let dir,llave;try{

@@ -1,0 +1,29 @@
+{
+  "ejecucion": "r332",
+  "entradaSha": "85cf543848b16a52f6d2578a855eb2710cb2aa12",
+  "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "nuevasUnidades": 5,
+  "alcance": "Copia propia de llave32bytes para captura y archivo, limpieza en finally; no reescribir búfer del llamador",
+  "gateEnforceExit": 1,
+  "habilitaProduccion": false,
+  "siguientePaso": "Confirmar CI exacta y caso nativo reforzado; requisitos reales #407 pendientes",
+  "local": {
+    "dirigida": {
+      "tests": 25,
+      "pass": 25,
+      "durationMs": 2165.198035
+    },
+    "modulo": {
+      "tests": 4594,
+      "pass": 4585,
+      "skipped": 9,
+      "fail": 0,
+      "durationMs": 212679.447267
+    },
+    "ciPersonal": {
+      "pass": 349,
+      "skipped": 4,
+      "durationMs": 4793.449239
+    }
+  }
+}

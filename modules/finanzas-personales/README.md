@@ -1,3 +1,5 @@
+> r332: [llave estable entre captura y archivo](LLAVE_CAPTURA_ESTABLE_V81.md), [evidencia/checkpoint](evidencias/LLAVE_CAPTURA_R332.json). CI exacta pendiente.
+
 > r331: [cancelación de captura y archivo de respaldos](CANCELACION_CAPTURA_ARCHIVO_V81.md), [evidencia/checkpoint](evidencias/CANCELACION_CAPTURA_R331.json). Conserva archivos completos/parciales y espera operaciones en vuelo; CI fuente12/12, #407/estabilidad pendientes.
 
 > r330: [cancelación del cotejo de recuperación y checkpoint](CANCELACION_COTEJO_RECUPERACION_V81.md), [evidencia](evidencias/CANCELACION_COTEJO_R330.json). Señal/límite compartidos durante las lecturas; conserva copia y espera operaciones en vuelo. CI fuente12/12; #407/estabilidad pendientes.
