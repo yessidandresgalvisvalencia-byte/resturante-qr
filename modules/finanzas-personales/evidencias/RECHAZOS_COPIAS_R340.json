@@ -60,7 +60,318 @@
     "productoSinCambios": true,
     "limitesSinCambios": true
   },
-  "ciFuente": null,
+  "ciFuente": {
+    "shaFuente": "5328c376cf3b31f0713f195d7c658f076d74608f",
+    "arbolFuente": "d2ea4605d360cddd1c6448de652d2c516f773f0d",
+    "v81Run": 50784301464,
+    "seguridadRun": 50784301384,
+    "seguridadConclusion": "success intento1 (2026-12-21)",
+    "primerIntento": {
+      "job": 156718342729,
+      "fechaUTC": "2026-12-21T10:54:48Z",
+      "conclusion": "failure",
+      "limiteMs": 180000,
+      "grupoDuracionMs": 180002.230641,
+      "tap": {
+        "total": 117,
+        "aprobadas": 112,
+        "fallos": 3,
+        "canceladas": 2,
+        "omitidas": 0,
+        "duracionMs": 184351.929477
+      },
+      "corte": {
+        "ms": 179995.939096,
+        "registrados": 102,
+        "esperados": 105,
+        "estados": {
+          "EN_COLA": 0,
+          "EN_CURSO": 1,
+          "TERMINADO": 101,
+          "ERROR": 0,
+          "CANCELADO": 0
+        },
+        "mayores": [
+          {
+            "caso": "M009",
+            "estado": "TERMINADO",
+            "registradoMs": 27914.590454999998,
+            "iniciadoMs": 27914.711994999998,
+            "finalizadoMs": 92469.882636,
+            "colaMs": 0.12154000000009546,
+            "ejecucionMs": 64555.170641
+          },
+          {
+            "caso": "M015",
+            "estado": "TERMINADO",
+            "registradoMs": 95053.556822,
+            "iniciadoMs": 95053.696408,
+            "finalizadoMs": 105559.871333,
+            "colaMs": 0.13958600000478327,
+            "ejecucionMs": 10506.174925
+          },
+          {
+            "caso": "M101",
+            "estado": "EN_CURSO",
+            "registradoMs": 169683.203469,
+            "iniciadoMs": 169683.297949,
+            "finalizadoMs": null,
+            "colaMs": 0.09447999999974854,
+            "ejecucionMs": 10312.342715000006
+          },
+          {
+            "caso": "M066",
+            "estado": "TERMINADO",
+            "registradoMs": 135328.960281,
+            "iniciadoMs": 135329.074931,
+            "finalizadoMs": 143224.372487,
+            "colaMs": 0.1146500000031665,
+            "ejecucionMs": 7895.297555999976
+          }
+        ]
+      },
+      "causaObservada": "Timeout del padre; subcaso TAP102 de backup (M101 en diagnóstico) cancelado; casos posteriores no pudieron iniciarse normalmente.",
+      "causaRaiz": "no acreditada; tiempos de callback no identifican CPU ni causa",
+      "backendNoEjecutado": true,
+      "nativo": {
+        "aprobadas": 15,
+        "duracionMs": 16913.84946
+      }
+    },
+    "reintento": {
+      "job": 160350610231,
+      "fechaColombia": "2026-12-25",
+      "intentoWorkflow": 2,
+      "solicitud": "Sólo job fallido; mismo SHA y código sin cambios",
+      "conclusion": "success",
+      "mongo": {
+        "aprobadas": 117,
+        "fallos": 0,
+        "canceladas": 0,
+        "omitidas": 0,
+        "duracionMs": 175356.383796
+      },
+      "backend": {
+        "aprobadas": 33,
+        "fallos": 0,
+        "canceladas": 0,
+        "omitidas": 0,
+        "duracionMs": 115832.365948
+      },
+      "nativo": {
+        "aprobadas": 15,
+        "fallos": 0,
+        "canceladas": 0,
+        "omitidas": 0,
+        "duracionMs": 18092.652671
+      },
+      "m009Ms": 65630.215714,
+      "causaRaizTimeoutResuelta": false,
+      "estabilidadAcreditada": false
+    },
+    "navegadores": {
+      "job": 156718342633,
+      "chromium": {
+        "aprobadas": 18,
+        "fallos": 0,
+        "omitidas": 0,
+        "duracionMs": 130689.765909
+      },
+      "webkit": {
+        "aprobadas": 13,
+        "fallos": 0,
+        "omitidas": 0,
+        "duracionMs": 30066.101094
+      },
+      "resultado": {
+        "casos": [
+          {
+            "origen": "chromium",
+            "destino": "webkit",
+            "ancho": 390,
+            "cierre": false
+          },
+          {
+            "origen": "webkit",
+            "destino": "chromium",
+            "ancho": 768,
+            "cierre": true
+          }
+        ],
+        "versiones": {
+          "chromium": "151.0.7922.34",
+          "webkit": "26.5"
+        },
+        "playwright": "1.62.1",
+        "rechazosVerificados": 10,
+        "navegadoresCerrados": true,
+        "recuperacionValidaPosterior": true,
+        "backendReal": false,
+        "dispositivosFisicos": false,
+        "certificaCustodiaIndependiente": false,
+        "habilitaProduccion": false
+      },
+      "rechazos": [
+        {
+          "motorDestino": "webkit",
+          "ancho": 390,
+          "casos": [
+            "FRASE_INCORRECTA",
+            "ARCHIVO_INCOMPLETO",
+            "VERSION_NO_COMPATIBLE",
+            "OTRO_PROPIETARIO",
+            "DIARIO_EXISTENTE"
+          ],
+          "almacenamientoLiteral": true,
+          "archivoOriginalLiteral": true,
+          "confirmaciones": 0,
+          "fraseYArchivoRetiradosDelFormulario": true,
+          "datos": "sinteticos",
+          "habilitaProduccion": false
+        },
+        {
+          "motorDestino": "chromium",
+          "ancho": 768,
+          "casos": [
+            "FRASE_INCORRECTA",
+            "ARCHIVO_INCOMPLETO",
+            "VERSION_NO_COMPATIBLE",
+            "OTRO_PROPIETARIO",
+            "DIARIO_EXISTENTE"
+          ],
+          "almacenamientoLiteral": true,
+          "archivoOriginalLiteral": true,
+          "confirmaciones": 0,
+          "fraseYArchivoRetiradosDelFormulario": true,
+          "datos": "sinteticos",
+          "habilitaProduccion": false
+        }
+      ],
+      "capturas": [
+        {
+          "carpeta": "chromium-webkit",
+          "file": "rechazos-destino/FRASE_INCORRECTA.png",
+          "codigo": "FRASE_INCORRECTA",
+          "bytes": 202950,
+          "sha256": "c49e4b775152b82eb8205d82fb9a5e92c58300905d04f979fbf1c9bba96498b3",
+          "datos": "sinteticos"
+        },
+        {
+          "carpeta": "chromium-webkit",
+          "file": "rechazos-destino/ARCHIVO_INCOMPLETO.png",
+          "codigo": "ARCHIVO_INCOMPLETO",
+          "bytes": 202950,
+          "sha256": "c49e4b775152b82eb8205d82fb9a5e92c58300905d04f979fbf1c9bba96498b3",
+          "datos": "sinteticos"
+        },
+        {
+          "carpeta": "chromium-webkit",
+          "file": "rechazos-destino/VERSION_NO_COMPATIBLE.png",
+          "codigo": "VERSION_NO_COMPATIBLE",
+          "bytes": 202950,
+          "sha256": "c49e4b775152b82eb8205d82fb9a5e92c58300905d04f979fbf1c9bba96498b3",
+          "datos": "sinteticos"
+        },
+        {
+          "carpeta": "chromium-webkit",
+          "file": "rechazos-destino/OTRO_PROPIETARIO.png",
+          "codigo": "OTRO_PROPIETARIO",
+          "bytes": 202950,
+          "sha256": "c49e4b775152b82eb8205d82fb9a5e92c58300905d04f979fbf1c9bba96498b3",
+          "datos": "sinteticos"
+        },
+        {
+          "carpeta": "chromium-webkit",
+          "file": "rechazos-destino/DIARIO_EXISTENTE.png",
+          "codigo": "DIARIO_EXISTENTE",
+          "bytes": 217301,
+          "sha256": "22d8f3971d0de7ddfe9ede682ba9d30162267feb18a3c2f8694f378374539a00",
+          "datos": "sinteticos"
+        },
+        {
+          "carpeta": "webkit-chromium",
+          "file": "rechazos-destino/FRASE_INCORRECTA.png",
+          "codigo": "FRASE_INCORRECTA",
+          "bytes": 180562,
+          "sha256": "ba2d27f8716739c8b432776a4e13cdee547db68bacdc7c49bfa3cc60d752f77a",
+          "datos": "sinteticos"
+        },
+        {
+          "carpeta": "webkit-chromium",
+          "file": "rechazos-destino/ARCHIVO_INCOMPLETO.png",
+          "codigo": "ARCHIVO_INCOMPLETO",
+          "bytes": 180562,
+          "sha256": "ba2d27f8716739c8b432776a4e13cdee547db68bacdc7c49bfa3cc60d752f77a",
+          "datos": "sinteticos"
+        },
+        {
+          "carpeta": "webkit-chromium",
+          "file": "rechazos-destino/VERSION_NO_COMPATIBLE.png",
+          "codigo": "VERSION_NO_COMPATIBLE",
+          "bytes": 180562,
+          "sha256": "ba2d27f8716739c8b432776a4e13cdee547db68bacdc7c49bfa3cc60d752f77a",
+          "datos": "sinteticos"
+        },
+        {
+          "carpeta": "webkit-chromium",
+          "file": "rechazos-destino/OTRO_PROPIETARIO.png",
+          "codigo": "OTRO_PROPIETARIO",
+          "bytes": 180562,
+          "sha256": "ba2d27f8716739c8b432776a4e13cdee547db68bacdc7c49bfa3cc60d752f77a",
+          "datos": "sinteticos"
+        },
+        {
+          "carpeta": "webkit-chromium",
+          "file": "rechazos-destino/DIARIO_EXISTENTE.png",
+          "codigo": "DIARIO_EXISTENTE",
+          "bytes": 192223,
+          "sha256": "2539e79eeca454f66966002cea52b669290bc2ebbaefc191a8d0b473c5b8d532",
+          "datos": "sinteticos"
+        }
+      ],
+      "artifact": {
+        "id": 17430952336,
+        "name": "fp-recuperacion-browser-5328c376cf3b31f0713f195d7c658f076d74608f",
+        "size_in_bytes": 16524233,
+        "url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/17430952336",
+        "archive_download_url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/17430952336/zip",
+        "expired": false,
+        "created_at": "2026-12-21T10:55:11Z",
+        "expires_at": "2026-12-28T10:55:09Z",
+        "updated_at": "2026-12-21T10:55:11Z",
+        "digest": "sha256:79e8165fbaf834c1d1f27c3ba938dbd17583581e09fa377033071b76497d0eae",
+        "workflow_run": {
+          "id": 50784301464,
+          "repository_id": 1175653258,
+          "head_repository_id": 1175653258,
+          "head_branch": "integration/fp-hormiga-clasificacion-credito-v81",
+          "head_sha": "5328c376cf3b31f0713f195d7c658f076d74608f"
+        }
+      }
+    },
+    "modulo": {
+      "aprobadas": 4663,
+      "omitidas": 9,
+      "fallos": 0,
+      "duracionMs": 259685.574205
+    },
+    "core": 85,
+    "contratos": 61,
+    "comparacionHistorica": {
+      "sha": "88fae528b4ab025e5e85a01479a8915bacd6685d",
+      "job": 156679086411,
+      "fechaColombia": "2026-12-21",
+      "m009Ms": 63808.71823499999,
+      "observacion": "Comparación histórica del mismo ensayo, sin atribuir causalidad ni estabilidad"
+    },
+    "estadoActual": {
+      "v81": "success intento2",
+      "seguridad": "success intento1",
+      "jobsV81": 8,
+      "jobsSeguridad": 4,
+      "primerFalloConservado": true
+    }
+  },
   "esperado": {
     "chromiumTAP": 18,
     "webkitTAP": 13,
@@ -78,5 +389,14 @@
     "Tres conflictos con base real en archivos compartidos fuera de alcance Personal",
     "Dispositivos físicos y aceptación integral pendientes"
   ],
-  "siguiente": "Publicar con lease y árbol idéntico. Verificar CI exacto y diez rechazos más recuperación válida posterior, Chromium18/WebKit13. Conservar fallos; corregir sin relajar controles. Checkpoint hijo con SHA/evidencias. Sin merge ni Render."
+  "siguiente": "Revisar refs/instrucciones/CI al retomar. Diagnosticar causa y margen temporal de CI sin relajar controles. Avanzar evidencia real de #407: custodio, roles/índices, copias independientes/retención/acceso/restauración y RPO/RTO, migración/dispositivos/compatibilidad integral. Base compartida sólo con alcance coordinado; sin merge artificial ni despliegue parcial.",
+  "reanudacionColombia": "2026-12-25",
+  "verificacionesReanudacion": {
+    "fechaColombia": "2026-12-25",
+    "sintaxisCorrecta": true,
+    "enforceExit": 1,
+    "refsSinCambios": true,
+    "codigoSinCambiosEntreIntentos": true
+  },
+  "checkpointDocumental": "Hijo de fuente; sólo README, informe y evidencia. Identidad del propio commit en Git/PR, CI propio por verificar tras publicar."
 }
