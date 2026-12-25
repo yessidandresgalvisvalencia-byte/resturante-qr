@@ -385,11 +385,12 @@
   "rpoProduccion": null,
   "rtoProduccion": null,
   "bloqueos": [
+    "CI actual rojo: Axios1.20.0 compartido, una vulnerabilidad alta; npm propone1.23.0 sin validar/aplicar",
     "#407: custodio, roles/índices y recuperación operativa independientes reales pendientes",
     "Tres conflictos con base real en archivos compartidos fuera de alcance Personal",
     "Dispositivos físicos y aceptación integral pendientes"
   ],
-  "siguiente": "Revisar refs/instrucciones/CI al retomar. Diagnosticar causa y margen temporal de CI sin relajar controles. Avanzar evidencia real de #407: custodio, roles/índices, copias independientes/retención/acceso/restauración y RPO/RTO, migración/dispositivos/compatibilidad integral. Base compartida sólo con alcance coordinado; sin merge artificial ni despliegue parcial.",
+  "siguiente": "Prioridad P0: preparar actualización compartida Axios1.23.0 y lock exacto con alcance coordinado de consumidores empresariales; no cambiarlo unilateralmente bajo exclusión actual. Validar aislado, CI y compatibilidad sin relajar auditoría. También causa/margen temporal CI y evidencia real de #407, roles/custodio/backups-retención-restauración/RPO-RTO/migración/dispositivos. Sin merge ni Render.",
   "reanudacionColombia": "2026-12-25",
   "verificacionesReanudacion": {
     "fechaColombia": "2026-12-25",
@@ -398,5 +399,49 @@
     "refsSinCambios": true,
     "codigoSinCambiosEntreIntentos": true
   },
-  "checkpointDocumental": "Hijo de fuente; sólo README, informe y evidencia. Identidad del propio commit en Git/PR, CI propio por verificar tras publicar."
+  "checkpointDocumental": "Primer checkpoint f5a6545: CI propio3/4, fallo real de auditoria Axios. Cierre posterior sólo documental conserva alerta; identidad del propio commit en Git/PR y resultado CI exacto posterior, sin exigir aprobar ignorando el gate.",
+  "bloqueoAuditoriaActual": {
+    "fechaColombia": "2026-12-25",
+    "checkpoint": "f5a6545b2e31ace21a533bd8c2c9a8e33168c585",
+    "workflow": 51866515561,
+    "job": 160353421914,
+    "resultado": "failure",
+    "jobsAprobados": 3,
+    "jobsTotales": 4,
+    "paquete": "axios",
+    "versionInstalada": "1.20.0",
+    "severidad": "high",
+    "altas": 1,
+    "criticas": 0,
+    "fixNpm": "1.23.0",
+    "fixAplicado": false,
+    "informe": "AUDITORIA_PRODUCCION_20261225_R340.json",
+    "jsonSha256": "72dca94d287d41a8d7049ac63c6427075a8657223a71d58a8f0d2cb42dcfa4ad",
+    "artifact": {
+      "id": 17879344483,
+      "name": "auditoria-dependencias-produccion-finanzas",
+      "size_in_bytes": 816,
+      "url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/17879344483",
+      "archive_download_url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/17879344483/zip",
+      "expired": false,
+      "created_at": "2026-12-25T23:49:03Z",
+      "expires_at": "2027-01-01T23:49:02Z",
+      "updated_at": "2026-12-25T23:49:03Z",
+      "digest": "sha256:95f7b7ee815965e6f9e71021f4451116816e58477e8fc0d22961a4ac836a8159",
+      "workflow_run": {
+        "id": 51866515561,
+        "repository_id": 1175653258,
+        "head_repository_id": 1175653258,
+        "head_branch": "integration/fp-hormiga-clasificacion-credito-v81",
+        "head_sha": "f5a6545b2e31ace21a533bd8c2c9a8e33168c585"
+      }
+    },
+    "advisories": [
+      "https://github.com/advisories/GHSA-6746-99mh-37fc",
+      "https://github.com/advisories/GHSA-26pv-57r2-4g6r"
+    ],
+    "limite": "Dependencia raíz compartida con rutas y servicios empresariales excluidos; requiere alcance coordinado y validación de ambos consumidores.",
+    "incidenteExplotacionAcreditado": false,
+    "gateSinCambios": true
+  }
 }

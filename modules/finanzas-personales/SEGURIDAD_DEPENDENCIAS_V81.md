@@ -1,3 +1,5 @@
+> Actualización25-dic-2026: auditoría fresca de f5a6545 detecta Axios1.20.0 compartido con una alta; CI51866515561 falla correctamente. npm propone1.23.0, no aplicado ni validado. Las cifras siguientes son históricas. Ver [evidencia y bloqueo de alcance](RECHAZO_COPIAS_MOTORES_V81.md). Sin merge/Render.
+
 # GRUK Finanzas Personales V81 — Registro de riesgos de dependencias
 
 **Corte verificado r291:** fuente549a43d, CI12/12 verde; semver7.8.6 aplicado al lockfile de la rama Personal. Auditoría producción0 alertas conocidas/desarrollo2 moderadas minimatch/nodemon pendientes. Solo tres campos de semver; manifiesto/resto paquetes intactos, sin main ni código/despliegue Empresarial/Blushéa. [Informe/evidencias/límites](REMEDIACION_SEMVER_PERSONAL_V81.md). Sin merge/Render; no certifica seguridad absoluta ni producción ya remediada. Los cortes siguientes son históricos.
