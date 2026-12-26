@@ -1,0 +1,5 @@
+"use strict";
+const test=require('node:test'),assert=require('node:assert/strict'),{crear,FASES}=require('./helpers/tiemposContextoBaseV81');
+test('marca mide tramos y total monotónicos sin datos de solicitudes',()=>{let ms=0;const filas=[],m=crear({ahora:()=>ms,emitir:r=>filas.push(r)});m('INICIO');ms=65000;const r=m('CARRERA');assert.equal(r.tramoMs,65000);assert.equal(r.ms,65000);ms=66000;assert.equal(m('FIN').tramoMs,1000);assert.equal(filas.length,3);assert.equal(r.autorizaProduccion,false);assert.deepEqual(Object.keys(r),['version','caso','fase','secuencia','ms','tramoMs','certificaPruebas','autorizaProduccion']);});
+test('marca rechaza etiquetas libres y reloj regresivo',()=>{let ms=1;const m=crear({ahora:()=>ms,emitir:()=>{}});assert.throws(()=>m('secreto'));ms=0;assert.throws(()=>m('FIN'));ms=NaN;assert.throws(()=>m('FIN'));});
+test('fallo del emisor no cambia resultado ni crea éxito de prueba',()=>{let ms=0;const m=crear({ahora:()=>ms++,emitir:()=>{throw Error('fallo');}});for(const fase of FASES)assert.equal(m(fase).certificaPruebas,false);});
