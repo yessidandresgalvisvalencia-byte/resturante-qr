@@ -8,7 +8,9 @@ function crearCierreEnsayo(signal,{plazoMs=5000}={}){
   if(signal.aborted||estado!=="ABIERTO")throw Error("Ensayo cancelado; no abrir recursos");
   const recurso=await abrir();
   if(signal.aborted||estado!=="ABIERTO"){await acotado(nombre,()=>cerrar(recurso));throw Error("Ensayo cancelado; recurso tardío cerrado");}
-  recursos.push({nombre,cerrar:()=>cerrar(recurso)});return recurso;
+  recursos.push({nombre,cerrar:()=>cerrar(recurso)});
+  if(nombre==="chromium")require("./rutasObservadasBrowserPersonal").observarBrowser(recurso);
+  return recurso;
  }
  function cerrar(){
   if(cierre)return cierre;

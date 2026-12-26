@@ -297,6 +297,12 @@ jobs:
         run: |
           npm install --ignore-scripts --no-save --package-lock=false --prefix "$RUNNER_TEMP/fp-browser-backend" playwright@1.62.1
           "$RUNNER_TEMP/fp-browser-backend/node_modules/.bin/playwright" install --with-deps chromium
+      - name: "Candidato - Probar resets de transporte Chromium sin reenvío"
+        env:
+          NODE_ENV: test
+          FP_BROWSER_TRANSPORTE_PRUEBA: SOLO_LOOPBACK_SINTETICO
+          FP_PLAYWRIGHT_MODULE: ${{ runner.temp }}/fp-browser-backend/node_modules/playwright
+        run: node --test test/finanzas-personales/browser/transporte-rutas.browser.cjs
       - name: "Candidato Axios - Probar navegador contra rutas reales y MongoDB autorizado"
         env:
           NODE_ENV: test
@@ -552,6 +558,12 @@ jobs:
         run: |
           npm install --ignore-scripts --no-save --package-lock=false --prefix "$RUNNER_TEMP/fp-browser-backend" playwright@1.62.1
           "$RUNNER_TEMP/fp-browser-backend/node_modules/.bin/playwright" install --with-deps chromium
+      - name: "Original - Probar resets de transporte Chromium sin reenvío"
+        env:
+          NODE_ENV: test
+          FP_BROWSER_TRANSPORTE_PRUEBA: SOLO_LOOPBACK_SINTETICO
+          FP_PLAYWRIGHT_MODULE: ${{ runner.temp }}/fp-browser-backend/node_modules/playwright
+        run: node --test test/finanzas-personales/browser/transporte-rutas.browser.cjs
       - name: Probar navegador contra rutas reales y MongoDB autorizado
         env:
           FP_BROWSER_RECURSOS_DIAGNOSTICO: "1"
