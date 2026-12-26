@@ -15,3 +15,9 @@ Límites: no valida servicio remoto, datos fiscales, normatividad, autenticació
 Parent/expected_sha y force:false, árbol remoto igual a preparado; identidad propia en Git/PR. CI fuente pendiente al preparar commit; registrar original/candidato y fallos reales sin relajar gates. Mantener observabilidad M009; no afirmar causa resuelta por últimos éxitos.
 
 Siguiente: compatibilidad Wompi sin cobros/servicio externo, alcance coordinado antes de aplicar manifiesto/lock juntos y resolver conflictos de base. #407 custodio real/roles/índices/copias independientes-retención-restauración/RPO-RTO/dispositivos pendientes. Sin main/Empresarial/Blushéa modificados, datos reales, migraciones, costos, merge ni Render. Tarea activa sujeta a límites.
+
+## Cierre por SHA
+
+Fuentee1c0949887868210a61b25afc413527bfa530b88, árbol060e6578cd9eec7396957ade1b2ffcaa7b1dff0d. [V81 51943330778](https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/51943330778):7/8. Original y candidato pasan las cuatro pruebas Factus y suite4701 aprobadas/9 omitidas/0 fallos; core85/85, contratos61/61 en instalación original. Candidato job160598654064 aprobado (suite/Mongo/backend/preflight); browser y original autorizado aprobados. [Seguridad51943330788](https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/51943330788) fallida por Axios real. Global10/12, no verde; sin relajar controles ni reintentos.
+
+Lecturas de consumidores originales identificadas por blobs Git fc0b6af87a458cfa6d5ab2f3426f9cbed268165e (provider) y14afe84aa8377b2b9db230f0064949beb39b147c (servicio). Archivos intactos. Resultado acotado: compatibilidad HTTP local de ambos consumidores con original/candidato, no certificación de facturación ni Empresarial. Wompi, alcance compartido, conflictos de base y evidencia de #407 siguen pendientes. Checkpoint documental hijo con identidad propia en Git/PR y CI propio posterior. Sin merge/Render.
