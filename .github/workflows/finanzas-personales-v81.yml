@@ -243,8 +243,13 @@ jobs:
           npm install --package-lock-only --ignore-scripts
           npm ci --ignore-scripts
           node -e 'for(const [name,version] of [["axios","1.23.0"],["multer",require("multer/package.json").version],["form-data","4.0.6"]]) {const v=require(name+"/package.json").version;if(v!==version)throw Error(name+" "+v);if(name==="multer" && !/^2\.(?:[3-9]|[1-9][0-9]+)\./.test(v))throw Error("Multer fuera de 2.3+: "+v);console.log("Version temporal confirmada",name,v)}'
+      - name: Preparar lock base candidato exacto para backend Personal
+        run: |
+          git apply modules/finanzas-personales/evidencias/LOCK_BASE_CANDIDATO_R356.patch
+          npm ci --ignore-scripts
       - name: Verificar procedencia y delta del candidato antes de pruebas
         env:
+          FP_CANDIDATO_PERFIL: LOCK_BASE_R356
           FP_CANDIDATO_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: node modules/finanzas-personales/compatibilidad/entornoCandidatoAxiosV81.cjs PRE
       - name: Comprobar sintaxis y motor financiero V81
@@ -310,6 +315,7 @@ jobs:
       - name: Verificar procedencia y delta del candidato despues del backend
         if: ${{ !cancelled() }}
         env:
+          FP_CANDIDATO_PERFIL: LOCK_BASE_R356
           FP_CANDIDATO_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: node modules/finanzas-personales/compatibilidad/entornoCandidatoAxiosV81.cjs POST
       - name: "Candidato Axios - Limpiar MongoDB con autorización"
