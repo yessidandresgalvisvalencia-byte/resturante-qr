@@ -1,0 +1,505 @@
+{
+  "version": 1,
+  "comun": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "base": "1bc33d8518ef7f3d319f98126cbc87540a47fba4",
+  "resolucionSobre": "1c91e75cb960709df33c98a76357758d3f49a2a5",
+  "commitsBase": 4,
+  "archivosBase": [
+    {
+      "path": "package-lock.json",
+      "gitBlob": "721058d767f48cefd15706eda6558e3c0e953bd8"
+    },
+    {
+      "path": "public/finanzas-personales.html",
+      "gitBlob": "71655c57674d380b1cb111ae99014559aba7aa6d"
+    },
+    {
+      "path": "test/gruk/frontend-version-aislamiento-personal.test.js",
+      "gitBlob": "89f03adab14df0bc26b756b0916bcb1a345a7bf0"
+    }
+  ],
+  "entradas": [
+    {
+      "path": "",
+      "base": {
+        "name": "restaurante",
+        "version": "1.0.0",
+        "hasInstallScript": true,
+        "license": "ISC",
+        "dependencies": {
+          "@aws-sdk/client-rekognition": "^3.1076.0",
+          "axios": "1.20.0",
+          "bcrypt": "^6.0.0",
+          "cloudinary": "^2.10.0",
+          "dotenv": "^17.3.1",
+          "express": "^5.2.1",
+          "joi": "^18.2.8",
+          "jsonwebtoken": "^9.0.3",
+          "mongoose": "^9.2.4",
+          "multer": "^2.3.0",
+          "node-cron": "^4.2.1",
+          "qr": "^0.5.5",
+          "qrcode": "^1.5.4",
+          "socket.io": "^4.8.3"
+        },
+        "devDependencies": {
+          "nodemon": "^3.1.14"
+        },
+        "engines": {
+          "node": "20.x"
+        }
+      },
+      "modo": "REMEDIACION_CONSERVADA",
+      "actualAprobada": {
+        "name": "restaurante",
+        "version": "1.0.0",
+        "hasInstallScript": true,
+        "license": "ISC",
+        "dependencies": {
+          "@aws-sdk/client-rekognition": "^3.1076.0",
+          "axios": "1.23.0",
+          "bcrypt": "^6.0.0",
+          "cloudinary": "^2.10.0",
+          "dotenv": "^17.3.1",
+          "express": "^5.2.1",
+          "joi": "^18.2.8",
+          "jsonwebtoken": "^9.0.3",
+          "mongoose": "^9.2.4",
+          "multer": "^2.3.0",
+          "node-cron": "^4.2.1",
+          "qr": "^0.5.5",
+          "qrcode": "^1.5.4",
+          "socket.io": "^4.8.3"
+        },
+        "devDependencies": {
+          "nodemon": "^3.1.14"
+        },
+        "engines": {
+          "node": "20.x"
+        }
+      },
+      "motivo": "Mantener Axios1.23.0 aplicado y validado r354/r362; demás metadatos raíz de base conservados"
+    },
+    {
+      "path": "node_modules/@mongodb-js/saslprep",
+      "base": {
+        "version": "1.6.3",
+        "resolved": "https://registry.npmjs.org/@mongodb-js/saslprep/-/saslprep-1.6.3.tgz",
+        "integrity": "sha512-aHGFvT95c82CoQ7hb6qXpz8Hcc5PJb3ZtQ+P01QDBbyQday0mjcrJPeNJOHCgWe0pGX0zKmKP+1mWi/I/BCX9Q==",
+        "license": "MIT",
+        "dependencies": {
+          "sparse-bitfield": "^3.0.3"
+        }
+      },
+      "modo": "REMEDIACION_CONSERVADA",
+      "actualAprobada": {
+        "version": "1.6.5",
+        "resolved": "https://registry.npmjs.org/@mongodb-js/saslprep/-/saslprep-1.6.5.tgz",
+        "integrity": "sha512-MTNAZgvIvwTvtlrO2kvvdbI2NsGwBsEvBgTOSu8QelLlqbILl5xu7HyketKDgbvfsKFVkCTbAbZrWZKEuJlJsw==",
+        "license": "MIT",
+        "dependencies": {
+          "sparse-bitfield": "^3.0.3"
+        }
+      },
+      "motivo": "Mantener1.6.5 ya aplicado y ensayado en integración"
+    },
+    {
+      "path": "node_modules/body-parser",
+      "base": {
+        "version": "2.4.0",
+        "resolved": "https://registry.npmjs.org/body-parser/-/body-parser-2.4.0.tgz",
+        "integrity": "sha512-Ifk1KcLrxaGt1occQagQNFNNOqRt1LFuehEnHHzB8Z6cRgIxRU1TBaiIsUiCdA+gy5PL7Y1IX31DNKkRmxtXjQ==",
+        "license": "MIT",
+        "dependencies": {
+          "bytes": "^3.1.2",
+          "content-type": "^2.1.0",
+          "debug": "^4.4.3",
+          "http-errors": "^2.0.1",
+          "iconv-lite": "^0.7.3",
+          "on-finished": "^2.4.1",
+          "qs": "^6.16.1",
+          "raw-body": "^3.0.2",
+          "type-is": "^2.1.0"
+        },
+        "engines": {
+          "node": ">=18"
+        },
+        "funding": {
+          "type": "opencollective",
+          "url": "https://opencollective.com/express"
+        }
+      },
+      "modo": "BASE_LITERAL"
+    },
+    {
+      "path": "node_modules/brace-expansion",
+      "base": {
+        "version": "5.1.0",
+        "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.0.tgz",
+        "integrity": "sha512-aa11Dv491GKnYqxaul3aRJ0szew7yMJMfZPnqD44NjGrZXoj62l41OEDDpdpC4eE2P88vBFfLuSyRhpG91NUvg==",
+        "dev": true,
+        "license": "MIT",
+        "dependencies": {
+          "balanced-match": "^4.0.2"
+        },
+        "engines": {
+          "node": "20 || >=22"
+        }
+      },
+      "modo": "REMEDIACION_CONSERVADA",
+      "actualAprobada": {
+        "version": "5.1.4",
+        "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.4.tgz",
+        "integrity": "sha512-67xbBmHsLUybwUsV3GakzDq/IcaE7bdwqj3BVasf47RkxthHS8jWUTDVydoODGiIUJbsgqDlII9SAIA83YlfHQ==",
+        "dev": true,
+        "license": "MIT",
+        "dependencies": {
+          "balanced-match": "^4.0.2"
+        },
+        "engines": {
+          "node": "20 || >=22"
+        }
+      },
+      "motivo": "Mantener5.1.4 ya aplicado y ensayado en integración"
+    },
+    {
+      "path": "node_modules/bson",
+      "base": {
+        "version": "7.3.4",
+        "resolved": "https://registry.npmjs.org/bson/-/bson-7.3.4.tgz",
+        "integrity": "sha512-eb33j2Ha6xgygjJ8bhI3sYaI9cLAbSaopZLRJQ5/rxk32XyBSoVVcbeHIzVGJx1SyQpyyoElkoEZgQrg+RVVoA==",
+        "license": "Apache-2.0",
+        "engines": {
+          "node": ">=20.19.0"
+        }
+      },
+      "modo": "BASE_LITERAL"
+    },
+    {
+      "path": "node_modules/follow-redirects",
+      "base": {
+        "version": "1.16.3",
+        "resolved": "https://registry.npmjs.org/follow-redirects/-/follow-redirects-1.16.3.tgz",
+        "integrity": "sha512-toOSoqN6d51Wjf1aOFJYcoVv1aND9rj/CwjLU0Vz40oDuSpWDayCeKe4JpL5NL0WdFvoOOCI3BRo69HahjbR1A==",
+        "funding": [
+          {
+            "type": "individual",
+            "url": "https://github.com/sponsors/RubenVerborgh"
+          }
+        ],
+        "license": "MIT",
+        "engines": {
+          "node": ">=4.0"
+        },
+        "peerDependenciesMeta": {
+          "debug": {
+            "optional": true
+          }
+        }
+      },
+      "modo": "BASE_LITERAL"
+    },
+    {
+      "path": "node_modules/iconv-lite",
+      "base": {
+        "version": "0.7.3",
+        "resolved": "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.3.tgz",
+        "integrity": "sha512-IKXpvIzjnC9XTAUbVBcMfGS0EPaIXtW6v+zr+RRp+hqULEpo0owZax6wyRwPOJbWbzjYspQwusTsfVr0ifh4uQ==",
+        "license": "MIT",
+        "dependencies": {
+          "safer-buffer": ">= 2.1.2 < 3.0.0"
+        },
+        "engines": {
+          "node": ">=0.10.0"
+        },
+        "funding": {
+          "type": "opencollective",
+          "url": "https://opencollective.com/express"
+        }
+      },
+      "modo": "BASE_LITERAL"
+    },
+    {
+      "path": "node_modules/joi",
+      "base": {
+        "version": "18.3.2",
+        "resolved": "https://registry.npmjs.org/joi/-/joi-18.3.2.tgz",
+        "integrity": "sha512-iUivApKYw5GpZmq2Sy6El99j7noo8QSUFZlyQtr3HCkosC/b5wKF6/Y3teiHIlaM8WI38sAT3P+51rB0lhAhJA==",
+        "license": "BSD-3-Clause",
+        "dependencies": {
+          "@hapi/address": "^5.1.1",
+          "@hapi/formula": "^3.0.2",
+          "@hapi/hoek": "^11.0.7",
+          "@hapi/pinpoint": "^2.0.1",
+          "@hapi/tlds": "^1.1.1",
+          "@hapi/topo": "^6.0.2",
+          "@standard-schema/spec": "^1.1.0"
+        },
+        "engines": {
+          "node": ">= 20"
+        }
+      },
+      "modo": "BASE_LITERAL"
+    },
+    {
+      "path": "node_modules/minimatch",
+      "base": {
+        "version": "10.2.6",
+        "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
+        "integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
+        "dev": true,
+        "license": "BlueOak-1.0.0",
+        "dependencies": {
+          "brace-expansion": "^5.0.8"
+        },
+        "engines": {
+          "node": "18 || 20 || >=22"
+        },
+        "funding": {
+          "url": "https://github.com/sponsors/isaacs"
+        }
+      },
+      "modo": "BASE_LITERAL"
+    },
+    {
+      "path": "node_modules/mongodb",
+      "base": {
+        "version": "7.9.1",
+        "resolved": "https://registry.npmjs.org/mongodb/-/mongodb-7.9.1.tgz",
+        "integrity": "sha512-OWtk/bcf8tx4Qe6lB8OsMksOwGGhC2FH+zl5UNwE+L7uz2VQDhCcnJThAvInEaBrEDaSsUWlMRbuFR4/TjF44w==",
+        "license": "Apache-2.0",
+        "dependencies": {
+          "@mongodb-js/saslprep": "^1.5.0",
+          "bson": "^7.3.2",
+          "mongodb-connection-string-url": "^7.0.2"
+        },
+        "engines": {
+          "node": ">=20.19.0"
+        },
+        "peerDependencies": {
+          "@aws-sdk/credential-providers": "^3.806.0",
+          "@mongodb-js/zstd": "^7.0.0",
+          "gcp-metadata": "^7.0.1",
+          "kerberos": "^7.0.0",
+          "mongodb-client-encryption": "^7.2.0",
+          "snappy": "^7.3.2",
+          "socks": "^2.8.6"
+        },
+        "peerDependenciesMeta": {
+          "@aws-sdk/credential-providers": {
+            "optional": true
+          },
+          "@mongodb-js/zstd": {
+            "optional": true
+          },
+          "gcp-metadata": {
+            "optional": true
+          },
+          "kerberos": {
+            "optional": true
+          },
+          "mongodb-client-encryption": {
+            "optional": true
+          },
+          "snappy": {
+            "optional": true
+          },
+          "socks": {
+            "optional": true
+          }
+        }
+      },
+      "modo": "BASE_LITERAL"
+    },
+    {
+      "path": "node_modules/mongodb-connection-string-url",
+      "base": {
+        "version": "7.0.3",
+        "resolved": "https://registry.npmjs.org/mongodb-connection-string-url/-/mongodb-connection-string-url-7.0.3.tgz",
+        "integrity": "sha512-5I/pX3C2gPEz1EDdYMdZwBx1b/jE/f+J+KItSUJ02uQZ66bbe7kHKjv2uqCHJWaMCagem3dyfWqoAcv+XYZ6aw==",
+        "license": "Apache-2.0",
+        "dependencies": {
+          "@types/whatwg-url": "^13.0.0",
+          "whatwg-url": "^15.0.1"
+        },
+        "engines": {
+          "node": ">=20.19.0"
+        }
+      },
+      "modo": "BASE_LITERAL"
+    },
+    {
+      "path": "node_modules/mongoose",
+      "base": {
+        "version": "9.13.1",
+        "resolved": "https://registry.npmjs.org/mongoose/-/mongoose-9.13.1.tgz",
+        "integrity": "sha512-P2rNBaSgGIYDrAQtN/4xmsSMFy00UKhWED5pTuhpSzknopozrtdgRu9KFrZZmxpFX7Z4f2Jl5nFoo8iHVBzE/A==",
+        "license": "MIT",
+        "dependencies": {
+          "@standard-schema/spec": "^1.1.0",
+          "kareem": "3.4.1",
+          "mongodb": "~7.9",
+          "mpath": "0.9.0",
+          "mquery": "6.0.1",
+          "ms": "2.1.3",
+          "sift": "17.1.4"
+        },
+        "engines": {
+          "node": ">=20.19.0"
+        },
+        "funding": {
+          "type": "opencollective",
+          "url": "https://opencollective.com/mongoose"
+        }
+      },
+      "modo": "REMEDIACION_CONSERVADA",
+      "actualAprobada": {
+        "version": "9.13.4",
+        "resolved": "https://registry.npmjs.org/mongoose/-/mongoose-9.13.4.tgz",
+        "integrity": "sha512-i7SGOvBc6eFxO/aDwNH8LpxFDXqcYPsmcQYuZ65xvYW2n5HILHGjj9HRICzqa5S7eHN3aPdmY1dDP3feGMHGdw==",
+        "license": "MIT",
+        "dependencies": {
+          "@standard-schema/spec": "^1.1.0",
+          "kareem": "3.4.1",
+          "mongodb": "~7.9",
+          "mpath": "0.9.0",
+          "mquery": "6.0.1",
+          "ms": "2.1.3",
+          "sift": "17.1.4"
+        },
+        "engines": {
+          "node": ">=20.19.0"
+        },
+        "funding": {
+          "type": "opencollective",
+          "url": "https://opencollective.com/mongoose"
+        }
+      },
+      "motivo": "Mantener9.13.4 ya aplicado y ensayado con Mongo autorizado"
+    },
+    {
+      "path": "node_modules/mquery",
+      "base": {
+        "version": "6.0.1",
+        "resolved": "https://registry.npmjs.org/mquery/-/mquery-6.0.1.tgz",
+        "integrity": "sha512-/Nijmq3JcpHwDM+5CwBp5yEl6fUa6jLsIhPsoQywlGXU/ZrKIvSpBzfaGnW9BLqcne/CoUwd1ch7MRqptDgFTA==",
+        "license": "MIT",
+        "engines": {
+          "node": ">=20.19.0"
+        }
+      },
+      "modo": "BASE_LITERAL"
+    },
+    {
+      "path": "node_modules/multer",
+      "base": {
+        "version": "2.5.0",
+        "resolved": "https://registry.npmjs.org/multer/-/multer-2.5.0.tgz",
+        "integrity": "sha512-BsqOzYGVq49JcW2IzoSAxeKYRevb+dGGPPWleOR8Lrlk4igwxu1/9pwSXlByhCb7MVZDrNJFC0IBP5/O5nLYRw==",
+        "license": "MIT",
+        "dependencies": {
+          "append-field": "^1.0.0",
+          "busboy": "^1.6.0",
+          "type-is": "^1.6.18"
+        },
+        "engines": {
+          "node": ">= 10.16.0"
+        },
+        "funding": {
+          "type": "opencollective",
+          "url": "https://opencollective.com/express"
+        }
+      },
+      "modo": "BASE_LITERAL"
+    },
+    {
+      "path": "node_modules/picomatch",
+      "base": {
+        "version": "2.3.2",
+        "resolved": "https://registry.npmjs.org/picomatch/-/picomatch-2.3.2.tgz",
+        "integrity": "sha512-V7+vQEJ06Z+c5tSye8S+nHUfI51xoXIXjHQ99cQtKUkQqqO1kO/KCJUfZXuB47h/YBlDhah2H3hdUGXn8ie0oA==",
+        "dev": true,
+        "license": "MIT",
+        "engines": {
+          "node": ">=8.6"
+        },
+        "funding": {
+          "url": "https://github.com/sponsors/jonschlinkert"
+        }
+      },
+      "modo": "BASE_LITERAL"
+    },
+    {
+      "path": "node_modules/sift",
+      "base": {
+        "version": "17.1.4",
+        "resolved": "https://registry.npmjs.org/sift/-/sift-17.1.4.tgz",
+        "integrity": "sha512-/OIVvj9Ts1mFwTYzW09YODMPeIOnDoigMOvKSIN44OmaCyhuCH/05UPF45XW7Ax0snmzDzCzdlSYqvqsn8+sIg==",
+        "license": "MIT"
+      },
+      "modo": "BASE_LITERAL"
+    },
+    {
+      "path": "node_modules/tr46",
+      "base": {
+        "version": "6.0.0",
+        "resolved": "https://registry.npmjs.org/tr46/-/tr46-6.0.0.tgz",
+        "integrity": "sha512-bLVMLPtstlZ4iMQHpFHTR7GAGj2jxi8Dg0s2h2MafAE4uSWF98FC/3MomU51iQAMf8/qDUbKWf5GxuvvVcXEhw==",
+        "license": "MIT",
+        "dependencies": {
+          "punycode": "^2.3.1"
+        },
+        "engines": {
+          "node": ">=20"
+        }
+      },
+      "modo": "BASE_LITERAL"
+    },
+    {
+      "path": "node_modules/webidl-conversions",
+      "base": {
+        "version": "8.0.1",
+        "resolved": "https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-8.0.1.tgz",
+        "integrity": "sha512-BMhLD/Sw+GbJC21C/UgyaZX41nPt8bUTg+jWyDeg7e7YN4xOM05YPSIXceACnXVtqyEw/LMClUQMtMZ+PGGpqQ==",
+        "license": "BSD-2-Clause",
+        "engines": {
+          "node": ">=20"
+        }
+      },
+      "modo": "BASE_LITERAL"
+    },
+    {
+      "path": "node_modules/whatwg-url",
+      "base": {
+        "version": "15.1.0",
+        "resolved": "https://registry.npmjs.org/whatwg-url/-/whatwg-url-15.1.0.tgz",
+        "integrity": "sha512-2ytDk0kiEj/yu90JOAp44PVPUkO9+jVhyf+SybKlRHSDlvOOZhdPIrr7xTH64l4WixO2cP+wQIcgujkGBPPz6g==",
+        "license": "MIT",
+        "dependencies": {
+          "tr46": "^6.0.0",
+          "webidl-conversions": "^8.0.0"
+        },
+        "engines": {
+          "node": ">=20"
+        }
+      },
+      "modo": "BASE_LITERAL"
+    }
+  ],
+  "html": {
+    "selectorSHA256": "237e56bf94d48baa5f57f22d1c2ae630bc8de43d14cec753031db3053a1c33d4",
+    "estiloSHA256": "3bb82872149b924e6cd00454cd88116db8cb6bc63c6d3074942cddc6c1f2a275",
+    "htmlActualSHA256": "bfb60e3af4d8ce204ea8e15894c3b7b040378f9a7c029de212579cc401ab9cfb",
+    "colaSHA256": "575b3078062ce1999ee9bb1854c4c908a5cda0cccdf9dba32fbe62dc881928af",
+    "colaBytes": 80302,
+    "testActualSHA256": "f4cb97fa837ac7cee96a2313a8b5449a4c9aaac292363254d592b74c300a38b3",
+    "lockActualSHA256": "7970305d479b19b95c97d0ef71bcb7cf0fd46369169e3650d62ce930b4f657e5",
+    "restoCambioBaseIgualComun": true,
+    "scriptBase": "20261102-ingresos-historicos",
+    "scriptActual": "20261218-aviso-c3-r303",
+    "cssActual": "20261218-comprobante-form-r300",
+    "controlActual": "20261218-copia-referencias-r302"
+  },
+  "alcance": "Resolución de contenido de los tres archivos cambiados en base; ascendencia Git se verifica al publicar merge con dos padres",
+  "autorizaProduccion": false
+}

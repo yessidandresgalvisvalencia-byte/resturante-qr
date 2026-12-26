@@ -25,3 +25,10 @@ Ejecutar junto al transporte en los dos jobs Mongo/backend existentes, sin nuevo
 Publicar parent/expected_sha/force:false con árbol remoto igual al preparado; CI por SHA fuente pendiente al preparar commit. Conservar fallos antes de corregir, sin reensayo ciego o ampliación de límites. Cerrar con SHA/árbol/runs, resultados/capturas y siguiente paso. Selector aplicado no equivale a merge Git de base: falta reconciliación de ascendencia/conflictos y contrato de origen preservado. No copiar lock completo de base ni retroceder remediaciones; raíz conserva versiones aprobadas r362.
 
 #407 pendiente de custodio independiente real, roles/índices productivos, copias independientes/retención/restauración aislada con RPO/RTO, dispositivos/auditoría cuando corresponda. Los artefactos de capturas no son backups financieros. Sin merge a feature/main ni despliegue solicitado a Render, datos reales, migraciones o servicios/costos contratados. Tarea activa sujeta a límites.
+
+
+## Cierre del selector publicado
+
+Fuente1c91e75cb960709df33c98a76357758d3f49a2a5, árbol73d04692365b7fad24b78c8eabce55849f0f9109. V8152020952570:8/8 y Seguridad52020952623:4/4 verdes en primer intento, sin reensayos. Suite4759 aprobadas/9 omitidas/0 fallos; núcleo85, contratos68 aprobados. Mongo117, selector/transporte8, backend33 y preflight15 aprobados sin omisiones en original/HTTP. Tres viewports/modos por entorno verifican teclado, foco, autenticación personal, movimiento reducido, desborde0, escrituras0 y contactos externos0.
+
+Capturas originales17940309065 y HTTP17940248537 revisadas visualmente (móvil/escritorio), sin cortes; los tres PNG coinciden byte a byte entre entornos. Hashes/resultados/capturas en evidencias/SELECTOR_BASE_APLICADO_R363.json. Retención7 días no sustituye backup financiero ni aprobación física/externa. HTML actualbfb60e3a… y cola80302 bytes SHA575b3078… conservados; test actualizado a referencias reales r300/r302/r303 y añadido al gate, no relajado. Bloque selector completo. Reconciliación Git/ascendencia se documenta aparte en BASE_INTEGRADA_1BC_V81.md; PR389 continúa abierto y liberación condicionada por #407.
