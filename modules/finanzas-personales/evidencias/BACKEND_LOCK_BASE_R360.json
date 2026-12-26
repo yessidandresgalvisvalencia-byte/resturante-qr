@@ -1,0 +1,314 @@
+{
+  "ejecucion": "r360",
+  "fechaColombia": "2026-12-26",
+  "fuente": "11a5ca7999d05ff14c615ced90fd0964d4dfa301",
+  "arbol": "718cce7db0500675426ffe712824211bc6f0a63e",
+  "entrada": "b1cf3631b923169da8181bae67d922ae84983646",
+  "baseReal": "1bc33d8518ef7f3d319f98126cbc87540a47fba4",
+  "ci": {
+    "v81": 51998876807,
+    "seguridad": 51998876814,
+    "intentoInicial": {
+      "job": 160774139717,
+      "estado": "failure",
+      "suite": {
+        "aprobadas": 4733,
+        "fallos": 0,
+        "omitidas": 9
+      },
+      "mongo": {
+        "aprobadas": 117,
+        "fallos": 0,
+        "omitidas": 0
+      },
+      "browser": {
+        "aprobadas": 3,
+        "fallos": 29,
+        "canceladas": 1,
+        "omitidas": 0,
+        "causaObservada": "unhandledRejection: route.fetch read ECONNRESET",
+        "escenario": "COPIA_IMPUTACION_APLICADA",
+        "traza": "backend-recuperacion.browser.cjs:69:773",
+        "causaResetAcreditada": false
+      },
+      "preflight": {
+        "aprobadas": 15,
+        "fallos": 0,
+        "omitidas": 0
+      },
+      "testigos": [
+        {
+          "version": 1,
+          "fase": "PRE",
+          "shaFuente": "11a5ca7999d05ff14c615ced90fd0964d4dfa301",
+          "perfilFuente": "LOCK_BASE_TEMPORAL_CHECKOUT_APLICADO",
+          "conciliacionBase": {
+            "perfil": "BASE_JOI_REDIRECTS_LITERAL_V1",
+            "candidatoSha256": "7970305d479b19b95c97d0ef71bcb7cf0fd46369169e3650d62ce930b4f657e5",
+            "baselineSha256": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff",
+            "versiones": {
+              "joi": "18.3.2",
+              "follow-redirects": "1.16.3"
+            },
+            "certificaBinario": false,
+            "autorizaProduccion": false
+          },
+          "runtimesBase": {
+            "joi": "18.3.2",
+            "follow-redirects": "1.16.3"
+          },
+          "hashesFuente": {
+            "manifest": "2b2c79608c502dc529d8aa087f31d0dc0583d5d5497034e116908101c51af743",
+            "lock": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff"
+          },
+          "hashes": {
+            "manifestOriginal": "976ae5f33128f3dc44d13582fa03f3c8f53b3dfe289fcb40c67675c80b3ddb7b",
+            "lockOriginal": "ccbe528a19dffbac85a4dcded2c56f2dde2bab33bb8f62c14f00c83b1e46d5c5",
+            "manifestCandidato": "2b2c79608c502dc529d8aa087f31d0dc0583d5d5497034e116908101c51af743",
+            "lockCandidato": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff"
+          },
+          "rutasModificadas": [
+            "package-lock.json"
+          ],
+          "axiosInstalado": "1.23.0",
+          "certificaBinario": false,
+          "certificaPruebas": false,
+          "certificaCustodiaIndependiente": false,
+          "autorizaProduccion": false,
+          "aplicaParche": false
+        },
+        {
+          "version": 1,
+          "fase": "POST",
+          "shaFuente": "11a5ca7999d05ff14c615ced90fd0964d4dfa301",
+          "perfilFuente": "LOCK_BASE_TEMPORAL_CHECKOUT_APLICADO",
+          "conciliacionBase": {
+            "perfil": "BASE_JOI_REDIRECTS_LITERAL_V1",
+            "candidatoSha256": "7970305d479b19b95c97d0ef71bcb7cf0fd46369169e3650d62ce930b4f657e5",
+            "baselineSha256": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff",
+            "versiones": {
+              "joi": "18.3.2",
+              "follow-redirects": "1.16.3"
+            },
+            "certificaBinario": false,
+            "autorizaProduccion": false
+          },
+          "runtimesBase": {
+            "joi": "18.3.2",
+            "follow-redirects": "1.16.3"
+          },
+          "hashesFuente": {
+            "manifest": "2b2c79608c502dc529d8aa087f31d0dc0583d5d5497034e116908101c51af743",
+            "lock": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff"
+          },
+          "hashes": {
+            "manifestOriginal": "976ae5f33128f3dc44d13582fa03f3c8f53b3dfe289fcb40c67675c80b3ddb7b",
+            "lockOriginal": "ccbe528a19dffbac85a4dcded2c56f2dde2bab33bb8f62c14f00c83b1e46d5c5",
+            "manifestCandidato": "2b2c79608c502dc529d8aa087f31d0dc0583d5d5497034e116908101c51af743",
+            "lockCandidato": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff"
+          },
+          "rutasModificadas": [
+            "package-lock.json"
+          ],
+          "axiosInstalado": "1.23.0",
+          "certificaBinario": false,
+          "certificaPruebas": false,
+          "certificaCustodiaIndependiente": false,
+          "autorizaProduccion": false,
+          "aplicaParche": false
+        }
+      ]
+    },
+    "reensayoAcotado": {
+      "intento": 2,
+      "job": 160778205839,
+      "estado": "success",
+      "modificaCodigo": false,
+      "reintentaPOSTAutomaticamente": false,
+      "limiteReensayos": 1,
+      "suite": {
+        "aprobadas": 4733,
+        "fallos": 0,
+        "omitidas": 9
+      },
+      "mongo": {
+        "aprobadas": 117,
+        "fallos": 0,
+        "canceladas": 0,
+        "omitidas": 0
+      },
+      "browser": {
+        "aprobadas": 33,
+        "fallos": 0,
+        "canceladas": 0,
+        "omitidas": 0
+      },
+      "preflight": {
+        "aprobadas": 15,
+        "fallos": 0,
+        "canceladas": 0,
+        "omitidas": 0
+      },
+      "testigos": [
+        {
+          "version": 1,
+          "fase": "PRE",
+          "shaFuente": "11a5ca7999d05ff14c615ced90fd0964d4dfa301",
+          "perfilFuente": "LOCK_BASE_TEMPORAL_CHECKOUT_APLICADO",
+          "conciliacionBase": {
+            "perfil": "BASE_JOI_REDIRECTS_LITERAL_V1",
+            "candidatoSha256": "7970305d479b19b95c97d0ef71bcb7cf0fd46369169e3650d62ce930b4f657e5",
+            "baselineSha256": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff",
+            "versiones": {
+              "joi": "18.3.2",
+              "follow-redirects": "1.16.3"
+            },
+            "certificaBinario": false,
+            "autorizaProduccion": false
+          },
+          "runtimesBase": {
+            "joi": "18.3.2",
+            "follow-redirects": "1.16.3"
+          },
+          "hashesFuente": {
+            "manifest": "2b2c79608c502dc529d8aa087f31d0dc0583d5d5497034e116908101c51af743",
+            "lock": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff"
+          },
+          "hashes": {
+            "manifestOriginal": "976ae5f33128f3dc44d13582fa03f3c8f53b3dfe289fcb40c67675c80b3ddb7b",
+            "lockOriginal": "ccbe528a19dffbac85a4dcded2c56f2dde2bab33bb8f62c14f00c83b1e46d5c5",
+            "manifestCandidato": "2b2c79608c502dc529d8aa087f31d0dc0583d5d5497034e116908101c51af743",
+            "lockCandidato": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff"
+          },
+          "rutasModificadas": [
+            "package-lock.json"
+          ],
+          "axiosInstalado": "1.23.0",
+          "certificaBinario": false,
+          "certificaPruebas": false,
+          "certificaCustodiaIndependiente": false,
+          "autorizaProduccion": false,
+          "aplicaParche": false
+        },
+        {
+          "version": 1,
+          "fase": "POST",
+          "shaFuente": "11a5ca7999d05ff14c615ced90fd0964d4dfa301",
+          "perfilFuente": "LOCK_BASE_TEMPORAL_CHECKOUT_APLICADO",
+          "conciliacionBase": {
+            "perfil": "BASE_JOI_REDIRECTS_LITERAL_V1",
+            "candidatoSha256": "7970305d479b19b95c97d0ef71bcb7cf0fd46369169e3650d62ce930b4f657e5",
+            "baselineSha256": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff",
+            "versiones": {
+              "joi": "18.3.2",
+              "follow-redirects": "1.16.3"
+            },
+            "certificaBinario": false,
+            "autorizaProduccion": false
+          },
+          "runtimesBase": {
+            "joi": "18.3.2",
+            "follow-redirects": "1.16.3"
+          },
+          "hashesFuente": {
+            "manifest": "2b2c79608c502dc529d8aa087f31d0dc0583d5d5497034e116908101c51af743",
+            "lock": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff"
+          },
+          "hashes": {
+            "manifestOriginal": "976ae5f33128f3dc44d13582fa03f3c8f53b3dfe289fcb40c67675c80b3ddb7b",
+            "lockOriginal": "ccbe528a19dffbac85a4dcded2c56f2dde2bab33bb8f62c14f00c83b1e46d5c5",
+            "manifestCandidato": "2b2c79608c502dc529d8aa087f31d0dc0583d5d5497034e116908101c51af743",
+            "lockCandidato": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff"
+          },
+          "rutasModificadas": [
+            "package-lock.json"
+          ],
+          "axiosInstalado": "1.23.0",
+          "certificaBinario": false,
+          "certificaPruebas": false,
+          "certificaCustodiaIndependiente": false,
+          "autorizaProduccion": false,
+          "aplicaParche": false
+        }
+      ],
+      "causaResetAcreditada": false,
+      "intermitenciaCorregida": false
+    },
+    "estadoFinal": "success",
+    "jobsV81": 8,
+    "jobsSeguridad": 4
+  },
+  "artefactoIndependiente": {
+    "id": 17932381823,
+    "retencionDias": 7,
+    "zipSHA256": "1691b466611f298088a8369f4190f7f44ce1a78920745b2c69ab0d145e13c397",
+    "archivos": {
+      "lock-base-audit.json": {
+        "bytes": 363,
+        "sha256": "6effd3d96a2d1ac2271646a1e9f3415029edef6a2d6a106b49e2cf72e596bfff",
+        "resultado": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      },
+      "lock-base-dirigidas.tap": {
+        "bytes": 3522,
+        "sha256": "d3d49313424c55d06720ba648141d8e713a4525ba07942135e1beab87fae9a91",
+        "totales": [
+          "# tests 17",
+          "# pass 17",
+          "# fail 0",
+          "# skipped 0",
+          "# duration_ms 346.939223"
+        ]
+      },
+      "lock-base-completa.tap": {
+        "bytes": 977445,
+        "sha256": "0c27e7e8dcb18afd94b95ce98fb212ae01813464bf0d1c6025bd3fd6318ba9b9",
+        "totales": [
+          "# tests 4742",
+          "# pass 4733",
+          "# fail 0",
+          "# skipped 9",
+          "# duration_ms 193966.51227"
+        ]
+      },
+      "lock-base-http.json": {
+        "bytes": 129,
+        "sha256": "4b1378a284028360810868afe464237790d6d0b4813b37c816a86da2aad243a9",
+        "resultado": {
+          "axios": "1.23.0",
+          "casos": 5,
+          "fallos": 0,
+          "servidorCerrado": true,
+          "red": "loopback",
+          "datos": "sinteticos",
+          "certificaProduccion": false
+        }
+      },
+      "package-lock.json": {
+        "bytes": 108189,
+        "sha256": "7970305d479b19b95c97d0ef71bcb7cf0fd46369169e3650d62ce930b4f657e5"
+      }
+    }
+  },
+  "local": {
+    "aprobadas": 33,
+    "fallos": 0,
+    "omitidas": 0,
+    "duracionMs": 1109.22889
+  },
+  "limites": [
+    "No causa de ECONNRESET acreditada; no afirmar incompatibilidad Joi ni intermitencia corregida",
+    "Nueve pruebas omitidas declaradas",
+    "CI sintético no acredita roles productivos, dispositivos físicos ni custodio independiente",
+    "No adopción de lock, merge a feature ni Render"
+  ],
+  "autorizaProduccion": false,
+  "adoptado": false,
+  "siguientePaso": "Reproducción controlada del reset/propagación de error de route.fetch sin reintentos financieros ni cambio de escenario protegido; mantener no adopción y después reconciliación de base. Evidencia independiente #407 pendiente."
+}
