@@ -21,3 +21,9 @@ Job160682164063 aprueba etapa dirigida lock-base: runtime Joi18.3.2/follow-redir
 Este checkpoint corrige emisor a FP_M010_FASE/casoM010 y añade prueba de ID contra catálogo literal; cuatro pruebas de marcas aprobadas,0 fallos/omisiones,222.907028ms. No cambia tiempos, límites ni casos. Comparador histórico conserva etiqueta de los archivos viejos, no usarlo como validación de M009 real. Siguiente prioridad: instrumentar el helper correcto solicitudBaseConservadaV81Autorizada antes de optimizar; descartar hipótesis causal basada en comparación de casos distintos. CI del checkpoint por SHA propio a consultar.
 
 Estado: candidato lock sigue sin aplicar; perfiles completos, selector/merge/base y #407 continúan pendientes. No merge/Render ni datos reales alterados.
+
+## Cierre de la corrección de etiqueta
+
+Código corregido e984b45252d8a8f300e6e3c9ce415bb92214f8a4, árbolddb268554f9913aa07f86ee5b48e78a207ca4145. CI V8151971188232:8/8, Seguridad51971188225:4/4;12/12 verde para ese SHA, sin reintentar el SHA anterior fallido. Suite y ensayos completos originales/candidatos aprobados. Etapa dirigida Joi/redirects también aprobada con hash esperado y raíz intacta. No prueba adopción ni suite completa con lock nuevo.
+
+Se conserva el primer fallo de este lote y la rectificación. La ejecución corregida no reprodujo timeout; no se atribuye a la etiqueta ni se declara resuelta causa. Próximo paso prioritario: instrumentar realmente M009 (solicitudBaseConservadaV81Autorizada), con correspondencia explícita en catálogo; no seguir comparando sus65s con contextoM010. En paralelo, continuar perfil exacto de lock antes de adoptarlo. Checkpoint documental hijo: SHA propio Git/PR y CI propio posterior. Sin merge/Render.
