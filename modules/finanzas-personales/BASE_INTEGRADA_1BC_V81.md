@@ -25,3 +25,12 @@ El nuevo test dispara suite V81 completa y seguridad en el SHA real de merge; no
 Después de confirmar merge y CI, revisar pendientes de aceptación operativa y respaldo independiente sin alterar datos reales. No declarar PR389 listo para producción sólo por resolver conflictos. #407 pendiente de custodio independiente real, roles/índices productivos, backups independientes/retención/restauración aislada/RPO-RTO, dispositivos/auditoría cuando corresponda. Este informe es revisión interna y CI, no certificación externa. Causa del reset r360 sigue sin acreditarse; manejo del arnés y cortes controlados están documentados.
 
 Sin merge a feature/main, despliegue solicitado a Render, cambios Empresarial/Blushéa, datos reales, migraciones ni servicios/costos contratados. Tarea activa sujeta a límites. Checkpoint documental final después de CI.
+
+
+## Cierre verificado r363 — 26-dic-2026 Colombia
+
+Merge real `6f13b538b477d976a76d7aec42e21f6c1d27564f`, árbol `82c683015ebb11c6d2cc045477d2e70efb4ede8b`, padres ordenados `[1c91e75cb960709df33c98a76357758d3f49a2a5, 1bc33d8518ef7f3d319f98126cbc87540a47fba4]` cotejados antes de mover sólo integración con lease/force:false. Compare pasó de behind4/ancestro652126a… a behind0/ancestro1bc33d8…; el hijo corregido conserva esa ascendencia. Feature permanece en1bc33d8…, PR389 abierto y mergeable; eso no autoriza liberación.
+
+El merge activó checks del PR y expuso un Gate fallido:52022558007,822 pruebas/817 aprobadas/2 fallidas/3 omitidas. Se conserva ese resultado. Corrección hija `2b1daa9566837ad72a316912910615d547aaf18f`, árbol `37ddfa14894d27f0639c869a33b553525e3efd19`: los cinco workflows y25 jobs terminaron success en intento1. V81 push52023837264/PR52023844045 (8 cada uno), Seguridad push52023837283/PR52023844035 (4 cada uno), Gate PR52023843957 (1). Detalle trazable y límites: [CI_RECONCILIACION_R363.json](evidencias/CI_RECONCILIACION_R363.json) y [GATE_GENERAL_PERSONAL_V81.md](GATE_GENERAL_PERSONAL_V81.md). No sumar eventos como certificaciones independientes.
+
+Siguiente: matriz de aceptación operativa y evidencia real #407, conforme a [CHECKPOINT_R363_V81.md](CHECKPOINT_R363_V81.md). Consulta de contexto Render devolvió sin workspace seleccionado; requiere workspaceId confirmado. No se eligieron recursos ni se consultaron credenciales. Sin merge hacia feature/main, despliegue solicitado o estado productivo verificado, datos reales alterados o costos nuevos.

@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "ejecucion": "r363",
+  "fechaColombia": "2026-12-26",
+  "alcance": "Exclusivamente Finanzas Personales, PR389",
+  "entrada": "88502ca9772cb66cbd3f129ab03690c2bf5c861e",
+  "fuente": "2b1daa9566837ad72a316912910615d547aaf18f",
+  "arbol": "37ddfa14894d27f0639c869a33b553525e3efd19",
+  "baseReal": "1bc33d8518ef7f3d319f98126cbc87540a47fba4",
+  "merge": {
+    "sha": "6f13b538b477d976a76d7aec42e21f6c1d27564f",
+    "arbol": "82c683015ebb11c6d2cc045477d2e70efb4ede8b",
+    "padres": [
+      "1c91e75cb960709df33c98a76357758d3f49a2a5",
+      "1bc33d8518ef7f3d319f98126cbc87540a47fba4"
+    ],
+    "antes": {
+      "behind": 4,
+      "ancestro": "652126a03f19fbec3c529cad1e84bff11cd3699e"
+    },
+    "despues": {
+      "behind": 0,
+      "ancestro": "1bc33d8518ef7f3d319f98126cbc87540a47fba4"
+    },
+    "direccion": "base hacia integracion; feature no actualizada"
+  },
+  "bloques": [
+    "Selector literal de base con teclado, móvil/escritorio, movimiento reducido y preservación de cola financiera",
+    "Reconciliación literal de tres archivos base y merge real con padres verificados",
+    "Gate personal sobre SHA fuente y preparación canónica aislada de cobros, sin cambiar servicios financieros"
+  ],
+  "falloConservado": {
+    "run": 52022558007,
+    "job": 160850046762,
+    "fuente": "6f13b538b477d976a76d7aec42e21f6c1d27564f",
+    "tests": 822,
+    "pass": 817,
+    "fail": 2,
+    "skipped": 3,
+    "causasObservadas": [
+      "snapshot de traspasos rechazó lectura verificada con503 en fixture",
+      "contrato hormiga esperaba referencia de caché antigua"
+    ],
+    "causaMongoExacta": "No observada en el intento original; no inferirla de códigos posteriores"
+  },
+  "workflows": [
+    {
+      "id": 52023844035,
+      "event": "pull_request",
+      "name": "GRUK Finanzas Personales - Seguridad y Pruebas",
+      "headSha": "2b1daa9566837ad72a316912910615d547aaf18f",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1
+    },
+    {
+      "id": 52023843957,
+      "event": "pull_request",
+      "name": "GRUK Gate",
+      "headSha": "2b1daa9566837ad72a316912910615d547aaf18f",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1
+    },
+    {
+      "id": 52023844045,
+      "event": "pull_request",
+      "name": "Finanzas Personales V81 - Precision e Integridad",
+      "headSha": "2b1daa9566837ad72a316912910615d547aaf18f",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1
+    },
+    {
+      "id": 52023837283,
+      "event": "push",
+      "name": "GRUK Finanzas Personales - Seguridad y Pruebas",
+      "headSha": "2b1daa9566837ad72a316912910615d547aaf18f",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1
+    },
+    {
+      "id": 52023837264,
+      "event": "push",
+      "name": "Finanzas Personales V81 - Precision e Integridad",
+      "headSha": "2b1daa9566837ad72a316912910615d547aaf18f",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1
+    }
+  ],
+  "checks": [
+    {
+      "runId": 52023837264,
+      "jobs": [
+        {
+          "id": 160854138247,
+          "name": "probar-parche-proxy-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160854138533,
+          "name": "mongo-integration-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160854138542,
+          "name": "redis-integration-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160854138543,
+          "name": "evaluar-remediacion-restante-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160854138565,
+          "name": "browser-recuperacion-personal-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160854138712,
+          "name": "test-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160854138790,
+          "name": "probar-parches-http-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160854138955,
+          "name": "mongo-privileges-v81",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "runId": 52023837283,
+      "jobs": [
+        {
+          "id": 160854137901,
+          "name": "auditoria-dependencias",
+          "conclusion": "success"
+        },
+        {
+          "id": 160854138334,
+          "name": "pruebas-financieras",
+          "conclusion": "success"
+        },
+        {
+          "id": 160854138490,
+          "name": "auditoria-desarrollo",
+          "conclusion": "success"
+        },
+        {
+          "id": 160854138511,
+          "name": "concurrencia-mongo",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "runId": 52023843957,
+      "jobs": [
+        {
+          "id": 160854159700,
+          "name": "gate",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "runId": 52023844035,
+      "jobs": [
+        {
+          "id": 160854159891,
+          "name": "concurrencia-mongo",
+          "conclusion": "success"
+        },
+        {
+          "id": 160854160118,
+          "name": "auditoria-desarrollo",
+          "conclusion": "success"
+        },
+        {
+          "id": 160854160139,
+          "name": "auditoria-dependencias",
+          "conclusion": "success"
+        },
+        {
+          "id": 160854160320,
+          "name": "pruebas-financieras",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "runId": 52023844045,
+      "jobs": [
+        {
+          "id": 160854159825,
+          "name": "mongo-integration-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160854160050,
+          "name": "test-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160854160097,
+          "name": "redis-integration-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160854160100,
+          "name": "probar-parche-proxy-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160854160104,
+          "name": "mongo-privileges-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160854160128,
+          "name": "probar-parches-http-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160854160174,
+          "name": "evaluar-remediacion-restante-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160854160221,
+          "name": "browser-recuperacion-personal-v81",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "resultados": {
+    "modulo": {
+      "tests": 4782,
+      "pass": 4773,
+      "fail": 0,
+      "skipped": 9
+    },
+    "core": {
+      "pass": 85,
+      "fail": 0,
+      "skipped": 0
+    },
+    "contratos": {
+      "pass": 70,
+      "fail": 0,
+      "skipped": 0
+    },
+    "candidatoHttpYCodigoOriginalPorEvento": {
+      "mongo": 117,
+      "transporteSelector": 8,
+      "navegadorBackend": 33,
+      "preflight": 15,
+      "fail": 0,
+      "skipped": 0
+    },
+    "gateGeneral": {
+      "tests": 822,
+      "pass": 819,
+      "fail": 0,
+      "skipped": 3,
+      "ledgerMongoAdicional": {
+        "pass": 2,
+        "fail": 0,
+        "skipped": 0
+      },
+      "fuenteVerificada": true,
+      "preparacion": {
+        "modelos": 69,
+        "coleccionesCreadas": 0,
+        "indicesSolicitados": 209,
+        "dbAislada": true,
+        "antesDeTransacciones": true
+      }
+    },
+    "selector": {
+      "anchos": [
+        1280,
+        390
+      ],
+      "columnas": [
+        2,
+        1
+      ],
+      "teclado": true,
+      "movimientoReducido": true,
+      "escrituras": 0,
+      "contactosExternos": 0,
+      "certificaDispositivoFisico": false
+    },
+    "nota": "Eventos push/PR y candidato/original no son certificaciones independientes ni se suman como cobertura única"
+  },
+  "render": {
+    "consulta": "get_selected_workspace",
+    "resultado": "no workspace selected",
+    "workspaceConfirmado": false,
+    "recursosConsultados": false,
+    "credencialesConsultadas": false,
+    "despliegueSolicitado": false,
+    "estadoProductivoVerificado": false,
+    "requisito": "workspaceId confirmado antes de consultar recursos"
+  },
+  "pendientes": [
+    "#407 abierto: gate de liberación independiente y criterios operativos aún no acreditados",
+    "Custodio independiente real; copia durable independiente, retención/acceso/claves separados",
+    "Roles MongoDB productivos sin UPDATE/DELETE de historial e índices efectivos",
+    "Restauración operativa en destino aislado con RPO/RTO medidos, históricos/migración e interfaz/dispositivos reales",
+    "Contexto Render confirmado, compatibilidad y posterior verificación live sólo tras aceptación total"
+  ],
+  "siguientePaso": "Revisar matriz operativa y evidencia real pendiente sin repetir bloques cerrados; releer HEAD/PR389/#407/CI. Obtener contexto Render confirmado; no seleccionar workspace arbitrariamente. Mantener gates. Checkpoint propio requiere CI posterior y su SHA se obtiene del historial Git/PR.",
+  "mergeFeature": false,
+  "autorizaProduccion": false,
+  "certificacionExterna": false,
+  "datosRealesAlterados": false,
+  "costosNuevos": false
+}
