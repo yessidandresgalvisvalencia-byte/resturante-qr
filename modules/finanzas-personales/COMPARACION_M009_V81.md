@@ -9,3 +9,9 @@ Aceptación: resultado reproducible sobre evidencia real r350; fallos seguros si
 Integración: módulo y CLI con evidencia real/tests; no nueva funcionalidad financiera ni medición productiva. No se considera corregido timeout porque r350 no lo reprodujo. Mantener instrumentación para próximos lotes justificados, sin repetir sólo para buscar verde. CI del SHA fuente pendiente al preparar commit; registrar cierre exacto.
 
 Parent/expected_sha, force:false y árbol remoto igual al preparado; identidad propia en Git/PR. No workflow/dependencias/gates/benchmark, main/Empresarial/Blushéa ni datos reales; sin merge/Render/costos nuevos. Siguiente: si reaparece65s, localizar tramo dominante antes de corregir; Axios compartido/compatibilidad/base/#407/custodio real/roles/índices/copias-retención-restauración/RPO-RTO/dispositivos pendientes. Tarea activa sujeta a límites.
+
+## Cierre CI por SHA
+
+Fuente3f60a657b2a0fd2842e36f993b2dcb7a87a97754, árbol96800b7c643726c592f3c8bb1cd47f987f620958. [V81 51936673478](https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/51936673478):7/8; suite4697 aprobadas/9 omitidas/0 fallos, core85/85 y contratos61/61. Browser aprobado; original y candidato Mongo117/117, backend33/33, preflight15/15 sin omisiones. [Seguridad51936673433](https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/51936673433) fallida por auditoría real Axios. CI no verde, gates conservados y sin reintentos.
+
+Timeout no reaparece en este lote; no demuestra causa resuelta. Bloque de comparación completo; no implica progreso financiero nuevo ni certificación operativa. Siguiente: priorizar bloqueos reales de Axios compartido/base y evidencia independiente de #407; conservar observabilidad M009 y analizar fase/reintentos sólo si reaparece con evidencia. No producir más herramientas diagnósticas sólo para aparentar avance. Checkpoint documental hijo, SHA propio en Git/PR y CI propio posterior. Sin merge/Render.
