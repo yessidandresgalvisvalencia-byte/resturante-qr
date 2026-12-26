@@ -1,0 +1,77 @@
+{
+  "ejecucion": "r359",
+  "fechaColombia": "2026-12-26",
+  "fuente": "10bdcffaed411e678f84dbaa2132d9a605a4cfb2",
+  "arbol": "2de8f0a98ebd45e525f46b925945048fdae3e886",
+  "entrada": "4472a88a1a610ab81b409dd8a0c816917a535306",
+  "baseReal": "1bc33d8518ef7f3d319f98126cbc87540a47fba4",
+  "ci": {
+    "seguridad": 51992125918,
+    "v81": 51992125910,
+    "estadoFinal": "success",
+    "jobsSeguridad": 4,
+    "jobsV81": 8
+  },
+  "artefacto": {
+    "id": 17929413599,
+    "nombre": "lock-base-personal-r356-10bdcffaed411e678f84dbaa2132d9a605a4cfb2",
+    "zipSHA256": "a33aa8642cdd590e09407289a28f625466248283c49126217499433ec5b04515",
+    "retencionDias": 7,
+    "nota": "Resumen durable; el ZIP de CI tiene retención limitada. No se versionan URLs temporales."
+  },
+  "candidato": {
+    "joi": "18.3.2",
+    "follow-redirects": "1.16.3",
+    "lockSHA256": "7970305d479b19b95c97d0ef71bcb7cf0fd46369169e3650d62ce930b4f657e5",
+    "baselineSHA256": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff",
+    "adoptado": false
+  },
+  "pruebas": {
+    "locales": {
+      "aprobadas": 55,
+      "fallos": 0,
+      "omitidas": 0
+    },
+    "baseline": {
+      "total": 4731,
+      "aprobadas": 4722,
+      "fallos": 0,
+      "omitidas": 9,
+      "core": 85,
+      "contratos": 61
+    },
+    "candidato": {
+      "total": 4731,
+      "aprobadas": 4722,
+      "fallos": 0,
+      "omitidas": 9,
+      "duracionMs": 219468.878906,
+      "tapSHA256": "726a5839977764b7ba88d2d1ccd46d3d2a70971169407b403507410f266c68d0"
+    },
+    "dirigidas": {
+      "aprobadas": 17,
+      "fallos": 0,
+      "omitidas": 0,
+      "tapSHA256": "ff3698a78bb621b81c6d998b8c85dcd0b164e5e50471c1bdf6c0eb46b5852052"
+    },
+    "http": {
+      "casos": 5,
+      "fallos": 0,
+      "red": "loopback",
+      "datos": "sinteticos",
+      "sha256": "4b1378a284028360810868afe464237790d6d0b4813b37c816a86da2aad243a9"
+    },
+    "auditoriaCandidato": {
+      "vulnerabilidadesReportadas": 0,
+      "sha256": "6effd3d96a2d1ac2271646a1e9f3415029edef6a2d6a106b49e2cf72e596bfff"
+    }
+  },
+  "limites": [
+    "No MongoDB/browser con Joi18.3.2 y follow-redirects1.16.3 todavía",
+    "Nueve omisiones declaradas; no equivalen a pruebas aprobadas",
+    "No certificación externa ni autorización productiva",
+    "Pendiente reconciliación de base y evidencia independiente #407"
+  ],
+  "siguiente": "Ensayo de backend autorizado y navegador con candidato exacto antes de adopción; conservar gates y fuentes",
+  "renderDesplegado": false
+}
