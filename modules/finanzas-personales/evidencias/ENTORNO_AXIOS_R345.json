@@ -1,0 +1,20 @@
+{
+  "ejecucion": "r345",
+  "fechaColombia": "2026-12-25",
+  "entrada": "b8941dcc56c98e41bcd1d5d85fc767f3065be08d",
+  "arbolEntrada": "e67c8946b9ae3ead0afdd4c842e30f82053e9356",
+  "baseReal": "1bc33d8518ef7f3d319f98126cbc87540a47fba4",
+  "plan": "Witness PRE/POST del candidato vinculado al SHA de checkout y delta literal",
+  "dirigidas": {
+    "aprobadas": 15,
+    "fallos": 0,
+    "duracionMs": 926.907463
+  },
+  "artifactBaseVerificado": 17890595413,
+  "artifactManifestSha256": "2b2c79608c502dc529d8aa087f31d0dc0583d5d5497034e116908101c51af743",
+  "artifactLockSha256": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff",
+  "ciFuente": null,
+  "runtimeRealModificado": false,
+  "gatesModificados": false,
+  "siguiente": "Verificar dos witness en CI con SHA exacto y mismos hashes antes/después del backend. Conservar fallos sin relajar controles. Consumidores compartidos y aplicación coordinada, #407/base/dispositivos/custodio/roles/backups siguen pendientes; sin merge/Render."
+}
