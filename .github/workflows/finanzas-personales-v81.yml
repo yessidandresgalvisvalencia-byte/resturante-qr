@@ -184,7 +184,7 @@ jobs:
       - name: Verificar contratos de seguridad y despliegue V81
         if: success() || failure()
         run: |
-          node --test test/gruk/ledger-personal-mutabilidad-auditoria.test.js test/gruk/decision-proof-chain-integrity.test.js test/gruk/decision-proof-external-anchor.test.js test/gruk/decision-proof-db-privileges.test.js test/gruk/decision-proof-custodian-input.test.js test/gruk/package-lock-contract.test.js test/gruk/shared-entrypoint-contract.test.js test/gruk/v81-ci-coverage-contract.test.js
+          node --test test/gruk/ledger-personal-mutabilidad-auditoria.test.js test/gruk/decision-proof-chain-integrity.test.js test/gruk/decision-proof-external-anchor.test.js test/gruk/decision-proof-db-privileges.test.js test/gruk/decision-proof-custodian-input.test.js test/gruk/package-lock-contract.test.js test/gruk/shared-entrypoint-contract.test.js test/gruk/v81-ci-coverage-contract.test.js test/gruk/frontend-version-aislamiento-personal.test.js
       - name: Exigir cero vulnerabilidades de produccion
         run: npm audit --omit=dev --audit-level=low
   probar-parche-proxy-v81:
@@ -300,9 +300,18 @@ jobs:
       - name: "Candidato - Probar resets de transporte Chromium sin reenvío"
         env:
           NODE_ENV: test
+          FP_BROWSER_SELECTOR_PRUEBA: SOLO_LOOPBACK_SINTETICO
+          FP_SELECTOR_EVIDENCE_DIR: ${{ runner.temp }}/fp-selector-http
           FP_BROWSER_TRANSPORTE_PRUEBA: SOLO_LOOPBACK_SINTETICO
           FP_PLAYWRIGHT_MODULE: ${{ runner.temp }}/fp-browser-backend/node_modules/playwright
-        run: node --test test/finanzas-personales/browser/transporte-rutas.browser.cjs
+        run: node --test test/finanzas-personales/browser/transporte-rutas.browser.cjs test/finanzas-personales/browser/selector-base.browser.cjs
+      - name: "Candidato - Conservar selector personal verificado"
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selector-personal-http-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/fp-selector-http
+          retention-days: 7
       - name: "Candidato Axios - Probar navegador contra rutas reales y MongoDB autorizado"
         env:
           NODE_ENV: test
@@ -561,9 +570,18 @@ jobs:
       - name: "Original - Probar resets de transporte Chromium sin reenvío"
         env:
           NODE_ENV: test
+          FP_BROWSER_SELECTOR_PRUEBA: SOLO_LOOPBACK_SINTETICO
+          FP_SELECTOR_EVIDENCE_DIR: ${{ runner.temp }}/fp-selector-original
           FP_BROWSER_TRANSPORTE_PRUEBA: SOLO_LOOPBACK_SINTETICO
           FP_PLAYWRIGHT_MODULE: ${{ runner.temp }}/fp-browser-backend/node_modules/playwright
-        run: node --test test/finanzas-personales/browser/transporte-rutas.browser.cjs
+        run: node --test test/finanzas-personales/browser/transporte-rutas.browser.cjs test/finanzas-personales/browser/selector-base.browser.cjs
+      - name: "Original - Conservar selector personal verificado"
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selector-personal-original-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/fp-selector-original
+          retention-days: 7
       - name: Probar navegador contra rutas reales y MongoDB autorizado
         env:
           FP_BROWSER_RECURSOS_DIAGNOSTICO: "1"
