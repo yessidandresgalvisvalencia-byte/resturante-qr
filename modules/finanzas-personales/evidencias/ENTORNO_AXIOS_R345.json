@@ -13,8 +13,125 @@
   "artifactBaseVerificado": 17890595413,
   "artifactManifestSha256": "2b2c79608c502dc529d8aa087f31d0dc0583d5d5497034e116908101c51af743",
   "artifactLockSha256": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff",
-  "ciFuente": null,
+  "ciFuente": {
+    "v81": {
+      "id": 51898589241,
+      "conclusion": "failure",
+      "aprobados": 7,
+      "total": 8
+    },
+    "seguridad": {
+      "id": 51898589280,
+      "conclusion": "failure",
+      "aprobados": 3,
+      "total": 4
+    },
+    "intento": 1,
+    "causa": "Auditorías instalación real: Axios1.20.0, 1 alta/0 críticas; parche candidato no aplicado"
+  },
   "runtimeRealModificado": false,
   "gatesModificados": false,
-  "siguiente": "Verificar dos witness en CI con SHA exacto y mismos hashes antes/después del backend. Conservar fallos sin relajar controles. Consumidores compartidos y aplicación coordinada, #407/base/dispositivos/custodio/roles/backups siguen pendientes; sin merge/Render."
+  "siguiente": "Resolver alcance y compatibilidad de consumidores compartidos antes de aplicar manifiesto/lock juntos; CI real verde. Reconciliar base real sin perder cambios. #407: custodio real, roles/índices, copias independientes/retención/restauración aislada/RPO-RTO y dispositivos físicos pendientes. Sin merge ni Render.",
+  "shaFuente": "5237f722a8221bf3e09911cc73b279bffaf33b8f",
+  "arbolFuente": "2267c83af330460736fd9f7414c437341ef3ddde",
+  "witness": [
+    {
+      "version": 1,
+      "fase": "PRE",
+      "shaFuente": "5237f722a8221bf3e09911cc73b279bffaf33b8f",
+      "hashes": {
+        "manifestOriginal": "976ae5f33128f3dc44d13582fa03f3c8f53b3dfe289fcb40c67675c80b3ddb7b",
+        "lockOriginal": "ccbe528a19dffbac85a4dcded2c56f2dde2bab33bb8f62c14f00c83b1e46d5c5",
+        "manifestCandidato": "2b2c79608c502dc529d8aa087f31d0dc0583d5d5497034e116908101c51af743",
+        "lockCandidato": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff"
+      },
+      "rutasModificadas": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "axiosInstalado": "1.23.0",
+      "certificaBinario": false,
+      "certificaPruebas": false,
+      "certificaCustodiaIndependiente": false,
+      "autorizaProduccion": false,
+      "aplicaParche": false
+    },
+    {
+      "version": 1,
+      "fase": "POST",
+      "shaFuente": "5237f722a8221bf3e09911cc73b279bffaf33b8f",
+      "hashes": {
+        "manifestOriginal": "976ae5f33128f3dc44d13582fa03f3c8f53b3dfe289fcb40c67675c80b3ddb7b",
+        "lockOriginal": "ccbe528a19dffbac85a4dcded2c56f2dde2bab33bb8f62c14f00c83b1e46d5c5",
+        "manifestCandidato": "2b2c79608c502dc529d8aa087f31d0dc0583d5d5497034e116908101c51af743",
+        "lockCandidato": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff"
+      },
+      "rutasModificadas": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "axiosInstalado": "1.23.0",
+      "certificaBinario": false,
+      "certificaPruebas": false,
+      "certificaCustodiaIndependiente": false,
+      "autorizaProduccion": false,
+      "aplicaParche": false
+    }
+  ],
+  "witnessUtc": {
+    "PRE": "2026-12-26T04:46:03.9202359Z",
+    "POST": "2026-12-26T04:53:40.2318323Z"
+  },
+  "candidato": {
+    "suite": {
+      "aprobadas": 4678,
+      "omitidas": 9,
+      "fallos": 0,
+      "duracionMs": 160128.690455
+    },
+    "mongo": {
+      "aprobadas": 117,
+      "fallos": 0,
+      "duracionMs": 143413.951328
+    },
+    "backend": {
+      "aprobadas": 33,
+      "fallos": 0,
+      "duracionMs": 92892.687291
+    },
+    "nativo": {
+      "aprobadas": 15,
+      "fallos": 0,
+      "duracionMs": 12643.760089
+    }
+  },
+  "original": {
+    "suite": {
+      "aprobadas": 4678,
+      "omitidas": 9,
+      "fallos": 0,
+      "duracionMs": 193115.2221
+    },
+    "core": 85,
+    "contratos": 61,
+    "mongo": 117,
+    "backend": 33,
+    "nativo": 15,
+    "chromium": 18,
+    "webkit": 13
+  },
+  "artefacto": {
+    "id": 17891953762,
+    "digest": "sha256:3337a4e7be51374b91b47d34a3a0ba8fd1028b6f464d6108bb0b93b861664724",
+    "expiraUtc": "2027-01-02T04:48:45Z",
+    "esBackupUsuarios": false
+  },
+  "bloquesCompletados": 1,
+  "unidadesNuevas": 8,
+  "limites": [
+    "Dos observaciones, no monitor continuo",
+    "Sólo delta rastreado; versión instalada declarada, no certificación binaria",
+    "Sin custodia independiente ni evidencia productiva"
+  ],
+  "renderDesplegado": false
 }

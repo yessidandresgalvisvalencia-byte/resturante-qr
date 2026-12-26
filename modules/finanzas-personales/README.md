@@ -1,4 +1,4 @@
-> r345: [procedencia PRE/POST candidato](ENTORNO_CANDIDATO_AXIOS_V81.md), [evidencia](evidencias/ENTORNO_AXIOS_R345.json). SHA/delta literal y runtime declarados, CI pendiente. Parche real no aplicado, sin merge/Render.
+> r345: [procedencia PRE/POST candidato](ENTORNO_CANDIDATO_AXIOS_V81.md), [evidencia](evidencias/ENTORNO_AXIOS_R345.json). Fuente5237f72: SHA/delta PRE/POST verificados; candidato4678/9 y Mongo117/backend33/nativo15 aprobados. CI real10/12, Axios alta pendiente; parche no aplicado, sin merge/Render.
 
 > r344: [backend candidato Axios](BACKEND_CANDIDATO_AXIOS_V81.md), [evidencia](evidencias/BACKEND_AXIOS_R344.json). Fuente3b1c4c1: candidato suite4670/9 y Mongo117/backend33/nativo15 aprobados. CI global10/12, auditorías reales Axios bloqueadas; no aplicado, sin merge/Render.
 
