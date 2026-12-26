@@ -1,0 +1,29 @@
+{
+  "ejecucion": "r343",
+  "fechaColombia": "2026-12-25",
+  "entrada": "58408d3280b05cca3b1a6980f2aace3e41f4fa15",
+  "arbolEntrada": "25d607bde5fe0a07873f773e50d9068d67efae0e",
+  "baseReal": "1bc33d8518ef7f3d319f98126cbc87540a47fba4",
+  "plan": "Perfil Axios exacto, reconstrucción literal de base, control runtime, pruebas de mutaciones e integración candidato CI",
+  "dirigidasOrigen": {
+    "aprobadas": 56,
+    "fallos": 0,
+    "duracionMs": 1296.579659
+  },
+  "candidatoLocal": {
+    "node": "20.20.2",
+    "aprobadas": 56,
+    "fallos": 0,
+    "duracionMs": 817.981973
+  },
+  "ciFuente": "pendiente",
+  "runtimeCompartidoModificado": false,
+  "goldensModificados": false,
+  "gateModificado": false,
+  "bloqueos": [
+    "Auditoría real Axios1.20.0 alta, parche compartido no aplicado",
+    "#407/custodio/roles/backups/recuperación/dispositivos",
+    "Conflictos con base real y estabilidad temporal CI"
+  ],
+  "siguiente": "Verificar candidato Node20 y CI exacto; conservar fallos sin relajar contratos. Aplicación compartida sólo después de alcance/consumidores aprobados. Sin merge/Render."
+}

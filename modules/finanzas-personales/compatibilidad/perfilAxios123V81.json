@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "candidatosSha256": [
+    "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff",
+    "5a8f7368cf15ba89036600346d596578eb989bbca74d337708703e2b431012e3"
+  ],
+  "axiosOriginal": {
+    "version": "1.20.0",
+    "resolved": "https://registry.npmjs.org/axios/-/axios-1.20.0.tgz",
+    "integrity": "sha512-r8aOh8j9cGKpgQAqpzrUHnSIc6a59Y3Xf/cv8sy1DrHCkZHzQGEuoq1tARk6qSyDdtQGSDgpb9kFlruzPvrgwg==",
+    "license": "MIT",
+    "dependencies": {
+      "follow-redirects": "^1.16.0",
+      "form-data": "^4.0.6",
+      "https-proxy-agent": "^5.0.1",
+      "proxy-from-env": "^2.1.0"
+    }
+  },
+  "proxyOriginal": {
+    "version": "2.1.0",
+    "resolved": "https://registry.npmjs.org/proxy-from-env/-/proxy-from-env-2.1.0.tgz",
+    "integrity": "sha512-cJ+oHTW1VAEa8cJslgmUZrc+sjRKgAKl3Zyse6+PV38hZe/V6Z14TbCuXcan9F9ghlz4QrFr2c92TNF82UkYHA==",
+    "license": "MIT",
+    "engines": {
+      "node": ">=10"
+    }
+  },
+  "baseActualSha256": "ccbe528a19dffbac85a4dcded2c56f2dde2bab33bb8f62c14f00c83b1e46d5c5",
+  "baseHistoricaSha256": "de477b3bbfb2c41e80bf9c455c968396187c01139fbea9fe9adcb5655f5386e5"
+}

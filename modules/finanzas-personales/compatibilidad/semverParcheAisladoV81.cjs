@@ -30,6 +30,8 @@ function candidato(lock) {
 }
 function perfilLockHistorico(raw, historico) {
   assert.ok(Buffer.isBuffer(raw), "Bytes del lock obligatorios");
+  const http = require("./axiosParcheAisladoV81.cjs").normalizar(raw);
+  if (http) return { ...perfilLockHistorico(http.bytes, historico), sha256: hash(raw), gitBlob: blob(raw), parcheHttp: http.prueba };
   const sha256 = hash(raw), gitBlob = blob(raw);
   if (sha256 === historico.packageLockSHA256 && gitBlob === historico.packageLockBlob) {
     return { perfil: "BASE_HISTORICA_LITERAL", sha256, gitBlob, certificaBinario: false };
