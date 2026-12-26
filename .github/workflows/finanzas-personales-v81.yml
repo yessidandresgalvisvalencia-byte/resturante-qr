@@ -361,6 +361,32 @@ jobs:
             ${{ runner.temp }}/fp-semver-786/semver-*.json
             ${{ runner.temp }}/fp-semver-786/semver-test-personal.tap
           retention-days: 7
+      - name: Ensayar conciliacion de lock Joi y redirects en copia Personal
+        shell: bash
+        run: |
+          candidate="$RUNNER_TEMP/fp-lock-base-r356"
+          mkdir "$candidate"
+          git archive HEAD | tar -x -C "$candidate"
+          cd "$candidate"
+          git apply --no-index modules/finanzas-personales/evidencias/LOCK_BASE_CANDIDATO_R356.patch
+          npm ci --ignore-scripts
+          node -e 'const fs=require("fs"),crypto=require("crypto"),p=require("./modules/finanzas-personales/evidencias/LOCK_BASE_CANDIDATO_R356.json"); if(crypto.createHash("sha256").update(fs.readFileSync("package-lock.json")).digest("hex")!==p.candidatoSHA256)throw Error("Lock no verificado"); for(const [n,v] of Object.entries(p.versiones))if(require(n+"/package.json").version!==v)throw Error("Version no instalada"); console.log("FP_LOCK_BASE_R356",JSON.stringify({shaFuente:process.env.FP_LOCK_SOURCE_SHA,hash:p.candidatoSHA256,versiones:p.versiones,aplicado:false,autorizaProduccion:false}))'
+          node --test test/finanzas-personales/compraEntradaEstable.test.js test/finanzas-personales/compatibilidadFactusAxios.test.js test/finanzas-personales/compatibilidadWompiAxios.test.js > lock-base-dirigidas.tap
+          node modules/finanzas-personales/evidencias/axios-r341.smoke.cjs "$candidate/node_modules/axios" > lock-base-http.json
+          npm audit --omit=dev --audit-level=high --json > lock-base-audit.json
+          cd "$GITHUB_WORKSPACE"
+          git diff --exit-code -- package.json package-lock.json
+        env:
+          FP_LOCK_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Conservar evidencia lock base candidato
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lock-base-personal-r356-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/fp-lock-base-r356/package-lock.json
+            ${{ runner.temp }}/fp-lock-base-r356/lock-base-*
+          retention-days: 7
       - name: Ensayar parches npm sin cambios persistentes
         shell: bash
         run: |

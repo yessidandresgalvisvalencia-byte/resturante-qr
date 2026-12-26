@@ -1,0 +1,10 @@
+{
+  "fuenteSHA256": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff",
+  "candidatoSHA256": "7970305d479b19b95c97d0ef71bcb7cf0fd46369169e3650d62ce930b4f657e5",
+  "versiones": {
+    "joi": "18.3.2",
+    "follow-redirects": "1.16.3"
+  },
+  "base": "1bc33d8518ef7f3d319f98126cbc87540a47fba4",
+  "aplicado": false
+}
