@@ -10,13 +10,18 @@ const patrimonio=require("../../modules/finanzas-personales/services/patrimonioP
 test("cobro parcial es atomico, idempotente y aislado por usuario (MongoDB replica set)",async t=>{
  const uri=process.env.GRUK_TEST_MONGODB_URI||process.env.TEST_MONGO_URI;
  if(!uri)throw new Error("Se requiere GRUK_TEST_MONGODB_URI o TEST_MONGO_URI: la prueba financiera no se puede omitir");
+ const entorno=require("../finanzas-personales/helpers/prepararCobroPersonalCi");const destino=entorno.validarDestino(uri);
  const originalSecret=process.env.PERSONAL_IDEMPOTENCY_SECRET;
  process.env.PERSONAL_IDEMPOTENCY_SECRET=originalSecret||"test-only-secret-not-for-production";
- await mongoose.connect(uri,{serverSelectionTimeoutMS:8000,dbName:"gruk_cobros_ci"});
+ await mongoose.connect(uri,{serverSelectionTimeoutMS:8000,dbName:destino.dbName,monitorCommands:true});
+ const cliente=mongoose.connection.getClient(),diagnostico=e=>console.log("FP_COBRO_CI_COMANDO_FALLIDO",JSON.stringify({comando:e.commandName,codigo:Number.isInteger(e.failure?.code)?e.failure.code:null}));cliente.on("commandFailed",diagnostico);
  const usuarioId=new mongoose.Types.ObjectId(),otroUsuario=new mongoose.Types.ObjectId();
  const contraparte="test-cobro-"+new mongoose.Types.ObjectId().toString();
  try{
   await Promise.all([Prestamo.init(),Transaccion.init(),Cuenta.init(),require("../../modules/finanzas-personales/models/transferenciaDirectaPersonal.model").init(),require("../../modules/finanzas-personales/models/reciboCierreTransferenciaPersonal.model").init(),require("../../modules/finanzas-personales/models/reciboAprobacionPersonal.model").init(),require("../../modules/finanzas-personales/models/correccionPrestamoPersonal.model").init(),require("../../modules/finanzas-personales/models/conciliacionCuentaPersonal.model").init(),require("../../modules/finanzas-personales/models/cicloCuentaPersonal.model").init(),require("../../modules/finanzas-personales/models/cicloInversionPersonal.model").init(),require("../../modules/finanzas-personales/models/cicloActivoPersonal.model").init(),require("../../modules/finanzas-personales/models/reciboCreacionActivoPersonal.model").init(),require("../../modules/finanzas-personales/models/reciboCreacionInversionPersonal.model").init()]);
+  const {modelosPersonales,provisionarMongoPersonal}=require("../../modules/finanzas-personales/security/provisionMongoPersonal.service"),plan=await entorno.preparar({modelos:modelosPersonales(),db:mongoose.connection.db,provisionar:provisionarMongoPersonal});
+  await require("../../modules/finanzas-personales/services/reciboAprobacionPersonal.service").exigirIndices();
+  console.log("FP_COBRO_CI_PREPARACION",JSON.stringify({...plan,dbAislada:true,antesDeTransacciones:true,autorizaProduccion:false}));
   const prestamo=await Prestamo.create({usuarioId,direccion:"POR_COBRAR",origenCuentaPorCobrar:"TRABAJO",contraparte,concepto:"Servicio profesional",principalMinor:500000,saldoMinor:500000,fechaInicio:new Date()});
   const request={prestamoId:prestamo._id,montoMinor:200000,externalId:require("node:crypto").randomUUID()};
   const primer=await patrimonio.cobrarCuentaPorCobrar(usuarioId,request);
@@ -41,7 +46,8 @@ test("cobro parcial es atomico, idempotente y aislado por usuario (MongoDB repli
   assert.equal(snap.cuentasPorCobrarMinor,250000);
  }finally{
   await Promise.all([Prestamo.deleteMany({usuarioId,contraparte}),Transaccion.collection.deleteMany({usuarioId,contraparte}),Cuenta.deleteMany({usuarioId,nombre:"EFECTIVO"})]);
+  cliente.removeListener("commandFailed",diagnostico);
   await mongoose.disconnect();
-  if(originalSecret===undefined)delete process.env.PERSONAL_IDEMPOTENCY_SECRET;
+  if(originalSecret===undefined)delete process.env.PERSONAL_IDEMPOTENCY_SECRET;else process.env.PERSONAL_IDEMPOTENCY_SECRET=originalSecret;
  }
 });
