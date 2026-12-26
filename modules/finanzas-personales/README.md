@@ -1,3 +1,5 @@
+> r341: [candidato aislado Axios1.23](CANDIDATO_AXIOS_123_V81.md), [parche/evidencia](evidencias/AXIOS_CANDIDATO_R341.json). Auditoría candidata0; no aplicado, Node20/consumidores compartidos pendientes. HEAD conserva CI rojo; sin merge/Render.
+
 > r340,25-dic: [informe/checkpoint](RECHAZO_COPIAS_MOTORES_V81.md), [evidencia](evidencias/RECHAZOS_COPIAS_R340.json). Recuperación: Chromium18/WebKit13, diez rechazos; timeout inicial conservado/reintento aprobado. **CI vigente rojo: Axios compartido alta**, fix1.23.0 pendiente de alcance/validación. #407/base/físicos pendientes; sin merge/Render.
 
 > r339: [copias cifradas entre motores](COPIAS_CRUZADAS_MOTORES_V81.md), [evidencia/checkpoint](evidencias/COPIAS_CRUZADAS_R339.json). Fuente `88fae52`, CI12/12 intento1; cuatro cruces, Chromium18/WebKit10. #407/base compartida/dispositivos pendientes; sin merge/Render.
