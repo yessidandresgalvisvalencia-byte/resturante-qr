@@ -4,10 +4,11 @@ const H={manifestOriginal:'976ae5f33128f3dc44d13582fa03f3c8f53b3dfe289fcb40c6767
 const hash=b=>{assert.ok(Buffer.isBuffer(b),'Bytes obligatorios');return crypto.createHash('sha256').update(b).digest('hex');};
 function verificar(x){
  assert.ok(x&&['PRE','POST'].includes(x.fase),'Fase requerida');assert.match(x.shaEsperado||'',/^[a-f0-9]{40}$/);assert.equal(x.shaGit,x.shaEsperado,'SHA de checkout distinto');
- assert.equal(hash(x.manifestOriginal),H.manifestOriginal,'Manifiesto fuente distinto');assert.equal(hash(x.lockOriginal),H.lockOriginal,'Lock fuente distinto');
+ const aplicada=hash(x.manifestOriginal)===H.manifestCandidato&&hash(x.lockOriginal)===H.lockCandidato;
+ if(!aplicada){assert.equal(hash(x.manifestOriginal),H.manifestOriginal,'Manifiesto fuente distinto');assert.equal(hash(x.lockOriginal),H.lockOriginal,'Lock fuente distinto');}
  assert.equal(hash(x.manifestCandidato),H.manifestCandidato,'Manifiesto candidato distinto');assert.equal(hash(x.lockCandidato),H.lockCandidato,'Lock candidato distinto');
- assert.deepEqual(x.rutasModificadas,['package-lock.json','package.json'],'Cambios rastreados fuera del delta candidato');assert.equal(x.axiosInstalado,'1.23.0','Runtime Axios distinto');
- return{version:1,fase:x.fase,shaFuente:x.shaGit,hashes:{...H},rutasModificadas:[...x.rutasModificadas],axiosInstalado:x.axiosInstalado,certificaBinario:false,certificaPruebas:false,certificaCustodiaIndependiente:false,autorizaProduccion:false,aplicaParche:false};
+ assert.deepEqual(x.rutasModificadas,aplicada?[]:['package-lock.json','package.json'],'Cambios rastreados fuera del delta candidato');assert.equal(x.axiosInstalado,'1.23.0','Runtime Axios distinto');
+ return{version:1,fase:x.fase,shaFuente:x.shaGit,perfilFuente:aplicada?'PARCHE_APLICADO_CHECKOUT_LIMPIO':'PARCHE_TEMPORAL',hashesFuente:{manifest:hash(x.manifestOriginal),lock:hash(x.lockOriginal)},hashes:{...H},rutasModificadas:[...x.rutasModificadas],axiosInstalado:x.axiosInstalado,certificaBinario:false,certificaPruebas:false,certificaCustodiaIndependiente:false,autorizaProduccion:false,aplicaParche:false};
 }
 function observar(root,shaEsperado,fase){
  const dir=fs.realpathSync(root),git=(...args)=>cp.execFileSync('git',['-C',dir,...args],{encoding:null,maxBuffer:1024*1024});
