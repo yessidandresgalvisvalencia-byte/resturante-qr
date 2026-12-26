@@ -1,0 +1,288 @@
+{
+  "ejecucion": "r361",
+  "fechaColombia": "2026-12-26",
+  "fuente": "5083782ac0c6dfd146d8d0b00aed283b933bb698",
+  "arbol": "eed007f6c47d36a6d8704076c5ea20efe7c60efc",
+  "entrada": "01a7cc7fefc430558651382f5794d4932b7a4196",
+  "baseReal": "1bc33d8518ef7f3d319f98126cbc87540a47fba4",
+  "ci": {
+    "v81": 52006128134,
+    "seguridad": 52006128145,
+    "estadoFinal": "success",
+    "reensayos": 0,
+    "jobOriginal": 160797427110,
+    "jobCandidato": 160797427132,
+    "jobsV81": 8,
+    "jobsSeguridad": 4,
+    "intento": 1
+  },
+  "locales": {
+    "aprobadas": 81,
+    "fallos": 0,
+    "omitidas": 0,
+    "duracionMs": 2082.387233
+  },
+  "suites": {
+    "baseline": {
+      "total": 4752,
+      "aprobadas": 4743,
+      "omitidas": 9,
+      "fallos": 0,
+      "nucleo": 85,
+      "contratos": 61,
+      "auditoriaProduccionReportadas": 0
+    },
+    "candidato": {
+      "total": 4752,
+      "aprobadas": 4743,
+      "omitidas": 9,
+      "fallos": 0
+    },
+    "original": {
+      "mongo": 117,
+      "transporte": 4,
+      "browser": 33,
+      "preflight": 15,
+      "fallos": 0,
+      "omitidas": 0
+    },
+    "candidatoBackend": {
+      "mongo": 117,
+      "transporte": 4,
+      "browser": 33,
+      "preflight": 15,
+      "fallos": 0,
+      "omitidas": 0
+    }
+  },
+  "transporte": {
+    "original": [
+      {
+        "modo": "NORMAL",
+        "POST": 1,
+        "efectosSinteticos": "1",
+        "errorObservado": false,
+        "reintento": false,
+        "red": "loopback",
+        "datos": "sinteticos",
+        "certificaCausaIncidenteR360": false,
+        "autorizaProduccion": false
+      },
+      {
+        "modo": "ANTES_EFECTO",
+        "POST": 1,
+        "efectosSinteticos": "0",
+        "errorObservado": true,
+        "reintento": false,
+        "red": "loopback",
+        "datos": "sinteticos",
+        "certificaCausaIncidenteR360": false,
+        "autorizaProduccion": false
+      },
+      {
+        "modo": "DESPUES_EFECTO",
+        "POST": 1,
+        "efectosSinteticos": "1",
+        "errorObservado": true,
+        "reintento": false,
+        "red": "loopback",
+        "datos": "sinteticos",
+        "certificaCausaIncidenteR360": false,
+        "autorizaProduccion": false
+      }
+    ],
+    "candidato": [
+      {
+        "modo": "NORMAL",
+        "POST": 1,
+        "efectosSinteticos": "1",
+        "errorObservado": false,
+        "reintento": false,
+        "red": "loopback",
+        "datos": "sinteticos",
+        "certificaCausaIncidenteR360": false,
+        "autorizaProduccion": false
+      },
+      {
+        "modo": "ANTES_EFECTO",
+        "POST": 1,
+        "efectosSinteticos": "0",
+        "errorObservado": true,
+        "reintento": false,
+        "red": "loopback",
+        "datos": "sinteticos",
+        "certificaCausaIncidenteR360": false,
+        "autorizaProduccion": false
+      },
+      {
+        "modo": "DESPUES_EFECTO",
+        "POST": 1,
+        "efectosSinteticos": "1",
+        "errorObservado": true,
+        "reintento": false,
+        "red": "loopback",
+        "datos": "sinteticos",
+        "certificaCausaIncidenteR360": false,
+        "autorizaProduccion": false
+      }
+    ]
+  },
+  "testigos": [
+    {
+      "version": 1,
+      "fase": "PRE",
+      "shaFuente": "5083782ac0c6dfd146d8d0b00aed283b933bb698",
+      "perfilFuente": "LOCK_BASE_TEMPORAL_CHECKOUT_APLICADO",
+      "conciliacionBase": {
+        "perfil": "BASE_JOI_REDIRECTS_LITERAL_V1",
+        "candidatoSha256": "7970305d479b19b95c97d0ef71bcb7cf0fd46369169e3650d62ce930b4f657e5",
+        "baselineSha256": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff",
+        "versiones": {
+          "joi": "18.3.2",
+          "follow-redirects": "1.16.3"
+        },
+        "certificaBinario": false,
+        "autorizaProduccion": false
+      },
+      "runtimesBase": {
+        "joi": "18.3.2",
+        "follow-redirects": "1.16.3"
+      },
+      "hashesFuente": {
+        "manifest": "2b2c79608c502dc529d8aa087f31d0dc0583d5d5497034e116908101c51af743",
+        "lock": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff"
+      },
+      "hashes": {
+        "manifestOriginal": "976ae5f33128f3dc44d13582fa03f3c8f53b3dfe289fcb40c67675c80b3ddb7b",
+        "lockOriginal": "ccbe528a19dffbac85a4dcded2c56f2dde2bab33bb8f62c14f00c83b1e46d5c5",
+        "manifestCandidato": "2b2c79608c502dc529d8aa087f31d0dc0583d5d5497034e116908101c51af743",
+        "lockCandidato": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff"
+      },
+      "rutasModificadas": [
+        "package-lock.json"
+      ],
+      "axiosInstalado": "1.23.0",
+      "certificaBinario": false,
+      "certificaPruebas": false,
+      "certificaCustodiaIndependiente": false,
+      "autorizaProduccion": false,
+      "aplicaParche": false
+    },
+    {
+      "version": 1,
+      "fase": "POST",
+      "shaFuente": "5083782ac0c6dfd146d8d0b00aed283b933bb698",
+      "perfilFuente": "LOCK_BASE_TEMPORAL_CHECKOUT_APLICADO",
+      "conciliacionBase": {
+        "perfil": "BASE_JOI_REDIRECTS_LITERAL_V1",
+        "candidatoSha256": "7970305d479b19b95c97d0ef71bcb7cf0fd46369169e3650d62ce930b4f657e5",
+        "baselineSha256": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff",
+        "versiones": {
+          "joi": "18.3.2",
+          "follow-redirects": "1.16.3"
+        },
+        "certificaBinario": false,
+        "autorizaProduccion": false
+      },
+      "runtimesBase": {
+        "joi": "18.3.2",
+        "follow-redirects": "1.16.3"
+      },
+      "hashesFuente": {
+        "manifest": "2b2c79608c502dc529d8aa087f31d0dc0583d5d5497034e116908101c51af743",
+        "lock": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff"
+      },
+      "hashes": {
+        "manifestOriginal": "976ae5f33128f3dc44d13582fa03f3c8f53b3dfe289fcb40c67675c80b3ddb7b",
+        "lockOriginal": "ccbe528a19dffbac85a4dcded2c56f2dde2bab33bb8f62c14f00c83b1e46d5c5",
+        "manifestCandidato": "2b2c79608c502dc529d8aa087f31d0dc0583d5d5497034e116908101c51af743",
+        "lockCandidato": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff"
+      },
+      "rutasModificadas": [
+        "package-lock.json"
+      ],
+      "axiosInstalado": "1.23.0",
+      "certificaBinario": false,
+      "certificaPruebas": false,
+      "certificaCustodiaIndependiente": false,
+      "autorizaProduccion": false,
+      "aplicaParche": false
+    }
+  ],
+  "artefacto": {
+    "id": 17934732478,
+    "retencionDias": 7,
+    "zipSHA256": "982bc49f4b3388117b2233bc97f20f60a7279c70a782e1d88843fe235fdb3c77",
+    "archivos": {
+      "lock-base-audit.json": {
+        "bytes": 363,
+        "sha256": "6effd3d96a2d1ac2271646a1e9f3415029edef6a2d6a106b49e2cf72e596bfff",
+        "resultado": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      },
+      "lock-base-completa.tap": {
+        "bytes": 979281,
+        "sha256": "af700c2c96de8473f44e755974b4aaa8c56bdaf747857a63433b3b320a3ae7b0",
+        "totales": [
+          "# tests 4752",
+          "# pass 4743",
+          "# fail 0",
+          "# skipped 9",
+          "# duration_ms 192886.068344"
+        ]
+      },
+      "lock-base-dirigidas.tap": {
+        "bytes": 3522,
+        "sha256": "2682d598f96bdec425e592c0676670026a9271cdddde240b0cf28f7a0e4d0228",
+        "totales": [
+          "# tests 17",
+          "# pass 17",
+          "# fail 0",
+          "# skipped 0",
+          "# duration_ms 334.84704"
+        ]
+      },
+      "lock-base-http.json": {
+        "bytes": 129,
+        "sha256": "4b1378a284028360810868afe464237790d6d0b4813b37c816a86da2aad243a9",
+        "resultado": {
+          "axios": "1.23.0",
+          "casos": 5,
+          "fallos": 0,
+          "servidorCerrado": true,
+          "red": "loopback",
+          "datos": "sinteticos",
+          "certificaProduccion": false
+        }
+      },
+      "package-lock.json": {
+        "bytes": 108189,
+        "sha256": "7970305d479b19b95c97d0ef71bcb7cf0fd46369169e3650d62ce930b4f657e5"
+      }
+    }
+  },
+  "preservacion": {
+    "browserGitBlob": "bb3c9bdcd09fb02f2467a2582301ae3d7b838fb4",
+    "lockRaizSHA256": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff",
+    "candidatoAdoptado": false,
+    "escenariosProtegidosModificados": false,
+    "asercionesRelajadas": false,
+    "reenvioAutomatico": false
+  },
+  "limites": [
+    "Reproducción de clase de fallo; causa específica de ECONNRESET r360 no acreditada",
+    "Corrección exclusiva de atribución/propagación de callbacks del arnés",
+    "Contador sintético de transporte no sustituye evidencia del ledger",
+    "Nueve omisiones explícitas; no afirmación de ausencia de intermitencia",
+    "Pendiente custodia/auditoría independiente y aceptación operativa #407"
+  ],
+  "siguientePaso": "Evaluar adopción del lock candidato y reconciliación de base/selector sin descartar origen; mantener observación de transporte y gates #407",
+  "autorizaProduccion": false,
+  "desplegadoRender": false
+}
