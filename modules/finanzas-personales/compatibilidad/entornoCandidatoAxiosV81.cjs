@@ -8,14 +8,15 @@ function verificar(x){
  const perfil=x.perfilCandidato===undefined?'AXIOS':x.perfilCandidato;
  assert.ok(['AXIOS','LOCK_BASE_R356'].includes(perfil),'Perfil candidato distinto');
  const base=perfil==='LOCK_BASE_R356';
+ const baseAplicada=base&&hash(x.manifestOriginal)===H.manifestCandidato&&hash(x.lockOriginal)===P.candidatoSHA256;
  const aplicada=hash(x.manifestOriginal)===H.manifestCandidato&&hash(x.lockOriginal)===H.lockCandidato;
- if(!aplicada){assert.equal(hash(x.manifestOriginal),H.manifestOriginal,'Manifiesto fuente distinto');assert.equal(hash(x.lockOriginal),H.lockOriginal,'Lock fuente distinto');}
- if(base)assert.ok(aplicada,'Fuente lock base debe ser baseline aplicada exacta');
+ if(!aplicada&&!baseAplicada){assert.equal(hash(x.manifestOriginal),H.manifestOriginal,'Manifiesto fuente distinto');assert.equal(hash(x.lockOriginal),H.lockOriginal,'Lock fuente distinto');}
+ if(base)assert.ok(aplicada||baseAplicada,'Fuente lock base debe ser baseline aplicada exacta');
  assert.equal(hash(x.manifestCandidato),H.manifestCandidato,'Manifiesto candidato distinto');assert.equal(hash(x.lockCandidato),base?P.candidatoSHA256:H.lockCandidato,'Lock candidato distinto');
  const conciliacionBase=base?L.normalizar(x.lockCandidato).prueba:null;
  if(base)for(const [n,v]of Object.entries(P.versiones))assert.equal(x.runtimesBase?.[n],v,'Runtime lock base distinto: '+n);
- assert.deepEqual(x.rutasModificadas,base?['package-lock.json']:aplicada?[]:['package-lock.json','package.json'],'Cambios rastreados fuera del delta candidato');assert.equal(x.axiosInstalado,'1.23.0','Runtime Axios distinto');
- return{version:1,fase:x.fase,shaFuente:x.shaGit,perfilFuente:base?'LOCK_BASE_TEMPORAL_CHECKOUT_APLICADO':aplicada?'PARCHE_APLICADO_CHECKOUT_LIMPIO':'PARCHE_TEMPORAL',...(base?{conciliacionBase,runtimesBase:{...x.runtimesBase}}:{}),hashesFuente:{manifest:hash(x.manifestOriginal),lock:hash(x.lockOriginal)},hashes:{...H},rutasModificadas:[...x.rutasModificadas],axiosInstalado:x.axiosInstalado,certificaBinario:false,certificaPruebas:false,certificaCustodiaIndependiente:false,autorizaProduccion:false,aplicaParche:false};
+ assert.deepEqual(x.rutasModificadas,base?(baseAplicada?[]:['package-lock.json']):aplicada?[]:['package-lock.json','package.json'],'Cambios rastreados fuera del delta candidato');assert.equal(x.axiosInstalado,'1.23.0','Runtime Axios distinto');
+ return{version:1,fase:x.fase,shaFuente:x.shaGit,perfilFuente:base?(baseAplicada?'LOCK_BASE_APLICADO_CHECKOUT_LIMPIO':'LOCK_BASE_TEMPORAL_CHECKOUT_APLICADO'):aplicada?'PARCHE_APLICADO_CHECKOUT_LIMPIO':'PARCHE_TEMPORAL',...(base?{conciliacionBase,runtimesBase:{...x.runtimesBase}}:{}),hashesFuente:{manifest:hash(x.manifestOriginal),lock:hash(x.lockOriginal)},hashes:{...H},rutasModificadas:[...x.rutasModificadas],axiosInstalado:x.axiosInstalado,certificaBinario:false,certificaPruebas:false,certificaCustodiaIndependiente:false,autorizaProduccion:false,aplicaParche:false};
 }
 function observar(root,shaEsperado,fase,perfilCandidato='AXIOS'){
  const dir=fs.realpathSync(root),git=(...args)=>cp.execFileSync('git',['-C',dir,...args],{encoding:null,maxBuffer:1024*1024});
