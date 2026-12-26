@@ -1,0 +1,297 @@
+{
+  "fuente": "c82300a0b0959763fc77e05edea35da903446270",
+  "run": 51930305805,
+  "original": {
+    "job": 160557556521,
+    "fases": [
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "INICIO",
+        "secuencia": 1,
+        "ms": 0.022313000008580275,
+        "tramoMs": 0.022313000008580275,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "IDENTIDADES",
+        "secuencia": 2,
+        "ms": 3.8124660000030417,
+        "tramoMs": 3.7901529999944614,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "LEGADO",
+        "secuencia": 3,
+        "ms": 7.801292000003741,
+        "tramoMs": 3.9888260000006994,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "SERVIDOR",
+        "secuencia": 4,
+        "ms": 10.295199000000139,
+        "tramoMs": 2.4939069999963976,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "VALIDACIONES",
+        "secuencia": 5,
+        "ms": 25.226041000001715,
+        "tramoMs": 14.930842000001576,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "CARRERA",
+        "secuencia": 6,
+        "ms": 51.15098600000783,
+        "tramoMs": 25.92494500000612,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "REPLAY",
+        "secuencia": 7,
+        "ms": 81.61350200000743,
+        "tramoMs": 30.462515999999596,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "ROTACION",
+        "secuencia": 8,
+        "ms": 106.90903100000287,
+        "tramoMs": 25.29552899999544,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "COMPENSACIONES",
+        "secuencia": 9,
+        "ms": 146.0300050000078,
+        "tramoMs": 39.120974000004935,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "ROLLBACK",
+        "secuencia": 10,
+        "ms": 162.0173849999992,
+        "tramoMs": 15.98737999999139,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "INTEGRIDAD",
+        "secuencia": 11,
+        "ms": 164.5267359999998,
+        "tramoMs": 2.5093510000006063,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "TAMPER",
+        "secuencia": 12,
+        "ms": 186.26900900001056,
+        "tramoMs": 21.742273000010755,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "FIN",
+        "secuencia": 13,
+        "ms": 193.21606500000053,
+        "tramoMs": 6.947055999989971,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "CIERRE",
+        "secuencia": 14,
+        "ms": 193.7903290000104,
+        "tramoMs": 0.5742640000098618,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      }
+    ]
+  },
+  "candidato": {
+    "job": 160557556564,
+    "fases": [
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "INICIO",
+        "secuencia": 1,
+        "ms": 0.028542000000015832,
+        "tramoMs": 0.028542000000015832,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "IDENTIDADES",
+        "secuencia": 2,
+        "ms": 3.342603000011877,
+        "tramoMs": 3.3140610000118613,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "LEGADO",
+        "secuencia": 3,
+        "ms": 6.401989000005415,
+        "tramoMs": 3.0593859999935376,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "SERVIDOR",
+        "secuencia": 4,
+        "ms": 9.168875000003027,
+        "tramoMs": 2.766885999997612,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "VALIDACIONES",
+        "secuencia": 5,
+        "ms": 26.661820000008447,
+        "tramoMs": 17.49294500000542,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "CARRERA",
+        "secuencia": 6,
+        "ms": 66.58024500000465,
+        "tramoMs": 39.918424999996205,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "REPLAY",
+        "secuencia": 7,
+        "ms": 127.31963300000643,
+        "tramoMs": 60.73938800000178,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "ROTACION",
+        "secuencia": 8,
+        "ms": 158.76608000000124,
+        "tramoMs": 31.446446999994805,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "COMPENSACIONES",
+        "secuencia": 9,
+        "ms": 247.51663500000723,
+        "tramoMs": 88.75055500000599,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "ROLLBACK",
+        "secuencia": 10,
+        "ms": 261.7369299999991,
+        "tramoMs": 14.220294999991893,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "INTEGRIDAD",
+        "secuencia": 11,
+        "ms": 264.69889300000796,
+        "tramoMs": 2.9619630000088364,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "TAMPER",
+        "secuencia": 12,
+        "ms": 286.57231500001217,
+        "tramoMs": 21.87342200000421,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "FIN",
+        "secuencia": 13,
+        "ms": 290.2203930000105,
+        "tramoMs": 3.6480779999983497,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "fase": "CIERRE",
+        "secuencia": 14,
+        "ms": 290.4877370000031,
+        "tramoMs": 0.2673439999925904,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      }
+    ]
+  },
+  "causa": "NO_DETERMINADA",
+  "resuelto": false,
+  "habilitaProduccion": false
+}
