@@ -100,11 +100,11 @@ function resumir(transacciones,ahora=new Date()){
   throw new RangeError("Consumo hormiga total excede rango monetario seguro");
  // Prorrateo entero reconciliado: el peso residual se asigna al mayor resto.
  // Caja + crédito = total diario, sin redondeos que descuadren un peso.
- const promedioDiarioConsumoMinor=Math.floor(consumoTotalSemanaMinor/7);
- const baseCaja=Math.floor(semana/7);
- const baseCredito=Math.floor(creditoSemana/7);
+ const promedioDiarioConsumoMinor=Number(BigInt(consumoTotalSemanaMinor)/7n);
+ const baseCaja=Number(BigInt(semana)/7n);
+ const baseCredito=Number(BigInt(creditoSemana)/7n);
  const residuo=promedioDiarioConsumoMinor-baseCaja-baseCredito;
- const promedioDiarioCajaMinor=baseCaja+(residuo>0&&semana%7>=creditoSemana%7?1:0);
+ const promedioDiarioCajaMinor=baseCaja+(residuo>0&&BigInt(semana)%7n>=BigInt(creditoSemana)%7n?1:0);
  const promedioDiarioCreditoMinor=promedioDiarioConsumoMinor-promedioDiarioCajaMinor;
  return {periodo:"ULTIMOS_7_DIAS_Y_MES_COLOMBIA",semanaMinor:semana,mesMinor:mes,
   consumoTotalSemanaMinor,consumoTotalMesMinor,

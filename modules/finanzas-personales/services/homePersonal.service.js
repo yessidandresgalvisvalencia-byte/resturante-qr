@@ -206,7 +206,7 @@ function resolverSaldoAsesor(pat){
  if(derivado)return{montoMinor:Math.max(0,pat.saldoDerivadoLedgerMinor),conocido:true,confiabilidad:"RECONSTRUIDO_SIN_ANCLA",fuente:"LEDGER_DERIVADO",requiereReconciliacion:true};
  return{montoMinor:saldoSeguro?pat.liquidezMinor:0,conocido:false,confiabilidad:"NO_VERIFICADO",fuente:pat?.fuenteLiquidez||"NO_VERIFICADO",requiereReconciliacion:true};
 }
-function calcularDisponibleHoy({saldoMinor,gastosFijosAntesProximoIngresoMinor=0}){for(const n of [saldoMinor,gastosFijosAntesProximoIngresoMinor])if(!Number.isSafeInteger(n)||n<0)throw new TypeError("Disponible Hoy requiere enteros seguros no negativos");const colchonMinor=Math.floor(saldoMinor/10);const baseMinor=saldoMinor-gastosFijosAntesProximoIngresoMinor-colchonMinor;if(!Number.isSafeInteger(baseMinor))throw new RangeError("Disponible Hoy excede el rango monetario seguro");return{colchonMinor,baseMinor,disponibleHoyMinor:Math.max(0,baseMinor),estaEnRojo:baseMinor<0};}
+function calcularDisponibleHoy({saldoMinor,gastosFijosAntesProximoIngresoMinor=0}){for(const n of [saldoMinor,gastosFijosAntesProximoIngresoMinor])if(!Number.isSafeInteger(n)||n<0)throw new TypeError("Disponible Hoy requiere enteros seguros no negativos");const colchonMinor=Number(BigInt(saldoMinor)/10n);const baseMinor=saldoMinor-gastosFijosAntesProximoIngresoMinor-colchonMinor;if(!Number.isSafeInteger(baseMinor))throw new RangeError("Disponible Hoy excede el rango monetario seguro");return{colchonMinor,baseMinor,disponibleHoyMinor:Math.max(0,baseMinor),estaEnRojo:baseMinor<0};}
 function calcularEscenarioGmfGravado({saldoMinor,gastosFijosAntesProximoIngresoMinor=0}){
  const base=calcularDisponibleHoy({saldoMinor,gastosFijosAntesProximoIngresoMinor});
  const escenario=maximoGastoHoyConGmf({
