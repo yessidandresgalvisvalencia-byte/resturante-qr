@@ -23,7 +23,7 @@ function consecuenciaDiaria({disponibleMinor,montoMinor,fechaIngreso,ahora=new D
   return {restanteMinor:restante,diasHastaIngreso:null,promedioDiarioMinor:null,estimacion:"FECHA_NO_VERIFICADA"};
  const dias=Math.round((diaCivilBogota(ingreso)-diaCivilBogota(ahora))/86400000);
  if(dias<=0)return {restanteMinor:restante,diasHastaIngreso:null,promedioDiarioMinor:null,estimacion:"INGRESO_NO_FUTURO"};
- return {restanteMinor:restante,diasHastaIngreso:dias,promedioDiarioMinor:Math.floor(Math.max(0,restante)/dias),estimacion:"PROYECCION_NO_PRESUPUESTO"};
+ return {restanteMinor:restante,diasHastaIngreso:dias,promedioDiarioMinor:Number(BigInt(Math.max(0,restante))/BigInt(dias)),estimacion:"PROYECCION_NO_PRESUPUESTO"};
 }
 function alertarVencimientoProximo({compromisos,fechaIngreso,ahora=new Date()}){
  if(!Array.isArray(compromisos)||!(ahora instanceof Date)||!Number.isFinite(ahora.getTime()))return null;
