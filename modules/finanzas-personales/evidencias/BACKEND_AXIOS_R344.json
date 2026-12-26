@@ -15,8 +15,106 @@
   "jobOriginalLiteralSha256": "236618f165199601cc22e942be6a87911b1f184ccfb7b3d9f42c26808a5623b5",
   "candidatoContenedor": "mongo-v81-auth-candidato",
   "datos": "sinteticos",
-  "ciFuente": null,
+  "ciFuente": {
+    "sha": "3b1c4c1c0f5509ae80e3d80640df8cdc5e31a018",
+    "tree": "339f93ca02798abd8103940d196f4401524fd993",
+    "v81Run": 51892106220,
+    "seguridadRun": 51892106279,
+    "candidato": {
+      "job": 160435705715,
+      "estado": "success",
+      "axios": "1.23.0",
+      "multer": "2.5.0",
+      "formData": "4.0.6",
+      "suite": {
+        "total": 4679,
+        "aprobadas": 4670,
+        "omitidas": 9,
+        "fallos": 0,
+        "duracionMs": 164992.199371
+      },
+      "mongo": {
+        "aprobadas": 117,
+        "fallos": 0,
+        "omitidas": 0,
+        "duracionMs": 154179.81584
+      },
+      "backend": {
+        "aprobadas": 33,
+        "fallos": 0,
+        "omitidas": 0,
+        "duracionMs": 98010.19131
+      },
+      "nativo": {
+        "aprobadas": 15,
+        "fallos": 0,
+        "omitidas": 0,
+        "duracionMs": 14362.824151
+      },
+      "alertasDirectasAxiosMulterFormData": 0,
+      "artifact": {
+        "id": 17890595413,
+        "name": "parches-http-v81-lockfile-propuesto",
+        "size_in_bytes": 29156,
+        "url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/17890595413",
+        "archive_download_url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/17890595413/zip",
+        "expired": false,
+        "created_at": "2026-12-26T03:46:57Z",
+        "expires_at": "2027-01-02T03:46:56Z",
+        "updated_at": "2026-12-26T03:46:57Z",
+        "digest": "sha256:7a8b7717eafb9aad6f70b26b4a59a15699d49ee4737cfd4b7b784d9e2352a885",
+        "workflow_run": {
+          "id": 51892106220,
+          "repository_id": 1175653258,
+          "head_repository_id": 1175653258,
+          "head_branch": "integration/fp-hormiga-clasificacion-credito-v81",
+          "head_sha": "3b1c4c1c0f5509ae80e3d80640df8cdc5e31a018"
+        }
+      }
+    },
+    "origen": {
+      "job": 160435705399,
+      "total": 4679,
+      "aprobadas": 4670,
+      "omitidas": 9,
+      "fallosTests": 0,
+      "duracionMs": 219576.906059,
+      "core": 85,
+      "contratos": 61,
+      "resultadoJob": "failure auditoria Axios realmente instalado"
+    },
+    "mongoOriginal": {
+      "job": 160435705821,
+      "aprobadas": 117,
+      "backend": 33,
+      "nativo": 15,
+      "duracionMongoMs": 149011.836573,
+      "duracionBackendMs": 92735.300678,
+      "duracionNativoMs": 12421.229311
+    },
+    "browserOriginal": {
+      "job": 160435705660,
+      "chromium": 18,
+      "webkit": 13
+    },
+    "sintetico": true,
+    "codigoSinCambiosTrasPublicar": true,
+    "estadoGlobal": {
+      "v81": "failure7/8",
+      "seguridad": "failure3/4",
+      "intento": 1,
+      "reintentos": 0,
+      "causa": "auditorias Axios de instalacion real"
+    }
+  },
   "runtimeRealModificado": false,
   "render": false,
-  "siguiente": "Confirmar CI exacto: candidato completo, privilegios117/backend33/nativo15 sin omisiones. Preservar fallos y límites. Consumidores empresariales y aplicación compartida con alcance coordinado siguen pendientes, igual que #407/base/dispositivos."
+  "siguiente": "Validar consumidores compartidos/API/Factus/onboarding con alcance coordinado antes de aplicar paquete y lock juntos; exigir CI real verde. #407/custodio/roles/backups/retención/restauración/RPO-RTO/dispositivos/base/estabilidad pendientes. Sin merge ni Render.",
+  "dirigidasAdicionales": {
+    "aprobadas": 29,
+    "fallos": 0,
+    "duracionMs": 330.098864
+  },
+  "bloquesVerificacionCompletos": 1,
+  "funcionesFinancierasNuevas": 0
 }
