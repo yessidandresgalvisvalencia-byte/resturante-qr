@@ -1,7 +1,7 @@
 "use strict";
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const A=require('../../modules/finanzas-personales/compatibilidad/axiosParcheAisladoV81.cjs'),S=require('../../modules/finanzas-personales/compatibilidad/semverParcheAisladoV81.cjs');
-const root=path.resolve(__dirname,'../..'),current=JSON.parse(fs.readFileSync(path.join(root,'package-lock.json')));
+const root=path.resolve(__dirname,'../..'),current=JSON.parse((b=>require('../../modules/finanzas-personales/compatibilidad/lockBaseParcheAisladoV81.cjs').normalizar(b)?.bytes||b)(fs.readFileSync(path.join(root,'package-lock.json'))));
 function candidate(){const x=structuredClone(current);x.packages[''].dependencies.axios='1.23.0';x.packages['node_modules/axios']={version:'1.23.0',resolved:'https://registry.npmjs.org/axios/-/axios-1.23.0.tgz',integrity:'sha512-S/cGPf+AbgUwF3JU0/oGMEcYCKIcO7srHhHN+Y72g1cP/3pk/S0a7jF8plEXjc+d4QxmTshmK3m7tvSYnEYuCQ==',license:'MIT',dependencies:{'follow-redirects':'^1.16.2','form-data':'^4.0.6','https-proxy-agent':'^5.0.1'}};delete x.packages['node_modules/proxy-from-env'];return x;}
 const raw=x=>Buffer.from(JSON.stringify(x,null,2)+'\n');
 test('perfil Axios reconstruye base exacta sin mutar candidato ni catálogo',()=>{const b=raw(candidate()),antes=Buffer.from(b),r=A.normalizar(b);assert.equal(r.prueba.autorizaProduccion,false);assert.equal(r.prueba.certificaBinario,false);assert.deepEqual(b,antes);const p=S.perfilLockHistorico(b,require('../../modules/finanzas-personales/compatibilidad/catalogoBackendV81.json').dependencias);assert.equal(p.parcheHttp.perfil,'AXIOS_123_DELTA_LITERAL_V1');assert.equal(p.certificaBinario,false);});

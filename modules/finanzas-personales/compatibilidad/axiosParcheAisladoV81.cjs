@@ -2,7 +2,9 @@
 const assert=require('node:assert/strict'),crypto=require('node:crypto'),P=require('./perfilAxios123V81.json');
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 function normalizar(raw){
- assert.ok(Buffer.isBuffer(raw));const actual=JSON.parse(raw);
+ assert.ok(Buffer.isBuffer(raw));const conciliacion=require("./lockBaseParcheAisladoV81.cjs").normalizar(raw);
+ if(conciliacion){const r=normalizar(conciliacion.bytes);return{bytes:r.bytes,prueba:{...r.prueba,candidatoSha256:hash(raw),conciliacionBase:conciliacion.prueba}};}
+ const actual=JSON.parse(raw);
  if(actual.packages?.['node_modules/axios']?.version!=='1.23.0')return null;
  assert.ok(P.candidatosSha256.includes(hash(raw)),'Lock Axios candidato no verificado');
  const base=structuredClone(actual);assert.equal(base.packages[''].dependencies.axios,'1.23.0');

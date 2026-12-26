@@ -79,7 +79,8 @@ test("copia aislada conserva ambos archivos origen, rechaza origen/destino inesp
   assert.equal(fs.readFileSync(path.join(source, "package-lock.json"), "utf8"), raw);
 });
 function locksReales() {
-  const actual = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../package-lock.json")));
+  const bytes=fs.readFileSync(path.resolve(__dirname, "../../package-lock.json"));
+  const actual = JSON.parse(require("../../modules/finanzas-personales/compatibilidad/lockBaseParcheAisladoV81.cjs").normalizar(bytes)?.bytes||bytes);
   if (actual.packages["node_modules/semver"].version === "7.8.6") Object.assign(actual.packages["node_modules/semver"], { version: "7.7.4", resolved: "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz", integrity: P.ORIGINAL_INTEGRITY });
   return { base: Buffer.from(JSON.stringify(actual, null, 2) + "\n"), patched: Buffer.from(JSON.stringify(P.candidato(actual), null, 2) + "\n"), cat: require("../../modules/finanzas-personales/compatibilidad/catalogoBackendV81.json").dependencias };
 }
