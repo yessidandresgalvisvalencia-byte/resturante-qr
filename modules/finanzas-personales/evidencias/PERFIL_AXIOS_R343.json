@@ -16,7 +16,71 @@
     "fallos": 0,
     "duracionMs": 817.981973
   },
-  "ciFuente": "pendiente",
+  "ciFuente": {
+    "sha": "88a33df76cc7b11e3138a638c19336c28fe346da",
+    "tree": "059696b33d62b2e46f5417774d3d9cf0945329f9",
+    "v81Run": 51885726604,
+    "seguridadRun": 51885726569,
+    "candidato": {
+      "job": 160415342405,
+      "aprobadas": 4669,
+      "omitidas": 9,
+      "fallos": 0,
+      "duracionMs": 197904.680934,
+      "alertasDirectasAxiosMulterFormData": 0,
+      "artifact": {
+        "id": 17887504042,
+        "name": "parches-http-v81-lockfile-propuesto",
+        "size_in_bytes": 29156,
+        "url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/17887504042",
+        "archive_download_url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/17887504042/zip",
+        "expired": false,
+        "created_at": "2026-12-26T02:47:49Z",
+        "expires_at": "2027-01-02T02:47:49Z",
+        "updated_at": "2026-12-26T02:47:49Z",
+        "digest": "sha256:1a375e1da61cc2cb3c4778eb57bb4fbf6de2da1ba0e42bdd6ea13a50a4e908a4",
+        "workflow_run": {
+          "id": 51885726604,
+          "repository_id": 1175653258,
+          "head_repository_id": 1175653258,
+          "head_branch": "integration/fp-hormiga-clasificacion-credito-v81",
+          "head_sha": "88a33df76cc7b11e3138a638c19336c28fe346da"
+        }
+      }
+    },
+    "origen": {
+      "job": 160415342466,
+      "aprobadas": 4669,
+      "omitidas": 9,
+      "fallosTests": 0,
+      "duracionMs": 258918.090958,
+      "core": 85,
+      "contratos": 61,
+      "resultadoJob": "failure auditoria obligatoria Axios instalado"
+    },
+    "mongo": {
+      "job": 160415342048,
+      "aprobadas": 117,
+      "backend": 33,
+      "nativo": 15,
+      "duracionMongoMs": 145919.809976,
+      "duracionBackendMs": 95793.103552,
+      "duracionNativoMs": 13042.11842
+    },
+    "navegadores": {
+      "job": 160415342363,
+      "chromium": 18,
+      "webkit": 13
+    },
+    "resultadoGlobal": {
+      "v81": "failure7/8",
+      "seguridad": "failure3/4",
+      "intento": 1,
+      "fallos": "auditoria dependencia real Axios en test-v81 y auditoria-dependencias",
+      "reintentos": 0
+    },
+    "codigoSinCambiosTrasPublicar": true
+  },
   "runtimeCompartidoModificado": false,
   "goldensModificados": false,
   "gateModificado": false,
@@ -25,5 +89,7 @@
     "#407/custodio/roles/backups/recuperación/dispositivos",
     "Conflictos con base real y estabilidad temporal CI"
   ],
-  "siguiente": "Verificar candidato Node20 y CI exacto; conservar fallos sin relajar contratos. Aplicación compartida sólo después de alcance/consumidores aprobados. Sin merge/Render."
+  "siguiente": "Validar consumidores compartidos/API/Factus/onboarding y backend autenticado bajo runtime candidato antes de aplicar manifiesto+lock con alcance coordinado. CI real debe quedar verde tras corrección compartida; #407/custodio/roles/backups/recuperación/dispositivos/base/estabilidad pendientes. Sin merge ni Render.",
+  "bloquesVerificacionCompletos": 1,
+  "funcionesFinancierasNuevas": 0
 }

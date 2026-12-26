@@ -1,4 +1,4 @@
-> r343: [perfil exacto candidato Axios](PERFIL_AXIOS_CANDIDATO_V81.md), [evidencia](evidencias/PERFIL_AXIOS_R343.json). Reconstrucción en memoria y runtime explícito; pruebas candidato/CI pendientes. Runtime real intacto/CI rojo Axios; sin merge/Render.
+> r343: [perfil exacto Axios](PERFIL_AXIOS_CANDIDATO_V81.md), [evidencia](evidencias/PERFIL_AXIOS_R343.json). Fuente88a33df: candidato CI4669 aprobadas/9 omitidas/0 fallos; origen también. CI global10/12, auditorías Axios real bloqueadas. Parche no aplicado; sin merge/Render.
 
 > r342: [Node20 candidato Axios](NODE20_CANDIDATO_AXIOS_V81.md), [evidencia](evidencias/NODE20_AXIOS_R342.json). Perfilador31/core85 aprobados;11 rechazos del lock persisten. Propuesta no aplicada, CI real rojo; sin merge/Render.
 
