@@ -17,3 +17,13 @@ Criterios: auditoría real verde, suite completa/perfiles, PRE/POST limpio y ens
 ## Checkpoint y siguiente paso
 
 Parent/expected_sha y force:false; árbol remoto igual al preparado. Identidad propia en Git/PR. Publicar sólo integración, sin merge/Render/datos reales/migraciones/costos. Base conflictiva y #407 custodio independiente real/roles/índices/copias-retención-restauración/RPO-RTO/dispositivos pendientes. M009 conserva observabilidad y causa no determinada. Siguiente: confirmar CI SHA publicado y resolver cualquier regresión de actualización; luego reconciliar base conservando cambios y completar evidencias operativas sin inventarlas. Tarea activa sujeta a límites.
+
+## Cierre CI real por SHA
+
+Fuente2cd38f8a746dc6755683b073ae9bcb75072e304f, árbol0337374be86ade31115000b0c3d63527e98e56f6. [V81 51956136311](https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/51956136311):8/8 aprobados. [Seguridad51956136310](https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/51956136310):4/4 aprobados. CI12/12 para código publicado, sin reintentos ni gates retirados. Suite4705 aprobadas/9 omitidas/0 fallos; core85/85, contratos61/61; auditoría producción found0 vulnerabilities. Original y candidato autorizados/browser aprobados; candidato Mongo117/117, backend33/33 y preflight15/15.
+
+PRE/POST candidato declaran PARCHE_APLICADO_CHECKOUT_LIMPIO, rutas modificadas vacías y SHA fuente exacto. Se elimina bloqueo Axios de esta instalación; no equivale a certificación de ausencia absoluta de vulnerabilidades. La auditoría puede cambiar con nuevos avisos.
+
+Límite local: se ejecutó por error npm test genérico (test/gruk/*.test.js), fallido por TEST_MONGO_URI requerido en suites sin fixture; no se considera aprobación ni se oculta. La validación completa pertinente es CI Personal anterior. No se conectó producción ni se modificaron pruebas excluidas para pasarlo.
+
+Siguiente prioridad: reconciliar tres conflictos de base conservando cambios, después evidencias independientes reales de #407/operación/dispositivos. Causa de timeouts M009 permanece no determinada; últimos ensayos aprobados no borran historia. Checkpoint documental hijo identificado en Git/PR; verificar su CI propio. Sin merge a feature ni Render.
