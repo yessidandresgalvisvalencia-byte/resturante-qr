@@ -1,0 +1,777 @@
+{
+  "fuente": "4a4636f5f4c0daccd41143725d96171e7cb1d83a",
+  "run": 51985321986,
+  "original": {
+    "job": 160730940764,
+    "hitos": [
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "INICIO",
+        "secuencia": 1,
+        "ms": 0.022243999999773223,
+        "tramoMs": 0.022243999999773223,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_RECIBO_BASE_PROPIO_V81_HTTP_MONGO",
+        "secuencia": 2,
+        "ms": 67.05036399999881,
+        "tramoMs": 67.02811999999903,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_ARCHIVO_RECIBO_BASE_V81_HTTP_MONGO",
+        "secuencia": 3,
+        "ms": 72.1611899999989,
+        "tramoMs": 5.110826000000088,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_SOLICITUD_BASE_CONSERVADA_V81_HTTP_MONGO",
+        "secuencia": 4,
+        "ms": 80.92214400000012,
+        "tramoMs": 8.76095400000122,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_RESOLUCION_BASE_V81_HTTP_MONGO",
+        "secuencia": 5,
+        "ms": 86.38134699999864,
+        "tramoMs": 5.459202999998524,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_ACK_BASE_V81_HTTP_MONGO",
+        "secuencia": 6,
+        "ms": 168.42689299999984,
+        "tramoMs": 82.0455460000012,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_COPIA_BASE_AES_V81_HTTP_MONGO",
+        "secuencia": 7,
+        "ms": 541.5496809999968,
+        "tramoMs": 373.12278799999694,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_CUARENTENA_BASE_V81_HTTP_MONGO",
+        "secuencia": 8,
+        "ms": 592.4787649999998,
+        "tramoMs": 50.92908400000306,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_ACTIVACION_BASE_V81_HTTP_MONGO",
+        "secuencia": 9,
+        "ms": 649.2651329999971,
+        "tramoMs": 56.78636799999731,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_COPIA_CIERRE_BASE_V81_HTTP_MONGO",
+        "secuencia": 10,
+        "ms": 1162.2404040000001,
+        "tramoMs": 512.975271000003,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_INCORPORACION_CIERRE_BASE_V81_HTTP_MONGO",
+        "secuencia": 11,
+        "ms": 1193.949937999998,
+        "tramoMs": 31.709533999997802,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_BASE_CIERRES_CUARENTENA_V2_HTTP_MONGO",
+        "secuencia": 12,
+        "ms": 1519.3205359999993,
+        "tramoMs": 325.37059800000134,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_INSTALACION_BASE_CIERRES_V2_HTTP_MONGO",
+        "secuencia": 13,
+        "ms": 1519.4233109999986,
+        "tramoMs": 0.102774999999383,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_EXPORTACION_BASE_RECUPERADA_V81_HTTP_MONGO",
+        "secuencia": 14,
+        "ms": 2052.2667559999973,
+        "tramoMs": 532.8434449999986,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_HISTORIAL_CIERRES_PAGINADO_V81_HTTP_MONGO",
+        "secuencia": 15,
+        "ms": 2069.338442999997,
+        "tramoMs": 17.071686999999656,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_COPIA_PAGINAS_CIERRES_V81_HTTP_MONGO",
+        "secuencia": 16,
+        "ms": 2505.6301679999997,
+        "tramoMs": 436.29172500000277,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_REEXPORTAR_REVISION_CIERRES_V81_HTTP_MONGO",
+        "secuencia": 17,
+        "ms": 2770.878743999998,
+        "tramoMs": 265.24857599999814,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_ARCHIVADO_CATALOGO_CIERRES_V81_HTTP_MONGO",
+        "secuencia": 18,
+        "ms": 3375.809738,
+        "tramoMs": 604.9309940000021,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_COLECCION_REVISIONES_CIERRES_V81_HTTP_MONGO",
+        "secuencia": 19,
+        "ms": 3772.2043109999977,
+        "tramoMs": 396.39457299999776,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_FASES_DURABLES_ARCHIVO_V81_HTTP_MONGO",
+        "secuencia": 20,
+        "ms": 3855.4335119999996,
+        "tramoMs": 83.22920100000192,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_ARCHIVADO_RECUPERADO_V1_V81_HTTP_MONGO",
+        "secuencia": 21,
+        "ms": 3855.5149249999995,
+        "tramoMs": 0.08141299999988405,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_CONSERVACION_RECUPERADA_V2_V81_HTTP_MONGO",
+        "secuencia": 22,
+        "ms": 3865.9535849999993,
+        "tramoMs": 10.4386599999998,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_REVALIDACION_CIERRES_ARCHIVADOS_V2_V81_HTTP_MONGO",
+        "secuencia": 23,
+        "ms": 3917.289438,
+        "tramoMs": 51.3358530000005,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_PREPARACION_ARCHIVO_RECUPERADO_V2_V81_HTTP_MONGO",
+        "secuencia": 24,
+        "ms": 4333.882691999999,
+        "tramoMs": 416.59325399999943,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_RESCATE_PREPARACION_V81_HTTP_MONGO",
+        "secuencia": 25,
+        "ms": 4771.877888999999,
+        "tramoMs": 437.9951970000002,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_ROTACION_PREPARADA_V2_V81_HTTP_MONGO",
+        "secuencia": 26,
+        "ms": 4901.396839999998,
+        "tramoMs": 129.5189509999982,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_COPIA_REFERENCIAS_HTTP_MONGO",
+        "secuencia": 27,
+        "ms": 5724.050250999997,
+        "tramoMs": 822.6534109999993,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_COPIAS_REFERENCIAS_CONSERVADAS_HTTP_MONGO",
+        "secuencia": 28,
+        "ms": 5970.310986999997,
+        "tramoMs": 246.26073600000018,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_ARCHIVO_REFERENCIAS_CIFRADO_HTTP_MONGO",
+        "secuencia": 29,
+        "ms": 6573.430134999999,
+        "tramoMs": 603.1191480000016,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_VERSIONES_REFERENCIAS_CIFRADAS_HTTP_MONGO",
+        "secuencia": 30,
+        "ms": 7285.051619999998,
+        "tramoMs": 711.6214849999997,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_CUOTA_LOCAL_REFERENCIAS_HTTP_MONGO",
+        "secuencia": 31,
+        "ms": 7764.104788999997,
+        "tramoMs": 479.0531689999989,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_REFERENCIAS_INTENTO_HTTP_MONGO",
+        "secuencia": 32,
+        "ms": 7764.186111999999,
+        "tramoMs": 0.08132300000215764,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_INTENTO_RESCATE_PORTABLE_HTTP_MONGO",
+        "secuencia": 33,
+        "ms": 7764.209105999998,
+        "tramoMs": 0.022993999999016523,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_ADOPCION_RESCATE_V81_HTTP_MONGO",
+        "secuencia": 34,
+        "ms": 7764.229336999997,
+        "tramoMs": 0.020230999998602783,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_FLUJO_CIERRE_BASE_V81_HTTP_MONGO",
+        "secuencia": 35,
+        "ms": 7764.252601999997,
+        "tramoMs": 0.023264999999810243,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_ARCHIVO_CIERRE_BASE_V81_HTTP_MONGO",
+        "secuencia": 36,
+        "ms": 7764.273853999999,
+        "tramoMs": 0.021252000002277782,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_CIERRE_BASE_ATOMICO_V81_HTTP_MONGO",
+        "secuencia": 37,
+        "ms": 7963.8464749999985,
+        "tramoMs": 199.57262099999934,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "CIERRE",
+        "secuencia": 38,
+        "ms": 7964.127498999998,
+        "tramoMs": 0.2810239999998885,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      }
+    ]
+  },
+  "candidato": {
+    "job": 160730940678,
+    "hitos": [
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "INICIO",
+        "secuencia": 1,
+        "ms": 0.020231000002240762,
+        "tramoMs": 0.020231000002240762,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_RECIBO_BASE_PROPIO_V81_HTTP_MONGO",
+        "secuencia": 2,
+        "ms": 61.600100999999995,
+        "tramoMs": 61.579869999997754,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_ARCHIVO_RECIBO_BASE_V81_HTTP_MONGO",
+        "secuencia": 3,
+        "ms": 65.89252200000192,
+        "tramoMs": 4.292421000001923,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_SOLICITUD_BASE_CONSERVADA_V81_HTTP_MONGO",
+        "secuencia": 4,
+        "ms": 73.4103240000004,
+        "tramoMs": 7.517801999998483,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_RESOLUCION_BASE_V81_HTTP_MONGO",
+        "secuencia": 5,
+        "ms": 78.37499100000059,
+        "tramoMs": 4.9646670000001905,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_ACK_BASE_V81_HTTP_MONGO",
+        "secuencia": 6,
+        "ms": 164.53985900000043,
+        "tramoMs": 86.16486799999984,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_COPIA_BASE_AES_V81_HTTP_MONGO",
+        "secuencia": 7,
+        "ms": 468.49530100000266,
+        "tramoMs": 303.9554420000022,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_CUARENTENA_BASE_V81_HTTP_MONGO",
+        "secuencia": 8,
+        "ms": 503.7643080000016,
+        "tramoMs": 35.269006999998965,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_ACTIVACION_BASE_V81_HTTP_MONGO",
+        "secuencia": 9,
+        "ms": 550.6397950000028,
+        "tramoMs": 46.87548700000116,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_COPIA_CIERRE_BASE_V81_HTTP_MONGO",
+        "secuencia": 10,
+        "ms": 951.4081000000006,
+        "tramoMs": 400.7683049999978,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_INCORPORACION_CIERRE_BASE_V81_HTTP_MONGO",
+        "secuencia": 11,
+        "ms": 978.272395,
+        "tramoMs": 26.8642949999994,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_BASE_CIERRES_CUARENTENA_V2_HTTP_MONGO",
+        "secuencia": 12,
+        "ms": 1025.225684000001,
+        "tramoMs": 46.95328900000095,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_INSTALACION_BASE_CIERRES_V2_HTTP_MONGO",
+        "secuencia": 13,
+        "ms": 1025.3070970000008,
+        "tramoMs": 0.08141299999988405,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_EXPORTACION_BASE_RECUPERADA_V81_HTTP_MONGO",
+        "secuencia": 14,
+        "ms": 1454.1281850000014,
+        "tramoMs": 428.8210880000006,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_HISTORIAL_CIERRES_PAGINADO_V81_HTTP_MONGO",
+        "secuencia": 15,
+        "ms": 1471.2946870000014,
+        "tramoMs": 17.166502000000037,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_COPIA_PAGINAS_CIERRES_V81_HTTP_MONGO",
+        "secuencia": 16,
+        "ms": 1829.3178320000006,
+        "tramoMs": 358.0231449999992,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_REEXPORTAR_REVISION_CIERRES_V81_HTTP_MONGO",
+        "secuencia": 17,
+        "ms": 2045.4356540000008,
+        "tramoMs": 216.11782200000016,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_ARCHIVADO_CATALOGO_CIERRES_V81_HTTP_MONGO",
+        "secuencia": 18,
+        "ms": 2278.792196000002,
+        "tramoMs": 233.35654200000135,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_COLECCION_REVISIONES_CIERRES_V81_HTTP_MONGO",
+        "secuencia": 19,
+        "ms": 2597.912368000001,
+        "tramoMs": 319.120171999999,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_FASES_DURABLES_ARCHIVO_V81_HTTP_MONGO",
+        "secuencia": 20,
+        "ms": 2672.8805790000006,
+        "tramoMs": 74.96821099999943,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_ARCHIVADO_RECUPERADO_V1_V81_HTTP_MONGO",
+        "secuencia": 21,
+        "ms": 2672.958286000001,
+        "tramoMs": 0.07770700000037323,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_CONSERVACION_RECUPERADA_V2_V81_HTTP_MONGO",
+        "secuencia": 22,
+        "ms": 2682.2153550000003,
+        "tramoMs": 9.25706899999932,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_REVALIDACION_CIERRES_ARCHIVADOS_V2_V81_HTTP_MONGO",
+        "secuencia": 23,
+        "ms": 2722.7988560000013,
+        "tramoMs": 40.58350100000098,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_PREPARACION_ARCHIVO_RECUPERADO_V2_V81_HTTP_MONGO",
+        "secuencia": 24,
+        "ms": 3088.8578400000006,
+        "tramoMs": 366.0589839999993,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_RESCATE_PREPARACION_V81_HTTP_MONGO",
+        "secuencia": 25,
+        "ms": 3440.2415180000025,
+        "tramoMs": 351.38367800000196,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_ROTACION_PREPARADA_V2_V81_HTTP_MONGO",
+        "secuencia": 26,
+        "ms": 3542.8046390000018,
+        "tramoMs": 102.56312099999923,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_COPIA_REFERENCIAS_HTTP_MONGO",
+        "secuencia": 27,
+        "ms": 4215.417379000002,
+        "tramoMs": 672.6127400000005,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_COPIAS_REFERENCIAS_CONSERVADAS_HTTP_MONGO",
+        "secuencia": 28,
+        "ms": 4419.632885000003,
+        "tramoMs": 204.21550600000046,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_ARCHIVO_REFERENCIAS_CIFRADO_HTTP_MONGO",
+        "secuencia": 29,
+        "ms": 4904.820218000001,
+        "tramoMs": 485.18733299999803,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_VERSIONES_REFERENCIAS_CIFRADAS_HTTP_MONGO",
+        "secuencia": 30,
+        "ms": 5486.440338,
+        "tramoMs": 581.6201199999996,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_CUOTA_LOCAL_REFERENCIAS_HTTP_MONGO",
+        "secuencia": 31,
+        "ms": 5869.665312000001,
+        "tramoMs": 383.22497400000066,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_REFERENCIAS_INTENTO_HTTP_MONGO",
+        "secuencia": 32,
+        "ms": 5869.749119,
+        "tramoMs": 0.08380699999906938,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_INTENTO_RESCATE_PORTABLE_HTTP_MONGO",
+        "secuencia": 33,
+        "ms": 5869.767407000003,
+        "tramoMs": 0.018288000002939953,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_ADOPCION_RESCATE_V81_HTTP_MONGO",
+        "secuencia": 34,
+        "ms": 5869.7823690000005,
+        "tramoMs": 0.014961999997467501,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_FLUJO_CIERRE_BASE_V81_HTTP_MONGO",
+        "secuencia": 35,
+        "ms": 5869.800927,
+        "tramoMs": 0.018557999999757158,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_ARCHIVO_CIERRE_BASE_V81_HTTP_MONGO",
+        "secuencia": 36,
+        "ms": 5869.819285000001,
+        "tramoMs": 0.018358000001171604,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "FP_CIERRE_BASE_ATOMICO_V81_HTTP_MONGO",
+        "secuencia": 37,
+        "ms": 6053.600464000003,
+        "tramoMs": 183.78117900000143,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      {
+        "version": 1,
+        "caso": "M009",
+        "hito": "CIERRE",
+        "secuencia": 38,
+        "ms": 6053.888229,
+        "tramoMs": 0.2877649999973073,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      }
+    ]
+  },
+  "limiteMiddlewareModificado": false,
+  "pruebaHTTPReal20y429": true,
+  "autorizaProduccion": false
+}
