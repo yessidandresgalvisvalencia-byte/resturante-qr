@@ -13,3 +13,7 @@ Diez pruebas dirigidas aprobadas,0 fallos/omisiones,950.884514ms (dos nuevas má
 ## Checkpoint y siguiente paso
 
 CI fuente pendiente al preparar commit. Parent/expected_sha y force:false, árbol remoto igual al preparado, identidad propia en Git/PR. Mantener observabilidad M009/M010 y evidencia r356/r357. Si persiste interferencia no elevar límites ni desactivar guardias. Tras cierre, continuar perfiles exactos Joi/redirects antes de adoptar candidato lock; selector preparado/base y #407 custodio independiente/roles/índices/copias-retención-restauración/RPO-RTO/dispositivos pendientes. Sin main/Empresarial/Blushéa, datos reales, migraciones, servicios/costos, merge o Render. Tarea activa sujeta a límites.
+
+## Fallo inicial conservado y corrección
+
+Primer código d0839856889614935bf49e3d0a66ac867412b0f1, CI51984861815 job160729491604: Mongo115 aprobadas/2 fallidas; M009 fetch failed en getC al final. Rotación confirmó HTTP429Respetados0/espera0, pero urlBase había capturado puerto previo cerrado. No declarar ese intento aprobado. Corrección: urlBase es función que resuelve puerto del server vigente para postC/postRegistroC/getC, sin cambiar rutas ni resultados esperados. Nueva prueba HTTP ejecuta la expresión real contra dos puertos y cierra el primero; consulta posterior llega al segundo. Tres pruebas cuota/guardia/URL aprobadas,0 fallos/omisiones,679.011963ms. CI del nuevo SHA necesario antes de cerrar.
