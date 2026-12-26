@@ -1,0 +1,22 @@
+{
+  "ejecucion": "r344",
+  "fechaColombia": "2026-12-25",
+  "entrada": "803cf1b20959250ab348275ecc59bb7c92a18b08",
+  "arbolEntrada": "37984bd1b717ed93ee8579054361497c2e614e57",
+  "baseReal": "1bc33d8518ef7f3d319f98126cbc87540a47fba4",
+  "plan": "Backend autenticado Personal bajo candidato Axios dentro del job temporal existente",
+  "dirigidas": {
+    "aprobadas": 48,
+    "fallos": 0,
+    "duracionMs": 2037.00402
+  },
+  "workflowJobs": 8,
+  "presupuestoJobCandidatoMin": 12,
+  "jobOriginalLiteralSha256": "236618f165199601cc22e942be6a87911b1f184ccfb7b3d9f42c26808a5623b5",
+  "candidatoContenedor": "mongo-v81-auth-candidato",
+  "datos": "sinteticos",
+  "ciFuente": null,
+  "runtimeRealModificado": false,
+  "render": false,
+  "siguiente": "Confirmar CI exacto: candidato completo, privilegios117/backend33/nativo15 sin omisiones. Preservar fallos y límites. Consumidores empresariales y aplicación compartida con alcance coordinado siguen pendientes, igual que #407/base/dispositivos."
+}
