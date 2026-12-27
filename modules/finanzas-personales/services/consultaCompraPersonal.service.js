@@ -28,7 +28,9 @@ function interpretar(texto){
   if(!/[-+−*/=]\s*$/.test(antes)&&!/[\p{L}\p{N}_.,]$/u.test(antes)&&!/^(?:[\p{L}\p{N}_]|\s*[-+−*/=])/u.test(despues))try{valor=tipo!=="precio"&&/^(?:\$\s*0(?:\s*(?:pesos?|COP))?|0\s*(?:pesos?|COP|lucas?|mil|k|palos?|barras?|mill[oó]n|millones|m))$/i.test(m[0].trim())?0:importeExacto(m[0]);}catch{}
   grupos[tipo].push(valor);
  }
- const aproximado=/(?:^|[^\p{L}\p{N}_])(?:m[aá]s o menos|aprox(?:imadamente)?|aproximad[oa]s?|por ah[ií]|unos|unas|casi|alrededor de|cerca de)(?=$|[^\p{L}\p{N}_])/iu.test(q);
+ // Desambiguación conservadora del artículo del objeto, sólo antes de «por» + precio.
+ const qImportes=q.replace(/(\bcomprar\s+)(?:unos|unas)(\s+(?!(?:un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|doscientos|quinientos|mil|mill[oó]n|millones|pesos?|lucas?|palos?|barras?)\b)[\p{L}][\p{L}-]*(?:\s+[\p{L}][\p{L}-]*){0,3}\s+por\s+(?=\$?\s*\d))/giu,"$1$2");
+ const aproximado=/(?:^|[^\p{L}\p{N}_])(?:m[aá]s o menos|aprox(?:imadamente)?|aproximad[oa]s?|por ah[ií]|unos|unas|casi|alrededor de|cerca de)(?=$|[^\p{L}\p{N}_])/iu.test(qImportes);
  if(aproximado||grupos.precio.length!==1||!Number.isSafeInteger(grupos.precio[0])||grupos.precio[0]<=0)agregar("PRECIO_UNICO_EXACTO");
  const mencionaCredito=/\b(?:cr[eé]dito|cuotas?|financiar|financiad[oa]|inter[eé]s(?:es)?|cargos?)\b|\btarjeta(?!\s+(?:de\s+)?d[eé]bito\b)/i.test(q.replace(/\bsin\s+cr[eé]dito\b/g,""));
  let credito;
