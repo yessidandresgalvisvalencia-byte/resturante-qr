@@ -1,0 +1,17 @@
+# Checkpoint recuperable r364 — Finanzas Personales V81
+
+26-dic-2026 Colombia. Un bloque diagnóstico completado: CPU de hilos propios con parser exacto, conteos de altas/bajas/reutilización, privacidad/fallo cerrado, integración y evidencia nativa. No es una corrección causal del timeout ni una mejora productiva acreditada.
+
+Fuente `19c208a256b00758382a813b76c89600bdb97b4c`, árbol `97c51689786cb1e0c256a2476f16ae313a004dee`, padre `6a6ad66e22aee58249496b7b932fba38040b1386`; publicación con lease/force:false y árbol exacto. PR389 abierto hacia feature/finanzas-personales, base real1bc33d8518ef7f3d319f98126cbc87540a47fba4 sin cambios; #407 abierto. No tocar main, Empresarial o Blushéa.
+
+Cinco workflows fuente/25 jobs success/intento1: V81 push52046562112/PR52046566362; Seguridad push52046562055/PR52046566351; Gate52046566492. Módulo4801 aprobadas/9 omitidas/0 fallos; core85/contratos70; Gate819/3omitidas y ledgerMongo2. Nativo original/candidato Mongo117, transporte/selector8, backend33, preflight15, sin fallos/omisiones/cancelaciones. Detalles y límites: [CPU_HILOS_ENSAYO_V81.md](CPU_HILOS_ENSAYO_V81.md), [CPU_HILOS_R364.json](evidencias/CPU_HILOS_R364.json). Conservar timeout/repetición r363 y causa desconocida; no sumarlos como aprobaciones iniciales.
+
+Este cierre documental es hijo de la fuente; obtener su SHA del historial Git/PR389 y comprobar TODOS sus checks propios (push y pull_request), no sólo el padre. Antes de editar releer HEAD real de integración/base, instrucciones, PR389/#407 y CI. Git HEAD local antiguo649ccda no es evidencia del remoto; nunca sobrescribirlo con push normal. Publicar sólo con padre esperado/lease y force:false, deteniéndose ante cambio concurrente.
+
+Próximo: contrastar intervalos de hilos con fases/HTTP en condiciones comparables. Ticks no son microsegundos; snapshots no atómicos ni cobertura completa de hilos que nacen/mueren entre lecturas. No atribuir CPU exclusiva de bcrypt, callback o hijos Mongo/Chromium; lectura máxima no es costo total del observador ni SLO. Mantener presupuestos/casos/concurrencia/autenticación/gates y evitar reintentos para buscar verde. No repetir gastoInteligente, selector/lock o herramientas ya cerradas sin nueva evidencia.
+
+Aceptación operativa pendiente: #407, custodio independiente real y gate externo cuando corresponda; copias durables independientes/retención/acceso/claves separados; roles Mongo sin UPDATE/DELETE de historial e índices efectivos; históricos/migración, restauración aislada con RPO/RTO y aceptación de seguridad/aislamiento/concurrencia/idempotencia e interfaz/dispositivos reales. La CI sintética no acredita esos requisitos ni recuperación garantizada. Conservar originales/eventos y datos reales; sin borrados, restauración destructiva o reparación automática.
+
+Render: consulta contextual sin workspace seleccionado; hace falta workspaceId confirmado antes de inspeccionar recursos. No seleccionar arbitrariamente ni consultar credenciales; no hubo servicios consultados o despliegue solicitado, estado productivo no verificado. No integrar hacia feature ni desplegar versiones parciales. Sólo proceder cuando todos los criterios estén completos y CI exacto verde. Sin costos nuevos.
+
+Tarea activa sujeta a disponibilidad del entorno/servicios; no promete ejecución ininterrumpida. Si faltan requisitos externos, documentar el requisito concreto y avanzar sólo en trabajo independiente verificable, sin eludir permisos.
