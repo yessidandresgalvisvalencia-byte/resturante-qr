@@ -24,8 +24,9 @@ function interpretar(texto){
  for(const m of importes){
   const antes=t.slice(0,m.index),despues=t.slice(m.index+m[0].length),etiqueta=/(inter[eé]s(?:es)?|cargos?)(?:\s+totales?)?\s*(?:(?:de|por|son)\s*)?[:=]?\s*$/i.exec(antes),tipo=etiqueta?/^cargo/i.test(etiqueta[1])?"cargos":"intereses":"precio";
   if(otra(/\b([a-z]{3})\s*$/i.exec(antes)?.[1])||otra(/^\s*([a-z]{3})\b/i.exec(despues)?.[1]))agregar("IMPORTES_EN_COP");
+  const antesGuardia=etiqueta&&/=\s*$/.test(antes)?antes.slice(0,etiqueta.index):antes;
   let valor=null;
-  if(!/[-+−*/=]\s*$/.test(antes)&&!/[\p{L}\p{N}_.,]$/u.test(antes)&&!/^(?:[\p{L}\p{N}_]|\s*[-+−*/=])/u.test(despues))try{valor=tipo!=="precio"&&/^(?:\$\s*0(?:\s*(?:pesos?|COP))?|0\s*(?:pesos?|COP|lucas?|mil|k|palos?|barras?|mill[oó]n|millones|m))$/i.test(m[0].trim())?0:importeExacto(m[0]);}catch{}
+  if(!/[-+−*/=]\s*$/.test(antesGuardia)&&!/[\p{L}\p{N}_.,]$/u.test(antes)&&!/^(?:[\p{L}\p{N}_]|\s*[-+−*/=])/u.test(despues))try{valor=tipo!=="precio"&&/^(?:\$\s*0(?:\s*(?:pesos?|COP))?|0\s*(?:pesos?|COP|lucas?|mil|k|palos?|barras?|mill[oó]n|millones|m))$/i.test(m[0].trim())?0:importeExacto(m[0]);}catch{}
   grupos[tipo].push(valor);
  }
  // Desambiguación conservadora del artículo del objeto, sólo antes de «por» + precio.
