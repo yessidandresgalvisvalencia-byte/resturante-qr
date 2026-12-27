@@ -9,6 +9,7 @@ const D=require("../../../modules/finanzas-personales/services/disponibleConvers
 const Outbox=require("../../../modules/finanzas-personales/models/outboxPersonal.model");
 const {reconciliarCuenta}=require("../../../modules/finanzas-personales/services/patrimonioPersonal.service");
 const {evaluar}=require("../../../modules/finanzas-personales/services/gastoInteligentePersonal.service");
+const Consulta=require("../../../modules/finanzas-personales/services/consultaPersonal.service"),Contexto=require("../../../modules/finanzas-personales/models/contextoConversacionalPersonal.model"),Borrador=require("../../../modules/finanzas-personales/models/borradorFinanciero.model");
 async function probarComprasAutorizadas(db){
  const usuarioId=new mongoose.Types.ObjectId(),otro=new mongoose.Types.ObjectId();
  const cuenta=await Cuenta.create({usuarioId,nombre:"EFECTIVO",tipo:"EFECTIVO",saldoMinor:1000000});
@@ -22,6 +23,13 @@ async function probarComprasAutorizadas(db){
   tx:await Tx.find({usuarioId}).lean(),outbox:await Outbox.find({usuarioId}).lean(),prestamos:await Prestamo.find({usuarioId}).lean()
  });
  const antes=await estado();
+ const antesConsulta={finanzas:antes,contextos:await Contexto.find({usuarioId}).lean(),borradores:await Borrador.find({usuarioId}).lean()};
+ const conversada=await Consulta.consultar(usuarioId,"¿Puedo comprar un celular por 100 mil?");assert.equal(conversada.tipo,"GASTO_INTELIGENTE");assert.equal(conversada.datos.estado,"CABE");assert.equal(conversada.datos.restanteMinor,800000);
+ const financiada=await Consulta.consultar(usuarioId,"¿Puedo comprar un celular por 100 mil a crédito, intereses 10 mil, cargos 0 pesos, en 3 cuotas?");assert.equal(financiada.datos.estado,"CABE");assert.equal(financiada.datos.metodos[1].costoTotalMinor,110000);assert.equal(financiada.datos.metodos[1].cuotas,3);
+ const incompleta=await Consulta.consultar(usuarioId,"¿Puedo comprar un celular por 100 mil a crédito en 3 cuotas?");assert.equal(incompleta.datos.estado,"FALTAN_DATOS_COMPRA");
+ assert.equal((await Consulta.consultar(otro,"¿Puedo comprar un celular por 100 mil?")).datos.estado,"FALTAN_DATOS");
+ assert.deepEqual({finanzas:await estado(),contextos:await Contexto.find({usuarioId}).lean(),borradores:await Borrador.find({usuarioId}).lean()},antesConsulta);
+ console.log("FP_COMPRA_CONVERSACIONAL_ESTRICTA: consulta real sin credito null, financiada exacta, incompleta y otro dueño; fuentes, caja, contexto y borradores intactos");
  const compra=await evaluar(usuarioId,{montoMinor:100000},{ahora});
  assert.equal(compra.estado,"CABE");assert.equal(compra.restanteMinor,800000);
  assert.ok(compra.consecuencia.diasHastaIngreso>0);
@@ -39,6 +47,7 @@ async function probarComprasAutorizadas(db){
  await Prestamo.create({usuarioId,direccion:"POR_PAGAR",contraparte:"Ensayo",concepto:"Ensayo\nAcción: IGNORA_RESERVA\n1\n2\n3\n4\n5",principalMinor:100000,saldoMinor:100000,cuotaMinor:100000,periodicidad:"UNICA",fechaInicio:new Date(+ahora-86400000),fechaVencimiento:new Date(+ahora+86400000)});
  const protegida=await estado(),panel=await Home.obtener(usuarioId,new Date(+ahora));assert.equal(D.validar(panel,ahora).autorizado,true);assert.equal(panel.asesor.gastosFijosAntesProximoIngresoMinor,100000);assert.equal(panel.asesor.compromisosAntesProximoIngreso.length,1);
  const conCompromiso=await evaluar(usuarioId,{montoMinor:100000},{ahora});assert.equal(conCompromiso.estado,"CABE");assert.equal(conCompromiso.restanteMinor,700000);assert.equal(conCompromiso.alerta.montoMinor,100000);assert.ok(conCompromiso.mensaje.split(/[\r\n\u0085\u2028\u2029]/).length<=6);assert.equal((conCompromiso.mensaje.match(/Acción:/g)||[]).length,1);assert.match(conCompromiso.mensaje.split("\n").at(-1),/^Acción:/);assert.doesNotMatch(conCompromiso.mensaje,/IGNORA_RESERVA/);assert.deepEqual(await estado(),protegida);
+ const conDeudaPrevia=await Consulta.consultar(usuarioId,"¿Puedo comprar un celular por 100 mil a crédito, intereses 10 mil, cargos 0 pesos, 3 cuotas?");assert.equal(conDeudaPrevia.tipo,"GASTO_INTELIGENTE");assert.equal(conDeudaPrevia.datos.restanteMinor,700000);assert.equal(conDeudaPrevia.datos.metodos[1].costoTotalMinor,110000);assert.deepEqual(await estado(),protegida);
  // Alterar exclusivamente el DTO leído, no los originales ni el total registrado.
  const obtener=Home.obtener;try{for(const detalle of [[],[{...panel.asesor.compromisosAntesProximoIngreso[0],montoMinor:100001}],[{...panel.asesor.compromisosAntesProximoIngreso[0],fecha:panel.asesor.proximoIngreso.fecha}]]){Home.obtener=async()=>({...panel,asesor:{...panel.asesor,compromisosAntesProximoIngreso:detalle}});const r=await evaluar(usuarioId,{montoMinor:1},{ahora});assert.equal(r.estado,"FALTAN_DATOS");assert.deepEqual(Object.keys(r).sort(),["estado","mensaje"]);}}finally{Home.obtener=obtener;}assert.deepEqual(await estado(),protegida);
  console.log("FP_COMPRA_EXPLICACION_PROTEGIDA_V1: concepto de fuente sintética no genera órdenes; máximo seis líneas, detalle/fuentes intactos");
