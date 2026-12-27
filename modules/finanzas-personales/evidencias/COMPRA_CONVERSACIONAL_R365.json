@@ -1,0 +1,462 @@
+{
+  "lote": "r365",
+  "fechaColombia": "2026-12-26",
+  "bloques": 1,
+  "fuente": "5b11fc19e347e83600f9b0c2d14f5e13acf434de",
+  "arbol": "a7e8681e29009488abc728abb52f53180d6a9c01",
+  "padre": "3f3184cb693f32d9f5aac062cb0b543b83cb49aa",
+  "base": "1bc33d8518ef7f3d319f98126cbc87540a47fba4",
+  "publicacion": {
+    "rama": "integration/fp-hormiga-clasificacion-credito-v81",
+    "pr": 389,
+    "expected_sha": true,
+    "force": false,
+    "igualdadArbol": true
+  },
+  "pruebas": {
+    "nuevas": 50,
+    "dirigidas": {
+      "tests": 91,
+      "pass": 91,
+      "fail": 0,
+      "skip": 0,
+      "cancel": 0,
+      "duracionMs": 504.497657
+    },
+    "modulo": {
+      "tests": 4860,
+      "pass": 4851,
+      "skip": 9,
+      "fail": 0,
+      "cancel": 0
+    },
+    "core": 85,
+    "contratos": 70
+  },
+  "logs": [
+    {
+      "job_id": 160958672109,
+      "lines": [
+        "# FP_COMPRA_CONVERSACIONAL_ESTRICTA: consulta real sin credito null, financiada exacta, incompleta y otro dueño; fuentes, caja, contexto y borradores intactos",
+        "# tests 117",
+        "# pass 117",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# tests 8",
+        "# pass 8",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# tests 33",
+        "# pass 33",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# tests 15",
+        "# pass 15",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0"
+      ]
+    },
+    {
+      "job_id": 160958658483,
+      "lines": [
+        "# FP_COMPRA_CONVERSACIONAL_ESTRICTA: consulta real sin credito null, financiada exacta, incompleta y otro dueño; fuentes, caja, contexto y borradores intactos",
+        "# tests 117",
+        "# pass 117",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# tests 8",
+        "# pass 8",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# tests 33",
+        "# pass 33",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# tests 15",
+        "# pass 15",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0"
+      ]
+    },
+    {
+      "job_id": 160958672103,
+      "lines": [
+        "# tests 4860",
+        "# pass 4851",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 9",
+        "# FP_COMPRA_CONVERSACIONAL_ESTRICTA: consulta real sin credito null, financiada exacta, incompleta y otro dueño; fuentes, caja, contexto y borradores intactos",
+        "# tests 117",
+        "# pass 117",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# tests 8",
+        "# pass 8",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# tests 33",
+        "# pass 33",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# tests 15",
+        "# pass 15",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0"
+      ]
+    },
+    {
+      "job_id": 160958658427,
+      "lines": [
+        "# tests 4860",
+        "# pass 4851",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 9",
+        "# FP_COMPRA_CONVERSACIONAL_ESTRICTA: consulta real sin credito null, financiada exacta, incompleta y otro dueño; fuentes, caja, contexto y borradores intactos",
+        "# tests 117",
+        "# pass 117",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# tests 8",
+        "# pass 8",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# tests 33",
+        "# pass 33",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# tests 15",
+        "# pass 15",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0"
+      ]
+    },
+    {
+      "job_id": 160958672178,
+      "lines": [
+        "FP_GATE_PERSONAL_SOURCE 5b11fc19e347e83600f9b0c2d14f5e13acf434de",
+        "# tests 822",
+        "# pass 819",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 3",
+        "# tests 2",
+        "# pass 2",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0"
+      ]
+    }
+  ],
+  "historial": [
+    {
+      "sha": "fdbfd6727a1070989f28e1e8d070d2bd014dc6f7",
+      "conclusion": "failure",
+      "run": 52053033084,
+      "job": 160948318692,
+      "limiteMs": 120000,
+      "observadoMs": 120093.385486,
+      "backend": {
+        "tests": 33,
+        "pass": 30,
+        "cancel": 3,
+        "fail": 0
+      },
+      "reintentos": 0,
+      "causa": "no acreditada; conservar como fallo, no atribuir correccion causal"
+    },
+    {
+      "sha": "3f3184cb693f32d9f5aac062cb0b543b83cb49aa",
+      "workflowsSuccess": [
+        52054605332,
+        52054605329,
+        52054605415,
+        52054600404,
+        52054600415
+      ],
+      "jobsSuccess": 25,
+      "attempt": 1
+    }
+  ],
+  "reproducciones": {
+    "baseline": {
+      "tests": 4,
+      "pass": 0,
+      "fail": 4
+    },
+    "unicode": {
+      "tests": 39,
+      "pass": 38,
+      "fail": 1
+    },
+    "tokensMoneda": "$1e3/$100/2/$100 dolares devolvian prefijos; regresiones ahora exigen aclaracion"
+  },
+  "conservacion": {
+    "C2Blob": "482f7274453bfffebb49b5e76996a2a1252a8c51",
+    "backendProtegidoBlob": "bb3c9bdcd09fb02f2467a2582301ae3d7b838fb4",
+    "fuentesCajaContextoBorradores": "cotejo nativo sintetico antes/despues; original/candidato push/PR",
+    "monedaExtranjera": "rechazo nativo antes de cotejo",
+    "dueno": "JWT en ruta real y otro propietario sin fuentes"
+  },
+  "limites": [
+    "Gramatica y monedas reconocidas acotadas; no comprension universal ni conversion",
+    "CABE es simulacion, no aprobacion crediticia ni evidencia de ingreso futuro",
+    "CI sintetica no acredita roles/indices/recuperacion de produccion ni dispositivos reales",
+    "Timeout previo conservado; estabilidad causal pendiente"
+  ],
+  "operacion": {
+    "issue407": "open; custodio independiente real y evidencia operativa pendientes",
+    "render": "sin workspaceId confirmado; recursos y estado productivo no inspeccionados; sin solicitud de despliegue",
+    "mergeFeature": false,
+    "mergeMain": false,
+    "datosRealesAlterados": false,
+    "costosNuevos": false
+  },
+  "siguiente": "Verificar todos los checks propios del checkpoint; revisar gramatica/mensajes e interfaz con casos representativos y diagnosticar estabilidad sin ampliar gates. Completar evidencia externa #407 antes de integrar/desplegar.",
+  "workflows": [
+    {
+      "id": 52056259241,
+      "event": "pull_request",
+      "name": "GRUK Finanzas Personales - Seguridad y Pruebas",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "sha": "5b11fc19e347e83600f9b0c2d14f5e13acf434de"
+    },
+    {
+      "id": 52056259131,
+      "event": "pull_request",
+      "name": "GRUK Gate",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "sha": "5b11fc19e347e83600f9b0c2d14f5e13acf434de"
+    },
+    {
+      "id": 52056259129,
+      "event": "pull_request",
+      "name": "Finanzas Personales V81 - Precision e Integridad",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "sha": "5b11fc19e347e83600f9b0c2d14f5e13acf434de"
+    },
+    {
+      "id": 52056254982,
+      "event": "push",
+      "name": "GRUK Finanzas Personales - Seguridad y Pruebas",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "sha": "5b11fc19e347e83600f9b0c2d14f5e13acf434de"
+    },
+    {
+      "id": 52056254980,
+      "event": "push",
+      "name": "Finanzas Personales V81 - Precision e Integridad",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "sha": "5b11fc19e347e83600f9b0c2d14f5e13acf434de"
+    }
+  ],
+  "jobs": [
+    {
+      "run": 52056259241,
+      "jobs": [
+        {
+          "id": 160958672309,
+          "name": "pruebas-financieras",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 160958672475,
+          "name": "concurrencia-mongo",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 160958672509,
+          "name": "auditoria-dependencias",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 160958672517,
+          "name": "auditoria-desarrollo",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 52056259131,
+      "jobs": [
+        {
+          "id": 160958672178,
+          "name": "gate",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 52056259129,
+      "jobs": [
+        {
+          "id": 160958671835,
+          "name": "test-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 160958671965,
+          "name": "mongo-integration-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 160958672041,
+          "name": "evaluar-remediacion-restante-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 160958672046,
+          "name": "probar-parche-proxy-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 160958672085,
+          "name": "redis-integration-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 160958672103,
+          "name": "probar-parches-http-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 160958672109,
+          "name": "mongo-privileges-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 160958672122,
+          "name": "browser-recuperacion-personal-v81",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 52056254982,
+      "jobs": [
+        {
+          "id": 160958658141,
+          "name": "concurrencia-mongo",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 160958658311,
+          "name": "auditoria-desarrollo",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 160958658405,
+          "name": "auditoria-dependencias",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 160958658414,
+          "name": "pruebas-financieras",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 52056254980,
+      "jobs": [
+        {
+          "id": 160958658157,
+          "name": "evaluar-remediacion-restante-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 160958658345,
+          "name": "browser-recuperacion-personal-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 160958658417,
+          "name": "test-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 160958658427,
+          "name": "probar-parches-http-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 160958658483,
+          "name": "mongo-privileges-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 160958658508,
+          "name": "mongo-integration-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 160958658519,
+          "name": "redis-integration-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 160958658557,
+          "name": "probar-parche-proxy-v81",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "fuenteCI": {
+    "workflowsSuccess": 5,
+    "jobsSuccess": 25,
+    "attempt": 1
+  }
+}
