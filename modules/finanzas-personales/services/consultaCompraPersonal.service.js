@@ -1,16 +1,20 @@
 "use strict";
 const G=require("./gastoInteligentePersonal.service"),{importeExacto}=require("./cuentaPorCobrarInterpretada.service");
+let monedas=null;try{const xs=Intl.supportedValuesOf("currency");if(Array.isArray(xs)&&xs.includes("COP")&&xs.every(x=>typeof x==="string"&&/^[A-Z]{3}$/.test(x)))monedas=new Set(xs);}catch{}
 function esConsultaCompra(t){return typeof t==="string"&&/\b(?:puedo comprar|me conviene comprar|vale la pena comprar)\b/i.test(t);}
 function interpretar(texto){
  if(typeof texto!=="string"||!texto.trim()||texto.length>5000)throw Object.assign(new Error("Consulta de compra inválida"),{statusCode:400});
  const t=texto.normalize("NFC").replace(/\s+/g," ").trim(),q=t.toLowerCase(),faltantes=[];
  const agregar=k=>{if(!faltantes.includes(k))faltantes.push(k);};
+ const otra=s=>s&&s.toUpperCase()!=="COP"&&monedas?.has(s.toUpperCase());
+ if(!monedas||/\b(?:d[oó]lares?|euros?|yenes?|yuanes?|bitcoin|ether|USDT|USDC|BTC|ETH)\b/i.test(t)||[...t.matchAll(/\ben\s+([a-z]{3})\b/gi)].some(x=>otra(x[1])))agregar("IMPORTES_EN_COP");
  const importes=[...t.matchAll(/(?:\$\s*)?(?:\d+(?:[.,]\d+)*|un|una)\s*(?:pesos?|COP|lucas?|mil|k|palos?|barras?|mill[oó]n|millones|m)\b|\$\s*\d+(?:[.,]\d+)*/giu)];
  const grupos={precio:[],intereses:[],cargos:[]};
  for(const m of importes){
-  const antes=t.slice(0,m.index),etiqueta=/(inter[eé]s(?:es)?|cargos?)(?:\s+totales?)?\s*(?:(?:de|por|son)\s*)?[:=]?\s*$/i.exec(antes),tipo=etiqueta?/^cargo/i.test(etiqueta[1])?"cargos":"intereses":"precio";
+  const antes=t.slice(0,m.index),despues=t.slice(m.index+m[0].length),etiqueta=/(inter[eé]s(?:es)?|cargos?)(?:\s+totales?)?\s*(?:(?:de|por|son)\s*)?[:=]?\s*$/i.exec(antes),tipo=etiqueta?/^cargo/i.test(etiqueta[1])?"cargos":"intereses":"precio";
+  if(otra(/\b([a-z]{3})\s*$/i.exec(antes)?.[1])||otra(/^\s*([a-z]{3})\b/i.exec(despues)?.[1]))agregar("IMPORTES_EN_COP");
   let valor=null;
-  if(!/[-+−]\s*$/.test(antes)&&!/[\p{L}\p{N}_.,]$/u.test(antes))try{valor=tipo!=="precio"&&/^(?:\$\s*0(?:\s*(?:pesos?|COP))?|0\s*(?:pesos?|COP|lucas?|mil|k|palos?|barras?|mill[oó]n|millones|m))$/i.test(m[0].trim())?0:importeExacto(m[0]);}catch{}
+  if(!/[-+−*/=]\s*$/.test(antes)&&!/[\p{L}\p{N}_.,]$/u.test(antes)&&!/^(?:[\p{L}\p{N}_]|\s*[-+−*/=])/u.test(despues))try{valor=tipo!=="precio"&&/^(?:\$\s*0(?:\s*(?:pesos?|COP))?|0\s*(?:pesos?|COP|lucas?|mil|k|palos?|barras?|mill[oó]n|millones|m))$/i.test(m[0].trim())?0:importeExacto(m[0]);}catch{}
   grupos[tipo].push(valor);
  }
  const aproximado=/(?:^|[^\p{L}\p{N}_])(?:m[aá]s o menos|aprox(?:imadamente)?|aproximad[oa]s?|por ah[ií]|unos|unas|casi|alrededor de|cerca de)(?=$|[^\p{L}\p{N}_])/iu.test(q);
@@ -29,7 +33,7 @@ function interpretar(texto){
 }
 async function consultar(usuarioId,texto){
  const p=interpretar(texto);
- if(!p.completo){const nombres={PRECIO_UNICO_EXACTO:"un precio COP único y exacto",INTERESES_TOTALES_EXACTOS:"intereses totales exactos",CARGOS_TOTALES_EXACTOS:"cargos totales exactos",NUMERO_CUOTAS_EXACTO:"un número de cuotas exacto entre 1 y 600"};return{tipo:"GASTO_INTELIGENTE",respuesta:"🟡 Falta confirmar: "+p.faltantes.map(k=>nombres[k]).join(", ")+".\nIndica 0 pesos si un costo es cero; una tasa no equivale a un costo total.\nAcción: confirma esos datos antes de evaluar la compra.",datos:{estado:"FALTAN_DATOS_COMPRA",faltantes:p.faltantes,soloLectura:true,afectaCaja:false}};}
+ if(!p.completo){const nombres={IMPORTES_EN_COP:"todos los importes expresados en COP, sin conversión asumida",PRECIO_UNICO_EXACTO:"un precio COP único y exacto",INTERESES_TOTALES_EXACTOS:"intereses totales exactos",CARGOS_TOTALES_EXACTOS:"cargos totales exactos",NUMERO_CUOTAS_EXACTO:"un número de cuotas exacto entre 1 y 600"};return{tipo:"GASTO_INTELIGENTE",respuesta:"🟡 Falta confirmar: "+p.faltantes.map(k=>nombres[k]).join(", ")+".\nIndica 0 pesos si un costo es cero; una tasa no equivale a un costo total.\nAcción: confirma esos datos antes de evaluar la compra.",datos:{estado:"FALTAN_DATOS_COMPRA",faltantes:p.faltantes,soloLectura:true,afectaCaja:false}};}
  const e=await G.evaluar(usuarioId,p.entrada);
  return{tipo:"GASTO_INTELIGENTE",respuesta:e.mensaje,datos:{...e,soloLectura:true,afectaCaja:false}};
 }
