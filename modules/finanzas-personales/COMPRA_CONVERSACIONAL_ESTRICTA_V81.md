@@ -31,3 +31,17 @@ Publicar lote coherente sólo en integration/fp-hormiga-clasificacion-credito-v8
 Después de CI: cerrar con SHA/árbol, runs/jobs/TAP y marca FP_COMPRA_CONVERSACIONAL_ESTRICTA en original/candidato por evento; no sumar duplicados como certificación independiente. Revisar cotizaciones y mensajes sin ampliar interpretación de tasas o registrar una compra implícita. No repetir las herramientas de CPU ya cerradas: estabilidad/causa de timeout permanece no acreditada.
 
 #407/operación pendientes: custodio independiente real, copias durables independientes/retención/acceso/claves separados, roles/índices efectivos productivos, restauración aislada con RPO/RTO, históricos/migración y aceptación de interfaz/dispositivos. Render requiere workspaceId confirmado antes de inspección; no seleccionar arbitrariamente ni consultar credenciales. Sin merge a feature/main o despliegue parcial, sin datos reales alterados ni servicios/facturación nuevos. Tarea activa sujeta a disponibilidad de entorno/servicios; sin promesa de ejecución ininterrumpida.
+
+
+## Revisión de aproximaciones Unicode antes del cierre
+
+La revisión del primer SHA fdbfd6727a1070989f28e1e8d070d2bd014dc6f7 reprodujo un caso adicional: «por ahí 100 mil» podía producir CABE en el fixture por usar límites ASCII alrededor de ahí. Con39 pruebas:38 aprobadas/1 fallida, sin omisiones; se conserva la reproducción. El rechazo pasa a límites Unicode y cubre además calificadores comunes como casi/alrededor de y la aproximación después del precio. Son reglas lingüísticas acotadas, no comprensión universal ni una cotización contractual verificada.
+
+Cuatro regresiones adicionales,42 nuevas en total; dirigida final83/83,0 fallos/omisiones/cancelaciones,491.632876ms. No se cambia C2, sus datos financieros, límites o fuentes. Esta corrección se publica como hijo del primer SHA con lease, sin reescribir su historia; se exige CI completo del nuevo SHA, no se atribuye el CI anterior al cambio. El cierre registrará ambos estados y el SHA realmente aprobado.
+
+
+## Fallo de CI del primer SHA conservado
+
+fdbfd6727a1070989f28e1e8d070d2bd014dc6f7: V81 push52053033084 falló en candidato HTTP/job160948318692. Backend Chromium/HTTP/Mongo alcanzó120000ms:33 TAP/30 aprobados/3 cancelados (padre y dos hijos CONSTANCIA_HISTORICA_ANULADA/CORREGIDA),0 fallos de aserción; no es aprobación. Medición observada120093.385486ms/6363 solicitudes/abortada. Módulo4839 aprobadas/9 omitidas, Mongo117, transporte/selector8 y preflight15 pasaron en ese job. Los otros24 jobs aprobaron, incluido V81 PR52053039826; no afirmar que el primer SHA estuvo completamente verde. Se corrigió una actualización pública que había dejado de vigilar el candidato HTTP.
+
+No se atribuye el timeout a la compra conversacional ni se declara corregido por el ajuste Unicode: son asuntos distintos. Se conserva el fallo y el presupuesto120000ms. La corrección funcional de aproximaciones tiene reproducción propia39/38aprobadas/1fallida y requiere nuevo SHA/CI completo. No se reensaya el job anterior para obtener verde, no se retiran casos o amplían gates. Estabilidad temporal sigue pendiente; ningún resultado habilita producción sin los criterios operativos #407.

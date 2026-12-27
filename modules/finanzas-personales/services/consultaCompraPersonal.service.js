@@ -13,7 +13,7 @@ function interpretar(texto){
   if(!/[-+−]\s*$/.test(antes)&&!/[\p{L}\p{N}_.,]$/u.test(antes))try{valor=tipo!=="precio"&&/^(?:\$\s*0(?:\s*(?:pesos?|COP))?|0\s*(?:pesos?|COP|lucas?|mil|k|palos?|barras?|mill[oó]n|millones|m))$/i.test(m[0].trim())?0:importeExacto(m[0]);}catch{}
   grupos[tipo].push(valor);
  }
- const aproximado=/\b(?:m[aá]s o menos|aprox(?:imadamente)?|por ah[ií]|unos|unas)\b/i.test(q);
+ const aproximado=/(?:^|[^\p{L}\p{N}_])(?:m[aá]s o menos|aprox(?:imadamente)?|aproximad[oa]s?|por ah[ií]|unos|unas|casi|alrededor de|cerca de)(?=$|[^\p{L}\p{N}_])/iu.test(q);
  if(aproximado||grupos.precio.length!==1||!Number.isSafeInteger(grupos.precio[0])||grupos.precio[0]<=0)agregar("PRECIO_UNICO_EXACTO");
  const mencionaCredito=/\b(?:cr[eé]dito|cuotas?|financiar|financiad[oa]|inter[eé]s(?:es)?|cargos?)\b|\btarjeta(?!\s+(?:de\s+)?d[eé]bito\b)/i.test(q.replace(/\bsin\s+cr[eé]dito\b/g,""));
  let credito;
