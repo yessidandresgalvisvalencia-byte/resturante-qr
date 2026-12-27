@@ -585,6 +585,7 @@ jobs:
       - name: Probar navegador contra rutas reales y MongoDB autorizado
         env:
           FP_BROWSER_RECURSOS_DIAGNOSTICO: "1"
+          FP_BROWSER_HILOS_DIAGNOSTICO: "1"
           FP_BROWSER_PERFIL_MUESTREO: "1"
           NODE_OPTIONS: --import=./test/finanzas-personales/helpers/precargarPerfilMuestreoBrowserPersonal.mjs
           NODE_ENV: test
