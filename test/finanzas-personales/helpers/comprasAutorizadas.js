@@ -25,6 +25,7 @@ async function probarComprasAutorizadas(db){
  const antes=await estado();
  const antesConsulta={finanzas:antes,contextos:await Contexto.find({usuarioId}).lean(),borradores:await Borrador.find({usuarioId}).lean()};
  const conversada=await Consulta.consultar(usuarioId,"¿Puedo comprar un celular por 100 mil?");assert.equal(conversada.tipo,"GASTO_INTELIGENTE");assert.equal(conversada.datos.estado,"CABE");assert.equal(conversada.datos.restanteMinor,800000);
+ const noObligatoria=await Consulta.consultar(usuarioId,"¿Puedo comprar un libro por 1000000 pesos? No tengo obligación");assert.equal(noObligatoria.datos.estado,"NO_CABE");assert.equal((await Consulta.consultar(usuarioId,"¿Puedo comprar un libro por 1000000 pesos? Es una obligación")).datos.estado,"REQUIERE_PLAN");assert.equal((await Consulta.consultar(usuarioId,"¿Puedo comprar un libro por 25 lucas? No sé si es obligatorio")).datos.estado,"FALTAN_DATOS_COMPRA");
  const objetoPlural=await Consulta.consultar(usuarioId,"¿Puedo comprar unos zapatos por 100 mil?");assert.equal(objetoPlural.datos.estado,"CABE");assert.equal(objetoPlural.datos.restanteMinor,800000);assert.equal((await Consulta.consultar(usuarioId,"¿Puedo comprar unos zapatos por unos 100 mil?")).datos.estado,"FALTAN_DATOS_COMPRA");
  const financiada=await Consulta.consultar(usuarioId,"¿Puedo comprar un celular por 100 mil a crédito, intereses 10 mil, cargos 0 pesos, en 3 cuotas?");assert.equal(financiada.datos.estado,"CABE");assert.equal(financiada.datos.metodos[1].costoTotalMinor,110000);assert.equal(financiada.datos.metodos[1].cuotas,3);
  const costosEtiquetados=await Consulta.consultar(usuarioId,"¿Puedo comprar un celular por 100 mil a crédito, intereses = 10 mil, cargos = 0 pesos, en 3 cuotas?");assert.equal(costosEtiquetados.datos.estado,"CABE");assert.equal(costosEtiquetados.datos.metodos[1].costoTotalMinor,110000);assert.equal((await Consulta.consultar(usuarioId,"¿Puedo comprar un celular por 100 mil a crédito, intereses = -10 mil, cargos = 0 pesos, 3 cuotas?")).datos.estado,"FALTAN_DATOS_COMPRA");
@@ -37,6 +38,7 @@ async function probarComprasAutorizadas(db){
  console.log("FP_CUOTAS_CANTIDAD_ESTRICTA: signo, operacion, intervalo y alternativa sin total confirmado; fuentes, caja, contexto y borradores intactos");
  console.log("FP_OBJETO_PRECIO_EXACTO: articulo plural no aproxima precio; importe incierto bloqueado; fuentes y caja intactas");
  console.log("FP_COSTOS_ETIQUETADOS_EXACTOS: igualdad simple de etiqueta, signo rechazado, costo total exacto; fuentes y caja intactas");
+ console.log("FP_OBLIGACION_DECLARADA: negacion no cambia discrecional a obligatoria, duda pide confirmacion; fuentes y caja intactas");
  const compra=await evaluar(usuarioId,{montoMinor:100000},{ahora});
  assert.equal(compra.estado,"CABE");assert.equal(compra.restanteMinor,800000);
  assert.ok(compra.consecuencia.diasHastaIngreso>0);

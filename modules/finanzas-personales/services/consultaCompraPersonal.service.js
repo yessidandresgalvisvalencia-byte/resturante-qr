@@ -41,13 +41,14 @@ function interpretar(texto){
   if(cuotas===null)agregar("NUMERO_CUOTAS_EXACTO");
   if(!faltantes.length)credito={interesesMinor:grupos.intereses[0],cargosMinor:grupos.cargos[0],cuotas};
  }
+ if(/\b(?:no s[eé] si|tal vez|quiz[aá]s|no estoy segur[oa] si)\b[^.!?;]{0,100}\b(?:obligatori[oa]|obligaci[oó]n)\b/iu.test(q))agregar("OBLIGACION_POR_CONFIRMAR");
  if(faltantes.length)return{completo:false,faltantes};
- const obligacion=q.replace(/\b(?:no(?:\s+es)?|sin)\s+(?:una\s+)?(?:obligatori[oa]|obligaci[oó]n)\b/g,"");
+ const obligacion=q.replace(/\b(?:no(?:\s+(?:es|tengo|tiene|hay|existe))?|sin|tampoco(?:\s+es)?)\s+(?:(?:para\s+nada|ninguna?|una?|compra)\s+){0,3}(?:obligatori[oa]|obligaci[oó]n)\b/g,"");
  return{completo:true,entrada:{montoMinor:grupos.precio[0],obligatorio:/\b(?:obligatori[oa]|obligaci[oó]n)\b/i.test(obligacion),...(credito?{credito}:{})}};
 }
 async function consultar(usuarioId,texto){
  const p=interpretar(texto);
- if(!p.completo){const nombres={IMPORTES_EN_COP:"todos los importes expresados en COP, sin conversión asumida",PRECIO_UNICO_EXACTO:"un precio COP único y exacto",INTERESES_TOTALES_EXACTOS:"intereses totales exactos",CARGOS_TOTALES_EXACTOS:"cargos totales exactos",NUMERO_CUOTAS_EXACTO:"un número de cuotas exacto entre 1 y 600"};return{tipo:"GASTO_INTELIGENTE",respuesta:"🟡 Falta confirmar: "+p.faltantes.map(k=>nombres[k]).join(", ")+".\nIndica 0 pesos si un costo es cero; una tasa no equivale a un costo total.\nAcción: confirma esos datos antes de evaluar la compra.",datos:{estado:"FALTAN_DATOS_COMPRA",faltantes:p.faltantes,soloLectura:true,afectaCaja:false}};}
+ if(!p.completo){const nombres={OBLIGACION_POR_CONFIRMAR:"si declaras la compra como obligación o como gasto discrecional",IMPORTES_EN_COP:"todos los importes expresados en COP, sin conversión asumida",PRECIO_UNICO_EXACTO:"un precio COP único y exacto",INTERESES_TOTALES_EXACTOS:"intereses totales exactos",CARGOS_TOTALES_EXACTOS:"cargos totales exactos",NUMERO_CUOTAS_EXACTO:"un número de cuotas exacto entre 1 y 600"};return{tipo:"GASTO_INTELIGENTE",respuesta:"🟡 Falta confirmar: "+p.faltantes.map(k=>nombres[k]).join(", ")+".\nIndica 0 pesos si un costo es cero; una tasa no equivale a un costo total.\nAcción: confirma esos datos antes de evaluar la compra.",datos:{estado:"FALTAN_DATOS_COMPRA",faltantes:p.faltantes,soloLectura:true,afectaCaja:false}};}
  const e=await G.evaluar(usuarioId,p.entrada);
  return{tipo:"GASTO_INTELIGENTE",respuesta:e.mensaje,datos:{...e,soloLectura:true,afectaCaja:false}};
 }
