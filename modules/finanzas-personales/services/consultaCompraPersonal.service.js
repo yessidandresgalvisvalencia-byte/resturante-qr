@@ -2,6 +2,17 @@
 const G=require("./gastoInteligentePersonal.service"),{importeExacto}=require("./cuentaPorCobrarInterpretada.service");
 let monedas=null;try{const xs=Intl.supportedValuesOf("currency");if(Array.isArray(xs)&&xs.includes("COP")&&xs.every(x=>typeof x==="string"&&/^[A-Z]{3}$/.test(x)))monedas=new Set(xs);}catch{}
 function esConsultaCompra(t){return typeof t==="string"&&/\b(?:puedo comprar|me conviene comprar|vale la pena comprar)\b/i.test(t);}
+function cantidadCuotasExacta(q){
+ const menciones=[...q.matchAll(/(?<![\p{L}\p{N}_])cuotas?(?![\p{L}\p{N}_])/gu)];
+ const candidatos=[...q.matchAll(/(?<![\p{L}\p{N}_.,])([1-9]\d{0,2})\s*cuotas?(?![\p{L}\p{N}_])/gu)];
+ if(menciones.length!==1||candidatos.length!==1)return null;
+ const m=candidatos[0],antes=q.slice(0,m.index),despues=q.slice(m.index+m[0].length);
+ // No recuperar el último número de un signo, operación, intervalo o cantidad parcial.
+ if(/[-+−*/=×÷^]\s*$|\d[.,e]\s*$|\d\s+$/.test(antes)||/\d\s*(?:o|u|y|a|hasta|al|[-–—])\s*$/u.test(antes))return null;
+ if(/(?:^|[^\p{L}\p{N}_])(?:no(?:\s+(?:son|en))?|hasta|desde|m[aá]s de|menos de|por lo menos|al menos|m[aá]ximo|m[ií]nimo)\s*$/u.test(antes))return null;
+ if(/^\s*(?:(?:o|u|y|a|hasta|al|[-+−*/=×÷^–—])\s*\d|(?:restantes|adicionales|extra|m[aá]s|menos)\b)/u.test(despues))return null;
+ const n=Number(m[1]);return n<=600?n:null;
+}
 function interpretar(texto){
  if(typeof texto!=="string"||!texto.trim()||texto.length>5000)throw Object.assign(new Error("Consulta de compra inválida"),{statusCode:400});
  const t=texto.normalize("NFC").replace(/\s+/g," ").trim(),q=t.toLowerCase(),faltantes=[];
@@ -23,9 +34,9 @@ function interpretar(texto){
  let credito;
  if(mencionaCredito){
   for(const [k,codigo]of [["intereses","INTERESES_TOTALES_EXACTOS"],["cargos","CARGOS_TOTALES_EXACTOS"]])if(aproximado||grupos[k].length!==1||!Number.isSafeInteger(grupos[k][0])||grupos[k][0]<0)agregar(codigo);
-  const cuotas=[...q.matchAll(/(?:^|[\s,;:(])([1-9]\d{0,2})\s*cuotas?\b/g)];
-  if(cuotas.length!==1||Number(cuotas[0][1])>600)agregar("NUMERO_CUOTAS_EXACTO");
-  if(!faltantes.length)credito={interesesMinor:grupos.intereses[0],cargosMinor:grupos.cargos[0],cuotas:Number(cuotas[0][1])};
+  const cuotas=cantidadCuotasExacta(q);
+  if(cuotas===null)agregar("NUMERO_CUOTAS_EXACTO");
+  if(!faltantes.length)credito={interesesMinor:grupos.intereses[0],cargosMinor:grupos.cargos[0],cuotas};
  }
  if(faltantes.length)return{completo:false,faltantes};
  const obligacion=q.replace(/\b(?:no(?:\s+es)?|sin)\s+(?:una\s+)?(?:obligatori[oa]|obligaci[oó]n)\b/g,"");
