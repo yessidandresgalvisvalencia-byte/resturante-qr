@@ -1,9 +1,0 @@
-"use strict";
-const mongoose=require("mongoose");
-const schema=new mongoose.Schema({
- usuarioId:{type:mongoose.Schema.Types.ObjectId,required:true,immutable:true},
- sesionId:{type:String,required:true,immutable:true},
- creadoEn:{type:Date,required:true,immutable:true}
-},{collection:"fin_sesiones_conversacionales_personales",versionKey:false,autoCreate:false,autoIndex:false});
-schema.index({usuarioId:1,sesionId:1},{unique:true});
-module.exports=mongoose.models.SesionConversacionalPersonal||mongoose.model("SesionConversacionalPersonal",schema);

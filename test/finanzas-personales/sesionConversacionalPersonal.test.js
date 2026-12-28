@@ -7,3 +7,5 @@ test("autenticación y formato se rechazan antes de persistencia",async()=>{cons
 test("índice obligatorio, sin auto reparación",async()=>{const f=fixture();f.modelo.collection.indexes=async()=>[];await assert.rejects(f.s.emitir(a),{statusCode:503});assert.equal(f.rows.length,0);});
 test("registro ausente no revela dueño; fecha corrupta no autoriza",async()=>{const f=fixture(),x=await f.s.emitir(a);await assert.rejects(f.s.autorizar(a,x.sesionId.slice(0,-1)+(x.sesionId.endsWith("0")?"1":"0")),{statusCode:404});f.rows[0].creadoEn=new Date(Date.now()+60000);await assert.rejects(f.s.autorizar(a,x.sesionId),{statusCode:503});});
 test("fallo de almacenamiento no inventa sesión confirmada",async()=>{const f=fixture();f.modelo.create=async()=>{throw Error("storage");};await assert.rejects(f.s.emitir(a),{statusCode:503});assert.equal(f.rows.length,0);});
+
+test("sin almacenamiento explícito no habilita persistencia ni registra modelo",()=>{assert.throws(()=>crearServicio(),{statusCode:503});assert.throws(()=>crearServicio({modelo:{}}),{statusCode:503});});
