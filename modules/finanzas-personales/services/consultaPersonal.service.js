@@ -1,7 +1,9 @@
 "use strict";
+const fragmentos=require("./fragmentoCostosPersonal.service");
 const contexto=require("./contextoPersonal.service");const compra=require("./consultaCompraPersonal.service");const obligaciones=require("./obligacionesPersonal.service");const progreso=require("./progresoEconomicoPersonal.service");const interprete=require("./interpreteFinanciero.service");const patrimonio=require("./patrimonioCanonico.service");
 function money(n){return new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0}).format(n);}
 async function consultar(usuarioId,pregunta,{guardarContexto=true}={}){const q=String(pregunta||"").trim().toLowerCase();if(!q)throw Object.assign(new Error("Pregunta requerida"),{statusCode:400});
+ if(fragmentos.esFragmentoCostos(q))return fragmentos.aclarar();
  if(compra.esConsultaCompra(q))return compra.consultar(usuarioId,pregunta);
  if(/(?:zapatos|tenis|calzado)/.test(q)&&/(?:cuotas|cr[eé]dito|financiar|inter[eé]s)/.test(q)&&/(?:quiero|pensando|comprar|compro)/.test(q))return compra.consultar(usuarioId,pregunta);
  if(/cu[aá]nto\s+(?:necesito|debo|tengo que).*ingres|ingresos?.*(?:necesito|para).*gastar|cu[aá]nto.*ingres.*gastar bien/.test(q)){return require("./disponibleConversacionalPersonal.service").consultar(usuarioId,{tipo:"META_INGRESOS_PARA_GASTAR"});}
