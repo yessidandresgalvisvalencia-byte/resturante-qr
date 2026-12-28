@@ -12,3 +12,20 @@ Candidato push:último CASO_INICIO CUENTA_POR_COBRAR_DECLARADA_VISIBLE_SIN_CAJA 
 Aceptación r387 parcial:regresión local2 fallos antes/10 aprobadas después,marcador nativo4 backends;matriz completa y CI exacto NO aceptados. Aislamiento global por sesión sigue pendiente fuera de consultas de memoria reconocidas. No unir mensajes sin contrato sesión/dueño autenticado ni inventar vinculación retroactiva. Preservar originales e historial.
 
 Siguiente:verificar CI del hijo documental por SHA de Git/PR,sin confundir verde del hijo con resolución retrospectiva de4ac744c. Analizar tiempos acumulados del candidato push y pruebas originales;no borrar fallos,gates,casos o budgets120000/180000,no bajarbcrypt12/identidades/concurrencia. Después implementar contrato sesión/dueño y prueba de mezcla real entre sesiones. #407 exige evidencia independiente real,custodio,copias/retención/acceso,restauración aislada RPO/RTO,roles/índices productivos,seguridad/idempotencia/concurrencia/migración/dispositivos;no disponible. Sin producción Render inspeccionada/desplegada,merge feature/main,datos reales alterados o servicios/costos nuevos. Sólo Personal;Empresarial/Blushéa intactos en este lote.
+
+## Verificación posterior — 28-dic-2026 Colombia
+
+SHA exacto59906e28908887b56c5a94fe88791bffa7a6dd01:4 workflows/17 jobs success. Runs52233635461,52233640844,52233640856,52233640868. Gate161526894672 imprime SHA exacto:819 aprobadas/3 omitidas y ledger2/2. Suite161526894071:4930 aprobadas/9 omitidas/0 fallos/cancelaciones;core85/contratos70. Original161526894148 y candidato161526894088:117 Mongo/8 transporte/33 backend/15 preflight aprobadas,0 fallos/omisiones/cancelaciones;ambos contienen FP_MEMORIA_SIN_SESION. Aceptación puntual de consultas de memoria reconocidas confirmada en este SHA;no aislamiento global,certificación operativa o resolución causal del rendimiento. Fallos4ac744c preservados.
+
+Desglose temporal del job candidato push161502432994 (API Actions,segundos de reloj a resolución1s;no CPU exclusivo):
+
+| Paso | Inicio UTC 28-dic | Fin UTC | Segundos |
+| --- | --- | --- | ---: |
+| Sintaxis y motor financiero | 04:41:22 | 04:45:48 | 266 |
+| Privilegios Mongo | 04:46:01 | 04:47:57 | 116 |
+| Instalar Chromium | 04:47:57 | 04:52:12 | 255 |
+| Backend | 04:52:18 | 04:53:17 | 59,cancelado |
+
+Job comenzó04:41:06;backend comenzó672s después,quedaban48s hasta límite nominal720s. Actions canceló a731s desde inicio (granularidad/supervisión no exacta). El ensayo backend aún no consumía sus120s;no atribuir la cancelación externa a una aserción. Instalación255s y suite266s son pasos relevantes,no evidencia de causa única ni regresión del cambio de memoria. No se midió caché ni equivalencia en runner,por lo que no se cambia instalación/workflow/gates.
+
+Siguiente implementación prioritaria:contrato autenticado sesión/dueño en rutas,turnos y contexto,con reproducción de dos sesiones del mismo dueño;no usar session Mongo como identificador conversacional. Mantener fuentes e históricos originales,sin asignarles sesiones inventadas. En paralelo rendimiento:contrastar tiempos de instalación y suite en runs verdes antes de proponer caché compatible con Ubuntu/versión Playwright y mismo binario/dependencias;sin omitir pruebas ni reducir autenticación/identidades. No crear cierres documentales recursivos sólo para registrar su propio SHA:consultar CI desde Git/PR y avanzar a trabajo funcional. Este cambio sólo amplía evidencia;no contar como bloque funcional nuevo.
