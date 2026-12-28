@@ -4,7 +4,7 @@ const error=()=>Object.assign(Error("Revisión de Outbox restaurada no verificab
 const texto=v=>typeof v==="string"&&v.length>0&&v.length<=120&&v===v.trim()&&!/[\x00-\x1f\x7f]/.test(v),oid=v=>v instanceof Types.ObjectId?v.toHexString():typeof v==="string"&&/^[a-f0-9]{24}$/.test(v)?v:null;
 function diagnosticar(payload){
  try{
-  if(!payload||!Number.isSafeInteger(payload.version)||payload.version<1||payload.version>38||!Array.isArray(payload.colecciones)||typeof payload.fin!=="string"||!Number.isFinite(Date.parse(payload.fin)))throw error();
+  if(!payload||!Number.isSafeInteger(payload.version)||payload.version<1||payload.version>39||!Array.isArray(payload.colecciones)||typeof payload.fin!=="string"||!Number.isFinite(Date.parse(payload.fin)))throw error();
   let bytes=0;
   function leer(nombre,obligatoria){
    const xs=payload.colecciones.filter(c=>c?.nombre===nombre);if(xs.length>1||obligatoria&&xs.length!==1)throw error();if(!xs.length)return null;

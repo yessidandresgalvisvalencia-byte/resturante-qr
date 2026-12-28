@@ -2,7 +2,7 @@
 // Política de recuperación del módulo personal. No habilita una base restaurada.
 const EXCLUIDAS=Object.freeze([Object.freeze({modelo:"FinResetTokenPersonal",coleccion:"fin_reset_tokens_personales",motivo:"Token efímero de recuperación: debe emitirse de nuevo, nunca revivirse desde un respaldo."})]);
 const CUARENTENA=Object.freeze(["fin_identidades_personales","fin_suscripciones","fin_entitlement_sync","fin_outbox_personal"]);
-const nombreDestino=(version,nombre)=>Number.isSafeInteger(version)&&version>=1&&CUARENTENA.includes(nombre)?"__gruk_cuarentena_"+nombre:nombre;
+const nombreDestino=(version,nombre)=>Number.isSafeInteger(version)&&version>=1&&(CUARENTENA.includes(nombre)||version>=39&&nombre==="fin_sesiones_conversacionales_personales")?"__gruk_cuarentena_"+nombre:nombre;
 function verificarClasificacion({colecciones,modelos=require("../security/provisionMongoPersonal.service").modelosPersonales()}={}){
  const falla=()=>{throw Object.assign(Error("Alcance de recuperación no clasificado; conserva originales y revisa el manifiesto"),{code:"RESPALDO_PERSONAL_RECHAZADO"});};
  if(!Array.isArray(colecciones)||!colecciones.length||new Set(colecciones).size!==colecciones.length||!Array.isArray(modelos)||!modelos.length)falla();
