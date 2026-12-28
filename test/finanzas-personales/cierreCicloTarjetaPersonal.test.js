@@ -70,7 +70,7 @@ test("handler real de cierre usa JWT/clave, no-store y recibo; error interno sin
 
 test("respaldo V38 captura y restaura BSON de cierre/control en destino aislado simulado; V37 sigue legible",async t=>entornoCiclo(async f=>{
  const b=await preparar();await S.cerrar(u,original,"PAGO",k,b,{capturarContexto:ctx});const antes=f.foto(),Bkp=require(root+"services/respaldoFinancieroPersonal.service"),{origen,destino,conDestino}=require("./helpers/respaldoPersonalFake"),o=origen(antes),clave=crypto.randomBytes(32),r=await Bkp.crearRespaldo({cliente:o.cliente,base:"base_sintetica",clave,retenerHasta:new Date(Date.now()+86400000).toISOString()}),p=Bkp.descifrar(r.archivo,clave),fila=p.colecciones.find(x=>x.nombre===M.collection.collectionName),raw=Buffer.from(fila.documentos[0],"base64");
- assert.equal(p.version,38);assert.equal(p.colecciones.length,68);assert.deepEqual(raw,o.datos.get(M.collection.collectionName)[0]);assert.equal(C.hash(mongoose.mongo.BSON.deserialize(raw)),antes.cierresTarjeta[0].hashActual);
+ assert.equal(p.version,39);assert.equal(p.colecciones.length,69);assert.deepEqual(raw,o.datos.get(M.collection.collectionName)[0]);assert.equal(C.hash(mongoose.mongo.BSON.deserialize(raw)),antes.cierresTarjeta[0].hashActual);
  const d=destino();let restaurado;await conDestino(d,async()=>{restaurado=await Bkp.restaurarEnEnsayo({uri:"mongodb://127.0.0.1:27018/gruk_v81_restore_test_0123456789abcdef",archivo:r.archivo,clave});});
  for(const nombre of [M.collection.collectionName,"fin_cursor_compensaciones_personales_v1"])assert.deepEqual(d.rows.get(nombre),o.datos.get(nombre));
  assert.equal(restaurado.habilitaProduccion,false);assert.equal(restaurado.certificaCustodiaIndependiente,false);assert.deepEqual(f.foto(),antes);

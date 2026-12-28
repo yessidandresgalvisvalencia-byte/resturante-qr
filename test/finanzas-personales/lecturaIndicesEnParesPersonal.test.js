@@ -34,7 +34,7 @@ test("manifiesto se captura antes de esperar y lista congelada funciona",async()
  const nombres=["a","b","c"],d=diferida(),inicios=[];const p=leer(db,nombres,async n=>{inicios.push(n);if(n==="a")await d.promesa;return n;});
  await turno();nombres[2]="otra";d.resolver();assert.deepEqual(await p,["a","b","c"]);assert.deepEqual(inicios,["a","b","c"]);assert.deepEqual(await leer(db,Object.freeze(["uno"]),n=>n),["uno"]);
 });
-for(const nombres of [[],["a","a"],[null],[""],Array.from({length:69},(_,i)=>"c"+i)])test("alcance inválido no abre colecciones: "+JSON.stringify(nombres).slice(0,70),async()=>{
+for(const nombres of [[],["a","a"],[null],[""],Array.from({length:70},(_,i)=>"c"+i)])test("alcance inválido no abre colecciones: "+JSON.stringify(nombres).slice(0,70),async()=>{
  let calls=0;await assert.rejects(leer({collection(){calls++;}},nombres,()=>[]),/fuera de alcance/);assert.equal(calls,0);
 });
 test("dependencias inválidas fallan antes de leer",async()=>{for(const [d,f]of [[null,()=>[]],[{},()=>[]],[db,null]])await assert.rejects(leer(d,["a"],f),/fuera de alcance/);});
@@ -49,7 +49,7 @@ function observar(c,{faseFallo=0,posicionFallo=0,tipo="leer",cambiarFinal=false}
 const opciones=c=>({cliente:c.o.cliente,base:"sintetica",clave:c.clave,retenerHasta:new Date(Date.now()+86400000).toISOString()}),foto=c=>JSON.stringify([...c.o.datos].map(([n,rows])=>[n,rows.map(r=>r.toString("hex"))]));
 test("captura real integra pares sólo fuera del snapshot, verifica136 inventarios y preserva BSON/manifiesto",async()=>{
  const c=await caso(),antes=foto(c),prev=B.descifrar(c.archivo,c.clave),{stats,conteos}=observar(c),r=await B.crearRespaldo(opciones(c)),p=B.descifrar(r.archivo,c.clave);
- assert.equal(stats.max,2);assert.equal(stats.activos,0);assert.equal(stats.abiertos,136);assert.equal(stats.cerrados,136);assert.equal(stats.lecturas,68);assert.equal(stats.sesiones,1);assert.equal(stats.finSesion,1);assert.ok([...conteos.values()].every(n=>n===2));assert.deepEqual(p.colecciones,prev.colecciones);assert.equal(foto(c),antes);
+ assert.equal(stats.max,2);assert.equal(stats.activos,0);assert.equal(stats.abiertos,138);assert.equal(stats.cerrados,138);assert.equal(stats.lecturas,69);assert.equal(stats.sesiones,1);assert.equal(stats.finSesion,1);assert.ok([...conteos.values()].every(n=>n===2));assert.deepEqual(p.colecciones,prev.colecciones);assert.equal(foto(c),antes);
 });
 for(const faseFallo of [1,2])for(const tipo of ["crear","leer","cerrar"])test("captura fase"+faseFallo+" error"+tipo+" cierra en vuelo, no abre lote siguiente ni entrega archivo",async()=>{
  const c=await caso(),antes=foto(c),clave=Buffer.from(c.clave),{stats,conteos}=observar(c,{faseFallo,tipo});
@@ -57,7 +57,7 @@ for(const faseFallo of [1,2])for(const tipo of ["crear","leer","cerrar"])test("c
  assert.equal(stats.activos,0);assert.equal(stats.abiertos,stats.cerrados);assert.equal(stats.finSesion,faseFallo===1?0:1);assert.equal(conteos.get(B.COLECCIONES[2]),faseFallo===1?undefined:1);assert.deepEqual(c.clave,clave);assert.equal(foto(c),antes);
 });
 test("cotejo final de índices distintos sigue bloqueando sin reparar ni exportar",async()=>{
- const c=await caso(),antes=foto(c),{stats}=observar(c,{cambiarFinal:true});await assert.rejects(B.crearRespaldo(opciones(c)),/índices cambiaron/);assert.equal(stats.abiertos,136);assert.equal(stats.cerrados,136);assert.equal(foto(c),antes);
+ const c=await caso(),antes=foto(c),{stats}=observar(c,{cambiarFinal:true});await assert.rejects(B.crearRespaldo(opciones(c)),/índices cambiaron/);assert.equal(stats.abiertos,138);assert.equal(stats.cerrados,138);assert.equal(foto(c),antes);
 });
 test("control cancelado antes del lote no obtiene ninguna colección",async()=>{let llamadas=0;const error=Error("CANCELADO");await assert.rejects(leer({collection(){llamadas++;}},["a","b"],()=>[],()=>{throw error;}),e=>e===error);assert.equal(llamadas,0);});
 test("control durante dos lectores espera ambos antes de rechazar y no abre otro lote",async()=>{const a=new AbortController(),ds=[diferida(),diferida()],inicios=[];let fin=false;const comprobar=()=>{if(a.signal.aborted)throw Error("CANCELADO");},p=leer(db,["a","b","c"],n=>{inicios.push(n);return ds[inicios.length-1].promesa;},comprobar),ver=assert.rejects(p,/CANCELADO/).then(()=>{fin=true;});await turno();assert.deepEqual(inicios,["a","b"]);a.abort();ds[0].resolver([]);await turno();assert.equal(fin,false);ds[1].resolver([]);await ver;assert.deepEqual(inicios,["a","b"]);});

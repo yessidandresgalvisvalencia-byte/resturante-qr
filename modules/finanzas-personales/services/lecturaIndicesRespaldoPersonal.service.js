@@ -2,7 +2,7 @@
 // Sólo metadatos independientes fuera de sesiones. No paralelizar lecturas snapshot.
 async function leerIndicesEnPares(db, nombres, leer, comprobar=()=>{}) {
  if (!db || typeof db.collection !== "function" || typeof leer !== "function" ||
-     !Array.isArray(nombres) || nombres.length < 1 || nombres.length > 68 ||
+     !Array.isArray(nombres) || nombres.length < 1 || nombres.length > 69 ||
      nombres.some(n => typeof n !== "string" || !n) || new Set(nombres).size !== nombres.length || typeof comprobar!=="function")
   throw Error("Inventario de índices fuera de alcance");
  nombres = nombres.slice();
