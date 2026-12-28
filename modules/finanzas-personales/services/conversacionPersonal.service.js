@@ -1,4 +1,5 @@
 "use strict";
+const fragmentos=require("./fragmentoCostosPersonal.service");
 const interprete=require("./interpreteFinanciero.service");
 const consulta=require("./consultaPersonal.service");
 const master=require("./masterAsesorPersonal.service");
@@ -15,6 +16,7 @@ function clasificar(texto){
 }
 async function procesar(usuarioId,{texto,canal="TEXTO"},{session}={}){
  const t=normalizar(texto);
+ if(fragmentos.esFragmentoCostos(t)){const r=fragmentos.aclarar();return{clase:"PREGUNTA",requiereAprobacion:false,mensaje:r.respuesta,analisis:r.datos};}
  const simulacion=simuladorMaster.responder(t);if(simulacion)return simulacion;
  const ingresoMensual=require("./ingresoMensualConversacionalPersonal.service").proponer(t);if(ingresoMensual)return ingresoMensual;
  if(/(?:zapatos|tenis|calzado)/i.test(t)&&/(?:quiero|comprar|cuotas|financiar|inter[eé]s)/i.test(t)){await ContextoConversacional.findOneAndUpdate({usuarioId},{$set:{ultimaCompraPlanificada:{concepto:"zapatos",descripcion:t.slice(0,500),creadoEn:new Date()},asOf:new Date()}},{upsert:true,setDefaultsOnInsert:true,...(session?{session}:{})});}
