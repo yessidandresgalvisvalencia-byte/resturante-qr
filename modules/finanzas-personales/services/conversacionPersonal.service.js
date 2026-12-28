@@ -16,6 +16,8 @@ function clasificar(texto){
 }
 async function procesar(usuarioId,{texto,canal="TEXTO"},{session}={}){
  const t=normalizar(texto);
+ // Una transacción Mongo no identifica una sesión conversacional ni autoriza borrar su contexto.
+ if(/^[¿ ]*(?:cancelar|olvida(?:r)? esa compra|ya no quiero comprar(?:los)?|no los voy a comprar)[?.! ]*$/i.test(t))return{clase:"INTENCION",requiereAprobacion:false,mensaje:"🟡 No tengo una referencia de compra y sesión confirmadas para cancelar.\nAcción: envía la referencia completa de lo que quieres dejar de evaluar.",analisis:{soloLectura:true,afectaCaja:false,requiereAclaracion:true}};
  if(/^[¿ ]*(?:de qu[eé] est[aá]bamos hablando|qu[eé] te dije antes)[?.! ]*$/i.test(t))return{clase:"PREGUNTA",requiereAprobacion:false,mensaje:"🟡 No tengo una sesión de conversación confirmada para recuperar ese mensaje.\nAcción: envía la pregunta completa con la referencia que quieres revisar.",analisis:{soloLectura:true,afectaCaja:false,requiereAclaracion:true}};
  if(fragmentos.esFragmentoCostos(t)){const r=fragmentos.aclarar();return{clase:"PREGUNTA",requiereAprobacion:false,mensaje:r.respuesta,analisis:r.datos};}
  const simulacion=simuladorMaster.responder(t);if(simulacion)return simulacion;
@@ -27,7 +29,6 @@ async function procesar(usuarioId,{texto,canal="TEXTO"},{session}={}){
  const contexto=await(session?contextoQuery.session(session):contextoQuery).lean();
  const compra=contexto?.ultimaCompraPlanificada&&Date.now()-new Date(contexto.ultimaCompraPlanificada.creadoEn).getTime()<7*86400000?contexto.ultimaCompraPlanificada:null;
  const respuestaPrecio=/^(?:valen|cuestan|cuesta|vale|son)?\s*\$?\s*\d[\d.,]*(?:\s*(?:mil|lucas?|palos?))?\s*(?:pesos)?$/i.test(t);
- if(compra&&/^(?:cancelar|olvida(?:r)? esa compra|ya no quiero comprar(?:los)?|no los voy a comprar)$/i.test(t)){await ContextoConversacional.updateOne({usuarioId},{$unset:{ultimaCompraPlanificada:""}},session?{session}:{});return{clase:"INTENCION",requiereAprobacion:false,mensaje:"Entendido. Dejamos de evaluar esa compra. No se registró ninguna deuda ni movimiento.",analisis:{soloLectura:true}};}
  if(compra&&/(?:no quiero afectar|mis obligaciones|me alcanza|puedo pagarlos)/i.test(t))return{clase:"INTENCION",requiereAprobacion:false,mensaje:"Tu prioridad es proteger tus obligaciones. No voy a recomendar financiar esta compra sin verificar cuánto dinero queda libre después de tus pagos esenciales y cuándo vence la primera cuota. ¿Qué fecha tendría el primer pago? No he registrado ninguna deuda.",analisis:{soloLectura:true}};
  if(compra&&respuestaPrecio)return{clase:"INTENCION",requiereAprobacion:false,mensaje:"🟡 Precio recibido para una compra en evaluación.\nLa referencia anterior no confirma método, cargos ni calendario.\nEnvía el escenario completo con precio, cuotas, porcentaje, método y cargos.\nNo se registró deuda ni pago y no hay capacidad evaluada.",analisis:{soloLectura:true,estado:"DATOS_PENDIENTES",simulacion:null,autorizaCredito:false}};
  const asesoria=/\b(mejor manera|mejor forma|me conviene|qu[eé] recomiendas|recomiendas|aconsejas|estrategia|plan de pago|c[oó]mo deber[ií]a|qu[eé] hago|ay[uú]dame a decidir)\b/i.test(t);

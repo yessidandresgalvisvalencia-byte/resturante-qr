@@ -38,9 +38,11 @@ async function probarComprasAutorizadas(db){
  for(const cantidad of ["− 3 cuotas","2 × 3 cuotas","3 o 6 cuotas","3 cuotas o 6"]){const r=await Consulta.consultar(usuarioId,`¿Puedo comprar un celular por 100 mil a crédito, intereses 0 pesos, cargos 0 pesos, ${cantidad}?`);assert.equal(r.datos.estado,"FALTAN_DATOS_COMPRA");assert.deepEqual(r.datos.faltantes,["NUMERO_CUOTAS_EXACTO"]);}
  assert.equal((await Consulta.consultar(otro,"¿Puedo comprar un celular por 100 mil?")).datos.estado,"FALTAN_DATOS");
  for(const texto of ["¿qué te dije antes?","de qué estábamos hablando?"]){const r=await require("../../../modules/finanzas-personales/services/conversacionPersonal.service").procesar(usuarioId,{texto});assert.equal(r.analisis.requiereAclaracion,true);assert.equal(r.analisis.afectaCaja,false);assert.equal(r.requiereAprobacion,false);}
+ for(const texto of ["cancelar","olvida esa compra","ya no quiero comprarlos","no los voy a comprar"]){const r=await require("../../../modules/finanzas-personales/services/conversacionPersonal.service").procesar(usuarioId,{texto});assert.equal(r.analisis.requiereAclaracion,true);assert.equal(r.analisis.afectaCaja,false);assert.equal(r.requiereAprobacion,false);}
  assert.deepEqual({finanzas:await estado(),contextos:await Contexto.find({usuarioId}).lean(),borradores:await Borrador.find({usuarioId}).lean()},antesConsulta);
  console.log("FP_CALZADO_COMPRA_VERIFICADA: ruta heredada usa evaluador real, precio conocido y efectivo no inventado; fuentes y caja intactas");
  console.log("FP_FRAGMENTO_SIN_REFERENCIA: no selecciona compra o deuda por inferencia, dos propietarios; fuentes y caja intactas");
+ console.log("FP_CANCELACION_SIN_SESION: referencia requerida sin borrar contexto global; fuentes y caja intactas");
  console.log("FP_MEMORIA_SIN_SESION: referencia explicita requerida sin recuperar ultimo turno global; fuentes y caja intactas");
  console.log("FP_FRAGMENTO_CONVERSACION: aclaracion antes de historial, contexto, simulacion o borrador; fuentes y caja intactas");
  console.log("FP_COMPRA_CONVERSACIONAL_ESTRICTA: consulta real sin credito null, financiada exacta, incompleta y otro dueño; fuentes, caja, contexto y borradores intactos");
