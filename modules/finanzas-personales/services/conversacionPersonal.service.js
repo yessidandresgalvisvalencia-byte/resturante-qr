@@ -22,7 +22,7 @@ async function procesar(usuarioId,{texto,canal="TEXTO"},{session}={}){
  if(fragmentos.esFragmentoCostos(t)){const r=fragmentos.aclarar();return{clase:"PREGUNTA",requiereAprobacion:false,mensaje:r.respuesta,analisis:r.datos};}
  const simulacion=simuladorMaster.responder(t);if(simulacion)return simulacion;
  const ingresoMensual=require("./ingresoMensualConversacionalPersonal.service").proponer(t);if(ingresoMensual)return ingresoMensual;
- if(/(?:zapatos|tenis|calzado)/i.test(t)&&/(?:quiero|comprar|cuotas|financiar|inter[eé]s)/i.test(t)){const r=await master.orientar(usuarioId,t,{turnos:[],guardarContexto:false});return{clase:"INTENCION",requiereAprobacion:false,mensaje:r.respuesta,analisis:r.datos};}
+ if(/(?:zapatos|tenis|calzado)/i.test(t)&&/(?:quiero|comprar|cuotas|financiar|inter[eé]s)/i.test(t)){const r=await require("./consultaCompraPersonal.service").consultar(usuarioId,t);return{clase:"INTENCION",requiereAprobacion:false,mensaje:r.respuesta,analisis:r.datos};}
  const historialQuery=TurnoConversacional.find({usuarioId}).sort({createdAt:-1}).limit(12).select("mensaje clase createdAt usuarioId");
  const historialReciente=await(session?historialQuery.session(session):historialQuery).lean();
  const contextoQuery=ContextoConversacional.findOne({usuarioId}).select("ultimaCompraPlanificada");
