@@ -27,7 +27,9 @@ async function procesar(usuarioId,{texto,canal="TEXTO"},{session}={}){
  const historialReciente=await(session?historialQuery.session(session):historialQuery).lean();
  const contextoQuery=ContextoConversacional.findOne({usuarioId}).select("ultimaCompraPlanificada");
  const contexto=await(session?contextoQuery.session(session):contextoQuery).lean();
- const compra=contexto?.ultimaCompraPlanificada&&Date.now()-new Date(contexto.ultimaCompraPlanificada.creadoEn).getTime()<7*86400000?contexto.ultimaCompraPlanificada:null;
+ const referencia=contexto?.ultimaCompraPlanificada,fecha=referencia?.creadoEn;
+ const instante=(fecha instanceof Date||typeof fecha==="string")?new Date(fecha).getTime():NaN,edad=Date.now()-instante;
+ const compra=Number.isFinite(instante)&&edad>=0&&edad<7*86400000?referencia:null;
  const respuestaPrecio=/^(?:valen|cuestan|cuesta|vale|son)?\s*\$?\s*\d[\d.,]*(?:\s*(?:mil|lucas?|palos?))?\s*(?:pesos)?$/i.test(t);
  if(compra&&/(?:no quiero afectar|mis obligaciones|me alcanza|puedo pagarlos)/i.test(t))return{clase:"INTENCION",requiereAprobacion:false,mensaje:"Tu prioridad es proteger tus obligaciones. No voy a recomendar financiar esta compra sin verificar cuánto dinero queda libre después de tus pagos esenciales y cuándo vence la primera cuota. ¿Qué fecha tendría el primer pago? No he registrado ninguna deuda.",analisis:{soloLectura:true}};
  if(compra&&respuestaPrecio)return{clase:"INTENCION",requiereAprobacion:false,mensaje:"🟡 Precio recibido para una compra en evaluación.\nLa referencia anterior no confirma método, cargos ni calendario.\nEnvía el escenario completo con precio, cuotas, porcentaje, método y cargos.\nNo se registró deuda ni pago y no hay capacidad evaluada.",analisis:{soloLectura:true,estado:"DATOS_PENDIENTES",simulacion:null,autorizaCredito:false}};
