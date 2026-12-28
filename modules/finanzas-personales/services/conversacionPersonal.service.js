@@ -16,13 +16,13 @@ function clasificar(texto){
 }
 async function procesar(usuarioId,{texto,canal="TEXTO"},{session}={}){
  const t=normalizar(texto);
+ if(/^[¿ ]*(?:de qu[eé] est[aá]bamos hablando|qu[eé] te dije antes)[?.! ]*$/i.test(t))return{clase:"PREGUNTA",requiereAprobacion:false,mensaje:"🟡 No tengo una sesión de conversación confirmada para recuperar ese mensaje.\nAcción: envía la pregunta completa con la referencia que quieres revisar.",analisis:{soloLectura:true,afectaCaja:false,requiereAclaracion:true}};
  if(fragmentos.esFragmentoCostos(t)){const r=fragmentos.aclarar();return{clase:"PREGUNTA",requiereAprobacion:false,mensaje:r.respuesta,analisis:r.datos};}
  const simulacion=simuladorMaster.responder(t);if(simulacion)return simulacion;
  const ingresoMensual=require("./ingresoMensualConversacionalPersonal.service").proponer(t);if(ingresoMensual)return ingresoMensual;
  if(/(?:zapatos|tenis|calzado)/i.test(t)&&/(?:quiero|comprar|cuotas|financiar|inter[eé]s)/i.test(t)){await ContextoConversacional.findOneAndUpdate({usuarioId},{$set:{ultimaCompraPlanificada:{concepto:"zapatos",descripcion:t.slice(0,500),creadoEn:new Date()},asOf:new Date()}},{upsert:true,setDefaultsOnInsert:true,...(session?{session}:{})});}
  const historialQuery=TurnoConversacional.find({usuarioId}).sort({createdAt:-1}).limit(12).select("mensaje clase createdAt usuarioId");
  const historialReciente=await(session?historialQuery.session(session):historialQuery).lean();
- if(/^(?:de qu[eé] est[aá]bamos hablando|qu[eé] te dije antes)[?.! ]*$/i.test(t)){const anterior=historialReciente[0];return{clase:"PREGUNTA",requiereAprobacion:false,mensaje:anterior?"Tu último mensaje fue: «"+anterior.mensaje.slice(0,250)+"». ¿Quieres retomar ese tema?":"Aún no hay mensajes anteriores guardados para esta cuenta.",analisis:{soloLectura:true}};}
  const contextoQuery=ContextoConversacional.findOne({usuarioId}).select("ultimaCompraPlanificada");
  const contexto=await(session?contextoQuery.session(session):contextoQuery).lean();
  const compra=contexto?.ultimaCompraPlanificada&&Date.now()-new Date(contexto.ultimaCompraPlanificada.creadoEn).getTime()<7*86400000?contexto.ultimaCompraPlanificada:null;
