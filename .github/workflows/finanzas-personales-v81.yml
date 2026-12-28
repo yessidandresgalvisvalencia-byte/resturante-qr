@@ -447,10 +447,13 @@ jobs:
           done
           exit 1
       - name: Instalar cliente Redis oficial solo para CI
-        run: npm install --no-save --ignore-scripts --package-lock=false redis@5
+        run: |
+          npm install --prefix "$RUNNER_TEMP/fp-redis-client" --no-save --ignore-scripts --package-lock=false redis@5
+          git diff --exit-code -- package.json package-lock.json
       - name: Probar cuarenta incrementos concurrentes reales
         env:
           GRUK_V81_TEST_REDIS_URL: redis://127.0.0.1:6379/0
+          NODE_PATH: ${{ runner.temp }}/fp-redis-client/node_modules
         run: node --test test/finanzas-personales/contadorRedisV81.integration.test.js test/finanzas-personales/arranqueRedisV81.integration.test.js
       - name: Eliminar Redis aislado
         if: always()
