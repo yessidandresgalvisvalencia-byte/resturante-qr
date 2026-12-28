@@ -23,7 +23,7 @@ function crearServicio({modelo}={}){
   if(!xs.some(x=>x.unique===true&&JSON.stringify(x.key)==='{"usuarioId":1,"cierreDe":1}'&&JSON.stringify(x.partialFilterExpression)==='{"cierreDe":{"$type":"string"}}'&&x.sparse!==true&&x.expireAfterSeconds===undefined&&(!x.collation||x.collation.locale==="simple")))throw falla("Índice de cierre no verificado",503);
   const original=await leer({usuarioId:u,sesionId:id});if(!original)throw falla("Sesión no disponible para esta cuenta",404);validar(original,u,id);
   const previo=await leer({usuarioId:u,cierreDe:id});if(previo){if(previo.solicitudId!==key)throw falla("La sesión ya tiene otro cierre",409);return verificarCierre(previo,u,id,key);}
-  const usado=await leer({usuarioId:u,solicitudId:key});if(usado)throw falla("Clave de cierre ya usada",409);
+  const usado=await leer({usuarioId:u,solicitudId:key});if(usado){if(usado.cierreDe===id)return verificarCierre(usado,u,id,key);throw falla("Clave de cierre ya usada",409);}
   const evento={usuarioId:u,sesionId:"cs_"+randomUUID(),solicitudId:key,creadoEn:new Date(),tipo:"CIERRE",cierreDe:id};
   try{return verificarCierre(await modelo.create(evento),u,id,key);}catch(e){if(e.code===11000){const ganador=await leer({usuarioId:u,cierreDe:id});if(ganador&&ganador.solicitudId===key)return verificarCierre(ganador,u,id,key);throw falla("Cierre concurrente o clave ya usada",409);}throw falla("Cierre no confirmado; conserva la clave",503);}
  }
