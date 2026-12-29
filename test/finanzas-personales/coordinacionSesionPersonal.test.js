@@ -8,3 +8,23 @@ test("sin dependencias, auth, formato o transacción activa no ejecuta acción",
 test("cierre observado rechaza uso posterior antes de captura",async()=>{const f=fixture();let cerrado=false;f.servicio.cerrar=async()=>{cerrado=true;return{cerrada:true};};f.servicio.autorizar=async()=>{if(cerrado)throw Object.assign(Error("cerrada"),{statusCode:409});};await f.c.cerrar(auth,id,"cierre_clave001",{});await assert.rejects(f.c.usar(auth,id,()=>assert.fail()),{statusCode:409});});
 
 test("autorización de otro dueño o sesión no permite acción",async()=>{for(const permiso of [null,{usuarioId:"b".repeat(24),sesionId:id},{usuarioId:auth.userId,sesionId:"otra"}]){const f=fixture();f.servicio.autorizar=async()=>permiso;await assert.rejects(f.c.usar(auth,id,()=>assert.fail()),{statusCode:503});assert.equal(f.orden.at(-1),"rollback");}});
+
+test("auth mutable no cambia propietario entre guard y autorización",async()=>{
+ const f=fixture(),entrada={...auth},vistos=[];
+ f.deps.bloquear=async guard=>{vistos.push(guard.usuarioId);entrada.userId="b".repeat(24);entrada.verificado=false;};
+ f.servicio.autorizar=async a=>{assert.ok(Object.isFrozen(a));vistos.push(a.userId);assert.equal(a.verificado,true);return{usuarioId:a.userId,sesionId:id};};
+ const c=crearCoordinador(f.deps);
+ await c.usar(entrada,id,async({permiso})=>assert.equal(permiso.usuarioId,auth.userId));
+ assert.deepEqual(vistos,[auth.userId,auth.userId]);
+});
+test("cierre conserva propietario y confirmación capturados antes del await",async()=>{
+ const f=fixture(),entrada={...auth},opciones={confirmacion:"CERRAR_SESION"};
+ f.deps.bloquear=async()=>{entrada.userId="b".repeat(24);opciones.confirmacion="OTRA";};
+ f.servicio.cerrar=async(a,s,key,o)=>{assert.equal(a.userId,auth.userId);assert.equal(o.confirmacion,"CERRAR_SESION");assert.ok(Object.isFrozen(o));return{cerrada:true};};
+ assert.deepEqual(await crearCoordinador(f.deps).cerrar(entrada,id,"cierre_clave001",opciones),{cerrada:true});
+});
+test("auth inválida inicial no se valida por modificación posterior",async()=>{
+ const f=fixture(),entrada={userId:auth.userId,verificado:false};
+ const promesa=f.c.usar(entrada,id,()=>assert.fail());entrada.verificado=true;
+ await assert.rejects(promesa,{statusCode:401});assert.deepEqual(f.orden,[]);
+});
