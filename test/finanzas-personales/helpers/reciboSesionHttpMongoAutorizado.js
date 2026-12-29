@@ -21,6 +21,23 @@ async function ensayar({db,base,user,password,a,b,id,cierre}){
   const get=async(u,t)=>fetch(u,{headers:t?{Authorization:"Bearer "+t}:{}});
   let r=await get(url);assert.equal(r.status,401);assert.match(r.headers.get("cache-control"),/no-store/);
   r=await get(url,"invalido");assert.equal(r.status,401);assert.match(r.headers.get("cache-control"),/no-store/);
+  const firmar=(payload={},opciones={},clave=process.env.PERSONAL_JWT_SECRET)=>jwt.sign({scope:"finanzas:personal",tokenVersion:1,...payload},clave,{subject:a.toHexString(),algorithm:"HS256",audience:"gruk-finanzas-personales",issuer:"gruk",expiresIn:120,...opciones});
+  const invalidos=[
+   firmar({},{expiresIn:-1}),
+   firmar({tokenVersion:2}),
+   firmar({scope:"empresa"}),
+   firmar({},{audience:"otro"}),
+   firmar({},{issuer:"otro"}),
+   firmar({},{algorithm:"HS384"}),
+   firmar({},{},"firma_sintetica_ajena_no_produccion")
+  ];
+  for(const t of invalidos){
+   const respuesta=await get(url,t);assert.equal(respuesta.status,401);
+   assert.match(respuesta.headers.get("cache-control"),/no-store/);
+   const cuerpo=await respuesta.json();assert.equal(cuerpo.ok,false);
+   assert.equal(cuerpo.recibo,undefined);
+  }
+  console.log("FP_RECIBO_JWT_NEGATIVOS_R416",JSON.stringify({casos:invalidos.length,expiracion:true,tokenVersion:true,scope:true,audience:true,issuer:true,algoritmo:true,firma:true,datos:"sinteticos"}));
   r=await get(url,token(a));assert.equal(r.status,200);assert.equal((await r.json()).recibo.cierreId,cierre.cierreId);assert.match(r.headers.get("cache-control"),/no-store/);
   r=await get(url,token(b));assert.equal(r.status,404);assert.equal((await r.json()).estado,"NO_VERIFICADO");assert.match(r.headers.get("cache-control"),/no-store/);
   r=await get(url+"?usuarioId="+a.toHexString(),token(a));assert.equal(r.status,400);
