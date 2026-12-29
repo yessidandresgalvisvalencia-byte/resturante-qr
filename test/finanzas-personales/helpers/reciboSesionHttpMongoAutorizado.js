@@ -67,6 +67,38 @@ async function ensayar({db,base,user,password,a,b,id,cierre}){
   const despues=await snapshot();assert.deepEqual(despues.slice(1),antes.slice(1));
   assert.ok(escrituras.length>=3);assert.ok(escrituras.every(x=>x==="insert"));
   console.log("FP_EMISION_SESION_HTTP_JWT_MONGO_R420",JSON.stringify({JWTReal:true,routerReal:true,sinToken401:true,camposExtra400:true,replayMismaSesion:true,otroDuenoIndependiente:true,carrera4UnDocumento:true,aperturasNuevas:3,originalesBSONIntactos:true,sinUpdateDeleteDDL:true,datos:"sinteticos",habilitaProduccion:false}));
+
+  const idsPreviosCierre=(await coleccion.find({},{projection:{_id:1}}).toArray()).map(x=>x._id);
+  const bsonPrevioCierre=await coleccion.find({},{raw:true}).sort({_id:1}).toArray();
+  const contextosAntes=await db.collection("fin_contexto_conversacional_personal").find({}).sort({_id:1}).toArray();
+  const inicioEscriturasCierre=escrituras.length;
+  const cerrar=async(owner,sesionId,solicitudId,confirmacion="CERRAR_SESION")=>fetch(emitirUrl+"/"+sesionId+"/cierres",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token(owner)},body:JSON.stringify({solicitudId,confirmacion})});
+  const sid=emitida.sesion.sesionId,claveCierre="cierre_http_original001";
+  respuesta=await cerrar(a,sid,claveCierre,"NO");assert.equal(respuesta.status,400);assert.match(respuesta.headers.get("cache-control"),/no-store/);
+  respuesta=await cerrar(b,sid,claveCierre);assert.equal(respuesta.status,404);assert.equal((await respuesta.json()).estado,"NO_VERIFICADO");
+  respuesta=await cerrar(a,sid,claveCierre);assert.equal(respuesta.status,200);assert.match(respuesta.headers.get("cache-control"),/no-store/);
+  const cerrado=await respuesta.json();assert.equal(cerrado.recibo.cerrada,true);assert.equal(cerrado.recibo.sesionId,sid);
+  respuesta=await cerrar(a,sid,claveCierre);assert.equal(respuesta.status,200);assert.deepEqual(await respuesta.json(),cerrado);
+  respuesta=await cerrar(a,sid,"cierre_http_otro001");assert.equal(respuesta.status,409);
+  const reciboUrl=emitirUrl+"/"+sid+"/cierres/recibos/"+claveCierre;
+  respuesta=await get(reciboUrl,token(a));assert.equal(respuesta.status,200);assert.deepEqual(await respuesta.json(),cerrado);
+  respuesta=await get(reciboUrl,token(b));assert.equal(respuesta.status,404);
+  const sidCarrera=carrera[0].sesion.sesionId;
+  const cierresConcurrentes=await Promise.all(Array.from({length:4},async()=>{const r=await cerrar(a,sidCarrera,"cierre_http_carrera001");if(r.status===503){assert.equal((await r.json()).estado,"NO_VERIFICADO");return null;}assert.equal(r.status,200);return await r.json();}));
+  const confirmados=cierresConcurrentes.filter(Boolean);assert.ok(confirmados.length>=1);
+  assert.equal(new Set(confirmados.map(x=>x.recibo.cierreId)).size,1);
+  respuesta=await get(emitirUrl+"/"+sidCarrera+"/cierres/recibos/cierre_http_carrera001",token(a));assert.equal(respuesta.status,200);assert.equal((await respuesta.json()).recibo.cierreId,confirmados[0].recibo.cierreId);
+  assert.equal(await coleccion.countDocuments({usuarioId:a,cierreDe:sid}),1);
+  assert.equal(await coleccion.countDocuments({usuarioId:a,cierreDe:sidCarrera}),1);
+  const eventos=await coleccion.find({_id:{$nin:idsPreviosCierre}}).toArray();assert.equal(eventos.length,2);assert.ok(eventos.every(x=>x.tipo==="CIERRE"));
+  assert.deepEqual(await coleccion.find({_id:{$in:idsPreviosCierre}},{raw:true}).sort({_id:1}).toArray(),bsonPrevioCierre);
+  const contextosDespues=await db.collection("fin_contexto_conversacional_personal").find({}).sort({_id:1}).toArray();
+  const sinRevision=xs=>xs.map(({revisionSesiones,...resto})=>resto);
+  assert.deepEqual(sinRevision(contextosDespues),sinRevision(contextosAntes));
+  assert.equal(contextosDespues.find(x=>x.usuarioId.equals(b)).revisionSesiones,contextosAntes.find(x=>x.usuarioId.equals(b)).revisionSesiones);
+  assert.ok(escrituras.slice(inicioEscriturasCierre).every(x=>["insert","update"].includes(x)));
+  assert.deepEqual((await snapshot()).slice(2),antes.slice(2));
+  console.log("FP_CIERRE_SESION_HTTP_JWT_MONGO_R422",JSON.stringify({JWTReal:true,routerReal:true,confirmacion400:true,ajeno404:true,replayMismoRecibo:true,otraClave409:true,GETPropio200:true,GETAjeno404:true,carrera4UnCierre:true,eventosNuevos:2,originalesBSONIntactos:true,soloRevisionContexto:true,datos:"sinteticos",habilitaProduccion:false}));
  }finally{
   if(server)await new Promise(r=>server.close(r));
   await mongoose.disconnect();

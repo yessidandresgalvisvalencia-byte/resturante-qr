@@ -1,0 +1,18 @@
+# Checkpoint R422 — cierre HTTP bajo JWT y Mongo reales
+29-dic-2026 Colombia. Padre6223225408010744753bac382dfc5e5fc4713d1b;PR389 abierto integración integration/fp-hormiga-clasificacion-credito-v81 hacia feature/finanzas-personales base1bc33d8518ef7f3d319f98126cbc87540a47fba4. Leídos #389,#407,R421,helper remoto ylogs antes de actuar;instrucciones recibidas aplicables. No depender de índice/HEAD local heredado.
+
+## CI de entrada
+V81push52544180910 ySeguridad52544180941/52544188990,Gate52544189026 success. V81PR52544188993 failure:job162569487271 mongo-privileges falla navegador28pass/0fail/5cancel por timeout120s;preflight16pass. No retry ni cambiar budgets/casos/auth/gates;causa raíz histórica pendiente. #407 abierto actualizado2026-10-21,sin evidencia externa nueva.
+
+## Ensayo añadido
+Se amplía helper loopback sintético autorizado,montaje real de router/JWT/entitlement/handler/gestor/guard/repositorio yrol Mongo app. Después de emisión R420 se cierran sesiones recién emitidas,conservando fuentes previas completas.
+Exige confirmación inválida400/no-store,otro dueño404 NO_VERIFICADO,cierre propio200,misma clave mismo recibo sin otro evento,clave distinta409,GETpropio200 con mismo recibo yGETajeno404. Cuatro solicitudes concurrentes misma clave:al menos una confirma,confirmadas compartenID;una puede retornar503 NO_VERIFICADO al agotar límite probado de3ejecuciones del gestor. No afirmar todas200 ni ampliar reintentos para pasar. GETposterior de clave original debe recuperar el único cierre.
+Exactly2eventos nuevos tipoCIERRE para dos sesiones;aperturas ytodos los documentos previos comparados BSON exacto por IDs. Contexto sólo puede variar revisionSesiones;contexto ajeno conserva revisión tras transacción rechazada. Identidades/suscripciones intactas;no DELETE/DDL. Comandos de cierre permitidos insert/update,datos financieros no se pueblan ni se afirman conciliados en este ensayo.
+Marcador esperado FP_CIERRE_SESION_HTTP_JWT_MONGO_R422. No se borra/repara almacenamiento sintético ni se alteran originales al terminar. No induce caída real de red tras commit,ni rollback forzado del HTTP después de insertar;rollback real de componentes ya se ensaya por R409. No afirmar cobertura de esas condiciones extra.
+
+Local37/37pass,0fail/cancelled/skipped,335.89957ms en cierreSesionPersonal.handler,cierreSesionConversacionalPersonal,coordinacionSesionPersonal,gestorTransaccionSesionPersonal existentes. Sintaxis helper validada. No Mongo/docker local:el ensayo nuevo está pendiente hasta CI del SHA de este archivo (pieR422 PR). Sólo pruebas/documentación,no código productivo nuevo.
+
+## Continuidad
+Primero confirmar CI ymarcador nuevo;corregir aserción fallida demostrada,no retry ciego ni relajar gates/tiempos. Luego prueba de respuesta perdida real/recuperación GET misma clave;UI durable con intención previa a POST,estado incierto ysin POST automático;cambio de usuario/dispositivos;presupuesto total transaccional/multiproceso,captura/turnos/recibos. Diagnóstico timeout requiere hipótesis/evidencia,noinstrumentación redundante. Gasto inteligente previamente revisado,no duplicar.
+#407/custodio real,backup durable independiente/retención/acceso,restauración aislada RPO/RTO,roles/índices productivos,seguridad/aislamiento/migración/dispositivos pendientes. Sin certificados externos/garantías absolutas.
+Sólo helper ycheckpoint personales por árbol/padre remoto yexpected_sha/force:false. No merge feature,main,Empresarial,Blushéa,Render,datos reales,borrados/restauraciones destructivas,costos/servicios nuevos. No contar commits como bloques completos ni ensayos pendientes como aprobados.
