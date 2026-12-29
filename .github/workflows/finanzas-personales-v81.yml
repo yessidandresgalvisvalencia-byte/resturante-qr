@@ -304,7 +304,7 @@ jobs:
           FP_SELECTOR_EVIDENCE_DIR: ${{ runner.temp }}/fp-selector-http
           FP_BROWSER_TRANSPORTE_PRUEBA: SOLO_LOOPBACK_SINTETICO
           FP_PLAYWRIGHT_MODULE: ${{ runner.temp }}/fp-browser-backend/node_modules/playwright
-        run: node --test test/finanzas-personales/browser/transporte-rutas.browser.cjs test/finanzas-personales/browser/selector-base.browser.cjs
+        run: node --test test/finanzas-personales/browser/transporte-rutas.browser.cjs test/finanzas-personales/browser/selector-base.browser.cjs test/finanzas-personales/browser/cierre-sesion-locks.browser.cjs
       - name: "Candidato - Conservar selector personal verificado"
         if: always()
         uses: actions/upload-artifact@v4
@@ -577,7 +577,7 @@ jobs:
           FP_SELECTOR_EVIDENCE_DIR: ${{ runner.temp }}/fp-selector-original
           FP_BROWSER_TRANSPORTE_PRUEBA: SOLO_LOOPBACK_SINTETICO
           FP_PLAYWRIGHT_MODULE: ${{ runner.temp }}/fp-browser-backend/node_modules/playwright
-        run: node --test test/finanzas-personales/browser/transporte-rutas.browser.cjs test/finanzas-personales/browser/selector-base.browser.cjs
+        run: node --test test/finanzas-personales/browser/transporte-rutas.browser.cjs test/finanzas-personales/browser/selector-base.browser.cjs test/finanzas-personales/browser/cierre-sesion-locks.browser.cjs
       - name: "Original - Conservar selector personal verificado"
         if: always()
         uses: actions/upload-artifact@v4
