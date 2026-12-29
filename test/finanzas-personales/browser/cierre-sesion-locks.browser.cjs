@@ -61,6 +61,24 @@ for(const fallo of ["sin-cabeceras","cuerpo-interrumpido","respuesta-completa"])
    assert.deepEqual(await a.evaluate(()=>window.c.recuperar()),recibo);assert.equal(gets,1);assert.equal(cuerpos.length,posts);
    assert.equal(await a.evaluate(()=>window.enviosApi),0,"Recarga y recuperación no vuelven a invocar POST");
    assert.deepEqual(await b.evaluate(async()=>{let invocaciones=0;const c=window.crearRecuperacionCierreSesionPersonal({almacenamiento:localStorage,sesion:()=>window.identidad,locks:null,api:()=>{invocaciones++;throw Error("No enviar");}});let rechazado=false;try{await c.enviar();}catch{rechazado=true;}return{rechazado,invocaciones};}),{rechazado:true,invocaciones:0});assert.equal(cuerpos.length,posts);
+   const original=await a.evaluate(({u})=>localStorage.getItem("gruk.fp.cierreSesion.v1:"+u),{u});
+   const acuses=await Promise.all([a,b].map(page=>page.evaluate(({id,clave})=>window.c.archivar(id,clave,"ARCHIVAR_CIERRE_VERIFICADO"),{id,clave})));
+   assert.deepEqual(acuses[0],{archivada:true,sesionId:id,clave});assert.deepEqual(acuses[0],acuses[1]);
+   assert.equal(gets,2,"Dos archivadores comparten un solo GET bajo Web Locks");assert.equal(cuerpos.length,posts);
+   assert.equal(await a.evaluate(()=>window.c.leer()),null);
+   assert.equal(await b.evaluate(({clave})=>window.c.archivo(clave).raizOriginal,{clave}),original);
+   const siguienteId="cs_00000000-0000-4000-8000-000000000003",siguienteClave="cierre_siguiente001";
+   await a.evaluate(({siguienteId,siguienteClave})=>window.c.preparar(siguienteId,siguienteClave),{siguienteId,siguienteClave});
+   const raizNueva=await a.evaluate(({u})=>localStorage.getItem("gruk.fp.cierreSesion.v1:"+u),{u});
+   await b.evaluate(({id,clave})=>window.c.archivar(id,clave,"ARCHIVAR_CIERRE_VERIFICADO"),{id,clave});
+   assert.equal(await b.evaluate(({u})=>localStorage.getItem("gruk.fp.cierreSesion.v1:"+u),{u}),raizNueva,"Repetir archivo no elimina intención posterior");
+   await instalar(a);
+   assert.equal(await a.evaluate(()=>window.c.leer().clave),siguienteClave);
+   assert.deepEqual(await a.evaluate(()=>window.c.archivos()),[{sesionId:id,clave}]);
+   assert.equal(await a.evaluate(({clave})=>window.c.archivo(clave).raizOriginal,{clave}),original);
+   assert.deepEqual(await a.evaluate(({clave})=>window.c.recuperarArchivo(clave),{clave}),recibo);
+   assert.equal(gets,3);assert.equal(cuerpos.length,posts);assert.equal(await a.evaluate(()=>window.enviosApi),0);
+   console.log("FP_ARCHIVO_CIERRE_DOS_PESTANAS_R428",JSON.stringify({fallo,archivadoresConcurrentes:2,copiaLiteral:true,unGETParaArchivar:true,recargaConservaArchivo:true,nuevaIntencionConservada:true,archivoAnteriorSoloGET:true,sinPOSTAdicional:true,datos:"sinteticos",habilitaProduccion:false}));
    console.log("FP_WEB_LOCKS_CIERRE_DOS_PESTANAS_R427",JSON.stringify({fallo,locksReales:true,localStorageReal:true,pestanas:2,invocacionesPOST:llamadas[0]+llamadas[1],intentosHTTP:posts,mismaClave:true,recargaConserva:true,recuperacionSoloGET:true,sinLocksNoPOST:true,datos:"sinteticos",habilitaProduccion:false}));
   }finally{if(context)await context.close();if(browser)await browser.close();await new Promise(r=>server.close(r));}
  });

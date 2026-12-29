@@ -132,6 +132,41 @@ async function ensayar({db,base,user,password,a,b,id,cierre}){
   const agregadosPerdida=await coleccion.find({_id:{$nin:idsAntesPerdida}}).toArray();
   assert.equal(agregadosPerdida.length,1);assert.equal(agregadosPerdida[0].tipo,"CIERRE");
   console.log("FP_CIERRE_RESPUESTA_PERDIDA_HTTP_MONGO_R423",JSON.stringify({socketCortadoTrasCommit:true,POSTUnico:true,unEvento:true,recuperacionSoloGET:true,GETSinEscrituras:true,originalesBSONIntactos:true,datos:"sinteticos",habilitaProduccion:false}));
+
+  // Recarga del cliente después del POST anterior: sólo conserva/consulta la referencia real, nunca repite POST.
+  const {crear}=require("../../../public/finanzas-personales-cierre-sesion-recuperacion");
+  const usuarioArchivo=b.toHexString(),kRaiz="gruk.fp.cierreSesion.v1:"+usuarioArchivo;
+  const raizCliente=JSON.stringify({version:1,usuario:usuarioArchivo,sesionId:idPerdido,clave:clavePerdida,enviado:true});
+  const local=new Map([[kRaiz,raizCliente]]),cola=new Map(),consultasArchivo=[];
+  const identidadArchivo={usuario:usuarioArchivo,token:token(a),revision:1};
+  const depsCliente={
+   almacenamiento:{getItem:k=>local.get(k)??null,setItem:(k,v)=>local.set(k,v)},
+   sesion:()=>identidadArchivo,
+   locks:{request:(k,o,fn)=>{const p=(cola.get(k)||Promise.resolve()).catch(()=>{}).then(fn);cola.set(k,p);return p;}},
+   api:async(p,o,c)=>{
+    assert.equal(o.method,"GET","El archivo no debe reemitir cierres");
+    consultasArchivo.push(p);
+    const r=await get("http://127.0.0.1:"+server.address().port+p,c.token);
+    assert.match(r.headers.get("cache-control"),/no-store/);
+    if(r.status!==200)throw Error("Consulta no verificada: "+r.status);
+    return r.json();
+   }
+  };
+  const cliente=crear(depsCliente),clienteOtraPestana=crear(depsCliente),fuentesAntesArchivo=await snapshot(),escriturasAntesArchivo=escrituras.length;
+  await assert.rejects(cliente.archivar(idPerdido,clavePerdida,"ARCHIVAR_CIERRE_VERIFICADO"));
+  assert.equal(local.size,1);assert.equal(local.get(kRaiz),raizCliente,"Token ajeno no libera referencia");
+  identidadArchivo.token=token(b);identidadArchivo.revision++;
+  const acusesArchivo=await Promise.all([cliente.archivar(idPerdido,clavePerdida,"ARCHIVAR_CIERRE_VERIFICADO"),clienteOtraPestana.archivar(idPerdido,clavePerdida,"ARCHIVAR_CIERRE_VERIFICADO")]);
+  assert.deepEqual(acusesArchivo[0],acusesArchivo[1]);assert.equal(consultasArchivo.length,2);
+  assert.equal(cliente.leer(),null);assert.equal(cliente.archivo(clavePerdida).raizOriginal,raizCliente);
+  assert.deepEqual(cliente.archivo(clavePerdida).recibo,recuperadoPerdido.recibo);
+  const clienteRecargado=crear(depsCliente);
+  assert.deepEqual(await clienteRecargado.recuperarArchivo(clavePerdida),recuperadoPerdido.recibo);
+  assert.equal(consultasArchivo.length,3);
+  identidadArchivo.usuario=a.toHexString();identidadArchivo.token=token(a);identidadArchivo.revision++;
+  assert.deepEqual(clienteRecargado.archivos(),[]);await assert.rejects(clienteRecargado.recuperarArchivo(clavePerdida));assert.equal(consultasArchivo.length,3);
+  assert.equal(escrituras.length,escriturasAntesArchivo);assert.deepEqual(await snapshot(),fuentesAntesArchivo);
+  console.log("FP_ARCHIVO_CIERRE_HTTP_JWT_MONGO_R428",JSON.stringify({controladorReal:true,JWTReal:true,routerReal:true,rolAplicacion:true,copiaLiteral:true,tokenAjenoNoArchiva:true,archivadoresConcurrentes:2,unGETPropioParaArchivar:true,recargaConsultaGET:true,aislamientoLocal:true,POSTAdicional:0,escriturasMongo:0,originalesBSONIntactos:true,datos:"sinteticos",habilitaProduccion:false}));
  }finally{
   if(server)await new Promise(r=>server.close(r));
   await mongoose.disconnect();

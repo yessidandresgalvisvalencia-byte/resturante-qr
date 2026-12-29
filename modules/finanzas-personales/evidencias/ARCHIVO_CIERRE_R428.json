@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "fechaColombia": "2026-12-29",
+  "padre": "16310f3ff1b3742966d9e6a31a95a518b4b1cdbf",
+  "pr": 389,
+  "componente": "archivo explícito de referencias de cierre del cliente",
+  "local": {
+    "tests": 25,
+    "pass": 25,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "durationMs": 468.176387
+  },
+  "ciPadre": {
+    "V81push": 52613551968,
+    "V81PR": 52613564533,
+    "SeguridadPush": 52613552160,
+    "SeguridadPR": 52613564532,
+    "Gate": 52613564694,
+    "conclusion": "success"
+  },
+  "ciPropia": "pendiente hasta publicar y comprobar SHA exacto",
+  "marcadoresEsperados": [
+    "FP_ARCHIVO_CIERRE_DOS_PESTANAS_R428",
+    "FP_ARCHIVO_CIERRE_HTTP_JWT_MONGO_R428"
+  ],
+  "uiMontada": false,
+  "backupIndependiente": false,
+  "custodiaIndependienteAcreditada": false,
+  "causaTimeoutIntermitenteResuelta": false,
+  "habilitaProduccion": false
+}
