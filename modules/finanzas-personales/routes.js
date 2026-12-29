@@ -17,6 +17,7 @@ router.get("/transferencias/originales",(req,res,next)=>{res.set("Cache-Control"
 router.use("/v81/restituciones",(req,res,next)=>{res.set("Cache-Control","private, no-store, max-age=0");next();});
 router.use("/v81/movimientos",(req,res,next)=>{res.set("Cache-Control","private, no-store, max-age=0");next();});
 router.use("/v81/vinculos-historicos",(req,res,next)=>{res.set("Cache-Control","private, no-store, max-age=0");next();});
+router.use("/conversaciones/sesiones",(req,res,next)=>{res.set("Cache-Control","private, no-store, max-age=0");return next();});
 router.use(auth,entitlement);
 // Las respuestas privadas no deben persistir en cachés del navegador ni de intermediarios.
 router.use((req,res,next)=>{
@@ -25,6 +26,7 @@ router.use((req,res,next)=>{
  res.set("Expires","0");
  return next();
 });
+router.get("/conversaciones/sesiones/:sesionId/cierres/recibos/:clave",require("./services/reciboCierreSesionPersonal.handler").crear());
 // Calendario por eventos: identidad JWT y confirmación estricta del servicio.
 const calendarioIngresoHandler=require("./services/calendarioIngresoPersonal.handler").crear;
 const limiteCalendarioIngreso=require("./security/limiteSeleccionadoV81.middleware").crearLimiteSeleccionadoV81();
