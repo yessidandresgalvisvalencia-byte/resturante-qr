@@ -27,6 +27,18 @@ function crearServicio({modelo,transaccional=false}={}){
   const evento={usuarioId:u,sesionId:"cs_"+randomUUID(),solicitudId:key,creadoEn:new Date(),tipo:"CIERRE",cierreDe:id};
   try{return verificarCierre(await modelo.create(evento),u,id,key);}catch(e){if(transaccional)throw e;if(e.code===11000){const ganador=await leer({usuarioId:u,cierreDe:id});if(ganador&&ganador.solicitudId===key)return verificarCierre(ganador,u,id,key);throw falla("Cierre concurrente o clave ya usada",409);}throw falla("Cierre no confirmado; conserva la clave",503);}
  }
- return Object.freeze({emitir,autorizar,cerrar});
+ async function consultarCierre(auth,id,key){
+  const u=propietario(auth);identificador(id);
+  if(typeof key!=="string"||!/^cierre_[A-Za-z0-9_-]{8,80}$/.test(key))throw falla("Solicitud original de cierre requerida",400);
+  await indices();
+  const original=await leer({usuarioId:u,sesionId:id});
+  if(!original)throw falla("Recibo no disponible para esta cuenta",404);
+  validar(original,u,id);
+  const recibo=await leer({usuarioId:u,solicitudId:key});
+  if(!recibo)throw falla("No hay recibo verificable; conserva la solicitud",404);
+  if(recibo.cierreDe!==id)throw falla("Recibo no disponible para esta sesión",404);
+  return verificarCierre(recibo,u,id,key);
+ }
+ return Object.freeze({emitir,autorizar,cerrar,consultarCierre});
 }
 module.exports={crearServicio};

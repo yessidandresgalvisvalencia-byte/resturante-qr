@@ -36,6 +36,12 @@ async function ensayar({root,base,conectar,BSON}){
   await co.usar(auth,ids[0],accion);
   const cierre=await co.cerrar(auth,ids[0],"cierre_sintetico001",{confirmacion:"CERRAR_SESION"});
   const contextoCerrado=await contexto.findOne({usuarioId:a},{raw:true});
+  const fuentesRecibo=await sesiones.find({},{raw:true}).sort({_id:1}).toArray();
+  const recuperado=await transaccion(s=>crearRepositorio({coleccion:col,sesionMongo:s}).consultarCierre(auth,ids[0],"cierre_sintetico001"));
+  assert.equal(recuperado.cierreId,cierre.cierreId);
+  assert.deepEqual(await contexto.findOne({usuarioId:a},{raw:true}),contextoCerrado);
+  assert.deepEqual(await sesiones.find({},{raw:true}).sort({_id:1}).toArray(),fuentesRecibo);
+  console.log("FP_RECIBO_CIERRE_SESION_SOLO_LECTURA_R413");
   await assert.rejects(co.usar(auth,ids[0],accion),e=>e.statusCode===409);
   assert.deepEqual(await contexto.findOne({usuarioId:a},{raw:true}),contextoCerrado);
   // Abortar acción y luego abortar un cierre ya insertado revierte contador y efectos.

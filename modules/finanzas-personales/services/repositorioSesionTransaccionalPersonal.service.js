@@ -24,6 +24,6 @@ function crearRepositorio({coleccion,sesionMongo}={}){
  // En una transacción abortada NO consultar ganador tras duplicate/conflicto.
  // Conservar código y etiquetas para el gestor exterior; éste decide abort/retry.
  const servicio=crearServicio({modelo,transaccional:true});
- return Object.freeze({autorizar:servicio.autorizar,cerrar:servicio.cerrar});
+ return Object.freeze({autorizar:servicio.autorizar,cerrar:servicio.cerrar,consultarCierre:servicio.consultarCierre});
 }
 module.exports={crearRepositorio};
