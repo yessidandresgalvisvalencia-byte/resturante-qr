@@ -10,7 +10,7 @@ function crearGestor({iniciarSesion}={}){
    if(typeof s?.endSession==="function")await s.endSession();
    throw falla("Sesión transaccional no habilitada");
   }
-  let intentos=0;
+  let intentos=0,falloOperacion=false;
   try{
    return await s.withTransaction(async()=>{
     // Error sin etiqueta transiente para detener la reejecución del callback.
@@ -18,7 +18,14 @@ function crearGestor({iniciarSesion}={}){
     if(typeof s.inTransaction!=="function"||s.inTransaction()!==true)throw falla("Transacción activa requerida");
     return await accion(s);
    },{readConcern:{level:"snapshot"},readPreference:"primary",writeConcern:{w:"majority"},maxCommitTimeMS:5000});
-  }finally{await s.endSession();}
+  }catch(error){falloOperacion=true;throw error;}
+  finally{
+   try{await s.endSession();}
+   catch(errorCierre){
+    // No ocultar código/etiquetas ni la incertidumbre del commit con un fallo de limpieza.
+    if(!falloOperacion)throw errorCierre;
+   }
+  }
  };
 }
 module.exports={crearGestor};

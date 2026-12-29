@@ -9,3 +9,21 @@ test("sin acción no abre sesión y sin transacción activa no ejecuta callback"
 test("sesión incompleta se cierra y fallo de adquisición se propaga",async()=>{let cerrado=0;await assert.rejects(crearGestor({iniciarSesion:()=>({endSession:async()=>cerrado++})})(async()=>{}),{statusCode:503});assert.equal(cerrado,1);const e=Error("adquisición");await assert.rejects(crearGestor({iniciarSesion:async()=>{throw e;}})(async()=>{}),x=>x===e);});
 
 test("fallo de cierre de sesión tras commit no inventa respuesta confirmada",async()=>{const f=fixture(),e=Error("respuesta incierta");f.s.endSession=async()=>{throw e;};await assert.rejects(f.gestor()(async()=>"recibo"),x=>x===e);assert.equal(f.orden.at(-1),"commit");});
+
+test("fallo doble conserva identidad y etiquetas de error de commit",async()=>{
+ const f=fixture(),principal=Object.assign(Error("commit incierto"),{code:91,errorLabels:["UnknownTransactionCommitResult"]});
+ f.s.withTransaction=async fn=>{await fn();throw principal;};
+ f.s.endSession=async()=>{throw Error("cierre secundario");};
+ await assert.rejects(f.gestor()(async()=>"recibo"),e=>e===principal&&e.errorLabels[0]==="UnknownTransactionCommitResult");
+});
+test("fallo doble de acción conserva el error original y siempre intenta cerrar",async()=>{
+ const f=fixture(),principal=Error("accion");let cierres=0;
+ f.s.endSession=async()=>{cierres++;throw Error("cierre");};
+ await assert.rejects(f.gestor()(async()=>{throw principal;}),e=>e===principal);assert.equal(cierres,1);
+});
+test("incluso rechazo sin objeto no se sustituye por fallo de cierre",async()=>{
+ const f=fixture();let visto=false;
+ f.s.endSession=async()=>{throw Error("cierre");};
+ try{await f.gestor()(async()=>{throw null;});}catch(e){visto=true;assert.equal(e,null);}
+ assert.equal(visto,true);
+});
