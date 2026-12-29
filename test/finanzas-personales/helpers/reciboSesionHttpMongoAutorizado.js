@@ -14,7 +14,19 @@ async function ensayar({db,base,user,password,a,b,id,cierre}){
  try{
   await mongoose.connect("mongodb://127.0.0.1:27018/"+base,{auth:{username:user,password},authSource:base,directConnection:true,autoCreate:false,autoIndex:false,monitorCommands:true,serverSelectionTimeoutMS:5000});
   mongoose.connection.getClient().on("commandStarted",e=>{if(["insert","update","delete","findAndModify","create","createIndexes","drop"].includes(e.commandName))escrituras.push(e.commandName);});
-  const app=express();app.use(express.json());app.use(require("../../../modules/finanzas-personales/routes"));
+  const app=express();app.use(express.json());
+  let respuestasPerdidas=0;
+  app.use((req,res,next)=>{
+   if(req.headers["x-ensayo-respuesta-perdida"]==="CIERRE_SINTETICO_LOCAL"){
+    const json=res.json;
+    res.json=function(body){
+     if(body?.ok===true&&body.recibo?.cerrada===true){respuestasPerdidas++;res.destroy();return res;}
+     return json.call(this,body);
+    };
+   }
+   next();
+  });
+  app.use(require("../../../modules/finanzas-personales/routes"));
   server=app.listen(0,"127.0.0.1");await new Promise(r=>server.once("listening",r));
   const url="http://127.0.0.1:"+server.address().port+"/conversaciones/sesiones/"+id+"/cierres/recibos/cierre_sintetico001";
   const token=owner=>jwt.sign({scope:"finanzas:personal",tokenVersion:1},process.env.PERSONAL_JWT_SECRET,{subject:owner.toHexString(),algorithm:"HS256",audience:"gruk-finanzas-personales",issuer:"gruk",expiresIn:120});
@@ -99,6 +111,27 @@ async function ensayar({db,base,user,password,a,b,id,cierre}){
   assert.ok(escrituras.slice(inicioEscriturasCierre).every(x=>["insert","update"].includes(x)));
   assert.deepEqual((await snapshot()).slice(2),antes.slice(2));
   console.log("FP_CIERRE_SESION_HTTP_JWT_MONGO_R422",JSON.stringify({JWTReal:true,routerReal:true,confirmacion400:true,ajeno404:true,replayMismoRecibo:true,otraClave409:true,GETPropio200:true,GETAjeno404:true,carrera4UnCierre:true,eventosNuevos:2,originalesBSONIntactos:true,soloRevisionContexto:true,datos:"sinteticos",habilitaProduccion:false}));
+
+  // Corte real del transporte después de commit: no se vuelve a ejecutar POST.
+  const idPerdido=ajena.sesion.sesionId,clavePerdida="cierre_http_perdida001";
+  const fuentesAntesPerdida=await coleccion.find({},{raw:true}).sort({_id:1}).toArray();
+  const idsAntesPerdida=(await coleccion.find({},{projection:{_id:1}}).toArray()).map(x=>x._id);
+  await assert.rejects(fetch(emitirUrl+"/"+idPerdido+"/cierres",{
+   method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token(b),"X-Ensayo-Respuesta-Perdida":"CIERRE_SINTETICO_LOCAL"},
+   body:JSON.stringify({confirmacion:"CERRAR_SESION",solicitudId:clavePerdida})
+  }));
+  assert.equal(respuestasPerdidas,1);
+  assert.equal(await coleccion.countDocuments({usuarioId:b,cierreDe:idPerdido}),1);
+  const despuesCommit=await snapshot(),cantidadEscrituras=escrituras.length;
+  respuesta=await get(emitirUrl+"/"+idPerdido+"/cierres/recibos/"+clavePerdida,token(b));
+  assert.equal(respuesta.status,200);const recuperadoPerdido=await respuesta.json();
+  assert.equal(recuperadoPerdido.recibo.cerrada,true);assert.equal(recuperadoPerdido.recibo.sesionId,idPerdido);
+  assert.match(respuesta.headers.get("cache-control"),/no-store/);
+  assert.equal(escrituras.length,cantidadEscrituras);assert.deepEqual(await snapshot(),despuesCommit);
+  assert.deepEqual(await coleccion.find({_id:{$in:idsAntesPerdida}},{raw:true}).sort({_id:1}).toArray(),fuentesAntesPerdida);
+  const agregadosPerdida=await coleccion.find({_id:{$nin:idsAntesPerdida}}).toArray();
+  assert.equal(agregadosPerdida.length,1);assert.equal(agregadosPerdida[0].tipo,"CIERRE");
+  console.log("FP_CIERRE_RESPUESTA_PERDIDA_HTTP_MONGO_R423",JSON.stringify({socketCortadoTrasCommit:true,POSTUnico:true,unEvento:true,recuperacionSoloGET:true,GETSinEscrituras:true,originalesBSONIntactos:true,datos:"sinteticos",habilitaProduccion:false}));
  }finally{
   if(server)await new Promise(r=>server.close(r));
   await mongoose.disconnect();
