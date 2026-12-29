@@ -163,8 +163,15 @@ async function ensayar({db,base,user,password,a,b,id,cierre}){
   const clienteRecargado=crear(depsCliente);
   assert.deepEqual(await clienteRecargado.recuperarArchivo(clavePerdida),recuperadoPerdido.recibo);
   assert.equal(consultasArchivo.length,3);
+  const paqueteArchivos=clienteRecargado.extraerArchivos(),destinoArchivos=new Map();
+  const clienteDestino=crear({...depsCliente,almacenamiento:{getItem:k=>destinoArchivos.get(k)??null,setItem:(k,v)=>destinoArchivos.set(k,v)}});
+  const planArchivos=clienteDestino.planRecuperacionArchivos(paqueteArchivos);
+  await clienteDestino.recuperarArchivos(paqueteArchivos,planArchivos,"RECUPERAR_ARCHIVOS_SIN_REENVIAR");
+  assert.equal(consultasArchivo.length,3);assert.equal(clienteDestino.archivo(clavePerdida).raizOriginal,raizCliente);
+  assert.deepEqual(await clienteDestino.recuperarArchivo(clavePerdida),recuperadoPerdido.recibo);assert.equal(consultasArchivo.length,4);
+  console.log("FP_TRANSFERENCIA_ARCHIVOS_HTTP_MONGO_R429",JSON.stringify({controladorReal:true,JWTReal:true,restaurarSinHTTP:true,consultaPosteriorSoloGET:true,POSTAdicional:0,datos:"sinteticos"}));
   identidadArchivo.usuario=a.toHexString();identidadArchivo.token=token(a);identidadArchivo.revision++;
-  assert.deepEqual(clienteRecargado.archivos(),[]);await assert.rejects(clienteRecargado.recuperarArchivo(clavePerdida));assert.equal(consultasArchivo.length,3);
+  assert.deepEqual(clienteRecargado.archivos(),[]);await assert.rejects(clienteRecargado.recuperarArchivo(clavePerdida));assert.equal(consultasArchivo.length,4);
   assert.equal(escrituras.length,escriturasAntesArchivo);assert.deepEqual(await snapshot(),fuentesAntesArchivo);
   console.log("FP_ARCHIVO_CIERRE_HTTP_JWT_MONGO_R428",JSON.stringify({controladorReal:true,JWTReal:true,routerReal:true,rolAplicacion:true,copiaLiteral:true,tokenAjenoNoArchiva:true,archivadoresConcurrentes:2,unGETPropioParaArchivar:true,recargaConsultaGET:true,aislamientoLocal:true,POSTAdicional:0,escriturasMongo:0,originalesBSONIntactos:true,datos:"sinteticos",habilitaProduccion:false}));
  }finally{

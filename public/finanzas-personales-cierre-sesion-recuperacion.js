@@ -98,10 +98,55 @@
   function buscarArchivo(s,k){if(!esClave(k))throw falla();const p=leer(s),v=p.paginas.find(x=>x.clave===k);if(!v)throw falla();return{p,v};}
   function archivo(k){const s=contexto(),{v}=buscarArchivo(s,k);return copiar({intencion:v.r,raizOriginal:v.x.raizOriginal,recibo:v.x.recibo});}
   async function recuperarArchivo(k){const s=contexto(),{p,v}=buscarArchivo(s,k);return consultar(s,p,v.r);}
+
+  const versionPaquete="FP_CIERRES_ARCHIVADOS_V1";
+  function validarPaquete(s,paquete){
+   if(!campos(paquete,"archivos,raiz,usuarioId,version")||paquete.version!==versionPaquete||paquete.usuarioId!==s.usuario||typeof paquete.raiz!=="string"||paquete.raiz.length>1048576||!Array.isArray(paquete.archivos)||!paquete.archivos.length||paquete.archivos.length>100||JSON.stringify(paquete).length>8*1024*1024)throw falla();
+   const mapa=new Map([[clave(s.usuario),paquete.raiz]]);
+   for(const a of paquete.archivos){
+    if(!campos(a,"clave,original")||!esClave(a.clave)||typeof a.original!=="string"||a.original.length>1048576||mapa.has(claveArchivo(s.usuario,a.clave)))throw falla();
+    mapa.set(claveArchivo(s.usuario,a.clave),a.original);
+   }
+   const p=raiz(paquete.raiz,s.usuario);
+   if(p.r||JSON.stringify(p.archivos)!==JSON.stringify(paquete.archivos.map(a=>a.clave)))throw falla();
+   const lector=crear({almacenamiento:{getItem:k=>mapa.get(k)??null},api:()=>{throw falla();},sesion:()=>s,locks:null});
+   lector.archivos();
+   if(!mismaSesion(s))throw falla();
+   return mapa;
+  }
+  function extraerArchivos(){
+   const s=contexto(),p=leer(s);
+   if(p.r||!p.paginas.length)throw Error("Archiva el cierre verificado antes de transferir sus referencias; conserva cualquier intención pendiente.");
+   const paquete={version:versionPaquete,usuarioId:s.usuario,raiz:p.raw,archivos:p.paginas.map(p=>({clave:p.clave,original:p.raw}))};
+   validarPaquete(s,paquete);if(!vigente(s,p.raw,p.paginas))throw falla();return copiar(paquete);
+  }
+  function planRecuperacionArchivos(paquete){
+   paquete=copiar(paquete);const s=contexto();validarPaquete(s,paquete);
+   // Vinculación literal, no firma ni checksum criptográfico.
+   return{usuarioId:s.usuario,archivos:paquete.archivos.length,paqueteOriginal:JSON.stringify(paquete)};
+  }
+  async function recuperarArchivos(paquete,plan,confirmacion){
+   if(confirmacion!=="RECUPERAR_ARCHIVOS_SIN_REENVIAR")throw falla();
+   paquete=copiar(paquete);plan=copiar(plan);const s=contexto();return exclusivo(s,()=>{
+    const mapa=validarPaquete(s,paquete);
+    if(!campos(plan,"archivos,paqueteOriginal,usuarioId")||plan.usuarioId!==s.usuario||plan.archivos!==paquete.archivos.length||plan.paqueteOriginal!==JSON.stringify(paquete))throw falla();
+    // Rechaza todos los conflictos conocidos antes de la primera escritura.
+    for(const [k,v] of mapa){const actual=almacenamiento.getItem(k);if(actual!==null&&actual!==v)throw falla();}
+    const entradas=[...mapa].filter(([k])=>k!==clave(s.usuario));entradas.push([clave(s.usuario),paquete.raiz]);
+    for(const [k,v] of entradas){
+     if(!mismaSesion(s))throw falla();
+     const actual=almacenamiento.getItem(k);if(actual!==null&&actual!==v)throw falla();
+     if(actual===null)almacenamiento.setItem(k,v);
+     if(almacenamiento.getItem(k)!==v)throw falla();
+    }
+    const p=leer(s);if(!vigente(s,paquete.raiz,p.paginas))throw falla();
+    return Object.freeze({recuperados:p.paginas.length,soloReferencias:true});
+   });
+  }
   async function ejecutar(enviar){const s=contexto();return enviar?exclusivo(s,()=>operar(s,true)):operar(s,false);}
   return Object.freeze({
    preparar,leer:()=>{const p=leer(contexto());return p.r?Object.freeze({...p.r}):null;},
-   enviar:()=>ejecutar(true),recuperar:()=>ejecutar(false),archivar,
+   enviar:()=>ejecutar(true),recuperar:()=>ejecutar(false),archivar,extraerArchivos,planRecuperacionArchivos,recuperarArchivos,
    archivos:()=>leer(contexto()).paginas.map(p=>Object.freeze({sesionId:p.r.sesionId,clave:p.clave})),archivo,recuperarArchivo
   });
  }

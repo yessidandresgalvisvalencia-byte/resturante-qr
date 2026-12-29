@@ -6,7 +6,7 @@ for(const fallo of ["sin-cabeceras","cuerpo-interrumpido","respuesta-completa"])
  test("Web Locks real: exclusión entre pestañas y recuperación — "+fallo,{timeout:20000},async()=>{
   const u="a".repeat(24),id="cs_00000000-0000-4000-8000-000000000001",clave="cierre_original001",recibo={usuarioId:u,sesionId:id,cierreId:"cs_00000000-0000-4000-8000-000000000002",cerrada:true,creadoEn:"2026-12-29T00:00:00Z"};
   const fuente=fs.readFileSync(path.join(__dirname,"../../../public/finanzas-personales-cierre-sesion-recuperacion.js"));
-  let gets=0,browser,context;const cuerpos=[];
+  let gets=0,browser,context,contextDestino;const cuerpos=[];
   const ruta="/conversaciones/sesiones/"+id+"/cierres";
   const server=http.createServer((req,res)=>{
    if(req.url==="/"&&req.method==="GET"){res.setHeader("Content-Type","text/html");res.end("<!doctype html><title>Ensayo sintético de sesión</title>");return;}
@@ -67,6 +67,7 @@ for(const fallo of ["sin-cabeceras","cuerpo-interrumpido","respuesta-completa"])
    assert.equal(gets,2,"Dos archivadores comparten un solo GET bajo Web Locks");assert.equal(cuerpos.length,posts);
    assert.equal(await a.evaluate(()=>window.c.leer()),null);
    assert.equal(await b.evaluate(({clave})=>window.c.archivo(clave).raizOriginal,{clave}),original);
+   const paqueteArchivos=await a.evaluate(()=>window.c.extraerArchivos());
    const siguienteId="cs_00000000-0000-4000-8000-000000000003",siguienteClave="cierre_siguiente001";
    await a.evaluate(({siguienteId,siguienteClave})=>window.c.preparar(siguienteId,siguienteClave),{siguienteId,siguienteClave});
    const raizNueva=await a.evaluate(({u})=>localStorage.getItem("gruk.fp.cierreSesion.v1:"+u),{u});
@@ -78,8 +79,16 @@ for(const fallo of ["sin-cabeceras","cuerpo-interrumpido","respuesta-completa"])
    assert.equal(await a.evaluate(({clave})=>window.c.archivo(clave).raizOriginal,{clave}),original);
    assert.deepEqual(await a.evaluate(({clave})=>window.c.recuperarArchivo(clave),{clave}),recibo);
    assert.equal(gets,3);assert.equal(cuerpos.length,posts);assert.equal(await a.evaluate(()=>window.enviosApi),0);
+   contextDestino=await browser.newContext({serviceWorkers:"block"});const destino=await contextDestino.newPage();await instalar(destino);
+   assert.deepEqual(await destino.evaluate(async p=>{const plan=window.c.planRecuperacionArchivos(p);return window.c.recuperarArchivos(p,plan,"RECUPERAR_ARCHIVOS_SIN_REENVIAR");},paqueteArchivos),{recuperados:1,soloReferencias:true});
+   assert.equal(gets,3);assert.equal(cuerpos.length,posts);
+   assert.equal(await destino.evaluate(()=>window.c.leer()),null);
+   assert.equal(await destino.evaluate(k=>window.c.archivo(k).raizOriginal,clave),original);
+   assert.deepEqual(await destino.evaluate(k=>window.c.recuperarArchivo(k),clave),recibo);assert.equal(gets,4);assert.equal(cuerpos.length,posts);
+   assert.equal(await a.evaluate(({u})=>localStorage.getItem("gruk.fp.cierreSesion.v1:"+u),{u}),raizNueva);
+   console.log("FP_TRANSFERENCIA_ARCHIVOS_CIERRE_R429",JSON.stringify({fallo,perfilesAislados:true,originalLiteral:true,origenIntacto:true,restaurarSinRed:true,consultaPosteriorSoloGET:true,sinPOSTAdicional:true,datos:"sinteticos",habilitaProduccion:false}));
    console.log("FP_ARCHIVO_CIERRE_DOS_PESTANAS_R428",JSON.stringify({fallo,archivadoresConcurrentes:2,copiaLiteral:true,unGETParaArchivar:true,recargaConservaArchivo:true,nuevaIntencionConservada:true,archivoAnteriorSoloGET:true,sinPOSTAdicional:true,datos:"sinteticos",habilitaProduccion:false}));
    console.log("FP_WEB_LOCKS_CIERRE_DOS_PESTANAS_R427",JSON.stringify({fallo,locksReales:true,localStorageReal:true,pestanas:2,invocacionesPOST:llamadas[0]+llamadas[1],intentosHTTP:posts,mismaClave:true,recargaConserva:true,recuperacionSoloGET:true,sinLocksNoPOST:true,datos:"sinteticos",habilitaProduccion:false}));
-  }finally{if(context)await context.close();if(browser)await browser.close();await new Promise(r=>server.close(r));}
+  }finally{if(contextDestino)await contextDestino.close();if(context)await context.close();if(browser)await browser.close();await new Promise(r=>server.close(r));}
  });
 }

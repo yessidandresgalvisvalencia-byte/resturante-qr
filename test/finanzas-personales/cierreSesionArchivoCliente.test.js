@@ -108,3 +108,34 @@ test("manifiesto inválido no se repara ni permite nueva intención",async()=>{
   assert.throws(()=>f.c.archivos());await assert.rejects(f.c.preparar(id2,key2));await assert.rejects(f.c.recuperarArchivo(key));assert.equal(f.llamadas.length,0);assert.deepEqual([...f.map],antes);
  }
 });
+
+test("paquete literal recupera archivos en destino vacío sin red y es idempotente",async()=>{
+ const a=fixture();await a.enviado();await a.c.archivar(id,key,CONFIRMAR);const p=a.c.extraerArchivos(),antes=[...a.map],b=fixture();
+ const plan=b.c.planRecuperacionArchivos(p);assert.equal(b.map.size,0);
+ assert.deepEqual(await b.c.recuperarArchivos(p,plan,"RECUPERAR_ARCHIVOS_SIN_REENVIAR"),{recuperados:1,soloReferencias:true});
+ assert.equal(b.llamadas.length,0);assert.deepEqual([...b.map].sort(),antes.sort());const n=b.escrituras.length;
+ await b.c.recuperarArchivos(p,plan,"RECUPERAR_ARCHIVOS_SIN_REENVIAR");assert.equal(b.escrituras.length,n);assert.equal(b.c.leer(),null);
+ assert.deepEqual(await b.c.recuperarArchivo(key),recibo(id));assert.equal(b.llamadas[0][1].method,"GET");
+});
+test("no exporta intención activa ni acepta paquete ajeno, alterado o con campos extra",async()=>{
+ const a=fixture();await a.enviado();assert.throws(()=>a.c.extraerArchivos());await a.c.archivar(id,key,CONFIRMAR);const p=a.c.extraerArchivos();
+ for(const cambiar of [p=>p.usuarioId="b".repeat(24),p=>p.extra=true,p=>p.archivos.push(p.archivos[0]),p=>p.archivos[0].original="roto",p=>p.raiz=JSON.stringify({version:1,usuario:u,sesionId:id,clave:key,enviado:false})]){
+  const x=JSON.parse(JSON.stringify(p));cambiar(x);const b=fixture();assert.throws(()=>b.c.planRecuperacionArchivos(x));assert.equal(b.map.size,0);assert.equal(b.llamadas.length,0);
+ }
+});
+test("confirmación y plan literal obligatorios; destino distinto nunca se sobrescribe",async()=>{
+ const a=fixture();await a.enviado();await a.c.archivar(id,key,CONFIRMAR);const p=a.c.extraerArchivos(),b=fixture(),plan=b.c.planRecuperacionArchivos(p);
+ await assert.rejects(b.c.recuperarArchivos(p,plan,true));await assert.rejects(b.c.recuperarArchivos(p,{...plan,paqueteOriginal:"otro"},"RECUPERAR_ARCHIVOS_SIN_REENVIAR"));assert.equal(b.map.size,0);
+ await b.c.preparar(id2,key2);const antes=[...b.map];await assert.rejects(b.c.recuperarArchivos(p,plan,"RECUPERAR_ARCHIVOS_SIN_REENVIAR"));assert.deepEqual([...b.map],antes);
+});
+test("corte antes de publicar raíz permite reanudar copias idénticas sin sobrescribir",async()=>{
+ const a=fixture();await a.enviado();await a.c.archivar(id,key,CONFIRMAR);const p=a.c.extraerArchivos(),b=fixture(),plan=b.c.planRecuperacionArchivos(p),set=b.storage.setItem;
+ b.storage.setItem=(k,v)=>{if(k===raiz)throw Error("cuota");set(k,v);};
+ await assert.rejects(b.c.recuperarArchivos(p,plan,"RECUPERAR_ARCHIVOS_SIN_REENVIAR"));assert.equal(b.map.has(raiz),false);assert.equal(b.map.get(archivo),p.archivos[0].original);
+ b.storage.setItem=set;await b.c.recuperarArchivos(p,plan,"RECUPERAR_ARCHIVOS_SIN_REENVIAR");assert.equal(b.escrituras.filter(k=>k===archivo).length,1);assert.equal(b.llamadas.length,0);
+});
+test("recuperación sin locks o readback falla y no hace solicitudes",async()=>{
+ const a=fixture();await a.enviado();await a.c.archivar(id,key,CONFIRMAR);const p=a.c.extraerArchivos();
+ for(const modo of ["locks","readback"]){const b=fixture(),c=modo==="locks"?crear({...b.deps,locks:null}):b.c,plan=c.planRecuperacionArchivos(p);if(modo==="readback")b.storage.setItem=()=>{};
+ await assert.rejects(c.recuperarArchivos(p,plan,"RECUPERAR_ARCHIVOS_SIN_REENVIAR"));assert.equal(b.map.size,0);assert.equal(b.llamadas.length,0);}
+});
