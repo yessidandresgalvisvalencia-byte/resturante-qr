@@ -27,11 +27,7 @@ async function ensayar({root,base,conectar,BSON}){
  const app=await conectar(base,{username:user,password});
  let observar=true;const comandos=[];
  app.on("commandStarted",e=>{if(observar&&["find","insert","update"].includes(e.commandName))comandos.push({nombre:e.commandName,transaccion:e.command.autocommit===false,lsid:!!e.command.lsid});});
- const transaccion=async fn=>{
-  const s=app.startSession();
-  try{return await s.withTransaction(()=>fn(s),{readConcern:{level:"snapshot"},writeConcern:{w:"majority"},maxCommitTimeMS:5000});}
-  finally{await s.endSession();}
- };
+ const transaccion=require("../../../modules/finanzas-personales/services/gestorTransaccionSesionPersonal.service").crearGestor({iniciarSesion:()=>app.startSession()});
  const col=app.db(base).collection(sesiones.collectionName),ctx=app.db(base).collection(contexto.collectionName);
  const deps={transaccion,bloquear:crearBloqueo({coleccion:ctx}),sesiones:s=>crearRepositorio({coleccion:col,sesionMongo:s})},co=crearCoordinador(deps),auth={userId:a.toHexString(),verificado:true};
  const accion=async({sesionMongo})=>ctx.updateOne({usuarioId:a},{$inc:{usosPrueba:1}},{session:sesionMongo});
