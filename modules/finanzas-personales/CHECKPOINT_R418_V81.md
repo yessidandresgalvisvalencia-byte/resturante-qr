@@ -1,0 +1,18 @@
+# Checkpoint R418 — control de tráfico del recibo
+29-dic-2026 Colombia. Padre ad33cf65fbfba8b296b6ca7f9f31bda401149d39; PR389 abierto integración integration/fp-hormiga-clasificacion-credito-v81 hacia feature/finanzas-personales base1bc33d8518ef7f3d319f98126cbc87540a47fba4. Releídos #389,#407,R417,rutas/frontend y limitador remotos antes de actuar; instrucciones recibidas aplicables. No depender de HEAD/índice local heredado.
+
+CI padre:cinco workflows success (V81push52503174960/PR52503186615,Seguridad52503174997/52503186610,Gate52503186647). No se acredita remediación de causa raíz de timeouts históricos por verde posterior. #407 sigue abierto actualizado2026-10-21 sin evidencia externa nueva.
+Revisión de interfaz: aún no hay flujo HTTP de emisión/cierre montado ni referencias durables integradas de sesión a cierre. No se añade visor manual que simule recuperación automática sin esa integración. El trabajo de UI sigue pendiente; se prioriza una protección operativa demostrablemente faltante en el GET ya expuesto.
+
+## Cambio y aceptación
+GET de recibo detrás de auth+entitlement ahora pasa por crearLimiteSeleccionadoV81 antes del handler. Reutiliza política existente por propietario verificado; cliente Redis se resuelve desde req.app.locals.redisV81, nunca body/headers. Producción sin modo redis o cliente listo falla503; cuota agotada429 con Retry-After, sin consultar recibo. No se crea servicio Redis ni se cambia cuota,modo operativo,infraestructura,costos o gates. Los rechazos del limitador conservan no-store mediante middleware ya montado antes de auth.
+Compatibilidad: en instalación productiva sin Redis operativo esta nueva lectura fallará cerrada igual que otras rutas V81; no habilitar fallback local. Redis existente debe acreditarse en aceptación operativa antes del despliegue.
+Local19/19pass,0fail/cancelled/skipped,340.647935ms en reciboCierreSesionPersonal.handler,limiteSeleccionadoV81.middleware y limiteDistribuidoV81.middleware.
+Tres casos nuevos:503 sin consulta con Redis ausente;20GET aceptados y21º429 con30s Retry-After y contador de lecturas sin incremento; contrato de montaje del limitador antes de handler. Pruebas HTTP usan identidad sintética y cliente Redis simulado; suites existentes cubren elección de modo,fallo cerrado y contador compartido. No afirmar cuota probada en Redis productivo o UI integrada.
+Ensayo HTTP/JWT/Mongo existente sigue en CI y usa configuración de ensayo local, no debe confundirse con prueba Redis real del nuevo GET. Sin Mongo/docker local.
+
+## Continuidad
+Primero confirmar CI del SHA de este archivo (pie R418 del PR); conservar error y corregir causa demostrada sin retry ciego,ampliar budgets/reducir autenticación/casos/gates.
+Luego integrar emisión/cierre HTTP con confirmación y solicitud original durables,recuperación UI sólo GET sin POST automático,prueba de Redis real y cache privado en429/503,pruebas móviles y cambio de sesión. Completar presupuesto total/commit incierto/multiproceso,captura/turnos/recibos. Diagnóstico de timeout requiere hipótesis basada en evidencias existentes, no instrumentación redundante. Gasto inteligente ya revisado, no rehacer.
+#407/custodio real,backup durable independiente/retención/acceso,restauración aislada RPO/RTO,roles/índices productivos,seguridad/aislamiento/migración/dispositivos pendientes. No garantías absolutas/certificaciones externas.
+Sólo rutas,test y checkpoint personales por árbol/padre remoto y expected_sha/force:false. No merge feature,main,Empresarial,Blushéa,Render,datos reales,borrados/restauraciones destructivas,costos/servicios nuevos. No contar commits como bloques completos ni declarar flujo end-to-end listo.
