@@ -1,6 +1,6 @@
 "use strict";
 // Sólo invocado por preflight autorizado sobre base sintética ya validada vacía.
-// No crea ni conecta rutas de aplicación. No tiene modo producción.
+// Monta rutas reales sólo en ensayo loopback sintético. No tiene modo producción.
 const assert=require("node:assert/strict"),{randomUUID}=require("node:crypto");
 const {crearCoordinador}=require("../../../modules/finanzas-personales/services/coordinacionSesionPersonal.service");
 const {crearBloqueo}=require("../../../modules/finanzas-personales/services/bloqueoSesionPersonal.service");
@@ -21,7 +21,9 @@ async function ensayar({root,base,conectar,BSON}){
  const rol="fp_sesiones_r409",user="fp_sesiones_app_r409",password="fp_sesiones_local_sintetico_r409";
  await db.command({createRole:rol,privileges:[
   {resource:{db:base,collection:sesiones.collectionName},actions:["find","insert","listIndexes"]},
-  {resource:{db:base,collection:contexto.collectionName},actions:["find","insert","update","listIndexes"]}
+  {resource:{db:base,collection:contexto.collectionName},actions:["find","insert","update","listIndexes"]},
+  {resource:{db:base,collection:"fin_identidades_personales"},actions:["find"]},
+  {resource:{db:base,collection:"fin_suscripciones"},actions:["find"]}
  ],roles:[]});
  await db.command({createUser:user,pwd:password,roles:[{role:rol,db:base}]});
  const app=await conectar(base,{username:user,password});
@@ -74,6 +76,7 @@ async function ensayar({root,base,conectar,BSON}){
   assert.equal(await contexto.countDocuments({usuarioId:b}),1);
   assert.equal((await contexto.findOne({usuarioId:b})).revisionSesiones,confirmadas);
   observar=false;
+  await require('./reciboSesionHttpMongoAutorizado').ensayar({db,base,user,password,a,b,id:ids[0],cierre});
   for(const fn of [()=>col.updateOne({usuarioId:a},{$set:{tipo:"CIERRE"}}),()=>col.deleteOne({usuarioId:a})])await assert.rejects(fn(),e=>e.code===13);
   assert.deepEqual(await sesiones.find({tipo:"APERTURA"},{raw:true}).sort({_id:1}).toArray(),antes);
   assert.ok(comandos.length>15);assert.ok(comandos.every(x=>x.transaccion&&x.lsid));

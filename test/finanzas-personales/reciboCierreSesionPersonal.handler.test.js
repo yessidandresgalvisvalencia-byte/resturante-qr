@@ -17,3 +17,9 @@ test("sin autenticación no consulta aunque haya headers de dueño",()=>entorno(
 test("query extra, clave o sesión inválida rechazan antes de servicio",()=>entorno(async base=>{for(const p of [ruta+"?usuarioId="+u,ruta.replace(clave,"invalida"),ruta.replace(id,"otra")])assert.equal((await fetch(base+p)).status,400);},()=>assert.fail("No consultar")));
 test("404 y errores internos no autorizan reenvío ni revelan detalles",async()=>{for(const codigo of [404,503,500,undefined])await entorno(async base=>{const r=await fetch(base+ruta);assert.equal(r.status,codigo===404?404:503);const b=await r.json();assert.equal(b.estado,"NO_VERIFICADO");assert.ok(!JSON.stringify(b).includes("secreto"));assert.match(r.headers.get("cache-control"),/no-store/);},async()=>{throw Object.assign(Error("secreto"),{statusCode:codigo});});});
 test("montaje real coloca recibo después de auth y política de no-cache antes de auth",()=>{const fs=require("node:fs"),s=fs.readFileSync(require("node:path").join(__dirname,"../../modules/finanzas-personales/routes.js"),"utf8");assert.ok(s.indexOf('router.use("/conversaciones/sesiones"')<s.indexOf("router.use(auth,entitlement)"));assert.ok(s.indexOf('router.get("/conversaciones/sesiones/:sesionId')>s.indexOf("router.use(auth,entitlement)"));});
+
+test("GET con cuerpo JSON se rechaza antes de consultar usando transporte HTTP nativo",()=>entorno(async base=>{
+ const http=require("node:http"),datos=JSON.stringify({usuarioId:u});
+ const r=await new Promise((resolve,reject)=>{const req=http.request(base+ruta,{method:"GET",headers:{"Content-Type":"application/json","Content-Length":Buffer.byteLength(datos)}},res=>{res.resume();res.on("end",()=>resolve({status:res.statusCode,cache:res.headers["cache-control"]}));});req.on("error",reject);req.end(datos);});
+ assert.equal(r.status,400);assert.match(r.cache,/no-store/);
+},()=>assert.fail("No consultar")));
