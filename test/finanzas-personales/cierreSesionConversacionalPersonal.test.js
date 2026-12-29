@@ -20,3 +20,19 @@ test("recibo de otra sesión y registro corrupto no se confirman",async()=>{cons
 test("consulta valida auth/clave y falla almacenamiento sin fabricar recibo",async()=>{const f=caso(),x=await f.s.emitir(a,"sesion_recibo0005");await assert.rejects(f.s.consultarCierre(null,x.sesionId,"cierre_recibo0005"),{statusCode:401});await assert.rejects(f.s.consultarCierre(a,x.sesionId,{}),{statusCode:400});f.modelo.findOne=()=>{throw Error("storage");};await assert.rejects(f.s.consultarCierre(a,x.sesionId,"cierre_recibo0005"),{statusCode:503});});
 
 test("respuesta perdida de cierre se reconcilia consultando recibo sin nuevo INSERT",async()=>{const f=caso(),x=await f.s.emitir(a,"sesion_recibo0006"),crear=f.modelo.create;f.modelo.create=async r=>{await crear(r);throw Error("respuesta perdida");};await assert.rejects(f.s.cerrar(a,x.sesionId,"cierre_recibo0006",{confirmacion:"CERRAR_SESION"}),{statusCode:503});f.modelo.create=()=>assert.fail("No reenviar");assert.equal((await f.s.consultarCierre(a,x.sesionId,"cierre_recibo0006")).cerrada,true);assert.equal(f.rows.length,2);});
+
+test("recibo exige índice de cierre íntegro antes de leer fuentes",async()=>{
+ for(const cambio of [
+  x=>null,x=>({...x,unique:false}),x=>({...x,sparse:true}),x=>({...x,expireAfterSeconds:60}),
+  x=>({...x,collation:{locale:"es"}}),x=>({...x,key:{cierreDe:1,usuarioId:1}}),
+  x=>({...x,partialFilterExpression:{cierreDe:{$exists:true}}})
+ ]){
+  const f=caso(),s=await f.s.emitir(a,"sesion_indice001");
+  await f.s.cerrar(a,s.sesionId,"cierre_indice001",{confirmacion:"CERRAR_SESION"});
+  const indices=await f.modelo.collection.indexes(),alterado=cambio(indices[2]),antes=structuredClone(f.rows);
+  f.modelo.collection.indexes=async()=>[...indices.slice(0,2),...(alterado?[alterado]:[])];
+  f.modelo.findOne=()=>assert.fail("No leer con índice no verificado");f.modelo.create=()=>assert.fail("No escribir");
+  await assert.rejects(f.s.consultarCierre(a,s.sesionId,"cierre_indice001"),{statusCode:503});
+  assert.deepEqual(f.rows,antes);
+ }
+});
