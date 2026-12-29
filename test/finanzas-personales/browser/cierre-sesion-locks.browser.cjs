@@ -60,7 +60,7 @@ for(const fallo of ["sin-cabeceras","cuerpo-interrumpido","respuesta-completa"])
    assert.equal(await a.evaluate(async()=>{try{await window.c.enviar();return false;}catch{return true;}}),true);assert.equal(cuerpos.length,posts);
    assert.deepEqual(await a.evaluate(()=>window.c.recuperar()),recibo);assert.equal(gets,1);assert.equal(cuerpos.length,posts);
    assert.equal(await a.evaluate(()=>window.enviosApi),0,"Recarga y recuperación no vuelven a invocar POST");
-   assert.equal(await b.evaluate(async()=>{const c=window.crearRecuperacionCierreSesionPersonal({almacenamiento:localStorage,sesion:()=>window.identidad,locks:null,api:()=>{throw Error("No enviar");}});try{await c.enviar();return false;}catch{return true;}}),true);assert.equal(cuerpos.length,posts);
+   assert.deepEqual(await b.evaluate(async()=>{let invocaciones=0;const c=window.crearRecuperacionCierreSesionPersonal({almacenamiento:localStorage,sesion:()=>window.identidad,locks:null,api:()=>{invocaciones++;throw Error("No enviar");}});let rechazado=false;try{await c.enviar();}catch{rechazado=true;}return{rechazado,invocaciones};}),{rechazado:true,invocaciones:0});assert.equal(cuerpos.length,posts);
    console.log("FP_WEB_LOCKS_CIERRE_DOS_PESTANAS_R427",JSON.stringify({fallo,locksReales:true,localStorageReal:true,pestanas:2,invocacionesPOST:llamadas[0]+llamadas[1],intentosHTTP:posts,mismaClave:true,recargaConserva:true,recuperacionSoloGET:true,sinLocksNoPOST:true,datos:"sinteticos",habilitaProduccion:false}));
   }finally{if(context)await context.close();if(browser)await browser.close();await new Promise(r=>server.close(r));}
  });
