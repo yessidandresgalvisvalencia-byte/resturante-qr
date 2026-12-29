@@ -26,6 +26,7 @@ router.use((req,res,next)=>{
  res.set("Expires","0");
  return next();
 });
+router.post("/conversaciones/sesiones",require("./security/limiteSeleccionadoV81.middleware").crearLimiteSeleccionadoV81(),require("./services/emisionSesionPersonal.handler").crear());
 router.get("/conversaciones/sesiones/:sesionId/cierres/recibos/:clave",require("./security/limiteSeleccionadoV81.middleware").crearLimiteSeleccionadoV81(),require("./services/reciboCierreSesionPersonal.handler").crear());
 // Calendario por eventos: identidad JWT y confirmación estricta del servicio.
 const calendarioIngresoHandler=require("./services/calendarioIngresoPersonal.handler").crear;
