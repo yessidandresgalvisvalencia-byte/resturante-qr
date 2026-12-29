@@ -44,6 +44,29 @@ async function ensayar({db,base,user,password,a,b,id,cierre}){
   r=await get(url.replace("cierre_sintetico001","cierre_ausente001"),token(a));assert.equal(r.status,404);
   assert.deepEqual(escrituras,[]);assert.deepEqual(await snapshot(),antes);
   console.log("FP_RECIBO_SESION_HTTP_JWT_MONGO_R415",JSON.stringify({JWTReal:true,routerReal:true,entitlementReal:true,rolAplicacion:true,propio200:true,ajeno404:true,sinToken401:true,query400:true,sinEscrituras:true,BSONIntacto:true,datos:"sinteticos",habilitaProduccion:false}));
+
+  // Emisión: fuente nueva explícita, sin borrar/reemplazar ninguna fuente previa.
+  const coleccion=db.collection("fin_sesiones_conversacionales_personales");
+  const idsAntes=(await coleccion.find({},{projection:{_id:1}}).toArray()).map(x=>x._id);
+  const emitirUrl="http://127.0.0.1:"+server.address().port+"/conversaciones/sesiones";
+  const post=async(owner,body,autenticado=true)=>fetch(emitirUrl,{method:"POST",headers:{"Content-Type":"application/json",...(autenticado?{Authorization:"Bearer "+token(owner)}:{})},body:JSON.stringify(body)});
+  let respuesta=await post(a,{solicitudId:"sesion_http_original001"},false);assert.equal(respuesta.status,401);assert.match(respuesta.headers.get("cache-control"),/no-store/);
+  for(const body of [{solicitudId:"sesion_http_original001",userId:b.toHexString()},{solicitudId:"sesion_http_original001",sesionId:"cs_cliente"}]){
+   respuesta=await post(a,body);assert.equal(respuesta.status,400);
+  }
+  respuesta=await post(a,{solicitudId:"sesion_http_original001"});assert.equal(respuesta.status,200);assert.match(respuesta.headers.get("cache-control"),/no-store/);
+  const emitida=await respuesta.json();assert.equal(emitida.ok,true);assert.equal(emitida.sesion.usuarioId,a.toHexString());assert.match(emitida.sesion.sesionId,/^cs_[0-9a-f-]{36}$/);
+  respuesta=await post(a,{solicitudId:"sesion_http_original001"});assert.equal(respuesta.status,200);assert.deepEqual(await respuesta.json(),emitida);
+  respuesta=await post(b,{solicitudId:"sesion_http_original001"});assert.equal(respuesta.status,200);
+  const ajena=await respuesta.json();assert.equal(ajena.sesion.usuarioId,b.toHexString());assert.notEqual(ajena.sesion.sesionId,emitida.sesion.sesionId);
+  const carrera=await Promise.all(Array.from({length:4},async()=>{const r=await post(a,{solicitudId:"sesion_http_carrera001"});assert.equal(r.status,200);return await r.json();}));
+  assert.equal(new Set(carrera.map(x=>x.sesion.sesionId)).size,1);
+  assert.equal(await coleccion.countDocuments({usuarioId:a,solicitudId:"sesion_http_carrera001"}),1);
+  const nuevas=await coleccion.find({_id:{$nin:idsAntes}}).toArray();assert.equal(nuevas.length,3);
+  assert.deepEqual(await coleccion.find({_id:{$in:idsAntes}},{raw:true}).sort({_id:1}).toArray(),antes[0]);
+  const despues=await snapshot();assert.deepEqual(despues.slice(1),antes.slice(1));
+  assert.ok(escrituras.length>=3);assert.ok(escrituras.every(x=>x==="insert"));
+  console.log("FP_EMISION_SESION_HTTP_JWT_MONGO_R420",JSON.stringify({JWTReal:true,routerReal:true,sinToken401:true,camposExtra400:true,replayMismaSesion:true,otroDuenoIndependiente:true,carrera4UnDocumento:true,aperturasNuevas:3,originalesBSONIntactos:true,sinUpdateDeleteDDL:true,datos:"sinteticos",habilitaProduccion:false}));
  }finally{
   if(server)await new Promise(r=>server.close(r));
   await mongoose.disconnect();
