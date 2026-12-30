@@ -1,0 +1,18 @@
+# R435 — conciliación literal del candidato y nuevo bloqueo Mongo
+30-dic-2026 Colombia. Fuente edffa1f749f4b147dc1111be4587fbc7b9d11f1f. PR389 abierto integration/fp-hormiga-clasificacion-credito-v81→feature/finanzas-personales;base1bc33d8518ef7f3d319f98126cbc87540a47fba4. #407 abierto sin nueva evidencia externa (última actualización21-oct). Revisados instrucciones recibidas,checkpointR434,árbol remoto sin AGENTS.md y CI real.
+CI R434 PR52689667529 failure4/8:proxy,Redis,Mongo integración,recuperaciónbrowser success;root audit,Mongo privilegios,HTTP,genérica failure. Seguridad52689667584/Gate52689667705 success. No repetir afirmación6/8 del padreR433 paraR434.
+
+## Bloque implementado y criterios
+verificarReconciliacionBaseV81 admite Mongoose9.13.5 únicamente con reconstruir() del perfil fijado R431:hash candidato07 exacto,manifest exacto2b2c y reconstrucción fuente797 exacta. Las15entradas base y4remediaciones se comparan contra la fuente reconstruida, y su hash contra la resolución histórica. HTML/selector/cola financiera/contrato siguen verificándose íntegros. Entradas desconocidas y alteraciones siguen fallando.
+Informe conserva hash real del lock leído y añade perfilMongoose sólo para composición:hash candidato/hash fuente,manifestVerificado true,certificaRuntime false. Baseline mantiene salida anterior sin perfil adicional. No cambiar registro histórico BASE_RESOLUCION_R363 ni catálogo ni hashes aprobados. No reconstruir mediante simple whitelist de versión.
+13/13pruebas Node20.20.2,0fail/cancel/skip,172.865644ms,exit0.7nuevas:baseline/candidato positivo,manifest,integridad,otro-paquete,formato,selector,symlink;6regresiones originales. Copias sintéticas aisladas,origen sin mutaciones. Prueba positiva nativa con instalación candidata R434 resuelve el fallo reconciliacionBaseLiteral;no repetir suite íntegra ni atribuir otros fallos a este cambio.
+Comando: npm exec --yes --package=node@20 -- node --test test/finanzas-personales/reconciliacionMongooseLiteralV81.test.js test/finanzas-personales/reconciliacionBaseLiteral.test.js. Syntax/diff sin errores.
+
+## Nuevo bloqueador contable, no suprimir aserción
+CI R434 jobs163063159030(Mongo privilegios) y163063158514(HTTP):caso41 imputación explícita esperaba100,observó0 en helpers/imputacionPagoAutorizada.js:8:313. Ambos conservan fallo;diagnóstico Mongo incompleto no sustituye TAP. Caso42 pasó. No timeout demostrado ni prueba de causalidad Mongoose9.13.5:estosjobs usan instalación vigente9.13.4.
+Siguiente prioridad:reproducir caso41 Mongo autorizado con reloj/fechas/ciclo y proyección,identificar por qué obligacionesConFechaMinor omite100;no cambiar valor esperado a0 ni fechas para ocultarlo. Revisar frontera de mes/año como hipótesis,no conclusión. Conservar originales,cuenta,caja,idempotencia,concurrencia yrollback.
+Continúan9rechazos de matriz por defecto y4profiler sin identidadGit válida del ensayo candidatoR434. Integrar consumidores de forma explícita sin eliminar guard y repetir con checkout real,después suite completa/postinstall/rutasJWT/Mongo/roles/índices/BSON/recuperación/navegador/audit antes de adoptar candidato.
+
+## Checkpoint de publicación y límites
+Publicar tres archivos personales por árbol/padre remoto,expected_sha yforce:false,cotejo literal. CI SHA contenedor se registra en PR/CI y siguiente checkpoint;no declarar verde hasta comprobarlo. Lock/manifest activos9.13.4 intactos,audit conocido sigue bloqueado.
+No cambios workflow/golden/budgets,Empresarial/Blushéa/main,Render,datos reales,servicios/costos. #407/custodio independiente/backupdurable/retención/restauración/RPO-RTO/UI/timeoutprevio pendientes. Sin merge a feature ni certificación/runtime/producción. Conservar tarea activa.
