@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "fechaColombia": "2026-12-30",
+  "shaFuente": "ecf3743f1e79b5d2b4791ac7eed1b86d65eafe88",
+  "catalogo": {
+    "pares": 26,
+    "congelado": true,
+    "coincideConModelosMongoose": true,
+    "conexionMongo": false
+  },
+  "regresion": {
+    "fuente": "db.collection literal de imputaciones",
+    "hallazgosAntes": 0,
+    "hallazgosDespues": 1,
+    "pruebaMongoEscrituraReal": false
+  },
+  "pruebas": {
+    "tests": 19,
+    "pass": 19,
+    "fail": 0,
+    "skipped": 0,
+    "nuevas": 6,
+    "regresiones": 13,
+    "comprobacionesInternasMetodoColeccion": 286,
+    "duracionMs": 506.600843
+  },
+  "auditorProyecto": {
+    "hallazgosPatrones": 0,
+    "enforceExit": 1,
+    "certificaInmutabilidad": false
+  },
+  "ciFuente": {
+    "pr": 52772839232,
+    "push": 52772828991,
+    "seguridad": 52772839399,
+    "gate": 52772839184,
+    "estado": "success"
+  },
+  "limites": [
+    "Búsqueda estática por patrones; no análisis exhaustivo de alias/computed/dinámicos",
+    "Catálogo de modelos ya protegidos en auditor anterior; no inventario exhaustivo de toda base",
+    "Metadata Mongoose sin conexión no acredita permisos ni colecciones de producción",
+    "#407/custodio independiente/backup operativo/retención/restauración/RPO-RTO/UI/compatibilidad total pendientes"
+  ],
+  "autorizaMergeFeature": false,
+  "autorizaDespliegue": false
+}
