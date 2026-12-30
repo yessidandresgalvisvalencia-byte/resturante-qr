@@ -7,3 +7,10 @@ test("consulta es separada de restauración y errores no exponen detalles intern
 test("recibo usa lectura separada, propietario JWT y clave sin restaurar",async()=>{let args;const r=res();await crearHandler("RECIBO",{lector:{consultarRecibo:async(...a)=>{args=a;return{recibo:{confirmado:true,certificaEstadoActual:false}};}},servicio:{restaurar:()=>{throw Error("No debe escribir");}}})({personalAuth:{userId:"propietario"},params:{id:p,movimientoId:m,clave:"recuperar_123"}},r);assert.equal(r.code,200);assert.deepEqual(args,["propietario",p,m,"recuperar_123"]);assert.equal(r.body.resultado.recibo.certificaEstadoActual,false);});
 
 test("cierre requiere cabecera explícita, usa misma solicitud y nunca se infiere de un error",async()=>{for(const valor of ["1","true"]){let args;const r=res();await crearHandler("RESTAURAR",{servicio:{restaurar:async(...a)=>{args=a;return{noAplicada:true};}}})({personalAuth:{userId:"u"},params:{id:p},body:b,get:n=>n==="Idempotency-Key"?"recuperar_123":valor},r);assert.equal(r.code,valor==="1"?200:422);if(valor==="1"){assert.equal(args[3].cerrarRechazo,true);assert.equal(typeof args[3].capturarContexto,"function");}else assert.equal(args,undefined);}});
+
+ test("modo desconocido no puede seleccionar restauración ni consultar fuentes",()=>{
+ let llamadas=0;const servicio={restaurar(){llamadas++;},prepararRestauracion(){llamadas++;}},lector={consultarRecibo(){llamadas++;}};
+ for(const modo of [undefined,null,"","restaurar","RESTAURA","CONSULTA",true,{},["RESTAURAR"]])assert.throws(()=>crearHandler(modo,{servicio,lector}),{name:"TypeError",message:"Modo de recuperación no válido"});
+ assert.equal(llamadas,0);
+ for(const modo of ["RECIBO","CONSULTAR","RESTAURAR"])assert.equal(typeof crearHandler(modo,{servicio,lector}),"function");
+ });
