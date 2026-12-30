@@ -19,6 +19,7 @@ function analizarAccesosModelos(codigo){
  const nombres=MODELOS.map(escapar).join("|");
  const cargar=String.raw`require\s*\(\s*["'][^"']*/models/(?:${nombres})(?:\.js)?["']\s*\)`;
  const aliases=new Set([...codigo.matchAll(new RegExp(String.raw`\b([A-Za-z_$][\w$]*)\s*=\s*${cargar}`,"g"))].map(m=>m[1]));
+ for(const patron of [String.raw`\bimport\s+([A-Za-z_$][\w$]*)\s+from\s*["\'][^"\']*/models/(?:${nombres})(?:\.js)?["\']`,String.raw`\bimport\s*\{\s*default\s+as\s+([A-Za-z_$][\w$]*)\s*\}\s*from\s*["\'][^"\']*/models/(?:${nombres})(?:\.js)?["\']`])for(const m of codigo.matchAll(new RegExp(patron,"g")))aliases.add(m[1]);
  const hallazgos=[];
  const registrar=re=>{for(const m of codigo.matchAll(re))hallazgos.push({id:"MUTACION_MODELO_PROTEGIDO",
   descripcion:"candidato de modificación sobre modelo protegido; requiere revisión",linea:codigo.slice(0,m.index).split("\n").length});};
@@ -33,7 +34,7 @@ function archivosJavascript(directorio,prefijo=""){
  return fs.readdirSync(directorio,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name)).flatMap(e=>{
   const relativo=prefijo+e.name;
   if(e.isDirectory())return archivosJavascript(path.join(directorio,e.name),relativo+"/");
-  return e.isFile()&&e.name.endsWith(".js")?[relativo]:[];
+  return e.isFile()&&/\.(?:js|cjs|mjs)$/.test(e.name)?[relativo]:[];
  });
 }
 function auditarProyecto(raiz=path.resolve(__dirname,"..")){
@@ -41,7 +42,7 @@ function auditarProyecto(raiz=path.resolve(__dirname,"..")){
  const heredados=new Set(["services/flujoCajaPersonal.service.js","routes.js",
   "services/patrimonioPersonal.service.js","services/compromisosCuotas.service.js","services/migracionLedgerPersonal.service.js"]);
  const externos=fs.readdirSync(raiz,{withFileTypes:true})
-  .filter(e=>e.isFile()&&e.name.endsWith(".js")).map(e=>e.name);
+  .filter(e=>e.isFile()&&/\.(?:js|cjs|mjs)$/.test(e.name)).map(e=>e.name);
  for(const carpeta of ["scripts","routes","controllers"]){
   const directorio=path.join(raiz,carpeta);
   if(fs.existsSync(directorio)&&fs.statSync(directorio).isDirectory())

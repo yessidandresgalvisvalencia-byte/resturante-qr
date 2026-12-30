@@ -1,0 +1,19 @@
+# R443 — cobertura estática y aceptación pendiente
+30-dic-2026 Colombia. Fuente c4c91e22e90842003dbfd21f7f8a7b95822a4f6a;PR389 abierto integration/fp-hormiga-clasificacion-credito-v81→feature/finanzas-personales;base1bc33d8518ef7f3d319f98126cbc87540a47fba4. #407 abierto sin evidencia externa nueva desde21oct. Revisados instrucciones recibidas,checkpointR442,gate/matriz existentes,árbol remoto sin AGENTS.md yCI.
+CI fuente verde exacta:V81push52762628711/PR52762636381,8/8enambos;Seguridad52762636417/Gate52762636475 success.5129pass/9skip,core85,contratos70;producciónaudit0conocidas. Mongoose9.13.5 ya en integración,main/feature/servicios intactos. No volver a preparar mismo parche ni reproducir corrección de gastoInteligente ya documentada.
+
+## Bloque implementado
+Auditor existente scripts/gruk-personal-ledger-mutability-audit.js enumeraba únicamente.js ypor tanto omitía otros formatos Node usados enrepositorio. Se amplía recorrido yentradas raíz a.js/.cjs/.mjs,sin ejecutar fuentes ni seguir enlaces. Detector de aliases protegidos añade imports ESM default y{default as Alias},incluidoespaciado/multilínea. Conserva lista de modelos protegidos,operaciones yscope existentes,formatoreporte ybloqueo--enforce.
+Es búsqueda conservadora por patrones,no parserAST ni prueba completa de inmutabilidad. Comentarios/texto pueden dar candidatos falsos;requieren revisión. No cubre todos los aliases,dinámicos,namespaceimports,destructuring,computedproperties,código generado odrivers indirectos. Ampliar cobertura no certifica ausencia de otras escrituras ni permisos. No cambiar aplicación financiera ni políticasMongo.
+7pruebas nuevas:4aliases/formatos de import,lecturas/modelos ajenos,recorrido integral (raíz.cjs/módulo.cjs/.mjs/externos,ignora.js.txt/no ejecuta/no sigue enlace),enforcebloqueado.6regresiones anteriores. Primer intento12pass/1fail descubrió raíz.cjs aún omitida;corregido filtro raíz,sin relajar aserción. Final13/13Node20.20.2,0fail/skip,306.306254ms.Syntax/diff correctos.
+Comando: npm exec --yes --package=node@20 -- node --test test/finanzas-personales/auditoriaFormatosLedgerPersonal.test.js test/gruk/ledger-personal-mutabilidad-auditoria.test.js
+Auditor actual ampliado:0patrones encontrados;--enforceexit1 sigue porque faltan permisos/anclas/cobertura real. No convertir ese bloqueo enpass ni usar resultado vacío para cerrar#407.
+
+## Informe trazable, sin gate paralelo
+ESTADO_ACEPTACION_R443.json conserva CIexacta fuente,alcance de pruebas/cobertura,fallo inicial yrequisitos externos precisos. Es informe,nuevo gate NO creado ni otros gates modificados. Permisosproductivos/custodioindependiente/backupdurable-retención-acceso-claves-restauraciónaislada-RPO/RTO/aceptaciónUI-dispositivos/compatibilidadglobal/desarrollo2moderadas/operaciónRender siguen sin cerrar. CIverde es evidencia de pruebas definidas,no autorización de producción.
+No inventar custodio,certificados ni recuperación garantizada. #407requiere evidencia real;CI/mocks/archivo enmisma cuenta no soncustodia independiente. Ninguna consultaMongo oRender productiva enestelote,ni contratación de servicios.
+Siguiente:revisar cobertura de escritores pendientes con mismo criterio conservador yflujosUI de recuperación existentes,obtener evidencia externa real de criterios operativos. No repetir herramientas ya cerradas ni ampliarbudgets paraaparentaravance.
+
+## Publicación y recuperación
+Publicar4archivos:auditor personal existente,test,checkpoint,informe;árbol/padre remoto,expected_sha/force:false,cotejo literal. CI propia se registra PR/CI ysiguiente checkpoint;no atribuir verde defuente aSHA nuevo sin comprobarlo. Siaparece nuevo hallazgo,no suprimirlo automáticamente,revisarfuente enalcancePersonal yconservarbloqueo.
+Sin main/feature,Empresarial/Blushéa,cálculos/ledger originales,backups/productivos/borrados/restauraciones,Render,costos/servicios nuevos,workflow/golden/budgets. Tareaactiva;sin merge ni despliegue.
