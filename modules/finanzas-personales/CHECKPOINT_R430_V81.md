@@ -1,0 +1,24 @@
+# R430 — copia cifrada de archivos de cierres
+29-dic-2026 Colombia. Padre3b3bd7355354ef8c01c924e59f4842c7747b1ce0; PR389 abierto integration/fp-hormiga-clasificacion-credito-v81 hacia feature/finanzas-personales(base1bc33d8518ef7f3d319f98126cbc87540a47fba4). Revisados PR389/#407/R429/código y árbol remoto completo sin AGENTS.md; instrucciones del proyecto recibidas aplicables. Publicar desde árbol remoto, no índice local heredado.
+
+## Entrada y bloqueo
+V81padre push52639468775 failure(7/8), PR52639478800 success(8/8); Seguridad52639468946/52639478712 yGate52639478865 success. Fallo candidato162897377386: backend120000ms,27pass/6cancel; transferencia y preflight16 sí aprobados. Timeout no remediado. Comparaciones existentes no demuestran causa raíz: perfiles iniciales no cubren final, preparación contiene varias etapas; no atribuir todo a bcrypt/GC. No nuevo profiler ni retry ciego ni relajar gates.
+
+## Bloque técnico
+Nuevo public/finanzas-personales-copia-cierres.js adapta el motor existente finanzas-personales-diario-portable.js. No modifica algoritmo/formato/derivación/costo del motor: AES-256-GCM/PBKDF2-SHA256,600000iteraciones, sal16bytes, IV12bytes y AAD existente. No implementación criptográfica nueva ni análisis de fortaleza.
+crear({cierres,sesion,crypto}) expone exportar(frase), abrir(ciphertext,frase), recuperar(preparacion,confirmacion). El controlador R429 valida alcance FP_CIERRES_ARCHIVADOS_V1/usuario/cadena de referencias. El sobre exterior conserva identificador legado del motor diario; el alcance interior impide aceptar paquetes de otro flujo.
+Contexto exige usuario hex24,token no vacío,revisión entera segura no negativa. Se captura por operación y se revalida durante operaciones asíncronas. Exportación vuelve a extraer originales al terminar; cambio de fuente/sesión invalida resultado. No escribe ni transmite datos.
+Abrir sólo entrega vista congelada {usuarioId,archivos,soloReferencias}; paquete/plan/contexto quedan privados en WeakMap. Una vista reconstruida por el llamador no autoriza recuperar. No persiste frase/token. Cambio de cuenta/token/revisión invalida preparación.
+Recuperar exige RECUPERAR_ARCHIVOS_SIN_REENVIAR y delega al controlador conservador: sólo ausente/idéntico, copias antes de raíz,readback,reanudación,idempotencia,ninguna intención activa ni HTTP. No sobrescribe origen/destino distinto ni modifica fuentes financieras. Frase perdida no se recupera mediante este mecanismo; preservar originales y frase por separado.
+
+## Aceptación y evidencia
+Local35/35pass,0fail/cancel/skip,950.156609ms:5pruebas nuevas WebCrypto real más30regresiones. Roundtrip literal/idempotencia/sinHTTP, sobre sin frase/token/IDs en claro, frase errónea,alteración,otro dueño,preparación falsificada,cambio de sesión,conflicto,cambio durante derivación,sincrypto/frase corta.
+Sintaxis navegador/helper y diff --check correctos. Motor original intacto en árbol publicado.
+Chromium: se conservan assertions R427/R428/R429 y tres escenarios de transporte. Cifra desde perfil con archivos cerrados, abre en otro BrowserContext, recupera literal sin HTTP y consulta después sóloGET. Marcador FP_COPIA_CIERRES_CIFRADA_R430.
+HTTP/JWT/Mongo: helper autorizado existente usa WebCrypto real, nuevo Mapdestino y controlador; recuperar sinHTTP,GETposterior autorizado y comprobación final0escriturasMongo/BSON intacto. Marcador FP_COPIA_CIERRES_CIFRADA_HTTP_MONGO_R430.
+CI propia pendiente del SHA contenedor al publicar; no ejecutar Chromium/Mongo autorizado localmente ni heredar aprobación. Confirmar marcadores/todos workflows exactos; resultados se cierran en PR/CI y próximo checkpoint.
+
+## Límites y continuidad
+Componente aún sin montar en HTML/main; no descarga de archivo ni interfaz de custodia. Cifrado en memoria no acredita copia off-device durable, retención, custodio independiente, RPO/RTO o recuperación garantizada. No protege un navegador comprometido mientras frase/plaintext están en memoria ni promete borrado seguro de memoria. Quien conoce frase puede crear otro paquete; GET autenticado sigue siendo autoridad del recibo.
+No contar bloque técnico como interfaz/producto completo. Conectar UI/exportación/selección de archivos/confirmación/limpieza de cuenta, junto con emisión/panel/captura/turnos/recibos completos. Diagnosticar timeout con evidencias existentes y cambios justificados antes de liberar.
+#407 abierto: custodia independiente real, backupdurable/retención/acceso/restauración aislada, métricas, roles/índices/migración/aislamiento/seguridad/dispositivos/compatibilidad operativa pendientes. Sin mergefeature/main,Empresarial/Blushéa,Render,datos reales,borrados/restauraciones destructivas ni costos/servicios nuevos. Workflow/golden/budgets/bcrypt/concurrencia intactos. Cinco archivos con lease/force:false y cotejo byte a byte; sin commit sólo documental para reintentar fallo.

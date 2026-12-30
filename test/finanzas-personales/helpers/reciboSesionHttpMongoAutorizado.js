@@ -170,8 +170,16 @@ async function ensayar({db,base,user,password,a,b,id,cierre}){
   assert.equal(consultasArchivo.length,3);assert.equal(clienteDestino.archivo(clavePerdida).raizOriginal,raizCliente);
   assert.deepEqual(await clienteDestino.recuperarArchivo(clavePerdida),recuperadoPerdido.recibo);assert.equal(consultasArchivo.length,4);
   console.log("FP_TRANSFERENCIA_ARCHIVOS_HTTP_MONGO_R429",JSON.stringify({controladorReal:true,JWTReal:true,restaurarSinHTTP:true,consultaPosteriorSoloGET:true,POSTAdicional:0,datos:"sinteticos"}));
+  const copiaCierres=require("../../../public/finanzas-personales-copia-cierres"),cryptoCopia=require("node:crypto").webcrypto,fraseCopia="Frase sintética de ensayo no productiva";
+  const cpOrigen=copiaCierres.crear({cierres:clienteRecargado,sesion:()=>identidadArchivo,crypto:cryptoCopia}),cifrado=await cpOrigen.exportar(fraseCopia),mapCifrado=new Map();
+  const cCifrado=crear({...depsCliente,almacenamiento:{getItem:k=>mapCifrado.get(k)??null,setItem:(k,v)=>mapCifrado.set(k,v)}});
+  const cpDestino=copiaCierres.crear({cierres:cCifrado,sesion:()=>identidadArchivo,crypto:cryptoCopia}),preparadoCifrado=await cpDestino.abrir(cifrado,fraseCopia);
+  await cpDestino.recuperar(preparadoCifrado,"RECUPERAR_ARCHIVOS_SIN_REENVIAR");assert.equal(consultasArchivo.length,4);
+  assert.equal(cCifrado.archivo(clavePerdida).raizOriginal,raizCliente);
+  assert.deepEqual(await cCifrado.recuperarArchivo(clavePerdida),recuperadoPerdido.recibo);assert.equal(consultasArchivo.length,5);
+  console.log("FP_COPIA_CIERRES_CIFRADA_HTTP_MONGO_R430",JSON.stringify({WebCryptoReal:true,JWTReal:true,literalIntacto:true,recuperarSinHTTP:true,consultaPosteriorSoloGET:true,datos:"sinteticos"}));
   identidadArchivo.usuario=a.toHexString();identidadArchivo.token=token(a);identidadArchivo.revision++;
-  assert.deepEqual(clienteRecargado.archivos(),[]);await assert.rejects(clienteRecargado.recuperarArchivo(clavePerdida));assert.equal(consultasArchivo.length,4);
+  assert.deepEqual(clienteRecargado.archivos(),[]);await assert.rejects(clienteRecargado.recuperarArchivo(clavePerdida));assert.equal(consultasArchivo.length,5);
   assert.equal(escrituras.length,escriturasAntesArchivo);assert.deepEqual(await snapshot(),fuentesAntesArchivo);
   console.log("FP_ARCHIVO_CIERRE_HTTP_JWT_MONGO_R428",JSON.stringify({controladorReal:true,JWTReal:true,routerReal:true,rolAplicacion:true,copiaLiteral:true,tokenAjenoNoArchiva:true,archivadoresConcurrentes:2,unGETPropioParaArchivar:true,recargaConsultaGET:true,aislamientoLocal:true,POSTAdicional:0,escriturasMongo:0,originalesBSONIntactos:true,datos:"sinteticos",habilitaProduccion:false}));
  }finally{

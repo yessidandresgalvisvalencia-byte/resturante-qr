@@ -6,10 +6,11 @@ for(const fallo of ["sin-cabeceras","cuerpo-interrumpido","respuesta-completa"])
  test("Web Locks real: exclusión entre pestañas y recuperación — "+fallo,{timeout:20000},async()=>{
   const u="a".repeat(24),id="cs_00000000-0000-4000-8000-000000000001",clave="cierre_original001",recibo={usuarioId:u,sesionId:id,cierreId:"cs_00000000-0000-4000-8000-000000000002",cerrada:true,creadoEn:"2026-12-29T00:00:00Z"};
   const fuente=fs.readFileSync(path.join(__dirname,"../../../public/finanzas-personales-cierre-sesion-recuperacion.js"));
-  let gets=0,browser,context,contextDestino;const cuerpos=[];
+  let gets=0,browser,context,contextDestino,contextCifrado;const cuerpos=[];
   const ruta="/conversaciones/sesiones/"+id+"/cierres";
   const server=http.createServer((req,res)=>{
    if(req.url==="/"&&req.method==="GET"){res.setHeader("Content-Type","text/html");res.end("<!doctype html><title>Ensayo sintético de sesión</title>");return;}
+   if(req.url==="/portable.js"||req.url==="/copia.js"){res.setHeader("Content-Type","text/javascript");res.end(fs.readFileSync(path.join(__dirname,"../../../public/",req.url==="/portable.js"?"finanzas-personales-diario-portable.js":"finanzas-personales-copia-cierres.js")));return;}
    if(req.url==="/cliente.js"&&req.method==="GET"){res.setHeader("Content-Type","text/javascript");res.end(fuente);return;}
    if(req.url===ruta&&req.method==="POST"){
     let cuerpo="";req.setEncoding("utf8");req.on("data",x=>{cuerpo+=x;});req.on("end",()=>{
@@ -29,7 +30,7 @@ for(const fallo of ["sin-cabeceras","cuerpo-interrumpido","respuesta-completa"])
   });
   await new Promise(r=>server.listen(0,"127.0.0.1",r));const origen="http://127.0.0.1:"+server.address().port;
   async function instalar(page){
-   await page.goto(origen);await page.addScriptTag({url:origen+"/cliente.js"});
+   await page.goto(origen);await page.addScriptTag({url:origen+"/cliente.js"});await page.addScriptTag({url:origen+"/portable.js"});await page.addScriptTag({url:origen+"/copia.js"});
    await page.evaluate(({u})=>{
     window.identidad={usuario:u,token:"sintetico-local",revision:1};window.enviosApi=0;
     window.c=window.crearRecuperacionCierreSesionPersonal({almacenamiento:localStorage,sesion:()=>window.identidad,api:async(p,o,ctx)=>{
@@ -37,6 +38,7 @@ for(const fallo of ["sin-cabeceras","cuerpo-interrumpido","respuesta-completa"])
      if(o.method==="POST")window.enviosApi++;
      return await(await fetch(p,{...o,headers:{"Content-Type":"application/json"}})).json();
     }});
+    window.cc=window.CopiaCierresPersonal.crear({cierres:window.c,sesion:()=>window.identidad});
    },{u});
   }
   try{
@@ -87,8 +89,16 @@ for(const fallo of ["sin-cabeceras","cuerpo-interrumpido","respuesta-completa"])
    assert.deepEqual(await destino.evaluate(k=>window.c.recuperarArchivo(k),clave),recibo);assert.equal(gets,4);assert.equal(cuerpos.length,posts);
    assert.equal(await a.evaluate(({u})=>localStorage.getItem("gruk.fp.cierreSesion.v1:"+u),{u}),raizNueva);
    console.log("FP_TRANSFERENCIA_ARCHIVOS_CIERRE_R429",JSON.stringify({fallo,perfilesAislados:true,originalLiteral:true,origenIntacto:true,restaurarSinRed:true,consultaPosteriorSoloGET:true,sinPOSTAdicional:true,datos:"sinteticos",habilitaProduccion:false}));
+   const frase="Frase sintética de ensayo no productiva",cifrado=await destino.evaluate(p=>window.cc.exportar(p),frase);
+   assert.equal(cifrado.includes(id),false);
+   contextCifrado=await browser.newContext({serviceWorkers:"block"});const recuperado=await contextCifrado.newPage();await instalar(recuperado);
+   await recuperado.evaluate(async({cifrado,frase})=>{window.preparado=await window.cc.abrir(cifrado,frase);await window.cc.recuperar(window.preparado,"RECUPERAR_ARCHIVOS_SIN_REENVIAR");},{cifrado,frase});
+   assert.equal(gets,4);assert.equal(cuerpos.length,posts);
+   assert.equal(await recuperado.evaluate(k=>window.c.archivo(k).raizOriginal,clave),original);
+   assert.deepEqual(await recuperado.evaluate(k=>window.c.recuperarArchivo(k),clave),recibo);assert.equal(gets,5);assert.equal(cuerpos.length,posts);
+   console.log("FP_COPIA_CIERRES_CIFRADA_R430",JSON.stringify({fallo,WebCryptoReal:true,perfilAislado:true,literalIntacto:true,recuperarSinHTTP:true,consultaSoloGET:true,sinPOSTAdicional:true,datos:"sinteticos",habilitaProduccion:false}));
    console.log("FP_ARCHIVO_CIERRE_DOS_PESTANAS_R428",JSON.stringify({fallo,archivadoresConcurrentes:2,copiaLiteral:true,unGETParaArchivar:true,recargaConservaArchivo:true,nuevaIntencionConservada:true,archivoAnteriorSoloGET:true,sinPOSTAdicional:true,datos:"sinteticos",habilitaProduccion:false}));
    console.log("FP_WEB_LOCKS_CIERRE_DOS_PESTANAS_R427",JSON.stringify({fallo,locksReales:true,localStorageReal:true,pestanas:2,invocacionesPOST:llamadas[0]+llamadas[1],intentosHTTP:posts,mismaClave:true,recargaConserva:true,recuperacionSoloGET:true,sinLocksNoPOST:true,datos:"sinteticos",habilitaProduccion:false}));
-  }finally{if(contextDestino)await contextDestino.close();if(context)await context.close();if(browser)await browser.close();await new Promise(r=>server.close(r));}
+  }finally{if(contextCifrado)await contextCifrado.close();if(contextDestino)await contextDestino.close();if(context)await context.close();if(browser)await browser.close();await new Promise(r=>server.close(r));}
  });
 }
