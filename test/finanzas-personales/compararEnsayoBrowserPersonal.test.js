@@ -1,0 +1,6 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict"),D=require("../../modules/finanzas-personales/diagnostico/compararEnsayoBrowserPersonal.cjs");
+const log=(estado="ok",ms="100")=>`# Subtest: ${D.TITULO}\n    ok 1 - PRIVADO\n      duration_ms: 50\n    not ok 2 - SECRETO\n      failureType: 'cancelledByParent'\n${estado} 1 - ${D.TITULO}\n  ---\n  duration_ms: ${ms}\n`;
+test("extrae fallo y reintento sin sumar duraciones concurrentes ni exponer nombres",()=>{const r=D.comparar(log("not ok","120001"),log());assert.equal(r.primero.duracionMs,120001);assert.equal(r.primero.hijos.cancelados,1);assert.equal(r.segundo.estadoPadre,"APROBADO");assert.equal(r.certificaPruebas,false);assert.doesNotMatch(JSON.stringify(r),/PRIVADO|SECRETO/);});
+test("admite prefijos ISO GitHub y no confunde otro TAP",()=>{const x=log().split("\n").map(l=>"2026-12-30T12:00:00.000Z "+l).join("\n");assert.deepEqual(D.extraer(x),D.extraer(log()));assert.throws(()=>D.extraer("ok 1 - otro"));});
+test("rechaza parcial, duración inválida, duplicados y tipos ajenos",()=>{for(const x of [null,{},log().split("ok 1 - "+D.TITULO)[0],log("ok","NaN"),log().replace("not ok 2","not ok 1")])assert.throws(()=>D.extraer(x));});
