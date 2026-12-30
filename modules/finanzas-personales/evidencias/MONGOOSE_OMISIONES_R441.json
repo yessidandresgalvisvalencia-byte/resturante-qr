@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "shaFuente": "f93b76f589b378ada4c117344c66e118487cff61",
+  "run": 52745457107,
+  "testsOmitidos": [
+    "MongoDB: compromisos y cuotas están aislados por usuario autenticado # SKIP",
+    "V81 arranca cliente Redis oficial real y aplica la cuota compartida # SKIP",
+    "MongoDB real: pagos y reversiones de cuotas conservan saldos, aislamiento y atomicidad # SKIP Requiere replica set local aislado",
+    "Redis real V81: 40 incrementos simultáneos atómicos y expiración # SKIP",
+    "integración MongoDB V81: reintentos, concurrencia e integridad # SKIP",
+    "MongoDB con autorización: rol insert-only bloquea modificación y borrado reales # SKIP Requiere MongoDB local con --auth",
+    "MongoDB real: reparar cobros de trabajo conserva fuentes y caja, con reintentos y rollback # SKIP Requiere replica set local aislado",
+    "MongoDB real: reversión de créditos conserva capital, pago real, fuentes e idempotencia # SKIP Requiere replica set local aislado",
+    "MongoDB: pago recurrente vinculado exige propietario y conserva identidad # SKIP"
+  ],
+  "cobertura": {
+    "mongoIndependiente": [
+      "aislamiento-compromisos-mongo.integration.test.js",
+      "compromisosIntegridadMongoV81.integration.test.js",
+      "persistenciaLedgerV81.integration.test.js",
+      "reclasificarTrabajoMongoV81.integration.test.js",
+      "reversionCreditoMongoV81.integration.test.js",
+      "vinculoRecurrenteV81.integration.test.js"
+    ],
+    "mongoAutorizadoCandidatoR440": "privilegiosLedgerMongoV81.integration.test.js",
+    "redisSeparado": "Dos pruebas requieren Redis; no son pruebas Mongo ni se acreditan en job Mongo"
+  },
+  "autorizaProduccion": false
+}

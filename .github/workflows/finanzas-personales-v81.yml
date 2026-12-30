@@ -477,6 +477,17 @@ jobs:
           node-version: '20'
       - name: Instalar dependencias fijadas
         run: npm ci --ignore-scripts
+      - name: Preparar Mongoose selectivo para transacciones aisladas
+        env:
+          NODE_ENV: test
+          FP_MONGOOSE_CANDIDATO_PRUEBA: SOLO_COPIA_PERSONAL
+        run: |
+          node modules/finanzas-personales/compatibilidad/entornoCandidatoMongooseV81.cjs APLICAR
+          npm ci --ignore-scripts
+      - name: Verificar candidato Mongoose antes de transacciones
+        env:
+          FP_CANDIDATO_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: node modules/finanzas-personales/compatibilidad/entornoCandidatoMongooseV81.cjs PRE
       - name: Arrancar MongoDB aislado con replica set
         run: |
           docker run -d --rm --name mongo-v81-test -p 127.0.0.1:27017:27017 mongo:7 mongod --replSet rs0 --bind_ip_all
@@ -533,6 +544,11 @@ jobs:
           GRUK_V81_TEST_MONGO_URI: mongodb://127.0.0.1:27017/gruk_v81_test_creditos?replicaSet=rs0
           GRUK_REQUIRE_COMPENSACION_MONGO_TEST: "1"
         run: node --test test/finanzas-personales/reversionCreditoMongoV81.integration.test.js
+      - name: Verificar candidato Mongoose despues de transacciones
+        if: ${{ !cancelled() }}
+        env:
+          FP_CANDIDATO_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: node modules/finanzas-personales/compatibilidad/entornoCandidatoMongooseV81.cjs POST
       - name: Limpiar MongoDB aislado
         if: always()
         run: docker rm -f mongo-v81-test || true
