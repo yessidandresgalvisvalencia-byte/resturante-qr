@@ -10,7 +10,7 @@ function extraer(log){
  const ms=Number(duracion?.slice(15));if(!Number.isFinite(ms)||ms<0)throw Error("DURACION_BROWSER_INVALIDA");
  let aprobados=0,noAprobados=0,cancelados=0;const indices=new Set();
  for(const l of lineas.slice(inicio+1,fin)){const m=/^    (not ok|ok) (\d+) - /.exec(l);if(m){if(indices.has(m[2]))throw Error("INDICE_BROWSER_DUPLICADO");indices.add(m[2]);if(m[1]==="ok")aprobados++;else noAprobados++;}if(/^      failureType: 'cancelledByParent'$/.test(l))cancelados++;}
- return{duracionMs:ms,estadoPadre:lineas[fin].startsWith("not ok")?"NO_APROBADO":"APROBADO",hijos:{total:indices.size,aprobados,noAprobados,cancelados},perfilCpuPresente:lineas.some(l=>l.startsWith("FP_BROWSER_PERFIL_MUESTREO "))};
+ return{duracionMs:ms,estadoPadre:lineas[fin].startsWith("not ok")?"NO_APROBADO":"APROBADO",hijos:{total:indices.size,aprobados,noAprobados,cancelados},perfilCpuPresente:lineas.some(l=>/^(?:# )?FP_BROWSER_PERFIL_MUESTREO /.test(l))};
 }
 function comparar(primero,segundo){return{version:1,primero:extraer(primero),segundo:extraer(segundo),duracionesSolapadas:true,atribuyeCausa:false,certificaPruebas:false,autorizaProduccion:false};}
 module.exports={extraer,comparar,TITULO};
