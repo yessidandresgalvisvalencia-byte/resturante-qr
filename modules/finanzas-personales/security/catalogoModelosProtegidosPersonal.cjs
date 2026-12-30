@@ -2,6 +2,26 @@
 // Inventario revisado para auditoría estática; no acredita permisos ni todas las escrituras.
 const PROTEGIDOS=Object.freeze([
   {
+    "modelo": "reciboRevisionTrabajoPersonal.model",
+    "coleccion": "fin_recibos_revision_trabajo_personales_v1"
+  },
+  {
+    "modelo": "resolucionRetiroDeudaPersonal.model",
+    "coleccion": "fin_resoluciones_retiros_deudas_personales_v1"
+  },
+  {
+    "modelo": "transferenciaDirectaPersonal.model",
+    "coleccion": "fin_transferencias_directas_personales_v1"
+  },
+  {
+    "modelo": "reciboCierreTransferenciaPersonal.model",
+    "coleccion": "fin_cierres_transferencias_personales_v1"
+  },
+  {
+    "modelo": "cierreCicloTarjetaPersonal.model",
+    "coleccion": "fin_cierres_ciclos_tarjetas_personales_v1"
+  },
+  {
     "modelo": "reciboOperacionTarjetaPersonal.model",
     "coleccion": "fin_recibos_tarjetas_personales_v1"
   },
