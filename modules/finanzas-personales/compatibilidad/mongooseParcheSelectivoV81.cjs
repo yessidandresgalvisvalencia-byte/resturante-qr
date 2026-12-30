@@ -16,9 +16,12 @@ function preparar(raw,manifest){
  assert.equal(hash(bytes),P.candidatoSHA256,"Candidato fuera de perfil");return bytes;
 }
 function verificar(raw,candidato,manifest){assert.ok(Buffer.isBuffer(candidato));assert.deepEqual(candidato,preparar(raw,manifest),"Delta no selectivo");return Object.freeze({fuenteSHA256:P.fuenteSHA256,candidatoSHA256:P.candidatoSHA256,manifestSHA256:P.manifestSHA256,paquetesCambiados:["mongoose"],camposCambiados:[...P.camposPermitidos],runtimeVerificado:false,autorizaProduccion:false});}
-function reconstruir(candidato,manifest){
- assert.ok(Buffer.isBuffer(candidato));assert.equal(hash(candidato),P.candidatoSHA256);assert.equal(hash(manifest),P.manifestSHA256);
+function reconstruirLock(candidato){
+ assert.ok(Buffer.isBuffer(candidato));assert.equal(hash(candidato),P.candidatoSHA256);
  const x=JSON.parse(candidato);assert.deepEqual(x.packages["node_modules/mongoose"],P.candidato);x.packages["node_modules/mongoose"]=structuredClone(P.original);
- const raw=serializar(x);assert.equal(hash(raw),P.fuenteSHA256);verificar(raw,candidato,manifest);return raw;
+ const raw=serializar(x);assert.equal(hash(raw),P.fuenteSHA256);return raw;
 }
-module.exports={preparar,verificar,reconstruir};
+function reconstruir(candidato,manifest){
+ assert.equal(hash(manifest),P.manifestSHA256);const raw=reconstruirLock(candidato);verificar(raw,candidato,manifest);return raw;
+}
+module.exports={preparar,verificar,reconstruir,reconstruirLock};
