@@ -1,0 +1,22 @@
+{
+  "fuente": "3d6909f93213d8b5219518f1b1ed817e000cbbb7",
+  "runtime": {
+    "node": "v20.20.2",
+    "mongoose": "9.13.5"
+  },
+  "tests": 5123,
+  "pass": 5110,
+  "fail": 4,
+  "skip": 9,
+  "cancelled": 0,
+  "duracionMs": 143426.515548,
+  "logSHA256": "7004ee7b419b3cd7fd969b6ac1fa50a8c97cef88bb8cd5a1bc92e385b314dc2e",
+  "fallos": [
+    "3619 - precarga nativa integra runner real por NODE_OPTIONS, emite un resumen y no perfila padre",
+    "3621 - aserción original fallida conserva salida no cero y perfil no certifica prueba",
+    "3622 - timeout real sigue fallando y salida anticipada nunca presenta perfil completo",
+    "3624 - copia sin .git resuelve SHA desde checkout fuente sin inventar identidad"
+  ],
+  "certificaAplicacionCompleta": false,
+  "autorizaProduccion": false
+}
