@@ -247,11 +247,18 @@ jobs:
         run: |
           node modules/finanzas-personales/compatibilidad/prepararLockBaseV81.cjs "$GITHUB_WORKSPACE"
           npm ci --ignore-scripts
+      - name: Preparar Mongoose selectivo exclusivamente en runner candidato
+        env:
+          NODE_ENV: test
+          FP_MONGOOSE_CANDIDATO_PRUEBA: SOLO_COPIA_PERSONAL
+        run: |
+          node modules/finanzas-personales/compatibilidad/entornoCandidatoMongooseV81.cjs APLICAR
+          npm ci --ignore-scripts
       - name: Verificar procedencia y delta del candidato antes de pruebas
         env:
-          FP_CANDIDATO_PERFIL: LOCK_BASE_R356
+          FP_CANDIDATO_PERFIL: MONGOOSE_9135_SELECTIVO_R440
           FP_CANDIDATO_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: node modules/finanzas-personales/compatibilidad/entornoCandidatoAxiosV81.cjs PRE
+        run: node modules/finanzas-personales/compatibilidad/entornoCandidatoMongooseV81.cjs PRE
       - name: Comprobar sintaxis y motor financiero V81
         run: |
           npm run check:syntax
@@ -268,7 +275,7 @@ jobs:
         shell: bash
         run: |
           npm audit --omit=dev --json > /tmp/http-v81-audit.json || true
-          node -e 'const a=require("/tmp/http-v81-audit.json");for(const n of ["axios","multer","form-data"])if(a.vulnerabilities?.[n])throw Error("Persiste vulnerabilidad: "+n);console.log("Sin alertas directas para axios, multer y form-data")'
+          node -e 'const a=require("/tmp/http-v81-audit.json");for(const n of ["axios","multer","form-data","mongoose"])if(a.vulnerabilities?.[n])throw Error("Persiste vulnerabilidad: "+n);console.log("Sin alertas directas para axios, multer, form-data y mongoose")'
       - name: "Candidato Axios - Arrancar MongoDB con autorización en contenedor independiente"
         run: |
           docker run -d --rm --name mongo-v81-auth-candidato -p 127.0.0.1:27018:27018 \
@@ -330,9 +337,9 @@ jobs:
       - name: Verificar procedencia y delta del candidato despues del backend
         if: ${{ !cancelled() }}
         env:
-          FP_CANDIDATO_PERFIL: LOCK_BASE_R356
+          FP_CANDIDATO_PERFIL: MONGOOSE_9135_SELECTIVO_R440
           FP_CANDIDATO_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: node modules/finanzas-personales/compatibilidad/entornoCandidatoAxiosV81.cjs POST
+        run: node modules/finanzas-personales/compatibilidad/entornoCandidatoMongooseV81.cjs POST
       - name: "Candidato Axios - Limpiar MongoDB con autorización"
         if: always()
         run: docker rm -f mongo-v81-auth-candidato || true
