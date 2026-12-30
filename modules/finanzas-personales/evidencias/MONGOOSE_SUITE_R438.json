@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "shaFuente": "0dca67ce7fc03b7e95a61762f74b217e82bca27a",
+  "archivosVerificados": 2078,
+  "archivosTest": 457,
+  "runtime": {
+    "node": "v20.20.2",
+    "mongoose": "9.13.5"
+  },
+  "lockSHA256": "07a48e21d456077da4995f6951c5fb970443d58bf455eb3de7733fa9677c091d",
+  "manifestSHA256": "2b2c79608c502dc529d8aa087f31d0dc0583d5d5497034e116908101c51af743",
+  "tests": 5123,
+  "pass": 5114,
+  "fail": 0,
+  "skipped": 9,
+  "cancelled": 0,
+  "salida": 0,
+  "senal": null,
+  "errorProceso": false,
+  "tapSHA256": "683e7e684289ac2da624a5824e40e47f5de73a80a70b0b88f8a6e06ba5e159d3",
+  "originalesIntactos": true,
+  "certificaServidorCompleto": false,
+  "autorizaProduccion": false
+}
