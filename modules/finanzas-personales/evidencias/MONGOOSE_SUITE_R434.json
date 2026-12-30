@@ -1,0 +1,29 @@
+{
+  "fuente": "f96fe6a6dd61eeaeaf33df45c483170501d26bf0",
+  "node": "v20.20.2",
+  "mongoose": "9.13.5",
+  "comando": "node --test test/finanzas-personales/*.test.js",
+  "tests": 5105,
+  "pass": 5082,
+  "fail": 14,
+  "skip": 9,
+  "duracionMs": 124056.764442,
+  "logSHA256": "5014d097b3926f7385713e4bed82bf0067c7fb65558869e0ba1878432685793a",
+  "fallos": [
+    "3349 - 42 cruces ejecutan adaptador, cadena y C2 exactos sin cambiar fixtures",
+    "3350 - aritmética BigInt exacta:10+20=30 y monto sobre MAX_SAFE sin truncar",
+    "3351 - la aceptación que omite campo no se confunde con compatibilidad conservadora",
+    "3352 - propietario, importe inválido, hash roto, referencia huérfana y restitución falsa bloqueados",
+    "3353 - restitución y cierre contextuales conservan semántica C2 en los tres artefactos",
+    "3354 - dependencias observadas propias del commit: no se sustituyen por stubs ni por helpers actuales",
+    "3355 - CLI de solo lectura conserva todas las fuentes y nunca autoriza producción",
+    "3356 - manifiesto actual exige cierre completo, rutas y cotas sin alterar artefactos anteriores",
+    "3357 - fuente actual cambiada se rechaza antes de ejecutar matriz histórica",
+    "3608 - precarga nativa integra runner real por NODE_OPTIONS, emite un resumen y no perfila padre",
+    "3610 - aserción original fallida conserva salida no cero y perfil no certifica prueba",
+    "3611 - timeout real sigue fallando y salida anticipada nunca presenta perfil completo",
+    "3613 - copia sin .git resuelve SHA desde checkout fuente sin inventar identidad",
+    "3999 - resolución incorpora15 entradas base literales,4 remediaciones y selector sin perder cola"
+  ],
+  "autorizaProduccion": false
+}
