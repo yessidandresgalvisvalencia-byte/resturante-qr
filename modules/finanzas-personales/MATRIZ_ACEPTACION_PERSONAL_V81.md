@@ -1,4 +1,9 @@
 # Matriz de aceptación y prioridad — revisión r110
+## Estado consolidado R470 — 31 de diciembre de 2026
+
+Consultar [estado vigente por SHA](ESTADO_ACEPTACION_ACTUAL_V81.json) y [evidencia, bloqueos y siguiente paso](CHECKPOINT_R470_V81.md). R443 y los checkpoints siguientes se conservan como historia. Los avisos dev de R443 fueron resueltos en R459 y auditados nuevamente; los bloqueos operativos globales continúan. No autoriza merge ni despliegue.
+
+
 
 ## Checkpoint r316 — finalización verificable del guard, 20 de diciembre de 2026, Colombia
 

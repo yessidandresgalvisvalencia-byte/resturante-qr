@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "fechaColombia": "2026-12-31",
+  "shaFuente": "5f2a59258cde7c17810f0040e8a09d0a6b7c158d",
+  "baseSha": "1bc33d8518ef7f3d319f98126cbc87540a47fba4",
+  "pr": 389,
+  "issueBloqueador": 407,
+  "documentacionHistorica": "ESTADO_ACEPTACION_R443.json",
+  "ciFuente": {
+    "pushV81": 53002798148,
+    "prV81": 53002806854,
+    "seguridadPush": 53002798122,
+    "seguridadPr": 53002806830,
+    "gate": 53002806839,
+    "estado": "success",
+    "jobsV81PorEvento": 8,
+    "suite": {
+      "total": 5234,
+      "pass": 5225,
+      "fail": 0,
+      "skipped": 9
+    },
+    "nucleo": {
+      "pass": 85,
+      "fail": 0,
+      "skipped": 0
+    },
+    "contratos": {
+      "pass": 70,
+      "fail": 0,
+      "skipped": 0
+    },
+    "jobSuite": 164112980175
+  },
+  "dependencias": {
+    "estado": "SIN_AVISOS_CONOCIDOS_EN_CONSULTA",
+    "fechaConsulta": "2026-12-31",
+    "alcance": "npm audit completo del lock fuente cotejado, producción y desarrollo",
+    "total": 0,
+    "lockBlob": "0fa37be908ad15e65b85d1cf4de16220d72560f3",
+    "lockSha256": "586cd5fd0c55010b481af7d60734bfda11dc4eccae62d346e4bb02965a10997d",
+    "remediacion": "CHECKPOINT_R459_V81.md",
+    "certificaAusenciaVulnerabilidades": false
+  },
+  "criteriosPendientes": [
+    {
+      "id": "ROLES_PRODUCTIVOS",
+      "estado": "SIN_EVIDENCIA_REAL",
+      "requisito": "Roles efectivos aplicación/admin separados, rechazo UPDATE/DELETE de historia e índices/validadores revisados en servicio personal autorizado"
+    },
+    {
+      "id": "CUSTODIO_INDEPENDIENTE",
+      "estado": "SIN_EVIDENCIA_REAL",
+      "requisito": "Identidad/canal/autoridad del custodio independiente y recibos verificables externos; mocks o CI misma cuenta no sirven"
+    },
+    {
+      "id": "BACKUP_OPERATIVO",
+      "estado": "SIN_EVIDENCIA_REAL",
+      "requisito": "Copia independiente completa, retención, accesos/claves separados y restauración aislada autorizada con RPO/RTO medidos, sin sobrescribir producción"
+    },
+    {
+      "id": "INTERFAZ_DISPOSITIVOS",
+      "estado": "ACEPTACION_OPERATIVA_PENDIENTE",
+      "requisito": "Pruebas sintéticas CI no equivalen a aceptación completa de flujos/dispositivos reales"
+    },
+    {
+      "id": "COMPATIBILIDAD_COMPARTIDA",
+      "estado": "NO_COMPLETA",
+      "requisito": "Batería común adicional baseline/candidato 752pass/64fail/7skip; no certificación total de otra aplicación"
+    },
+    {
+      "id": "OPERACION_RENDER",
+      "estado": "NO_VALIDADA",
+      "requisito": "Sólo después de criterios completos: rama/SHA/config/HTTP/conexión/índices/permisos/persistencia y smoke sin alterar datos reales"
+    }
+  ],
+  "accesoRender": {
+    "estado": "WORKSPACE_NO_SELECCIONADO_NI_CONFIRMADO",
+    "disponibles": 1,
+    "serviciosConsultados": false,
+    "desplieguesConsultados": false,
+    "configuracionModificada": false,
+    "requisito": "Identificador de workspace confirmado para consulta operativa; no inferirlo de nombre, correo o unicidad"
+  },
+  "autorizaMergeFeature": false,
+  "autorizaDespliegue": false,
+  "certificacionExterna": false,
+  "siguientePaso": "Priorizar evidencia real de custodia/roles/respaldo; revisar inventario de controles y vías autorizadas sin repetir pruebas nominales ni ampliar este informe a certificación productiva"
+}
