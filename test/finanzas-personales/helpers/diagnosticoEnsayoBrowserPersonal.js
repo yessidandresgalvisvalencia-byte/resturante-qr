@@ -25,7 +25,7 @@ function crearDiagnostico({signal,medicion,shaFuente,emitir,ahora=()=>performanc
   // El observador existente solo entrega categorías; no se incorporan datos ajenos.
   const r={version:1,tipo:"CORTE",causa,shaFuente,secuencia:++secuencia,ms,limiteEnsayoMs:LIMITE_MS,concurrenciaEsperada:CONCURRENCIA,abortado:abortado||signal.aborted,emisionFallida,registrados:casos.size,maxCasosActivos,estados,casos:filas,fases:[...fases.values()].map(f=>({nombre:f.nombre,inicioMs:f.inicioMs,finMs:f.finMs,duracionMs:(f.finMs??ms)-f.inicioMs})),http,...recursos(),certificaPruebas:false,autorizaProduccion:false,alcance:"Ensayo sintético. Cola y duración de callbacks no son CPU ni atribución causal; TAP determina aprobación."};salida(r);return JSON.parse(JSON.stringify(r));
  }
- function alAbortar(){if(cerrado)return;const p=require("./perfilMuestreoBrowserPersonal").casoActivo;if(p)void p.cerrar().catch(()=>{emisionFallida=true;});abortado=true;try{corte("ABORTO");}catch{emisionFallida=true;}}
+ function alAbortar(){if(cerrado)return;const p=require("./perfilMuestreoBrowserPersonal").casoActivo;if(p)void p.cerrar("ABORTO_CASO").catch(()=>{emisionFallida=true;});abortado=true;try{corte("ABORTO");}catch{emisionFallida=true;}}
  signal.addEventListener("abort",alAbortar,{once:true});if(signal.aborted)alAbortar();
  function fase(nombre){if(cerrado||!["PREPARACION","LIMPIEZA"].includes(nombre)||fases.has(nombre))throw Error("Fase diagnóstica inválida");const f={nombre,inicioMs:tiempo(),finMs:null};fases.set(nombre,f);evento("FASE_INICIO",{fase:nombre});let terminada=false;return()=>{if(terminada)return;terminada=true;f.finMs=tiempo();evento("FASE_FIN",{fase:nombre});};}
  function probar(t,nombre,fn){

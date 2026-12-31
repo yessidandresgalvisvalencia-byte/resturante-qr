@@ -72,19 +72,20 @@ function crearCortePerfil({perfil,emitir,fallar,programar=setTimeout,cancelar=cl
  if(typeof perfil?.finalizar!=="function"||[emitir,fallar,programar,cancelar].some(f=>typeof f!=="function"))throw TypeError("PERFIL_MUESTREO_CONFIGURACION_INVALIDA");
  let cierre=null,emitido=false,temporizador;
  function finalizar(corte="BUCLE_VACIO"){
+  if(!["BUCLE_VACIO","VENTANA_30S","FIN_CASO","ERROR_CASO","ABORTO_CASO","FIN_PROCESO"].includes(corte))throw TypeError("CORTE_PERFIL_INVALIDO");
   if(cierre)return cierre;
   cierre=(async()=>{try{cancelar(temporizador);const dto=await perfil.finalizar();emitir({...dto,corte,abarcaTodoEnsayo:corte==="BUCLE_VACIO"});emitido=true;}catch(e){fallar();try{emitir({version:1,disponible:false,codigo:"PERFIL_MUESTREO_NO_DISPONIBLE",etapa:ETAPAS.includes(e?.etapa)?e.etapa:"NO_CLASIFICADO",detalle:DETALLES.includes(e?.detalle)?e.detalle:"NO_CLASIFICADO",certificaPruebas:false,autorizaProduccion:false});emitido=true;}catch{}}})();return cierre;
  }
  temporizador=programar(()=>{void finalizar("VENTANA_30S");},VENTANA_MS);temporizador.unref();
- return{finalizar:()=>finalizar(),sinSalida:()=>!emitido};
+ return{finalizar:corte=>finalizar(corte),sinSalida:()=>!emitido};
 }
 module.exports={resumirPerfil,crearPerfilMuestreo,crearCortePerfil,CATEGORIAS,INTERVALO_US,VENTANA_MS,MAX_NODOS,MAX_MUESTRAS};
 
 // Mismo profiler y corte de 30s, activados al entrar al caso; no atribuye CPU exclusiva.
 function crearPerfilCaso({perfil,emitir,fallar,crearCorte=crearCortePerfil}){
  let inicio=null,publicacion=null,cierre=null,usado=false;
- const cerrar=()=>{if(cierre)return cierre;cierre=(async()=>{if(inicio)await inicio;if(!publicacion){fallar();emitir({disponible:false,codigo:"CASO_PERFIL_NO_EJECUTADO",certificaPruebas:false,autorizaProduccion:false});return;}await publicacion.finalizar();})();return cierre;};
- async function ejecutar(fn){if(usado||cierre)throw Error("CASO_PERFIL_REPETIDO");usado=true;inicio=perfil.iniciar();await inicio;publicacion=crearCorte({perfil,emitir:dto=>emitir({...dto,caso:"ARCHIVO_DIARIO_MANUAL_CAPACIDAD",abarcaTodoEnsayo:false,atribuyeCaso:false}),fallar});try{return await fn();}finally{await cerrar();}}
+ const cerrar=(motivo="FIN_CASO")=>{if(!["FIN_CASO","ERROR_CASO","ABORTO_CASO","FIN_PROCESO"].includes(motivo))throw TypeError("CORTE_PERFIL_INVALIDO");if(cierre)return cierre;cierre=(async()=>{if(inicio)await inicio;if(!publicacion){fallar();emitir({disponible:false,codigo:"CASO_PERFIL_NO_EJECUTADO",certificaPruebas:false,autorizaProduccion:false});return;}await publicacion.finalizar(motivo);})();return cierre;};
+ async function ejecutar(fn){if(usado||cierre)throw Error("CASO_PERFIL_REPETIDO");usado=true;inicio=perfil.iniciar();await inicio;publicacion=crearCorte({perfil,emitir:dto=>emitir({...dto,caso:"ARCHIVO_DIARIO_MANUAL_CAPACIDAD",abarcaTodoEnsayo:false,atribuyeCaso:false}),fallar});let motivo="FIN_CASO";try{return await fn();}catch(e){motivo="ERROR_CASO";throw e;}finally{await cerrar(motivo);}}
  return{ejecutar,cerrar};
 }
 module.exports.crearPerfilCaso=crearPerfilCaso;

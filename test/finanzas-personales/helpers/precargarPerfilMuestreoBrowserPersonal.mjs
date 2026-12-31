@@ -16,7 +16,7 @@ if(process.env.FP_BROWSER_PERFIL_MUESTREO==="1"&&process.env.NODE_TEST_CONTEXT==
    if(process.env.FP_BROWSER_PERFIL_CASO!=="ARCHIVO_DIARIO_MANUAL_CAPACIDAD")throw Error();
    const modulo=require("./perfilMuestreoBrowserPersonal");
    modulo.casoActivo=modulo.crearPerfilCaso({perfil,emitir:dto=>emitir({...dto,shaFuente}),fallar:()=>{process.exitCode=process.exitCode||1;}});
-   process.once("beforeExit",()=>modulo.casoActivo.cerrar());
+   process.once("beforeExit",()=>modulo.casoActivo.cerrar("FIN_PROCESO"));
    process.once("exit",()=>{if(!emitido){emitir(fallo());process.exitCode=process.exitCode||1;}});
   }else{
   await perfil.iniciar();
