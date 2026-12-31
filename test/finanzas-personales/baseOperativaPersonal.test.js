@@ -9,7 +9,7 @@ test("cualquier namespace reservado bloquea sin leer ni alterar documentos",asyn
  for(const name of P.RESERVADAS)for(const type of ["collection","view"]){
   await assert.rejects(P.exigirBaseOperativa(dbPara([{name,type}])),e=>e.code==="BASE_RESTAURADA_EN_CUARENTENA");
  }
- assert.equal(P.RESERVADAS.length,5);
+ assert.equal(P.RESERVADAS.length,6);
 });
 test("permiso insuficiente, timeout, cursor fallido y catálogo inválido fallan sin revelar detalles",async()=>{
  for(const db of [null,{},dbPara(null),dbPara({}),dbPara([{name:"desconocida"}]),dbPara([null]),
@@ -112,4 +112,9 @@ test("paquete cifrado restaurado o parcial bloquea el arranque sin alterar BSON"
    const s=cargar(db);await assert.rejects(s.start(),e=>e.code==="BASE_RESTAURADA_EN_CUARENTENA");assert.deepEqual(s.llamadas,["connect","catalogo","close","disconnect"]);assert.deepEqual(foto(),antes);
   });
  }
+});
+test("arranque rechaza marca aislada de sesiones V39 antes de escuchar o ejecutar trabajos",async()=>{
+ const name=require("../../modules/finanzas-personales/services/politicaRecuperacionPersonal.service").nombreDestino(39,"fin_sesiones_conversacionales_personales");
+ const db={listCollections(q){return{async toArray(){return q.name.$in.includes(name)?[{name,type:"collection"}]:[];}};}};
+ const s=cargar(db);await assert.rejects(s.start(),e=>e.code==="BASE_RESTAURADA_EN_CUARENTENA");assert.deepEqual(s.llamadas,["connect","catalogo","close","disconnect"]);assert.equal(s.timers.length,0);
 });

@@ -1,6 +1,6 @@
 "use strict";
-const {CUARENTENA,nombreDestino}=require("../services/politicaRecuperacionPersonal.service");
-const RESERVADAS=Object.freeze(["__gruk_restore_guard",...CUARENTENA.map(n=>nombreDestino(37,n))]);
+const {CUARENTENA_ACTUAL,nombreDestino}=require("../services/politicaRecuperacionPersonal.service");
+const RESERVADAS=Object.freeze(["__gruk_restore_guard",...CUARENTENA_ACTUAL.map(n=>nombreDestino(39,n))]);
 const error=codigo=>Object.assign(new Error(codigo),{code:codigo});
 // Solo catálogo: no lee credenciales ni altera el destino. Cualquier marca bloquea,
 // incluso vacía o con estado VERIFICADO heredado; no existe aprobación por variable.
