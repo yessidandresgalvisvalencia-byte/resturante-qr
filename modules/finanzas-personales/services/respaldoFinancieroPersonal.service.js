@@ -109,8 +109,12 @@ async function crearRespaldo({cliente,base,clave,retenerHasta,signal,presupuesto
  verificarCoberturaProtegida();Politica.verificarClasificacion({colecciones:COLECCIONES});
  if(!cliente||typeof base!=="string"||!base||!iso(retenerHasta)||Date.parse(retenerHasta)<=Date.now())
   throw problema("Conexión, base y retención explícitas requeridas");
- const inicio=new Date(),t=performance.now(),db=cliente.db(base),antes=await catalogo(db,comprobar),indices=await leerIndicesEnPares(db,COLECCIONES,c=>indicesAcotados(c,comprobar),comprobar);
- comprobar();const session=cliente.startSession();let colecciones;
+ const inicio=new Date(),t=performance.now();let db;
+ try{db=cliente.db(base);}catch{throw problema("No se pudo abrir la base de captura; conservar fuentes y archivos");}
+ const antes=await catalogo(db,comprobar),indices=await leerIndicesEnPares(db,COLECCIONES,c=>indicesAcotados(c,comprobar),comprobar);
+ comprobar();let session;
+ try{session=cliente.startSession();}catch{throw problema("No se pudo abrir la sesión de captura; conservar fuentes y archivos");}
+ let colecciones;
  try{
   await session.withTransaction(async()=>{
    comprobar();
@@ -129,7 +133,8 @@ async function crearRespaldo({cliente,base,clave,retenerHasta,signal,presupuesto
    }
    colecciones=resultado;
   },{readConcern:{level:"snapshot"},readPreference:"primary"});
- }finally{try{await session.endSession();}catch{throw problema("No se pudo cerrar la sesión de captura; conservar fuentes y archivos");}}comprobar();
+ }catch(e){if(erroresPropios.has(e))throw e;throw problema("Transacción de captura no confirmada; conservar fuentes y archivos");}
+ finally{try{await session.endSession();}catch{throw problema("No se pudo cerrar la sesión de captura; conservar fuentes y archivos");}}comprobar();
  if(antes!==await catalogo(db,comprobar))throw problema("El catálogo cambió durante la captura");
  const indicesFinales=await leerIndicesEnPares(db,COLECCIONES,c=>indicesAcotados(c,comprobar),comprobar);
  for(let i=0;i<COLECCIONES.length;i++)if(JSON.stringify(indices[i])!==JSON.stringify(indicesFinales[i]))
