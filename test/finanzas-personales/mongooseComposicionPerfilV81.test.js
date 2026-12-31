@@ -1,6 +1,7 @@
 "use strict";
+const baseWs=b=>require("../../modules/finanzas-personales/compatibilidad/wsParcheSelectivoV81.cjs").normalizar(b)?.bytes||b;
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),os=require("node:os"),path=require("node:path"),crypto=require("node:crypto"),M=require("../../modules/finanzas-personales/compatibilidad/mongooseParcheSelectivoV81.cjs"),L=require("../../modules/finanzas-personales/compatibilidad/lockBaseParcheAisladoV81.cjs"),P=require("../../modules/finanzas-personales/compatibilidad/perfilMongoose9135V81.json"),J=require("../../modules/finanzas-personales/compatibilidad/perfilLockBaseV81.json"),{preparar}=require("../../modules/finanzas-personales/compatibilidad/prepararLockBaseV81.cjs");
-const root=path.resolve(__dirname,"../.."),manifest=fs.readFileSync(path.join(root,"package.json")),actual=fs.readFileSync(path.join(root,"package-lock.json")),hash=x=>crypto.createHash("sha256").update(x).digest("hex"),fuente=hash(actual)===P.candidatoSHA256?M.reconstruir(actual,manifest):actual,candidato=M.preparar(fuente,manifest);
+const root=path.resolve(__dirname,"../.."),manifest=fs.readFileSync(path.join(root,"package.json")),actual=baseWs(fs.readFileSync(path.join(root,"package-lock.json"))),hash=x=>crypto.createHash("sha256").update(x).digest("hex"),fuente=hash(actual)===P.candidatoSHA256?M.reconstruir(actual,manifest):actual,candidato=M.preparar(fuente,manifest);
 test("composición conserva hashes07→797→424, versiones y fuente intacta",()=>{
  const antes=Buffer.from(candidato),r=L.normalizar(candidato),base=L.normalizar(fuente);
  assert.deepEqual(r.bytes,base.bytes);assert.equal(hash(r.bytes),J.fuenteSHA256);assert.equal(r.prueba.candidatoSha256,P.candidatoSHA256);

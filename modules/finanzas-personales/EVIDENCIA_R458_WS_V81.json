@@ -1,0 +1,48 @@
+{
+  "fuenteSHA": "8a31a7dff44a6b002c4b5701bc70a64f34685d1e",
+  "fechaLocal": "2026-12-31",
+  "node": "20.20.2",
+  "lockSHA256": "eb2ba5c434269d481e41a34949b9ccf04f75d69ddaeed5dda9e78c61c9dbafa5",
+  "auditProduccion": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 218,
+      "dev": 26,
+      "optional": 1,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 243
+    }
+  },
+  "suiteFinal": {
+    "tests": 5181,
+    "pass": 5172,
+    "fail": 0,
+    "skipped": 9,
+    "durationMs": 122240.365074
+  },
+  "smoke": {
+    "ws": "8.23.4",
+    "loopback": "127.0.0.1",
+    "casos": [
+      {
+        "compresion": false,
+        "eco": true
+      },
+      {
+        "compresion": true,
+        "eco": true
+      }
+    ],
+    "datos": "sinteticos"
+  },
+  "ciRemoto": "pendiente de observar SHA publicado",
+  "autorizaProduccion": false
+}

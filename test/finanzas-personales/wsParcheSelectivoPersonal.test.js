@@ -1,7 +1,8 @@
 "use strict";
+const baseWs=b=>require("../../modules/finanzas-personales/compatibilidad/wsParcheSelectivoV81.cjs").normalizar(b)?.bytes||b;
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),M=require("../../modules/finanzas-personales/compatibilidad/wsParcheSelectivoV81.cjs");
-const raw=fs.readFileSync(require.resolve("../../package-lock.json"));
+const raw=baseWs(fs.readFileSync(require.resolve("../../package-lock.json")));
 test("candidato ws cambia sólo tres campos de una dependencia y conserva entrada",()=>{const antes=Buffer.from(raw),c=M.preparar(raw),a=JSON.parse(raw),b=JSON.parse(c);assert.equal(M.hash(c),"eb2ba5c434269d481e41a34949b9ccf04f75d69ddaeed5dda9e78c61c9dbafa5");for(const k of ["version","resolved","integrity"])b.packages["node_modules/ws"][k]=a.packages["node_modules/ws"][k];assert.deepEqual(a,b);assert.deepEqual(raw,antes);});
 test("rechaza base ajena, cambio no revisado y tipos no bytes",()=>{assert.throws(()=>M.preparar("texto"));const a=JSON.parse(raw);a.packages["node_modules/ws"].version="8.23.3";assert.throws(()=>M.preparar(Buffer.from(JSON.stringify(a))));assert.throws(()=>M.preparar(M.preparar(raw)));});
 
-test("smoke rechaza ejecución fuera de test y lock fuente antes de abrir red",async t=>{const previo=process.env.NODE_ENV;t.after(()=>{if(previo===undefined)delete process.env.NODE_ENV;else process.env.NODE_ENV=previo;});const S=require("../../modules/finanzas-personales/compatibilidad/wsSmokeAisladoV81.cjs");process.env.NODE_ENV="production";await assert.rejects(S.probar(process.cwd()));process.env.NODE_ENV="test";await assert.rejects(S.probar(process.cwd()));});
+test("smoke rechaza ejecución fuera de test y lock fuente antes de abrir red",async t=>{const previo=process.env.NODE_ENV;t.after(()=>{if(previo===undefined)delete process.env.NODE_ENV;else process.env.NODE_ENV=previo;});const S=require("../../modules/finanzas-personales/compatibilidad/wsSmokeAisladoV81.cjs");process.env.NODE_ENV="production";await assert.rejects(S.probar(process.cwd()));process.env.NODE_ENV="test";await assert.rejects(S.probar(require("node:os").tmpdir()));});

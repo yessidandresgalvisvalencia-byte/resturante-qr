@@ -1,6 +1,7 @@
 "use strict";
+const baseWs=b=>require("../../modules/finanzas-personales/compatibilidad/wsParcheSelectivoV81.cjs").normalizar(b)?.bytes||b;
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),crypto=require("node:crypto"),{spawnSync}=require("node:child_process"),M=require("../../modules/finanzas-personales/compatibilidad/matrizBackendV81.cjs"),dir="modules/finanzas-personales/compatibilidad/";
-const perfilMongoose=require("../../modules/finanzas-personales/compatibilidad/perfilMongoose9135V81.json"),rawLock=fs.readFileSync("package-lock.json"),candidato=crypto.createHash("sha256").update(rawLock).digest("hex")===perfilMongoose.candidatoSHA256;
+const perfilMongoose=require("../../modules/finanzas-personales/compatibilidad/perfilMongoose9135V81.json"),rawLock=baseWs(fs.readFileSync("package-lock.json")),candidato=crypto.createHash("sha256").update(rawLock).digest("hex")===perfilMongoose.candidatoSHA256;
 function ejecutarMatriz(){
  if(!candidato)return M.matriz();
  const previo={NODE_ENV:process.env.NODE_ENV,FP_MONGOOSE_CANDIDATO_PRUEBA:process.env.FP_MONGOOSE_CANDIDATO_PRUEBA};

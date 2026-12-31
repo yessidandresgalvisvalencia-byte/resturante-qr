@@ -1,0 +1,30 @@
+# R458 — adopción selectiva de ws 8.23.4
+
+Fecha de ejecución: 2026-12-31 (America/Bogota). Fuente verificada: `8a31a7dff44a6b002c4b5701bc70a64f34685d1e`; PR #389 abierto hacia `feature/finanzas-personales`, base `1bc33d8518ef7f3d319f98126cbc87540a47fba4`. #407 sigue abierto. No se integra ni se despliega este lote.
+
+## Bloque y criterios de aceptación
+
+Adoptar el parche transitivo ws 8.23.4 frente a GHSA-8862-65x6-997w y GHSA-25qv-j4h4-x525. El lock debe cambiar exclusivamente version/resolved/integrity de node_modules/ws; preservar el resto del grafo y los perfiles históricos; instalar desde cero; verificar protocolos con/sin compresión, suite personal y auditoría de producción. El CI remoto del SHA publicado queda pendiente hasta observarlo; consultar el pie R458 del PR para el SHA y sus ejecuciones. Un resultado local no equivale a CI verde ni autorización de producción.
+
+## Implementación
+
+Root package-lock.json cambia sólo esos tres campos, sin editar package.json ni código Empresarial/Blushéa. Ocho pruebas personales reconstruyen primero la capa ws mediante el inverso estricto publicado en R457 y mantienen las aserciones literales Mongoose/Joi/Axios. La prueba negativa del smoke usa un directorio sin lock candidato, porque la raíz ahora contiene el candidato válido. No se modifican gates, presupuestos, goldens ni manifiestos históricos.
+
+Lock fuente SHA256: `07a48e21d456077da4995f6951c5fb970443d58bf455eb3de7733fa9677c091d`.
+Lock candidato SHA256: `eb2ba5c434269d481e41a34949b9ccf04f75d69ddaeed5dda9e78c61c9dbafa5`.
+
+## Evidencia local reproducible
+
+Checkout limpio de la fuente, npm ci --ignore-scripts --no-audit --no-fund (242 paquetes), Node 20.20.2. No conexiones a datos reales.
+
+- Primera suite completa: 5.150 aprobadas, 11 fallos, 9 omitidas; 127716.356159 ms. Diez fallos de selección de matriz y uno de lectura literal del runtime identificaron dos lecturas que aún no reconstruían ws. Se corrigieron ambas sin reducir aserciones.
+- Dirigidas de matriz/runtime tras corregir: 30 aprobadas, 0 fallos/omisiones; 942.728114 ms.
+- Suite final `GITHUB_WORKSPACE=$PWD npm exec --yes --package=node@20 -- node --test test/finanzas-personales/*.test.js`: 5.181 pruebas, 5.172 aprobadas, 0 fallos, 9 omitidas; 122240.365074 ms.
+- `npm audit --omit=dev --json`: 0 avisos conocidos de producción. Resultado resumido versionado en EVIDENCIA_R458_WS_V81.json. No certifica ausencia de vulnerabilidades.
+- `NODE_ENV=test npm exec --yes --package=node@20 -- node` invocando `wsSmokeAisladoV81.cjs.probar(process.cwd())`: Socket.IO/Engine.io/ws 8.23.4, handshake y eco de 2304 bytes, compresión negociada ausente/presente según caso; ambos pasan, red 127.0.0.1 y datos sintéticos. No es explotación de los avisos ni prueba de carga de producción.
+
+## Límites y siguiente paso
+
+Publicar por actualización con lease sólo sobre el HEAD fuente y observar todos los workflows del SHA exacto. Si fallan, conservar evidencia y corregir la causa; no reintentar avisos de seguridad para ocultarlos. Revisar los resultados de esta publicación antes de elegir el siguiente bloque.
+
+Persisten los requisitos externos de #407: custodio independiente real y recibos verificables; permisos efectivos MongoDB de aplicación sin UPDATE/DELETE sobre historial, separación administrativa, índices/validadores; respaldo independiente con retención/acceso y restauración aislada autorizada con RPO/RTO medidos; aceptación operativa y de dispositivos/interfaz; compatibilidad global y verificación final del servicio personal en Render. No se declara cumplido ninguno sin evidencia. No se han alterado datos reales, contratado servicios, modificado main ni desplegado Render. La auditoría de dependencias no sustituye estas pruebas.

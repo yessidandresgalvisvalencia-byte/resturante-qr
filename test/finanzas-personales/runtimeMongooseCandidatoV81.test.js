@@ -1,7 +1,8 @@
 "use strict";
+const baseWs=b=>require("../../modules/finanzas-personales/compatibilidad/wsParcheSelectivoV81.cjs").normalizar(b)?.bytes||b;
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
 const D="../../modules/finanzas-personales/compatibilidad/",M=require(D+"mongooseParcheSelectivoV81.cjs"),V=require(D+"runtimeMongooseCandidatoV81.cjs"),P=require(D+"perfilMongoose9135V81.json");
-const manifest=fs.readFileSync(path.resolve(__dirname,"../../package.json")),actual=fs.readFileSync(path.resolve(__dirname,"../../package-lock.json"));
+const manifest=fs.readFileSync(path.resolve(__dirname,"../../package.json")),actual=baseWs(fs.readFileSync(path.resolve(__dirname,"../../package-lock.json")));
 const source=require("node:crypto").createHash("sha256").update(actual).digest("hex")===P.candidatoSHA256?M.reconstruir(actual,manifest):actual;
 const lock=M.preparar(source,manifest);
 function entrada(){return{lock:Buffer.from(lock),manifest:Buffer.from(manifest),versionInstalada:"9.13.5",mongoose:{version:"9.13.5",connections:[{readyState:0}]},entorno:{NODE_ENV:"test",FP_MONGOOSE_CANDIDATO_PRUEBA:"SOLO_COPIA_PERSONAL"}};}
