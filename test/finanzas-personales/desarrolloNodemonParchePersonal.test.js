@@ -1,5 +1,5 @@
 "use strict";
-const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),os=require("node:os"),{spawn}=require("node:child_process"),{once}=require("node:events");
+const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),os=require("node:os"),{spawn}=require("node:child_process"),{once,EventEmitter}=require("node:events");
 const dir=path.resolve(__dirname,"../.."),D=require("../../modules/finanzas-personales/compatibilidad/desarrolloNodemonParcheV81.cjs"),P=require("../../modules/finanzas-personales/compatibilidad/perfilDesarrolloNodemonV81.json"),W=require("../../modules/finanzas-personales/compatibilidad/wsParcheSelectivoV81.cjs");
 const actual=fs.readFileSync(path.join(dir,"package-lock.json")),base=D.normalizar(actual)?.bytes||actual,candidato=D.preparar(base);
 test("parche desarrollo tiene inverso literal, cuatro rutas dev y producción intacta",()=>{
@@ -29,9 +29,10 @@ test("runtime minimatch conserva escapes literales, globstar, llaves y exclusion
 test("nodemon reinicia sólo el proceso sintético al cambiar archivo vigilado",{timeout:20000},async t=>{
  const carpeta=fs.mkdtempSync(path.join(os.tmpdir(),"fp-nodemon-sintetico-"));t.after(()=>fs.rmSync(carpeta,{recursive:true,force:true}));
  const valor=path.join(carpeta,"valor.js");fs.writeFileSync(valor,'module.exports="UNO";\n');fs.writeFileSync(path.join(carpeta,"app.js"),'console.log("FP_NODO:"+require("./valor"));setInterval(()=>{},1000);\n');
- const child=spawn(process.execPath,[path.join(dir,"node_modules/nodemon/bin/nodemon.js"),"--quiet","--watch",carpeta,"--ext","js","--delay","0.1","app.js"],{cwd:carpeta,detached:process.platform!=="win32",env:{...process.env,NODE_ENV:"test",NO_UPDATE_NOTIFIER:"1"},stdio:["ignore","pipe","pipe"]});
- let salida="";child.stdout.on("data",b=>{salida+=b;});child.stderr.resume();const cerrado=once(child,"close");
- const esperar=marca=>new Promise((resolve,reject)=>{let timer;const leer=()=>{if(salida.includes(marca)){clearTimeout(timer);child.stdout.off("data",leer);resolve();}};timer=setTimeout(()=>{child.stdout.off("data",leer);reject(Error("NODEMON_SINTETICO_TIMEOUT"));},8000);child.stdout.on("data",leer);leer();});
- try{await esperar("FP_NODO:UNO");fs.writeFileSync(valor,'module.exports="DOS";\n');await esperar("FP_NODO:DOS");assert.equal(salida.split("FP_NODO:UNO").length-1,1);assert.equal(salida.split("FP_NODO:DOS").length-1,1);}
+ const child=spawn(process.execPath,[path.join(dir,"node_modules/nodemon/bin/nodemon.js"),"--quiet","--watch",carpeta,"--ext","js","--delay","0.1","app.js"],{cwd:carpeta,detached:process.platform!=="win32",env:{...process.env,NODE_ENV:"test",NO_UPDATE_NOTIFIER:"1",DEBUG:"nodemon",DEBUG_COLORS:"0"},stdio:["ignore","pipe","pipe"]});
+ let salida="";const senales=new EventEmitter(),leerSalida=b=>{salida+=b;senales.emit("cambio");};child.stdout.on("data",leerSalida);child.stderr.on("data",leerSalida);const cerrado=once(child,"close");
+ const esperar=marca=>new Promise((resolve,reject)=>{let timer;const leer=()=>{if(salida.includes(marca)){clearTimeout(timer);senales.off("cambio",leer);resolve();}};timer=setTimeout(()=>{senales.off("cambio",leer);reject(Error("NODEMON_SINTETICO_TIMEOUT"));},8000);senales.on("cambio",leer);leer();});
+ // El hijo puede arrancar antes de que chokidar anuncie ready. No perder el cambio del ensayo.
+ try{await esperar("FP_NODO:UNO");await esperar("watch is complete");fs.writeFileSync(valor,'module.exports="DOS";\n');await esperar("FP_NODO:DOS");assert.equal(salida.split("FP_NODO:UNO").length-1,1);assert.equal(salida.split("FP_NODO:DOS").length-1,1);}
  finally{try{if(process.platform==="win32")child.kill("SIGTERM");else process.kill(-child.pid,"SIGTERM");}catch(e){if(e.code!=="ESRCH")throw e;}await cerrado;}
 });
