@@ -1,0 +1,14 @@
+# R454 — reutilización del formateador civil colombiano
+30-dic-2026 Colombia. Fuente94495980a007fc52f4ac6728720d50edc270812c;PR389abierto,sinmerge,integration/fp-hormiga-clasificacion-credito-v81→feature/finanzas-personales;base1bc33d8518ef7f3d319f98126cbc87540a47fba4.#407abierto.
+Revisadas instrucciones,checkpointR453 remoto,criteriosR443,serviciosHome/fechas,CI yensayo protegido.NoAGENTS.md enárbol.CI fuenteverde:V81push52873276815/PR52873284197 8/8,Seguridad52873276813/52873284147,Gate52873284120;5162pass/0fail/9skip,core85/contratos70.PushHTTPinicialtimeout120000ms,reintento163689133748aprobado,sinvariarlímites.Noextrapolar aSHA nuevo.
+
+## Bloque implementado
+Home.partesColombia yfechaPersonal.diaCivilBogota construían Intl.DateTimeFormatidéntico encadallamada. Ahora cada módulo reutiliza su formateador privado conen-CA/America_Bogota(identificadorrealAmerica/Bogota),año/mes/díaidénticos.Cadafechasevuelveacalcular,nocachedeDate,resultados,saldos/respuestas ni lecturasMongo.
+Aritmética,zonahoraria,excepciones deDateinválido ycontratos conservados.Noseparalelizatransacciónnisuprimenaserciones.
+6/6Node20.20.2,0fail/skip,361.983733ms;3nuevas+3regresionespromediocompra. Límites04:59:59.999Z/05:00:00Z,finmes/año,bisiestos;Dateidénticomutado60vecesseactualiza;inválidosconservanRangeError.Comando:npm exec --yes --package=node@20 -- node --test test/finanzas-personales/formatoDiaColombiaReutilizado.test.js test/finanzas-personales/promedioCompraEntero.test.js
+BenchmarklocalNode20.20.2:2000fechasdeterminísticas,implementaciónanterior154.005805ms,nueva19.429253ms,ambassuma3707164800000000.Esunamuestraordenadaanterior→nueva,nobenchmarkestadístico nicifraproductiva.Noatribuye timeoutalformateador ninormalizaensayo.Noafirmar timeoutresuelto;CPU/HTTPglobalesrequierenmediciónseparada.Diffcorrecto.
+
+## Publicación ycontinuidad
+Publicar2servicios,test,checkpoint sobreárbol/padreremoto,expected_sha/force:false,cotejar yverificarCIexacta.SHAdefinitivo/CIenpieR454delPR;conservarpróximocheckpoint.Sinmodificarworkflows/golden/120000ms/concurrencia2/bcrypt12/casos/identidades.
+Siguiente:comparar duraciónrealCI sinextrapolar microbenchmark,investigarcosteporfasesconmarcas existentes;recuperaciónotrosdiariospendiente.
+#407/R443siguenpendientes:custodioindependientereal,rolesapp/admin efectivos,índices/validadores,backupcompleto independiente durable/retención/accesos/llaves/restauraciónaislada/RPO-RTO,aceptaciónUI/dispositivos/compatibilidad/operación.Nocertificaciónexterna nirecuperacióngarantizada.Sinmergefeature/main,Empresarial/Blushéa,Render,datosreales,borrados/restauracionesdestructivas,costosnuevos.Tareaactiva.

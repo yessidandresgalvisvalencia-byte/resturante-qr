@@ -1,4 +1,6 @@
 "use strict";
+// Se reutiliza sólo el formateador; cada fecha se evalúa de nuevo.
+const formatoDiaColombia=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Bogota",year:"numeric",month:"2-digit",day:"2-digit"});
 const mongoose=require("mongoose");
 const Transaccion=require("../models/TransaccionPersonal");
 const {consultarPeriodo}=require("./consultaCompensadaPersonal.service");
@@ -40,7 +42,7 @@ async function leerListadoHome(consulta){
  return rows;
 }
 
-function partesColombia(d=new Date()){const p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Bogota",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(d);const v=Object.fromEntries(p.map(x=>[x.type,x.value]));return{y:Number(v.year),m:Number(v.month),d:Number(v.day)};}
+function partesColombia(d=new Date()){const p=formatoDiaColombia.formatToParts(d);const v=Object.fromEntries(p.map(x=>[x.type,x.value]));return{y:Number(v.year),m:Number(v.month),d:Number(v.day)};}
 function inicioDiaColombiaUTC(y,m,d){return new Date(Date.UTC(y,m-1,d,5,0,0,0));}
 function monthStart(d=new Date()){const p=partesColombia(d);return inicioDiaColombiaUTC(p.y,p.m,1);}
 function nextMonth(d=new Date()){const p=partesColombia(d),y=p.m===12?p.y+1:p.y,m=p.m===12?1:p.m+1;return inicioDiaColombiaUTC(y,m,1);}

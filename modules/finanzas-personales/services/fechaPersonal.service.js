@@ -1,4 +1,6 @@
 "use strict";
+// Se reutiliza sólo el formateador; cada fecha se evalúa de nuevo.
+const formatoDiaColombia=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Bogota",year:"numeric",month:"2-digit",day:"2-digit"});
 // Las fechas civiles pertenecen a Colombia; los instantes requieren zona explícita.
 // No aceptar coerciones (null, números, arrays) ni fechas normalizadas por Date.
 function fechaVerificable(valor){
@@ -14,7 +16,7 @@ function fechaVerificable(valor){
  return Number.isFinite(fecha.getTime())?fecha:null;
 }
 function diaCivilBogota(date){
- const p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Bogota",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(date);
+ const p=formatoDiaColombia.formatToParts(date);
  const x=Object.fromEntries(p.map(v=>[v.type,v.value]));
  return Date.UTC(Number(x.year),Number(x.month)-1,Number(x.day));
 }
