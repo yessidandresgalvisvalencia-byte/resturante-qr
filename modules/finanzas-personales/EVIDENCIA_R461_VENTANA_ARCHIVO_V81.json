@@ -1,0 +1,175 @@
+{
+  "fuenteSHA": "94d8be0cf5e9f5e0f84f065c7862a4a489e858b0",
+  "job": 163857715991,
+  "perfil": {
+    "version": 1,
+    "disponible": true,
+    "ambito": "AISLADO_V8_PRINCIPAL_SIN_HILOS_NATIVOS_NI_HIJOS",
+    "intervaloSolicitadoUs": 1000,
+    "duracionPerfilUs": 30007930,
+    "muestras": 27615,
+    "pesoTotalUs": 30006785,
+    "grupos": [
+      {
+        "categoria": "RAIZ",
+        "muestrasHoja": 0,
+        "pesoHojaUs": 0,
+        "pesoPilaUs": 30006785
+      },
+      {
+        "categoria": "INACTIVO",
+        "muestrasHoja": 16918,
+        "pesoHojaUs": 18189773,
+        "pesoPilaUs": 18189773
+      },
+      {
+        "categoria": "RECOLECCION",
+        "muestrasHoja": 591,
+        "pesoHojaUs": 705437,
+        "pesoPilaUs": 705437
+      },
+      {
+        "categoria": "PROGRAMA",
+        "muestrasHoja": 404,
+        "pesoHojaUs": 437608,
+        "pesoPilaUs": 437608
+      },
+      {
+        "categoria": "NODE_INTERNO",
+        "muestrasHoja": 3131,
+        "pesoHojaUs": 3414428,
+        "pesoPilaUs": 10179633
+      },
+      {
+        "categoria": "BCRYPT_PRINCIPAL",
+        "muestrasHoja": 3,
+        "pesoHojaUs": 3301,
+        "pesoPilaUs": 4372
+      },
+      {
+        "categoria": "MONGOOSE",
+        "muestrasHoja": 704,
+        "pesoHojaUs": 754479,
+        "pesoPilaUs": 1723476
+      },
+      {
+        "categoria": "MONGODB_BSON",
+        "muestrasHoja": 1992,
+        "pesoHojaUs": 2175938,
+        "pesoPilaUs": 3787461
+      },
+      {
+        "categoria": "PLAYWRIGHT",
+        "muestrasHoja": 1357,
+        "pesoHojaUs": 1468776,
+        "pesoPilaUs": 2492722
+      },
+      {
+        "categoria": "PERSONAL",
+        "muestrasHoja": 401,
+        "pesoHojaUs": 442752,
+        "pesoPilaUs": 2128851
+      },
+      {
+        "categoria": "ENSAYO_PERSONAL",
+        "muestrasHoja": 45,
+        "pesoHojaUs": 46437,
+        "pesoPilaUs": 1067427
+      },
+      {
+        "categoria": "OTRAS_DEPENDENCIAS",
+        "muestrasHoja": 431,
+        "pesoHojaUs": 468430,
+        "pesoPilaUs": 1428183
+      },
+      {
+        "categoria": "OTRO",
+        "muestrasHoja": 1638,
+        "pesoHojaUs": 1899426,
+        "pesoPilaUs": 7725645
+      }
+    ],
+    "cronologia": {
+      "version": 1,
+      "metodo": "TIMESTAMPS_RELATIVOS_ORDENADOS",
+      "deltasNegativos": 0,
+      "deltaMinimoUs": 6,
+      "muestrasReordenadas": 0,
+      "tiemposIguales": 0,
+      "ultimoTimestampEntradaUs": 30006785,
+      "ultimoTimestampOrdenadoUs": 30006785,
+      "sinPesoFinalUs": 1145,
+      "requiereRevisionTemporal": false,
+      "certificaCronologiaFisica": false
+    },
+    "pesosSonCpu": false,
+    "pilasSonAditivas": false,
+    "atribuyeCaso": false,
+    "incluyeObservador": true,
+    "certificaPruebas": false,
+    "autorizaProduccion": false,
+    "ventanaCpuProceso": {
+      "version": 1,
+      "ambito": "PROCESO_NODE_SIN_HIJOS",
+      "lecturasNoAtomicas": true,
+      "interior": {
+        "duracionObservadaMs": 30000.42498,
+        "cpu": {
+          "usuarioUs": 28939829,
+          "sistemaUs": 1027238,
+          "totalUs": 29967067,
+          "nucleosEquivalentes": 0.9988880830847483
+        }
+      },
+      "exterior": {
+        "duracionObservadaMs": 30081.891472000003,
+        "cpu": {
+          "usuarioUs": 29013422,
+          "sistemaUs": 1035114,
+          "totalUs": 30048536,
+          "nucleosEquivalentes": 0.9988911777030028
+        }
+      },
+      "bordes": {
+        "inicio": {
+          "duracionObservadaMs": 7.295934000000003,
+          "cpu": {
+            "usuarioUs": 6426,
+            "sistemaUs": 882,
+            "totalUs": 7308,
+            "nucleosEquivalentes": 1.0016537978550788
+          }
+        },
+        "fin": {
+          "duracionObservadaMs": 74.17055800000162,
+          "cpu": {
+            "usuarioUs": 67167,
+            "sistemaUs": 6994,
+            "totalUs": 74161,
+            "nucleosEquivalentes": 0.9998711348510871
+          }
+        }
+      },
+      "incluyeHilosNativos": true,
+      "incluyeObservador": true,
+      "atribuyeHilo": false,
+      "atribuyeFuncion": false,
+      "pesosV8SonCpu": false,
+      "certificaPruebas": false,
+      "autorizaProduccion": false
+    },
+    "corte": "VENTANA_30S",
+    "abarcaTodoEnsayo": false,
+    "shaFuente": "94d8be0cf5e9f5e0f84f065c7862a4a489e858b0"
+  },
+  "archivo": {
+    "inicioMs": 70892.88027200001,
+    "finMs": 81046.89436800001,
+    "cpuProcesoInicioUs": 54466299,
+    "cpuProcesoFinUs": 65289434,
+    "cpuDeltaUs": 10823135,
+    "paredMs": 10154.014096,
+    "atribuyeCaso": false
+  },
+  "autorizaProduccion": false
+}
