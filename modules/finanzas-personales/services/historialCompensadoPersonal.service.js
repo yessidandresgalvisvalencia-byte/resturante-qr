@@ -20,7 +20,8 @@ function recuperacion(t){
  }
  return simple||cuota||prestamo?{recuperacion:{disponible:true,anulacionHash:t.compensacionHash}}:{};
 }
-function filtrar(rows,f){
+function filtrar(rows,f,{prefijo=false}={}){
+ if(typeof prefijo!=="boolean"||prefijo&&(!Number.isSafeInteger(f.pagina)||f.pagina<1||f.pagina>1000))throw new TypeError("Prefijo inválido");
  const texto=String(f.q||"").toLowerCase();
  const tipos=new Set(["INGRESO","GASTO","COBRO_PRESTAMO"]);
  return rows.filter(t=>
@@ -29,10 +30,11 @@ function filtrar(rows,f){
   (f.monto===undefined||t.montoMinor===f.monto)&&
   (!texto||[t.concepto,t.categoria,t.contraparte,t.descripcion].some(s=>String(s||"").toLowerCase().includes(texto))))
   .sort((a,b)=>+new Date(b.fecha)-+new Date(a.fecha)||String(b._id).localeCompare(String(a._id)))
-  .slice((f.pagina-1)*20,(f.pagina-1)*20+21)
+  .slice(prefijo?0:(f.pagina-1)*20,prefijo?f.pagina*20+1:(f.pagina-1)*20+21)
   .map(t=>({...Object.fromEntries(CAMPOS.filter(k=>Object.hasOwn(t,k)).map(k=>[k,t[k]])),...recuperacion(t)}));
 }
-async function buscar(usuarioId,f){
+async function buscar(usuarioId,f,{prefijo=false}={}){
+ if(typeof prefijo!=="boolean")throw new TypeError("Prefijo inválido");
  if(!Number.isSafeInteger(f.pagina)||f.pagina<1||f.pagina>1000)throw new TypeError("Página inválida");
  // La consulta conserva sus criterios aunque el llamador reutilice el objeto.
  f={...f,q:String(f.q||"")};
@@ -41,6 +43,6 @@ async function buscar(usuarioId,f){
  const rows=await consultarPeriodo({usuarioId,
   desde:f.desde?new Date(f.desde).toISOString():"0001-01-01T00:00:00.000Z",
   hasta:new Date(+fin+1).toISOString(),incluirAnuladas:true});
- return filtrar(rows,f);
+ return filtrar(rows,f,{prefijo});
 }
 module.exports={buscar,filtrar};
