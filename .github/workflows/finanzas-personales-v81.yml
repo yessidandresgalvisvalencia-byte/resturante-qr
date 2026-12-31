@@ -613,6 +613,7 @@ jobs:
           FP_BROWSER_RECURSOS_DIAGNOSTICO: "1"
           FP_BROWSER_HILOS_DIAGNOSTICO: "1"
           FP_BROWSER_PERFIL_MUESTREO: "1"
+          FP_BROWSER_PERFIL_CASO: ARCHIVO_DIARIO_MANUAL_CAPACIDAD
           NODE_OPTIONS: --import=./test/finanzas-personales/helpers/precargarPerfilMuestreoBrowserPersonal.mjs
           NODE_ENV: test
           FP_BROWSER_BACKEND_MONGO_URI: mongodb://127.0.0.1:27018/gruk_v81_test_browser_personal

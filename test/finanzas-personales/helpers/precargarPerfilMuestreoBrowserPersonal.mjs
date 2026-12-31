@@ -11,9 +11,18 @@ if(process.env.FP_BROWSER_PERFIL_MUESTREO==="1"&&process.env.NODE_TEST_CONTEXT==
   const shaFuente=require("node:child_process").execFileSync("git",["-C",process.env.GITHUB_WORKSPACE||process.cwd(),"rev-parse","HEAD"],{encoding:"utf8",stdio:["ignore","pipe","ignore"]}).trim();
   if(!/^[a-f0-9]{40}$/.test(shaFuente))throw Error();
   const {Session}=await import("node:inspector/promises"),{crearPerfilMuestreo,crearCortePerfil}=require("./perfilMuestreoBrowserPersonal");
-  const perfil=crearPerfilMuestreo({sesion:new Session()});await perfil.iniciar();
+  const perfil=crearPerfilMuestreo({sesion:new Session()});
+  if(process.env.FP_BROWSER_PERFIL_CASO!==undefined){
+   if(process.env.FP_BROWSER_PERFIL_CASO!=="ARCHIVO_DIARIO_MANUAL_CAPACIDAD")throw Error();
+   const modulo=require("./perfilMuestreoBrowserPersonal");
+   modulo.casoActivo=modulo.crearPerfilCaso({perfil,emitir:dto=>emitir({...dto,shaFuente}),fallar:()=>{process.exitCode=process.exitCode||1;}});
+   process.once("beforeExit",()=>modulo.casoActivo.cerrar());
+   process.once("exit",()=>{if(!emitido){emitir(fallo());process.exitCode=process.exitCode||1;}});
+  }else{
+  await perfil.iniciar();
   const publicacion=crearCortePerfil({perfil,emitir:dto=>emitir({...dto,shaFuente}),fallar:()=>{process.exitCode=process.exitCode||1;}});
   process.once("beforeExit",()=>publicacion.finalizar());
   process.once("exit",()=>{if(!emitido){emitir(fallo());process.exitCode=process.exitCode||1;}});
+  }
  }catch{emitir(fallo());throw Error("PERFIL_MUESTREO_NO_DISPONIBLE");}
 }

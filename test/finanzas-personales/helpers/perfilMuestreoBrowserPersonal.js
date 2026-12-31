@@ -79,3 +79,13 @@ function crearCortePerfil({perfil,emitir,fallar,programar=setTimeout,cancelar=cl
  return{finalizar:()=>finalizar(),sinSalida:()=>!emitido};
 }
 module.exports={resumirPerfil,crearPerfilMuestreo,crearCortePerfil,CATEGORIAS,INTERVALO_US,VENTANA_MS,MAX_NODOS,MAX_MUESTRAS};
+
+// Mismo profiler y corte de 30s, activados al entrar al caso; no atribuye CPU exclusiva.
+function crearPerfilCaso({perfil,emitir,fallar,crearCorte=crearCortePerfil}){
+ let inicio=null,publicacion=null,cierre=null,usado=false;
+ const cerrar=()=>{if(cierre)return cierre;cierre=(async()=>{if(inicio)await inicio;if(!publicacion){fallar();emitir({disponible:false,codigo:"CASO_PERFIL_NO_EJECUTADO",certificaPruebas:false,autorizaProduccion:false});return;}await publicacion.finalizar();})();return cierre;};
+ async function ejecutar(fn){if(usado||cierre)throw Error("CASO_PERFIL_REPETIDO");usado=true;inicio=perfil.iniciar();await inicio;publicacion=crearCorte({perfil,emitir:dto=>emitir({...dto,caso:"ARCHIVO_DIARIO_MANUAL_CAPACIDAD",abarcaTodoEnsayo:false,atribuyeCaso:false}),fallar});try{return await fn();}finally{await cerrar();}}
+ return{ejecutar,cerrar};
+}
+module.exports.crearPerfilCaso=crearPerfilCaso;
+module.exports.casoActivo=null;
