@@ -34,6 +34,8 @@ function filtrar(rows,f){
 }
 async function buscar(usuarioId,f){
  if(!Number.isSafeInteger(f.pagina)||f.pagina<1||f.pagina>1000)throw new TypeError("Página inválida");
+ // La consulta conserva sus criterios aunque el llamador reutilice el objeto.
+ f={...f,q:String(f.q||"")};
  const fin=f.hasta?new Date(f.hasta):new Date("9999-12-31T23:59:59.998Z");
  if(f.hasta)fin.setUTCHours(23,59,59,999);
  const rows=await consultarPeriodo({usuarioId,
