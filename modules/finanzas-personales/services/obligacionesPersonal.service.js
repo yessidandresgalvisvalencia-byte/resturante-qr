@@ -22,8 +22,9 @@ function validarEntrada(input){
  }
  return r;
 }
-function evaluarEstado(h,input,ahora=new Date()){
- const r=validarEntrada(input),v=D.validar(h,ahora),base={soloLectura:true,afectaCaja:false,autorizaPago:false,ingresoGarantizado:false,obligacionYaReservada:"NO_VERIFICADO"};
+function evaluarEstado(h,input,ahora=new Date()){return evaluarNormalizado(h,validarEntrada(input),ahora);}
+function evaluarNormalizado(h,r,ahora){
+ const v=D.validar(h,ahora),base={soloLectura:true,afectaCaja:false,autorizaPago:false,ingresoGarantizado:false,obligacionYaReservada:"NO_VERIFICADO"};
  if(!v.autorizado)return{...base,respuesta:["🟡 No hay una evaluación financiera autorizada.",v.mensaje,"Acción: "+v.accion].join("\n"),estado:"FALTAN_DATOS",quePaso:"Hay una obligación de "+money(r.montoMinor)+".",porQue:v.mensaje,calculo:null,alternativas:[],recomendacion:null,motivo:v.codigo,accion:v.accion};
  const reserva=r.prestamoId?require("./reservaObligacionVerificadaPersonal.service").resolverReserva(h,r.prestamoId,ahora):null;
  if(r.prestamoId&&!reserva)return{...base,estado:"FALTAN_DATOS",motivo:"RESERVA_NO_VERIFICADA",respuesta:["🟡 No pude verificar esa obligación en los compromisos de esta consulta.","No la vinculé por nombre ni por monto.","Acción: revisa la deuda y su vencimiento antes de evaluar."].join("\n"),calculo:null,alternativas:[],recomendacion:null,quePaso:"Obligación identificada pendiente de verificación.",porQue:"No hay una reserva propia y consistente en este horizonte.",accion:"Revisa la deuda y su vencimiento."};
@@ -34,7 +35,7 @@ function evaluarEstado(h,input,ahora=new Date()){
  return{...base,...(reserva?{obligacionYaReservada:"VERIFICADA_EN_PLAN",reserva}:{}),respuesta:[(estado==="REQUIERE_PLAN"?"🔴":estado==="CUMPLIBLE"?"🟢":"🟡")+" Valor informado: "+money(monto)+".","Disponible libre verificado: "+money(disponible)+".",reserva?"Ya contemplado en el plan: "+money(reservado)+". Solo se compara el importe adicional; no significa pagado.":"Revisa si esta obligación ya está reservada; no se registra un pago.","Incluye impuestos y cargos en los importes; no se confirman exenciones.",...(mejor&&mejor.tipo!=="CONSERVAR"?["Alternativa según tus datos: "+mejor.tipo+"; no está confirmada por la contraparte."]:[]),"Acción: "+accion].join("\n"),estado,corte:v.datos.corte,quePaso:"Valor informado: "+money(monto)+(r.concepto?" por "+r.concepto:"")+".",porQue: reserva?"La reserva identificada ya se descontó en este mismo cálculo; no se libera su remanente ni aumenta Disponible Hoy.":"Comparación con el disponible libre verificado; no determina si esta obligación ya fue descontada.",calculo:{montoMinor:monto,disponibleMinor:disponible,faltanteMinor:faltante,...(reserva?{reservaAplicadaMinor:Math.min(monto,reservado),incrementalMinor:incremental(monto)}:{})},alternativas:alts,recomendacion:mejor,accion};
 }
 function crearEvaluador({obtener=home.obtener}={}){return async(usuarioId,input,{ahora=new Date()}={})=>{
- validarEntrada(input);if(!require("mongoose").isObjectIdOrHexString(usuarioId)||!(ahora instanceof Date)||!Number.isFinite(+ahora))throw falla("Usuario o fecha de consulta inválidos.");
- const corte=new Date(+ahora),h=await obtener(usuarioId,new Date(+corte));return evaluarEstado(h,input,corte);
+ const entrada=validarEntrada(input);if(!require("mongoose").isObjectIdOrHexString(usuarioId)||!(ahora instanceof Date)||!Number.isFinite(+ahora))throw falla("Usuario o fecha de consulta inválidos.");
+ const corte=new Date(+ahora),h=await obtener(usuarioId,new Date(+corte));return evaluarNormalizado(h,entrada,corte);
 };}
 module.exports={validarEntrada,evaluarEstado,crearEvaluador,evaluar:crearEvaluador()};
