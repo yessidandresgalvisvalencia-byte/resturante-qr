@@ -86,7 +86,8 @@ async function indicesAcotados(coleccion,comprobar=()=>{}){
 const {leerIndicesEnPares}=require("./lecturaIndicesRespaldoPersonal.service");
 async function catalogo(db,comprobar=()=>{}){
  comprobar();
- const rows=await db.listCollections({name:{$in:COLECCIONES}},{nameOnly:false,maxTimeMS:5000}).toArray();
+ let rows;try{rows=await db.listCollections({name:{$in:COLECCIONES}},{nameOnly:false,maxTimeMS:5000}).toArray();}
+ catch{throw problema("Catálogo de captura no disponible; conservar fuentes y archivos");}
  comprobar();
  if(rows.length!==COLECCIONES.length||rows.some(c=>c.type!=="collection"||Object.keys(c.options||{}).length))
   throw problema("Se requieren todas las colecciones ordinarias del alcance sin opciones especiales");
@@ -114,13 +115,15 @@ async function crearRespaldo({cliente,base,clave,retenerHasta,signal,presupuesto
    comprobar();
    const resultado=[];let bytes=0;
    for(const [i,nombre] of COLECCIONES.entries()){comprobar();
-    const cursor=db.collection(nombre).find({},{session,raw:true,limit:MAX_DOCS+1,maxTimeMS:5000}).sort({_id:1});
+    let cursor;try{cursor=db.collection(nombre).find({},{session,raw:true,limit:MAX_DOCS+1,maxTimeMS:5000}).sort({_id:1});}
+    catch{throw problema("No se pudo abrir lectura de captura; conservar fuentes y archivos");}
     const hash=crypto.createHash("sha256"),documentos=[];
     try{for await(const raw of cursor){comprobar();
      if(!Buffer.isBuffer(raw)||documentos.length>=MAX_DOCS)throw problema("Lectura de respaldo incompleta o no BSON");
      bytes+=raw.length;if(bytes>MAX_BYTES)throw problema("Respaldo supera capacidad verificable");
      hash.update(raw);documentos.push(raw.toString("base64"));comprobar();
-    }}finally{await cursor.close();}comprobar();
+    }}catch{throw problema("Lectura de captura no confirmada; conservar fuentes y archivos");}
+    finally{try{await cursor.close();}catch{throw problema("No se pudo cerrar lectura de captura; conservar fuentes y archivos");}}comprobar();
     resultado.push({nombre,indices:indices[i],documentos,hash:hash.digest("hex")});
    }
    colecciones=resultado;
