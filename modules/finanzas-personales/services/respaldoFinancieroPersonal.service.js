@@ -12,7 +12,8 @@ const COLECCIONES=Object.freeze([
 const VERSION_ACTUAL=39;
 const MAX_DOCS=5000,MAX_BYTES=16*1024*1024,AAD=Buffer.from("GRUK_PERSONAL_BACKUP_V1");
 const iso=s=>typeof s==="string"&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString()===s;
-const problema=m=>Object.assign(new Error(m),{code:"RESPALDO_PERSONAL_RECHAZADO"});
+const erroresPropios=new WeakSet();
+const problema=m=>{const e=Object.assign(new Error(m),{code:"RESPALDO_PERSONAL_RECHAZADO"});erroresPropios.add(e);return e;};
 const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
 function claveValida(clave){if(!Buffer.isBuffer(clave)||clave.length!==32)throw problema("Clave independiente de 32 bytes requerida");}
 function validarContenido(p){
@@ -122,7 +123,7 @@ async function crearRespaldo({cliente,base,clave,retenerHasta,signal,presupuesto
      if(!Buffer.isBuffer(raw)||documentos.length>=MAX_DOCS)throw problema("Lectura de respaldo incompleta o no BSON");
      bytes+=raw.length;if(bytes>MAX_BYTES)throw problema("Respaldo supera capacidad verificable");
      hash.update(raw);documentos.push(raw.toString("base64"));comprobar();
-    }}catch{throw problema("Lectura de captura no confirmada; conservar fuentes y archivos");}
+    }}catch(e){if(erroresPropios.has(e))throw e;throw problema("Lectura de captura no confirmada; conservar fuentes y archivos");}
     finally{try{await cursor.close();}catch{throw problema("No se pudo cerrar lectura de captura; conservar fuentes y archivos");}}comprobar();
     resultado.push({nombre,indices:indices[i],documentos,hash:hash.digest("hex")});
    }
