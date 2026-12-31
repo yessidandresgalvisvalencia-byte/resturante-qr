@@ -125,7 +125,7 @@ async function crearRespaldo({cliente,base,clave,retenerHasta,signal,presupuesto
    }
    colecciones=resultado;
   },{readConcern:{level:"snapshot"},readPreference:"primary"});
- }finally{await session.endSession();}comprobar();
+ }finally{try{await session.endSession();}catch{throw problema("No se pudo cerrar la sesión de captura; conservar fuentes y archivos");}}comprobar();
  if(antes!==await catalogo(db,comprobar))throw problema("El catálogo cambió durante la captura");
  const indicesFinales=await leerIndicesEnPares(db,COLECCIONES,c=>indicesAcotados(c,comprobar),comprobar);
  for(let i=0;i<COLECCIONES.length;i++)if(JSON.stringify(indices[i])!==JSON.stringify(indicesFinales[i]))
