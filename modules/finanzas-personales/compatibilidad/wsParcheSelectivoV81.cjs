@@ -10,4 +10,6 @@ function preparar(raw){
  const restaurado=structuredClone(c);restaurado.packages["node_modules/ws"]=original.packages["node_modules/ws"];assert.deepEqual(restaurado,original);
  return Buffer.from(JSON.stringify(c,null,2)+"\n");
 }
-module.exports={preparar,BASE,VERSION,INTEGRITY,hash};
+const CANDIDATO="eb2ba5c434269d481e41a34949b9ccf04f75d69ddaeed5dda9e78c61c9dbafa5";
+function normalizar(raw){assert.ok(Buffer.isBuffer(raw));const x=JSON.parse(raw);if(x.packages?.["node_modules/ws"]?.version!==VERSION)return null;assert.equal(hash(raw),CANDIDATO,"Candidato ws no verificado");Object.assign(x.packages["node_modules/ws"],{version:"8.23.2",resolved:"https://registry.npmjs.org/ws/-/ws-8.23.2.tgz",integrity:"sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g=="});const bytes=Buffer.from(JSON.stringify(x,null,2)+"\n");assert.equal(hash(bytes),BASE);assert.deepEqual(preparar(bytes),raw);return{bytes,prueba:{fuenteSHA256:BASE,candidatoSHA256:CANDIDATO,version:VERSION,certificaRuntime:false,autorizaProduccion:false}};}
+module.exports={preparar,normalizar,BASE,CANDIDATO,VERSION,INTEGRITY,hash};
