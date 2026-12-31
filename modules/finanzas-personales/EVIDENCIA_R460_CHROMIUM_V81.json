@@ -1,0 +1,536 @@
+{
+  "fecha": "2026-12-31",
+  "fuenteSHA": "4912d6bf8c5487785bff8759a02f21c451504b48",
+  "diagnosticos": [
+    {
+      "job": 163833149530,
+      "sha": "4912d6bf8c5487785bff8759a02f21c451504b48",
+      "ms": 103560.33189,
+      "estados": {
+        "EN_COLA": 0,
+        "EN_CURSO": 0,
+        "TERMINADO": 32,
+        "ERROR": 0,
+        "CANCELADO": 0
+      },
+      "http": {
+        "duracionObservadaMs": 103567.373926,
+        "iniciadas": 6544,
+        "terminadas": 6544,
+        "pendientesAlCorte": 0,
+        "maxPendientes": 13,
+        "grupos": [
+          {
+            "grupo": "GET OTRA_API",
+            "solicitudes": 1090,
+            "sumaMs": 30943.902595999865,
+            "maxMs": 306.13846000000194,
+            "p50Ms": 20.86185199999818,
+            "p95Ms": 67.6728030000013,
+            "estados": {
+              "2xx": 1060,
+              "CERRADA": 12,
+              "4xx": 18
+            }
+          },
+          {
+            "grupo": "GET RESUMEN",
+            "solicitudes": 183,
+            "sumaMs": 27189.11601099999,
+            "maxMs": 348.08403199999884,
+            "p50Ms": 130.20156299999508,
+            "p95Ms": 279.46154799999204,
+            "estados": {
+              "2xx": 161,
+              "CERRADA": 20,
+              "4xx": 2
+            }
+          },
+          {
+            "grupo": "GET HOME",
+            "solicitudes": 183,
+            "sumaMs": 25122.937312000016,
+            "maxMs": 310.06994900000427,
+            "p50Ms": 120.69860000000153,
+            "p95Ms": 251.36996100000397,
+            "estados": {
+              "2xx": 166,
+              "CERRADA": 16,
+              "4xx": 1
+            }
+          },
+          {
+            "grupo": "GET ESTATICO",
+            "solicitudes": 3961,
+            "sumaMs": 21781.61514999993,
+            "maxMs": 34.217076000000816,
+            "p50Ms": 3.8277840000009746,
+            "p95Ms": 15.661851999990176,
+            "estados": {
+              "5xx": 1,
+              "2xx": 3960
+            }
+          },
+          {
+            "grupo": "GET PATRIMONIO",
+            "solicitudes": 183,
+            "sumaMs": 20385.326328999843,
+            "maxMs": 301.83010600000125,
+            "p50Ms": 97.86372599999595,
+            "p95Ms": 206.24447799999325,
+            "estados": {
+              "2xx": 169,
+              "CERRADA": 13,
+              "4xx": 1
+            }
+          },
+          {
+            "grupo": "POST LOGIN",
+            "solicitudes": 79,
+            "sumaMs": 17171.367940999997,
+            "maxMs": 326.8078680000035,
+            "p50Ms": 214.05158800000208,
+            "p95Ms": 245.16938199999277,
+            "estados": {
+              "2xx": 78,
+              "4xx": 1
+            }
+          },
+          {
+            "grupo": "POST REGISTRO",
+            "solicitudes": 48,
+            "sumaMs": 10585.697128000005,
+            "maxMs": 268.39186199999995,
+            "p50Ms": 216.08051400000022,
+            "p95Ms": 255.5863690000001,
+            "estados": {
+              "2xx": 48
+            }
+          },
+          {
+            "grupo": "GET DIARIO",
+            "solicitudes": 183,
+            "sumaMs": 6262.432558000105,
+            "maxMs": 131.06935000000522,
+            "p50Ms": 30.901769000003696,
+            "p95Ms": 59.36771299999964,
+            "estados": {
+              "2xx": 182,
+              "4xx": 1
+            }
+          },
+          {
+            "grupo": "GET PRESTAMOS",
+            "solicitudes": 297,
+            "sumaMs": 4864.246100999959,
+            "maxMs": 117.53943599999911,
+            "p50Ms": 14.034488000001147,
+            "p95Ms": 29.802819999997155,
+            "estados": {
+              "4xx": 17,
+              "2xx": 279,
+              "CERRADA": 1
+            }
+          },
+          {
+            "grupo": "GET INTEGRIDAD",
+            "solicitudes": 182,
+            "sumaMs": 3080.9477249998636,
+            "maxMs": 59.43836200000078,
+            "p50Ms": 14.703733000002103,
+            "p95Ms": 29.96654700000363,
+            "estados": {
+              "2xx": 180,
+              "CERRADA": 1,
+              "4xx": 1
+            }
+          },
+          {
+            "grupo": "POST TRANSACCIONES",
+            "solicitudes": 52,
+            "sumaMs": 1593.940517999963,
+            "maxMs": 131.89611400000285,
+            "p50Ms": 22.989224999997532,
+            "p95Ms": 71.27190000000701,
+            "estados": {
+              "2xx": 50,
+              "4xx": 2
+            }
+          },
+          {
+            "grupo": "POST OTRA_API",
+            "solicitudes": 42,
+            "sumaMs": 1241.143917999976,
+            "maxMs": 115.66068899999664,
+            "p50Ms": 21.204083999997238,
+            "p95Ms": 83.87734700000146,
+            "estados": {
+              "2xx": 36,
+              "4xx": 4,
+              "5xx": 2
+            }
+          },
+          {
+            "grupo": "POST PRESTAMOS",
+            "solicitudes": 29,
+            "sumaMs": 662.0646559999968,
+            "maxMs": 84.46608299999934,
+            "p50Ms": 16.808419999999387,
+            "p95Ms": 72.02491600000212,
+            "estados": {
+              "5xx": 8,
+              "2xx": 20,
+              "4xx": 1
+            }
+          },
+          {
+            "grupo": "PATCH TRANSACCIONES",
+            "solicitudes": 9,
+            "sumaMs": 459.44851899999776,
+            "maxMs": 134.70844200000283,
+            "p50Ms": 37.708528999995906,
+            "p95Ms": 134.70844200000283,
+            "estados": {
+              "2xx": 8,
+              "4xx": 1
+            }
+          },
+          {
+            "grupo": "DELETE TRANSACCIONES",
+            "solicitudes": 4,
+            "sumaMs": 235.45242700001108,
+            "maxMs": 89.77956300000369,
+            "p50Ms": 36.91461900000286,
+            "p95Ms": 89.77956300000369,
+            "estados": {
+              "2xx": 4
+            }
+          },
+          {
+            "grupo": "GET TRANSACCIONES",
+            "solicitudes": 15,
+            "sumaMs": 229.41765299999315,
+            "maxMs": 37.19556500000181,
+            "p50Ms": 10.825267000000167,
+            "p95Ms": 37.19556500000181,
+            "estados": {
+              "2xx": 11,
+              "4xx": 4
+            }
+          },
+          {
+            "grupo": "DELETE PRESTAMOS",
+            "solicitudes": 1,
+            "sumaMs": 118.78787799999918,
+            "maxMs": 118.78787799999918,
+            "p50Ms": 118.78787799999918,
+            "p95Ms": 118.78787799999918,
+            "estados": {
+              "2xx": 1
+            }
+          },
+          {
+            "grupo": "PATCH PRESTAMOS",
+            "solicitudes": 3,
+            "sumaMs": 39.882376000001386,
+            "maxMs": 25.327942999996594,
+            "p50Ms": 7.956838999998581,
+            "p95Ms": 25.327942999996594,
+            "estados": {
+              "4xx": 1,
+              "2xx": 1,
+              "5xx": 1
+            }
+          }
+        ]
+      },
+      "casos": [
+        {
+          "nombre": "ARCHIVO_DIARIO_MANUAL_CAPACIDAD",
+          "ms": 13773.485016000006
+        },
+        {
+          "nombre": "CUENTA_POR_COBRAR_DECLARADA_VISIBLE_SIN_CAJA",
+          "ms": 12164.922356000003
+        },
+        {
+          "nombre": "CONTEXTO_RETIRO_DEUDA",
+          "ms": 11761.643927
+        },
+        {
+          "nombre": "RESTAURACION",
+          "ms": 8843.338649000001
+        },
+        {
+          "nombre": "CIERRE",
+          "ms": 6382.384288000005
+        }
+      ]
+    },
+    {
+      "job": 163833166172,
+      "sha": "4912d6bf8c5487785bff8759a02f21c451504b48",
+      "ms": 112440.857009,
+      "estados": {
+        "EN_COLA": 0,
+        "EN_CURSO": 0,
+        "TERMINADO": 32,
+        "ERROR": 0,
+        "CANCELADO": 0
+      },
+      "http": {
+        "duracionObservadaMs": 112449.080915,
+        "iniciadas": 6552,
+        "terminadas": 6552,
+        "pendientesAlCorte": 0,
+        "maxPendientes": 13,
+        "grupos": [
+          {
+            "grupo": "GET OTRA_API",
+            "solicitudes": 1098,
+            "sumaMs": 33692.759781999994,
+            "maxMs": 295.71684800001094,
+            "p50Ms": 23.261334999999235,
+            "p95Ms": 69.64670100000149,
+            "estados": {
+              "2xx": 1058,
+              "CERRADA": 22,
+              "4xx": 18
+            }
+          },
+          {
+            "grupo": "GET RESUMEN",
+            "solicitudes": 183,
+            "sumaMs": 30151.202791000098,
+            "maxMs": 344.35811400000057,
+            "p50Ms": 148.22095199999967,
+            "p95Ms": 291.35700799999177,
+            "estados": {
+              "2xx": 161,
+              "CERRADA": 20,
+              "4xx": 2
+            }
+          },
+          {
+            "grupo": "GET HOME",
+            "solicitudes": 183,
+            "sumaMs": 27591.80398200002,
+            "maxMs": 344.172238000001,
+            "p50Ms": 137.90215599999647,
+            "p95Ms": 256.7147899999982,
+            "estados": {
+              "2xx": 164,
+              "CERRADA": 18,
+              "4xx": 1
+            }
+          },
+          {
+            "grupo": "GET ESTATICO",
+            "solicitudes": 3961,
+            "sumaMs": 26212.595269000023,
+            "maxMs": 50.942933999998786,
+            "p50Ms": 4.770125000000917,
+            "p95Ms": 18.067711999989115,
+            "estados": {
+              "5xx": 1,
+              "2xx": 3960
+            }
+          },
+          {
+            "grupo": "GET PATRIMONIO",
+            "solicitudes": 183,
+            "sumaMs": 22178.398137999968,
+            "maxMs": 342.7327460000015,
+            "p50Ms": 111.01792600000044,
+            "p95Ms": 203.79659099999117,
+            "estados": {
+              "2xx": 167,
+              "CERRADA": 15,
+              "4xx": 1
+            }
+          },
+          {
+            "grupo": "POST LOGIN",
+            "solicitudes": 79,
+            "sumaMs": 19200.044972999967,
+            "maxMs": 264.72276099999726,
+            "p50Ms": 243.9235439999975,
+            "p95Ms": 260.9615780000022,
+            "estados": {
+              "2xx": 78,
+              "4xx": 1
+            }
+          },
+          {
+            "grupo": "POST REGISTRO",
+            "solicitudes": 48,
+            "sumaMs": 11956.906054000003,
+            "maxMs": 278.69405499999993,
+            "p50Ms": 247.61864700000024,
+            "p95Ms": 256.20841299999984,
+            "estados": {
+              "2xx": 48
+            }
+          },
+          {
+            "grupo": "GET DIARIO",
+            "solicitudes": 183,
+            "sumaMs": 6417.993068000009,
+            "maxMs": 104.81253599999764,
+            "p50Ms": 31.707218999999895,
+            "p95Ms": 59.89122299999872,
+            "estados": {
+              "2xx": 182,
+              "4xx": 1
+            }
+          },
+          {
+            "grupo": "GET PRESTAMOS",
+            "solicitudes": 298,
+            "sumaMs": 5208.532548000023,
+            "maxMs": 215.88670300000013,
+            "p50Ms": 15.852782999998453,
+            "p95Ms": 29.60734099999536,
+            "estados": {
+              "4xx": 17,
+              "2xx": 281
+            }
+          },
+          {
+            "grupo": "GET INTEGRIDAD",
+            "solicitudes": 181,
+            "sumaMs": 3464.2995060000285,
+            "maxMs": 66.95109100000082,
+            "p50Ms": 17.217287000006763,
+            "p95Ms": 33.3060289999994,
+            "estados": {
+              "2xx": 179,
+              "CERRADA": 1,
+              "4xx": 1
+            }
+          },
+          {
+            "grupo": "POST TRANSACCIONES",
+            "solicitudes": 52,
+            "sumaMs": 1660.4353529999098,
+            "maxMs": 106.6271979999874,
+            "p50Ms": 25.677448000002187,
+            "p95Ms": 97.72988199999963,
+            "estados": {
+              "2xx": 50,
+              "4xx": 2
+            }
+          },
+          {
+            "grupo": "POST OTRA_API",
+            "solicitudes": 42,
+            "sumaMs": 1156.4613019999379,
+            "maxMs": 171.84366299999238,
+            "p50Ms": 19.798985000001267,
+            "p95Ms": 51.538432000001194,
+            "estados": {
+              "2xx": 36,
+              "4xx": 4,
+              "5xx": 2
+            }
+          },
+          {
+            "grupo": "POST PRESTAMOS",
+            "solicitudes": 29,
+            "sumaMs": 564.9804930000046,
+            "maxMs": 75.80843699999969,
+            "p50Ms": 15.59197999999742,
+            "p95Ms": 44.04039300000295,
+            "estados": {
+              "5xx": 8,
+              "2xx": 20,
+              "4xx": 1
+            }
+          },
+          {
+            "grupo": "PATCH TRANSACCIONES",
+            "solicitudes": 9,
+            "sumaMs": 549.6241870000085,
+            "maxMs": 145.3528329999972,
+            "p50Ms": 44.179143000001204,
+            "p95Ms": 145.3528329999972,
+            "estados": {
+              "2xx": 8,
+              "4xx": 1
+            }
+          },
+          {
+            "grupo": "DELETE TRANSACCIONES",
+            "solicitudes": 4,
+            "sumaMs": 342.7731460000068,
+            "maxMs": 157.13903000000573,
+            "p50Ms": 38.361742000008235,
+            "p95Ms": 157.13903000000573,
+            "estados": {
+              "2xx": 4
+            }
+          },
+          {
+            "grupo": "GET TRANSACCIONES",
+            "solicitudes": 15,
+            "sumaMs": 230.80434200001037,
+            "maxMs": 36.31109099999594,
+            "p50Ms": 14.487562999998772,
+            "p95Ms": 36.31109099999594,
+            "estados": {
+              "2xx": 11,
+              "4xx": 4
+            }
+          },
+          {
+            "grupo": "PATCH PRESTAMOS",
+            "solicitudes": 3,
+            "sumaMs": 40.86835200000496,
+            "maxMs": 17.149157000007108,
+            "p50Ms": 14.439717999994173,
+            "p95Ms": 17.149157000007108,
+            "estados": {
+              "4xx": 1,
+              "2xx": 1,
+              "5xx": 1
+            }
+          },
+          {
+            "grupo": "DELETE PRESTAMOS",
+            "solicitudes": 1,
+            "sumaMs": 27.919459000000643,
+            "maxMs": 27.919459000000643,
+            "p50Ms": 27.919459000000643,
+            "p95Ms": 27.919459000000643,
+            "estados": {
+              "2xx": 1
+            }
+          }
+        ]
+      },
+      "casos": [
+        {
+          "nombre": "ARCHIVO_DIARIO_MANUAL_CAPACIDAD",
+          "ms": 14317.162129000004
+        },
+        {
+          "nombre": "CONTEXTO_RETIRO_DEUDA",
+          "ms": 13647.125295000003
+        },
+        {
+          "nombre": "CUENTA_POR_COBRAR_DECLARADA_VISIBLE_SIN_CAJA",
+          "ms": 13176.593171
+        },
+        {
+          "nombre": "RESTAURACION",
+          "ms": 9648.850129000002
+        },
+        {
+          "nombre": "CIERRE",
+          "ms": 7011.301145999998
+        }
+      ]
+    }
+  ],
+  "certificaProduccion": false
+}
