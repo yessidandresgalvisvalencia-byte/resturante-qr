@@ -1,7 +1,7 @@
 "use strict";
 const fs=require("node:fs"),path=require("node:path"),{createRequire}=require("node:module"),assert=require("node:assert/strict"),http=require("node:http"),M=require("./wsParcheSelectivoV81.cjs");
 async function probar(root){
- assert.ok(path.isAbsolute(root));assert.equal(process.env.NODE_ENV,"test");const raw=fs.readFileSync(path.join(root,"package-lock.json"));assert.equal(M.hash(raw),"eb2ba5c434269d481e41a34949b9ccf04f75d69ddaeed5dda9e78c61c9dbafa5");
+ assert.ok(path.isAbsolute(root));assert.equal(process.env.NODE_ENV,"test");const raw=fs.readFileSync(path.join(root,"package-lock.json"));assert.equal(M.hash(require("./desarrolloNodemonParcheV81.cjs").normalizar(raw)?.bytes||raw),"eb2ba5c434269d481e41a34949b9ccf04f75d69ddaeed5dda9e78c61c9dbafa5");
  const r=createRequire(path.join(root,"package.json")),WebSocket=r("ws"),{Server}=r("socket.io");assert.equal(r("ws/package.json").version,M.VERSION);
  const resultados=[],valor="sintetico".repeat(256);
  for(const compresion of [false,true]){

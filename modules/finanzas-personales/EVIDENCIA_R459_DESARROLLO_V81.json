@@ -1,0 +1,54 @@
+{
+  "fuenteSHA": "5d8941199bd4814b430d89db641f9073707c8515",
+  "fechaColombia": "2026-12-31",
+  "nodePruebas": "20.20.2",
+  "lockSHA256": "586cd5fd0c55010b481af7d60734bfda11dc4eccae62d346e4bb02965a10997d",
+  "auditCompleto": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 218,
+      "dev": 27,
+      "optional": 1,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 244
+    }
+  },
+  "suite": {
+    "tests": 5198,
+    "pass": 5189,
+    "fail": 0,
+    "skipped": 9,
+    "durationMs": 132413.693561
+  },
+  "dirigidasNuevas": {
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "skipped": 0,
+    "durationMs": 1201.900361
+  },
+  "smokeWs": {
+    "version": "8.23.4",
+    "compresion": [
+      false,
+      true
+    ],
+    "eco": true,
+    "red": "127.0.0.1"
+  },
+  "nodemon": {
+    "version": "3.1.15",
+    "prueba": "inicio y reinicio de proceso sintético al cambiar archivo vigilado",
+    "baseDatos": false
+  },
+  "ciRemoto": "pendiente del SHA publicado",
+  "autorizaProduccion": false
+}
