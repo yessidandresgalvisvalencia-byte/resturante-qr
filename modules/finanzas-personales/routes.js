@@ -177,7 +177,7 @@ router.get("/historial/buscar",async(req,res)=>{
   const pageSize=20,skip=(f.pagina-1)*pageSize;
   const [transacciones,prestamos]=await Promise.all([
    buscarTx?historial.buscar(usuarioId,f):[],
-   buscarPrestamos?Prestamo.find(loanFilter).sort({createdAt:-1,_id:-1}).skip(skip).limit(pageSize+1).select("_id direccion origenCuentaPorCobrar contraparte concepto principalMinor saldoMinor estado fechaInicio fechaVencimiento createdAt").lean():[]
+   buscarPrestamos?Prestamo.find(loanFilter).sort({fechaInicio:-1,_id:-1}).skip(skip).limit(pageSize+1).select("_id direccion origenCuentaPorCobrar contraparte concepto principalMinor saldoMinor estado fechaInicio fechaVencimiento createdAt").lean():[]
   ]);
   const items=[...transacciones.slice(0,pageSize).map(t=>({...t,clase:"MOVIMIENTO"})),...prestamos.slice(0,pageSize).map(p=>({...p,clase:"CUENTA_POR_COBRAR"}))].sort((a,b)=>new Date(b.fecha||b.fechaInicio)-new Date(a.fecha||a.fechaInicio));
   return res.json({ok:true,items, pagina:f.pagina,hayMas:transacciones.length>pageSize||prestamos.length>pageSize,soloLectura:true});
