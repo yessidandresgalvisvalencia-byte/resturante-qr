@@ -371,6 +371,29 @@ test("historial préstamos: consulta real, explain y fuentes intactas en MongoDB
    indices:(await Prestamo.collection.indexes()).map(x=>({key:x.key,name:x.name})),
    produccionVerificada:false,timeoutFisicoVerificado:false
   }));
+  // Sólo en la base de ensayo admitida: trabajo finito y deliberadamente lento.
+  // No failpoints, errores inyectados, killOp ni cambios de configuración del servidor.
+  const lenta=()=>consulta(20).where("$where").equals("function(){sleep(100);return true;}");
+  const control=lenta();
+  assert.equal(control.getOptions().maxTimeMS,5000);
+  // El control puede completar el trabajo finito; no modifica la consulta productiva.
+  const controlRows=await control.maxTimeMS(30000);
+  assert.deepEqual(controlRows.map(r=>String(r._id)),oraculo.slice(0,41).map(r=>String(r._id)));
+  const limitada=lenta();
+  assert.equal(limitada.getOptions().maxTimeMS,5000);
+  const inicio=performance.now();let codigoTimeout;
+  await assert.rejects(limitada.exec(),e=>{
+   codigoTimeout=e.code;
+   return e.code===50&&/time limit|maxTimeMS|timed out/i.test(e.message);
+  });
+  const transcurridoMs=Math.round(performance.now()-inicio);
+  assert.equal(await foto(),antes,"El timeout físico conserva todas las fuentes");
+  assert.deepEqual((await consulta(20)).map(r=>String(r._id)),oraculo.slice(0,41).map(r=>String(r._id)));
+  console.log("FP_HISTORIAL_TIMEOUT_FISICO",JSON.stringify({
+   codigo:codigoTimeout,maxTimeMS:5000,transcurridoMs,
+   controlCompleto:true,fuentesIntactas:true,consultaPosteriorCompleta:true,
+   soloEnsayoConPredicadoLento:true,deadlineHttpVerificado:false
+  }));
   // No limpieza: sólo nuevas identidades sintéticas dentro de la base local admitida.
  }finally{await mongoose.disconnect();}
 });
