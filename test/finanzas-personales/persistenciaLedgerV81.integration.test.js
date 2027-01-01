@@ -327,3 +327,50 @@ test("integración MongoDB V81: reintentos, concurrencia e integridad", {skip:!c
   await mongoose.disconnect();
  }
 });
+
+
+test("historial préstamos: consulta real, explain y fuentes intactas en MongoDB aislado", {skip:!configurada},async()=>{
+ const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
+ const ruta=fs.readFileSync(path.join(__dirname,"../../modules/finanzas-personales/routes.js"),"utf8");
+ const fragmentos=ruta.match(/Prestamo\.find\(loanFilter\)[^\n]+?\.lean\(\)/g);
+ assert.equal(fragmentos?.length,1,"La consulta real debe identificarse sin sustituirla por una copia");
+ await mongoose.connect(uri,{serverSelectionTimeoutMS:10000});
+ try{
+  const Prestamo=require("../../modules/finanzas-personales/models/prestamoPersonal.model");
+  await Prestamo.init();
+  const usuarioId=new mongoose.Types.ObjectId(),ajeno=new mongoose.Types.ObjectId();
+  const propios=Array.from({length:60},(_,i)=>({
+   _id:new mongoose.Types.ObjectId(),usuarioId,direccion:"POR_COBRAR",origenCuentaPorCobrar:"PRESTAMO",
+   contraparte:"Fixture aislado",concepto:"Medición sintética",principalMinor:1000,saldoMinor:1000,estado:"ACTIVO",
+   fechaInicio:new Date(Date.UTC(2026,10,1+Math.floor(i/3))),createdAt:new Date(Date.UTC(2026,11,30-i%20))
+  }));
+  const externos=Array.from({length:4},()=>({...propios[0],_id:new mongoose.Types.ObjectId(),usuarioId:ajeno,fechaInicio:new Date("2027-01-01T12:00:00Z")}));
+  await Prestamo.collection.insertMany([...propios,...externos].reverse());
+  const filtro={usuarioId:{$in:[usuarioId,ajeno]}};
+  const foto=async()=>JSON.stringify(await Prestamo.collection.find(filtro).sort({_id:1}).toArray());
+  const antes=await foto();
+  const consulta=(skip)=>vm.runInNewContext(fragmentos[0],{Prestamo,loanFilter:{usuarioId,direccion:"POR_COBRAR"},skip,pageSize:20});
+  const oraculo=[...propios].sort((a,b)=>+b.fechaInicio-+a.fechaInicio||String(b._id).localeCompare(String(a._id)));
+  for(const skip of [0,20,40]){
+   const q=consulta(skip);
+   assert.equal(q.getOptions().maxTimeMS,5000);
+   const rows=await q;
+   assert.deepEqual(rows.map(r=>String(r._id)),oraculo.slice(0,skip+21).map(r=>String(r._id)));
+   assert.ok(rows.every(r=>!externos.some(x=>String(x._id)===String(r._id))));
+  }
+  const plan=await consulta(20).explain("executionStats");
+  assert.equal(plan.executionStats.executionSuccess,true);
+  assert.equal(plan.executionStats.nReturned,41);
+  for(const campo of ["totalKeysExamined","totalDocsExamined","executionTimeMillis"])
+   assert.ok(Number.isSafeInteger(plan.executionStats[campo])&&plan.executionStats[campo]>=0);
+  assert.equal(await foto(),antes,"Consulta y explain deben preservar todas las fuentes sintéticas");
+  console.log("FP_HISTORIAL_PRESTAMOS_EXPLAIN",JSON.stringify({
+   fuente:process.env.GITHUB_SHA||"LOCAL",sintetico:true,documentos:64,prefijo:41,
+   nReturned:plan.executionStats.nReturned,totalKeysExamined:plan.executionStats.totalKeysExamined,
+   totalDocsExamined:plan.executionStats.totalDocsExamined,executionTimeMillis:plan.executionStats.executionTimeMillis,
+   indices:(await Prestamo.collection.indexes()).map(x=>({key:x.key,name:x.name})),
+   produccionVerificada:false,timeoutFisicoVerificado:false
+  }));
+  // No limpieza: sólo nuevas identidades sintéticas dentro de la base local admitida.
+ }finally{await mongoose.disconnect();}
+});
