@@ -177,11 +177,11 @@ router.get("/historial/buscar",async(req,res)=>{
   const pageSize=20,skip=(f.pagina-1)*pageSize;
   const [transacciones,prestamos]=await Promise.all([
    buscarTx?historial.buscar(usuarioId,f,{prefijo:true}):[],
-   buscarPrestamos?Prestamo.find(loanFilter).sort({fechaInicio:-1,_id:-1}).limit(skip+pageSize+1).select("_id direccion origenCuentaPorCobrar contraparte concepto principalMinor saldoMinor estado fechaInicio fechaVencimiento createdAt").lean():[]
+   buscarPrestamos?Prestamo.find(loanFilter).sort({fechaInicio:-1,_id:-1}).limit(skip+pageSize+1).maxTimeMS(5000).select("_id direccion origenCuentaPorCobrar contraparte concepto principalMinor saldoMinor estado fechaInicio fechaVencimiento createdAt").lean():[]
   ]);
   const items=[...transacciones.map(t=>({...t,clase:"MOVIMIENTO"})),...prestamos.map(p=>({...p,clase:"CUENTA_POR_COBRAR"}))].sort((a,b)=>new Date(b.fecha||b.fechaInicio)-new Date(a.fecha||a.fechaInicio)||String(b._id).localeCompare(String(a._id))||a.clase.localeCompare(b.clase)).slice(skip,skip+pageSize+1);
   return res.json({ok:true,items:items.slice(0,pageSize), pagina:f.pagina,hayMas:items.length>pageSize,soloLectura:true});
- }catch(e){console.error("[HISTORIAL_PERSONAL_BUSCAR]",e);return res.status(500).json({ok:false,error:"No fue posible buscar en el historial"});}
+ }catch(e){console.error("[HISTORIAL_PERSONAL_BUSCAR]","LECTURA_NO_CONFIRMADA");return res.status(500).json({ok:false,error:"No fue posible buscar en el historial"});}
 });
 router.get("/prestamos",async(req,res)=>{const Prestamo=require("./models/prestamoPersonal.model");const prestamos=await Prestamo.find({usuarioId:req.personalAuth.userId}).sort({estado:1,fechaVencimiento:1,createdAt:-1}).lean();return res.json({ok:true,prestamos});});
 router.post("/prestamos",async(req,res)=>{
