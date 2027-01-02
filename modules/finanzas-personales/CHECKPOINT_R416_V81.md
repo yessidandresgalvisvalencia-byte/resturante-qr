@@ -1,0 +1,18 @@
+# Checkpoint R416 — casos negativos JWT del recibo
+29-dic-2026 Colombia. Padre e2f2864270ed708096458d67ac66814ae86af0c1; PR389 abierto en integration/fp-hormiga-clasificacion-credito-v81 hacia feature/finanzas-personales base1bc33d8518ef7f3d319f98126cbc87540a47fba4. Leídos #389,#407,R415,helper remoto y logs de jobs fallidos antes de actuar. Instrucciones de proyecto recibidas; no depender de HEAD/índice local heredado.
+
+## Resultado real R415
+CI padre NO completamente verde. V81 push52484915923 falla dos jobs: original162368381266 navegador30pass/0fail/3cancel por timeout120s; candidato162368380601 navegador26pass/0fail/7cancel por mismo presupuesto. Ambos terminaron preflight16/16pass,0fail/cancel y contienen FP_RECIBO_SESION_HTTP_JWT_MONGO_R415 con router/JWT/entitlement/Mongo reales,propio200,ajeno404,sinToken401,query400,cero escrituras y BSON intacto. Por tanto el ensayo HTTP de recibo sí se verificó, pero NO toda aceptación/CI del HEAD.
+V81 PR52484926461, Seguridad push52484915902/PR52484926458 y Gate52484926477 success. Sin retry ni modificación de budgets/casos/auth/gates. Los timeouts históricos siguen sin causa raíz acreditada, no se atribuye remediación por resultados verdes posteriores. #407 abierto actualizado2026-10-21, sin evidencia externa nueva.
+
+## Lote y aceptación
+Se amplía sólo el ensayo HTTP sintético existente: JWT real firmado para expiración pasada,tokenVersion distinto del vigente,scope ajeno,audience ajena,issuer ajeno,algoritmo HS384 no permitido,firma ajena. Cada caso exige401,Cache-Control no-store,ok:false y ningún recibo. El conjunto conserva comprobaciones finales de cero escrituras y BSON intacto en sesiones/contexto/identidades/suscripciones.
+No se simula la verificación, no se cambia producción ni la política de autenticación. Siete casos negativos nuevos requieren marcador FP_RECIBO_JWT_NEGATIVOS_R416 en CI; NO están aprobados hasta ejecución nativa. Marcador de R415 y asserts existentes permanecen obligatorios. Sólo datos/secretos sintéticos, base exacta loopback previamente autorizada y rol app limitado. Ningún dato real ni token de producción.
+Local:23/23pass,0fail/cancelled/skipped,392.463018ms en handler/cierre/repositorio existentes; sintaxis del helper correcta. Estas regresiones no sustituyen siete casos nativos nuevos. No Mongo/docker local.
+No contar este lote de pruebas como bloque funcional completo de la aplicación ni afirmar UI/recuperación end-to-end terminadas.
+
+## Plan recuperable
+Primero verificar CI del SHA de este checkpoint (pie R416 del PR), leer ambos marcadores y conservar fallos. Si aparecen aserciones nuevas fallidas corregir causa demostrada; no retry ciego ni quitar casos/ampliar presupuestos para buscar verde.
+Luego diagnosticar el timeout del navegador con hipótesis basada en timings existentes y sin repetir instrumentación sin propósito. Completar recuperación UI durable por solicitud original, emisión/cierre HTTP y confirmación, ausencia NO_VERIFICADO sin reenvío automático, presupuesto total transaccional/resultado incierto/multiproceso,captura/turnos/recibos.
+Gasto inteligente ya revisado R408-R415; no duplicar. #407/custodio independiente real,backup durable/retención/acceso y restauración aislada RPO/RTO,roles/índices productivos,seguridad/aislamiento/migración/dispositivos pendientes. Sin certificados externos ni garantías absolutas.
+Publicación sólo helper y checkpoint personales mediante árbol/padre remoto y expected_sha/force:false. Sin merge feature,main,Empresarial,Blushéa,Render,datos reales,borrados/restauraciones destructivas,costos/servicios nuevos. Mantener evidencia de fallos y SHA exactos; CI nueva no hereda aprobación del padre.

@@ -1,0 +1,201 @@
+{
+  "revision": "r231",
+  "corteColombia": "2026-12-10",
+  "headInicial": "96629857cb5c8069a570adb8e92cf85d7e61fdbb",
+  "arbolInicial": "22975c3b1f3fc1ee89e2d22f3dd792a0af522716",
+  "base": "feature/finanzas-personales",
+  "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "rama": "integration/fp-hormiga-clasificacion-credito-v81",
+  "sourceSha": "3fd0ee2860975b9d3356fbd2bca60b90d121003e",
+  "sourceTree": "f5ab26676f0f81cf8af49abddb3210136e41a6bb",
+  "bloques": 1,
+  "local": {
+    "dirigidas": {
+      "aprobadas": 6,
+      "omitidas": 0,
+      "fallos": 0
+    },
+    "modulo": {
+      "aprobadas": 2430,
+      "omitidas": 9,
+      "fallos": 0,
+      "duracionMs": 27899.910777
+    },
+    "ciPersonal": {
+      "aprobadas": 349,
+      "omitidas": 4,
+      "fallos": 0,
+      "duracionMs": 1865.407082
+    }
+  },
+  "runs": [
+    {
+      "id": 48585848826,
+      "sha": "3fd0ee2860975b9d3356fbd2bca60b90d121003e",
+      "name": "GRUK Finanzas Personales - Seguridad y Pruebas",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48585848826"
+    },
+    {
+      "id": 48585848807,
+      "sha": "3fd0ee2860975b9d3356fbd2bca60b90d121003e",
+      "name": "Finanzas Personales V81 - Precision e Integridad",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48585848807"
+    }
+  ],
+  "jobs": [
+    {
+      "id": 149291931505,
+      "name": "probar-parches-http-v81",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149291931841,
+      "name": "mongo-privileges-v81",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149291931881,
+      "name": "probar-parche-proxy-v81",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149291931996,
+      "name": "browser-recuperacion-personal-v81",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149291932002,
+      "name": "mongo-integration-v81",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149291932089,
+      "name": "redis-integration-v81",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149291932155,
+      "name": "evaluar-remediacion-restante-v81",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149291932477,
+      "name": "test-v81",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149291933424,
+      "name": "auditoria-dependencias",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149291934041,
+      "name": "concurrencia-mongo",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149291934085,
+      "name": "auditoria-desarrollo",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149291934094,
+      "name": "pruebas-financieras",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "remoto": {
+    "jobsAprobados": 12,
+    "intento": 1,
+    "mongoAutorizado": {
+      "job": 149291931841,
+      "aprobadas": 111,
+      "omitidas": 0,
+      "fallos": 0,
+      "duracionMs": 71171.814305
+    },
+    "browserBackend": {
+      "aprobadas": 33,
+      "omitidas": 0,
+      "fallos": 0,
+      "duracionMs": 89713.13868
+    },
+    "modulo": {
+      "aprobadas": 2430,
+      "omitidas": 9,
+      "fallos": 0
+    },
+    "nucleo": {
+      "aprobadas": 85,
+      "omitidas": 0,
+      "fallos": 0
+    },
+    "contratos": {
+      "aprobadas": 61,
+      "omitidas": 0,
+      "fallos": 0
+    }
+  },
+  "muestra": {
+    "colecciones": 68,
+    "documentos": 34,
+    "propietarios": 2,
+    "compensaciones": 3,
+    "saldoCuentasMinor": "16300",
+    "estadoGastoMinor": 800,
+    "anulado": false,
+    "autorizaOperar": false,
+    "originalGastoMinor": 1000,
+    "bsonCompletoVerificado": true,
+    "reintentosSinDuplicacion": true
+  },
+  "ensayo": {
+    "bytes": 91690,
+    "capturaMs": 94,
+    "restauracionMs": 1005,
+    "edadRespaldoMs": 1067,
+    "custodiaIndependiente": false,
+    "rpoProduccion": false,
+    "cuarentena": true,
+    "habilitaProduccion": false
+  },
+  "gate407": {
+    "issue": "open",
+    "comentarios": 4,
+    "enforceSalida": 1,
+    "hallazgosPatrones": 0,
+    "evidenciaIndependientePendiente": true
+  },
+  "workflowsModificados": false,
+  "limitesModificados": false,
+  "aplicacionModificada": false,
+  "dependenciasModificadas": false,
+  "datosRealesModificados": false,
+  "renderDesplegado": false,
+  "mergeFeature": false,
+  "mergeMain": false,
+  "aceptacionGlobal": false,
+  "limites": [
+    "Muestra sintética no cubre toda la aplicación/históricos ni todos los flujos",
+    "Sin custodia, retención/acceso/llaves independientes ni RPO/RTO productivos",
+    "Roles/índices de producción,#407,dispositivos/carga/compatibilidad y2 moderadas dev pendientes"
+  ]
+}

@@ -2,14 +2,24 @@ name: Finanzas Personales V81 - Precision e Integridad
 on:
   workflow_dispatch:
   push:
-    branches: [feature/finanzas-personales]
+    branches: [feature/finanzas-personales, integration/fp-hormiga-clasificacion-credito-v81]
     paths:
+      - 'modules/finanzas-personales/compatibilidad/**'
+      - 'modules/finanzas-personales/services/**'
       - 'modules/finanzas-personales/services/*V81.service.js'
       - 'modules/finanzas-personales/routes.js'
+      - 'modules/finanzas-personales/server.js'
+      - 'scripts/provision-personal-mongo.js'
+      - 'scripts/audit-personal-mongo-privileges.js'
+      - 'scripts/gruk-personal-ledger-mutability-audit.js'
+      - 'test/gruk/ledger-personal-mutabilidad-auditoria.test.js'
       - 'public/finanzas-personales.js'
+      - 'public/finanzas-personales-*.js'
+      - 'public/finanzas-personales.css'
       - 'public/finanzas-personales.html'
       - 'modules/finanzas-personales/services/homePersonal.service.js'
       - 'modules/finanzas-personales/services/flujoCajaPersonal.service.js'
+      - 'modules/finanzas-personales/services/migracionLedgerPersonal.service.js'
       - 'modules/finanzas-personales/models/TransaccionPersonal.js'
       - 'modules/finanzas-personales/models/reservaCuotaRecurrente.model.js'
       - 'modules/finanzas-personales/services/consultaPersonal.service.js'
@@ -35,6 +45,7 @@ on:
       - 'modules/finanzas-personales/models/*V81.model.js'
       - 'test/finanzas-personales/**'
       - 'modules/finanzas-personales/security/**'
+      - 'modules/finanzas-personales/realtime/**'
       - 'modules/finanzas-personales/services/decisionProof*.service.js'
       - 'modules/finanzas-personales/services/auditoria*.service.js'
       - 'modules/finanzas-personales/services/anclaDecisionMongo.service.js'
@@ -51,12 +62,22 @@ on:
       - 'package-lock.json'
   pull_request:
     paths:
+      - 'modules/finanzas-personales/compatibilidad/**'
+      - 'modules/finanzas-personales/services/**'
       - 'modules/finanzas-personales/services/*V81.service.js'
       - 'modules/finanzas-personales/routes.js'
+      - 'modules/finanzas-personales/server.js'
+      - 'scripts/provision-personal-mongo.js'
+      - 'scripts/audit-personal-mongo-privileges.js'
+      - 'scripts/gruk-personal-ledger-mutability-audit.js'
+      - 'test/gruk/ledger-personal-mutabilidad-auditoria.test.js'
       - 'public/finanzas-personales.js'
+      - 'public/finanzas-personales-*.js'
+      - 'public/finanzas-personales.css'
       - 'public/finanzas-personales.html'
       - 'modules/finanzas-personales/services/homePersonal.service.js'
       - 'modules/finanzas-personales/services/flujoCajaPersonal.service.js'
+      - 'modules/finanzas-personales/services/migracionLedgerPersonal.service.js'
       - 'modules/finanzas-personales/models/TransaccionPersonal.js'
       - 'modules/finanzas-personales/models/reservaCuotaRecurrente.model.js'
       - 'modules/finanzas-personales/services/consultaPersonal.service.js'
@@ -82,6 +103,7 @@ on:
       - 'modules/finanzas-personales/models/*V81.model.js'
       - 'test/finanzas-personales/**'
       - 'modules/finanzas-personales/security/**'
+      - 'modules/finanzas-personales/realtime/**'
       - 'modules/finanzas-personales/services/decisionProof*.service.js'
       - 'modules/finanzas-personales/services/auditoria*.service.js'
       - 'modules/finanzas-personales/services/anclaDecisionMongo.service.js'
@@ -162,7 +184,7 @@ jobs:
       - name: Verificar contratos de seguridad y despliegue V81
         if: success() || failure()
         run: |
-          node --test test/gruk/decision-proof-chain-integrity.test.js test/gruk/decision-proof-external-anchor.test.js test/gruk/decision-proof-db-privileges.test.js test/gruk/decision-proof-custodian-input.test.js test/gruk/package-lock-contract.test.js test/gruk/shared-entrypoint-contract.test.js test/gruk/v81-ci-coverage-contract.test.js
+          node --test test/gruk/ledger-personal-mutabilidad-auditoria.test.js test/gruk/decision-proof-chain-integrity.test.js test/gruk/decision-proof-external-anchor.test.js test/gruk/decision-proof-db-privileges.test.js test/gruk/decision-proof-custodian-input.test.js test/gruk/package-lock-contract.test.js test/gruk/shared-entrypoint-contract.test.js test/gruk/v81-ci-coverage-contract.test.js test/gruk/frontend-version-aislamiento-personal.test.js test/gruk/hormiga-version-javascript-personal.test.js
       - name: Exigir cero vulnerabilidades de produccion
         run: npm audit --omit=dev --audit-level=low
   probar-parche-proxy-v81:
@@ -203,7 +225,7 @@ jobs:
           npm audit --omit=dev --json > /tmp/audit-parche-v81.json || true
           node -e 'const a=require("/tmp/audit-parche-v81.json"); if(a.vulnerabilities?.["proxy-addr"]) throw new Error("proxy-addr sigue vulnerable"); console.log("Sin alerta proxy-addr en auditoria temporal")'
   probar-parches-http-v81:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -217,10 +239,26 @@ jobs:
       - name: Evaluar actualizaciones HTTP exclusivamente en runner
         shell: bash
         run: |
-          npm pkg set 'dependencies.axios=1.20.0' 'dependencies.multer=^2.3.0' 'overrides.form-data=4.0.6'
+          npm pkg set 'dependencies.axios=1.23.0' 'dependencies.multer=^2.3.0' 'overrides.form-data=4.0.6'
           npm install --package-lock-only --ignore-scripts
           npm ci --ignore-scripts
-          node -e 'for(const [name,version] of [["axios","1.20.0"],["multer",require("multer/package.json").version],["form-data","4.0.6"]]) {const v=require(name+"/package.json").version;if(v!==version)throw Error(name+" "+v);if(name==="multer" && !/^2\.(?:[3-9]|[1-9][0-9]+)\./.test(v))throw Error("Multer fuera de 2.3+: "+v);console.log("Version temporal confirmada",name,v)}'
+          node -e 'for(const [name,version] of [["axios","1.23.0"],["multer",require("multer/package.json").version],["form-data","4.0.6"]]) {const v=require(name+"/package.json").version;if(v!==version)throw Error(name+" "+v);if(name==="multer" && !/^2\.(?:[3-9]|[1-9][0-9]+)\./.test(v))throw Error("Multer fuera de 2.3+: "+v);console.log("Version temporal confirmada",name,v)}'
+      - name: Preparar lock base candidato exacto para backend Personal
+        run: |
+          node modules/finanzas-personales/compatibilidad/prepararLockBaseV81.cjs "$GITHUB_WORKSPACE"
+          npm ci --ignore-scripts
+      - name: Preparar Mongoose selectivo exclusivamente en runner candidato
+        env:
+          NODE_ENV: test
+          FP_MONGOOSE_CANDIDATO_PRUEBA: SOLO_COPIA_PERSONAL
+        run: |
+          node modules/finanzas-personales/compatibilidad/entornoCandidatoMongooseV81.cjs APLICAR
+          npm ci --ignore-scripts
+      - name: Verificar procedencia y delta del candidato antes de pruebas
+        env:
+          FP_CANDIDATO_PERFIL: MONGOOSE_9135_SELECTIVO_R440
+          FP_CANDIDATO_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: node modules/finanzas-personales/compatibilidad/entornoCandidatoMongooseV81.cjs PRE
       - name: Comprobar sintaxis y motor financiero V81
         run: |
           npm run check:syntax
@@ -237,7 +275,74 @@ jobs:
         shell: bash
         run: |
           npm audit --omit=dev --json > /tmp/http-v81-audit.json || true
-          node -e 'const a=require("/tmp/http-v81-audit.json");for(const n of ["axios","multer","form-data"])if(a.vulnerabilities?.[n])throw Error("Persiste vulnerabilidad: "+n);console.log("Sin alertas directas para axios, multer y form-data")'
+          node -e 'const a=require("/tmp/http-v81-audit.json");for(const n of ["axios","multer","form-data","mongoose"])if(a.vulnerabilities?.[n])throw Error("Persiste vulnerabilidad: "+n);console.log("Sin alertas directas para axios, multer, form-data y mongoose")'
+      - name: "Candidato Axios - Arrancar MongoDB con autorización en contenedor independiente"
+        run: |
+          docker run -d --rm --name mongo-v81-auth-candidato -p 127.0.0.1:27018:27018 \
+            --user mongodb --entrypoint bash mongo:7 -c \
+            'head -c 756 /dev/urandom | base64 > /tmp/gruk-test-key; chmod 400 /tmp/gruk-test-key; exec mongod --port 27018 --replSet rs0 --auth --keyFile /tmp/gruk-test-key --bind_ip_all'
+          for i in $(seq 1 45); do
+            if docker exec mongo-v81-auth-candidato mongosh --quiet --port 27018 \
+              --eval 'db.adminCommand({ping:1})' >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          docker exec mongo-v81-auth-candidato mongosh --quiet --port 27018 \
+            --eval 'rs.initiate({_id:"rs0",members:[{_id:0,host:"127.0.0.1:27018"}]})'
+          for i in $(seq 1 45); do
+            if docker exec mongo-v81-auth-candidato mongosh --quiet --port 27018 \
+              --eval 'db.hello().isWritablePrimary' | grep -q true; then break; fi
+            sleep 1
+          done
+          docker exec mongo-v81-auth-candidato mongosh --quiet --port 27018 \
+            --eval 'db.getSiblingDB("admin").createUser({user:"gruk_test_root",pwd:"gruk_test_root_local_only",roles:["root"]})'
+      - name: "Candidato Axios - Probar privilegios efectivos y rechazos reales de MongoDB"
+        env:
+          GRUK_V81_TEST_MONGO_AUTH_URI: mongodb://127.0.0.1:27018/gruk_v81_test_privilegios
+          GRUK_REQUIRE_PRIVILEGIOS_MONGO_TEST: "1"
+        run: node --test test/gruk/ledger-personal-db-privileges.test.js test/finanzas-personales/privilegiosLedgerMongoV81.integration.test.js
+      - name: "Candidato Axios - Instalar Chromium para navegador contra backend autorizado"
+        run: |
+          npm install --ignore-scripts --no-save --package-lock=false --prefix "$RUNNER_TEMP/fp-browser-backend" playwright@1.62.1
+          "$RUNNER_TEMP/fp-browser-backend/node_modules/.bin/playwright" install --with-deps chromium
+      - name: "Candidato - Probar resets de transporte Chromium sin reenvío"
+        env:
+          NODE_ENV: test
+          FP_BROWSER_SELECTOR_PRUEBA: SOLO_LOOPBACK_SINTETICO
+          FP_SELECTOR_EVIDENCE_DIR: ${{ runner.temp }}/fp-selector-http
+          FP_BROWSER_TRANSPORTE_PRUEBA: SOLO_LOOPBACK_SINTETICO
+          FP_PLAYWRIGHT_MODULE: ${{ runner.temp }}/fp-browser-backend/node_modules/playwright
+        run: node --test test/finanzas-personales/browser/transporte-rutas.browser.cjs test/finanzas-personales/browser/selector-base.browser.cjs test/finanzas-personales/browser/cierre-sesion-locks.browser.cjs
+      - name: "Candidato - Conservar selector personal verificado"
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selector-personal-http-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/fp-selector-http
+          retention-days: 7
+      - name: "Candidato Axios - Probar navegador contra rutas reales y MongoDB autorizado"
+        env:
+          NODE_ENV: test
+          FP_BROWSER_BACKEND_MONGO_URI: mongodb://127.0.0.1:27018/gruk_v81_test_browser_personal
+          FP_PLAYWRIGHT_MODULE: ${{ runner.temp }}/fp-browser-backend/node_modules/playwright
+        run: node --test test/finanzas-personales/browser/backend-recuperacion.browser.cjs
+      # Aislar el catálogo/carga del ensayo adicional del benchmark HTTP protegido.
+      - name: "Candidato Axios - Probar preflight de índice legado con lector real sin migración"
+        if: ${{ !cancelled() }}
+        env:
+          NODE_ENV: test
+          GRUK_REQUIRE_PREFLIGHT_INDICE_TEST: "1"
+          GRUK_PREFLIGHT_INDICE_TEST_CONFIRM: SOLO_PRUEBAS_SINTETICAS
+          GRUK_PREFLIGHT_INDICE_TEST_URI: mongodb://127.0.0.1:27018/gruk_v81_restore_test_3220000000000000
+        run: node --test test/finanzas-personales/integracion/preflight-indice-legado.mongo.cjs
+      - name: Verificar procedencia y delta del candidato despues del backend
+        if: ${{ !cancelled() }}
+        env:
+          FP_CANDIDATO_PERFIL: MONGOOSE_9135_SELECTIVO_R440
+          FP_CANDIDATO_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: node modules/finanzas-personales/compatibilidad/entornoCandidatoMongooseV81.cjs POST
+      - name: "Candidato Axios - Limpiar MongoDB con autorización"
+        if: always()
+        run: docker rm -f mongo-v81-auth-candidato || true
   evaluar-remediacion-restante-v81:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -250,6 +355,67 @@ jobs:
           node-version: '20'
       - name: Instalar dependencias fijadas
         run: npm ci --ignore-scripts
+      - name: Ensayar semver 7.8.6 solo en copia Personal aislada
+        shell: bash
+        run: |
+          candidate="$RUNNER_TEMP/fp-semver-786"
+          mkdir "$candidate"
+          git archive HEAD | tar -x -C "$candidate"
+          node modules/finanzas-personales/compatibilidad/semverParcheAisladoV81.cjs preparar "$candidate"
+          set +e
+          npm audit --omit=dev --json > "$candidate/semver-audit-original.json"
+          audit_status=$?
+          set -e
+          test "$audit_status" -le 1
+          cd "$candidate"
+          npm ci --ignore-scripts
+          set +e
+          npm audit --omit=dev --json > semver-audit-candidato.json
+          audit_status=$?
+          set -e
+          test "$audit_status" -le 1
+          node modules/finanzas-personales/compatibilidad/semverParcheAisladoV81.cjs verificar "$candidate" semver-audit-candidato.json > semver-verificacion.json
+          node -e 'const p=require("./modules/finanzas-personales/compatibilidad/semverParcheAisladoV81.cjs"); p.auditoria(require("./semver-audit-original.json"));'
+          node --test test/finanzas-personales/*.test.js > semver-test-personal.tap
+          cd "$GITHUB_WORKSPACE"
+          git diff --exit-code -- package.json package-lock.json
+      - name: Conservar evidencia del ensayo semver Personal
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: semver-786-personal-candidato-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/fp-semver-786/package-lock.json
+            ${{ runner.temp }}/fp-semver-786/semver-*.json
+            ${{ runner.temp }}/fp-semver-786/semver-test-personal.tap
+          retention-days: 7
+      - name: Ensayar conciliacion de lock Joi y redirects en copia Personal
+        shell: bash
+        run: |
+          candidate="$RUNNER_TEMP/fp-lock-base-r356"
+          mkdir "$candidate"
+          git archive HEAD | tar -x -C "$candidate"
+          cd "$candidate"
+          node modules/finanzas-personales/compatibilidad/prepararLockBaseV81.cjs "$candidate" > lock-base-preparacion.json
+          npm ci --ignore-scripts
+          node -e 'const fs=require("fs"),crypto=require("crypto"),p=require("./modules/finanzas-personales/evidencias/LOCK_BASE_CANDIDATO_R356.json"),m=require("./modules/finanzas-personales/compatibilidad/mongooseParcheSelectivoV81.cjs"),raw=fs.readFileSync("package-lock.json"),version=JSON.parse(raw).packages["node_modules/mongoose"].version,source=version==="9.13.5"?m.reconstruir(raw,fs.readFileSync("package.json")):raw,h=b=>crypto.createHash("sha256").update(b).digest("hex");if(h(source)!==p.candidatoSHA256)throw Error("Lock no verificado");for(const[n,v]of Object.entries(p.versiones))if(require(n+"/package.json").version!==v)throw Error("Version no instalada");if(require("mongoose/package.json").version!==version)throw Error("Mongoose no instalado");console.log("FP_LOCK_BASE_R356",JSON.stringify({shaFuente:process.env.FP_LOCK_SOURCE_SHA,hash:h(raw),hashBaseReconstruida:h(source),mongoose:version,versiones:p.versiones,aplicado:require("./lock-base-preparacion.json").estado==="YA_APLICADO_LITERAL",perfilPreparacion:require("./lock-base-preparacion.json").estado,autorizaProduccion:false}))'
+          node --test test/finanzas-personales/compraEntradaEstable.test.js test/finanzas-personales/compatibilidadFactusAxios.test.js test/finanzas-personales/compatibilidadWompiAxios.test.js > lock-base-dirigidas.tap
+          node --test test/finanzas-personales/*.test.js > lock-base-completa.tap
+          node modules/finanzas-personales/evidencias/axios-r341.smoke.cjs "$candidate/node_modules/axios" > lock-base-http.json
+          npm audit --omit=dev --audit-level=high --json > lock-base-audit.json
+          cd "$GITHUB_WORKSPACE"
+          git diff --exit-code -- package.json package-lock.json
+        env:
+          FP_LOCK_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Conservar evidencia lock base candidato
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lock-base-personal-r356-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/fp-lock-base-r356/package-lock.json
+            ${{ runner.temp }}/fp-lock-base-r356/lock-base-*
+          retention-days: 7
       - name: Ensayar parches npm sin cambios persistentes
         shell: bash
         run: |
@@ -288,10 +454,13 @@ jobs:
           done
           exit 1
       - name: Instalar cliente Redis oficial solo para CI
-        run: npm install --no-save --ignore-scripts --package-lock=false redis@5
+        run: |
+          npm install --prefix "$RUNNER_TEMP/fp-redis-client" --no-save --ignore-scripts --package-lock=false redis@5
+          git diff --exit-code -- package.json package-lock.json
       - name: Probar cuarenta incrementos concurrentes reales
         env:
           GRUK_V81_TEST_REDIS_URL: redis://127.0.0.1:6379/0
+          NODE_PATH: ${{ runner.temp }}/fp-redis-client/node_modules
         run: node --test test/finanzas-personales/contadorRedisV81.integration.test.js test/finanzas-personales/arranqueRedisV81.integration.test.js
       - name: Eliminar Redis aislado
         if: always()
@@ -308,6 +477,17 @@ jobs:
           node-version: '20'
       - name: Instalar dependencias fijadas
         run: npm ci --ignore-scripts
+      - name: Preparar Mongoose selectivo para transacciones aisladas
+        env:
+          NODE_ENV: test
+          FP_MONGOOSE_CANDIDATO_PRUEBA: SOLO_COPIA_PERSONAL
+        run: |
+          node modules/finanzas-personales/compatibilidad/entornoCandidatoMongooseV81.cjs APLICAR
+          npm ci --ignore-scripts
+      - name: Verificar candidato Mongoose antes de transacciones
+        env:
+          FP_CANDIDATO_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: node modules/finanzas-personales/compatibilidad/entornoCandidatoMongooseV81.cjs PRE
       - name: Arrancar MongoDB aislado con replica set
         run: |
           docker run -d --rm --name mongo-v81-test -p 127.0.0.1:27017:27017 mongo:7 mongod --replSet rs0 --bind_ip_all
@@ -344,6 +524,148 @@ jobs:
           TEST_MONGO_URI: mongodb://127.0.0.1:27017/?replicaSet=rs0&directConnection=true
           GRUK_TEST_DB_CONFIRM: SOLO_PRUEBAS_LOCALES
         run: node --test test/gruk/decision-proof-concurrency.test.js
+      - name: Probar compensaciones personales con MongoDB real
+        env:
+          GRUK_V81_TEST_MONGO_URI: mongodb://127.0.0.1:27017/gruk_v81_test_compensaciones?replicaSet=rs0
+          GRUK_REQUIRE_COMPENSACION_MONGO_TEST: "1"
+        run: node --test test/gruk/compensaciones-mongo-real.test.js test/gruk/consulta-compensada-personal.test.js
+      - name: Probar integridad y reversiones de compromisos con MongoDB real
+        env:
+          GRUK_V81_TEST_MONGO_URI: mongodb://127.0.0.1:27017/gruk_v81_test_cuotas?replicaSet=rs0
+          GRUK_REQUIRE_COMPENSACION_MONGO_TEST: "1"
+        run: node --test test/finanzas-personales/compromisosIntegridadMongoV81.integration.test.js
+      - name: Probar reclasificación de trabajos sin mutar cobros ni caja
+        env:
+          GRUK_V81_TEST_MONGO_URI: mongodb://127.0.0.1:27017/gruk_v81_test_trabajos?replicaSet=rs0
+          GRUK_REQUIRE_COMPENSACION_MONGO_TEST: "1"
+        run: node --test test/finanzas-personales/reclasificarTrabajoMongoV81.integration.test.js
+      - name: Probar reversión de crédito con capital y pago real separados
+        env:
+          GRUK_V81_TEST_MONGO_URI: mongodb://127.0.0.1:27017/gruk_v81_test_creditos?replicaSet=rs0
+          GRUK_REQUIRE_COMPENSACION_MONGO_TEST: "1"
+        run: node --test test/finanzas-personales/reversionCreditoMongoV81.integration.test.js
+      - name: Verificar candidato Mongoose despues de transacciones
+        if: ${{ !cancelled() }}
+        env:
+          FP_CANDIDATO_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: node modules/finanzas-personales/compatibilidad/entornoCandidatoMongooseV81.cjs POST
       - name: Limpiar MongoDB aislado
         if: always()
         run: docker rm -f mongo-v81-test || true
+  mongo-privileges-v81:
+    # Mantener estable el catálogo de paquetes del navegador fijado.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Instalar dependencias fijadas
+        run: npm ci --ignore-scripts
+      - name: Arrancar MongoDB con autorización en contenedor independiente
+        run: |
+          docker run -d --rm --name mongo-v81-auth-test -p 127.0.0.1:27018:27018 \
+            --user mongodb --entrypoint bash mongo:7 -c \
+            'head -c 756 /dev/urandom | base64 > /tmp/gruk-test-key; chmod 400 /tmp/gruk-test-key; exec mongod --port 27018 --replSet rs0 --auth --keyFile /tmp/gruk-test-key --bind_ip_all'
+          for i in $(seq 1 45); do
+            if docker exec mongo-v81-auth-test mongosh --quiet --port 27018 \
+              --eval 'db.adminCommand({ping:1})' >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          docker exec mongo-v81-auth-test mongosh --quiet --port 27018 \
+            --eval 'rs.initiate({_id:"rs0",members:[{_id:0,host:"127.0.0.1:27018"}]})'
+          for i in $(seq 1 45); do
+            if docker exec mongo-v81-auth-test mongosh --quiet --port 27018 \
+              --eval 'db.hello().isWritablePrimary' | grep -q true; then break; fi
+            sleep 1
+          done
+          docker exec mongo-v81-auth-test mongosh --quiet --port 27018 \
+            --eval 'db.getSiblingDB("admin").createUser({user:"gruk_test_root",pwd:"gruk_test_root_local_only",roles:["root"]})'
+      - name: Probar privilegios efectivos y rechazos reales de MongoDB
+        env:
+          GRUK_V81_TEST_MONGO_AUTH_URI: mongodb://127.0.0.1:27018/gruk_v81_test_privilegios
+          GRUK_REQUIRE_PRIVILEGIOS_MONGO_TEST: "1"
+        run: node --test test/gruk/ledger-personal-db-privileges.test.js test/finanzas-personales/privilegiosLedgerMongoV81.integration.test.js
+      - name: Instalar Chromium para navegador contra backend autorizado
+        run: |
+          npm install --ignore-scripts --no-save --package-lock=false --prefix "$RUNNER_TEMP/fp-browser-backend" playwright@1.62.1
+          "$RUNNER_TEMP/fp-browser-backend/node_modules/.bin/playwright" install --with-deps chromium
+      - name: "Original - Probar resets de transporte Chromium sin reenvío"
+        env:
+          NODE_ENV: test
+          FP_BROWSER_SELECTOR_PRUEBA: SOLO_LOOPBACK_SINTETICO
+          FP_SELECTOR_EVIDENCE_DIR: ${{ runner.temp }}/fp-selector-original
+          FP_BROWSER_TRANSPORTE_PRUEBA: SOLO_LOOPBACK_SINTETICO
+          FP_PLAYWRIGHT_MODULE: ${{ runner.temp }}/fp-browser-backend/node_modules/playwright
+        run: node --test test/finanzas-personales/browser/transporte-rutas.browser.cjs test/finanzas-personales/browser/selector-base.browser.cjs test/finanzas-personales/browser/cierre-sesion-locks.browser.cjs
+      - name: "Original - Conservar selector personal verificado"
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selector-personal-original-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/fp-selector-original
+          retention-days: 7
+      - name: Probar navegador contra rutas reales y MongoDB autorizado
+        env:
+          FP_BROWSER_RECURSOS_DIAGNOSTICO: "1"
+          FP_BROWSER_HILOS_DIAGNOSTICO: "1"
+          FP_BROWSER_PERFIL_MUESTREO: "1"
+          FP_BROWSER_PERFIL_CASO: ARCHIVO_DIARIO_MANUAL_CAPACIDAD
+          NODE_OPTIONS: --import=./test/finanzas-personales/helpers/precargarPerfilMuestreoBrowserPersonal.mjs
+          NODE_ENV: test
+          FP_BROWSER_BACKEND_MONGO_URI: mongodb://127.0.0.1:27018/gruk_v81_test_browser_personal
+          FP_PLAYWRIGHT_MODULE: ${{ runner.temp }}/fp-browser-backend/node_modules/playwright
+        run: node --test test/finanzas-personales/browser/backend-recuperacion.browser.cjs
+      # Aislar el catálogo/carga del ensayo adicional del benchmark HTTP protegido.
+      - name: Probar preflight de índice legado con lector real sin migración
+        if: ${{ !cancelled() }}
+        env:
+          NODE_ENV: test
+          GRUK_REQUIRE_PREFLIGHT_INDICE_TEST: "1"
+          GRUK_PREFLIGHT_INDICE_TEST_CONFIRM: SOLO_PRUEBAS_SINTETICAS
+          GRUK_PREFLIGHT_INDICE_TEST_URI: mongodb://127.0.0.1:27018/gruk_v81_restore_test_3220000000000000
+        run: node --test test/finanzas-personales/integracion/preflight-indice-legado.mongo.cjs
+      - name: Limpiar MongoDB con autorización
+        if: always()
+        run: docker rm -f mongo-v81-auth-test || true
+  browser-recuperacion-personal-v81:
+    # Mantener estable el catálogo de paquetes del navegador fijado.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Instalar navegador de ensayo aislado sin cambiar dependencias del proyecto
+        run: |
+          npm install --ignore-scripts --no-save --package-lock=false --prefix "$RUNNER_TEMP/fp-browser" playwright@1.62.1
+          "$RUNNER_TEMP/fp-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Probar recuperacion en HTML real con red y datos sinteticos
+        env:
+          FP_PLAYWRIGHT_MODULE: ${{ runner.temp }}/fp-browser/node_modules/playwright
+          FP_BROWSER_EVIDENCE_DIR: ${{ runner.temp }}/fp-browser-evidencias
+          FP_BROWSER_LOG_SCREENSHOTS: '1'
+        run: node --test test/finanzas-personales/browser/recuperacion.browser.cjs
+      - name: Instalar WebKit de ensayo Personal en el entorno aislado existente
+        if: ${{ !cancelled() }}
+        run: '"$RUNNER_TEMP/fp-browser/node_modules/.bin/playwright" install --with-deps webkit'
+      - name: Probar recuperacion Personal en WebKit con datos sinteticos
+        if: ${{ !cancelled() }}
+        env:
+          FP_PLAYWRIGHT_MODULE: ${{ runner.temp }}/fp-browser/node_modules/playwright
+          FP_BROWSER_EVIDENCE_DIR: ${{ runner.temp }}/fp-browser-evidencias/webkit
+        run: node --test test/finanzas-personales/browser/recuperacion-webkit.browser.cjs
+      - name: Conservar capturas sinteticas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fp-recuperacion-browser-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/fp-browser-evidencias
+          retention-days: 7
+          if-no-files-found: warn

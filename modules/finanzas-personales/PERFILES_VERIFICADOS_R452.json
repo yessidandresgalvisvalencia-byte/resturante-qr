@@ -1,0 +1,120 @@
+[
+  {
+    "job": 163625598136,
+    "shaFuente": "818ac9b2144140bc5dc00dead35532bf0ad9bb73",
+    "corte": "VENTANA_30S",
+    "abarcaTodoEnsayo": false,
+    "ventanaCpuProceso": {
+      "version": 1,
+      "ambito": "PROCESO_NODE_SIN_HIJOS",
+      "lecturasNoAtomicas": true,
+      "interior": {
+        "duracionObservadaMs": 30000.590422,
+        "cpu": {
+          "usuarioUs": 30338283,
+          "sistemaUs": 1172541,
+          "totalUs": 31510824,
+          "nucleosEquivalentes": 1.050340128536021
+        }
+      },
+      "exterior": {
+        "duracionObservadaMs": 30091.270501,
+        "cpu": {
+          "usuarioUs": 30422051,
+          "sistemaUs": 1179469,
+          "totalUs": 31601520,
+          "nucleosEquivalentes": 1.0501889575898702
+        }
+      },
+      "bordes": {
+        "inicio": {
+          "duracionObservadaMs": 8.404366000000003,
+          "cpu": {
+            "usuarioUs": 8307,
+            "sistemaUs": 92,
+            "totalUs": 8399,
+            "nucleosEquivalentes": 0.9993615223325586
+          }
+        },
+        "fin": {
+          "duracionObservadaMs": 82.27571299999909,
+          "cpu": {
+            "usuarioUs": 75461,
+            "sistemaUs": 6836,
+            "totalUs": 82297,
+            "nucleosEquivalentes": 1.0002587276272028
+          }
+        }
+      },
+      "incluyeHilosNativos": true,
+      "incluyeObservador": true,
+      "atribuyeHilo": false,
+      "atribuyeFuncion": false,
+      "pesosV8SonCpu": false,
+      "certificaPruebas": false,
+      "autorizaProduccion": false
+    },
+    "atribuyeCausa": false,
+    "certificaPruebas": false,
+    "autorizaProduccion": false
+  },
+  {
+    "job": 163594503162,
+    "shaFuente": "9219fec2ae6681acedcc63ca3bb70573a1134646",
+    "corte": "VENTANA_30S",
+    "abarcaTodoEnsayo": false,
+    "ventanaCpuProceso": {
+      "version": 1,
+      "ambito": "PROCESO_NODE_SIN_HIJOS",
+      "lecturasNoAtomicas": true,
+      "interior": {
+        "duracionObservadaMs": 30001.247969,
+        "cpu": {
+          "usuarioUs": 31499862,
+          "sistemaUs": 1603006,
+          "totalUs": 33102868,
+          "nucleosEquivalentes": 1.1033830337392923
+        }
+      },
+      "exterior": {
+        "duracionObservadaMs": 30117.874095,
+        "cpu": {
+          "usuarioUs": 31597832,
+          "sistemaUs": 1621162,
+          "totalUs": 33218994,
+          "nucleosEquivalentes": 1.1029660956552982
+        }
+      },
+      "bordes": {
+        "inicio": {
+          "duracionObservadaMs": 8.425600000000003,
+          "cpu": {
+            "usuarioUs": 7308,
+            "sistemaUs": 1073,
+            "totalUs": 8381,
+            "nucleosEquivalentes": 0.9947066084314468
+          }
+        },
+        "fin": {
+          "duracionObservadaMs": 108.20052600000054,
+          "cpu": {
+            "usuarioUs": 90662,
+            "sistemaUs": 17083,
+            "totalUs": 107745,
+            "nucleosEquivalentes": 0.9957899834978572
+          }
+        }
+      },
+      "incluyeHilosNativos": true,
+      "incluyeObservador": true,
+      "atribuyeHilo": false,
+      "atribuyeFuncion": false,
+      "pesosV8SonCpu": false,
+      "certificaPruebas": false,
+      "autorizaProduccion": false
+    },
+    "atribuyeCausa": false,
+    "certificaPruebas": false,
+    "autorizaProduccion": false
+  }
+]

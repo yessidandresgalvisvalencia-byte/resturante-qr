@@ -1,0 +1,400 @@
+{
+  "ejecucion": "r324",
+  "fechaColombia": "2026-12-20",
+  "bloques": 1,
+  "alcance": "Finanzas Personales; informe generado desde archivo/copia cotejados, sin certificación/promoción",
+  "entrada": {
+    "sha": "140fae8478c84d6b55f020a87083f6e4cd559ad7",
+    "arbol": "730fedcd91d348eaeb9ea1f96b97305d5e2e8111",
+    "pr": 389,
+    "base": "feature/finanzas-personales",
+    "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "ci": 50648723167,
+    "issue407": "OPEN; cuatro comentarios; updated2026-10-21T00:54:19Z, sin evidencia independiente nueva"
+  },
+  "casosUnitariosNuevos": 38,
+  "casosNativosNuevosPrevistos": 1,
+  "casosNativosTotalesPrevistos": 10,
+  "dirigida": {
+    "aprobadas": 77,
+    "fallos": 0,
+    "omitidas": 0,
+    "ms": 3295.876405
+  },
+  "dirigidaInicial": {
+    "aprobadas": 73,
+    "fallos": 0,
+    "ms": 3183.144448
+  },
+  "criterios": [
+    "Cotejo real de archivo/copia/diagnóstico, nunca certificado suministrado por CLI",
+    "Métricas enteras seguras/versiones/hash/alcance/fechas/flags estrictos",
+    "Sólo agregados permitidos, sin secretos/BSON/IDs",
+    "Restauración/RPO/RTO no medidos null, retención declarada no verificada",
+    "Errores/cierre rechazan salida, conservan originales y limpian buffers propios",
+    "Modo cerrado FD3+FD4: exit2 revisión, exit1 error"
+  ],
+  "gate": {
+    "comando": "node scripts/gruk-personal-ledger-mutability-audit.js --enforce",
+    "exit": 1,
+    "motivo": "Roles/anclajes/cobertura de escrituras incompletos; #407"
+  },
+  "protegidos": {
+    "backendBlob": "bb3c9bdcd09fb02f2467a2582301ae3d7b838fb4",
+    "normalizadorBlob": "2976b7e2a80bcfabec94bcd585d6f4e6227a199a",
+    "modificados": false,
+    "jobMinutos": 8,
+    "mongoMs": 180000,
+    "backendMs": 120000,
+    "fixtureMs": 60000,
+    "concurrencia": 2
+  },
+  "pendientesExternos": [
+    "Custodio independiente real",
+    "Retención durable/accesos/llaves segregados",
+    "Roles/índices Mongo productivos",
+    "RPO/RTO y restauración operativa medidos",
+    "Migración histórica auditable",
+    "Dispositivos/compatibilidad"
+  ],
+  "limites": [
+    "Snapshots puntuales, no transacción global",
+    "Informe interno no certifica independencia/completitud externa",
+    "Intervalo civil/edad/verificación no equivalen a CPU/restauración/RPO/RTO",
+    "Timeout r323 conservado, causa/estabilidad no resueltas"
+  ],
+  "publicacion": {
+    "fuente": "608dee34d27055e43bf174f449b307436413e777",
+    "arbol": "3de3c6556f874e1786bb2bd26e8f323e5ce9421e",
+    "padre": "140fae8478c84d6b55f020a87083f6e4cd559ad7",
+    "lease": true,
+    "force": false,
+    "arbolLocalIgualRemoto": true
+  },
+  "ci": "SUCCESS12/12 del SHA8a144fd78980cecf6a23ad9c93306fbd009cd79e, intento1, con fallo inicial608dee3 conservado",
+  "render": "SIN DESPLEGAR",
+  "integracionFeature": "NO REALIZADA",
+  "siguientePaso": "Confirmar CI del checkpoint documental; ensayo de recuperación operativa medido en copia nueva y diagnóstico de estabilidad temporal. #407/custodio/retención/roles productivos/migración/dispositivos reales siguen pendientes.",
+  "suiteLocal": {
+    "total": 4409,
+    "aprobadas": 4400,
+    "omitidas": 9,
+    "fallos": 0,
+    "canceladas": 0,
+    "ms": 232095.612042
+  },
+  "ciPersonalLocal": {
+    "aprobadas": 349,
+    "omitidas": 4,
+    "fallos": 0,
+    "ms": 5599.759326
+  },
+  "revisionGastoInteligente": "Fecha/horizonte e importes/conciliación/obligaciones estrictos revisados, sin repetir implementación",
+  "sintaxisDiff": "PASS",
+  "casosNativosNuevosAprobados": 1,
+  "casosNativosTotalesAprobados": 10,
+  "ciInicial": {
+    "fuente": "608dee34d27055e43bf174f449b307436413e777",
+    "arbol": "3de3c6556f874e1786bb2bd26e8f323e5ce9421e",
+    "seguridad": {
+      "run": 50649897469,
+      "aprobados": 4
+    },
+    "v81": {
+      "run": 50649897495,
+      "aprobados": 7,
+      "fallidos": 1,
+      "job": 156288851646
+    },
+    "mongo117": {
+      "aprobadas": 117,
+      "ms": 173786.587263
+    },
+    "nativo10": {
+      "aprobadas": 10,
+      "ms": 8702.221759,
+      "informeObservado": {
+        "archivoYCopiaCotejados": true,
+        "metricas": {
+          "inicioCapturaDeclarado": "2026-12-20T16:27:25.356Z",
+          "finCapturaDeclarado": "2026-12-20T16:27:25.519Z",
+          "intervaloCapturaRelojCivilMs": 163,
+          "verificacionAntesMs": 223,
+          "verificacionDespuesMs": 191,
+          "edadRespaldoAntesMs": 2245,
+          "edadRespaldoDespuesMs": 2451,
+          "restauracionMs": null,
+          "rpoProduccionMs": null,
+          "rtoProduccionMs": null
+        },
+        "alcance": {
+          "colecciones": 68,
+          "documentos": 4,
+          "archivoBytes": 17922,
+          "copiaCoincideConArchivo": true,
+          "coleccionIndice": "fin_activos_patrimoniales",
+          "documentosIndice": 3,
+          "gruposDuplicados": 1,
+          "documentosExcedentes": 1,
+          "estadoIndice": "DIVERGENTE"
+        },
+        "retencionDeclarada": true,
+        "retencionProveedorVerificada": false,
+        "cliExit": 2,
+        "fuenteArchivoLiterales": true,
+        "habilitaProduccion": false,
+        "certificaRtoProduccion": false
+      }
+    },
+    "backend33": {
+      "aprobadas": 29,
+      "fallos": 0,
+      "canceladas": 4,
+      "omitidas": 0,
+      "ms": 120879.098183,
+      "motivo": "testTimeoutFailure:120000ms"
+    },
+    "diagnostico": {
+      "shaFuente": "608dee34d27055e43bf174f449b307436413e777",
+      "causa": "ABORTO",
+      "limiteEnsayoMs": 120000,
+      "concurrenciaEsperada": 2,
+      "maxCasosActivos": 2,
+      "registrados": 32,
+      "estados": {
+        "EN_COLA": 1,
+        "EN_CURSO": 2,
+        "TERMINADO": 29,
+        "ERROR": 0,
+        "CANCELADO": 0
+      },
+      "recursosProceso": {
+        "version": 1,
+        "disponible": true,
+        "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+        "desdeInicioMs": 119996.219761,
+        "cpu": {
+          "usuarioUs": 93361780,
+          "sistemaUs": 3906556,
+          "totalUs": 97268336,
+          "nucleosEquivalentes": 0.8105950020236654
+        },
+        "bucle": {
+          "activoMs": 69503.93758999999,
+          "ociosoMs": 50492.075557000004,
+          "fraccionActiva": 0.5792187237492202
+        },
+        "memoriaActualBytes": {
+          "rss": 499720192,
+          "heapTotal": 379023360,
+          "heapUsed": 345374080,
+          "external": 33957994,
+          "arrayBuffers": 30127411
+        },
+        "retrasoBucleMs": {
+          "muestras": 5785,
+          "resolucionMs": 20,
+          "minimo": 19.054592,
+          "maximo": 218.890239,
+          "media": 20.737601228003456,
+          "p50": 20.217855,
+          "p95": 23.724031,
+          "p99": 28.262399
+        },
+        "atribuyeCaso": false,
+        "incluyeObservador": true,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      }
+    },
+    "modulo": {
+      "aprobadas": 4400,
+      "omitidas": 9,
+      "ms": 150870.36906
+    },
+    "chromium18": {
+      "aprobadas": 18,
+      "ms": 157405.134201
+    },
+    "causalidad": "No determinada; no inferir causa del perfil o del orden sin evidencia"
+  },
+  "ajusteIntegracion": {
+    "cambio": "Ensayo adicional de archivo/copia después del backend; obligatorio incluso ante fallo previo mediante !cancelled()",
+    "motivo": "Evitar precargar catálogo/carga adicional antes del benchmark protegido; no se afirma causalidad ni estabilidad resuelta",
+    "tiemposCasosConcurrenciaPerfilSinCambios": true,
+    "continueOnError": false,
+    "guardNuevo": 1,
+    "validacion": {
+      "contratosYGuards": 22,
+      "fallos": 0,
+      "ms": 208.357132,
+      "yaml": "PyYAML válido,8jobs/job8min/9pasos",
+      "jsYaml": "No disponible localmente; no se añadió dependencia"
+    },
+    "publicacion": {
+      "sha": "8a144fd78980cecf6a23ad9c93306fbd009cd79e",
+      "arbol": "0f059f9d88476a93a2bc26150916f4be121c4c08",
+      "padre": "608dee34d27055e43bf174f449b307436413e777",
+      "lease": true,
+      "force": false,
+      "arbolLocalIgualRemoto": true
+    }
+  },
+  "ciFinal": {
+    "sha": "8a144fd78980cecf6a23ad9c93306fbd009cd79e",
+    "arbol": "0f059f9d88476a93a2bc26150916f4be121c4c08",
+    "seguridad": {
+      "run": 50650884111,
+      "aprobados": 4,
+      "intento": 1,
+      "evidencia": [
+        {
+          "job": 156291955894,
+          "nombre": "auditoria-desarrollo",
+          "lineas": [
+            "2026-12-20T16:33:22.6417254Z 2 moderate severity vulnerabilities"
+          ]
+        },
+        {
+          "job": 156291956144,
+          "nombre": "auditoria-dependencias",
+          "lineas": [
+            "2026-12-20T16:33:19.8467349Z found 0 vulnerabilities"
+          ]
+        },
+        {
+          "job": 156291956264,
+          "nombre": "pruebas-financieras",
+          "lineas": [
+            "2026-12-20T16:33:20.1355088Z found 0 vulnerabilities",
+            "2026-12-20T16:33:22.7864283Z # tests 353",
+            "2026-12-20T16:33:22.7864637Z # pass 349",
+            "2026-12-20T16:33:22.7864801Z # fail 0",
+            "2026-12-20T16:33:22.7864978Z # cancelled 0",
+            "2026-12-20T16:33:22.7865159Z # skipped 4",
+            "2026-12-20T16:33:22.7866905Z # duration_ms 1950.452706"
+          ]
+        }
+      ]
+    },
+    "v81": {
+      "run": 50650884035,
+      "aprobados": 8,
+      "intento": 1,
+      "jobMongo": 156291955864
+    },
+    "mongo117": {
+      "aprobadas": 117,
+      "fallos": 0,
+      "omitidas": 0,
+      "ms": 154448.463415
+    },
+    "backend33": {
+      "aprobadas": 33,
+      "fallos": 0,
+      "canceladas": 0,
+      "omitidas": 0,
+      "ms": 97502.766625
+    },
+    "nativo10": {
+      "aprobadas": 10,
+      "fallos": 0,
+      "omitidas": 0,
+      "ms": 6719.101247,
+      "informeObservado": {
+        "archivoYCopiaCotejados": true,
+        "metricas": {
+          "inicioCapturaDeclarado": "2026-12-20T16:38:09.429Z",
+          "finCapturaDeclarado": "2026-12-20T16:38:09.569Z",
+          "intervaloCapturaRelojCivilMs": 140,
+          "verificacionAntesMs": 165,
+          "verificacionDespuesMs": 146,
+          "edadRespaldoAntesMs": 1641,
+          "edadRespaldoDespuesMs": 1800,
+          "restauracionMs": null,
+          "rpoProduccionMs": null,
+          "rtoProduccionMs": null
+        },
+        "alcance": {
+          "colecciones": 68,
+          "documentos": 4,
+          "archivoBytes": 17922,
+          "copiaCoincideConArchivo": true,
+          "coleccionIndice": "fin_activos_patrimoniales",
+          "documentosIndice": 3,
+          "gruposDuplicados": 1,
+          "documentosExcedentes": 1,
+          "estadoIndice": "DIVERGENTE"
+        },
+        "retencionDeclarada": true,
+        "retencionProveedorVerificada": false,
+        "cliExit": 2,
+        "fuenteArchivoLiterales": true,
+        "habilitaProduccion": false,
+        "certificaRtoProduccion": false
+      }
+    },
+    "modulo": {
+      "total": 4410,
+      "aprobadas": 4401,
+      "omitidas": 9,
+      "fallos": 0,
+      "ms": 184881.071013,
+      "core": 85,
+      "contratos": 61
+    },
+    "chromium18": {
+      "aprobadas": 18,
+      "ms": 135974.421844
+    },
+    "evidenciaModuloBrowser": [
+      {
+        "job": 156291955988,
+        "lineas": [
+          "2026-12-20T16:36:30.9624579Z # tests 4410",
+          "2026-12-20T16:36:30.9625089Z # pass 4401",
+          "2026-12-20T16:36:30.9625364Z # fail 0",
+          "2026-12-20T16:36:30.9625632Z # cancelled 0",
+          "2026-12-20T16:36:30.9625916Z # skipped 9",
+          "2026-12-20T16:36:30.9626433Z # duration_ms 184881.071013",
+          "2026-12-20T16:36:31.4013138Z # tests 85",
+          "2026-12-20T16:36:31.4013617Z # pass 85",
+          "2026-12-20T16:36:31.4013859Z # fail 0",
+          "2026-12-20T16:36:31.4014098Z # cancelled 0",
+          "2026-12-20T16:36:31.4014350Z # skipped 0",
+          "2026-12-20T16:36:31.4018821Z # duration_ms 322.585042",
+          "2026-12-20T16:36:31.8467668Z # tests 61",
+          "2026-12-20T16:36:31.8468201Z # pass 61",
+          "2026-12-20T16:36:31.8468444Z # fail 0",
+          "2026-12-20T16:36:31.8468692Z # cancelled 0",
+          "2026-12-20T16:36:31.8468961Z # skipped 0",
+          "2026-12-20T16:36:31.8472771Z # duration_ms 407.341885"
+        ]
+      },
+      {
+        "job": 156291955950,
+        "lineas": [
+          "2026-12-20T16:35:52.8743930Z # tests 18",
+          "2026-12-20T16:35:52.8746664Z # pass 18",
+          "2026-12-20T16:35:52.8746826Z # fail 0",
+          "2026-12-20T16:35:52.8746983Z # cancelled 0",
+          "2026-12-20T16:35:52.8747158Z # skipped 0",
+          "2026-12-20T16:35:52.8748958Z # duration_ms 135974.421844"
+        ]
+      }
+    ],
+    "causalidad": "No demostrada; orden distinto y entornos variables. Una aprobación no resuelve estabilidad temporal ni acredita SLO/RPO/RTO productivos"
+  },
+  "resultadoBloque": "1 bloque,38 unidades y1 subcaso nativo nuevos aprobados; informe no certificador integrado",
+  "dependencias": {
+    "conocidasProduccion": 0,
+    "moderadasDesarrolloPendientes": 2,
+    "modificadas": false
+  },
+  "checkpoint": {
+    "tipo": "Sólo documentación",
+    "padre": "8a144fd78980cecf6a23ad9c93306fbd009cd79e",
+    "identidad": "Commit que contiene este registro; consultar Git/PR, sin autorreferencia SHA imposible",
+    "ciPropio": "Confirmar tras publicación"
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "revision": "r273",
+  "fechaColombia": "2026-12-12",
+  "entrada": {
+    "sha": "a986756ef57cf1af4149cb5c1bc0b333056637da",
+    "arbol": "7104715388a4ede8357fc48be52d58bc77d239db",
+    "ci": 49014573676
+  },
+  "fuente": {
+    "sha": "a588051076333de8519144fd5dccd249e9bebdfd",
+    "arbol": "3a1c49228efa523a62d7abf22c4c055030771509",
+    "publicacion": "lease expected_sha, force=false; árbol local/remoto cotejado"
+  },
+  "rama": "integration/fp-hormiga-clasificacion-credito-v81",
+  "base": "feature/finanzas-personales",
+  "baseSHA": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "pr": 389,
+  "issue407": "OPEN; cuerpo y cuatro comentarios revisados",
+  "alcance": "Componente de conservación/cotejo de decisión y recibo CIERRE_BASE; bloque UI/controlador/envío/resolución incompleto y aún no habilitado",
+  "local": {
+    "dirigidas": {
+      "tests": "79",
+      "pass": "79",
+      "fail": "0",
+      "cancelled": "0",
+      "skipped": "0",
+      "duration_ms": "682.851422"
+    },
+    "modulo": {
+      "tests": "3088",
+      "pass": "3079",
+      "fail": "0",
+      "cancelled": "0",
+      "skipped": "9",
+      "duration_ms": "36829.386726"
+    },
+    "ciPersonal": {
+      "tests": "353",
+      "pass": "349",
+      "fail": "0",
+      "cancelled": "0",
+      "skipped": "4",
+      "duration_ms": "3289.783848"
+    },
+    "archivos": [
+      {
+        "path": "public/finanzas-personales-cierre-base-v81.js",
+        "bytes": 11322,
+        "sha256": "cf765f959747d075f0443a84563bee561449b5e67a691ce2fac17f4281d4833f"
+      },
+      {
+        "path": "test/finanzas-personales/cierreBaseArchivoV81.test.js",
+        "bytes": 11609,
+        "sha256": "de291813921e3b7c2b1ed9f4814458418171510474df4f417952c770bb0cbc4a"
+      },
+      {
+        "path": "test/finanzas-personales/helpers/solicitudBaseConservadaV81Autorizada.js",
+        "bytes": 29502,
+        "sha256": "65c2bf0cb13cf4a71d5b1b09d79c844b5940c2c32ac5c68c77e4263a6a449ee6"
+      }
+    ]
+  },
+  "ci": [
+    {
+      "id": 49025058786,
+      "nombre": "GRUK Finanzas Personales - Seguridad y Pruebas",
+      "head_sha": "a588051076333de8519144fd5dccd249e9bebdfd",
+      "status": "completed",
+      "conclusion": "success",
+      "intento": 1,
+      "jobs": [
+        {
+          "id": 150795538075,
+          "nombre": "pruebas-financieras",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150795538279,
+          "nombre": "auditoria-dependencias",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150795538310,
+          "nombre": "auditoria-desarrollo",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150795538338,
+          "nombre": "concurrencia-mongo",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 49025058750,
+      "nombre": "Finanzas Personales V81 - Precision e Integridad",
+      "head_sha": "a588051076333de8519144fd5dccd249e9bebdfd",
+      "status": "completed",
+      "conclusion": "success",
+      "intento": 1,
+      "jobs": [
+        {
+          "id": 150795538281,
+          "nombre": "evaluar-remediacion-restante-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150795538454,
+          "nombre": "mongo-integration-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150795538485,
+          "nombre": "probar-parche-proxy-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150795538488,
+          "nombre": "browser-recuperacion-personal-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150795538502,
+          "nombre": "probar-parches-http-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150795538506,
+          "nombre": "test-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150795538583,
+          "nombre": "redis-integration-v81",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150795538595,
+          "nombre": "mongo-privileges-v81",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "resultadosCI": {
+    "modulo": [
+      "# tests 3088",
+      "# pass 3079",
+      "# fail 0",
+      "# skipped 9",
+      "# duration_ms 66368.475791",
+      "# tests 85",
+      "# pass 85",
+      "# fail 0",
+      "# skipped 0",
+      "# duration_ms 273.016253",
+      "# tests 61",
+      "# pass 61",
+      "# fail 0",
+      "# skipped 0",
+      "# duration_ms 320.401354"
+    ],
+    "mongoYBackend": [
+      "# tests 117",
+      "# pass 117",
+      "# fail 0",
+      "# skipped 0",
+      "# duration_ms 88131.258933",
+      "# tests 33",
+      "# pass 33",
+      "# fail 0",
+      "# skipped 0",
+      "# duration_ms 95988.890518"
+    ],
+    "browserRegresion": [
+      "# tests 17",
+      "# pass 17",
+      "# fail 0",
+      "# skipped 0",
+      "# duration_ms 43099.516636"
+    ],
+    "ciPersonal": [
+      "# tests 353",
+      "# pass 349",
+      "# fail 0",
+      "# skipped 4",
+      "# duration_ms 2332.118804"
+    ]
+  },
+  "marcadores": {
+    "FP_ARCHIVO_CIERRE_BASE_V81_HTTP_MONGO": {
+      "JWTReal": true,
+      "decisionConservadaAntesPOST": true,
+      "reciboGETPropioC1Verificado": true,
+      "cuotaCatalogoReanudada": true,
+      "literalesYReciboParcialIntactos": true,
+      "recargaIdempotente": true,
+      "otroPropietarioRechazado": true,
+      "pendienteSigueBloqueado": true,
+      "archivoSinPOSTAdicional": true,
+      "BSONSinCambiosPorArchivo": true,
+      "fuenteLocalIntacta": true,
+      "UIResolucionPendiente": true,
+      "backupIndependiente": false,
+      "datos": "sinteticos"
+    },
+    "FP_CIERRE_BASE_ATOMICO_V81_HTTP_MONGO": {
+      "JWTReal": true,
+      "POST": 13,
+      "GET": 5,
+      "claveOriginalExigida": true,
+      "cierreReservandoMismoId": true,
+      "registroTardio409": true,
+      "cerrarAplicado409": true,
+      "replayMismoRecibo": true,
+      "otroPropietario404": true,
+      "rollbackInsercionRevierteCabeza": true,
+      "carreraRegistroCierreUnGanador": true,
+      "ganadorCarrera": "CIERRE_BASE",
+      "dobleCierreUnEvento": true,
+      "C1YProyeccionVerificados": true,
+      "lectoresSaldoIntegridadVerificados": true,
+      "saldoCentavos": "20",
+      "originalesBSONIntactos": true,
+      "cajaCompensacionesOutboxCursoresIntactos": true,
+      "fuenteLocalIntacta": true,
+      "ausenciaNoPruebaRechazo": true,
+      "UIReconocimientoPendiente": true,
+      "datos": "sinteticos"
+    },
+    "RESPALDO_ENSAYO_METRICAS": {
+      "colecciones": 68,
+      "documentos": 194,
+      "capturaMs": 94,
+      "restauracionMs": 1155,
+      "edadRespaldoMs": 1280,
+      "bytes": 267030,
+      "custodiaIndependiente": false,
+      "rpoProduccion": false
+    }
+  },
+  "artefactoBrowser": {
+    "id": 16638382795,
+    "name": "fp-recuperacion-browser-a588051076333de8519144fd5dccd249e9bebdfd",
+    "size_in_bytes": 3182851,
+    "url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/16638382795",
+    "archive_download_url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/16638382795/zip",
+    "expired": false,
+    "created_at": "2026-12-12T20:55:42Z",
+    "expires_at": "2026-12-19T20:55:42Z",
+    "updated_at": "2026-12-12T20:55:42Z",
+    "digest": "sha256:807ff8bcf615c9dc412404266df8048edb9d2ea5782345b3f5762508d48d9003",
+    "workflow_run": {
+      "id": 49025058750,
+      "repository_id": 1175653258,
+      "head_repository_id": 1175653258,
+      "head_branch": "integration/fp-hormiga-clasificacion-credito-v81",
+      "head_sha": "a588051076333de8519144fd5dccd249e9bebdfd"
+    }
+  },
+  "enforce": {
+    "exit": 1,
+    "motivo": "Faltan permisos MongoDB, anclajes independientes y cobertura completa de escrituras; #407"
+  },
+  "dependencias": {
+    "productivasConocidas": 0,
+    "moderadasDesarrolloPendientes": 2
+  },
+  "limites": [
+    "No integración UI ni liberación de pendientes/asesoría; no saldo actual",
+    "VM browser sin require y Chromium de regresión no prueban pantalla de cierre nueva, dispositivos físicos ni Safari",
+    "Archivo local no cifrado, aún fuera de copia portátil; sessionStorage puede perderse al cerrar pestaña; no custodia independiente",
+    "Regresión de backup sintético no acredita restauración de cierre nuevo ni RPO/RTO productivos",
+    "SHA y comprobaciones storage no son autenticación de red ni transacción browser entre escritores; GET propio y vigencia necesarios",
+    "Sin certificación de ausencia absoluta de vulnerabilidades, carga, capacidad un millón ni recuperación garantizada"
+  ],
+  "bloqueos": [
+    "#407",
+    "Custodio y anclas independientes reales",
+    "Backup completo independiente, retención, acceso, llaves y restauración aislada con RPO/RTO real",
+    "Roles/índices/validadores productivos Mongo",
+    "Cobertura, migración, compatibilidad operativa y carga",
+    "Auditoría independiente, aceptación manual, dispositivos y Safari"
+  ],
+  "siguiente": "Integrar archivo en controlador/API/UI: preparar antes de POST, misma clave/cuerpo, GET propio y conservar/indexar antes de resolver, historia accesible; 404/conflicto/cuota/sesión/concurrencia conservan bloqueo. Después incluir cierre en backup portátil.",
+  "produccion": {
+    "merge": false,
+    "renderDesplegado": false,
+    "renderVerificado": false,
+    "mainModificado": false,
+    "empresarialModificado": false,
+    "blusheaModificado": false,
+    "datosRealesAlterados": false,
+    "costosNuevos": false
+  }
+}

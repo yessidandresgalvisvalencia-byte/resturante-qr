@@ -1,0 +1,354 @@
+{
+  "version": 1,
+  "ejecucion": "r252",
+  "fechaColombia": "2026-12-11",
+  "alcance": "Finanzas Personales; archivo explícito recuperable de restituciones V81",
+  "repositorio": "yessidandresgalvisvalencia-byte/resturante-qr",
+  "PR": 389,
+  "issueBloqueador": 407,
+  "issueAbiertoSinEvidenciaIndependienteNueva": true,
+  "rama": "integration/fp-hormiga-clasificacion-credito-v81",
+  "base": {
+    "rama": "feature/finanzas-personales",
+    "sha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "sinFusion": true
+  },
+  "entrada": {
+    "sha": "fcb39ea22a0169a02bc9357cf5dd6d5625e9b1c3",
+    "tree": "0ae4140a98a6c1fb06c9e02fa63d9f503e26c260",
+    "CI": 48779365056,
+    "conclusion": "success"
+  },
+  "fuenteInicial": {
+    "sha": "d9b5eb5586678612d15a340326da719edf97d526",
+    "tree": "b22593eafd15256fb8733a8d3e3c74caf894b25c",
+    "CI": [
+      48787712261,
+      48787712278
+    ],
+    "conclusion": "success",
+    "jobs": 12,
+    "testsArchivo": 19,
+    "testsDirigidos": 69,
+    "mongo": {
+      "pass": 111,
+      "duration_ms": 76183.811294
+    },
+    "backend": {
+      "pass": 33,
+      "duration_ms": 92920.518274,
+      "limite_ms": 120000
+    },
+    "chromium": {
+      "pass": 12,
+      "duration_ms": 18167.605421
+    },
+    "respaldo": {
+      "colecciones": 68,
+      "documentos": 194,
+      "bytes": 252926,
+      "capturaMs": 88,
+      "restauracionMs": 1028,
+      "edadRespaldoMs": 1124,
+      "custodiaIndependiente": false,
+      "rpoProduccion": false
+    },
+    "jobsDetalle": [
+      {
+        "id": 149992300900,
+        "nombre": "redis-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 149992301264,
+        "nombre": "evaluar-remediacion-restante-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 149992301265,
+        "nombre": "mongo-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 149992301372,
+        "nombre": "mongo-privileges-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 149992301439,
+        "nombre": "test-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 149992301455,
+        "nombre": "browser-recuperacion-personal-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 149992301491,
+        "nombre": "probar-parches-http-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 149992301531,
+        "nombre": "probar-parche-proxy-v81",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "fuenteFinal": {
+    "sha": "7caad0bec88a80a9ca555a047505b79e7bdb679c",
+    "tree": "4ccba92c9958b68358288edee530410d5c94b7a6",
+    "motivoAdicional": "Contrastar prefijos de metadatos y claves archivadas frente a la procedencia de la copia instalada; degradación a v1 debe fallar cerrado.",
+    "CI": [
+      48788171627,
+      48788171732
+    ],
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 149993864755,
+        "nombre": "redis-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 149993865149,
+        "nombre": "evaluar-remediacion-restante-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 149993865210,
+        "nombre": "browser-recuperacion-personal-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 149993865215,
+        "nombre": "probar-parche-proxy-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 149993865233,
+        "nombre": "mongo-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 149993865275,
+        "nombre": "probar-parches-http-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 149993865314,
+        "nombre": "mongo-privileges-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 149993865367,
+        "nombre": "test-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 149993865268,
+        "nombre": "concurrencia-mongo",
+        "conclusion": "success"
+      },
+      {
+        "id": 149993865667,
+        "nombre": "pruebas-financieras",
+        "conclusion": "success"
+      },
+      {
+        "id": 149993865711,
+        "nombre": "auditoria-dependencias",
+        "conclusion": "success"
+      },
+      {
+        "id": 149993865804,
+        "nombre": "auditoria-desarrollo",
+        "conclusion": "success"
+      }
+    ],
+    "intentos": 1
+  },
+  "archivosDeFuente": [
+    "public/finanzas-personales-restitucion-v81.js",
+    "public/finanzas-personales.html",
+    "test/finanzas-personales/archivoRestitucionV81.test.js",
+    "test/finanzas-personales/helpers/cierreRestitucionV81InterfazAutorizada.js",
+    "test/finanzas-personales/browser/recuperacion.browser.cjs",
+    "modules/finanzas-personales/ARCHIVO_RESTITUCION_LEDGER_V81.md"
+  ],
+  "bloquesCompletados": 1,
+  "aceptacion": {
+    "originalLiteralSinBorrado": true,
+    "filasOriginalesCompletas": true,
+    "confirmacionPropietarioYControl": true,
+    "planesYFotografias": true,
+    "cortesYReintentoIdempotente": true,
+    "noReutilizarClavesArchivadas": true,
+    "visorPaginadoSinPOST": true,
+    "copiaIncluyeOriginales": true,
+    "importacionArchivadasPendientesHastaGET": true,
+    "GETDebeCoincidirEventoArchivado": true,
+    "reimportacionPreservaAvance": true,
+    "degradacionReferenciasRechazada": true
+  },
+  "local": {
+    "nuevas": 20,
+    "dirigidas": {
+      "tests": 70,
+      "pass": 70,
+      "fail": 0,
+      "cancelled": 0,
+      "duration_ms": 7558.420774
+    },
+    "modulo": {
+      "tests": 2599,
+      "pass": 2590,
+      "skipped": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "duration_ms": 29340.874116
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "skipped": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "duration_ms": 3371.119307
+    },
+    "syntax": true,
+    "diffCheck": true,
+    "gateMutabilidadEnforceExit": 1,
+    "noMongoLocal": true
+  },
+  "CI": {
+    "modulo": {
+      "tests": 2599,
+      "pass": 2590,
+      "skipped": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "duration_ms": 59586.481775,
+      "job": 149993865367
+    },
+    "nucleo": {
+      "pass": 85,
+      "fail": 0
+    },
+    "contratos": {
+      "pass": 61,
+      "fail": 0
+    },
+    "chromium": {
+      "pass": 12,
+      "fail": 0,
+      "cancelled": 0,
+      "duration_ms": 18216.78442,
+      "job": 149993865210,
+      "browser": "151.0.7922.34",
+      "playwright": "1.62.1",
+      "anchos": [
+        390,
+        768,
+        1440
+      ],
+      "red": "interceptada",
+      "dispositivosFisicos": false,
+      "archivoYCopia": {
+        "originalLiteral": true,
+        "confirmacionExplicita": true,
+        "verSinGETniPOST": true,
+        "descargaReal": true,
+        "AES": true,
+        "otraVista": true,
+        "importadoPendiente": true,
+        "GETExplicitoPorVista": 1,
+        "reimportacionConserva": true,
+        "overflow": false
+      }
+    },
+    "dependencias": {
+      "produccionVulnerabilidadesConocidas": 0,
+      "desarrolloModeradas": 2,
+      "verificacion": [
+        149993865711,
+        149993865804
+      ]
+    },
+    "mongoAutorizado": {
+      "tests": 111,
+      "pass": 111,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "duration_ms": 100905.257874,
+      "job": 149993865314,
+      "archivoRestitucion": {
+        "paginas": 1,
+        "originalLiteral": true,
+        "consultaSinGET": true,
+        "GETPropio": 2,
+        "sinPOST": true,
+        "importadoPendiente": true,
+        "reimportacionConserva": true,
+        "datos": "sinteticos"
+      }
+    },
+    "backend": {
+      "tests": 33,
+      "pass": 33,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 105102.6698,
+      "limite_ms": 120000,
+      "job": 149993865314,
+      "estabilidadYCausalidadNoCertificadas": true
+    },
+    "respaldo": {
+      "colecciones": 68,
+      "documentos": 194,
+      "bytes": 252926,
+      "capturaMs": 109,
+      "restauracionMs": 3088,
+      "edadRespaldoMs": 3189,
+      "custodiaIndependiente": false,
+      "rpoProduccion": false,
+      "entorno": "MongoDB autorizado efímero CI; sin datos reales",
+      "job": 149993865314
+    }
+  },
+  "capacidad": {
+    "activas": 100,
+    "paginas": 20,
+    "totalFilas": 2100,
+    "raizBytes": 4194304,
+    "paqueteBytes": 8388608,
+    "limiteBytesYCuotaPuedeAlcanzarseAntes": true,
+    "crecimientoLiterales": "aproximadamente cuadrático; rendimiento máximo pendiente",
+    "archivarNoEsBackupIndependiente": true
+  },
+  "limites": [
+    "localStorage sin cifrar en reposo; no defensa frente a XSS o equipo comprometido",
+    "no transacción multiclave localStorage; corte conserva originales y requiere reanudar",
+    "dispositivos físicos/aceptación manual y rendimiento a máxima capacidad pendientes",
+    "no certificación externa, carga masiva ni garantía de recuperación",
+    "anclas/custodio/backup independiente completo/retención/accesos/llaves/RPO-RTO reales pendientes",
+    "roles/índices productivos, migración/compatibilidad/cobertura contextual restante pendientes",
+    "variación de rendimiento r251 sin causa/estabilidad acreditada; sin cambiar gates/timeouts",
+    "dos moderadas dev y mutabilidad enforce exit1 pendientes"
+  ],
+  "operacion": {
+    "publicadoGitHub": true,
+    "actualizacionConLease": true,
+    "merge": false,
+    "RenderDesplegado": false,
+    "RenderVerificado": false,
+    "mainEmpresarialBlusheaModificados": false,
+    "datosRealesAlterados": false,
+    "costosAdicionales": false,
+    "tareaActiva": true
+  },
+  "siguiente": "Verificar HEAD/base/#389/#407/CI del checkpoint; cobertura contextual V81 restante y matriz de migración/compatibilidad; análisis causal/rendimiento y aceptación manual/dispositivos."
+}

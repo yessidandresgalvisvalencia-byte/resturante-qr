@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "ejecucion": "r363",
+  "fechaColombia": "2026-12-26",
+  "tipo": "ESTABILIDAD_PENDIENTE_NO_CORRECCION_CAUSAL",
+  "fuenteAprobada": "2b1daa9566837ad72a316912910615d547aaf18f",
+  "checkpoint": "fa445a25f1562078263a21df1e250156a54159be",
+  "arbolCheckpoint": "317c4825184d48aabca3086c0ed6ca0b6c63ee93",
+  "delta": "Sólo cuatro documentos del módulo; código, dependencias y workflow idénticos",
+  "fallo": {
+    "run": 52025510672,
+    "intento": 1,
+    "job": 160859455076,
+    "nombre": "mongo-privileges-v81",
+    "fase": "Navegador contra backend HTTP y Mongo autorizado",
+    "limiteMs": 120000,
+    "duracionTapMs": 120009.787268,
+    "tests": 33,
+    "pass": 30,
+    "fail": 0,
+    "cancelled": 3,
+    "casosCancelados": [
+      "padre por timeout",
+      "CONSTANCIA_HISTORICA_ANULADA",
+      "CONSTANCIA_HISTORICA_CORREGIDA"
+    ],
+    "mongo": 117,
+    "transporteSelector": 8,
+    "preflight": 15,
+    "otrosEnsayosSinFallos": true
+  },
+  "comparacion": {
+    "padre": {
+      "job": 160854160104,
+      "browserMs": 89604.304841,
+      "loginP50Ms": 182.3355640000009,
+      "registroP50Ms": 174.29687699999977,
+      "backendPass": 33
+    },
+    "checkpoint": {
+      "browserMs": 120077.100414,
+      "loginP50Ms": 266.8417069999996,
+      "registroP50Ms": 272.11796799999956,
+      "backendPass": 30
+    },
+    "nota": "Observaciones de ventanas distintas; no atribuyen causalidad, CPU exclusiva, regresión funcional ni SLO productivo"
+  },
+  "repeticion": {
+    "run": 52025510672,
+    "job": 160862683442,
+    "maximoRepeticionesAceptadas": 1,
+    "estado": "APROBADA",
+    "motivo": "Clasificar variabilidad con mismo código y límites después de conservar fallo y comparar delta y telemetría",
+    "solicitudPreviaRechazada": "GitHub403: workflow todavía en ejecución; no se inició otro ensayo",
+    "cambiaGates": false,
+    "cambiaTimeout": false,
+    "cambiaCasos": false,
+    "cambiaAutenticacion": false,
+    "intento": 2,
+    "mongo": 117,
+    "transporteSelector": 8,
+    "backend": 33,
+    "preflight": 15,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "browserMs": 90455.119496,
+    "loginP50Ms": 179.17925299999843,
+    "registroP50Ms": 180.3734710000008
+  },
+  "causaExacta": "No acreditada",
+  "estabilidadResuelta": false,
+  "autorizaProduccion": false,
+  "mergeFeature": false,
+  "renderSolicitado": false,
+  "siguientePaso": "Confirmar repetición acotada; investigar estabilidad conservando causa desconocida y casos/budgets. Revisar CI exacto del checkpoint documental sucesor; no reintentar indefinidamente para declarar éxito.",
+  "otrosWorkflowsCheckpoint": [
+    52025510580,
+    52025510581,
+    52025505470
+  ],
+  "otrosWorkflowsResultado": "success/intento1"
+}

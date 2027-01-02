@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "revision": "r270",
+  "fechaColombia": "2026-12-12",
+  "repositorio": "yessidandresgalvisvalencia-byte/resturante-qr",
+  "rama": "integration/fp-hormiga-clasificacion-credito-v81",
+  "base": "feature/finanzas-personales",
+  "entrada": {
+    "sha": "2934c420cd26dff2ad4816dda186f7fc461b5855",
+    "tree": "2c392d89a1c443037f28e7ef7bd84dbba0210b36",
+    "ci": 48995178746
+  },
+  "fuente": {
+    "sha": "b15b7664ed6235b965ce5be66b26ff0eafd80fc6",
+    "tree": "d6aa35c8496b356a459b71b5503f969ed35ad185"
+  },
+  "alcance": "Cuarentena recuperable y cotejo explícito de recibos base; NO instalación activa ni restauración completa",
+  "bloquesCompletados": 1,
+  "local": {
+    "nuevas": 20,
+    "dirigidas": {
+      "tests": 53,
+      "pass": 53,
+      "fail": 0,
+      "skipped": 0,
+      "duration_ms": 1340.370745
+    },
+    "modulo": {
+      "tests": 2978,
+      "pass": 2969,
+      "fail": 0,
+      "skipped": 9,
+      "duration_ms": 27645.037734
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "fail": 0,
+      "skipped": 4,
+      "duration_ms": 1607.319226
+    },
+    "enforce": {
+      "exit": 1,
+      "razon": "Faltan evidencias externas de permisos Mongo, anclajes independientes y cobertura completa #407"
+    }
+  },
+  "ci": {
+    "sha": "b15b7664ed6235b965ce5be66b26ff0eafd80fc6",
+    "runs": [
+      {
+        "id": 48999986877,
+        "head_sha": "b15b7664ed6235b965ce5be66b26ff0eafd80fc6",
+        "event": "push",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48999986877"
+      },
+      {
+        "id": 48999986906,
+        "head_sha": "b15b7664ed6235b965ce5be66b26ff0eafd80fc6",
+        "event": "push",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48999986906"
+      }
+    ],
+    "jobsExitosos": 12,
+    "modulo": {
+      "tests": 2978,
+      "pass": 2969,
+      "fail": 0,
+      "skipped": 9,
+      "duration_ms": 74350.343208
+    },
+    "nucleo": 85,
+    "contratos": 61,
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "fail": 0,
+      "skipped": 4,
+      "duration_ms": 1989.241417
+    },
+    "mongo": {
+      "job": 150714142767,
+      "tests": 117,
+      "pass": 117,
+      "fail": 0,
+      "skipped": 0,
+      "duration_ms": 109962.01854,
+      "escenario": {
+        "JWTReal": true,
+        "GETRecibosReales": 3,
+        "recibosCotejados": 2,
+        "pendiente404SinReenvio": true,
+        "originalLiteralRecuperableTrasRecarga": true,
+        "controlDestinoSinInstalar": true,
+        "asesoriaYMutacionBloqueadas": true,
+        "otroPropietarioAislado": true,
+        "POSTAgregados": 0,
+        "huellasBSONTrasCommitIntactas": true,
+        "fuenteLocalIntacta": true,
+        "certificaSaldoActual": false,
+        "activacionPendiente": true,
+        "datos": "sinteticos"
+      }
+    },
+    "backend": {
+      "job": 150714142767,
+      "tests": 33,
+      "pass": 33,
+      "fail": 0,
+      "skipped": 0,
+      "duration_ms": 114908.487123,
+      "timeoutPrincipalMs": 120000,
+      "nota": "Duración total del proceso, distinta del timeout de prueba principal; no prueba estabilidad/SLO/carga ni mejora causal"
+    },
+    "browser": {
+      "job": 150714142345,
+      "tests": 17,
+      "pass": 17,
+      "fail": 0,
+      "skipped": 0,
+      "duration_ms": 32371.953903,
+      "escenarios": [
+        {
+          "ancho": 390,
+          "cancelarNoEscribe": true,
+          "recargaRetomaOriginal": true,
+          "recibosCotejados": 2,
+          "GETExplicitos": 3,
+          "ausenciaNoCierra": true,
+          "controlActivoSinInstalar": true,
+          "POSTAgregados": 0,
+          "registrosYAsesoriaBloqueados": true,
+          "logoutLimpiaVistaConservaOriginal": true,
+          "sinDesborde": true,
+          "red": "interceptada",
+          "dispositivoFisico": false
+        },
+        {
+          "ancho": 768,
+          "cancelarNoEscribe": true,
+          "recargaRetomaOriginal": true,
+          "recibosCotejados": 2,
+          "GETExplicitos": 3,
+          "ausenciaNoCierra": true,
+          "controlActivoSinInstalar": true,
+          "POSTAgregados": 0,
+          "registrosYAsesoriaBloqueados": true,
+          "logoutLimpiaVistaConservaOriginal": true,
+          "sinDesborde": true,
+          "red": "interceptada",
+          "dispositivoFisico": false
+        },
+        {
+          "ancho": 1440,
+          "cancelarNoEscribe": true,
+          "recargaRetomaOriginal": true,
+          "recibosCotejados": 2,
+          "GETExplicitos": 3,
+          "ausenciaNoCierra": true,
+          "controlActivoSinInstalar": true,
+          "POSTAgregados": 0,
+          "registrosYAsesoriaBloqueados": true,
+          "logoutLimpiaVistaConservaOriginal": true,
+          "sinDesborde": true,
+          "red": "interceptada",
+          "dispositivoFisico": false
+        }
+      ],
+      "capturas": [
+        {
+          "file": "cuarentena-base-390.png",
+          "sha256": "879b1aed370df632dc9177209ef39ba9ce518e566c4f70dd14e078e706a8474d"
+        },
+        {
+          "file": "cuarentena-base-768.png",
+          "sha256": "4fd6cfb4eacf3f678bac27b5908d574e3590e6e1d25c8c6f3fe49178a0406e18"
+        },
+        {
+          "file": "cuarentena-base-1440.png",
+          "sha256": "b304018489745d4486c1ed5cd16698e120ac5664c9d4513c7d77a76572f323cd"
+        }
+      ],
+      "artefacto": {
+        "id": 16628040833,
+        "name": "fp-recuperacion-browser-b15b7664ed6235b965ce5be66b26ff0eafd80fc6",
+        "size_in_bytes": 2936579,
+        "url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/16628040833",
+        "archive_download_url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/16628040833/zip",
+        "expired": false,
+        "created_at": "2026-12-12T16:51:43Z",
+        "expires_at": "2026-12-19T16:51:41Z",
+        "updated_at": "2026-12-12T16:51:43Z",
+        "digest": "sha256:926f1bd7a9a201462d1ea82c237014219a75fab0c4075a1a4ec350fa8f1f603f",
+        "workflow_run": {
+          "id": 48999986906,
+          "repository_id": 1175653258,
+          "head_repository_id": 1175653258,
+          "head_branch": "integration/fp-hormiga-clasificacion-credito-v81",
+          "head_sha": "b15b7664ed6235b965ce5be66b26ff0eafd80fc6"
+        }
+      }
+    },
+    "respaldoSintetico": {
+      "colecciones": 68,
+      "documentos": 194,
+      "capturaMs": 137,
+      "restauracionMs": 1285,
+      "edadRespaldoMs": 1431,
+      "bytes": 267030,
+      "custodiaIndependiente": false,
+      "rpoProduccion": false
+    },
+    "dependencias": {
+      "produccionConocidas": 0,
+      "desarrolloModeradasPendientes": 2
+    }
+  },
+  "limites": [
+    "Marca permanece bloqueando aunque todos los recibos se cotejen; activación pendiente",
+    "sessionStorage no es backup independiente: cerrar o limpiar pestaña puede perder cuarentena",
+    "No MongoDB ni otros diarios; cotas sin ampliar; no afirma protección contra XSS/control completo del navegador",
+    "C1 local/histórico no es firma externa ni acredita estado financiero actual",
+    "Ensayos sintéticos aislados; no roles productivos, recuperación productiva, dispositivo físico/Safari ni aprobación manual",
+    "No custodia independiente real, RPO/RTO productivos ni certificaciones externas"
+  ],
+  "pendientes": [
+    "Activación no destructiva con comprobación del destino/capacidad y adopción explícita por controlador",
+    "Tratamiento de intenciones sin recibo sin convertir404 en rechazo ni reenviar automáticamente",
+    "Custodia/anclas independientes reales; copias completas/retención/acceso/llaves/RPO-RTO productivos",
+    "Roles e índices productivos, cobertura/migración/compatibilidad/carga, auditoría independiente y aceptación manual/dispositivos/Safari #407"
+  ],
+  "produccion": {
+    "mergeFeature": false,
+    "renderDesplegadoPorEstaEjecucion": false,
+    "datosRealesAlterados": false,
+    "gatesDesactivados": false,
+    "costosAumentados": false
+  },
+  "siguientePaso": "Verificar HEAD/#389/#407/CI; implementar y probar activación recuperable sin sobrescribir originales ni duplicar efectos financieros"
+}

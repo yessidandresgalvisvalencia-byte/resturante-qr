@@ -1,0 +1,653 @@
+{
+  "revision": "r290",
+  "fechaColombia": "2026-12-17",
+  "entradaSha": "ce63cc5f62c232d5f121f261012b074e61d91f34",
+  "entradaTree": "ef1b6ed1af08e1c1077d8c81ef3ab9bff09a55b0",
+  "entradaCi": {
+    "run": 50204048049,
+    "jobsSuccess": 4
+  },
+  "alcance": "Ensayo aislado Personal; no remediación runtime compartido",
+  "origenSinCambios": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "auditActual": {
+    "produccion": {
+      "moderate": 1,
+      "high": 0,
+      "critical": 0,
+      "paquetes": [
+        "semver"
+      ]
+    },
+    "desarrollo": {
+      "moderate": 3,
+      "high": 0,
+      "critical": 0,
+      "paquetes": [
+        "semver",
+        "minimatch",
+        "nodemon"
+      ]
+    },
+    "advisory": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+    "publicado": "2026-12-15",
+    "artefactosOriginales": [
+      17185507717,
+      17184543286
+    ]
+  },
+  "candidato": {
+    "desde": "7.7.4",
+    "hacia": "7.8.6",
+    "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+    "produccionRemediada": false
+  },
+  "pruebasNuevasLocales": {
+    "tests": 17,
+    "pass": 17,
+    "fail": 0,
+    "skip": 0,
+    "durationMs": 224.547719
+  },
+  "ciFuente": {
+    "runs": [
+      {
+        "id": 50206449932,
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "5ed2e71ff285bb6df609465db1fafe94105a7a60",
+        "html_url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50206449932",
+        "run_attempt": 1
+      },
+      {
+        "id": 50206449941,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "5ed2e71ff285bb6df609465db1fafe94105a7a60",
+        "html_url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/50206449941",
+        "run_attempt": 1
+      }
+    ],
+    "jobs": [
+      {
+        "id": 154839994060,
+        "name": "probar-parches-http-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154839994283,
+        "name": "evaluar-remediacion-restante-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154839994393,
+        "name": "mongo-privileges-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154839994442,
+        "name": "mongo-integration-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154839994443,
+        "name": "redis-integration-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154839994445,
+        "name": "probar-parche-proxy-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154839994488,
+        "name": "browser-recuperacion-personal-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154839994554,
+        "name": "test-v81",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 154839994007,
+        "name": "concurrencia-mongo",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154839994388,
+        "name": "auditoria-dependencias",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154839994432,
+        "name": "pruebas-financieras",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 154839994458,
+        "name": "auditoria-desarrollo",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "success": 11,
+    "failure": 1,
+    "fallo": "test-v81: npm audit --omit=dev --audit-level=low, semver7.7.4, moderada1",
+    "verde": false
+  },
+  "enforceExit": 1,
+  "merge": false,
+  "renderDesplegado": false,
+  "custodiaIndependiente": false,
+  "siguientePaso": "Resolver remediación real de semver sin modificar productos excluidos y obtener CI verde del SHA exacto; continuar escritor V2 recuperable y evidencia real #407.",
+  "auditoriasOriginalesVerificadas": {
+    "produccion": {
+      "zipSha256": "67578947e3ad7233944624028e95bf65597f743316706fe8421725918a001ddb",
+      "jsonSha256": "e3b4fd18cdb3d5b936c4fbca1f1a85d4b1502a6b3a93630ad35e11d26001dcba",
+      "informe": {
+        "auditReportVersion": 2,
+        "vulnerabilities": {
+          "semver": {
+            "name": "semver",
+            "severity": "moderate",
+            "isDirect": false,
+            "via": [
+              {
+                "source": 1253088,
+                "name": "semver",
+                "dependency": "semver",
+                "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+                "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+                "severity": "moderate",
+                "cwe": [
+                  "CWE-400",
+                  "CWE-770"
+                ],
+                "cvss": {
+                  "score": 6.2,
+                  "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                },
+                "range": ">=7.0.0 <7.8.6"
+              }
+            ],
+            "effects": [],
+            "range": "7.0.0 - 7.8.5",
+            "nodes": [
+              "node_modules/semver"
+            ],
+            "fixAvailable": true
+          }
+        },
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 1,
+            "high": 0,
+            "critical": 0,
+            "total": 1
+          },
+          "dependencies": {
+            "prod": 219,
+            "dev": 26,
+            "optional": 1,
+            "peer": 0,
+            "peerOptional": 0,
+            "total": 244
+          }
+        }
+      }
+    },
+    "desarrollo": {
+      "zipSha256": "d95b32396c4f1ab501032733ed8c2b23e6462a838d2a3537d4a4a9d7a1431a8f",
+      "jsonSha256": "9535e46ff2d1ecf3bb521671d57c21c3e5c2c3a14da67a08b0f0b0adc5db9567",
+      "informe": {
+        "auditReportVersion": 2,
+        "vulnerabilities": {
+          "minimatch": {
+            "name": "minimatch",
+            "severity": "moderate",
+            "isDirect": false,
+            "via": [
+              {
+                "source": 1244623,
+                "name": "minimatch",
+                "dependency": "minimatch",
+                "title": "minimatch has potential denial of service via globparts amplification",
+                "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+                "severity": "moderate",
+                "cwe": [
+                  "CWE-405"
+                ],
+                "cvss": {
+                  "score": 0,
+                  "vectorString": null
+                },
+                "range": ">=7.0.0 <11.0.1"
+              },
+              {
+                "source": 1251034,
+                "name": "minimatch",
+                "dependency": "minimatch",
+                "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+                "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+                "severity": "moderate",
+                "cwe": [
+                  "CWE-116"
+                ],
+                "cvss": {
+                  "score": 5.4,
+                  "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+                },
+                "range": ">=7.4.0 <=11.0.7"
+              }
+            ],
+            "effects": [
+              "nodemon"
+            ],
+            "range": "7.0.0 - 11.0.7",
+            "nodes": [
+              "node_modules/minimatch"
+            ],
+            "fixAvailable": {
+              "name": "nodemon",
+              "version": "3.1.11",
+              "isSemVerMajor": true
+            }
+          },
+          "nodemon": {
+            "name": "nodemon",
+            "severity": "moderate",
+            "isDirect": true,
+            "via": [
+              "minimatch"
+            ],
+            "effects": [],
+            "range": ">=3.1.12",
+            "nodes": [
+              "node_modules/nodemon"
+            ],
+            "fixAvailable": {
+              "name": "nodemon",
+              "version": "3.1.11",
+              "isSemVerMajor": true
+            }
+          },
+          "semver": {
+            "name": "semver",
+            "severity": "moderate",
+            "isDirect": false,
+            "via": [
+              {
+                "source": 1253088,
+                "name": "semver",
+                "dependency": "semver",
+                "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+                "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+                "severity": "moderate",
+                "cwe": [
+                  "CWE-400",
+                  "CWE-770"
+                ],
+                "cvss": {
+                  "score": 6.2,
+                  "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                },
+                "range": ">=7.0.0 <7.8.6"
+              }
+            ],
+            "effects": [],
+            "range": "7.0.0 - 7.8.5",
+            "nodes": [
+              "node_modules/semver"
+            ],
+            "fixAvailable": true
+          }
+        },
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 3,
+            "high": 0,
+            "critical": 0,
+            "total": 3
+          },
+          "dependencies": {
+            "prod": 219,
+            "dev": 26,
+            "optional": 1,
+            "peer": 0,
+            "peerOptional": 0,
+            "total": 244
+          }
+        }
+      }
+    }
+  },
+  "bloquesFuncionalesCompletosAprobados": 1,
+  "estado": "COMPATIBILIDAD_CANDIDATO_PERSONAL_APROBADA_RELEASE_BLOQUEADA",
+  "localContratos": {
+    "tests": 18,
+    "pass": 18,
+    "fail": 0,
+    "durationMs": 288.873198
+  },
+  "ciPersonalLocal": {
+    "tests": 353,
+    "pass": 349,
+    "fail": 0,
+    "skip": 4,
+    "durationMs": 3741.179649
+  },
+  "gates": "Sin cambios; npm audit --audit-level=low falla con moderada; matriz histórica sigue estricta",
+  "localCandidatoInicial": {
+    "tests": 3551,
+    "pass": 3533,
+    "fail": 9,
+    "skip": 9,
+    "fallos": "matrizBackendArtefactosV81.test.js: Lock no verificado; catálogo histórico exige SHA/blob original",
+    "jwtPass": 5,
+    "produccionVulnerabilidades": 0,
+    "npmCi": "aprobado; integrity verificada",
+    "durationMs": 49759.523863
+  },
+  "fuenteInicialSha": "7043073673f07cf4b98fddcbcd65c1c791524427",
+  "fuenteInicialTree": "72b389ae1e68950609a54c1328b75c3cb31af659",
+  "fuenteInicialCI": {
+    "runs": [
+      50205680965,
+      50205680934
+    ],
+    "fallosConfirmados": [
+      "test-v81: npm audit low detecta moderada semver",
+      "evaluar-remediacion-restante-v81: candidato inicial falla matriz histórica"
+    ],
+    "artifactCandidatoInicial": 17187205054,
+    "jobsSuccess": 10,
+    "jobsFailure": 2
+  },
+  "perfilCandidato": {
+    "nombre": "CANDIDATO_PERSONAL_SEMVER_786",
+    "lockSHA256": "ccbe528a19dffbac85a4dcded2c56f2dde2bab33bb8f62c14f00c83b1e46d5c5",
+    "lockBlob": "6452733ea98a9eca283886ae4ae32986dcaf0199",
+    "baseSHA256": "de477b3bbfb2c41e80bf9c455c968396187c01139fbea9fe9adcb5655f5386e5",
+    "baseBlob": "9f96289ee76cee475eb89dfaafd8944c764f7165",
+    "reconstruccion": "Solo en memoria; base y catálogo nunca se reescriben",
+    "runtimeRequerido": "7.8.6",
+    "certificaBinario": false,
+    "autorizaDespliegue": false
+  },
+  "pruebasDirigidasActualizacion": {
+    "tests": 43,
+    "pass": 43,
+    "fail": 0,
+    "skip": 0,
+    "durationMs": 926.569994
+  },
+  "sourceLocalInicial": {
+    "tests": 3551,
+    "pass": 3542,
+    "fail": 0,
+    "skip": 9,
+    "durationMs": 46505.291859
+  },
+  "localCandidatoConPerfil": {
+    "tests": 3560,
+    "pass": 3551,
+    "fail": 0,
+    "skip": 9,
+    "durationMs": 72849.641889,
+    "lockCandidatoConservado": true,
+    "historicoSinReescritura": true
+  },
+  "localFuenteConPerfil": {
+    "tests": 3560,
+    "pass": 3551,
+    "fail": 0,
+    "skip": 9,
+    "durationMs": 73276.486684
+  },
+  "artefactoCandidatoVerificado": {
+    "zipSha256": "cd3e3619c68538d0dad62cae704855574b6ecabfcff1b5dbbfdd9b6e3fd9375d",
+    "archivos": [
+      {
+        "nombre": "package-lock.json",
+        "bytes": 108577,
+        "sha256": "ccbe528a19dffbac85a4dcded2c56f2dde2bab33bb8f62c14f00c83b1e46d5c5"
+      },
+      {
+        "nombre": "semver-audit-candidato.json",
+        "bytes": 363,
+        "sha256": "e3aff2af2f2ebe3bbb880fb3cfca6fcb138cff998b789a09917e1c86651fb9c2"
+      },
+      {
+        "nombre": "semver-audit-original.json",
+        "bytes": 1189,
+        "sha256": "e3b4fd18cdb3d5b936c4fbca1f1a85d4b1502a6b3a93630ad35e11d26001dcba"
+      },
+      {
+        "nombre": "semver-candidato-evidencia.json",
+        "bytes": 583,
+        "sha256": "fdceda56e02a49b69380687046cc49987b06b042cea6109549a5adee668b6c4f"
+      },
+      {
+        "nombre": "semver-test-personal.tap",
+        "bytes": 746403,
+        "sha256": "48d46590ffe62c1aab9c83e7ab65fb6b289fcaf09081ae03b0ae8af5ab347682"
+      },
+      {
+        "nombre": "semver-verificacion.json",
+        "bytes": 157,
+        "sha256": "590488f92f34fae211506c137d13717cae7eee6784e5112f394d0de978d0953e"
+      }
+    ],
+    "json": {
+      "semver-audit-candidato.json": {
+        "auditReportVersion": 2,
+        "vulnerabilities": {},
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 0,
+            "high": 0,
+            "critical": 0,
+            "total": 0
+          },
+          "dependencies": {
+            "prod": 219,
+            "dev": 26,
+            "optional": 1,
+            "peer": 0,
+            "peerOptional": 0,
+            "total": 244
+          }
+        }
+      },
+      "semver-audit-original.json": {
+        "auditReportVersion": 2,
+        "vulnerabilities": {
+          "semver": {
+            "name": "semver",
+            "severity": "moderate",
+            "isDirect": false,
+            "via": [
+              {
+                "source": 1253088,
+                "name": "semver",
+                "dependency": "semver",
+                "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+                "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+                "severity": "moderate",
+                "cwe": [
+                  "CWE-400",
+                  "CWE-770"
+                ],
+                "cvss": {
+                  "score": 6.2,
+                  "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                },
+                "range": ">=7.0.0 <7.8.6"
+              }
+            ],
+            "effects": [],
+            "range": "7.0.0 - 7.8.5",
+            "nodes": [
+              "node_modules/semver"
+            ],
+            "fixAvailable": true
+          }
+        },
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 1,
+            "high": 0,
+            "critical": 0,
+            "total": 1
+          },
+          "dependencies": {
+            "prod": 219,
+            "dev": 26,
+            "optional": 1,
+            "peer": 0,
+            "peerOptional": 0,
+            "total": 244
+          }
+        }
+      },
+      "semver-candidato-evidencia.json": {
+        "alcance": "candidato aislado Personal; no remediación del árbol compartido",
+        "version": "7.8.6",
+        "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+        "manifestOriginalSha256": "976ae5f33128f3dc44d13582fa03f3c8f53b3dfe289fcb40c67675c80b3ddb7b",
+        "lockOriginalSha256": "de477b3bbfb2c41e80bf9c455c968396187c01139fbea9fe9adcb5655f5386e5",
+        "lockCandidatoSha256": "ccbe528a19dffbac85a4dcded2c56f2dde2bab33bb8f62c14f00c83b1e46d5c5",
+        "paquetesCambiados": [
+          "node_modules/semver"
+        ],
+        "origenIntacto": true
+      },
+      "semver-verificacion.json": {
+        "version": "7.8.6",
+        "jwt": "cinco comprobaciones aprobadas",
+        "datos": "sintéticos",
+        "auditoria": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      }
+    },
+    "tap": {
+      "tests": 3560,
+      "pass": 3551,
+      "fail": 0,
+      "skipped": 9,
+      "durationMs": 126316.292996
+    },
+    "id": 17186786469,
+    "sourceSha": "5ed2e71ff285bb6df609465db1fafe94105a7a60",
+    "run": 50206449932,
+    "expiresAt": "2026-12-25T02:07:25Z",
+    "custodiaIndependiente": false
+  },
+  "bloque": "Compatibilidad aislada Personal con perfil de lock verificable; no remediación del árbol fuente",
+  "fuenteSha": "5ed2e71ff285bb6df609465db1fafe94105a7a60",
+  "fuenteTree": "c2b99e6755f64169cf3ddbd2a6425225991ee347",
+  "ciPruebas": {
+    "mongo": {
+      "tests": 117,
+      "pass": 117,
+      "fail": 0,
+      "durationMs": 81562.195989
+    },
+    "backend": {
+      "tests": 33,
+      "pass": 33,
+      "fail": 0,
+      "durationMs": 92056.139399,
+      "finMs": 91614.795845,
+      "capMs": 120000,
+      "concurrenciaMax": 2,
+      "estados": {
+        "EN_COLA": 0,
+        "EN_CURSO": 0,
+        "TERMINADO": 32,
+        "ERROR": 0,
+        "CANCELADO": 0
+      },
+      "abortado": false,
+      "emisionFallida": false
+    },
+    "chromium": {
+      "tests": 18,
+      "pass": 18,
+      "fail": 0,
+      "durationMs": 97114.533216,
+      "anchos": [
+        390,
+        768,
+        1440
+      ],
+      "dispositivosFisicos": false,
+      "SafariManual": false
+    },
+    "fuenteModulo": {
+      "tests": 3560,
+      "pass": 3551,
+      "fail": 0,
+      "skip": 9,
+      "durationMs": 76285.841316
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "fail": 0,
+      "skip": 4,
+      "durationMs": 3486.080101
+    },
+    "core": {
+      "tests": 85,
+      "pass": 85
+    },
+    "contratos": {
+      "tests": 61,
+      "pass": 61
+    }
+  },
+  "ciRemediacionRunner": {
+    "tests": 3560,
+    "pass": 3551,
+    "fail": 0,
+    "skip": 9,
+    "durationMs": 126719.466984,
+    "produccionVulnerabilidades": 0,
+    "soloRunner": true
+  },
+  "cierreDocumental": {
+    "parentSha": "5ed2e71ff285bb6df609465db1fafe94105a7a60",
+    "alcance": "solo documentación/evidencias; no altera código/gates",
+    "ciCodigoVerde": false,
+    "checkpointVerdeNoAutorizaRelease": true
+  }
+}

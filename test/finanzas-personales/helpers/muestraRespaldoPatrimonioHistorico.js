@@ -1,0 +1,29 @@
+"use strict";
+const assert=require("node:assert/strict"),mongoose=require("mongoose"),crypto=require("node:crypto"),{BSON}=mongoose.mongo,root="../../../modules/finanzas-personales/",S=require(root+"services/migracionPatrimonioPersonal.service");
+const grupos={activos:["activo.model","ActivoPatrimonial"],inversiones:["inversion.model","InversionPatrimonial"],deudas:["credito.model","DeudaPersonal"],perfiles:["perfil.model","UsuarioPatrimonio"]},modelo=n=>require(root+"models/"+n),I=modelo("identidadPersonal.model"),G=modelo("CursorCompensacionPersonal"),sinEfectos=["cuentaFinanciera.model","TransaccionPersonal","outboxPersonal.model","EventoCompensatorioPersonal"];
+async function sembrarPatrimonioHistorico(db){
+ const u=new mongoose.Types.ObjectId(),ajeno=new mongoose.Types.ObjectId();await I.create([u,ajeno].map(_id=>({_id,email:crypto.randomUUID()+"@example.test",nombre:"Patrimonio histórico sintético",passwordHash:"NO_ES_CREDENCIAL_REAL"})));
+ for(const id of [u,ajeno]){
+  await modelo(grupos.activos[0]).create({userId:id,nombre:"Bien histórico",tipo:"OTRO",valorActual:101,liquido:false});
+  await modelo(grupos.inversiones[0]).create({userId:id,nombre:"Fondo histórico",clase:"FONDO",capitalAportado:200,valorActual:250,moneda:String(id)===String(u)?"COP":"USD",liquidezDias:null,riesgoDeclarado:"NO_CLASIFICADO"});
+  await modelo(grupos.deudas[0]).create({userId:id,nombre:"Deuda histórica",saldo:99,cuotaMensual:11,tasaMensualPct:0,mesesRestantes:9,activo:true});
+  await modelo(grupos.perfiles[0]).create({userId:id,moneda:"COP",saldoLiquido:50,fondoEmergenciaObjetivoMeses:6,ahorroObjetivoPct:10});
+ }
+ const raw=async(M,q)=>(await db.collection(M.collection.collectionName).find(q,{raw:true}).sort({_id:1}).toArray()).map(b=>b.toString("base64")),foto=async id=>{const r={};for(const [g,[L,C]]of Object.entries(grupos))r[g]={originales:await raw(modelo(L),{userId:id}),copias:await raw(modelo(C),{usuarioId:id})};r.cursor=await raw(G,{_id:String(id)});for(const n of sinEfectos)r[n]=await raw(modelo(n),{usuarioId:n==="EventoCompensatorioPersonal"?String(id):id});return r;};
+ const previo=await foto(u),otro=await foto(ajeno);assert.equal((await S.reconciliar(u)).ok,false);assert.deepEqual(await foto(u),previo);const r=await S.migrar(u);assert.equal(r.ok,true);assert.deepEqual(r.totales.legacy,{activos:101,inversiones:250,deudas:99});assert.deepEqual(r.totales.nuevo,r.totales.legacy);assert.deepEqual(await foto(ajeno),otro);
+ const despues=await foto(u),cursor=await G.findById(String(u)).lean();for(const g of Object.keys(grupos)){assert.deepEqual(despues[g].originales,previo[g].originales);assert.equal(despues[g].copias.length,1);}await S.migrar(u);const final=await foto(u),nuevo=await G.findById(String(u)).lean();assert.equal(nuevo.revisionCompatibilidad,cursor.revisionCompatibilidad+1);assert.deepEqual({...nuevo,revisionCompatibilidad:cursor.revisionCompatibilidad},cursor);assert.deepEqual({...final,cursor:despues.cursor},despues);assert.equal((await S.reconciliar(u)).ok,true);assert.deepEqual(await foto(u),final);
+ await assert.rejects(S.migrar(ajeno),e=>e.statusCode===409);await assert.rejects(S.reconciliar(ajeno),e=>e.statusCode===409);assert.deepEqual(await foto(ajeno),otro);
+ for(const id of [u,ajeno])for(const n of sinEfectos)assert.equal((await raw(modelo(n),{usuarioId:n==="EventoCompensatorioPersonal"?String(id):id})).length,0);
+ return{usuarioId:String(u),ajenoId:String(ajeno),originales:Object.fromEntries(Object.keys(grupos).map(g=>[g,previo[g].originales])),originalesRechazados:Object.fromEntries(Object.keys(grupos).map(g=>[g,otro[g].originales]))};
+}
+function verificarPatrimonioHistorico(filas,m){
+ const leer=(M,c,id)=>filas(M.collection.collectionName).filter(x=>String(x[c])===id),fuentes={},destinos={};
+ for(const [g,[L,C]]of Object.entries(grupos)){
+  const l=modelo(L),c=modelo(C);fuentes[g]=leer(l,"userId",m.usuarioId);destinos[g]=leer(c,"usuarioId",m.usuarioId);assert.equal(fuentes[g].length,1);assert.equal(destinos[g].length,1);assert.deepEqual(fuentes[g].map(x=>BSON.serialize(x).toString("base64")),m.originales[g]);const otras=leer(l,"userId",m.ajenoId);assert.equal(otras.length,1);assert.deepEqual(otras.map(x=>BSON.serialize(x).toString("base64")),m.originalesRechazados[g]);assert.equal(leer(c,"usuarioId",m.ajenoId).length,0);
+ }
+ const planes=S.planificar(m.usuarioId,fuentes),r=S.evaluar(planes,destinos);assert.equal(r.ok,true);assert.deepEqual(r.totales.legacy,{activos:101,inversiones:250,deudas:99});assert.deepEqual(r.totales.nuevo,r.totales.legacy);assert.equal(destinos.perfiles[0].saldoLiquidoMinor,50);assert.equal(destinos.deudas[0].cuotaMensualMinor,11);
+ const activos=require(root+"services/lecturaActivosPersonal.service").calcular(m.usuarioId,fuentes.activos,destinos.activos);assert.equal(activos.activosNoLiquidosMinor,101);assert.equal(activos.previos.length,0);const inv=require(root+"services/lecturaInversionesPersonal.service").calcular(m.usuarioId,fuentes.inversiones,destinos.inversiones);assert.equal(inv.inversiones.length,1);assert.equal(inv.valorInversionesMinor,250);assert.equal(inv.capitalInvertidoMinor,200);assert.equal(inv.resultadoInversionesMinor,50);assert.equal(inv.inversiones[0].disponibleEnCaja,false);
+ assert.equal(leer(G,"_id",m.ajenoId).length,0);const control=leer(G,"_id",m.usuarioId);assert.equal(control.length,1);assert.equal(control[0].secuencia,0);assert.equal(control[0].hashActual,"0".repeat(64));for(const id of [m.usuarioId,m.ajenoId])for(const n of sinEfectos)assert.equal(leer(modelo(n),"usuarioId",id).length,0);
+ return{fuentesPatrimonioHistorico:8,copiasPatrimonioHistorico:4,fuentesPatrimonialesSinConvertir:4,bienesHistoricosMinor:101,inversionHistoricaMinor:250,capitalHistoricoMinor:200,deudaHistoricaMinor:99,perfilLiquidezDeclaradaMinor:50,cajaAcreditadaPatrimonioHistorico:false};
+}
+module.exports={sembrarPatrimonioHistorico,verificarPatrimonioHistorico};

@@ -1,0 +1,117 @@
+{
+  "ejecucion": "r337",
+  "fechaColombia": "2026-12-21",
+  "ambito": "Finanzas Personales V81",
+  "bloquesFuncionalesNuevos": 0,
+  "auditoriaIntegracionCompletada": true,
+  "headEvaluado": "032a090da3e748c34854118282d19b31fefd7ed4",
+  "headTree": "fa73b5f81293c73bc2a44e85ab089a4114ea8c15",
+  "baseExpuestaPorPr": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "baseRefActual": "1bc33d8518ef7f3d319f98126cbc87540a47fba4",
+  "baseRefActualTree": "8b9eec1c4773047309098cf4343679aa74f7bf36",
+  "mergeBase": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "mergeBaseTree": "13ad942b4126dbee9266d7174a34c4c0a574fa2a",
+  "comparacionActual": {
+    "ahead": 947,
+    "behind": 4,
+    "status": "diverged"
+  },
+  "comparacionHistorica": {
+    "ahead": 947,
+    "behind": 0,
+    "status": "ahead",
+    "mezclaAisladaConflictos": 0,
+    "esBaseRefActual": false
+  },
+  "gitVersion": "2.56.1",
+  "simulacionActual": {
+    "syntheticLocalCommit": "f4f232c45bde9126497dd294ed5a4fbb34ae816a",
+    "syntheticCommitPublished": false,
+    "syntheticCommitDate": "2026-12-21T07:44:57Z",
+    "resultTreeWithConflictMarkers": "aa7a60e3a1df6ef32ba4cc5af047395a593daae9",
+    "resultTreePublished": false,
+    "exit": 1,
+    "conflictPaths": [
+      "package-lock.json",
+      "public/finanzas-personales.html",
+      "test/gruk/frontend-version-aislamiento-personal.test.js"
+    ],
+    "realIndexUnchanged": true,
+    "worktreeUnchanged": true
+  },
+  "lockCompartido": {
+    "ancestorBlob": "ae31176dcb11af2252d4f858f3e0f977d922bdc2",
+    "integrationBlob": "6452733ea98a9eca283886ae4ae32986dcaf0199",
+    "actualBaseBlob": "721058d767f48cefd15706eda6558e3c0e953bd8",
+    "packagesActualBase": 245,
+    "packagesIntegration": 245,
+    "versionesDistintas": {
+      "@mongodb-js/saslprep": [
+        "1.6.3",
+        "1.6.5"
+      ],
+      "brace-expansion": [
+        "5.1.0",
+        "5.1.4"
+      ],
+      "engine.io": [
+        "6.6.11",
+        "6.6.13"
+      ],
+      "follow-redirects": [
+        "1.16.3",
+        "1.16.2"
+      ],
+      "joi": [
+        "18.3.2",
+        "18.3.1"
+      ],
+      "mongoose": [
+        "9.13.1",
+        "9.13.4"
+      ],
+      "semver": [
+        "7.7.4",
+        "7.8.6"
+      ],
+      "socket.io-adapter": [
+        "2.5.8",
+        "2.5.9"
+      ],
+      "ws": [
+        "8.21.3",
+        "8.23.2"
+      ]
+    },
+    "ordenValores": [
+      "baseRefActual",
+      "integration"
+    ]
+  },
+  "resolucionAplicada": false,
+  "adicionalParentBaseActual": false,
+  "codigoRuntimeModificado": false,
+  "packageLockModificado": false,
+  "selectorModificado": false,
+  "ciCodigoSinCambios": {
+    "sha": "201dbab4d49d95788827b91711cd48e984e73f2c",
+    "v81Run": 50746139797,
+    "seguridadRun": 50746139761,
+    "jobsSuccess": 12,
+    "intento": 1,
+    "certificaMezclaActual": false
+  },
+  "ciCheckpointEntrada": {
+    "sha": "032a090da3e748c34854118282d19b31fefd7ed4",
+    "run": 50747988096,
+    "estado": "success",
+    "intento": 1
+  },
+  "ciEsteCheckpoint": "Verificar workflow del SHA de este commit tras publicar; identidad en Git/PR",
+  "gateLiberacionExit": 1,
+  "issue407": "abierto/cuatro comentarios históricos sin nueva evidencia independiente",
+  "merge": false,
+  "renderDesplegado": false,
+  "bloqueoExacto": "Reconciliación de dependencias compartidas y selector con contenido Empresarial; requiere alcance y validación conjuntos antes de modificar esos contratos. No descartar cambios upstream ni registrar una mezcla ficticia.",
+  "siguientePaso": "Coordinar reconciliación compartida; al disponer de decisión validada, resolver Personal sobre baseRef actual con refs frescas y CI exacta. Continuar revisión independiente de aceptación Personal/#407 sin repetir controles cerrados."
+}

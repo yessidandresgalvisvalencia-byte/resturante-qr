@@ -1,0 +1,261 @@
+{
+  "ejecucion": "r362",
+  "fechaColombia": "2026-12-26",
+  "fuente": "048acde47d3004e723622ef20e1339e8386b2575",
+  "arbol": "2c71739f995a404f1d15d33e40191eb15b3eac1b",
+  "entrada": "53662ec05db27dc1a3e434e06b88432dec60f809",
+  "baseReal": "1bc33d8518ef7f3d319f98126cbc87540a47fba4",
+  "adopcion": {
+    "rama": "integration/fp-hormiga-clasificacion-credito-v81",
+    "aplicadoEnIntegracion": true,
+    "lockAnteriorSHA256": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff",
+    "lockActualSHA256": "7970305d479b19b95c97d0ef71bcb7cf0fd46369169e3650d62ce930b4f657e5",
+    "manifestSHA256": "2b2c79608c502dc529d8aa087f31d0dc0583d5d5497034e116908101c51af743",
+    "entradasModificadas": {
+      "node_modules/joi": {
+        "antes": "18.3.1",
+        "despues": "18.3.2"
+      },
+      "node_modules/follow-redirects": {
+        "antes": "1.16.2",
+        "despues": "1.16.3"
+      }
+    },
+    "campos": [
+      "version",
+      "resolved",
+      "integrity"
+    ],
+    "otrasEntradasIntactas": true,
+    "parcheSHA256": "832bc74235d1448bc2d2d077aa68740b5dd5fae47a2248843faba8520de5d1bf"
+  },
+  "evidenciaPrevia": {
+    "fuente": "5083782ac0c6dfd146d8d0b00aed283b933bb698",
+    "ciV81": 52006128134,
+    "ciSeguridad": 52006128145,
+    "reensayos": 0
+  },
+  "ci": {
+    "v81": 52013629611,
+    "seguridad": 52013629600,
+    "estadoFinal": "success",
+    "reensayos": 0,
+    "jobAplicado": 160821522213,
+    "jobHttp": 160821522360,
+    "jobsV81": 8,
+    "jobsSeguridad": 4,
+    "intento": 1
+  },
+  "locales": {
+    "aprobadas": 39,
+    "fallos": 0,
+    "omitidas": 0,
+    "duracionMs": 1841.014463,
+    "alcance": "Fixtures de preparación/testigo y contrato lock-manifest; no suite local completa con instalación antigua"
+  },
+  "suites": {
+    "principal": {
+      "total": 4767,
+      "aprobadas": 4758,
+      "fallos": 0,
+      "omitidas": 9,
+      "nucleo": 85,
+      "contratos": 61,
+      "auditoriaProduccionReportadas": 0
+    },
+    "http": {
+      "total": 4767,
+      "aprobadas": 4758,
+      "fallos": 0,
+      "omitidas": 9
+    },
+    "aplicado": {
+      "mongo": 117,
+      "transporte": 4,
+      "browser": 33,
+      "preflight": 15,
+      "fallos": 0,
+      "omitidas": 0
+    },
+    "httpBackend": {
+      "mongo": 117,
+      "transporte": 4,
+      "browser": 33,
+      "preflight": 15,
+      "fallos": 0,
+      "omitidas": 0
+    }
+  },
+  "testigos": [
+    {
+      "version": 1,
+      "fase": "PRE",
+      "shaFuente": "048acde47d3004e723622ef20e1339e8386b2575",
+      "perfilFuente": "LOCK_BASE_APLICADO_CHECKOUT_LIMPIO",
+      "conciliacionBase": {
+        "perfil": "BASE_JOI_REDIRECTS_LITERAL_V1",
+        "candidatoSha256": "7970305d479b19b95c97d0ef71bcb7cf0fd46369169e3650d62ce930b4f657e5",
+        "baselineSha256": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff",
+        "versiones": {
+          "joi": "18.3.2",
+          "follow-redirects": "1.16.3"
+        },
+        "certificaBinario": false,
+        "autorizaProduccion": false
+      },
+      "runtimesBase": {
+        "joi": "18.3.2",
+        "follow-redirects": "1.16.3"
+      },
+      "hashesFuente": {
+        "manifest": "2b2c79608c502dc529d8aa087f31d0dc0583d5d5497034e116908101c51af743",
+        "lock": "7970305d479b19b95c97d0ef71bcb7cf0fd46369169e3650d62ce930b4f657e5"
+      },
+      "hashes": {
+        "manifestOriginal": "976ae5f33128f3dc44d13582fa03f3c8f53b3dfe289fcb40c67675c80b3ddb7b",
+        "lockOriginal": "ccbe528a19dffbac85a4dcded2c56f2dde2bab33bb8f62c14f00c83b1e46d5c5",
+        "manifestCandidato": "2b2c79608c502dc529d8aa087f31d0dc0583d5d5497034e116908101c51af743",
+        "lockCandidato": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff"
+      },
+      "rutasModificadas": [],
+      "axiosInstalado": "1.23.0",
+      "certificaBinario": false,
+      "certificaPruebas": false,
+      "certificaCustodiaIndependiente": false,
+      "autorizaProduccion": false,
+      "aplicaParche": false
+    },
+    {
+      "version": 1,
+      "fase": "POST",
+      "shaFuente": "048acde47d3004e723622ef20e1339e8386b2575",
+      "perfilFuente": "LOCK_BASE_APLICADO_CHECKOUT_LIMPIO",
+      "conciliacionBase": {
+        "perfil": "BASE_JOI_REDIRECTS_LITERAL_V1",
+        "candidatoSha256": "7970305d479b19b95c97d0ef71bcb7cf0fd46369169e3650d62ce930b4f657e5",
+        "baselineSha256": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff",
+        "versiones": {
+          "joi": "18.3.2",
+          "follow-redirects": "1.16.3"
+        },
+        "certificaBinario": false,
+        "autorizaProduccion": false
+      },
+      "runtimesBase": {
+        "joi": "18.3.2",
+        "follow-redirects": "1.16.3"
+      },
+      "hashesFuente": {
+        "manifest": "2b2c79608c502dc529d8aa087f31d0dc0583d5d5497034e116908101c51af743",
+        "lock": "7970305d479b19b95c97d0ef71bcb7cf0fd46369169e3650d62ce930b4f657e5"
+      },
+      "hashes": {
+        "manifestOriginal": "976ae5f33128f3dc44d13582fa03f3c8f53b3dfe289fcb40c67675c80b3ddb7b",
+        "lockOriginal": "ccbe528a19dffbac85a4dcded2c56f2dde2bab33bb8f62c14f00c83b1e46d5c5",
+        "manifestCandidato": "2b2c79608c502dc529d8aa087f31d0dc0583d5d5497034e116908101c51af743",
+        "lockCandidato": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff"
+      },
+      "rutasModificadas": [],
+      "axiosInstalado": "1.23.0",
+      "certificaBinario": false,
+      "certificaPruebas": false,
+      "certificaCustodiaIndependiente": false,
+      "autorizaProduccion": false,
+      "aplicaParche": false
+    }
+  ],
+  "artefacto": {
+    "id": 17938395676,
+    "retencionDias": 7,
+    "zipSHA256": "30cb67666d3c1b555b681373309b1c31ea76ff25813a3ffd2ff4aabb4aa98a9b",
+    "archivos": {
+      "lock-base-audit.json": {
+        "bytes": 363,
+        "sha256": "6effd3d96a2d1ac2271646a1e9f3415029edef6a2d6a106b49e2cf72e596bfff",
+        "resultado": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      },
+      "lock-base-dirigidas.tap": {
+        "bytes": 3520,
+        "sha256": "9cf4aaf515c54f4cf9957a0f497fbd6b38ac8bb424a440cbb04253c752a88388",
+        "totales": [
+          "# tests 17",
+          "# pass 17",
+          "# fail 0",
+          "# skipped 0",
+          "# duration_ms 422.319577"
+        ]
+      },
+      "lock-base-completa.tap": {
+        "bytes": 981786,
+        "sha256": "d2eff49e188cd1de7c80e29cb86a2efca3f5000ea408d140b8211a520ebfc1b9",
+        "totales": [
+          "# tests 4767",
+          "# pass 4758",
+          "# fail 0",
+          "# skipped 9",
+          "# duration_ms 222641.407438"
+        ]
+      },
+      "lock-base-http.json": {
+        "bytes": 129,
+        "sha256": "4b1378a284028360810868afe464237790d6d0b4813b37c816a86da2aad243a9",
+        "resultado": {
+          "axios": "1.23.0",
+          "casos": 5,
+          "fallos": 0,
+          "servidorCerrado": true,
+          "red": "loopback",
+          "datos": "sinteticos",
+          "certificaProduccion": false
+        }
+      },
+      "lock-base-preparacion.json": {
+        "bytes": 697,
+        "sha256": "7a76173ed858ab14f4e63bb4ccfde51c18d4db1ebd7277ddd47aad8e3ff67877",
+        "resultado": {
+          "version": 1,
+          "estado": "YA_APLICADO_LITERAL",
+          "origenSHA256": "7970305d479b19b95c97d0ef71bcb7cf0fd46369169e3650d62ce930b4f657e5",
+          "finalSHA256": "7970305d479b19b95c97d0ef71bcb7cf0fd46369169e3650d62ce930b4f657e5",
+          "archivosModificados": [],
+          "parcheSHA256": "832bc74235d1448bc2d2d077aa68740b5dd5fae47a2248843faba8520de5d1bf",
+          "perfil": {
+            "perfil": "BASE_JOI_REDIRECTS_LITERAL_V1",
+            "candidatoSha256": "7970305d479b19b95c97d0ef71bcb7cf0fd46369169e3650d62ce930b4f657e5",
+            "baselineSha256": "42466123eeb61988357b2fcd8dae0034aff412a0a0db4e723004b4278d0b1fff",
+            "versiones": {
+              "joi": "18.3.2",
+              "follow-redirects": "1.16.3"
+            },
+            "certificaBinario": false,
+            "autorizaProduccion": false
+          },
+          "certificaRuntime": false,
+          "autorizaProduccion": false
+        }
+      },
+      "package-lock.json": {
+        "bytes": 108189,
+        "sha256": "7970305d479b19b95c97d0ef71bcb7cf0fd46369169e3650d62ce930b4f657e5"
+      }
+    }
+  },
+  "limites": [
+    "Joi/redirects aplicados sólo en integración personal; no feature/main ni productos externos",
+    "Causa del reset r360 no acreditada; no ausencia de intermitencia garantizada",
+    "Nueve omisiones explícitas; no equivalen a pruebas aprobadas",
+    "Pendiente reconciliación de base y evidencia independiente #407"
+  ],
+  "siguientePaso": "Conciliar selector y conflictos de base preservando ambas fuentes, mantener gates operativos #407",
+  "autorizaProduccion": false,
+  "mergeFeature": false,
+  "despliegueRenderSolicitado": false,
+  "estadoProductivoVerificado": false
+}

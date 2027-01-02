@@ -18,11 +18,13 @@ test("todas las consultas históricas están acotadas y bloquean antes de concil
  const source=fs.readFileSync(path.join(__dirname,
   "../../modules/finanzas-personales/services/conciliacionHistoricoCuentaV81.service.js"),"utf8");
  const cortes=(source.match(/\.limit\(MAX_FILAS_CONCILIACION_V81\+1\)/g)||[]).length;
- assert.equal(cortes,4,"Las cuatro consultas find deben imponer límites, incluida propiedad de destinos");
+ assert.equal(cortes,4,"Las consultas auxiliares deben imponer límites, incluida propiedad de destinos");
+ assert.match(source,/consultarCaja\(usuarioId,\{session\}\)/);
  assert.match(source,/Vinculo\.aggregate\(crearPipelineVinculosPeriodoV81\(/);
  const controles=(source.match(/exigirResultadosAcotadosV81\((?:rows|vinculos|heredados|sinVinculo|resueltos|\[\.\.\.rows,\.\.\.heredados\])\)/g)||[]).length;
  assert.equal(controles,5,"Debe abortar si alguna fuente pierde registros");
  assert.match(source,/exigirResultadosAcotadosV81\(cuentasDestino\)/);
+ assert.match(source,/exigirResultadosAcotadosV81\(pruebas\)/);
  assert.match(source,/exigirDestinosVinculosAutorizadosV81\(resueltos,cuentasDestino\)/);
 });
 
@@ -30,7 +32,7 @@ test("pipeline filtra usuario, cuenta, intervalo colombiano y luego limita",()=>
  const usuarioId=new mongoose.Types.ObjectId(),cuentaId=new mongoose.Types.ObjectId();
  const desde=new Date("2025-01-01T05:00:00Z"),hasta=new Date("2025-02-01T05:00:00Z");
  const pipeline=crearPipelineVinculosPeriodoV81({usuarioId,cuentaId,desde,hasta});
- assert.equal(pipeline.length,6);
+ assert.equal(pipeline.length,7);
  assert.deepEqual(pipeline[0],{$match:{usuarioId,cuentaId}});
  assert.equal(pipeline[1].$lookup.localField,"movimientoId");
  assert.equal(pipeline[1].$lookup.foreignField,"_id");
@@ -40,7 +42,8 @@ test("pipeline filtra usuario, cuenta, intervalo colombiano y luego limita",()=>
  assert.equal(pipeline[3].$match["movimiento.moneda"],"COP");
  assert.deepEqual(pipeline[3].$match["movimiento.fecha"],{$gte:desde,$lt:hasta});
  assert.deepEqual(pipeline[4],{$replaceRoot:{newRoot:"$movimiento"}});
- assert.deepEqual(pipeline[5],{$limit:MAX_FILAS_CONCILIACION_V81+1});
+ assert.deepEqual(pipeline[5],{$project:{auditoriaRegistro:0}});
+ assert.deepEqual(pipeline[6],{$limit:MAX_FILAS_CONCILIACION_V81+1});
  assert.throws(()=>crearPipelineVinculosPeriodoV81({usuarioId,cuentaId,desde:hasta,hasta:desde}),TypeError);
  assert.throws(()=>crearPipelineVinculosPeriodoV81({usuarioId:cuentaId,cuentaId:"falso",desde,hasta}),TypeError);
 });
@@ -70,6 +73,16 @@ test("todas las consultas de conciliación tienen presupuesto temporal y nunca u
  assert.equal(source.split(".option({maxTimeMS:MAX_TIEMPO_CONSULTA_MONGO_V81_MS})").length-1,1);
  assert.equal(source.split(".limit(MAX_FILAS_CONCILIACION_V81+1)").length-1,4);
  assert.ok(source.includes("{$limit:MAX_FILAS_CONCILIACION_V81+1}"));
+ const lector=fs.readFileSync(path.join(__dirname,"../../modules/finanzas-personales/services/consultaCompensadaPersonal.service.js"),"utf8");
+ assert.match(lector,/MAX_MOVIMIENTOS=5000/);
+ const limites=require("../../modules/finanzas-personales/services/bytesCompensacionPersonal.service");
+ assert.equal(limites.MAX_EVENTOS,10000);assert.equal(limites.MAX_BYTES,16*1024*1024);
+ assert.ok(lector.includes('const {leerCadenaBson,MAX_EVENTOS}=require("./bytesCompensacionPersonal.service");'));
+ assert.ok(lector.includes('await leerCadenaBson(Evento,String(usuarioId),session)'));
+ assert.match(lector,/\.limit\(MAX_MOVIMIENTOS\+1\)\.maxTimeMS\(5000\)/);
+ const raw=fs.readFileSync(path.join(__dirname,"../../modules/finanzas-personales/services/bytesCompensacionPersonal.service.js"),"utf8");
+ assert.match(raw,/\.limit\(MAX_EVENTOS\+1\)\.batchSize\(1\)\.maxTimeMS\(5000\)/);
+ assert.ok(raw.includes("raw:true"));assert.doesNotMatch(raw,/\.toArray\(/);
 });
 
 test("el período máximo admite año bisiesto y rechaza rangos excesivos antes de Mongo",()=>{

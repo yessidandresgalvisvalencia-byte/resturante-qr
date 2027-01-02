@@ -1,0 +1,60 @@
+{
+  "ejecucion": "r342",
+  "fechaColombia": "2026-12-25",
+  "entrada": "47653f98f486c62b97fdadbb7fa2dcd89b1ac118",
+  "arbolEntrada": "e7b52b81f2fd1609bbcecc560b292555254a7b56",
+  "baseReal": "1bc33d8518ef7f3d319f98126cbc87540a47fba4",
+  "nodeCandidato": "v20.20.2",
+  "instalacion": "npm ci --ignore-scripts, candidato reconstruido desde parche r341",
+  "perfilador": {
+    "aprobadas": 31,
+    "fallos": 0,
+    "duracionMs": 1832.288174
+  },
+  "core": {
+    "aprobadas": 85,
+    "fallos": 0,
+    "duracionMs": 615.917364
+  },
+  "contratosLock": {
+    "aprobadas": 39,
+    "fallos": 11,
+    "duracionMs": 384.426395
+  },
+  "gitLocalHEAD": "649ccda3f234bf0ab540113db8f01380819a77b2",
+  "snapshotRemotoVerificado": "47653f98f486c62b97fdadbb7fa2dcd89b1ac118",
+  "proveniencia": "GITHUB_WORKSPACE apunta al checkout fuente; prueba de resolución funcional. GitHEAD local antiguo no acredita identidad remota del binario o candidato. CI real pendiente.",
+  "artefactos": {
+    "perfilador": {
+      "sha256": "9108f715eb33c3c8bb7a2490d680edad4e474110cc70b97a105c01bdbb8552a3",
+      "fallosLiterales": []
+    },
+    "core": {
+      "sha256": "f54df4070eb8a3cfa304ed4ec9c0ab6cb1ad8fc99413868dbcb01581c6838041",
+      "fallosLiterales": []
+    },
+    "contratos": {
+      "sha256": "93eb9b605d123a835d7703c7575552f4d29ee36823c80c4283156cece76aa0cb",
+      "fallosLiterales": [
+        "not ok 9 - 42 cruces ejecutan adaptador, cadena y C2 exactos sin cambiar fixtures",
+        "not ok 10 - aritmética BigInt exacta:10+20=30 y monto sobre MAX_SAFE sin truncar",
+        "not ok 11 - la aceptación que omite campo no se confunde con compatibilidad conservadora",
+        "not ok 12 - propietario, importe inválido, hash roto, referencia huérfana y restitución falsa bloqueados",
+        "not ok 13 - restitución y cierre contextuales conservan semántica C2 en los tres artefactos",
+        "not ok 14 - dependencias observadas propias del commit: no se sustituyen por stubs ni por helpers actuales",
+        "not ok 15 - CLI de solo lectura conserva todas las fuentes y nunca autoriza producción",
+        "not ok 16 - manifiesto actual exige cierre completo, rutas y cotas sin alterar artefactos anteriores",
+        "not ok 17 - fuente actual cambiada se rechaza antes de ejecutar matriz histórica",
+        "not ok 42 - perfil candidato reconstruye hash/blob históricos en memoria sin reescribir catálogo ni base",
+        "not ok 50 - matriz rechaza runtime semver distinto del perfil candidato antes de leer artefactos"
+      ]
+    }
+  },
+  "runtimeModificado": false,
+  "goldensModificados": false,
+  "propuestaAplicada": false,
+  "CIReal": "rojo Axios1.20; no se omite auditoria",
+  "funcionesFinancierasNuevas": 0,
+  "bloquesFuncionalesNuevosCompletos": 0,
+  "siguiente": "Diseñar perfil candidato Axios explícito que reconstruya base histórica literal sin reescribir goldens; validar consumidores compartidos y CI Node20; no aplicar runtime hasta alcance coordinado y aceptación. #407/base/roles/custodio/backups/dispositivos/estabilidad pendientes."
+}

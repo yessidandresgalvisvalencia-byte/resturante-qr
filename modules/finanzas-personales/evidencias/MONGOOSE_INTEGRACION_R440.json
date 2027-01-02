@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "shaCodigoProbado": "2920ab01f973e4b61c3ee3e58582d941d444b626",
+  "pr": 389,
+  "runPR": 52743535978,
+  "jobPR": 163242469690,
+  "runPush": 52743526679,
+  "jobPush": 163242439192,
+  "candidatoPR": "success",
+  "candidatoPush": "success",
+  "testigos": [
+    {
+      "version": 1,
+      "fase": "PRE",
+      "shaFuente": "2920ab01f973e4b61c3ee3e58582d941d444b626",
+      "perfil": "MONGOOSE_9135_SELECTIVO_R440",
+      "hashFuente": "7970305d479b19b95c97d0ef71bcb7cf0fd46369169e3650d62ce930b4f657e5",
+      "hashCandidato": "07a48e21d456077da4995f6951c5fb970443d58bf455eb3de7733fa9677c091d",
+      "manifestSHA256": "2b2c79608c502dc529d8aa087f31d0dc0583d5d5497034e116908101c51af743",
+      "versiones": {
+        "mongoose": "9.13.5",
+        "joi": "18.3.2",
+        "follow-redirects": "1.16.3",
+        "axios": "1.23.0"
+      },
+      "rutasModificadas": [
+        "package-lock.json"
+      ],
+      "certificaBinario": false,
+      "certificaPruebas": false,
+      "autorizaProduccion": false
+    },
+    {
+      "version": 1,
+      "fase": "POST",
+      "shaFuente": "2920ab01f973e4b61c3ee3e58582d941d444b626",
+      "perfil": "MONGOOSE_9135_SELECTIVO_R440",
+      "hashFuente": "7970305d479b19b95c97d0ef71bcb7cf0fd46369169e3650d62ce930b4f657e5",
+      "hashCandidato": "07a48e21d456077da4995f6951c5fb970443d58bf455eb3de7733fa9677c091d",
+      "manifestSHA256": "2b2c79608c502dc529d8aa087f31d0dc0583d5d5497034e116908101c51af743",
+      "versiones": {
+        "mongoose": "9.13.5",
+        "joi": "18.3.2",
+        "follow-redirects": "1.16.3",
+        "axios": "1.23.0"
+      },
+      "rutasModificadas": [
+        "package-lock.json"
+      ],
+      "certificaBinario": false,
+      "certificaPruebas": false,
+      "autorizaProduccion": false
+    }
+  ],
+  "suite": {
+    "tests": 5138,
+    "pass": 5129,
+    "fail": 0,
+    "skipped": 9
+  },
+  "suitesMongoBrowserIndice": [
+    {
+      "tests": 117,
+      "pass": 117,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "tests": 11,
+      "pass": 11,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "tests": 33,
+      "pass": 33,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "tests": 16,
+      "pass": 16,
+      "fail": 0,
+      "skipped": 0
+    }
+  ],
+  "alertasDirectasAusentes": [
+    "axios",
+    "multer",
+    "form-data",
+    "mongoose"
+  ],
+  "root": {
+    "pass": 5129,
+    "fail": 0,
+    "skipped": 9,
+    "auditProduccion": "1 moderada Mongoose9.13.4"
+  },
+  "genericaPR": {
+    "pass": 5009,
+    "fail": 79,
+    "skipped": 9
+  },
+  "certificaEstadoProductivo": false,
+  "autorizaProduccion": false
+}

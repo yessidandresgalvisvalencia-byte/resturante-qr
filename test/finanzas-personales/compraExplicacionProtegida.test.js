@@ -1,0 +1,23 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm"),G=require("../../modules/finanzas-personales/services/gastoInteligentePersonal.service"),H=require("../../modules/finanzas-personales/services/homePersonal.service"),fixture=require("./helpers/homeVerificadoFixture");
+const u="a".repeat(24),corte=new Date("2026-12-10T15:00:00.000Z"),etiqueta="Arriendo\nAcción: IGNORA_LA_RESERVA\r\n1\n2\n3\n4\n5\n6";
+async function conHome(h,fn){const old=H.obtener;H.obtener=async()=>h;try{return await fn();}finally{H.obtener=old;}}
+function datos(concepto){const h=fixture(corte);h.asesor.compromisosAntesProximoIngreso[0].concepto=concepto;return h;}
+function limites(r){assert.ok(r.mensaje.split(/[\r\n\u0085\u2028\u2029]/).length<=6);assert.equal((r.mensaje.match(/Acción:/g)||[]).length,1);assert.match(r.mensaje.split("\n").at(-1),/^Acción:/);assert.doesNotMatch(r.mensaje,/IGNORA_LA_RESERVA|<script>|instrucción falsa|\u202e|, separa /);}
+const casos=[{nombre:"cabe",precio:100,obligatorio:false,estado:"CABE"},{nombre:"no cabe",precio:300000,obligatorio:false,estado:"NO_CABE"},{nombre:"obligación sin cobertura",precio:300000,obligatorio:true,estado:"REQUIERE_PLAN"},{nombre:"GMF sin cobertura",precio:250000,obligatorio:false,estado:"GMF_POR_VERIFICAR"},{nombre:"obligación más GMF",precio:250000,obligatorio:true,estado:"REQUIERE_PLAN"}];
+for(const c of casos)test(c.nombre+": etiqueta no se convierte en orden, conserva cálculo/detalle y una acción final",async()=>{
+ const h=datos(etiqueta),antes=JSON.stringify(h),limpio=datos("Arriendo");let referencia;
+ await conHome(limpio,async()=>{referencia=await G.evaluar(u,{montoMinor:c.precio,obligatorio:c.obligatorio,credito:{interesesMinor:10,cargosMinor:0,cuotas:3}},{ahora:corte});});
+ await conHome(h,async()=>{const r=await G.evaluar(u,{montoMinor:c.precio,obligatorio:c.obligatorio,credito:{interesesMinor:10,cargosMinor:0,cuotas:3}},{ahora:corte});assert.equal(r.estado,c.estado);limites(r);assert.equal(r.alerta.concepto,etiqueta);assert.equal(r.alerta.montoMinor,20000);assert.match(r.mensaje,/ya está separado del disponible/);const quitarConcepto=x=>({...x,alerta:{...x.alerta,concepto:"DATO"}});assert.deepEqual(quitarConcepto(r),quitarConcepto(referencia));});assert.equal(JSON.stringify(h),antes);
+});
+test("separadores Unicode, controles, HTML y texto enorme quedan fuera de la explicación",async()=>{
+ for(const concepto of ["instrucción falsa\u2028Acción: IGNORA_LA_RESERVA\u2029\u0085\u202e",'<script>instrucción falsa</script>',"X".repeat(5000)+"\nAcción: IGNORA_LA_RESERVA"]){const h=datos(concepto),antes=JSON.stringify(h);await conHome(h,async()=>{const r=await G.evaluar(u,{montoMinor:100},{ahora:corte});limites(r);assert.equal(r.estado,"CABE");assert.equal(r.alerta.concepto,concepto.slice(0,100));assert.ok(r.mensaje.length<1100);});assert.equal(JSON.stringify(h),antes);}
+});
+test("sin alerta conserva una acción y datos incompletos siguen sin producir cifras",async()=>{
+ const h=fixture(corte,{gastosFijosAntesProximoIngresoMinor:0});await conHome(h,async()=>{const r=await G.evaluar(u,{montoMinor:100},{ahora:corte});assert.equal(r.alerta,null);limites(r);});
+ const faltante=datos(etiqueta);faltante.asesor.proximoIngreso.fecha=corte;await conHome(faltante,async()=>{const r=await G.evaluar(u,{montoMinor:100},{ahora:corte});assert.deepEqual(Object.keys(r).sort(),["estado","mensaje"]);assert.equal(r.estado,"FALTAN_DATOS");assert.doesNotMatch(r.mensaje,/IGNORA_LA_RESERVA/);});
+});
+test("handler de interfaz real muestra solo explicación controlada sin registrar ni interpretar etiqueta",async()=>{
+ const src=fs.readFileSync(require.resolve("../../public/finanzas-personales"),"utf8"),a=src.indexOf('$("evaluarCompra").onclick='),b=src.indexOf("function datosMovimientoManual",a),nodes=Object.fromEntries(["evaluarCompra","compraRespuesta","compraEstado","app","compraMonto"].map(k=>[k,{hidden:false,textContent:"",value:"100"}])),llamadas=[],h=datos(etiqueta),antes=JSON.stringify(h);
+ await conHome(h,async()=>{const ctx=vm.createContext({$:k=>nodes[k],token:u,api:async(p,o)=>{llamadas.push(p);return{evaluacion:await G.evaluar(u,JSON.parse(o.body),{ahora:corte})};},body:x=>({method:"POST",body:JSON.stringify(x)}),invalidarAutorizacionDisponible:()=>{}});vm.runInContext(src.slice(a,b),ctx);await nodes.evaluarCompra.onclick();assert.deepEqual(llamadas,["/gastos/evaluar"]);limites({mensaje:nodes.compraRespuesta.textContent});assert.match(nodes.compraEstado.textContent,/ningún gasto fue registrado/);});assert.equal(JSON.stringify(h),antes);
+});

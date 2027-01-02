@@ -1,0 +1,11 @@
+{
+  "entrada": "6d7181d212ec929239b506f24dd4fb6fb743bbfe",
+  "base": "1bc33d8518ef7f3d319f98126cbc87540a47fba4",
+  "sha256Fuente": "f00e4a1df927ceacbb0bc9e838048d388150953ad6f769696c5a086339305fc0",
+  "sha256Candidato": "bfb60e3af4d8ce204ea8e15894c3b7b040378f9a7c029de212579cc401ab9cfb",
+  "selectorBaseLiteral": true,
+  "restoPersonalConservado": true,
+  "aplicado": false,
+  "mergeRealizado": false,
+  "render": false
+}

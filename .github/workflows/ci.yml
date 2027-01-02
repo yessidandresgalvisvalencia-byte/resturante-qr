@@ -17,11 +17,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.ref == 'feature/finanzas-personales' && github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ (github.event.pull_request.head.ref == 'feature/finanzas-personales' || github.event.pull_request.head.ref == 'integration/fp-hormiga-clasificacion-credito-v81') && github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
           cache: npm
+      - name: Verificar SHA fuente del Gate personal
+        if: ${{ github.ref_name == 'feature/finanzas-personales' || github.event.pull_request.head.ref == 'feature/finanzas-personales' || github.event.pull_request.head.ref == 'integration/fp-hormiga-clasificacion-credito-v81' }}
+        env:
+          FP_GATE_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: node -e 'const s=require("node:child_process").execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(); require("node:assert/strict").equal(s,process.env.FP_GATE_SOURCE_SHA); console.log("FP_GATE_PERSONAL_SOURCE",s)'
       - run: npm ci
       - name: Start MongoDB replica set
         shell: bash

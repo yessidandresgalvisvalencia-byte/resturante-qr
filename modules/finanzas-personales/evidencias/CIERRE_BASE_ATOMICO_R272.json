@@ -1,0 +1,251 @@
+{
+  "version": 1,
+  "revision": "r272",
+  "fechaColombia": "2026-12-12",
+  "repositorio": "yessidandresgalvisvalencia-byte/resturante-qr",
+  "rama": "integration/fp-hormiga-clasificacion-credito-v81",
+  "base": "feature/finanzas-personales",
+  "entrada": {
+    "sha": "0a350bf50f93755c3148b66d5020b80183d26936",
+    "tree": "65969a2a4dac09ec355f74e52688ae783cf9ffee",
+    "ci": 49007495860
+  },
+  "fuente": {
+    "sha": "fc7753ad12d2785c542d4e6d5fdb9539ad81abec",
+    "tree": "918398c14f0bc61f72b0a43f7dbd51f27a92549b"
+  },
+  "bloquesCompletados": 1,
+  "alcance": "Protocolo backend HTTP/JWT de cierre base append-only con mismo ID, cero centavos, recibo privado, C1/C2 y concurrencia Mongo; reconocimiento UI pendiente",
+  "local": {
+    "nuevas": 34,
+    "dirigidas": {
+      "tests": 64,
+      "pass": 64,
+      "fail": 0,
+      "skipped": 0,
+      "duration_ms": 694.806587
+    },
+    "modulo": {
+      "tests": 3041,
+      "pass": 3032,
+      "fail": 0,
+      "skipped": 9,
+      "duration_ms": 33358.823109
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "fail": 0,
+      "skipped": 4,
+      "duration_ms": 3412.767361
+    },
+    "enforce": {
+      "exit": 1,
+      "razon": "Permisos productivos, anclas independientes y cobertura integral de escritores pendientes #407"
+    }
+  },
+  "ci": {
+    "sha": "fc7753ad12d2785c542d4e6d5fdb9539ad81abec",
+    "runs": [
+      {
+        "id": 49013689617,
+        "head_sha": "fc7753ad12d2785c542d4e6d5fdb9539ad81abec",
+        "event": "push",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/49013689617"
+      },
+      {
+        "id": 49013689583,
+        "head_sha": "fc7753ad12d2785c542d4e6d5fdb9539ad81abec",
+        "event": "push",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/49013689583"
+      }
+    ],
+    "jobsExitosos": 12,
+    "modulo": {
+      "tests": 3041,
+      "pass": 3032,
+      "fail": 0,
+      "skipped": 9,
+      "duration_ms": 90790.936448
+    },
+    "nucleo": 85,
+    "contratos": 61,
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "fail": 0,
+      "skipped": 4,
+      "duration_ms": 2640.022987
+    },
+    "mongo": {
+      "job": 150758699805,
+      "tests": 117,
+      "pass": 117,
+      "fail": 0,
+      "skipped": 0,
+      "duration_ms": 106426.788635,
+      "escenario": {
+        "JWTReal": true,
+        "POST": 13,
+        "GET": 5,
+        "claveOriginalExigida": true,
+        "cierreReservandoMismoId": true,
+        "registroTardio409": true,
+        "cerrarAplicado409": true,
+        "replayMismoRecibo": true,
+        "otroPropietario404": true,
+        "rollbackInsercionRevierteCabeza": true,
+        "carreraRegistroCierreUnGanador": true,
+        "ganadorCarrera": "CIERRE_BASE",
+        "dobleCierreUnEvento": true,
+        "C1YProyeccionVerificados": true,
+        "lectoresSaldoIntegridadVerificados": true,
+        "saldoCentavos": "20",
+        "originalesBSONIntactos": true,
+        "cajaCompensacionesOutboxCursoresIntactos": true,
+        "fuenteLocalIntacta": true,
+        "ausenciaNoPruebaRechazo": true,
+        "UIReconocimientoPendiente": true,
+        "datos": "sinteticos"
+      }
+    },
+    "backendRegresion": {
+      "job": 150758699805,
+      "tests": 33,
+      "pass": 33,
+      "fail": 0,
+      "skipped": 0,
+      "duration_ms": 111773.729181,
+      "timeoutPrincipalMs": 120000,
+      "nota": "Duración total del proceso, distinta del timeout principal; no acredita SLO/carga/estabilidad ni causalidad"
+    },
+    "browserRegresion": {
+      "job": 150758699668,
+      "tests": 17,
+      "pass": 17,
+      "fail": 0,
+      "skipped": 0,
+      "duration_ms": 42533.806025,
+      "artefacto": {
+        "id": 16632949521,
+        "name": "fp-recuperacion-browser-fc7753ad12d2785c542d4e6d5fdb9539ad81abec",
+        "size_in_bytes": 3183273,
+        "url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/16632949521",
+        "archive_download_url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/16632949521/zip",
+        "expired": false,
+        "created_at": "2026-12-12T19:04:16Z",
+        "expires_at": "2026-12-19T19:04:15Z",
+        "updated_at": "2026-12-12T19:04:16Z",
+        "digest": "sha256:48be497f9d141fd6d40975b599583433d9c7ee03d425893dc5de4e6c0cb48803",
+        "workflow_run": {
+          "id": 49013689583,
+          "repository_id": 1175653258,
+          "head_repository_id": 1175653258,
+          "head_branch": "integration/fp-hormiga-clasificacion-credito-v81",
+          "head_sha": "fc7753ad12d2785c542d4e6d5fdb9539ad81abec"
+        }
+      },
+      "UIReconocimientoCierreNuevo": false,
+      "aprobacionManual": false,
+      "dispositivoFisico": false
+    },
+    "matrizHistorica": {
+      "catalogoSHA256": "183b5ec692857c7e728b56476059fc10a6039885278cb91cd916cf3d02e1d28c",
+      "runtime": {
+        "node": "v20.20.2",
+        "v8": "11.3.244.8-node.38",
+        "mongoose": "9.13.4"
+      },
+      "bundles": [
+        {
+          "id": "r252",
+          "commit": "7caad0bec88a80a9ca555a047505b79e7bdb679c",
+          "lockBlob": "9f96289ee76cee475eb89dfaafd8944c764f7165",
+          "files": 6
+        },
+        {
+          "id": "r253",
+          "commit": "3e6ab21b8ec8f7a61858e03e10915cfcffc505b3",
+          "lockBlob": "9f96289ee76cee475eb89dfaafd8944c764f7165",
+          "files": 7
+        },
+        {
+          "id": "entrada_r257",
+          "commit": "2808d1e15cb75c40d1b9d9985864e7d9ee931911",
+          "lockBlob": "9f96289ee76cee475eb89dfaafd8944c764f7165",
+          "files": 8
+        }
+      ],
+      "cruces": 42,
+      "coincidenTodos": true,
+      "hallazgos": [
+        "r252 rechaza contexto base nuevo",
+        "r252 y r253 aceptan omitiendo campo futuro o alias discordante; no son lectores conservadores para esos documentos"
+      ],
+      "originalesIntactos": true,
+      "autorizaDespliegue": false,
+      "datos": "sinteticos"
+    },
+    "respaldoSinteticoRegresion": {
+      "colecciones": 68,
+      "documentos": 194,
+      "capturaMs": 135,
+      "restauracionMs": 1312,
+      "edadRespaldoMs": 1457,
+      "bytes": 267030,
+      "custodiaIndependiente": false,
+      "rpoProduccion": false
+    },
+    "dependencias": {
+      "produccionConocidas": 0,
+      "desarrolloModeradasPendientes": 2
+    }
+  },
+  "contrato": {
+    "tipo": "CIERRE_BASE",
+    "dominioC1": "FP_CIERRE_BASE_V81_V1",
+    "coleccion": "fin_eventos_v81",
+    "coleccionesNuevas": 0,
+    "indiceClave": "usuarioId,eventId",
+    "perfilNuevo": "ACTUAL_CIERRE_BASE_V1",
+    "perfilPrevioSinCambiar": "ACTUAL_CTX_BASE_V1",
+    "fuentesActuales": {
+      "archivo": "compatibilidad/fuentesActualesBackendV81.json",
+      "gitBlob": "1c3c996c42f58e79b3e66b746bf304b066f6fe34",
+      "cantidad": 10,
+      "cotaPorArchivoBytes": 131072,
+      "manifiestoCanonicoSHA256": "589a7b8b1a0ee9eda3435b9a68950fc255cd5c81472012e60fe547e9c4383889"
+    },
+    "artefactosHistoricosModificados": false
+  },
+  "limites": [
+    "Protocolo backend; interfaz no reconoce recibo de cierre ni libera cuarentena por este resultado",
+    "Constancia conserva solicitud presentada por propietario, no prueba recepción previa de un intento sin evento confirmado",
+    "Cierre añade evento/head de control; no altera originales financieros ni caja; un POST explícito de decisión es necesario",
+    "Tres artefactos históricos rechazan evento nuevo; ensayo adaptador/C1/C2, no certificación de binarios/servidores completos",
+    "Cadena SHA no previene reescritura por administrador DB; roles/anclas/custodia productivos pendientes",
+    "Respaldo de regresión sintético no acredita recuperación específica del evento nuevo ni backup independiente/RPO-RTO productivos",
+    "No producción ni aceptación manual/dispositivos/Safari; cotas de tráfico/ledger/fuentes y timeouts sin aumento"
+  ],
+  "pendientes": [
+    "UI: conservar decisión/cuerpo/clave antes de POST, cotejar recibo propio explícitamente, conservarlo idempotente antes de resolver;404/conflicto mantienen bloqueo",
+    "Archivo/capacidad paginados y prueba específica de respaldo/restauración de cierre",
+    "Custodia/anclas independientes reales, backup completo/retención/accesos/llaves/RPO-RTO productivos",
+    "Roles/índices/validadores Mongo productivos y compatibilidad de flota/cobertura/migración/carga/auditoría independiente/manual/dispositivos/Safari #407"
+  ],
+  "produccion": {
+    "mergeFeature": false,
+    "renderDesplegadoPorEstaEjecucion": false,
+    "datosRealesAlterados": false,
+    "gatesDesactivados": false,
+    "cuotasOTimeoutsAumentados": false,
+    "costosAumentados": false
+  },
+  "siguientePaso": "Verificar HEAD/#389/#407/CI; integración UI de decisión y recibo de cierre con originales conservados, sin autorizar gasto por404 ni reenvío financiero"
+}

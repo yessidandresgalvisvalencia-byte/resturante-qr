@@ -1,0 +1,7 @@
+"use strict";
+const W=require("./persistenciaLedgerV81.service"),C=require("./contratoCierreBaseV81.service"),R=require("./reciboRestitucionV81.service"),Base=require("./reciboMovimientoBaseV81.service"),Aud=require("../security/contextoAuditoriaLedgerBaseV81.service"),mongoose=require("mongoose");
+const error=statusCode=>Object.assign(Error("Cierre base no verificable; conserva solicitud y clave"),{statusCode});
+function publico(u,e){C.validarEvento(e);if(e.userId!==u)throw error(409);const r={version:1,usuarioId:u,cerrada:true,noAplicada:true,confirmado:false,modificaCaja:false,certificaEstadoActual:false,evento:{id:e.id,tipo:e.tipo,montoCentavos:"0",fechaContable:e.fechaContable,timestamp:e.timestamp,version:e.version,hashAnterior:e.hashAnterior,hashActual:e.hashActual,solicitudBaseOriginal:e.solicitudBaseOriginal,motivoCierre:e.motivoCierre,confirmacion:true,...Aud.enlace(e)}};if(Buffer.byteLength(JSON.stringify(r),"utf8")>16384)throw error(422);return r;}
+async function cerrar(u,input,opciones={}){const datos=C.validar(input),e=await W.anexarEventoV81(u,datos,opciones);return publico(u,e);}
+async function consultar(u,id){if(typeof u!=="string"||!mongoose.isValidObjectId(u))throw error(401);id=Base.validarId(id);u=String(new mongoose.Types.ObjectId(u));return R.leerVerificado(u,es=>{const e=es.find(x=>x.id===id&&x.tipo==="CIERRE_BASE");if(!e)throw error(404);return publico(u,e);});}
+module.exports={cerrar,consultar,publico};

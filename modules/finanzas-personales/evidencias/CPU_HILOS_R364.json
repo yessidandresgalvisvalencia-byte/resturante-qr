@@ -1,0 +1,440 @@
+{
+  "version": 1,
+  "ejecucion": "r364",
+  "fechaColombia": "2026-12-26",
+  "alcance": "Un bloque diagnóstico del ensayo personal; no cambia producto financiero",
+  "entrada": "6a6ad66e22aee58249496b7b932fba38040b1386",
+  "fuente": "19c208a256b00758382a813b76c89600bdb97b4c",
+  "arbol": "97c51689786cb1e0c256a2476f16ae313a004dee",
+  "baseReal": "1bc33d8518ef7f3d319f98126cbc87540a47fba4",
+  "workflowRuns": [
+    {
+      "id": 52046566351,
+      "event": "pull_request",
+      "name": "GRUK Finanzas Personales - Seguridad y Pruebas",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "headSha": "19c208a256b00758382a813b76c89600bdb97b4c"
+    },
+    {
+      "id": 52046566492,
+      "event": "pull_request",
+      "name": "GRUK Gate",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "headSha": "19c208a256b00758382a813b76c89600bdb97b4c"
+    },
+    {
+      "id": 52046566362,
+      "event": "pull_request",
+      "name": "Finanzas Personales V81 - Precision e Integridad",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "headSha": "19c208a256b00758382a813b76c89600bdb97b4c"
+    },
+    {
+      "id": 52046562055,
+      "event": "push",
+      "name": "GRUK Finanzas Personales - Seguridad y Pruebas",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "headSha": "19c208a256b00758382a813b76c89600bdb97b4c"
+    },
+    {
+      "id": 52046562112,
+      "event": "push",
+      "name": "Finanzas Personales V81 - Precision e Integridad",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "headSha": "19c208a256b00758382a813b76c89600bdb97b4c"
+    }
+  ],
+  "checks": [
+    {
+      "run": 52046566492,
+      "jobs": [
+        {
+          "id": 160927462635,
+          "name": "gate",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 52046566351,
+      "jobs": [
+        {
+          "id": 160927461552,
+          "name": "pruebas-financieras",
+          "conclusion": "success"
+        },
+        {
+          "id": 160927461735,
+          "name": "concurrencia-mongo",
+          "conclusion": "success"
+        },
+        {
+          "id": 160927461765,
+          "name": "auditoria-desarrollo",
+          "conclusion": "success"
+        },
+        {
+          "id": 160927461900,
+          "name": "auditoria-dependencias",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 52046562055,
+      "jobs": [
+        {
+          "id": 160927448625,
+          "name": "concurrencia-mongo",
+          "conclusion": "success"
+        },
+        {
+          "id": 160927448916,
+          "name": "auditoria-dependencias",
+          "conclusion": "success"
+        },
+        {
+          "id": 160927448926,
+          "name": "auditoria-desarrollo",
+          "conclusion": "success"
+        },
+        {
+          "id": 160927449021,
+          "name": "pruebas-financieras",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 52046566362,
+      "jobs": [
+        {
+          "id": 160927461915,
+          "name": "mongo-privileges-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160927462139,
+          "name": "probar-parches-http-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160927462173,
+          "name": "redis-integration-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160927462193,
+          "name": "probar-parche-proxy-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160927462229,
+          "name": "mongo-integration-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160927462238,
+          "name": "test-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160927462242,
+          "name": "browser-recuperacion-personal-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160927462262,
+          "name": "evaluar-remediacion-restante-v81",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 52046562112,
+      "jobs": [
+        {
+          "id": 160927449088,
+          "name": "probar-parches-http-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160927449280,
+          "name": "test-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160927449301,
+          "name": "evaluar-remediacion-restante-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160927449319,
+          "name": "browser-recuperacion-personal-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160927449332,
+          "name": "mongo-integration-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160927449347,
+          "name": "mongo-privileges-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160927449367,
+          "name": "probar-parche-proxy-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 160927449375,
+          "name": "redis-integration-v81",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "pruebas": {
+    "nuevas": 28,
+    "dirigidas": {
+      "pass": 68,
+      "fail": 0,
+      "skipped": 0,
+      "ms": 451.436006
+    },
+    "contratosYBloque": {
+      "pass": 50,
+      "fail": 0,
+      "skipped": 0,
+      "ms": 449.041587
+    },
+    "falloInicial": {
+      "tests": 63,
+      "pass": 62,
+      "fail": 1,
+      "razon": "Parser no rechazaba campo state ausente; validación añadida conservando caso"
+    },
+    "modulo": {
+      "tests": 4810,
+      "pass": 4801,
+      "fail": 0,
+      "skipped": 9,
+      "cancelled": 0
+    },
+    "core": 85,
+    "contratos": 70,
+    "gate": {
+      "tests": 822,
+      "pass": 819,
+      "fail": 0,
+      "skipped": 3,
+      "ledgerMongoAdicional": 2,
+      "shaFuenteVerificado": true
+    },
+    "porEventoOriginalYCandidato": {
+      "mongo": 117,
+      "transporteSelector": 8,
+      "backend": 33,
+      "preflight": 15,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "nota": "No sumar ejecuciones duplicadas ni ventanas distintas como cobertura/certificación independiente"
+  },
+  "nativo": [
+    {
+      "job": 160927449347,
+      "eventos": 70,
+      "eventosConHilos": 70,
+      "maxLecturaMs": 0.8285670000041137,
+      "conteosObservados": [
+        12,
+        11
+      ],
+      "ejemplo": {
+        "evento": "CASO_FIN",
+        "caso": "CONTEXTO_RETIRO_DEUDA",
+        "datos": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "HILOS_NODE_PRESENTES_EN_AMBAS_LECTURAS",
+          "unidad": "TICKS_SIN_CONVERSION",
+          "intervaloObservadoMs": 12847.918027,
+          "lecturaActualMs": 0.4020109999983106,
+          "conteos": {
+            "anteriores": 12,
+            "actuales": 12,
+            "comunes": 12,
+            "nuevos": 0,
+            "desaparecidos": 0
+          },
+          "principal": {
+            "usuario": "690",
+            "sistema": "52",
+            "total": "742"
+          },
+          "otrosHilos": {
+            "usuario": "473",
+            "sistema": "24",
+            "total": "497"
+          },
+          "snapshotAtomico": false,
+          "atribuyeBcrypt": false,
+          "incluyeHijos": false,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      "tap": [
+        "# tests 117",
+        "# pass 117",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# tests 8",
+        "# pass 8",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# tests 33",
+        "# pass 33",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# tests 15",
+        "# pass 15",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0"
+      ]
+    },
+    {
+      "job": 160927461915,
+      "eventos": 70,
+      "eventosConHilos": 70,
+      "maxLecturaMs": 0.5848120000009658,
+      "conteosObservados": [
+        12,
+        11
+      ],
+      "ejemplo": {
+        "evento": "CASO_FIN",
+        "caso": "CONTEXTO_RETIRO_DEUDA",
+        "datos": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "HILOS_NODE_PRESENTES_EN_AMBAS_LECTURAS",
+          "unidad": "TICKS_SIN_CONVERSION",
+          "intervaloObservadoMs": 11727.150942,
+          "lecturaActualMs": 0.27458300000216695,
+          "conteos": {
+            "anteriores": 12,
+            "actuales": 12,
+            "comunes": 12,
+            "nuevos": 0,
+            "desaparecidos": 0
+          },
+          "principal": {
+            "usuario": "603",
+            "sistema": "46",
+            "total": "649"
+          },
+          "otrosHilos": {
+            "usuario": "422",
+            "sistema": "15",
+            "total": "437"
+          },
+          "snapshotAtomico": false,
+          "atribuyeBcrypt": false,
+          "incluyeHijos": false,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      "tap": [
+        "# tests 117",
+        "# pass 117",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# tests 8",
+        "# pass 8",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# tests 33",
+        "# pass 33",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# tests 15",
+        "# pass 15",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0"
+      ]
+    }
+  ],
+  "fuentePrimaria": "https://docs.kernel.org/filesystems/proc.html",
+  "lectura": {
+    "soloProcesoPropio": true,
+    "maxHilos": 128,
+    "maxStatBytes": 16384,
+    "ticks": "cadenas BigInt sin conversión a tiempo",
+    "snapshotAtomico": false,
+    "publicaIdentidades": false,
+    "publicaNombres": false,
+    "publicaRutas": false,
+    "observaciones": "70 eventos con datos por ensayo incluyen snapshot final conservado; no equivalen a70 lecturas independientes. Nuevos/desaparecidos se excluyen del delta y quedan contados. Captura entre lecturas incompleta y no atómica; máximo lectura no es costo total del observador."
+  },
+  "protegidos": {
+    "backendBlob": "bb3c9bdcd09fb02f2467a2582301ae3d7b838fb4",
+    "backendInalterado": true,
+    "casos": 32,
+    "tap": 33,
+    "concurrencia": 2,
+    "altasHttp": 48,
+    "bcryptRounds": 12,
+    "limiteBackendMs": 120000,
+    "limiteMongoMs": 180000,
+    "gatesConservados": true
+  },
+  "render": {
+    "consultaContexto": "get_selected_workspace",
+    "resultado": "no workspace selected",
+    "workspaceConfirmado": false,
+    "recursosConsultados": false,
+    "credencialesConsultadas": false,
+    "despliegueSolicitado": false,
+    "estadoProductivoVerificado": false
+  },
+  "causaTimeoutResuelta": false,
+  "atribuyeCpuABcrypt": false,
+  "certificaRendimientoProductivo": false,
+  "custodioIndependienteAcreditado": false,
+  "pendientes": [
+    "Variabilidad temporal: datos actuales no atribuyen causa ni garantizan estabilidad",
+    "#407 y custodio independiente real",
+    "Copias/retención/acceso/claves separados y restauración aislada con RPO/RTO operativos",
+    "Roles/índices efectivos productivos, históricos/migración e interfaz/dispositivos",
+    "workspaceId Render confirmado; aceptación completa antes de integración/despliegue"
+  ],
+  "siguientePaso": "Revisar CI exacto del checkpoint documental sucesor y contrastar intervalos con fases sin sumar ventanas ni atribuir CPU a bcrypt; buscar evidencia operativa independiente autorizada. No repetir automáticamente ensayos para obtener verde.",
+  "mergeFeature": false,
+  "datosRealesAlterados": false,
+  "costosNuevos": false,
+  "autorizaProduccion": false
+}

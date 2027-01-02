@@ -243,6 +243,9 @@ test("integración MongoDB V81: reintentos, concurrencia e integridad", {skip:!c
   const {crearRegistroMovimientoV81}=require("../../modules/finanzas-personales/services/registroMovimientoV81.handler");
   const httpUno=new mongoose.Types.ObjectId(),httpDos=new mongoose.Types.ObjectId();
   const handler=crearRegistroMovimientoV81();
+  const clavesContexto=["PERSONAL_AUDIT_CONTEXT_KEY","PERSONAL_AUDIT_CONTEXT_KEY_ID"],contextoPrevio=Object.fromEntries(clavesContexto.map(k=>[k,process.env[k]]));
+  const claveContextoEnsayo=require("node:crypto").randomBytes(32).toString("base64");
+  process.env.PERSONAL_AUDIT_CONTEXT_KEY=claveContextoEnsayo;process.env.PERSONAL_AUDIT_CONTEXT_KEY_ID="ledger_integracion_ensayo";
   const responder=()=>({codigo:200,payload:null,cabeceras:{},
    status(n){this.codigo=n;return this;},
    set(k,v){this.cabeceras[k]=v;return this;},
@@ -251,13 +254,17 @@ test("integración MongoDB V81: reintentos, concurrencia e integridad", {skip:!c
    fechaContable:"2026-01-01",timestamp:"2026-01-01T10:00:00-05:00"};
   const llamar=async(userId,body,verificado=true)=>{
    const salida=responder();
-   await handler({personalAuth:{userId:String(userId),verificado},body},salida);
+   await handler({personalAuth:{userId:String(userId),verificado},body,socket:{remoteAddress:"127.0.0.1"},get:()=>"Mozilla/5.0 (Android) Chrome/120.0"},salida);
    return salida;
   };
   try{
    const sinSesion=await llamar(httpUno,payloadHttp,false);
    assert.equal(sinSesion.codigo,401);
    assert.equal(await Evento.countDocuments({usuarioId:httpUno}),0);
+   delete process.env.PERSONAL_AUDIT_CONTEXT_KEY;
+   assert.equal((await llamar(httpUno,payloadHttp)).codigo,503);
+   assert.equal(await Evento.countDocuments({usuarioId:httpUno}),0);
+   process.env.PERSONAL_AUDIT_CONTEXT_KEY=claveContextoEnsayo;
    const primeroHttp=await llamar(httpUno,payloadHttp);
    const repetidoHttp=await llamar(httpUno,payloadHttp);
    assert.equal(primeroHttp.codigo,201);
@@ -305,6 +312,7 @@ test("integración MongoDB V81: reintentos, concurrencia e integridad", {skip:!c
    assert.equal(saldoIncompleto.saldoCentavos,undefined);
 
   }finally{
+   for(const k of clavesContexto)if(contextoPrevio[k]===undefined)delete process.env[k];else process.env[k]=contextoPrevio[k];
    await Evento.collection.deleteMany({usuarioId:{$in:[httpUno,httpDos]}});
    await Cabeza.collection.deleteMany({usuarioId:{$in:[httpUno,httpDos]}});
   }
@@ -318,4 +326,74 @@ test("integración MongoDB V81: reintentos, concurrencia e integridad", {skip:!c
   await Cabeza.collection.deleteMany({usuarioId:otroUsuario});
   await mongoose.disconnect();
  }
+});
+
+
+test("historial préstamos: consulta real, explain y fuentes intactas en MongoDB aislado", {skip:!configurada},async()=>{
+ const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
+ const ruta=fs.readFileSync(path.join(__dirname,"../../modules/finanzas-personales/routes.js"),"utf8");
+ const fragmentos=ruta.match(/Prestamo\.find\(loanFilter\)[^\n]+?\.lean\(\)/g);
+ assert.equal(fragmentos?.length,1,"La consulta real debe identificarse sin sustituirla por una copia");
+ await mongoose.connect(uri,{serverSelectionTimeoutMS:10000});
+ try{
+  const Prestamo=require("../../modules/finanzas-personales/models/prestamoPersonal.model");
+  await Prestamo.init();
+  const usuarioId=new mongoose.Types.ObjectId(),ajeno=new mongoose.Types.ObjectId();
+  const propios=Array.from({length:60},(_,i)=>({
+   _id:new mongoose.Types.ObjectId(),usuarioId,direccion:"POR_COBRAR",origenCuentaPorCobrar:"PRESTAMO",
+   contraparte:"Fixture aislado",concepto:"Medición sintética",principalMinor:1000,saldoMinor:1000,estado:"ACTIVO",
+   fechaInicio:new Date(Date.UTC(2026,10,1+Math.floor(i/3))),createdAt:new Date(Date.UTC(2026,11,30-i%20))
+  }));
+  const externos=Array.from({length:4},()=>({...propios[0],_id:new mongoose.Types.ObjectId(),usuarioId:ajeno,fechaInicio:new Date("2027-01-01T12:00:00Z")}));
+  await Prestamo.collection.insertMany([...propios,...externos].reverse());
+  const filtro={usuarioId:{$in:[usuarioId,ajeno]}};
+  const foto=async()=>JSON.stringify(await Prestamo.collection.find(filtro).sort({_id:1}).toArray());
+  const antes=await foto();
+  const consulta=(skip)=>vm.runInNewContext(fragmentos[0],{Prestamo,loanFilter:{usuarioId,direccion:"POR_COBRAR"},skip,pageSize:20});
+  const oraculo=[...propios].sort((a,b)=>+b.fechaInicio-+a.fechaInicio||String(b._id).localeCompare(String(a._id)));
+  for(const skip of [0,20,40]){
+   const q=consulta(skip);
+   assert.equal(q.getOptions().maxTimeMS,5000);
+   const rows=await q;
+   assert.deepEqual(rows.map(r=>String(r._id)),oraculo.slice(0,skip+21).map(r=>String(r._id)));
+   assert.ok(rows.every(r=>!externos.some(x=>String(x._id)===String(r._id))));
+  }
+  const plan=await consulta(20).explain("executionStats");
+  assert.equal(plan.executionStats.executionSuccess,true);
+  assert.equal(plan.executionStats.nReturned,41);
+  for(const campo of ["totalKeysExamined","totalDocsExamined","executionTimeMillis"])
+   assert.ok(Number.isSafeInteger(plan.executionStats[campo])&&plan.executionStats[campo]>=0);
+  assert.equal(await foto(),antes,"Consulta y explain deben preservar todas las fuentes sintéticas");
+  console.log("FP_HISTORIAL_PRESTAMOS_EXPLAIN",JSON.stringify({
+   fuente:process.env.GITHUB_SHA||"LOCAL",sintetico:true,documentos:64,prefijo:41,
+   nReturned:plan.executionStats.nReturned,totalKeysExamined:plan.executionStats.totalKeysExamined,
+   totalDocsExamined:plan.executionStats.totalDocsExamined,executionTimeMillis:plan.executionStats.executionTimeMillis,
+   indices:(await Prestamo.collection.indexes()).map(x=>({key:x.key,name:x.name})),
+   produccionVerificada:false,timeoutFisicoVerificado:false
+  }));
+  // Sólo en la base de ensayo admitida: trabajo finito y deliberadamente lento.
+  // No failpoints, errores inyectados, killOp ni cambios de configuración del servidor.
+  const lenta=()=>consulta(20).where("$where").equals("function(){sleep(100);return true;}");
+  const control=lenta();
+  assert.equal(control.getOptions().maxTimeMS,5000);
+  // El control puede completar el trabajo finito; no modifica la consulta productiva.
+  const controlRows=await control.maxTimeMS(30000);
+  assert.deepEqual(controlRows.map(r=>String(r._id)),oraculo.slice(0,41).map(r=>String(r._id)));
+  const limitada=lenta();
+  assert.equal(limitada.getOptions().maxTimeMS,5000);
+  const inicio=performance.now();let codigoTimeout;
+  await assert.rejects(limitada.exec(),e=>{
+   codigoTimeout=e.code;
+   return e.code===50&&/time limit|maxTimeMS|timed out/i.test(e.message);
+  });
+  const transcurridoMs=Math.round(performance.now()-inicio);
+  assert.equal(await foto(),antes,"El timeout físico conserva todas las fuentes");
+  assert.deepEqual((await consulta(20)).map(r=>String(r._id)),oraculo.slice(0,41).map(r=>String(r._id)));
+  console.log("FP_HISTORIAL_TIMEOUT_FISICO",JSON.stringify({
+   codigo:codigoTimeout,maxTimeMS:5000,transcurridoMs,
+   controlCompleto:true,fuentesIntactas:true,consultaPosteriorCompleta:true,
+   soloEnsayoConPredicadoLento:true,deadlineHttpVerificado:false
+  }));
+  // No limpieza: sólo nuevas identidades sintéticas dentro de la base local admitida.
+ }finally{await mongoose.disconnect();}
 });

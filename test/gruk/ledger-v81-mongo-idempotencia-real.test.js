@@ -54,11 +54,13 @@ test("MongoDB real: reintento concurrente idempotente e aislamiento entre usuari
   assert.equal(await Evento.countDocuments({usuarioId:a}),1);
 
   const rows=await Evento.find({usuarioId:a}).sort({version:1}).lean();
+  assert.equal(rows[0].auditoriaContexto.politica,"FP_LEDGER_BASE_V81_CTX_MIN_V1");
+  assert.equal(rows[0].auditoriaContexto.origen,"INTERNO_SIN_RED");
   assert.equal(verificarCadena(rows.map(e=>({
    id:e.eventId,userId:String(e.usuarioId),version:e.version,tipo:e.tipo,
    montoCentavos:BigInt(e.montoCentavos),fechaContable:e.fechaContable,
    timestamp:e.timestamp,corrigeId:e.corrigeId,motivo:e.motivo,
-   tipoCorregido:e.tipoCorregido,hashAnterior:e.hashAnterior,hashActual:e.hashActual
+   tipoCorregido:e.tipoCorregido,auditoriaContexto:e.auditoriaContexto,hashAnterior:e.hashAnterior,hashActual:e.hashActual
   })),cabeza.hashActual),true);
 
   // Dos IDs distintos compiten por la misma cabeza; ambos deben poder recuperarse
@@ -107,7 +109,7 @@ test("MongoDB real: reintento concurrente idempotente e aislamiento entre usuari
    id:e.eventId,userId:String(e.usuarioId),version:e.version,tipo:e.tipo,
    montoCentavos:BigInt(e.montoCentavos),fechaContable:e.fechaContable,
    timestamp:e.timestamp,corrigeId:e.corrigeId,motivo:e.motivo,
-   tipoCorregido:e.tipoCorregido,hashAnterior:e.hashAnterior,hashActual:e.hashActual
+   tipoCorregido:e.tipoCorregido,auditoriaContexto:e.auditoriaContexto,hashAnterior:e.hashAnterior,hashActual:e.hashActual
   })),cabezaD.hashActual),true);
 
   // Simulación exclusivamente local de manipulación directa, fuera de Mongoose.
@@ -159,7 +161,7 @@ test("MongoDB real: transferencia propia simultánea aplica un solo débito y un
  process.env.PERSONAL_IDEMPOTENCY_SECRET="gruk-v81-prueba-local-transferencia-no-produccion";
  await mongoose.connect(uri,{serverSelectionTimeoutMS:7000});
  try{
-  await Promise.all([Cuenta.init(),Outbox.init()]);
+  await Promise.all([Cuenta.init(),require("../../modules/finanzas-personales/models/transferenciaDirectaPersonal.model").init(),require("../../modules/finanzas-personales/models/reciboCierreTransferenciaPersonal.model").init(),require("../../modules/finanzas-personales/models/reciboAprobacionPersonal.model").init(),Outbox.init(),require("../../modules/finanzas-personales/models/conciliacionCuentaPersonal.model").init(),require("../../modules/finanzas-personales/models/cicloCuentaPersonal.model").init(),require("../../modules/finanzas-personales/models/cicloInversionPersonal.model").init(),require("../../modules/finanzas-personales/models/cicloActivoPersonal.model").init(),require("../../modules/finanzas-personales/models/reciboCreacionActivoPersonal.model").init(),require("../../modules/finanzas-personales/models/reciboCreacionInversionPersonal.model").init()]);
   const [origen,destino]=await Cuenta.create([
    {usuarioId,nombre:"ORIGEN-"+crypto.randomUUID(),tipo:"AHORROS",moneda:"COP",activa:true,saldoMinor:100000,
     saldoAnclaMinor:100000,saldoAnclaEn:new Date("2026-10-01T00:00:00Z"),saldoVerificadoEn:new Date("2026-10-01T00:00:00Z"),requiereReconciliacion:false},
@@ -328,14 +330,14 @@ test("MongoDB real: transferencia propia simultánea aplica un solo débito y un
   await Cuenta.collection.updateOne({_id:destino._id},{$set:{moneda:"USD"}});
   await assert.rejects(
    ()=>transferir(usuarioId,{...args,montoMinor:1000,externalId:crypto.randomUUID()}),
-   e=>e.statusCode===404
+   e=>e.statusCode===409&&/Cuentas propias activas/.test(e.message)
   );
   assert.equal((await Cuenta.findById(origen._id)).saldoMinor,65000);
   assert.equal((await Cuenta.findById(destino._id)).saldoMinor,55000);
   assert.equal(await Outbox.countDocuments({usuarioId,aggregateType:"TRANSFERENCIA_PROPIA",aggregateId:origen._id}),2);
   await Cuenta.collection.updateOne({_id:destino._id},{$set:{moneda:"COP"}});
  }finally{
-  await require("../../modules/finanzas-personales/models/TransaccionPersonal").deleteMany({usuarioId});
+  await require("../../modules/finanzas-personales/models/TransaccionPersonal").collection.deleteMany({usuarioId});
   await Outbox.deleteMany({usuarioId});
   await Cuenta.deleteMany({usuarioId});
   await mongoose.disconnect();

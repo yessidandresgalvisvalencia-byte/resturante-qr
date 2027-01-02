@@ -1,0 +1,32 @@
+# Rutas de navegador observadas por escenario — r361
+
+26-dic-2026 Colombia. Entrada `01a7cc7fefc430558651382f5794d4932b7a4196`, árbol `546a38c29a010b24b6e9c8b6e4a784c99ecd45ff`. PR389 abierto/no integrado, #407 abierto con cuatro comentarios y sin actualización operativa nueva. Base real `feature/finanzas-personales` sigue `1bc33d8518ef7f3d319f98126cbc87540a47fba4`. CI documental52001163754 verde. Instrucciones suministradas, pendientes y evidencia BACKEND_LOCK_BASE_R360 revisadas; búsqueda sin AGENTS.md físico en repo. No repetir cierre previo de fechas/condiciones de compra.
+
+## Bloque y criterios
+
+r360 conservó un rechazo no manejado de route.fetch (ECONNRESET) y un reensayo aprobado, sin causa del reset acreditada. Este bloque reproduce la clase de fallo de transporte con cortes controlados y corrige su atribución en el arnés; no afirma haber descubierto la causa original ni corrige red productiva.
+
+Nuevo control de rutas AsyncLocalStorage: captura ámbito al registrar callback, espera tareas pendientes y propaga su primer error al callback de escenario. Aborta la ruta fallida sin reenvío, conserva error aunque abort falle, rechaza registro fuera de escenario y rutas tardías, y bloquea cobertura si queda error/tarea. Contextos y escenarios concurrentes no comparten errores. unroute conserva identidad de handler por patrón. No transforma respuesta ni modifica route.fetch ni sus opciones.
+
+Integración exclusiva en helpers de ensayo: adquisición de recurso chromium observa nuevos contextos; diagnostico.probar ejecuta su callback dentro del control y exigirCobertura exige cero fallos de ruta. Archivo protegido backend-recuperacion.browser.cjs sigue blob bb3c9bdcd09fb02f2467a2582301ae3d7b838fb4; normalizador y hashes históricos intactos. Sin cambios de escenarios, aserciones, timeout120000/concurrencia2, límites HTTP o código financiero.
+
+Pruebas locales81/81,0 fallos/omisiones,2082.387233ms. Diez pruebas nuevas de rutas incluyen runner Node real --unhandled-rejections=strict: fallo original atribuido al caso, siguiente caso ejecutado y salida no cero/cobertura rechazada; no unhandledRejection ni cancelación en cascada. Casos normales, error de red/aserción/abort, concurrencia, retraso y rechazos falsy. Las fixtures sólo cierran recursos sintéticos propios.
+
+CI añade reproducción Chromium loopback obligatoria en jobs original y HTTP candidato existentes, sin nuevos jobs ni aumento de límites. Tres modos: respuesta normal, corte antes de efecto sintético y corte después; exactamente un POST, efectos0/1 respectivamente, fetch incierto en cortes, control rechaza, sin promesa huérfana. Contador sintético de transporte, no ledger financiero ni sustituto de prueba Mongo. Emitir sólo categorías/contadores sin URL/headers/cuerpo/identidad. Exigir también suites completas, Mongo/browser/preflight originales y candidato, testigos PRE/POST y todos los gates del SHA.
+
+## Plan y límites
+
+Publicar parent/expected_sha/force:false tras cotejar árbol local/remoto; CI fuente pendiente al preparar commit. Si falla, conservar primer error y corregir con evidencia, no reensayo ciego ni suavizar expectativas. Cierre versionará SHA/árbol/runs/resultados y siguiente paso. Reproducción controlada no demuestra la causa del incidente r360 ni eliminación de toda intermitencia; mantener observación.
+
+Joi18.3.2/redirects1.16.3 siguen sólo candidatos aislados, lock raíz sin adoptar. Después del cierre, evaluar adopción/reconciliación de base con selector preparado y tres conflictos conocidos, conservando comportamiento de ambos lados. #407 pendiente de custodio real y evidencia independiente, roles/índices efectivos, copias-retención-restauración aislada/RPO-RTO, dispositivos/auditoría cuando corresponda. Sin merge a feature/main, Empresarial/Blushéa, Render, datos reales, migraciones o costos/servicios. Tarea activa sujeta a límites de ejecución.
+
+
+## Cierre verificado por SHA
+
+Fuente `5083782ac0c6dfd146d8d0b00aed283b933bb698`, árbol `eed007f6c47d36a6d8704076c5ea20efe7c60efc`. CI V81 [52006128134](https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/52006128134):8/8; Seguridad [52006128145](https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/52006128145):4/4. Todos verdes en primer intento, sin reensayos. Suite baseline y candidata:4752 totales,4743 aprobadas,9 omitidas,0 fallos; núcleo85/85, contratos61/61 y auditoría producción0 reportadas en baseline. Mongo117/117, transporte4/4, navegador33/33 y preflight15/15 en original y candidato,0 omisiones en estos ensayos. PRE/POST candidato confirman misma fuente, delta sólo package-lock.json, hash7970305d… y versionesJoi18.3.2/redirects1.16.3.
+
+Ambos entornos Chromium reprodujeron NORMAL/ANTES_EFECTO/DESPUES_EFECTO: un POST por modo, efectos sintéticos1/0/1, error observado en ambos cortes, sin reenvío y control de cobertura rechazado en negativos esperados. Esto acredita manejo de la clase de fallo y no identifica causa del reset r360. El fixture Node estricto conserva salida no cero por error del caso y ejecuta el siguiente, sin promesa huérfana ni cancelación en cascada; no se convirtió error en prueba aprobada. Archivo protegido blobbb3c9bdcd09fb02f2467a2582301ae3d7b838fb4 y normalizador/hashes históricos intactos, sin retiro de aserciones o ampliación de presupuestos.
+
+Evidencia durable en `evidencias/RUTAS_BROWSER_OBSERVADAS_R361.json`, con resultados/testigos y resumen/hash de artefacto17934732478 (retención7 días). Candidato aislado adicional: suite4743/9/0,17 dirigidas y5 HTTP aprobadas, auditoría0 reportadas. No usar URL temporal ni retención de CI como backup financiero independiente. Lock raíz sigue42466123…, no adoptado.
+
+Bloque de control/propagación de callbacks de contexto y reproducción real Chromium completo. Mantener seguimiento del incidente r360 sin afirmar ausencia de toda intermitencia ni causa acreditada. Siguiente: evaluar adopción exacta del lock y reconciliación de base/selector sin descartar origen, conservando gates y compatibilidad; no inferir aceptación operativa de estas pruebas. #407 continúa pendiente de custodio real, roles/índices efectivos, copias independientes/retención/restauración aislada con RPO/RTO, dispositivos y auditoría cuando corresponda. Sin merge a feature/main, datos reales, costos/servicios o Render. Checkpoint documental hijo, identidad propia en Git/PR y CI documental propio a confirmar. Tarea activa sujeta a límites.

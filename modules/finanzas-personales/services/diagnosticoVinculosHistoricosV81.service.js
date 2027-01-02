@@ -27,10 +27,11 @@ function evaluarEstadoVinculoHistorico(movimiento,cuentas,vinculo){
   throw Object.assign(new Error("Vínculo histórico apunta a cuenta no disponible para este usuario"),{statusCode:409});
  return {estado:"CONFIRMADO",cuentaId:String(cuenta._id)};
 }
-function indexarVinculosHistoricosV81(vinculos){
+function indexarVinculosHistoricosV81(vinculos,usuarioId){
  if(!Array.isArray(vinculos))throw new TypeError("Vínculos históricos inválidos");
  const porMovimiento=new Map();
  for(const vinculo of vinculos){
+  require("./integridadVinculoHistoricoV81.service").validar(vinculo,usuarioId||String(vinculo?.usuarioId));
   if(!vinculo||!mongoose.isValidObjectId(vinculo.movimientoId)||
      !mongoose.isValidObjectId(vinculo.cuentaId))
    throw Object.assign(new Error("Vínculo histórico sin identificadores válidos"),{statusCode:409});
@@ -61,8 +62,8 @@ async function diagnosticarVinculosHistoricosV81(usuarioId,{limite=100,cursor}={
    const visibles=filas.slice(0,limite);
    const vinculos=visibles.length?await Vinculo.find({usuarioId,
     movimientoId:{$in:visibles.map(f=>f._id)}})
-    .session(session).select("movimientoId cuentaId").lean():[];
-   const porMovimiento=indexarVinculosHistoricosV81(vinculos);
+    .session(session).lean():[];
+   const porMovimiento=indexarVinculosHistoricosV81(vinculos,String(usuarioId));
    const movimientos=visibles.map(f=>({
     movimientoId:String(f._id),cuentaHistorica:f.cuenta||"",
     ...evaluarEstadoVinculoHistorico(f,cuentas,porMovimiento.get(String(f._id)))

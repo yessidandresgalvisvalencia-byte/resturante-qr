@@ -1,0 +1,256 @@
+{
+  "version": 1,
+  "revision": "r271",
+  "fechaColombia": "2026-12-12",
+  "repositorio": "yessidandresgalvisvalencia-byte/resturante-qr",
+  "rama": "integration/fp-hormiga-clasificacion-credito-v81",
+  "base": "feature/finanzas-personales",
+  "entrada": {
+    "sha": "87b1b254eca055dd9be48f5c78e5a236ac79f85a",
+    "tree": "def7a0eeb9347dcd57f98ce1c5aa823b491bfb46",
+    "ci": 49000679930
+  },
+  "fuente": {
+    "sha": "b0f9dfa57e47f96162521faab4d63ccbdc2be732",
+    "tree": "3c0cdd30fc1c83c57acc113e7ce86805dc63ccf8"
+  },
+  "bloquesCompletados": 1,
+  "alcance": "Activación/revalidación local recuperable de copias base de hasta100 referencias con recibos propios cotejados; no restauración completa de Mongo ni saldo actual",
+  "local": {
+    "nuevas": 29,
+    "modulo": {
+      "tests": 3007,
+      "pass": 2998,
+      "fail": 0,
+      "skipped": 9,
+      "duration_ms": 30069.397439
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "fail": 0,
+      "skipped": 4,
+      "duration_ms": 3213.209684
+    },
+    "enforce": {
+      "exit": 1,
+      "razon": "Evidencia productiva de permisos, anclas independientes y cobertura de escritores pendiente #407"
+    }
+  },
+  "ci": {
+    "sha": "b0f9dfa57e47f96162521faab4d63ccbdc2be732",
+    "runs": [
+      {
+        "id": 49006772760,
+        "head_sha": "b0f9dfa57e47f96162521faab4d63ccbdc2be732",
+        "event": "push",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/49006772760"
+      },
+      {
+        "id": 49006772739,
+        "head_sha": "b0f9dfa57e47f96162521faab4d63ccbdc2be732",
+        "event": "push",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/49006772739"
+      }
+    ],
+    "jobsExitosos": 12,
+    "modulo": {
+      "tests": 3007,
+      "pass": 2998,
+      "fail": 0,
+      "skipped": 9,
+      "duration_ms": 66932.586114
+    },
+    "nucleo": 85,
+    "contratos": 61,
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "fail": 0,
+      "skipped": 4,
+      "duration_ms": 2304.831206
+    },
+    "mongo": {
+      "job": 150736108912,
+      "tests": 117,
+      "pass": 117,
+      "fail": 0,
+      "skipped": 0,
+      "duration_ms": 90721.720553,
+      "escenario": {
+        "JWTReal": true,
+        "GETRecibosReales": 4,
+        "recibosInstalados": 2,
+        "copiaConIntencion404SigueBloqueada": true,
+        "cuotaParcialReanudada": true,
+        "adopcionPorControlador": true,
+        "originalesYCatalogoLiteralesIntactos": true,
+        "repeticionSinReescritura": true,
+        "recargaExigeNuevoCotejo": true,
+        "revalidacionSinReescritura": true,
+        "otroPropietarioAislado": true,
+        "POSTAgregados": 0,
+        "huellasBSONTrasCommitIntactas": true,
+        "fuenteLocalIntacta": true,
+        "certificaSaldoActual": false,
+        "datos": "sinteticos"
+      }
+    },
+    "backend": {
+      "job": 150736108912,
+      "tests": 33,
+      "pass": 33,
+      "fail": 0,
+      "skipped": 0,
+      "duration_ms": 97469.038352,
+      "timeoutPrincipalMs": 120000,
+      "nota": "Tiempo total de proceso, distinto del timeout principal; no acredita SLO/carga/estabilidad ni mejora causal"
+    },
+    "browser": {
+      "job": 150736108687,
+      "tests": 17,
+      "pass": 17,
+      "fail": 0,
+      "skipped": 0,
+      "duration_ms": 42503.87062,
+      "escenarios": [
+        {
+          "ancho": 390,
+          "cotejoSesionRequerido": true,
+          "cancelarNoInstala": true,
+          "cuotaParcialConservaOriginal": true,
+          "reintentoInstalaSinSobrescribir": true,
+          "recibosInstalados": 2,
+          "catalogoLiteralPreservado": true,
+          "recargaExigeNuevoCotejo": true,
+          "revalidacionSinReescritura": true,
+          "GETExplicitos": 4,
+          "POSTAgregados": 0,
+          "disponibleSigueNoActualizado": true,
+          "logoutLimpiaVistaConservaOriginal": true,
+          "sinDesborde": true,
+          "red": "interceptada",
+          "dispositivoFisico": false
+        },
+        {
+          "ancho": 768,
+          "cotejoSesionRequerido": true,
+          "cancelarNoInstala": true,
+          "cuotaParcialConservaOriginal": true,
+          "reintentoInstalaSinSobrescribir": true,
+          "recibosInstalados": 2,
+          "catalogoLiteralPreservado": true,
+          "recargaExigeNuevoCotejo": true,
+          "revalidacionSinReescritura": true,
+          "GETExplicitos": 4,
+          "POSTAgregados": 0,
+          "disponibleSigueNoActualizado": true,
+          "logoutLimpiaVistaConservaOriginal": true,
+          "sinDesborde": true,
+          "red": "interceptada",
+          "dispositivoFisico": false
+        },
+        {
+          "ancho": 1440,
+          "cotejoSesionRequerido": true,
+          "cancelarNoInstala": true,
+          "cuotaParcialConservaOriginal": true,
+          "reintentoInstalaSinSobrescribir": true,
+          "recibosInstalados": 2,
+          "catalogoLiteralPreservado": true,
+          "recargaExigeNuevoCotejo": true,
+          "revalidacionSinReescritura": true,
+          "GETExplicitos": 4,
+          "POSTAgregados": 0,
+          "disponibleSigueNoActualizado": true,
+          "logoutLimpiaVistaConservaOriginal": true,
+          "sinDesborde": true,
+          "red": "interceptada",
+          "dispositivoFisico": false
+        }
+      ],
+      "capturasVista": [
+        {
+          "file": "activacion-base-390.png",
+          "sha256": "879b1aed370df632dc9177209ef39ba9ce518e566c4f70dd14e078e706a8474d"
+        },
+        {
+          "file": "activacion-base-768.png",
+          "sha256": "75ce0c416fcb295fe48b85d4b3d8a6fd7f060ae0ad12a62e8df13d4e1a6a119a"
+        },
+        {
+          "file": "activacion-base-1440.png",
+          "sha256": "b304018489745d4486c1ed5cd16698e120ac5664c9d4513c7d77a76572f323cd"
+        }
+      ],
+      "artefacto": {
+        "id": 16630981112,
+        "name": "fp-recuperacion-browser-b0f9dfa57e47f96162521faab4d63ccbdc2be732",
+        "size_in_bytes": 3182377,
+        "url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/16630981112",
+        "archive_download_url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/16630981112/zip",
+        "expired": false,
+        "created_at": "2026-12-12T17:57:19Z",
+        "expires_at": "2026-12-19T17:57:18Z",
+        "updated_at": "2026-12-12T17:57:19Z",
+        "digest": "sha256:46054d4c18b6207fdecb0fcc464abfb0dea011f0096a238c4f63d047a9190c8f",
+        "workflow_run": {
+          "id": 49006772739,
+          "repository_id": 1175653258,
+          "head_repository_id": 1175653258,
+          "head_branch": "integration/fp-hormiga-clasificacion-credito-v81",
+          "head_sha": "b0f9dfa57e47f96162521faab4d63ccbdc2be732"
+        }
+      },
+      "aprobacionManual": false,
+      "dispositivoFisico": false
+    },
+    "respaldoSintetico": {
+      "colecciones": 68,
+      "documentos": 194,
+      "capturaMs": 110,
+      "restauracionMs": 1133,
+      "edadRespaldoMs": 1247,
+      "bytes": 267030,
+      "custodiaIndependiente": false,
+      "rpoProduccion": false
+    },
+    "dependencias": {
+      "produccionConocidas": 0,
+      "desarrolloModeradasPendientes": 2
+    }
+  },
+  "limites": [
+    "Activar solo instala evidencias locales; Disponible Hoy requiere lectura financiera actual consistente y otros gates",
+    "Hasta100 referencias confirmadas; copias101–200 e intenciones sin recibo permanecen íntegras y bloqueadas",
+    "SessionStorage puede perderse; conservar archivo cifrado original y frase aparte; descarga base posterior no incluye marcas de instalación/cotejos de sesión",
+    "Sin transacción atómica entre claves: marca INCIERTA/acuse y reanudación del mismo plan, sin sobrescribir contradicciones",
+    "Adopción temporal por JWT; no es privilegio servidor ni firma/ancla independiente ni protección frente a XSS/control completo de navegador",
+    "No recuperación productiva, RPO/RTO productivos, roles productivos, auditoría externa ni aprobación manual/Safari"
+  ],
+  "pendientes": [
+    "Resolución explícita verificable de intenciones sin recibo, sin tomar404 por rechazo ni permitir duplicados/registros tardíos",
+    "Archivo paginado y capacidad verificable sin truncar originales",
+    "Custodia/anclas independientes reales y copias completas/retención/acceso/llaves/RPO-RTO productivos",
+    "Roles e índices Mongo productivos, cobertura/migración/compatibilidad/carga, auditoría independiente, dispositivos/Safari y #407"
+  ],
+  "produccion": {
+    "mergeFeature": false,
+    "renderDesplegadoPorEstaEjecucion": false,
+    "datosRealesAlterados": false,
+    "gatesDesactivados": false,
+    "costosAumentados": false
+  },
+  "siguientePaso": "Verificar HEAD/#389/#407/CI y checkpoint; protocolo explícito para intenciones sin recibo y ampliación de archivo/capacidad con preservación de originales",
+  "incidenteEntorno": {
+    "transitorio": true,
+    "descripcion": "Desconexión durante lectura/subida de blobs, sin avance de HEAD; retomado y árbol local/remoto comparados antes de commit",
+    "causoPerdidaDeArchivos": false
+  }
+}

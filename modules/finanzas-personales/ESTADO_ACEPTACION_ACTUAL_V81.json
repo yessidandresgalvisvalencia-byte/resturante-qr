@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "fechaColombia": "2027-01-01",
+  "shaFuente": "ba1eef5bbd46f4592bfa6c86d6481390e2f83737",
+  "baseSha": "1bc33d8518ef7f3d319f98126cbc87540a47fba4",
+  "pr": 389,
+  "issueBloqueador": 407,
+  "documentacionHistorica": "ESTADO_ACEPTACION_R443.json",
+  "ciFuente": {
+    "pushV81": 53114984545,
+    "prV81": 53114990795,
+    "seguridadPush": 53114984540,
+    "seguridadPr": 53114990591,
+    "gate": 53114990588,
+    "estado": "success",
+    "jobsV81PorEvento": 8,
+    "suite": {
+      "total": 5250,
+      "pass": 5240,
+      "fail": 0,
+      "skipped": 10
+    },
+    "nucleo": {
+      "pass": 85,
+      "fail": 0,
+      "skipped": 0
+    },
+    "contratos": {
+      "pass": 70,
+      "fail": 0,
+      "skipped": 0
+    },
+    "jobSuite": 164477125661,
+    "incidencias": [
+      {
+        "job": 164477125631,
+        "resultadoInicial": "TIMEOUT_PADRE_CHROMIUM_120000MS",
+        "canceladas": 3,
+        "causa": "NO_DETERMINADA",
+        "jobReintento": 164495020036,
+        "resultadoFinal": "success"
+      },
+      {
+        "job": 164477125686,
+        "resultadoInicial": "CANCELADO",
+        "causa": "NO_DETERMINADA",
+        "jobReintento": 164495019871,
+        "resultadoFinal": "success"
+      }
+    ],
+    "reintentosSolicitados": 1,
+    "limitesModificados": false
+  },
+  "dependencias": {
+    "estado": "SIN_AVISOS_CONOCIDOS_EN_CONSULTA",
+    "fechaConsulta": "2026-12-31",
+    "alcance": "npm audit completo del lock fuente cotejado, producción y desarrollo",
+    "total": 0,
+    "lockBlob": "0fa37be908ad15e65b85d1cf4de16220d72560f3",
+    "lockSha256": "586cd5fd0c55010b481af7d60734bfda11dc4eccae62d346e4bb02965a10997d",
+    "remediacion": "CHECKPOINT_R459_V81.md",
+    "certificaAusenciaVulnerabilidades": false,
+    "observacion": "Consulta histórica conservada; no se ejecutó un nuevo npm audit en esta actualización"
+  },
+  "criteriosPendientes": [
+    {
+      "id": "ROLES_PRODUCTIVOS",
+      "estado": "SIN_EVIDENCIA_REAL",
+      "requisito": "Roles efectivos aplicación/admin separados, rechazo UPDATE/DELETE de historia e índices/validadores revisados en servicio personal autorizado"
+    },
+    {
+      "id": "CUSTODIO_INDEPENDIENTE",
+      "estado": "SIN_EVIDENCIA_REAL",
+      "requisito": "Identidad/canal/autoridad del custodio independiente y recibos verificables externos; mocks o CI misma cuenta no sirven"
+    },
+    {
+      "id": "BACKUP_OPERATIVO",
+      "estado": "SIN_EVIDENCIA_REAL",
+      "requisito": "Copia independiente completa, retención, accesos/claves separados y restauración aislada autorizada con RPO/RTO medidos, sin sobrescribir producción"
+    },
+    {
+      "id": "INTERFAZ_DISPOSITIVOS",
+      "estado": "ACEPTACION_OPERATIVA_PENDIENTE",
+      "requisito": "Pruebas sintéticas CI no equivalen a aceptación completa de flujos/dispositivos reales"
+    },
+    {
+      "id": "COMPATIBILIDAD_COMPARTIDA",
+      "estado": "NO_COMPLETA",
+      "requisito": "Batería común adicional baseline/candidato 752pass/64fail/7skip; no certificación total de otra aplicación"
+    },
+    {
+      "id": "OPERACION_RENDER",
+      "estado": "NO_VALIDADA",
+      "requisito": "Sólo después de criterios completos: rama/SHA/config/HTTP/conexión/índices/permisos/persistencia y smoke sin alterar datos reales"
+    }
+  ],
+  "accesoRender": {
+    "estado": "WORKSPACE_NO_SELECCIONADO_NI_CONFIRMADO",
+    "disponibles": 1,
+    "serviciosConsultados": false,
+    "desplieguesConsultados": false,
+    "configuracionModificada": false,
+    "requisito": "Identificador de workspace confirmado para consulta operativa; no inferirlo de nombre, correo o unicidad"
+  },
+  "autorizaMergeFeature": false,
+  "autorizaDespliegue": false,
+  "certificacionExterna": false,
+  "siguientePaso": "Obtener evidencia real pendiente de custodia, roles y respaldo por vías autorizadas; no ampliar CI sintética a aceptación operativa. Contrato HTTP adicional sólo si se define necesidad y criterios separados; no crear índices sin medición representativa.",
+  "verificacionesNoProductivas": {
+    "shaFuente": "ba1eef5bbd46f4592bfa6c86d6481390e2f83737",
+    "jobMongo": 164477125705,
+    "checkpoint": "CHECKPOINT_R485_V81.md",
+    "consulta": {
+      "documentosSinteticos": 64,
+      "prefijoRetornado": 41,
+      "clavesExaminadas": 60,
+      "documentosExaminados": 60,
+      "tiempoReportadoMs": 0,
+      "fuentesIntactas": true
+    },
+    "timeout": {
+      "codigoServidor": 50,
+      "maxTimeMS": 5000,
+      "tiempoParedMs": 5004,
+      "controlCompleto": true,
+      "fuentesIntactas": true,
+      "lecturaPosteriorCompleta": true,
+      "predicadoLentoSoloEnsayo": true
+    },
+    "deadlineHttpVerificado": false,
+    "rendimientoProductivoVerificado": false,
+    "dispositivoFisicoVerificado": false
+  },
+  "alcanceActualizacion": "Consolidación documental de evidencia ya ejecutada; sin implementación funcional nueva ni cierre de criterios operativos"
+}

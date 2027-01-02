@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "fechaColombia": "2026-12-29",
+  "fuente": "4a6ca23963d4cc77847d57211516c9b50da0c7f2",
+  "pr": 389,
+  "alcance": "Chromium local sintético, Web Locks/localStorage reales, no UI de producto ni producción",
+  "originales": [
+    162802590120,
+    162802623095
+  ],
+  "candidatos": [
+    162802589486,
+    162802623208
+  ],
+  "medicionesPorCadaJob": [
+    {
+      "escenario": "sin-cabeceras",
+      "invocacionesPOST": 1,
+      "intentosHTTP": 2
+    },
+    {
+      "escenario": "cuerpo-interrumpido",
+      "invocacionesPOST": 1,
+      "intentosHTTP": 1
+    },
+    {
+      "escenario": "respuesta-completa",
+      "invocacionesPOST": 1,
+      "intentosHTTP": 1
+    }
+  ],
+  "transporte": {
+    "pass": 11,
+    "fail": 0,
+    "cancelled": 0
+  },
+  "ciGlobalVerde": false,
+  "bloqueo": {
+    "ensayo": "backend-recuperacion.browser.cjs",
+    "limiteMs": 120000,
+    "push": {
+      "pass": 30,
+      "fail": 0,
+      "cancelled": 3
+    },
+    "pull_request": {
+      "pass": 28,
+      "fail": 0,
+      "cancelled": 5
+    },
+    "causaRaiz": "No demostrada"
+  },
+  "refuerzoPosterior": "Exigir explícitamente cero invocaciones al adaptador cuando faltan Web Locks; CI del commit contenedor pendiente",
+  "produccionAutorizada": false,
+  "custodiaIndependienteAcreditada": false
+}

@@ -1,0 +1,306 @@
+{
+  "version": 1,
+  "ejecucion": "r254",
+  "fechaColombia": "2026-12-11",
+  "repositorio": "yessidandresgalvisvalencia-byte/resturante-qr",
+  "rama": "integration/fp-hormiga-clasificacion-credito-v81",
+  "PR": 389,
+  "base": {
+    "rama": "feature/finanzas-personales",
+    "sha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "sinFusion": true
+  },
+  "issue407": {
+    "estado": "open",
+    "comentariosRevisados": 4,
+    "evidenciaIndependienteNueva": false
+  },
+  "entrada": {
+    "sha": "cf7c6f0c3d2f7420441d2172113659f61527f395",
+    "tree": "d2c56dde71c6cbad367ee938f2e724d61fb8c2ba",
+    "CI": 48797435290,
+    "conclusion": "success"
+  },
+  "fuente": {
+    "sha": "155c26f6e155657782336421debed6be0960ea05",
+    "tree": "d1e5538d575124a9476a99f87abc05d2b0a84e9e",
+    "CI": [
+      48807809694,
+      48807809720
+    ],
+    "conclusion": "success",
+    "intentos": 1,
+    "jobs": [
+      {
+        "id": 150062833675,
+        "nombre": "probar-parche-proxy-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150062833945,
+        "nombre": "mongo-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150062834015,
+        "nombre": "test-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150062834075,
+        "nombre": "evaluar-remediacion-restante-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150062834088,
+        "nombre": "redis-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150062834145,
+        "nombre": "probar-parches-http-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150062834362,
+        "nombre": "mongo-privileges-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150062834382,
+        "nombre": "browser-recuperacion-personal-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150062833693,
+        "nombre": "auditoria-dependencias",
+        "conclusion": "success"
+      },
+      {
+        "id": 150062834125,
+        "nombre": "auditoria-desarrollo",
+        "conclusion": "success"
+      },
+      {
+        "id": 150062834193,
+        "nombre": "concurrencia-mongo",
+        "conclusion": "success"
+      },
+      {
+        "id": 150062834276,
+        "nombre": "pruebas-financieras",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "archivosDeFuente": [
+    "modules/finanzas-personales/services/formatoLedgerV81.service.js",
+    "modules/finanzas-personales/services/compatibilidadLedgerV81.service.js",
+    "modules/finanzas-personales/services/cadenaEventosV81.service.js",
+    "modules/finanzas-personales/services/persistenciaLedgerV81.service.js",
+    "modules/finanzas-personales/services/verificacionLedgerV81.service.js",
+    "modules/finanzas-personales/services/consultaSaldoVerificadoV81.service.js",
+    "modules/finanzas-personales/services/reciboRestitucionV81.service.js",
+    "test/finanzas-personales/compatibilidadLedgerV81.test.js",
+    "test/finanzas-personales/helpers/compatibilidadLedgerV81Autorizada.js",
+    "test/finanzas-personales/helpers/restitucionLedgerV81Autorizada.js",
+    "modules/finanzas-personales/COMPATIBILIDAD_LECTURA_LEDGER_V81.md"
+  ],
+  "bloques": 1,
+  "alcance": "Lectura conservadora de campos persistidos y diagnóstico de requisitos de contrato V81 en snapshot; sin migración ni despliegue.",
+  "hallazgo": "El adaptador previo seleccionaba campos conocidos e ignoraba extensiones desconocidas, y la cabeza no las rechazaba; podía dar integridad verificada con interpretación incompleta.",
+  "contrato": {
+    "camposDesconocidosRechazados": true,
+    "aliasSoloDuplicadosExactos": true,
+    "originalesNoSeFiltranNiReparan": true,
+    "integridadSaldoReciboReplayBloqueados": true,
+    "diagnosticoSnapshot": true,
+    "filtradoPorPropietario": true,
+    "verificaCadenaYC2": true,
+    "capacidadEventos": 2000,
+    "capacidadBytes": 8388608,
+    "precuentaAntesDeCargar": true,
+    "sumaBSONAntesDeCargar": true,
+    "tamanoUTF8Despues": true,
+    "exceso422SinInformeParcial": true,
+    "perfiles": [
+      "BASE_V1",
+      "RESTITUCION_V1",
+      "RESTITUCION_CTX_V1",
+      "CIERRE_RESTITUCION_V1",
+      "ACTUAL_CTX_BASE_V1"
+    ],
+    "capacidades": [
+      "BASE",
+      "RESTITUCION",
+      "CONTEXTO_RESTITUCION",
+      "CIERRE_RESTITUCION",
+      "CONTEXTO_CIERRE",
+      "CONTEXTO_BASE"
+    ],
+    "perfilesSonContratosAbstractos": true,
+    "binariosAntiguosEjecutados": false,
+    "vacioSinEvidencia": true,
+    "autorizaMigracion": false,
+    "autorizaDespliegue": false,
+    "certificaBinarioAnterior": false,
+    "certificaEstadoProductivo": false,
+    "nuevaRutaPublica": false
+  },
+  "local": {
+    "nuevas": 15,
+    "dirigidas": {
+      "tests": 82,
+      "pass": 82,
+      "fail": 0,
+      "cancelled": 0,
+      "duration_ms": 757.683915
+    },
+    "modulo": {
+      "tests": 2627,
+      "pass": 2618,
+      "skipped": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "duration_ms": 31672.200237
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "skipped": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "duration_ms": 3416.351952
+    },
+    "syntax": true,
+    "diffCheck": true,
+    "noMongoLocal": true,
+    "gateMutabilidadEnforceExit": 1
+  },
+  "CI": {
+    "modulo": {
+      "tests": 2627,
+      "pass": 2618,
+      "skipped": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "duration_ms": 61723.502446,
+      "job": 150062834015
+    },
+    "nucleo": {
+      "pass": 85,
+      "fail": 0
+    },
+    "contratos": {
+      "pass": 61,
+      "fail": 0
+    },
+    "chromium": {
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "duration_ms": 19434.34813,
+      "browser": "151.0.7922.34",
+      "playwright": "1.62.1",
+      "anchos": [
+        390,
+        768,
+        1440
+      ],
+      "red": "interceptada",
+      "dispositivosFisicos": false,
+      "job": 150062834382
+    },
+    "dependencias": {
+      "produccionVulnerabilidadesConocidas": 0,
+      "desarrolloModeradas": 2,
+      "jobs": [
+        150062833693,
+        150062834125
+      ]
+    },
+    "mongoAutorizado": {
+      "tests": 112,
+      "pass": 112,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "duration_ms": 98498.654658,
+      "job": 150062834362,
+      "compatibilidad": {
+        "cantidades": [
+          8,
+          6
+        ],
+        "snapshot": true,
+        "BSONIntacto": true,
+        "perfilesContrato": true,
+        "baseIncompatible": true,
+        "cierreDetectado": true,
+        "lecturaSinClaveContextual": true,
+        "vacioSinEvidencia": true,
+        "campoEventoFuturoRechazado": true,
+        "campoCabezaFuturoRechazado": true,
+        "integridadSaldoReciboYReplayBloqueados": true,
+        "aislamiento": true,
+        "sinMigracionNiDeploy": true,
+        "datos": "sinteticos"
+      }
+    },
+    "backend": {
+      "tests": 33,
+      "pass": 33,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "duration_ms": 113532.410603,
+      "limite_ms": 120000,
+      "job": 150062834362,
+      "certificaEstabilidadOCausa": false
+    },
+    "respaldo": {
+      "colecciones": 68,
+      "documentos": 194,
+      "bytes": 264046,
+      "capturaMs": 108,
+      "restauracionMs": 1354,
+      "edadRespaldoMs": 1472,
+      "custodiaIndependiente": false,
+      "rpoProduccion": false,
+      "compatibilidadLecturaV81Recuperada": true,
+      "perfilesLegadosIncompatiblesDetectados": 2,
+      "eventosRestitucionV81": 14,
+      "cabezasRestitucionV81": 2,
+      "eventosLedgerV81ContextoRecuperados": 6,
+      "propietarios": 18,
+      "saldoCuentasMinor": "41566",
+      "job": 150062834362,
+      "entorno": "MongoDB autorizado efímero CI y datos sintéticos; sin restauración productiva"
+    }
+  },
+  "limites": [
+    "No prueba existencia de campos futuros ni inspecciona datos de producción.",
+    "Perfiles abstractos comparados por lector actual; no ejecuta ni certifica binarios/SHAs antiguos.",
+    "Solo ledger V81; no matriz global de otros libros, diarios o copias, ni autorización de migración/despliegue.",
+    "Informe puntual para cabeza observada; límites2000/8MiB conservadores, no prueba a escala.",
+    "Servicio interno sin ruta pública; llamador debe proporcionar propietario autorizado.",
+    "Manipulación y restauración literal solo en fixture sintético de CI, sin operación equivalente productiva.",
+    "Custodio/anclas/backup independiente completo/retención/accesos/llaves/RPO-RTO reales pendientes.",
+    "Roles/índices productivos, migración/compatibilidad operativa, carga, aceptación manual/dispositivos y auditoría independiente pendientes.",
+    "Dos moderadas dev y gate de mutabilidad exit1 pendientes; gates/cuotas/timeouts intactos."
+  ],
+  "operacion": {
+    "publicadoGitHub": true,
+    "actualizacionConLease": true,
+    "merge": false,
+    "RenderDesplegado": false,
+    "RenderVerificado": false,
+    "mainEmpresarialBlusheaModificados": false,
+    "datosRealesAlterados": false,
+    "nuevosServiciosOCambiosDePlan": false,
+    "tareaActiva": true
+  },
+  "siguiente": "Verificar HEAD/base/#389/#407/CI/checkpoint; contexto de vínculos/confirmaciones históricas restantes; artefactos/binarios candidatos exactos y matriz operativa de diarios/copias; aceptación manual/dispositivos y análisis causal/rendimiento."
+}

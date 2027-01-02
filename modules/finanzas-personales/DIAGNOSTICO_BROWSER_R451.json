@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "primero": {
+    "duracionMs": 120013.905109,
+    "estadoPadre": "NO_APROBADO",
+    "hijos": {
+      "total": 32,
+      "aprobados": 30,
+      "noAprobados": 2,
+      "cancelados": 2
+    },
+    "perfilCpuPresente": false
+  },
+  "segundo": {
+    "duracionMs": 103954.036081,
+    "estadoPadre": "APROBADO",
+    "hijos": {
+      "total": 32,
+      "aprobados": 32,
+      "noAprobados": 0,
+      "cancelados": 0
+    },
+    "perfilCpuPresente": false
+  },
+  "duracionesSolapadas": true,
+  "atribuyeCausa": false,
+  "certificaPruebas": false,
+  "autorizaProduccion": false,
+  "shaFuente": "9219fec2ae6681acedcc63ca3bb70573a1134646",
+  "jobs": [
+    163594478906,
+    163602081492
+  ]
+}

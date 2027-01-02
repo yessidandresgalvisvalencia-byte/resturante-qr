@@ -1,0 +1,83 @@
+{
+  "ejecucion": "r333",
+  "ambito": "Finanzas Personales V81",
+  "entradaSha": "f987552243d9b05e7a266f766ba26554f5b266c4",
+  "entradaArbol": "89d2e13708c1e99140f57902d96add6de3234411",
+  "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "pr": 389,
+  "issue407": "abierto; cuatro comentarios históricos sin evidencia externa nueva",
+  "bloques": 1,
+  "pruebasNuevas": 8,
+  "dirigida": {
+    "pass": 40,
+    "fail": 0,
+    "durationMs": 3426.688864
+  },
+  "gateLiberacion": {
+    "exit": 1,
+    "motivo": "permisos MongoDB, anclajes independientes y cobertura completa de escrituras no acreditados"
+  },
+  "ciFuente": {
+    "estado": "success",
+    "intento": 1,
+    "jobsAprobados": 12,
+    "v81Run": 50724417619,
+    "seguridadRun": 50724417607,
+    "modulo": {
+      "total": 4602,
+      "pass": 4593,
+      "skip": 9,
+      "fail": 0,
+      "durationMs": 191961.095707
+    },
+    "nucleoPass": 85,
+    "contratosPass": 61,
+    "chromium": "success",
+    "mongoJob": 156523820210,
+    "mongo": {
+      "pass": 117,
+      "fail": 0,
+      "skip": 0,
+      "durationMs": 137434.252838
+    },
+    "backend": {
+      "pass": 33,
+      "fail": 0,
+      "skip": 0,
+      "durationMs": 88238.466153
+    },
+    "fixtureNativa": {
+      "pass": 15,
+      "fail": 0,
+      "skip": 0,
+      "durationMs": 11061.829579
+    },
+    "vulnerabilidadesConocidasProduccion": 0,
+    "moderadasDesarrolloPendientes": 2
+  },
+  "ciCheckpoint": "Hijo documental: confirmar CI tras publicar; identidad en Git/PR",
+  "merge": false,
+  "renderDesplegado": false,
+  "certificaCustodiaIndependiente": false,
+  "siguientePaso": "Revisar cierres y conservación de entradas operativas; obtener evidencias reales pendientes de #407 sin eludir gates.",
+  "local": {
+    "total": 4602,
+    "pass": 4593,
+    "skip": 9,
+    "fail": 0,
+    "durationMs": 223527.322725
+  },
+  "ciPersonalLocal": {
+    "pass": 349,
+    "skip": 4,
+    "fail": 0,
+    "durationMs": 6363.379546
+  },
+  "fuenteSha": "466be87fd7a639e199133630209d5aeff6172021",
+  "fuenteArbol": "b8fd5bbb4d25f00a72898af67f01f09b9919854f",
+  "publicacion": {
+    "lease": true,
+    "force": false,
+    "arbolLocalIgualRemoto": true
+  }
+}

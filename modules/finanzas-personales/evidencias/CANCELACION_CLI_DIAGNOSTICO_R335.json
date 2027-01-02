@@ -1,0 +1,113 @@
+{
+  "ejecucion": "r335",
+  "ambito": "Finanzas Personales V81",
+  "entradaSha": "aa5c5323c4d9115f7dd342c91fd51ba9d3543026",
+  "entradaArbol": "ed9c4d670be22ff043b5c21d67f263a1c5daa1b1",
+  "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "pr": 389,
+  "issue407": "abierto/cuatro comentarios sin evidencia independiente nueva",
+  "bloques": 1,
+  "pruebasNuevas": 25,
+  "dirigida": {
+    "pass": 98,
+    "fail": 0,
+    "durationMs": 2700.284221
+  },
+  "fixtureNativa": {
+    "marcador": "FP_DIAGNOSTICO_CLI_NATIVO_R335",
+    "modos": [
+      "preflight-indice-legado",
+      "reverificar-ensayo",
+      "cotejar-indice-ensayo",
+      "informar-conservacion-ensayo"
+    ],
+    "presupuestoDiagnosticoMs": 59000,
+    "credencialesFd4Privadas": true,
+    "cliConservaFuenteYArchivo": true,
+    "copiaAlteradaRechazadaSinReparar": true,
+    "habilitaProduccion": false,
+    "certificaCustodiaIndependiente": false
+  },
+  "gateLiberacionExit": 1,
+  "ciFuente": {
+    "estado": "success",
+    "intento": 1,
+    "v81Run": 50738935593,
+    "seguridadRun": 50738935557,
+    "jobsAprobados": 12,
+    "modulo": {
+      "total": 4651,
+      "pass": 4642,
+      "skip": 9,
+      "fail": 0,
+      "durationMs": 143088.080432
+    },
+    "nucleoPass": 85,
+    "contratosPass": 61,
+    "chromium": "success",
+    "mongoJob": 156569415968,
+    "mongo": {
+      "pass": 117,
+      "fail": 0,
+      "skip": 0,
+      "cancelled": 0,
+      "durationMs": 167312.825861
+    },
+    "backend": {
+      "pass": 33,
+      "fail": 0,
+      "skip": 0,
+      "cancelled": 0,
+      "durationMs": 116000.277495
+    },
+    "fixtureNativa": {
+      "pass": 15,
+      "fail": 0,
+      "skip": 0,
+      "cancelled": 0,
+      "durationMs": 17028.788958
+    },
+    "vulnerabilidadesConocidasProduccion": 0,
+    "moderadasDesarrolloPendientes": 2
+  },
+  "ciCheckpoint": "Hijo documental: confirmar CI propia tras publicar; identidad en Git/PR",
+  "merge": false,
+  "renderDesplegado": false,
+  "certificaCustodiaIndependiente": false,
+  "rpoProduccionMs": null,
+  "rtoProduccionMs": null,
+  "siguientePaso": "Revisar alcance del presupuesto de ensayar-recuperacion antes de FD3/FD4/FD5 y propagación de límite absoluto hasta API; continuar evidencia independiente real #407.",
+  "localInicial": {
+    "total": 4651,
+    "pass": 4639,
+    "fail": 3,
+    "skip": 9,
+    "durationMs": 226250.412726,
+    "motivo": "Arnés previo de reverificación: objeto esperado sin presupuesto y require relativo del nuevo control no resuelto. Corregidos sin relajar validaciones; suite completa se repite."
+  },
+  "ciPersonalLocal": {
+    "pass": 349,
+    "skip": 4,
+    "fail": 0,
+    "durationMs": 5152.48714
+  },
+  "dirigidaFinal": {
+    "pass": 105,
+    "fail": 0,
+    "durationMs": 2759.57801
+  },
+  "localFinal": {
+    "total": 4651,
+    "pass": 4642,
+    "skip": 9,
+    "fail": 0,
+    "durationMs": 203883.545373
+  },
+  "fuenteSha": "f9f4757a659ce9b04703de6d62ce4cf8b0b09959",
+  "fuenteArbol": "0235778125936651e3831919be3460098a468cb9",
+  "publicacion": {
+    "lease": true,
+    "force": false,
+    "arbolLocalIgualRemoto": true
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "manifiestoBackup": 37,
+  "modelos": 68,
+  "colecciones": 67,
+  "excluidas": [
+    {
+      "modelo": "FinResetTokenPersonal",
+      "coleccion": "fin_reset_tokens_personales",
+      "motivo": "Token efímero de recuperación: debe emitirse de nuevo, nunca revivirse desde un respaldo."
+    }
+  ],
+  "cuarentena": [
+    {
+      "origen": "fin_identidades_personales",
+      "destino": "__gruk_cuarentena_fin_identidades_personales"
+    },
+    {
+      "origen": "fin_suscripciones",
+      "destino": "__gruk_cuarentena_fin_suscripciones"
+    },
+    {
+      "origen": "fin_entitlement_sync",
+      "destino": "__gruk_cuarentena_fin_entitlement_sync"
+    },
+    {
+      "origen": "fin_outbox_personal",
+      "destino": "__gruk_cuarentena_fin_outbox_personal"
+    }
+  ],
+  "habilitaProduccion": false,
+  "certificaCoberturaCompletaBase": false,
+  "alcance": "Modelos declarados en modules/finanzas-personales/models; no inventario físico de una base",
+  "reglas": [
+    {
+      "accion": "COPIAR_Y_RESTAURAR_SIN_RECALCULAR",
+      "colecciones": [
+        "fin_transacciones_personales",
+        "fin_eventos_compensatorios_personales_v1",
+        "decisionproofpersonals",
+        "fin_eventos_v81",
+        "fin_vinculos_historicos_v81",
+        "fin_cursor_compensaciones_personales_v1",
+        "fin_cuentas_personales",
+        "fin_reservas_cuotas_recurrentes",
+        "fin_prestamos_personales",
+        "fin_compromisos_cuotas",
+        "fin_compromisos_cuotas_hijas",
+        "fin_retiros_deudas_personales_v1",
+        "fin_creditos",
+        "fin_ciclo_creditos_legacy_personales_v1",
+        "fin_correcciones_prestamos_personales_v1",
+        "fin_recibos_aprobacion_personales_v1",
+        "fin_borradores_conversacionales",
+        "fin_recibos_creacion_prestamos_personales_v1",
+        "fin_recibos_creacion_cuentas_personales_v1",
+        "fin_conciliaciones_cuentas_personales_v1",
+        "fin_ciclo_cuentas_personales_v1",
+        "fin_inversiones",
+        "fin_inversiones_patrimoniales",
+        "fin_activos",
+        "fin_activos_patrimoniales",
+        "fin_recibos_creacion_activos_personales_v1",
+        "fin_recibos_creacion_inversiones_personales_v1",
+        "fin_ciclo_activos_personales_v1",
+        "fin_ciclo_inversiones_personales_v1",
+        "fin_deudas_personales",
+        "fin_usuarios_patrimonio",
+        "fin_personas",
+        "fin_calendario_financiero",
+        "fin_capturas_copilot_personales_v1",
+        "fin_turnos_conversacionales_personales",
+        "fin_contexto_conversacional_personal",
+        "fin_eventos_calendario_ingreso_personales_v1",
+        "fin_imputaciones_pagos_personales_v1",
+        "fin_ciclo_borradores_personales_v1",
+        "fin_metas",
+        "fin_recibos_creacion_metas_personales_v1",
+        "fin_ciclo_metas_personales_v1",
+        "fin_cursor_metas_personales_v1",
+        "fin_recibos_revision_trabajo_personales_v1",
+        "fin_resoluciones_retiros_deudas_personales_v1",
+        "fin_transferencias_directas_personales_v1",
+        "fin_cierres_transferencias_personales_v1",
+        "fin_recibos_tarjetas_personales_v1",
+        "fin_movimientos",
+        "fin_cabezas_v81",
+        "decisionchainheadpersonals",
+        "fin_migraciones_personales",
+        "fin_acciones_progreso_personal",
+        "cerebro_decisiones_personales",
+        "fin_eventos_procesados_personal",
+        "fin_feedback_decisiones",
+        "fin_macro_snapshots",
+        "fin_market_snapshots",
+        "fin_notificaciones_personales",
+        "fin_perfiles_inversion",
+        "fin_preferencias_mentor",
+        "cerebro_recomendaciones_inversion",
+        "cerebro_reportes_neuronas_personales"
+      ]
+    },
+    {
+      "accion": "COPIAR_Y_RESTAURAR_SOLO_EN_CUARENTENA",
+      "colecciones": [
+        "fin_identidades_personales",
+        "fin_suscripciones",
+        "fin_entitlement_sync",
+        "fin_outbox_personal"
+      ]
+    },
+    {
+      "accion": "NO_COPIAR_NI_RESTAURAR_TOKEN_EFIMERO",
+      "colecciones": [
+        "fin_reset_tokens_personales"
+      ]
+    }
+  ]
+}

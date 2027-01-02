@@ -1,0 +1,668 @@
+{
+  "revision": "r288",
+  "fechaColombia": "2026-12-13",
+  "bloquesCompletos": 1,
+  "alcance": "Diagnóstico de conservación de cierres recuperados V2: localizar decisiones/recibos en catálogo activo C1 o archivos completos vinculados con acuse, sin escribir, activar ni habilitar archivado.",
+  "entrada": {
+    "sha": "b7d072f356a9dd3dc929d86377a2c27ff6184e25",
+    "arbol": "c52adc00104476ae7ffe5d571dff37fd0aff5fe4",
+    "ci": 49118417379
+  },
+  "fuente": {
+    "sha": "822e3db43bf5b429aca3a5397257cccb4ba78981",
+    "arbol": "5a08941515a7d052187027aef7ca646eb733e3ed",
+    "padre": "b7d072f356a9dd3dc929d86377a2c27ff6184e25",
+    "lease": "expected_sha/force=false; árbol local/remoto idéntico"
+  },
+  "rama": "integration/fp-hormiga-clasificacion-credito-v81",
+  "base": "feature/finanzas-personales",
+  "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "PR389": "OPEN/unmerged",
+  "issue407": {
+    "estado": "open",
+    "comentarios": 4,
+    "nuevaEvidenciaIndependiente": false
+  },
+  "casosNuevos": 37,
+  "local": {
+    "archivos": [
+      {
+        "path": "public/finanzas-personales-cierre-base-portable-v81.js",
+        "bytes": 49198,
+        "sha256": "0cd0b164371248522eb25f57bb4927ca75fe60199ad43c30d24b691be8cdf88c"
+      },
+      {
+        "path": "public/finanzas-personales.html",
+        "bytes": 77075,
+        "sha256": "ba7fa71af3c73aea98ce203b0afe283ab5132047ae130500140dbdf1d0bf611e"
+      },
+      {
+        "path": "test/finanzas-personales/browser/cierre-base.browser-helper.cjs",
+        "bytes": 24912,
+        "sha256": "d00da7027e25492c9f0ac77c6eeb4c80ca7c33313187ae428e981528f3d95154"
+      },
+      {
+        "path": "test/finanzas-personales/browser/conservacion-recuperada-v2.browser-helper.cjs",
+        "bytes": 4142,
+        "sha256": "ec40d66e04fb4c2192274424788f4075f80ceaf256d3085ebcb081d66a8ca6cc"
+      },
+      {
+        "path": "test/finanzas-personales/conservacionCierresRecuperadosV2V81.test.js",
+        "bytes": 6629,
+        "sha256": "4541083f460fc312f305c3833f3a775cc2f4efb7b4f65d99120c9abb56f6a449"
+      },
+      {
+        "path": "test/finanzas-personales/helpers/conservacionRecuperadaV2Fixture.cjs",
+        "bytes": 1850,
+        "sha256": "d09b0cd6c342360360651f00fde917a94bed63e93946daa173f5af6bcb33e144"
+      },
+      {
+        "path": "test/finanzas-personales/helpers/solicitudBaseConservadaV81Autorizada.js",
+        "bytes": 61146,
+        "sha256": "6583e9f7a0bbc1c39afc45da3dd8f0e5dc3f700a76853646e24f2a3129c36a9c"
+      },
+      {
+        "path": "modules/finanzas-personales/CONSERVACION_CIERRES_RECUPERADOS_V2_V81.md",
+        "bytes": 3133,
+        "sha256": "4dd58720b8d76f07b9adea9d370d2f0e77e60b1900bc880daf4d6f00df79a59e"
+      }
+    ],
+    "pruebas": {
+      "nuevas": {
+        "tests": "37",
+        "pass": "37",
+        "fail": "0",
+        "cancelled": "0",
+        "skipped": "0",
+        "duration_ms": "1662.572174"
+      },
+      "dirigidas": {
+        "tests": "141",
+        "pass": "141",
+        "fail": "0",
+        "cancelled": "0",
+        "skipped": "0",
+        "duration_ms": "3969.353075"
+      },
+      "modulo": {
+        "tests": "3499",
+        "pass": "3490",
+        "fail": "0",
+        "cancelled": "0",
+        "skipped": "9",
+        "duration_ms": "40877.400884"
+      },
+      "ciPersonal": {
+        "tests": "353",
+        "pass": "349",
+        "fail": "0",
+        "cancelled": "0",
+        "skipped": "4",
+        "duration_ms": "3732.640531"
+      }
+    }
+  },
+  "contrato": {
+    "metodo": "verificarConservacionV2",
+    "alcance": "CONSERVACION_CIERRES_RECUPERADOS_V2_V81",
+    "originalPlanConstanciasC1": true,
+    "activoC1": true,
+    "archivosVinculadosCompletosC1": true,
+    "revisionesNoVinculadasNoAcreditan": true,
+    "pendientesNoAcreditanCompletado": true,
+    "sobresFisicosComparadosSinReparar": true,
+    "faltantesInformadosSinAfirmarPerdidaDefinitiva": true,
+    "snapshotsYHuellaEvidencia": true,
+    "GET": false,
+    "POST": false,
+    "escrituras": false,
+    "activacion": false,
+    "archivoV2Habilitado": false,
+    "resuelvePendientes": false,
+    "autorizaGasto": false,
+    "cotasSinElevar": true
+  },
+  "enforce": {
+    "exit": 1,
+    "motivo": "Permisos MongoDB, anclajes independientes y cobertura completa de escrituras sin certificar."
+  },
+  "limites": [
+    "Es evidencia local, no GET propio nuevo ni confirmación de saldo/cadena global.",
+    "No habilita archivado ni activación V2; transiciones/pending/cuota/revalidación tras rotación pendientes.",
+    "Escenario archivado usa evidencia completa importada de un archivo independiente de los mismos cierres sintéticos; no llama al escritor V2 bloqueado ni elimina cuarentena.",
+    "Snapshot no es ACID/CAS frente a escritores no cooperativos ni detecta cambio/restauración entre cotejos.",
+    "Cliente/SHA no autentican administrador/XSS; SessionStorage puede perderse: conservar originales/copias/frases aparte.",
+    "No backup MongoDB completo, custodia independiente, dispositivos físicos/Safari/manual ni recuperación de producción garantizada."
+  ],
+  "bloqueos": [
+    "#407: custodio/anclas independientes reales.",
+    "Roles/índices/validadores productivos y separación admin/app.",
+    "Backup completo independiente, retención/acceso/llaves y restauración aislada con RPO/RTO reales.",
+    "Migración/compatibilidad/carga/auditoría independiente/dispositivos físicos/Safari.",
+    "2 vulnerabilidades moderadas de desarrollo; producción0 conocidas en CI."
+  ],
+  "siguiente": "Diseñar transiciones y revalidación de archivado V2 basadas en conservación verificada, con fallo por cuota y recarga; mantener bloqueo hasta probarlas. Obtener evidencia real de #407 y observar tiempos sin ampliar gates.",
+  "operaciones": {
+    "datosReales": false,
+    "MongoChromiumLocal": false,
+    "borradosProduccion": false,
+    "restauracionProduccion": false,
+    "migracionProduccion": false,
+    "merge": false,
+    "Render": false,
+    "main": false,
+    "Empresarial": false,
+    "Blushea": false,
+    "costosNuevos": false,
+    "tareaActiva": true
+  },
+  "browser": {
+    "run": 49123893202,
+    "job": 151111152868,
+    "suites": [
+      {
+        "tests": "18",
+        "suites": "0",
+        "pass": "18",
+        "fail": "0",
+        "cancelled": "0",
+        "skipped": "0",
+        "todo": "0",
+        "duration_ms": "85907.658155"
+      }
+    ],
+    "recorridos": [
+      {
+        "ancho": 390,
+        "referencias": 11,
+        "escenarios": [
+          "activo",
+          "archivoCompletoImportado"
+        ],
+        "diagnosticoSoloLectura": true,
+        "raicesYSobresIntactos": true,
+        "recargaSinActivar": true,
+        "archivoV2SigueBloqueado": true,
+        "logoutConservaFuentes": true,
+        "GETPropios": 0,
+        "POST": 0,
+        "overflow": false,
+        "redInterceptada": true,
+        "dispositivoFisico": false
+      },
+      {
+        "ancho": 768,
+        "referencias": 11,
+        "escenarios": [
+          "activo",
+          "archivoCompletoImportado"
+        ],
+        "diagnosticoSoloLectura": true,
+        "raicesYSobresIntactos": true,
+        "recargaSinActivar": true,
+        "archivoV2SigueBloqueado": true,
+        "logoutConservaFuentes": true,
+        "GETPropios": 0,
+        "POST": 0,
+        "overflow": false,
+        "redInterceptada": true,
+        "dispositivoFisico": false
+      },
+      {
+        "ancho": 1440,
+        "referencias": 11,
+        "escenarios": [
+          "activo",
+          "archivoCompletoImportado"
+        ],
+        "diagnosticoSoloLectura": true,
+        "raicesYSobresIntactos": true,
+        "recargaSinActivar": true,
+        "archivoV2SigueBloqueado": true,
+        "logoutConservaFuentes": true,
+        "GETPropios": 0,
+        "POST": 0,
+        "overflow": false,
+        "redInterceptada": true,
+        "dispositivoFisico": false
+      }
+    ],
+    "capturas": [
+      {
+        "file": "conservacion-recuperada-v2-390.png",
+        "sha256": "4812eaecadb8891d648c6002d7a124d224eef259aa75ff118cfc5324e1f1cf27"
+      },
+      {
+        "file": "conservacion-recuperada-v2-768.png",
+        "sha256": "246cc409e42a9207cbb6a9547031f13bba80bb882a0aa4df7d390651e9a847e1"
+      },
+      {
+        "file": "conservacion-recuperada-v2-1440.png",
+        "sha256": "d48af9b7119326a69410018c8ff9383cd116bd95b16bf3975b8ee5ee3fff421f"
+      }
+    ],
+    "artefacto": {
+      "id": 16680840218,
+      "name": "fp-recuperacion-browser-822e3db43bf5b429aca3a5397257cccb4ba78981",
+      "size_in_bytes": 7899122,
+      "url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/16680840218",
+      "archive_download_url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/16680840218/zip",
+      "expired": false,
+      "created_at": "2026-12-13T14:52:22Z",
+      "expires_at": "2026-12-20T14:52:21Z",
+      "updated_at": "2026-12-13T14:52:22Z",
+      "digest": "sha256:d1c837b2d71eb4960f098a5ad248977be813ea0594a1f860272c5709179c563e",
+      "workflow_run": {
+        "id": 49123893202,
+        "repository_id": 1175653258,
+        "head_repository_id": 1175653258,
+        "head_branch": "integration/fp-hormiga-clasificacion-credito-v81",
+        "head_sha": "822e3db43bf5b429aca3a5397257cccb4ba78981"
+      }
+    }
+  },
+  "mongoBackend": {
+    "run": 49123893202,
+    "job": 151111152885,
+    "suites": [
+      {
+        "tests": "117",
+        "pass": "117",
+        "fail": "0",
+        "cancelled": "0",
+        "skipped": "0",
+        "duration_ms": "76800.778806"
+      },
+      {
+        "tests": "33",
+        "pass": "33",
+        "fail": "0",
+        "cancelled": "0",
+        "skipped": "0",
+        "duration_ms": "88547.670767"
+      }
+    ],
+    "recorrido": {
+      "JWTReal": true,
+      "unReciboFuenteHTTPReal": true,
+      "referencias": 1,
+      "activoYArchivoCompletoImportado": true,
+      "diagnosticoSoloLectura": true,
+      "otroPropietarioRechazado": true,
+      "archivoV2SigueBloqueado": true,
+      "activacionNoHabilitada": true,
+      "GETAgregados": 0,
+      "POSTAgregados": 0,
+      "fuentesLocalesIntactas": true,
+      "BSONTrasCierreIntacto": true,
+      "custodiaIndependiente": false,
+      "datos": "sinteticos"
+    },
+    "diagnostico": {
+      "eventos": 70,
+      "shaFuente": "822e3db43bf5b429aca3a5397257cccb4ba78981",
+      "secuencia": 70,
+      "ms": 88118.102471,
+      "limiteEnsayoMs": 120000,
+      "concurrenciaEsperada": 2,
+      "abortado": false,
+      "emisionFallida": false,
+      "registrados": 32,
+      "maxCasosActivos": 2,
+      "estados": {
+        "EN_COLA": 0,
+        "EN_CURSO": 0,
+        "TERMINADO": 32,
+        "ERROR": 0,
+        "CANCELADO": 0
+      },
+      "certificaPruebas": false,
+      "autorizaProduccion": false,
+      "alcance": "Ensayo sintético; TAP determina aprobación, no capacidad/SLO garantizados."
+    }
+  },
+  "ci": {
+    "runs": [
+      {
+        "id": 49123893202,
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/49123893202",
+        "name": "Finanzas Personales V81 - Precision e Integridad",
+        "sha": "822e3db43bf5b429aca3a5397257cccb4ba78981",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 49123893197,
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/49123893197",
+        "name": "GRUK Finanzas Personales - Seguridad y Pruebas",
+        "sha": "822e3db43bf5b429aca3a5397257cccb4ba78981",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "jobs": [
+      {
+        "id": 151111152489,
+        "name": "mongo-integration-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 151111152659,
+        "name": "redis-integration-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 151111152716,
+        "name": "evaluar-remediacion-restante-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 151111152732,
+        "name": "test-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 151111152773,
+        "name": "probar-parche-proxy-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 151111152868,
+        "name": "browser-recuperacion-personal-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 151111152885,
+        "name": "mongo-privileges-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 151111152949,
+        "name": "probar-parches-http-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 151111152665,
+        "name": "auditoria-dependencias",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 151111152936,
+        "name": "concurrencia-mongo",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 151111152974,
+        "name": "auditoria-desarrollo",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 151111153216,
+        "name": "pruebas-financieras",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "suites": [
+      {
+        "name": "auditoria-dependencias",
+        "id": 151111152665,
+        "suites": []
+      },
+      {
+        "name": "concurrencia-mongo",
+        "id": 151111152936,
+        "suites": [
+          {
+            "tests": "16",
+            "suites": "0",
+            "pass": "16",
+            "fail": "0",
+            "cancelled": "0",
+            "skipped": "0",
+            "todo": "0",
+            "duration_ms": "895.949675"
+          },
+          {
+            "tests": "2",
+            "suites": "0",
+            "pass": "2",
+            "fail": "0",
+            "cancelled": "0",
+            "skipped": "0",
+            "todo": "0",
+            "duration_ms": "1598.421755"
+          }
+        ]
+      },
+      {
+        "name": "auditoria-desarrollo",
+        "id": 151111152974,
+        "suites": []
+      },
+      {
+        "name": "pruebas-financieras",
+        "id": 151111153216,
+        "suites": [
+          {
+            "tests": "353",
+            "suites": "0",
+            "pass": "349",
+            "fail": "0",
+            "cancelled": "0",
+            "skipped": "4",
+            "todo": "0",
+            "duration_ms": "2724.539104"
+          }
+        ]
+      },
+      {
+        "name": "mongo-integration-v81",
+        "id": 151111152489,
+        "suites": [
+          {
+            "tests": "2",
+            "suites": "0",
+            "pass": "2",
+            "fail": "0",
+            "cancelled": "0",
+            "skipped": "0",
+            "todo": "0",
+            "duration_ms": "1128.843185"
+          },
+          {
+            "tests": "1",
+            "suites": "0",
+            "pass": "1",
+            "fail": "0",
+            "cancelled": "0",
+            "skipped": "0",
+            "todo": "0",
+            "duration_ms": "837.563913"
+          },
+          {
+            "tests": "14",
+            "suites": "0",
+            "pass": "14",
+            "fail": "0",
+            "cancelled": "0",
+            "skipped": "0",
+            "todo": "0",
+            "duration_ms": "652.587579"
+          },
+          {
+            "tests": "9",
+            "suites": "0",
+            "pass": "9",
+            "fail": "0",
+            "cancelled": "0",
+            "skipped": "0",
+            "todo": "0",
+            "duration_ms": "2017.210701"
+          },
+          {
+            "tests": "1",
+            "suites": "0",
+            "pass": "1",
+            "fail": "0",
+            "cancelled": "0",
+            "skipped": "0",
+            "todo": "0",
+            "duration_ms": "1852.350649"
+          },
+          {
+            "tests": "1",
+            "suites": "0",
+            "pass": "1",
+            "fail": "0",
+            "cancelled": "0",
+            "skipped": "0",
+            "todo": "0",
+            "duration_ms": "2235.815902"
+          },
+          {
+            "tests": "1",
+            "suites": "0",
+            "pass": "1",
+            "fail": "0",
+            "cancelled": "0",
+            "skipped": "0",
+            "todo": "0",
+            "duration_ms": "1849.820357"
+          }
+        ]
+      },
+      {
+        "name": "redis-integration-v81",
+        "id": 151111152659,
+        "suites": [
+          {
+            "tests": "2",
+            "suites": "0",
+            "pass": "2",
+            "fail": "0",
+            "cancelled": "0",
+            "skipped": "0",
+            "todo": "0",
+            "duration_ms": "150.528145"
+          }
+        ]
+      },
+      {
+        "name": "evaluar-remediacion-restante-v81",
+        "id": 151111152716,
+        "suites": [
+          {
+            "tests": "3499",
+            "suites": "0",
+            "pass": "3490",
+            "fail": "0",
+            "cancelled": "0",
+            "skipped": "9",
+            "todo": "0",
+            "duration_ms": "91170.094196"
+          }
+        ]
+      },
+      {
+        "name": "test-v81",
+        "id": 151111152732,
+        "suites": [
+          {
+            "tests": "3499",
+            "suites": "0",
+            "pass": "3490",
+            "fail": "0",
+            "cancelled": "0",
+            "skipped": "9",
+            "todo": "0",
+            "duration_ms": "122801.342906"
+          },
+          {
+            "tests": "85",
+            "suites": "0",
+            "pass": "85",
+            "fail": "0",
+            "cancelled": "0",
+            "skipped": "0",
+            "todo": "0",
+            "duration_ms": "423.417619"
+          },
+          {
+            "tests": "61",
+            "suites": "0",
+            "pass": "61",
+            "fail": "0",
+            "cancelled": "0",
+            "skipped": "0",
+            "todo": "0",
+            "duration_ms": "504.593852"
+          }
+        ]
+      },
+      {
+        "name": "probar-parche-proxy-v81",
+        "id": 151111152773,
+        "suites": [
+          {
+            "tests": "3499",
+            "suites": "0",
+            "pass": "3490",
+            "fail": "0",
+            "cancelled": "0",
+            "skipped": "9",
+            "todo": "0",
+            "duration_ms": "75687.815297"
+          }
+        ]
+      },
+      {
+        "name": "browser-recuperacion-personal-v81",
+        "id": 151111152868,
+        "suites": [
+          {
+            "tests": "18",
+            "suites": "0",
+            "pass": "18",
+            "fail": "0",
+            "cancelled": "0",
+            "skipped": "0",
+            "todo": "0",
+            "duration_ms": "85907.658155"
+          }
+        ]
+      },
+      {
+        "name": "probar-parches-http-v81",
+        "id": 151111152949,
+        "suites": [
+          {
+            "tests": "3499",
+            "suites": "0",
+            "pass": "3490",
+            "fail": "0",
+            "cancelled": "0",
+            "skipped": "9",
+            "todo": "0",
+            "duration_ms": "68544.986065"
+          }
+        ]
+      }
+    ],
+    "total": 12,
+    "green": 12
+  }
+}

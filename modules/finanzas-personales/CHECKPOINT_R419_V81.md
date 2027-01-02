@@ -1,0 +1,20 @@
+# Checkpoint R419 — emisión HTTP de sesión
+29-dic-2026 Colombia. Padre1e5c0f0ea4eb3abd876fe87fd2eaf59df413b9bc; PR389 abierto integración integration/fp-hormiga-clasificacion-credito-v81,base feature/finanzas-personales en1bc33d8518ef7f3d319f98126cbc87540a47fba4. Leídos #389,#407,R418,rutas/modelo remotos y log CI antes de actuar. Instrucciones recibidas aplicables; no depender de índice/HEAD local heredado.
+
+## CI padre
+V81 push52513695996 NO verde:job162465464837 mongo-privileges falla navegador28pass/0fail/5cancel timeout120000ms; preflight16pass/0fail/cancel. V81PR52513707298,Seguridad52513696071/52513707256,Gate52513707353 success. No retry ni modificar budgets/casos/gates para buscar verde. Causa raíz del timeout histórico pendiente. Issue407 abierto actualizado2026-10-21 sin evidencia externa nueva.
+
+## Implementación
+POST /conversaciones/sesiones después de auth+entitlement y limitador seleccionado existente. Política no-store previa ya cubre el prefijo. Body exacto {solicitudId},clave sesion_ estricta,query vacía. Dueño capturado sólo desde personalAuth verificado y congelado antes de await; cliente no elige sesión,fecha o propietario. Handler usa servicio de emisión existente y modelo Mongo con autoCreate/autoIndex false; exige conexión activa. No provisión/DDL ni colección nueva.
+Misma clave+dueño recupera misma apertura según índice único; otro dueño no comparte sesión. ID/fecha los asigna servidor. No cambia caja/pagos ni introduce una reparación de datos. Error503 NO_VERIFICADO conserva solicitud,no genera otra automáticamente. Respuesta200 tanto para apertura nueva como replay; devuelve evidencia de apertura,NO certifica que siga abierta si ya existe cierre. Para usarla se debe pasar autorización coordinada; no conectar aún captura a esta respuesta como permiso.
+No se incluye cierre HTTP ni UI en este lote. Emisión es un INSERT idempotente de metadatos ya cubiertos por backup/cuarentena de sesiones, no una transacción financiera. El esquema/servicio existentes permiten APERTURA legada sin campo tipo explícito; no inventar migración de históricos.
+
+## Aceptación y límites
+27/27pass,0fail/cancelled/skipped,412.282746ms en emisionSesionPersonal.handler,sesionConversacionalPersonal,cierreSesionConversacionalPersonal.
+Cinco casos nuevos:POST usa identidad confiable y no-store;sin auth o dueño/ID/fecha/campos/query inválidos no emite;errores sin secretos y NO_VERIFICADO;montaje auth+limitador antes de handler;HTTP con servicio real repite solicitud y conserva única apertura. Persistencia simulada en prueba HTTP; identidad sintética no equivale a JWT real. Pruebas existentes del servicio cubren idempotencia,duplicado,respuesta perdida e aislamiento con fixture. No hay Mongo local.
+CI nueva debe confirmar SHA exacto del commit de este archivo (pie R419 del PR), no hereda aceptación del padre. Aún pendiente ensayo POST real con JWT/Mongo/rol app y respuesta perdida de red; no declarar flujo end-to-end terminado.
+
+## Continuidad
+Primero revisar CI y corregir fallos demostrados sin retry ciego ni ampliar tiempos. Ensayo POST con JWT/Mongo:replay,otro dueño,campos inválidos,originales conservados,rol insert-only e índices obligatorios. Después cierre HTTP con confirmación y solicitud originales,recuperación UI durable sólo GET sin POST automático. Verificar resultado incierto/presupuesto total/multiproceso,captura/turnos/recibos y dispositivos. Diagnóstico del timeout requiere evidencia y no instrumentación redundante. Gasto inteligente ya revisado previamente,no duplicar.
+#407/custodio real,backup durable independiente/retención/acceso,restauración aislada RPO/RTO,roles/índices productivos,seguridad/aislamiento/migración/dispositivos pendientes. Sin certificaciones externas ni garantías absolutas.
+Sólo handler,rutas,test y checkpoint personales; árbol/padre remoto y expected_sha/force:false. Sin merge feature,main,Empresarial,Blushéa,Render,datos reales,borrados/restauraciones destructivas,costos/servicios nuevos. No contar commits/documentos como bloques completos.

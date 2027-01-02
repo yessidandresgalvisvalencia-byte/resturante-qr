@@ -1,0 +1,15 @@
+"use strict";
+const assert=require("node:assert/strict"),crypto=require("node:crypto"),mongoose=require("mongoose"),T=require("../../../modules/finanzas-personales/models/TransaccionPersonal"),C=require("../../../modules/finanzas-personales/models/cuentaFinanciera.model");
+async function probarRecargaRemota({browser,origin,crear,request,foto}){
+ const a=await crear(),u=new mongoose.Types.ObjectId(a.id),context=await browser.newContext({viewport:{width:390,height:1000},serviceWorkers:"block"}),page=await context.newPage();let liberar,capturar,resumenes=0,avisos=0;const detenida=new Promise(r=>liberar=r),capturada=new Promise(r=>capturar=r);
+ page.on("websocket",ws=>ws.on("framereceived",e=>{if(typeof e.payload==="string"&&e.payload.includes('"finanzas:evento"'))avisos++;}));
+ await context.route("**/*",async route=>{const req=route.request(),url=new URL(req.url());if(url.origin!==origin)return route.abort();if(url.pathname==="/api/resumen"&&req.method()==="GET"){resumenes++;if(resumenes===1){const response=await route.fetch();assert.equal(response.status(),200);capturar();await detenida;return route.fulfill({response});}}return route.continue();});
+ try{
+  await page.goto(origin+"/finanzas-personales.html");await page.locator("#choosePersonal").click();await page.locator("#email").fill(a.email);await page.locator("#password").fill(a.password);const login=page.waitForResponse(r=>new URL(r.url()).pathname==="/api/auth/login");await page.locator("#login").click();assert.equal((await login).status(),200);await capturada;await page.waitForFunction(()=>document.getElementById("canalPrivadoEstado").textContent.includes("Canal privado conectado"));assert.equal(resumenes,1);
+  await page.evaluate(()=>{document.getElementById("answer").textContent="Marca anterior sintética";});const r=await request("/transacciones",{token:a.token,body:{tipo:"INGRESO",montoMinor:1000,moneda:"COP",concepto:"Ingreso remoto de ensayo",categoria:"OTROS",cuenta:"EFECTIVO",medioPago:"EFECTIVO",fecha:new Date(Date.now()-60000).toISOString(),externalId:crypto.randomUUID(),origen:"MANUAL"}});assert.equal(r.status,201);const antes=await foto(u);
+  await page.waitForFunction(()=>document.getElementById("answer").textContent.includes("No actualizado"));assert.ok(avisos>=1);assert.equal(resumenes,1);liberar();
+  await page.waitForFunction(()=>document.getElementById("app").getAttribute("aria-busy")==="false"&&document.getElementById("rIngresos").textContent.replace(/\D/g,"")==="1000");assert.ok(resumenes>=2);assert.equal(await T.countDocuments({usuarioId:u}),1);assert.equal((await C.findOne({usuarioId:u}).lean()).saldoMinor,1000);assert.deepEqual(await foto(u),antes);
+  console.log("FP_RECARGA_REMOTA_PANEL",JSON.stringify({loginReal:true,socketAutorizado:true,lecturaAnteriorRetenida:true,ingresoHTTPReal:true,avisos,resumenes,ingresosMinor:1000,asientos:1,snapshotIntacto:true,esperaCargaVigente:true,datos:"sinteticos"}));
+ }finally{liberar();await context.close();}
+}
+module.exports={probarRecargaRemota};

@@ -1,0 +1,1129 @@
+{
+  "version": 1,
+  "ejecucion": "r258",
+  "fechaColombia": "2026-12-11",
+  "repositorio": "yessidandresgalvisvalencia-byte/resturante-qr",
+  "rama": "integration/fp-hormiga-clasificacion-credito-v81",
+  "PR": 389,
+  "base": {
+    "rama": "feature/finanzas-personales",
+    "sha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "sinFusion": true
+  },
+  "issue407": {
+    "estado": "open",
+    "comentariosRevisados": 4,
+    "evidenciaIndependienteNueva": false
+  },
+  "entrada": {
+    "sha": "2808d1e15cb75c40d1b9d9985864e7d9ee931911",
+    "tree": "bc17564c54c8d8d8ac06172e2638ba4fe23ff3e6",
+    "CI": 48864704507,
+    "conclusion": "success"
+  },
+  "fuente": {
+    "sha": "d7236f339191bbbf612e478a7924a03e3dd296dd",
+    "tree": "cb9b97e660fa44982deed45542a4dd7b5e7905d0",
+    "CI": [
+      48872287219,
+      48872287239
+    ],
+    "conclusion": "success",
+    "intentos": 1,
+    "jobs": [
+      {
+        "id": 150291695069,
+        "nombre": "test-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150291695293,
+        "nombre": "evaluar-remediacion-restante-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150291695368,
+        "nombre": "probar-parches-http-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150291695394,
+        "nombre": "redis-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150291695444,
+        "nombre": "browser-recuperacion-personal-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150291695560,
+        "nombre": "mongo-privileges-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150291695603,
+        "nombre": "probar-parche-proxy-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150291695735,
+        "nombre": "mongo-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150291695520,
+        "nombre": "concurrencia-mongo",
+        "conclusion": "success"
+      },
+      {
+        "id": 150291695976,
+        "nombre": "auditoria-dependencias",
+        "conclusion": "success"
+      },
+      {
+        "id": 150291695982,
+        "nombre": "auditoria-desarrollo",
+        "conclusion": "success"
+      },
+      {
+        "id": 150291696048,
+        "nombre": "pruebas-financieras",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "archivosDeFuente": [
+    "modules/finanzas-personales/compatibilidad/catalogoBackendV81.json",
+    "modules/finanzas-personales/compatibilidad/matrizBackendV81.cjs",
+    "test/finanzas-personales/matrizBackendArtefactosV81.test.js",
+    "modules/finanzas-personales/MATRIZ_ARTEFACTOS_BACKEND_LEDGER_V81.md",
+    "modules/finanzas-personales/compatibilidad/artefactos/backend/e0cf383ba6310641e08d00d9ea219aedc9fa6693a08e80c9ad9ee1542b16e570.js.txt",
+    "modules/finanzas-personales/compatibilidad/artefactos/backend/e2364d9e4d596bc6a22856925eaca8f520bcdffe79ea5f01d2c2425331a13571.js.txt",
+    "modules/finanzas-personales/compatibilidad/artefactos/backend/182f084ef252e2d317f0472b73e738309e1ac09d6222cc0da82a55c910ef9ff1.js.txt",
+    "modules/finanzas-personales/compatibilidad/artefactos/backend/116a64ff9abf1c7f3b968a1d1f8bc0f1bf51e9dc272156f11ad5aaa38b7f27b7.js.txt",
+    "modules/finanzas-personales/compatibilidad/artefactos/backend/a67666bca9edf1a83991f17eb47b7b3b5cc59ab32fb0027de4003690cc0a0462.js.txt",
+    "modules/finanzas-personales/compatibilidad/artefactos/backend/cfce678e227c99b04c12e3e729225454290596748fe91b689bbcc380754f4674.js.txt",
+    "modules/finanzas-personales/compatibilidad/artefactos/backend/d78ac847ef75ec502aababfb7258a28e078555ea5a1948867acc283b4217d575.js.txt",
+    "modules/finanzas-personales/compatibilidad/artefactos/backend/cc8453481b29db75048b28148563bd8ee8dfc5cc93ec55ee5a685fceabd08cf7.js.txt",
+    "modules/finanzas-personales/compatibilidad/artefactos/backend/ec14ba019863365759a44da681263ba571ef509bcdc32b77b8b552bd7faf96cf.js.txt",
+    "modules/finanzas-personales/compatibilidad/artefactos/backend/9affd917193fe27755e61a15512efb21ebf1efe8a569a3cba9db34d6e588ec68.js.txt",
+    "modules/finanzas-personales/compatibilidad/artefactos/backend/6a11cf5aee13036a717ccf96ec831c96b6458e6944e1e4b19dc11ee5d4116dce.js.txt",
+    "modules/finanzas-personales/compatibilidad/artefactos/backend/8396ba3a0fdcf8a05cfa99bc16be651ad43fbda30ad5b8570f4f8f95f38758f2.js.txt"
+  ],
+  "bloques": 1,
+  "alcance": "Matriz offline de adaptador persistido, cadena y C2 de tres conjuntos exactos; no servidor, persistencia ni aplicación completos.",
+  "procedencia": {
+    "commitsCompletos": true,
+    "GitBlobsContrastadosConArbolRemoto": true,
+    "SHA256YBytesAntesDeEjecutar": true,
+    "referencias": 21,
+    "fuentesUnicas": 12,
+    "conjuntos": 3,
+    "dependenciasPropiasExactas": [
+      6,
+      7,
+      8
+    ],
+    "sinStubsNiHelpersNuevosParaVersionesAntiguas": true,
+    "packageLockBlobComun": "9f96289ee76cee475eb89dfaafd8944c764f7165",
+    "mongooseRuntime": "9.13.4",
+    "importsExternosPermitidos": [
+      "node:crypto",
+      "node:net",
+      "mongoose"
+    ],
+    "verificaTodosLosBytesTransitivosNodeModules": false
+  },
+  "contrato": {
+    "catalogoEstrictoYRutasAcotadas": true,
+    "maxBytesFuente": 131072,
+    "fuenteRegular": true,
+    "fuentesActualesContrastadasConEntrada": true,
+    "adaptadorAntesDeHashesAntesDeC2": true,
+    "fixtures": 13,
+    "cruces": 39,
+    "BigIntExacto": true,
+    "saldoGrandeCentavos": "900719925474099312345",
+    "contexto10Mas20": "30",
+    "aceptacionConOmisionesEsHallazgoNoCompatibilidad": true,
+    "aritmeticaNoEvaluadaEsNull": true,
+    "vacioSinEvidencia": true,
+    "originalesIntactos": true,
+    "VMNoSandboxParaCodigoHostil": true,
+    "conexionesMongo": 0,
+    "peticionesHTTP": 0,
+    "modificaCaja": false,
+    "autorizaRollback": false,
+    "autorizaMigracion": false,
+    "autorizaDespliegue": false,
+    "certificaServidorCompleto": false,
+    "certificaEstadoProductivo": false
+  },
+  "local": {
+    "nuevas": 15,
+    "dirigidas": {
+      "tests": 15,
+      "pass": 15,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "modulo": {
+      "tests": 2686,
+      "pass": 2677,
+      "skipped": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "duration_ms": 27569.036499
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "skipped": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "duration_ms": 3759.562977
+    },
+    "diffCheck": true,
+    "noMongoLocal": true,
+    "gateMutabilidadEnforceExit": 1
+  },
+  "CI": {
+    "modulo": {
+      "tests": 2686,
+      "pass": 2677,
+      "skipped": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "duration_ms": 98583.832492,
+      "job": 150291695069,
+      "matriz": {
+        "catalogoSHA256": "183b5ec692857c7e728b56476059fc10a6039885278cb91cd916cf3d02e1d28c",
+        "runtime": {
+          "node": "v20.20.2",
+          "v8": "11.3.244.8-node.38",
+          "mongoose": "9.13.4"
+        },
+        "bundles": [
+          {
+            "id": "r252",
+            "commit": "7caad0bec88a80a9ca555a047505b79e7bdb679c",
+            "lockBlob": "9f96289ee76cee475eb89dfaafd8944c764f7165",
+            "files": 6
+          },
+          {
+            "id": "r253",
+            "commit": "3e6ab21b8ec8f7a61858e03e10915cfcffc505b3",
+            "lockBlob": "9f96289ee76cee475eb89dfaafd8944c764f7165",
+            "files": 7
+          },
+          {
+            "id": "entrada_r257",
+            "commit": "2808d1e15cb75c40d1b9d9985864e7d9ee931911",
+            "lockBlob": "9f96289ee76cee475eb89dfaafd8944c764f7165",
+            "files": 8
+          }
+        ],
+        "cruces": 39,
+        "coincidenTodos": true,
+        "hallazgos": [
+          "r252 rechaza contexto base nuevo",
+          "r252 y r253 aceptan omitiendo campo futuro o alias discordante; no son lectores conservadores para esos documentos"
+        ],
+        "originalesIntactos": true,
+        "autorizaDespliegue": false,
+        "datos": "sinteticos"
+      }
+    },
+    "nucleo": {
+      "pass": 85,
+      "fail": 0
+    },
+    "contratos": {
+      "pass": 61,
+      "fail": 0
+    },
+    "chromium": {
+      "tests": 16,
+      "pass": 16,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "duration_ms": 22485.410163,
+      "job": 150291695444,
+      "regresion": true,
+      "anchos": [
+        390,
+        768,
+        1440
+      ],
+      "red": "interceptada",
+      "dispositivosFisicos": false
+    },
+    "dependencias": {
+      "produccionVulnerabilidadesConocidas": 0,
+      "desarrolloModeradas": 2,
+      "jobs": [
+        150291695976,
+        150291695982
+      ]
+    },
+    "mongoAutorizado": {
+      "tests": 112,
+      "pass": 112,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 78047.22941,
+      "job": 150291695560,
+      "regresion": true
+    },
+    "backend": {
+      "tests": 33,
+      "pass": 33,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 96087.419769,
+      "limite_ms": 120000,
+      "job": 150291695560,
+      "regresion": true,
+      "certificaEstabilidadOCausa": false
+    },
+    "respaldo": {
+      "colecciones": 68,
+      "documentos": 194,
+      "capturaMs": 97,
+      "restauracionMs": 1074,
+      "edadRespaldoMs": 1190,
+      "bytes": 267030,
+      "custodiaIndependiente": false,
+      "rpoProduccion": false,
+      "propietarios": 18,
+      "saldoCuentasMinor": "41566",
+      "vinculosContextualesRecuperados": 3,
+      "vinculosLegadosSinContextoRecuperados": 1,
+      "job": 150291695560,
+      "entorno": "Regresión MongoDB autorizado efímero CI y datos sintéticos; no restauración productiva"
+    }
+  },
+  "limites": [
+    "Solo adaptador/cadena/C2; no router/JWT/escritor/persistencia/transacciones/índices/roles/cabezas Mongo ni servidor completo.",
+    "Fuentes propias exactas y Mongoose real por versión/lock común; no certifica bytes de todas las dependencias transitivas instaladas.",
+    "VM no es sandbox de seguridad; solo código conocido con hashes fijados, sin artefactos arbitrarios ni credenciales del usuario.",
+    "r252 rechaza contexto base nuevo; r252/r253 aceptan ciertos documentos omitiendo campos: no utilizarlos para retorno de versión de esos documentos.",
+    "No quitar contexto/campos/archivos ni recalcular historia para lograr compatibilidad.",
+    "Catálogo y artefactos en mismo repo no sustituyen custodia/ancla independiente ante control total del código.",
+    "Custodio/anclas/backup independiente completo/retención/acceso/llaves/RPO-RTO reales, roles/índices productivos y cobertura completa de escrituras pendientes.",
+    "Migración/compatibilidad operativa global, otros diarios, carga/rendimiento causal, auditoría independiente y aceptación manual/dispositivos/Safari pendientes.",
+    "Dos moderadas dev y --enforce exit1 pendientes; gates/cuotas/timeouts intactos."
+  ],
+  "operacion": {
+    "publicadoGitHub": true,
+    "actualizacionConLease": true,
+    "merge": false,
+    "RenderDesplegado": false,
+    "RenderVerificado": false,
+    "mainEmpresarialBlusheaModificados": false,
+    "datosRealesAlterados": false,
+    "nuevosServiciosOCambiosDePlan": false,
+    "tareaActiva": true
+  },
+  "siguiente": "Verificar HEAD/base/#389/#407/CI/checkpoint; compatibilidad de persistencia/lecturas/cabezas con dependencias y commits exactos y otros diarios; completar confirmaciones históricas pendientes con intención/clave/recibo recuperable, sin declarar compatibilidad global.",
+  "matrizLocalCompleta": {
+    "version": 1,
+    "alcance": "CADENA_ADAPTADOR_Y_C2_V81",
+    "datos": "sinteticos",
+    "runtime": {
+      "node": "v24.24.0",
+      "v8": "13.6.233.17-node.66",
+      "mongoose": "9.13.4"
+    },
+    "catalogoSHA256": "183b5ec692857c7e728b56476059fc10a6039885278cb91cd916cf3d02e1d28c",
+    "bundles": [
+      {
+        "id": "r252",
+        "commit": "7caad0bec88a80a9ca555a047505b79e7bdb679c",
+        "lockBlob": "9f96289ee76cee475eb89dfaafd8944c764f7165",
+        "files": [
+          {
+            "path": "modules/finanzas-personales/services/cadenaEventosV81.service.js",
+            "gitBlob": "d177550c767928c1663c27b865f50560cec0f72d",
+            "sha256": "cfce678e227c99b04c12e3e729225454290596748fe91b689bbcc380754f4674",
+            "bytes": 5907,
+            "archivo": "cfce678e227c99b04c12e3e729225454290596748fe91b689bbcc380754f4674.js.txt"
+          },
+          {
+            "path": "modules/finanzas-personales/services/proyeccionLedgerV81.service.js",
+            "gitBlob": "374025aa22fa993f939beb78a38acd97a0b66ca1",
+            "sha256": "d78ac847ef75ec502aababfb7258a28e078555ea5a1948867acc283b4217d575",
+            "bytes": 4342,
+            "archivo": "d78ac847ef75ec502aababfb7258a28e078555ea5a1948867acc283b4217d575.js.txt"
+          },
+          {
+            "path": "modules/finanzas-personales/services/fechaPersonal.service.js",
+            "gitBlob": "5795b74bda4f4b536bbf19d88ffd614629b05cd2",
+            "sha256": "182f084ef252e2d317f0472b73e738309e1ac09d6222cc0da82a55c910ef9ff1",
+            "bytes": 1276,
+            "archivo": "182f084ef252e2d317f0472b73e738309e1ac09d6222cc0da82a55c910ef9ff1.js.txt"
+          },
+          {
+            "path": "modules/finanzas-personales/security/contextoAuditoriaPersonal.service.js",
+            "gitBlob": "7693e1749c2cbdf48b0e320165b4f76b3bcf9573",
+            "sha256": "e2364d9e4d596bc6a22856925eaca8f520bcdffe79ea5f01d2c2425331a13571",
+            "bytes": 7151,
+            "archivo": "e2364d9e4d596bc6a22856925eaca8f520bcdffe79ea5f01d2c2425331a13571.js.txt"
+          },
+          {
+            "path": "modules/finanzas-personales/security/contextoAuditoriaRestitucionV81.service.js",
+            "gitBlob": "c63403c17ff4472ecf7704432274f10487a080f8",
+            "sha256": "ec14ba019863365759a44da681263ba571ef509bcdc32b77b8b552bd7faf96cf",
+            "bytes": 123,
+            "archivo": "ec14ba019863365759a44da681263ba571ef509bcdc32b77b8b552bd7faf96cf.js.txt"
+          },
+          {
+            "path": "modules/finanzas-personales/security/contextoAuditoriaCierreRestitucionV81.service.js",
+            "gitBlob": "1ebe2423f361fe20bcc43f0e49d2b36ef935f40f",
+            "sha256": "9affd917193fe27755e61a15512efb21ebf1efe8a569a3cba9db34d6e588ec68",
+            "bytes": 130,
+            "archivo": "9affd917193fe27755e61a15512efb21ebf1efe8a569a3cba9db34d6e588ec68.js.txt"
+          }
+        ]
+      },
+      {
+        "id": "r253",
+        "commit": "3e6ab21b8ec8f7a61858e03e10915cfcffc505b3",
+        "lockBlob": "9f96289ee76cee475eb89dfaafd8944c764f7165",
+        "files": [
+          {
+            "path": "modules/finanzas-personales/services/cadenaEventosV81.service.js",
+            "gitBlob": "1ca692ba9bfad69ef8738b6052f58bca297877e7",
+            "sha256": "8396ba3a0fdcf8a05cfa99bc16be651ad43fbda30ad5b8570f4f8f95f38758f2",
+            "bytes": 6372,
+            "archivo": "8396ba3a0fdcf8a05cfa99bc16be651ad43fbda30ad5b8570f4f8f95f38758f2.js.txt"
+          },
+          {
+            "path": "modules/finanzas-personales/services/proyeccionLedgerV81.service.js",
+            "gitBlob": "374025aa22fa993f939beb78a38acd97a0b66ca1",
+            "sha256": "d78ac847ef75ec502aababfb7258a28e078555ea5a1948867acc283b4217d575",
+            "bytes": 4342,
+            "archivo": "d78ac847ef75ec502aababfb7258a28e078555ea5a1948867acc283b4217d575.js.txt"
+          },
+          {
+            "path": "modules/finanzas-personales/services/fechaPersonal.service.js",
+            "gitBlob": "5795b74bda4f4b536bbf19d88ffd614629b05cd2",
+            "sha256": "182f084ef252e2d317f0472b73e738309e1ac09d6222cc0da82a55c910ef9ff1",
+            "bytes": 1276,
+            "archivo": "182f084ef252e2d317f0472b73e738309e1ac09d6222cc0da82a55c910ef9ff1.js.txt"
+          },
+          {
+            "path": "modules/finanzas-personales/security/contextoAuditoriaPersonal.service.js",
+            "gitBlob": "cffc0fda87973542107c794c20aa32cdcaa076b9",
+            "sha256": "6a11cf5aee13036a717ccf96ec831c96b6458e6944e1e4b19dc11ee5d4116dce",
+            "bytes": 7183,
+            "archivo": "6a11cf5aee13036a717ccf96ec831c96b6458e6944e1e4b19dc11ee5d4116dce.js.txt"
+          },
+          {
+            "path": "modules/finanzas-personales/security/contextoAuditoriaRestitucionV81.service.js",
+            "gitBlob": "c63403c17ff4472ecf7704432274f10487a080f8",
+            "sha256": "ec14ba019863365759a44da681263ba571ef509bcdc32b77b8b552bd7faf96cf",
+            "bytes": 123,
+            "archivo": "ec14ba019863365759a44da681263ba571ef509bcdc32b77b8b552bd7faf96cf.js.txt"
+          },
+          {
+            "path": "modules/finanzas-personales/security/contextoAuditoriaCierreRestitucionV81.service.js",
+            "gitBlob": "1ebe2423f361fe20bcc43f0e49d2b36ef935f40f",
+            "sha256": "9affd917193fe27755e61a15512efb21ebf1efe8a569a3cba9db34d6e588ec68",
+            "bytes": 130,
+            "archivo": "9affd917193fe27755e61a15512efb21ebf1efe8a569a3cba9db34d6e588ec68.js.txt"
+          },
+          {
+            "path": "modules/finanzas-personales/security/contextoAuditoriaLedgerBaseV81.service.js",
+            "gitBlob": "830d757b2ce31670c08089bc1f2787eb29fec609",
+            "sha256": "e0cf383ba6310641e08d00d9ea219aedc9fa6693a08e80c9ad9ee1542b16e570",
+            "bytes": 123,
+            "archivo": "e0cf383ba6310641e08d00d9ea219aedc9fa6693a08e80c9ad9ee1542b16e570.js.txt"
+          }
+        ]
+      },
+      {
+        "id": "entrada_r257",
+        "commit": "2808d1e15cb75c40d1b9d9985864e7d9ee931911",
+        "lockBlob": "9f96289ee76cee475eb89dfaafd8944c764f7165",
+        "files": [
+          {
+            "path": "modules/finanzas-personales/services/cadenaEventosV81.service.js",
+            "gitBlob": "28781f741109ceac52836c352987a92d789c856d",
+            "sha256": "cc8453481b29db75048b28148563bd8ee8dfc5cc93ec55ee5a685fceabd08cf7",
+            "bytes": 6429,
+            "archivo": "cc8453481b29db75048b28148563bd8ee8dfc5cc93ec55ee5a685fceabd08cf7.js.txt"
+          },
+          {
+            "path": "modules/finanzas-personales/services/proyeccionLedgerV81.service.js",
+            "gitBlob": "374025aa22fa993f939beb78a38acd97a0b66ca1",
+            "sha256": "d78ac847ef75ec502aababfb7258a28e078555ea5a1948867acc283b4217d575",
+            "bytes": 4342,
+            "archivo": "d78ac847ef75ec502aababfb7258a28e078555ea5a1948867acc283b4217d575.js.txt"
+          },
+          {
+            "path": "modules/finanzas-personales/services/fechaPersonal.service.js",
+            "gitBlob": "5795b74bda4f4b536bbf19d88ffd614629b05cd2",
+            "sha256": "182f084ef252e2d317f0472b73e738309e1ac09d6222cc0da82a55c910ef9ff1",
+            "bytes": 1276,
+            "archivo": "182f084ef252e2d317f0472b73e738309e1ac09d6222cc0da82a55c910ef9ff1.js.txt"
+          },
+          {
+            "path": "modules/finanzas-personales/security/contextoAuditoriaPersonal.service.js",
+            "gitBlob": "324bcf95e6035fe933992d6663679da1810d85dd",
+            "sha256": "116a64ff9abf1c7f3b968a1d1f8bc0f1bf51e9dc272156f11ad5aaa38b7f27b7",
+            "bytes": 7221,
+            "archivo": "116a64ff9abf1c7f3b968a1d1f8bc0f1bf51e9dc272156f11ad5aaa38b7f27b7.js.txt"
+          },
+          {
+            "path": "modules/finanzas-personales/security/contextoAuditoriaRestitucionV81.service.js",
+            "gitBlob": "c63403c17ff4472ecf7704432274f10487a080f8",
+            "sha256": "ec14ba019863365759a44da681263ba571ef509bcdc32b77b8b552bd7faf96cf",
+            "bytes": 123,
+            "archivo": "ec14ba019863365759a44da681263ba571ef509bcdc32b77b8b552bd7faf96cf.js.txt"
+          },
+          {
+            "path": "modules/finanzas-personales/security/contextoAuditoriaCierreRestitucionV81.service.js",
+            "gitBlob": "1ebe2423f361fe20bcc43f0e49d2b36ef935f40f",
+            "sha256": "9affd917193fe27755e61a15512efb21ebf1efe8a569a3cba9db34d6e588ec68",
+            "bytes": 130,
+            "archivo": "9affd917193fe27755e61a15512efb21ebf1efe8a569a3cba9db34d6e588ec68.js.txt"
+          },
+          {
+            "path": "modules/finanzas-personales/security/contextoAuditoriaLedgerBaseV81.service.js",
+            "gitBlob": "830d757b2ce31670c08089bc1f2787eb29fec609",
+            "sha256": "e0cf383ba6310641e08d00d9ea219aedc9fa6693a08e80c9ad9ee1542b16e570",
+            "bytes": 123,
+            "archivo": "e0cf383ba6310641e08d00d9ea219aedc9fa6693a08e80c9ad9ee1542b16e570.js.txt"
+          },
+          {
+            "path": "modules/finanzas-personales/services/formatoLedgerV81.service.js",
+            "gitBlob": "9c3772dffc3a587686146d24e384d933167f1798",
+            "sha256": "a67666bca9edf1a83991f17eb47b7b3b5cc59ab32fb0027de4003690cc0a0462",
+            "bytes": 1119,
+            "archivo": "a67666bca9edf1a83991f17eb47b7b3b5cc59ab32fb0027de4003690cc0a0462.js.txt"
+          }
+        ]
+      }
+    ],
+    "dependenciasExternas": {
+      "packageLockBlob": "9f96289ee76cee475eb89dfaafd8944c764f7165",
+      "packageLockSHA256": "de477b3bbfb2c41e80bf9c455c968396187c01139fbea9fe9adcb5655f5386e5",
+      "mongoose": "9.13.4",
+      "builtins": [
+        "node:crypto",
+        "node:net"
+      ]
+    },
+    "dependenciasObservadas": [
+      {
+        "bundle": "r252",
+        "imports": [
+          "modules/finanzas-personales/security/contextoAuditoriaCierreRestitucionV81.service.js -> ./contextoAuditoriaPersonal.service",
+          "modules/finanzas-personales/security/contextoAuditoriaPersonal.service.js -> ../services/fechaPersonal.service",
+          "modules/finanzas-personales/security/contextoAuditoriaPersonal.service.js -> mongoose",
+          "modules/finanzas-personales/security/contextoAuditoriaPersonal.service.js -> node:crypto",
+          "modules/finanzas-personales/security/contextoAuditoriaPersonal.service.js -> node:net",
+          "modules/finanzas-personales/security/contextoAuditoriaRestitucionV81.service.js -> ./contextoAuditoriaPersonal.service",
+          "modules/finanzas-personales/services/cadenaEventosV81.service.js -> ../security/contextoAuditoriaCierreRestitucionV81.service",
+          "modules/finanzas-personales/services/cadenaEventosV81.service.js -> ../security/contextoAuditoriaRestitucionV81.service",
+          "modules/finanzas-personales/services/cadenaEventosV81.service.js -> node:crypto"
+        ]
+      },
+      {
+        "bundle": "r253",
+        "imports": [
+          "modules/finanzas-personales/security/contextoAuditoriaCierreRestitucionV81.service.js -> ./contextoAuditoriaPersonal.service",
+          "modules/finanzas-personales/security/contextoAuditoriaLedgerBaseV81.service.js -> ./contextoAuditoriaPersonal.service",
+          "modules/finanzas-personales/security/contextoAuditoriaPersonal.service.js -> ../services/fechaPersonal.service",
+          "modules/finanzas-personales/security/contextoAuditoriaPersonal.service.js -> mongoose",
+          "modules/finanzas-personales/security/contextoAuditoriaPersonal.service.js -> node:crypto",
+          "modules/finanzas-personales/security/contextoAuditoriaPersonal.service.js -> node:net",
+          "modules/finanzas-personales/security/contextoAuditoriaRestitucionV81.service.js -> ./contextoAuditoriaPersonal.service",
+          "modules/finanzas-personales/services/cadenaEventosV81.service.js -> ../security/contextoAuditoriaCierreRestitucionV81.service",
+          "modules/finanzas-personales/services/cadenaEventosV81.service.js -> ../security/contextoAuditoriaLedgerBaseV81.service",
+          "modules/finanzas-personales/services/cadenaEventosV81.service.js -> ../security/contextoAuditoriaRestitucionV81.service",
+          "modules/finanzas-personales/services/cadenaEventosV81.service.js -> node:crypto"
+        ]
+      },
+      {
+        "bundle": "entrada_r257",
+        "imports": [
+          "modules/finanzas-personales/security/contextoAuditoriaCierreRestitucionV81.service.js -> ./contextoAuditoriaPersonal.service",
+          "modules/finanzas-personales/security/contextoAuditoriaLedgerBaseV81.service.js -> ./contextoAuditoriaPersonal.service",
+          "modules/finanzas-personales/security/contextoAuditoriaPersonal.service.js -> ../services/fechaPersonal.service",
+          "modules/finanzas-personales/security/contextoAuditoriaPersonal.service.js -> mongoose",
+          "modules/finanzas-personales/security/contextoAuditoriaPersonal.service.js -> node:crypto",
+          "modules/finanzas-personales/security/contextoAuditoriaPersonal.service.js -> node:net",
+          "modules/finanzas-personales/security/contextoAuditoriaRestitucionV81.service.js -> ./contextoAuditoriaPersonal.service",
+          "modules/finanzas-personales/services/cadenaEventosV81.service.js -> ../security/contextoAuditoriaCierreRestitucionV81.service",
+          "modules/finanzas-personales/services/cadenaEventosV81.service.js -> ../security/contextoAuditoriaLedgerBaseV81.service",
+          "modules/finanzas-personales/services/cadenaEventosV81.service.js -> ../security/contextoAuditoriaRestitucionV81.service",
+          "modules/finanzas-personales/services/cadenaEventosV81.service.js -> ./formatoLedgerV81.service",
+          "modules/finanzas-personales/services/cadenaEventosV81.service.js -> node:crypto"
+        ]
+      }
+    ],
+    "filas": [
+      {
+        "bundle": "r252",
+        "fixture": "BASE_LEGADA",
+        "entradaSHA256": "534ce9e01ada8093072045b842dda4c21a647443074f6896eb31939279610bf4",
+        "resultado": "ACEPTA",
+        "detalle": {
+          "estado": "ACEPTA",
+          "saldoCentavos": "70",
+          "ingresosCentavos": "100",
+          "gastosCentavos": "30",
+          "movimientosActivos": 2
+        },
+        "esperado": "ACEPTA",
+        "coincide": true,
+        "aritmeticaExacta": true
+      },
+      {
+        "bundle": "r252",
+        "fixture": "BASE_CONTEXTO_10_MAS_20",
+        "entradaSHA256": "b1439112b184e1aaf748e66b4ef78bbdafcaf44afde5efbcc0697cef570d0359",
+        "resultado": "RECHAZA",
+        "detalle": {
+          "estado": "RECHAZA_FORMATO"
+        },
+        "esperado": "RECHAZA",
+        "coincide": true,
+        "aritmeticaExacta": null
+      },
+      {
+        "bundle": "r252",
+        "fixture": "RESTITUCION_CONTEXTUAL",
+        "entradaSHA256": "318f53d17df2f54ebcdbd002d445ffe292ae008a465488c300ef345c94e9d048",
+        "resultado": "ACEPTA",
+        "detalle": {
+          "estado": "ACEPTA",
+          "saldoCentavos": "70",
+          "ingresosCentavos": "100",
+          "gastosCentavos": "30",
+          "movimientosActivos": 2
+        },
+        "esperado": "ACEPTA",
+        "coincide": true,
+        "aritmeticaExacta": true
+      },
+      {
+        "bundle": "r252",
+        "fixture": "CIERRE_CONTEXTUAL",
+        "entradaSHA256": "a4e58f4d7e9842879f3397230133602954c87ac77bd643b1fd72963409f51af3",
+        "resultado": "ACEPTA",
+        "detalle": {
+          "estado": "ACEPTA",
+          "saldoCentavos": "100",
+          "ingresosCentavos": "100",
+          "gastosCentavos": "0",
+          "movimientosActivos": 1
+        },
+        "esperado": "ACEPTA",
+        "coincide": true,
+        "aritmeticaExacta": true
+      },
+      {
+        "bundle": "r252",
+        "fixture": "IMPORTE_MAYOR_MAX_SAFE",
+        "entradaSHA256": "bb005d1285d669feea5cad51550b05f1d76f6477820c18fb56cbb79e1f300254",
+        "resultado": "ACEPTA",
+        "detalle": {
+          "estado": "ACEPTA",
+          "saldoCentavos": "900719925474099312345",
+          "ingresosCentavos": "900719925474099312345",
+          "gastosCentavos": "0",
+          "movimientosActivos": 1
+        },
+        "esperado": "ACEPTA",
+        "coincide": true,
+        "aritmeticaExacta": true
+      },
+      {
+        "bundle": "r252",
+        "fixture": "CAMPO_FUTURO",
+        "entradaSHA256": "80e7d2cb1b68f01de05c369ae09517bcf1d3b6504a64477a6316944bc1364bf3",
+        "resultado": "ACEPTA_OMITIENDO_CAMPO",
+        "detalle": {
+          "estado": "ACEPTA",
+          "saldoCentavos": "70",
+          "ingresosCentavos": "100",
+          "gastosCentavos": "30",
+          "movimientosActivos": 2
+        },
+        "esperado": "ACEPTA_OMITIENDO_CAMPO",
+        "coincide": true,
+        "aritmeticaExacta": true
+      },
+      {
+        "bundle": "r252",
+        "fixture": "ALIAS_DISCORDANTE",
+        "entradaSHA256": "57bbbabe882c9b9635eca21e73f17cd8ce544ea265e50a000c83855e97241a52",
+        "resultado": "ACEPTA_OMITIENDO_CAMPO",
+        "detalle": {
+          "estado": "ACEPTA",
+          "saldoCentavos": "70",
+          "ingresosCentavos": "100",
+          "gastosCentavos": "30",
+          "movimientosActivos": 2
+        },
+        "esperado": "ACEPTA_OMITIENDO_CAMPO",
+        "coincide": true,
+        "aritmeticaExacta": true
+      },
+      {
+        "bundle": "r252",
+        "fixture": "IMPORTE_NO_ENTERO",
+        "entradaSHA256": "1b5496ca5fc8ae1df6fbe413099804b39efdd1d5d4be083f7d0fa84e7286463e",
+        "resultado": "RECHAZA",
+        "detalle": {
+          "estado": "RECHAZA_FORMATO"
+        },
+        "esperado": "RECHAZA",
+        "coincide": true,
+        "aritmeticaExacta": null
+      },
+      {
+        "bundle": "r252",
+        "fixture": "HASH_ALTERADO",
+        "entradaSHA256": "0d276aed2944cc311fbaa489af1788d5046b61d2b61947837288fcd03390ada0",
+        "resultado": "RECHAZA",
+        "detalle": {
+          "estado": "RECHAZA_HASH"
+        },
+        "esperado": "RECHAZA",
+        "coincide": true,
+        "aritmeticaExacta": null
+      },
+      {
+        "bundle": "r252",
+        "fixture": "PROPIETARIO_AJENO",
+        "entradaSHA256": "6f78d492829145f52cc0e8c60b57e764e0fdbc70dec29e0ed1f2ff820c39dce0",
+        "resultado": "RECHAZA",
+        "detalle": {
+          "estado": "RECHAZA_C2"
+        },
+        "esperado": "RECHAZA",
+        "coincide": true,
+        "aritmeticaExacta": null
+      },
+      {
+        "bundle": "r252",
+        "fixture": "CORRECCION_HUERFANA",
+        "entradaSHA256": "d1fc232bcd1182dcc88dcbe107b6410e11d3963a63b34dc6a325560c98ea2ea5",
+        "resultado": "RECHAZA",
+        "detalle": {
+          "estado": "RECHAZA_C2"
+        },
+        "esperado": "RECHAZA",
+        "coincide": true,
+        "aritmeticaExacta": null
+      },
+      {
+        "bundle": "r252",
+        "fixture": "RESTITUCION_HASH_AJENO",
+        "entradaSHA256": "15e0cdadd2ca8733dcf56a5b7c1c3afb8af3bec1a56a077a06049cb9ec2fd05d",
+        "resultado": "RECHAZA",
+        "detalle": {
+          "estado": "RECHAZA_C2"
+        },
+        "esperado": "RECHAZA",
+        "coincide": true,
+        "aritmeticaExacta": null
+      },
+      {
+        "bundle": "r252",
+        "fixture": "VACIO",
+        "entradaSHA256": "170292c7e1b8715d4ccaa6b781c0adda85768aa1bd5276a1a07a8966f9e02cb8",
+        "resultado": "SIN_EVIDENCIA",
+        "detalle": {
+          "estado": "SIN_EVIDENCIA"
+        },
+        "esperado": "SIN_EVIDENCIA",
+        "coincide": true,
+        "aritmeticaExacta": null
+      },
+      {
+        "bundle": "r253",
+        "fixture": "BASE_LEGADA",
+        "entradaSHA256": "534ce9e01ada8093072045b842dda4c21a647443074f6896eb31939279610bf4",
+        "resultado": "ACEPTA",
+        "detalle": {
+          "estado": "ACEPTA",
+          "saldoCentavos": "70",
+          "ingresosCentavos": "100",
+          "gastosCentavos": "30",
+          "movimientosActivos": 2
+        },
+        "esperado": "ACEPTA",
+        "coincide": true,
+        "aritmeticaExacta": true
+      },
+      {
+        "bundle": "r253",
+        "fixture": "BASE_CONTEXTO_10_MAS_20",
+        "entradaSHA256": "b1439112b184e1aaf748e66b4ef78bbdafcaf44afde5efbcc0697cef570d0359",
+        "resultado": "ACEPTA",
+        "detalle": {
+          "estado": "ACEPTA",
+          "saldoCentavos": "30",
+          "ingresosCentavos": "30",
+          "gastosCentavos": "0",
+          "movimientosActivos": 2
+        },
+        "esperado": "ACEPTA",
+        "coincide": true,
+        "aritmeticaExacta": true
+      },
+      {
+        "bundle": "r253",
+        "fixture": "RESTITUCION_CONTEXTUAL",
+        "entradaSHA256": "318f53d17df2f54ebcdbd002d445ffe292ae008a465488c300ef345c94e9d048",
+        "resultado": "ACEPTA",
+        "detalle": {
+          "estado": "ACEPTA",
+          "saldoCentavos": "70",
+          "ingresosCentavos": "100",
+          "gastosCentavos": "30",
+          "movimientosActivos": 2
+        },
+        "esperado": "ACEPTA",
+        "coincide": true,
+        "aritmeticaExacta": true
+      },
+      {
+        "bundle": "r253",
+        "fixture": "CIERRE_CONTEXTUAL",
+        "entradaSHA256": "a4e58f4d7e9842879f3397230133602954c87ac77bd643b1fd72963409f51af3",
+        "resultado": "ACEPTA",
+        "detalle": {
+          "estado": "ACEPTA",
+          "saldoCentavos": "100",
+          "ingresosCentavos": "100",
+          "gastosCentavos": "0",
+          "movimientosActivos": 1
+        },
+        "esperado": "ACEPTA",
+        "coincide": true,
+        "aritmeticaExacta": true
+      },
+      {
+        "bundle": "r253",
+        "fixture": "IMPORTE_MAYOR_MAX_SAFE",
+        "entradaSHA256": "bb005d1285d669feea5cad51550b05f1d76f6477820c18fb56cbb79e1f300254",
+        "resultado": "ACEPTA",
+        "detalle": {
+          "estado": "ACEPTA",
+          "saldoCentavos": "900719925474099312345",
+          "ingresosCentavos": "900719925474099312345",
+          "gastosCentavos": "0",
+          "movimientosActivos": 1
+        },
+        "esperado": "ACEPTA",
+        "coincide": true,
+        "aritmeticaExacta": true
+      },
+      {
+        "bundle": "r253",
+        "fixture": "CAMPO_FUTURO",
+        "entradaSHA256": "80e7d2cb1b68f01de05c369ae09517bcf1d3b6504a64477a6316944bc1364bf3",
+        "resultado": "ACEPTA_OMITIENDO_CAMPO",
+        "detalle": {
+          "estado": "ACEPTA",
+          "saldoCentavos": "70",
+          "ingresosCentavos": "100",
+          "gastosCentavos": "30",
+          "movimientosActivos": 2
+        },
+        "esperado": "ACEPTA_OMITIENDO_CAMPO",
+        "coincide": true,
+        "aritmeticaExacta": true
+      },
+      {
+        "bundle": "r253",
+        "fixture": "ALIAS_DISCORDANTE",
+        "entradaSHA256": "57bbbabe882c9b9635eca21e73f17cd8ce544ea265e50a000c83855e97241a52",
+        "resultado": "ACEPTA_OMITIENDO_CAMPO",
+        "detalle": {
+          "estado": "ACEPTA",
+          "saldoCentavos": "70",
+          "ingresosCentavos": "100",
+          "gastosCentavos": "30",
+          "movimientosActivos": 2
+        },
+        "esperado": "ACEPTA_OMITIENDO_CAMPO",
+        "coincide": true,
+        "aritmeticaExacta": true
+      },
+      {
+        "bundle": "r253",
+        "fixture": "IMPORTE_NO_ENTERO",
+        "entradaSHA256": "1b5496ca5fc8ae1df6fbe413099804b39efdd1d5d4be083f7d0fa84e7286463e",
+        "resultado": "RECHAZA",
+        "detalle": {
+          "estado": "RECHAZA_FORMATO"
+        },
+        "esperado": "RECHAZA",
+        "coincide": true,
+        "aritmeticaExacta": null
+      },
+      {
+        "bundle": "r253",
+        "fixture": "HASH_ALTERADO",
+        "entradaSHA256": "0d276aed2944cc311fbaa489af1788d5046b61d2b61947837288fcd03390ada0",
+        "resultado": "RECHAZA",
+        "detalle": {
+          "estado": "RECHAZA_HASH"
+        },
+        "esperado": "RECHAZA",
+        "coincide": true,
+        "aritmeticaExacta": null
+      },
+      {
+        "bundle": "r253",
+        "fixture": "PROPIETARIO_AJENO",
+        "entradaSHA256": "6f78d492829145f52cc0e8c60b57e764e0fdbc70dec29e0ed1f2ff820c39dce0",
+        "resultado": "RECHAZA",
+        "detalle": {
+          "estado": "RECHAZA_C2"
+        },
+        "esperado": "RECHAZA",
+        "coincide": true,
+        "aritmeticaExacta": null
+      },
+      {
+        "bundle": "r253",
+        "fixture": "CORRECCION_HUERFANA",
+        "entradaSHA256": "d1fc232bcd1182dcc88dcbe107b6410e11d3963a63b34dc6a325560c98ea2ea5",
+        "resultado": "RECHAZA",
+        "detalle": {
+          "estado": "RECHAZA_C2"
+        },
+        "esperado": "RECHAZA",
+        "coincide": true,
+        "aritmeticaExacta": null
+      },
+      {
+        "bundle": "r253",
+        "fixture": "RESTITUCION_HASH_AJENO",
+        "entradaSHA256": "15e0cdadd2ca8733dcf56a5b7c1c3afb8af3bec1a56a077a06049cb9ec2fd05d",
+        "resultado": "RECHAZA",
+        "detalle": {
+          "estado": "RECHAZA_C2"
+        },
+        "esperado": "RECHAZA",
+        "coincide": true,
+        "aritmeticaExacta": null
+      },
+      {
+        "bundle": "r253",
+        "fixture": "VACIO",
+        "entradaSHA256": "170292c7e1b8715d4ccaa6b781c0adda85768aa1bd5276a1a07a8966f9e02cb8",
+        "resultado": "SIN_EVIDENCIA",
+        "detalle": {
+          "estado": "SIN_EVIDENCIA"
+        },
+        "esperado": "SIN_EVIDENCIA",
+        "coincide": true,
+        "aritmeticaExacta": null
+      },
+      {
+        "bundle": "entrada_r257",
+        "fixture": "BASE_LEGADA",
+        "entradaSHA256": "534ce9e01ada8093072045b842dda4c21a647443074f6896eb31939279610bf4",
+        "resultado": "ACEPTA",
+        "detalle": {
+          "estado": "ACEPTA",
+          "saldoCentavos": "70",
+          "ingresosCentavos": "100",
+          "gastosCentavos": "30",
+          "movimientosActivos": 2
+        },
+        "esperado": "ACEPTA",
+        "coincide": true,
+        "aritmeticaExacta": true
+      },
+      {
+        "bundle": "entrada_r257",
+        "fixture": "BASE_CONTEXTO_10_MAS_20",
+        "entradaSHA256": "b1439112b184e1aaf748e66b4ef78bbdafcaf44afde5efbcc0697cef570d0359",
+        "resultado": "ACEPTA",
+        "detalle": {
+          "estado": "ACEPTA",
+          "saldoCentavos": "30",
+          "ingresosCentavos": "30",
+          "gastosCentavos": "0",
+          "movimientosActivos": 2
+        },
+        "esperado": "ACEPTA",
+        "coincide": true,
+        "aritmeticaExacta": true
+      },
+      {
+        "bundle": "entrada_r257",
+        "fixture": "RESTITUCION_CONTEXTUAL",
+        "entradaSHA256": "318f53d17df2f54ebcdbd002d445ffe292ae008a465488c300ef345c94e9d048",
+        "resultado": "ACEPTA",
+        "detalle": {
+          "estado": "ACEPTA",
+          "saldoCentavos": "70",
+          "ingresosCentavos": "100",
+          "gastosCentavos": "30",
+          "movimientosActivos": 2
+        },
+        "esperado": "ACEPTA",
+        "coincide": true,
+        "aritmeticaExacta": true
+      },
+      {
+        "bundle": "entrada_r257",
+        "fixture": "CIERRE_CONTEXTUAL",
+        "entradaSHA256": "a4e58f4d7e9842879f3397230133602954c87ac77bd643b1fd72963409f51af3",
+        "resultado": "ACEPTA",
+        "detalle": {
+          "estado": "ACEPTA",
+          "saldoCentavos": "100",
+          "ingresosCentavos": "100",
+          "gastosCentavos": "0",
+          "movimientosActivos": 1
+        },
+        "esperado": "ACEPTA",
+        "coincide": true,
+        "aritmeticaExacta": true
+      },
+      {
+        "bundle": "entrada_r257",
+        "fixture": "IMPORTE_MAYOR_MAX_SAFE",
+        "entradaSHA256": "bb005d1285d669feea5cad51550b05f1d76f6477820c18fb56cbb79e1f300254",
+        "resultado": "ACEPTA",
+        "detalle": {
+          "estado": "ACEPTA",
+          "saldoCentavos": "900719925474099312345",
+          "ingresosCentavos": "900719925474099312345",
+          "gastosCentavos": "0",
+          "movimientosActivos": 1
+        },
+        "esperado": "ACEPTA",
+        "coincide": true,
+        "aritmeticaExacta": true
+      },
+      {
+        "bundle": "entrada_r257",
+        "fixture": "CAMPO_FUTURO",
+        "entradaSHA256": "80e7d2cb1b68f01de05c369ae09517bcf1d3b6504a64477a6316944bc1364bf3",
+        "resultado": "RECHAZA",
+        "detalle": {
+          "estado": "RECHAZA_FORMATO"
+        },
+        "esperado": "RECHAZA",
+        "coincide": true,
+        "aritmeticaExacta": null
+      },
+      {
+        "bundle": "entrada_r257",
+        "fixture": "ALIAS_DISCORDANTE",
+        "entradaSHA256": "57bbbabe882c9b9635eca21e73f17cd8ce544ea265e50a000c83855e97241a52",
+        "resultado": "RECHAZA",
+        "detalle": {
+          "estado": "RECHAZA_FORMATO"
+        },
+        "esperado": "RECHAZA",
+        "coincide": true,
+        "aritmeticaExacta": null
+      },
+      {
+        "bundle": "entrada_r257",
+        "fixture": "IMPORTE_NO_ENTERO",
+        "entradaSHA256": "1b5496ca5fc8ae1df6fbe413099804b39efdd1d5d4be083f7d0fa84e7286463e",
+        "resultado": "RECHAZA",
+        "detalle": {
+          "estado": "RECHAZA_FORMATO"
+        },
+        "esperado": "RECHAZA",
+        "coincide": true,
+        "aritmeticaExacta": null
+      },
+      {
+        "bundle": "entrada_r257",
+        "fixture": "HASH_ALTERADO",
+        "entradaSHA256": "0d276aed2944cc311fbaa489af1788d5046b61d2b61947837288fcd03390ada0",
+        "resultado": "RECHAZA",
+        "detalle": {
+          "estado": "RECHAZA_HASH"
+        },
+        "esperado": "RECHAZA",
+        "coincide": true,
+        "aritmeticaExacta": null
+      },
+      {
+        "bundle": "entrada_r257",
+        "fixture": "PROPIETARIO_AJENO",
+        "entradaSHA256": "6f78d492829145f52cc0e8c60b57e764e0fdbc70dec29e0ed1f2ff820c39dce0",
+        "resultado": "RECHAZA",
+        "detalle": {
+          "estado": "RECHAZA_C2"
+        },
+        "esperado": "RECHAZA",
+        "coincide": true,
+        "aritmeticaExacta": null
+      },
+      {
+        "bundle": "entrada_r257",
+        "fixture": "CORRECCION_HUERFANA",
+        "entradaSHA256": "d1fc232bcd1182dcc88dcbe107b6410e11d3963a63b34dc6a325560c98ea2ea5",
+        "resultado": "RECHAZA",
+        "detalle": {
+          "estado": "RECHAZA_C2"
+        },
+        "esperado": "RECHAZA",
+        "coincide": true,
+        "aritmeticaExacta": null
+      },
+      {
+        "bundle": "entrada_r257",
+        "fixture": "RESTITUCION_HASH_AJENO",
+        "entradaSHA256": "15e0cdadd2ca8733dcf56a5b7c1c3afb8af3bec1a56a077a06049cb9ec2fd05d",
+        "resultado": "RECHAZA",
+        "detalle": {
+          "estado": "RECHAZA_C2"
+        },
+        "esperado": "RECHAZA",
+        "coincide": true,
+        "aritmeticaExacta": null
+      },
+      {
+        "bundle": "entrada_r257",
+        "fixture": "VACIO",
+        "entradaSHA256": "170292c7e1b8715d4ccaa6b781c0adda85768aa1bd5276a1a07a8966f9e02cb8",
+        "resultado": "SIN_EVIDENCIA",
+        "detalle": {
+          "estado": "SIN_EVIDENCIA"
+        },
+        "esperado": "SIN_EVIDENCIA",
+        "coincide": true,
+        "aritmeticaExacta": null
+      }
+    ],
+    "coincidenTodos": true,
+    "originalesIntactos": true,
+    "hallazgos": [
+      "r252 rechaza contexto base nuevo",
+      "r252 y r253 aceptan omitiendo campo futuro o alias discordante; no son lectores conservadores para esos documentos"
+    ],
+    "conexionMongo": false,
+    "peticionesHTTP": 0,
+    "modificaCaja": false,
+    "autorizaRollback": false,
+    "autorizaMigracion": false,
+    "autorizaDespliegue": false,
+    "certificaServidorCompleto": false,
+    "certificaEstadoProductivo": false
+  }
+}

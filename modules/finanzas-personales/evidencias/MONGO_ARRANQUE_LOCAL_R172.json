@@ -1,0 +1,47 @@
+{
+  "revision": "r172",
+  "fuenteGit": "c6a1d14dc036d9b83c539f3472263f531a977940",
+  "alcance": "Intento de arranque Mongo local con datos sintéticos; ninguna prueba Mongo ejecutada",
+  "descarga": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-ubuntu2204-7.0.16.tgz",
+  "checksumProductor": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-ubuntu2204-7.0.16.tgz.sha256",
+  "tarSha256": "376c258ae9b104b88814214bc3214a2e0d1300d8192d24d8c46259f364866422",
+  "logSha256": "f4df14ece081027ced6b2e72c8bd7a592f3e0e22f85102c6d78273e0850fb04b",
+  "version": {
+    "version": "7.0.16",
+    "gitVersion": "18b949444cfdaa88e30b0e10243bc18268251c1f",
+    "openSSLVersion": "OpenSSL 3.5.9 29 Sep 2026",
+    "modules": [],
+    "allocator": "tcmalloc",
+    "environment": {
+      "distmod": "ubuntu2204",
+      "distarch": "x86_64",
+      "target_arch": "x86_64"
+    }
+  },
+  "entorno": {
+    "sistema": "Debian GNU/Linux 13",
+    "arquitectura": "x86_64",
+    "node": "v24.22.3",
+    "puerto": 27018,
+    "bindIp": "127.0.0.1",
+    "auth": true,
+    "replicaSet": "rs0",
+    "directorioNuevo": true,
+    "claveSinteticaPermisos": "0400",
+    "directorioPermisos": "0700"
+  },
+  "error": {
+    "fecha": "2026-12-03T03:45:56.674-05:00",
+    "id": 20558,
+    "mensaje": "std::exception in initAndListen, terminating",
+    "detalle": "open: Operation not permitted"
+  },
+  "salida": {
+    "fecha": "2026-12-03T03:45:56.675-05:00",
+    "codigo": 100
+  },
+  "pruebasMongoEjecutadas": 0,
+  "conexionAbierta": false,
+  "certificaProduccion": false,
+  "diagnosticoPendiente": "El mensaje no identifica el archivo/operación específica que provocó EPERM; se necesita entorno autorizado capaz de arrancar mongod y diagnóstico del operador. No se alteraron permisos ni aislamiento."
+}

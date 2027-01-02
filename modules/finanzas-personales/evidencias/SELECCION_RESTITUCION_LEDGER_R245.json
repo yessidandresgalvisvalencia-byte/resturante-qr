@@ -1,0 +1,257 @@
+{
+  "revision": "r245",
+  "fechaColombia": "2026-12-10",
+  "alcance": "Un bloque: selector privado de anulaciones V81 vigentes con importe/tipo corregidos, snapshot auditado y sin escrituras/caja; UI pendiente",
+  "entrada": {
+    "head": "d7f5362590a93ef1b22c678d98fb1b858ab36952",
+    "arbol": "701682451c2452f48d4afd76cd885f9ac7becb7b",
+    "base": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "pr": 389,
+    "incidenciaLiberacion": 407,
+    "ci": 48713605410
+  },
+  "fuente": {
+    "sha": "4fce766cdb4b7e78bf8690c5da9bd85c9e086ab1",
+    "arbol": "4210d1943d86591f88ba19fe476bd6a256bb771a"
+  },
+  "pruebas": {
+    "nuevas": 7,
+    "dirigidas": 42,
+    "localModulo": {
+      "aprobadas": 2492,
+      "omitidas": 9,
+      "fallos": 0,
+      "duracionMs": 25287.12577
+    },
+    "ciPersonal": {
+      "aprobadas": 349,
+      "omitidas": 4,
+      "fallos": 0,
+      "duracionMs": 2955.65482
+    },
+    "nucleo": 85,
+    "contratosSeguridad": 61,
+    "navegadorAislado": {
+      "aprobadas": 5,
+      "fallos": 0
+    },
+    "ciModulo": {
+      "aprobadas": 2492,
+      "omitidas": 9,
+      "fallos": 0,
+      "duracionMs": 90370.245901
+    },
+    "mongo": {
+      "aprobadas": 111,
+      "omitidas": 0,
+      "fallos": 0,
+      "duracionMs": 91155.111095
+    },
+    "navegadorBackend": {
+      "aprobadas": 33,
+      "omitidas": 0,
+      "fallos": 0,
+      "duracionMs": 105632.01236,
+      "limiteMs": 120000
+    },
+    "httpMongo": "FP_RESTITUCION_HTTP_V81: JWT real, sesión antigua401, propietario ajeno404/409, dos POST un evento, selector propio5 centavos/cabeza7 desaparece en8, selección obsoleta409, GET recupera recibo8 e histórico5 sin escribir"
+  },
+  "contrato": {
+    "ruta": "GET /api/finanzas-personales/v81/restituciones/elegibles",
+    "propietario": "JWT personal verificado",
+    "entitlement": true,
+    "noStoreAntesAuth": true,
+    "limitador": "Seleccionado V81; Redis obligatorio en producción; HTTP sintético en modo de pruebas",
+    "snapshot": "primary/snapshot; cabeza, cantidad, cadena y semántica C2",
+    "importe": "Texto exacto derivado de BigInt; tipo/importe inmediatamente anteriores a la anulación",
+    "ciclos": "Solo anulaciones activas; desaparece la restituida y siguiente ciclo usa su nueva anulación",
+    "maxOpciones": 200,
+    "capacidadOReferenciaIncompatible": 422,
+    "listaParcial": false,
+    "escribe": false,
+    "modificaCaja": false,
+    "autorizaRestaurar": false
+  },
+  "limites": [
+    "UI de selección/confirmación/intención persistida/recuperación GET y aceptación de dispositivos pendientes",
+    "Contexto protegido de auditoría HTTP IP/dispositivo/origen pendiente; no regrabar historial ni añadir metadatos no firmados",
+    "Lectura/reconstrucción O(n); límite200 solo de respuesta, no evidencia de memoria/rendimiento para grandes históricos ni millón de usuarios",
+    "Referencias antiguas no compatibles con IDs HTTP ASCII1-128 requieren revisión, no borrado/reescritura ni ocultación",
+    "Snapshot es observación, no garantiza que la selección siga vigente; POST verifica anulación exacta/confirmación/ciclo transaccionalmente",
+    "Ensayo aislado no acredita Redis/roles/índices/compatibilidad productiva ni custodia independiente/retención/llaves/RPO-RTO",
+    "Gate --enforce conserva exit1 por evidencias reales faltantes; #407 abierto, dos moderadas de desarrollo pendientes y sin certificación externa"
+  ],
+  "siguiente": "Confirmar CI propia del checkpoint; implementar UI de selección propia y confirmación con solicitud exacta persistida, aislamiento de sesión y recuperación por GET; contexto de auditoría protegido; luego dispositivos/ciclos de cuentas/recibos/migración/carga/compatibilidad/matriz",
+  "merge": false,
+  "renderDesplegado": false,
+  "autorizaProduccion": false,
+  "tareaActiva": true,
+  "ci": [
+    {
+      "id": 48716160162,
+      "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48716160162",
+      "sha": "4fce766cdb4b7e78bf8690c5da9bd85c9e086ab1",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 149751109572,
+          "nombre": "auditoria-desarrollo",
+          "conclusion": "success"
+        },
+        {
+          "id": 149751109849,
+          "nombre": "concurrencia-mongo",
+          "conclusion": "success"
+        },
+        {
+          "id": 149751109863,
+          "nombre": "auditoria-dependencias",
+          "conclusion": "success"
+        },
+        {
+          "id": 149751109882,
+          "nombre": "pruebas-financieras",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 48716160144,
+      "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48716160144",
+      "sha": "4fce766cdb4b7e78bf8690c5da9bd85c9e086ab1",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 149751109012,
+          "nombre": "probar-parche-proxy-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149751109422,
+          "nombre": "mongo-integration-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149751109447,
+          "nombre": "probar-parches-http-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149751109448,
+          "nombre": "browser-recuperacion-personal-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149751109470,
+          "nombre": "redis-integration-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149751109480,
+          "nombre": "test-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149751109525,
+          "nombre": "mongo-privileges-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149751109599,
+          "nombre": "evaluar-remediacion-restante-v81",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "muestra": {
+    "colecciones": 68,
+    "documentos": 189,
+    "restitucionesV81Recuperadas": 2,
+    "ciclosV81Restituidos": 2,
+    "eventosRestitucionV81": 9,
+    "saldoRestituidoV81Centavos": "95",
+    "restitucionV81ModificaCaja": false,
+    "eventosLedgerV81Recuperados": 6,
+    "cabezasLedgerV81Recuperadas": 2,
+    "saldoLedgerV81Centavos": "30",
+    "saldoOtroLedgerV81Centavos": "99",
+    "ledgerV81IntegraCaja": false,
+    "vinculosHistoricosRecuperados": 4,
+    "cuentasVinculosHistoricos": 3,
+    "fuentesHistoricasSinReescribir": 4,
+    "conciliacionesAritmeticasHistoricas": 3,
+    "vinculosModificanSaldo": false,
+    "saldoBancarioHistoricoVerificado": false,
+    "factorLegacyACentavos": "100",
+    "conciliacionesCuenta": 2,
+    "recibosAperturaConciliados": 1,
+    "gastosJuntoAncla": 2,
+    "cajaConciliadaMinor": 1100,
+    "anclaConciliadaMinor": 1150,
+    "disponibleHoyConciliadoMinor": 990,
+    "reciboAntiguoReaplicaSaldo": false,
+    "pagosPrestamoConCaja": 1,
+    "pagosPrestamoHistoricos": 1,
+    "pagosLegadosImputados": 1,
+    "compensacionesPrestamo": 4,
+    "cajaPagosPrestamoMinor": 900,
+    "disponibleHoyPrestamosMinor": 510,
+    "cuotasConCaja": 1,
+    "cuotasHistoricas": 1,
+    "recurrencias": 1,
+    "compensacionesAdicionales": 6,
+    "saldoCuentasAdicionalMinor": "20566",
+    "bienesDeclarados": 1,
+    "inversionesDeclaradas": 1,
+    "eventosPatrimonio": 4,
+    "valorBienesMinor": 7000,
+    "valorInversionesMinor": 5500,
+    "capitalInvertidoMinor": 5000,
+    "resultadoDeclaradoMinor": 500,
+    "cajaPatrimonioMinor": 0,
+    "historicosFuentes": 4,
+    "historicosImportados": 2,
+    "historicosRechazados": 2,
+    "netoHistoricoImportadoMinor": 150,
+    "acreditaCajaHistorica": false,
+    "fuentesPatrimonioHistorico": 8,
+    "copiasPatrimonioHistorico": 4,
+    "fuentesPatrimonialesSinConvertir": 4,
+    "bienesHistoricosMinor": 101,
+    "inversionHistoricaMinor": 250,
+    "capitalHistoricoMinor": 200,
+    "deudaHistoricaMinor": 99,
+    "perfilLiquidezDeclaradaMinor": 50,
+    "cajaAcreditadaPatrimonioHistorico": false,
+    "propietarios": 18,
+    "compensaciones": 15,
+    "saldoCuentasMinor": "41566",
+    "estadoGastoMinor": 800,
+    "anulado": false,
+    "autorizaOperar": false
+  },
+  "respaldo": {
+    "colecciones": 68,
+    "documentos": 189,
+    "capturaMs": 115,
+    "restauracionMs": 1443,
+    "edadRespaldoMs": 1572,
+    "bytes": 243486,
+    "custodiaIndependiente": false,
+    "rpoProduccion": false
+  },
+  "identidades": {
+    "cantidad": 48,
+    "preparadas": 48,
+    "consumidas": 48,
+    "concurrencia": 2,
+    "maxEnVuelo": 2,
+    "enVuelo": 0,
+    "duracionPreparacionMs": 5796.920207,
+    "altasHttpReales": true,
+    "bcryptRounds": 12,
+    "datos": "sinteticos",
+    "autorizaProduccion": false
+  }
+}

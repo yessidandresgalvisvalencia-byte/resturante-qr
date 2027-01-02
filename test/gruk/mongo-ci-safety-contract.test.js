@@ -44,7 +44,11 @@ test("GRUK CI conserva base Mongo local para las pruebas offline empresariales",
  assert.match(yaml,/^\s*GRUK_TEST_DB_CONFIRM:\s*SOLO_PRUEBAS_LOCALES\s*$/m);
 });
 
-test("GRUK Gate toma SHA fuente de la PR personal sin alterar otras PR",()=>{
- const yaml=fs.readFileSync(path.join(root,".github/workflows/ci.yml"),"utf8");
- assert.match(yaml,/ref: \$\{\{ github\.event\.pull_request\.head\.ref == 'feature\/finanzas-personales' && github\.event\.pull_request\.head\.sha \|\| github\.sha \}\}/);
+test("GRUK Gate toma SHA fuente de ambas ramas personales sin alterar otras PR",()=>{
+ const yaml=fs.readFileSync(path.join(root,".github/workflows/ci.yml"),"utf8"),expr=yaml.match(/ref: \$\{\{ (.+) \}\}/)[1];
+ const esperado="(github.event.pull_request.head.ref == 'feature/finanzas-personales' || github.event.pull_request.head.ref == 'integration/fp-hormiga-clasificacion-credito-v81') && github.event.pull_request.head.sha || github.sha";
+ assert.equal(expr,esperado);const seleccionar=new Function("github","return ("+expr+");");
+ for(const ref of ["feature/finanzas-personales","integration/fp-hormiga-clasificacion-credito-v81","main","otra-rama",undefined])assert.equal(seleccionar({event:{pull_request:{head:{ref,sha:"FUENTE"}}},sha:"SINTETICO"}),["feature/finanzas-personales","integration/fp-hormiga-clasificacion-credito-v81"].includes(ref)?"FUENTE":"SINTETICO");
+ assert.match(yaml,/FP_GATE_SOURCE_SHA: \$\{\{ github\.event\.pull_request\.head\.sha \|\| github\.sha \}\}/);
+ assert.ok(yaml.includes('console.log("FP_GATE_PERSONAL_SOURCE",s)'));
 });

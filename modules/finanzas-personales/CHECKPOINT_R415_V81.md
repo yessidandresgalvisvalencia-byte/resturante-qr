@@ -1,0 +1,19 @@
+# Checkpoint R415 — ensayo HTTP real de recibo
+29-dic-2026 Colombia. Padre76ef8b4cc3eaf6581b0280678dc2e78a098a8e2e, PR389 abierto integración integration/fp-hormiga-clasificacion-credito-v81 hacia feature/finanzas-personales base1bc33d8518ef7f3d319f98126cbc87540a47fba4. Leídos #389,#407,R414,auth/token/entitlement,modelos y helper remotos. Instrucciones de proyecto aplicables; sin usar índice/HEAD local heredado.
+
+## CI revisada
+Padre V81 PR52475484222 NO verde: candidatoHTTP162337065397 timeout120000ms,30pass/0fail/3cancel; últimos dos casos y padre cancelados. Mongo117,transporte8,preflight16pass. Seguridad push52475477514/PR52475484273,Gate52475484238,V81push52475477601 success. No retry ni presupuestos/gates/casos modificados; causa raíz no acreditada. #407 sigue abierto actualizado2026-10-21.
+
+## Ensayo añadido
+Helper reciboSesionHttpMongoAutorizado invocado obligatoriamente por el ensayo de coordinación dentro del preflight existente. Sólo base sintética exacta y conexión global mongoose inicialmente desocupada; contenedor local autenticado existente. Si las colecciones sintéticas de identidad/suscripción están ocupadas rechaza, no limpia. Identidades propias sintéticas inicializadas por root; secreto JWT aleatorio sólo para ensayo, restaurado al terminar y no impreso.
+Conecta mongoose con credencial app separada, autoCreate/autoIndex false. Rol app mantiene sesiones find/insert/listIndexes y contexto find/insert/update/listIndexes; añade únicamente find a identidades/suscripciones para middleware. No permisos nuevos en producción.
+Monta express+router personal real, sin stubs de auth/entitlement/consulta. JWT HS256 real audience/issuer/scope/tokenVersion y estado identidad consultado en Mongo. Verifica propietario200 con cierreId original; otro dueño404 NO_VERIFICADO; sin token o token inválido401/no-store; query de dueño400; clave ausente404. La etapa de suscripción actual es gratuita: middleware real no emite403 por vencimiento, por eso no se inventa esa aceptación.
+Monitorea comandos de la conexión app: ninguna escritura/DDL; compara BSON antes/después en sesiones/contexto/identidades/suscripciones. Cierra servidor/conexión y restaura entorno. Marcador esperado FP_RECIBO_SESION_HTTP_JWT_MONGO_R415. No afirma que el ensayo haya pasado hasta observar ese marcador y assertions en CI del SHA exacto.
+Aceptación local:23/23pass,0fail/cancelled/skipped,305.102813ms en handler/cierre/repositorio.
+Prueba local nueva usa http.request para GET con cuerpo JSON (fetch lo prohíbe), verifica400 sin consulta y no-store. Las pruebas locales de handler siguen usando identidad sintética; no sustituyen ensayo Mongo/JWT real. No hay Mongo/docker local; sintaxis helper validada.
+
+## Continuidad
+Primero confirmar CI del SHA de este checkpoint, incluido nuevo marcador; no declarar bloque end-to-end verificado si falla. Si hay error reproducible del ensayo corregirlo; timeout histórico se mantiene como bloqueo y requiere diagnóstico sin ampliar límites.
+Después: recuperación UI durable por clave original sin POST automático; emisión/cierre HTTP con confirmación autorizada, pruebas de presupuesto total/commit incierto/multiproceso y captura/turnos/recibos bajo misma sesión. Gasto inteligente revisado R408-R414, no duplicar.
+#407/custodio independiente real, backup durable/retención/acceso y restauración aislada RPO/RTO; roles/índices productivos,seguridad/aislamiento/migración/dispositivos pendientes. No certificaciones externas ni garantías absolutas.
+Sólo cuatro archivos de pruebas/documentación personal, no código productivo alterado. Publicar árbol/padre remoto y expected_sha/force:false. No merge feature,main,Empresarial,Blushéa,Render,datos reales,borrados/restauraciones destructivas,costos/servicios nuevos. No contar commits como bloques completos ni ensayos pendientes como aprobados.

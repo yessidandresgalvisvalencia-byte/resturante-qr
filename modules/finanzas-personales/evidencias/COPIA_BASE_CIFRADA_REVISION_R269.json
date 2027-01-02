@@ -1,0 +1,452 @@
+{
+  "version": 1,
+  "ejecucion": "r269",
+  "fechaColombia": "2026-12-12",
+  "repositorio": "yessidandresgalvisvalencia-byte/resturante-qr",
+  "rama": "integration/fp-hormiga-clasificacion-credito-v81",
+  "PR": 389,
+  "base": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "entrada": {
+    "sha": "5106cffa1d3f7ef2018eb7bba22419766c330c3f",
+    "tree": "b9c27a2146bb64c082c578609546ac63e473df76",
+    "CI": 48988583653,
+    "conclusion": "success"
+  },
+  "issue407": {
+    "state": "open",
+    "comentarios": 4,
+    "updated_at": "2026-10-21T00:54:19Z",
+    "sinNuevaEvidenciaIndependiente": true
+  },
+  "fuente": {
+    "sha": "0c9368f20c2a66d4eeb562f0d9f7d73bb871d977",
+    "tree": "3c4118eff3dbd0beb0c6e9c93fb5f06835f07b12",
+    "publicadaConLease": true
+  },
+  "bloques": 1,
+  "alcance": "Descarga cifrada de intenciones/recibos/catálogo base referenciados y recuperación en vista aislada, sin instalación activa ni efectos financieros",
+  "contrato": {
+    "paquete": "FP_BASE_PORTABLE_V1",
+    "alcance": "SOLO_SOLICITUDES_RECIBOS_BASE_V81",
+    "cifradoExistente": "AES-256-GCM",
+    "kdf": "PBKDF2-SHA256",
+    "iteraciones": 600000,
+    "salBytes": 16,
+    "ivBytes": 12,
+    "tagBits": 128,
+    "planoMaxBytes": 8388608,
+    "archivoMaxBytes": 12582912,
+    "fraseMin": 16,
+    "fraseMax": 256,
+    "soloRevision": true,
+    "instalaControl": false,
+    "POST": 0,
+    "GET": 0,
+    "noModificaCaja": true,
+    "noCertificaEstadoActual": true
+  },
+  "local": {
+    "nuevas": 22,
+    "modulo": {
+      "tests": 2958,
+      "pass": 2949,
+      "skip": 9,
+      "fail": 0,
+      "duration_ms": 30661.233686
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "skip": 4,
+      "fail": 0,
+      "duration_ms": 3539.724642
+    },
+    "enforceExit": 1
+  },
+  "CI": {
+    "estado": "success",
+    "incidenteEnsayo": {
+      "sha": "6bb1b3d205109de5595f96c94967cc76a7e64677",
+      "run": 48993977452,
+      "job": 150694723658,
+      "fallo": "Inicializador aislado reinyecta JWT tras logout/reload; copia ya abierta",
+      "correccion": "Semilla de sesión única, conserva todas las aserciones de logout/frase/archivo/vista",
+      "gatesCuotasTimeoutsSinCambios": true,
+      "sinRepeticionCiega": true,
+      "runsConcluidos": [
+        {
+          "id": 48993977358,
+          "sha": "6bb1b3d205109de5595f96c94967cc76a7e64677",
+          "conclusion": "success",
+          "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48993977358"
+        },
+        {
+          "id": 48993977452,
+          "sha": "6bb1b3d205109de5595f96c94967cc76a7e64677",
+          "conclusion": "failure",
+          "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48993977452"
+        }
+      ]
+    },
+    "trabajos": 12,
+    "runs": [
+      {
+        "id": 48994329288,
+        "sha": "0c9368f20c2a66d4eeb562f0d9f7d73bb871d977",
+        "conclusion": "success",
+        "attempt": 1,
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48994329288"
+      },
+      {
+        "id": 48994329253,
+        "sha": "0c9368f20c2a66d4eeb562f0d9f7d73bb871d977",
+        "conclusion": "success",
+        "attempt": 1,
+        "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48994329253"
+      }
+    ],
+    "jobs": [
+      {
+        "id": 150695850066,
+        "name": "probar-parches-http-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150695850521,
+        "name": "probar-parche-proxy-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150695850561,
+        "name": "mongo-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150695850601,
+        "name": "evaluar-remediacion-restante-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150695850636,
+        "name": "browser-recuperacion-personal-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150695850702,
+        "name": "test-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150695852262,
+        "name": "mongo-privileges-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150695852381,
+        "name": "redis-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150695848396,
+        "name": "auditoria-desarrollo",
+        "conclusion": "success"
+      },
+      {
+        "id": 150695848640,
+        "name": "concurrencia-mongo",
+        "conclusion": "success"
+      },
+      {
+        "id": 150695848661,
+        "name": "auditoria-dependencias",
+        "conclusion": "success"
+      },
+      {
+        "id": 150695848716,
+        "name": "pruebas-financieras",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "limites": [
+    "Solo copia base referenciada, no MongoDB/otros diarios/claves huérfanas",
+    "Abrir recupera vista aislada; no instala control ni resuelve pendientes",
+    "Descarga solicitada no acredita retención fuera del dispositivo/custodia independiente",
+    "Frase perdida no recuperable; no protege contra XSS/control total del navegador",
+    "Instalación activa y backup completo independiente pendientes",
+    "#407 evidencia productiva/custodio real/auditoría externa/dispositivos/Safari pendientes"
+  ],
+  "render": {
+    "desplegadoEnEsteLote": false,
+    "verificadoEnEsteLote": false
+  },
+  "siguiente": "Confirmar CI/checkpoint; instalación recuperable no destructiva con bloqueo de asesoría/comparación de destino/recibos propios; capacidad y custodia independientes reales",
+  "fuenteInicial": {
+    "sha": "6bb1b3d205109de5595f96c94967cc76a7e64677",
+    "tree": "fe7bb3eac5fa559f4719a5214248e2122272cdba",
+    "publicadaConLease": true
+  },
+  "archivosDeFuente": [
+    "public/finanzas-personales-base-portable-v81.js",
+    "public/finanzas-personales.js",
+    "public/finanzas-personales.html",
+    "test/finanzas-personales/basePortableV81.test.js",
+    "test/finanzas-personales/helpers/solicitudBaseConservadaV81Autorizada.js",
+    "test/finanzas-personales/browser/solicitud-base.browser-helper.cjs",
+    "test/finanzas-personales/browser/recuperacion.browser.cjs",
+    "modules/finanzas-personales/COPIA_BASE_CIFRADA_REVISION_V81.md"
+  ],
+  "browser": {
+    "tests": 17,
+    "pass": 17,
+    "fail": 0,
+    "skip": 0,
+    "duration_ms": 34925.604558,
+    "job": 150695850636,
+    "marcadores": [
+      {
+        "ancho": 390,
+        "descargaCifradaReal": true,
+        "fraseIncorrectaRechazada": true,
+        "revisionEnContextoAislado": true,
+        "cuerposYRecibosExactos": true,
+        "controlDestinoSinInstalar": true,
+        "originalesFuenteIntactos": true,
+        "logoutLimpiaVista": true,
+        "POSTAgregados": 0,
+        "GETAgregados": 0,
+        "bytesArchivo": 7236,
+        "sha256Archivo": "1425e921233174ecbac0427aa6c0854f7a4bcb3c35032f610309d3c935be2344",
+        "datos": "sinteticos",
+        "red": "interceptada",
+        "dispositivoFisico": false
+      },
+      {
+        "ancho": 768,
+        "descargaCifradaReal": true,
+        "fraseIncorrectaRechazada": true,
+        "revisionEnContextoAislado": true,
+        "cuerposYRecibosExactos": true,
+        "controlDestinoSinInstalar": true,
+        "originalesFuenteIntactos": true,
+        "logoutLimpiaVista": true,
+        "POSTAgregados": 0,
+        "GETAgregados": 0,
+        "bytesArchivo": 7236,
+        "sha256Archivo": "2dd01971efdd7ad3ab210c65db0042739ddc53368d38f5b24580d1670b1898cd",
+        "datos": "sinteticos",
+        "red": "interceptada",
+        "dispositivoFisico": false
+      },
+      {
+        "ancho": 1440,
+        "descargaCifradaReal": true,
+        "fraseIncorrectaRechazada": true,
+        "revisionEnContextoAislado": true,
+        "cuerposYRecibosExactos": true,
+        "controlDestinoSinInstalar": true,
+        "originalesFuenteIntactos": true,
+        "logoutLimpiaVista": true,
+        "POSTAgregados": 0,
+        "GETAgregados": 0,
+        "bytesArchivo": 7236,
+        "sha256Archivo": "5bd2345d9aff0decb7a0313467314ef631d35452445704daa676e84876c88b38",
+        "datos": "sinteticos",
+        "red": "interceptada",
+        "dispositivoFisico": false
+      }
+    ],
+    "capturas": [
+      {
+        "file": "copia-base-revision-390.png",
+        "sha256": "2409208657795a327b29af060a3eabee8414bebc809503d7edd4993d99205df3"
+      },
+      {
+        "file": "copia-base-revision-768.png",
+        "sha256": "49b2fd41ea7f2ce1ec7a045f31ef119af94b038095b653eff0440836eb959abe"
+      },
+      {
+        "file": "copia-base-revision-1440.png",
+        "sha256": "c9d169fe2865d35b26752d1ea8f19fb1aaf03d67c89b888ed2ae6a2387f0b82c"
+      }
+    ],
+    "artefacto": {
+      "id": 16624619529,
+      "name": "fp-recuperacion-browser-0c9368f20c2a66d4eeb562f0d9f7d73bb871d977",
+      "size_in_bytes": 2687218,
+      "url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/16624619529",
+      "archive_download_url": "https://api.github.com/repos/yessidandresgalvisvalencia-byte/resturante-qr/actions/artifacts/16624619529/zip",
+      "expired": false,
+      "created_at": "2026-12-12T15:56:36Z",
+      "expires_at": "2026-12-19T15:56:35Z",
+      "updated_at": "2026-12-12T15:56:36Z",
+      "digest": "sha256:a27ae59efd70dd65bd45c722212f5814162b56b5b30311b9f119d9610bea5fc6",
+      "workflow_run": {
+        "id": 48994329253,
+        "repository_id": 1175653258,
+        "head_repository_id": 1175653258,
+        "head_branch": "integration/fp-hormiga-clasificacion-credito-v81",
+        "head_sha": "0c9368f20c2a66d4eeb562f0d9f7d73bb871d977"
+      }
+    }
+  },
+  "regresionCI": {
+    "moduloTests": 2958,
+    "moduloPass": 2949,
+    "moduloSkip": 9,
+    "moduloFail": 0,
+    "moduloDurationMs": 62467.48531,
+    "nucleoPass": 85,
+    "contratosPass": 61,
+    "ciPersonalPass": 349,
+    "ciPersonalSkip": 4
+  },
+  "seguridad": {
+    "auditoriaProduccionVulnerabilidadesConocidas": 0,
+    "auditoriaDesarrolloModeradasPendientes": 2,
+    "enforceExit": 1
+  },
+  "mongoAutorizado": {
+    "tests": 117,
+    "pass": 117,
+    "fail": 0,
+    "skip": 0,
+    "duration_ms": 105744.348079,
+    "job": 150695852262,
+    "datos": "sinteticos",
+    "copiaCifrada": {
+      "AES256GCM": true,
+      "PBKDF2SHA256": 600000,
+      "recibosDeHTTPReal": true,
+      "JWTReal": true,
+      "filasRevision": 3,
+      "pendientesArchivo": 1,
+      "soloRevision": true,
+      "instalaControl": false,
+      "otroPropietarioRechazado": true,
+      "fuentesLocalesIntactas": true,
+      "huellasBSONTrasCommitIntactas": true,
+      "POSTAgregadosPorCopia": 0,
+      "GETAgregadosPorCopia": 0,
+      "bytesArchivo": 8796,
+      "sha256Archivo": "721cf0425633d144285eff962291ce6adb2fe54008360dcf4664f727a4b64cc6",
+      "exportarMs": 159,
+      "revisionMs": 156,
+      "custodiaIndependiente": false,
+      "datos": "sinteticos"
+    },
+    "ACK": {
+      "JWTReal": true,
+      "POST201Real": true,
+      "GETReciboReal": true,
+      "ACKContradictorioConservaPendiente": true,
+      "replayExplicitoSinDuplicarEvento": true,
+      "catalogoYReciboSinReescritura": true,
+      "cuerpoOriginalAccesible": true,
+      "unEventoNuevo": true,
+      "versionFinal": 2,
+      "POST": 3,
+      "GET": 3,
+      "huellasBSONTrasCommitIntactas": true,
+      "noModificaCajaPorConfirmar": true,
+      "datos": "sinteticos"
+    }
+  },
+  "backendAutorizado": {
+    "tests": 33,
+    "pass": 33,
+    "fail": 0,
+    "skip": 0,
+    "duracionTotalProcesoMs": 111554.861093,
+    "job": 150695852262,
+    "timeoutPruebaPrincipalMs": 120000,
+    "nota": "Timeout de prueba principal, no presupuesto total del proceso; no prueba carga/estabilidad/SLO ni mejora causal",
+    "limiteSinCambios": true
+  },
+  "respaldoRegresionSintetica": {
+    "metricas": {
+      "colecciones": 68,
+      "documentos": 194,
+      "capturaMs": 139,
+      "restauracionMs": 1268,
+      "edadRespaldoMs": 1411,
+      "bytes": 267030,
+      "custodiaIndependiente": false,
+      "rpoProduccion": false
+    },
+    "muestra": {
+      "colecciones": 68,
+      "documentos": 194,
+      "compatibilidadLecturaV81Recuperada": true,
+      "perfilesLegadosIncompatiblesDetectados": 2,
+      "restitucionesV81Recuperadas": 2,
+      "ciclosV81Restituidos": 2,
+      "eventosRestitucionV81": 14,
+      "cierresRestitucionV81Recuperados": 2,
+      "saldoOtroLedgerConCierresCentavos": "100",
+      "saldoRestituidoV81Centavos": "95",
+      "restitucionV81ModificaCaja": false,
+      "eventosLedgerV81ContextoRecuperados": 6,
+      "eventosLedgerV81Recuperados": 6,
+      "cabezasLedgerV81Recuperadas": 2,
+      "saldoLedgerV81Centavos": "30",
+      "saldoOtroLedgerV81Centavos": "99",
+      "ledgerV81IntegraCaja": false,
+      "vinculosContextualesRecuperados": 3,
+      "vinculosLegadosSinContextoRecuperados": 1,
+      "vinculosHistoricosRecuperados": 4,
+      "cuentasVinculosHistoricos": 3,
+      "fuentesHistoricasSinReescribir": 4,
+      "conciliacionesAritmeticasHistoricas": 3,
+      "vinculosModificanSaldo": false,
+      "saldoBancarioHistoricoVerificado": false,
+      "factorLegacyACentavos": "100",
+      "conciliacionesCuenta": 2,
+      "recibosAperturaConciliados": 1,
+      "gastosJuntoAncla": 2,
+      "cajaConciliadaMinor": 1100,
+      "anclaConciliadaMinor": 1150,
+      "disponibleHoyConciliadoMinor": 990,
+      "reciboAntiguoReaplicaSaldo": false,
+      "pagosPrestamoConCaja": 1,
+      "pagosPrestamoHistoricos": 1,
+      "pagosLegadosImputados": 1,
+      "compensacionesPrestamo": 4,
+      "cajaPagosPrestamoMinor": 900,
+      "disponibleHoyPrestamosMinor": 510,
+      "cuotasConCaja": 1,
+      "cuotasHistoricas": 1,
+      "recurrencias": 1,
+      "compensacionesAdicionales": 6,
+      "saldoCuentasAdicionalMinor": "20566",
+      "bienesDeclarados": 1,
+      "inversionesDeclaradas": 1,
+      "eventosPatrimonio": 4,
+      "valorBienesMinor": 7000,
+      "valorInversionesMinor": 5500,
+      "capitalInvertidoMinor": 5000,
+      "resultadoDeclaradoMinor": 500,
+      "cajaPatrimonioMinor": 0,
+      "historicosFuentes": 4,
+      "historicosImportados": 2,
+      "historicosRechazados": 2,
+      "netoHistoricoImportadoMinor": 150,
+      "acreditaCajaHistorica": false,
+      "fuentesPatrimonioHistorico": 8,
+      "copiasPatrimonioHistorico": 4,
+      "fuentesPatrimonialesSinConvertir": 4,
+      "bienesHistoricosMinor": 101,
+      "inversionHistoricaMinor": 250,
+      "capitalHistoricoMinor": 200,
+      "deudaHistoricaMinor": 99,
+      "perfilLiquidezDeclaradaMinor": 50,
+      "cajaAcreditadaPatrimonioHistorico": false,
+      "propietarios": 18,
+      "compensaciones": 15,
+      "saldoCuentasMinor": "41566",
+      "estadoGastoMinor": 800,
+      "anulado": false,
+      "autorizaOperar": false
+    }
+  }
+}

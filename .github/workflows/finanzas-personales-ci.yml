@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - feature/finanzas-personales
+      - integration/fp-hormiga-clasificacion-credito-v81
   pull_request:
     paths:
       - 'modules/finanzas-personales/**'

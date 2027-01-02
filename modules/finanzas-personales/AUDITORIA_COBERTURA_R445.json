@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "fechaColombia": "2026-12-30",
+  "shaFuente": "0d45299c9b35f1188fd376dbfcb063a6be9b8c69",
+  "pr": 389,
+  "bloque": "Correspondencia de cobertura estática con política y respaldo existentes",
+  "catalogoAnterior": 26,
+  "catalogoActual": 31,
+  "sondasCincoModelos": {
+    "antesPorModelo": 0,
+    "despuesPorModelo": 2,
+    "escriturasEjecutadas": false
+  },
+  "pruebas": {
+    "node": "20.20.2",
+    "pass": 21,
+    "fail": 0,
+    "skipped": 0,
+    "duracionMs": 504.261638,
+    "nuevas": 2,
+    "previas": 19,
+    "asercionesMatrizInterna": 341
+  },
+  "auditor": {
+    "patrones": 0,
+    "enforceExit": 1,
+    "certificaInmutabilidad": false
+  },
+  "politicaPrivilegiosModificada": false,
+  "conexionMongo": false,
+  "backupCreado": false,
+  "pendientesGlobales": "ESTADO_ACEPTACION_R443.json; #407 abierto sin nueva evidencia externa",
+  "ciFuente": {
+    "push": 52783400271,
+    "pr": 52783410124,
+    "seguridad": 52783410186,
+    "gate": 52783410097,
+    "estado": "success"
+  },
+  "autorizaMerge": false,
+  "autorizaRender": false
+}

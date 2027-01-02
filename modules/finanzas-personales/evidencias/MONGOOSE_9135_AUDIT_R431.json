@@ -1,0 +1,33 @@
+{
+  "fechaColombia": "2026-12-29",
+  "fuente": "3d553f1eb51eb95f58bf39ce66e91b0957e6b5ea",
+  "candidatoLockSHA256": "07a48e21d456077da4995f6951c5fb970443d58bf455eb3de7733fa9677c091d",
+  "comando": "npm audit --package-lock-only --omit=dev --audit-level=low --json",
+  "exitCode": 0,
+  "alcance": "Sólo lock candidato aislado, no runtime ni producción",
+  "reporte": {
+    "auditReportVersion": 2,
+    "vulnerabilities": {},
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "dependencies": {
+        "prod": 218,
+        "dev": 26,
+        "optional": 1,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 243
+      }
+    }
+  },
+  "runtimeAplicacionVerificado": false,
+  "adoptado": false,
+  "autorizaProduccion": false
+}

@@ -1,0 +1,83 @@
+{
+  "job": 163659715411,
+  "shaFuente": "66d87c869d8fa92104fa5d9c823d5719e67bd99f",
+  "perfil": {
+    "shaFuente": "66d87c869d8fa92104fa5d9c823d5719e67bd99f",
+    "corte": "VENTANA_30S",
+    "abarcaTodoEnsayo": false,
+    "ventanaCpuProceso": {
+      "version": 1,
+      "ambito": "PROCESO_NODE_SIN_HIJOS",
+      "lecturasNoAtomicas": true,
+      "interior": {
+        "duracionObservadaMs": 30001.517061000002,
+        "cpu": {
+          "usuarioUs": 31203201,
+          "sistemaUs": 1595126,
+          "totalUs": 32798327,
+          "nucleosEquivalentes": 1.093222283836962
+        }
+      },
+      "exterior": {
+        "duracionObservadaMs": 30108.098339,
+        "cpu": {
+          "usuarioUs": 31296722,
+          "sistemaUs": 1608182,
+          "totalUs": 32904904,
+          "nucleosEquivalentes": 1.0928921391683248
+        }
+      },
+      "bordes": {
+        "inicio": {
+          "duracionObservadaMs": 8.164638000000004,
+          "cpu": {
+            "usuarioUs": 6114,
+            "sistemaUs": 2038,
+            "totalUs": 8152,
+            "nucleosEquivalentes": 0.9984521052862352
+          }
+        },
+        "fin": {
+          "duracionObservadaMs": 98.41663999999946,
+          "cpu": {
+            "usuarioUs": 87407,
+            "sistemaUs": 11018,
+            "totalUs": 98425,
+            "nucleosEquivalentes": 1.0000849449849185
+          }
+        }
+      },
+      "incluyeHilosNativos": true,
+      "incluyeObservador": true,
+      "atribuyeHilo": false,
+      "atribuyeFuncion": false,
+      "pesosV8SonCpu": false,
+      "certificaPruebas": false,
+      "autorizaProduccion": false
+    },
+    "atribuyeCausa": false,
+    "certificaPruebas": false,
+    "autorizaProduccion": false
+  },
+  "http": {
+    "duracionMs": 113862.72717999999,
+    "iniciadas": 6547,
+    "terminadas": 6547,
+    "pendientes": 0,
+    "estaticas": 3961,
+    "home": 183,
+    "resumen": 183,
+    "patrimonio": 183
+  },
+  "proceso": {
+    "duracionMs": 113850.308869,
+    "cpuTotalUs": 97698558,
+    "incluyeHijos": false,
+    "incluyeObservador": true
+  },
+  "ventanasCoincidentes": false,
+  "latenciasSonAditivas": false,
+  "atribuyeCausa": false,
+  "certificaPruebas": false,
+  "autorizaProduccion": false
+}

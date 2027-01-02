@@ -1,0 +1,18 @@
+# R451 — diagnóstico acotado del timeout de navegador
+30-dic-2026 Colombia. PR389 abierto,sin fusionar,integration/fp-hormiga-clasificacion-credito-v81→feature/finanzas-personales;fuente9219fec2ae6681acedcc63ca3bb70573a1134646;base1bc33d8518ef7f3d319f98126cbc87540a47fba4.#407abierto.
+Instrucciones,checkpointR450 remoto,criteriosR443,perfiladores existentes ylogsCI revisados. CI fuente finalverde:V81push52846908716/PR52846915174 success8/8;Seguridad52846908683/52846915167,Gate52846915176 success;5153pass/0fail/9skip,core85/contratos70. PushHTTPprimer163594478906 timeout120000ms;reintento163602081492success,sinvariarlímites. NoextrapolarSHA nuevo.
+
+## Bloque diagnóstico implementado
+Comparador offline extraer/comparar para el ensayo Chromium autorizado. Acepta texto TAPcon/sinprefijosISOdeGitHub,acotaentrada32MiB,rechazaensayoausente/incompleto,duracióninválida,índicesduplicados ytiposajenos. Devuelve sólo contadores,estadopadre,duración ypresenciadeperfil;no conserva nombresdecasos,stack,URL,credenciales nilogcompleto. NoesvalidadorTAPuniversal nicertificapruebas/producción. Duracionesdehijos sesolapan porconcurrencia:no sumarlas como tiempoCPU.
+
+Integraciónsobrelogsrealesdelfallo/reintentodelmismoSHA:DIAGNOSTICO_BROWSER_R451.json. Fallo120013.905109ms,32hijos/30aprobados/2cancelados;reintento103954.036081ms,32/32. SinperfilCPUpresenteenambos. Deltaobservado noatribuyecausa:puedeincluirCPU/I/O/runner/navegador;noacreditadoregresiónnueva nilatenciaproductiva. No duplicar32casosporreintento como64pruebas distintas.
+LoslogsseobtuvieronporGitHub,extrajobloqueobjetivo paraevitarlímitedeargumentosdelshell;primerintento de pasarlogscompletosfalló porargumentodemasiadolargo,sinescrituraparcial. Informe contiene sóloDTOacotado.
+
+## Validación
+Node20.20.2:3/3,0fallos/omitidas,74.378596ms. Normales/fallos,prefijosISO,sinfiltrarnombres,nosumarconcurrencia. Integración conbloquesrealesconfirmacontadoresanteriores. Comando:npm exec --yes --package=node@20 -- node --test test/finanzas-personales/compararEnsayoBrowserPersonal.test.js
+No afirmar timeoutcorregido:se agrega herramienta paraevidencia ycomparación,causaraízpendiente. Sin cambiosappfinanciera,workflows,golden,120000ms,concurrencia2,bcrypt12,identidades,casos.Asíno se simula preparación.
+
+## Publicación/reanudación
+Publicar comparador,test,informe,checkpoint sobreárbol/padreremoto,expected_sha/force:false;deteneranteerror,cotejaryverificarCI SHAexacto. SHAdefinitivo/CIenpieR451delPR;conservarpróximocheckpoint.
+Pendientes#407/R443:custodioindependientereal,rolesapp/admin efectivos,índices/validadores,backupcompleto independiente durable/retención/accesos/llaves/restauraciónaislada autorizada/RPO-RTO,aceptaciónUI/dispositivos,compatibilidadcompartidacompleta yoperaciónRender.No certificaciónexterna nirecuperacióngarantizada.
+Siguiente:obtenerperfilcontrolado coninstrumentaciónexistente yprocedenciadelSHA,compararventanadeCPUconlatencias sinconfundirmuestreoV8conhilosnativos/Chromium;noampliarbudgets.Asimismo quedanotrosdiarioslocalesawaitporrevisarconsondaantes/después.Sinmergefeature/main,Empresarial/Blushéa,Render,datosreales,borrados/restauracionesdestructivas,costosnuevos.Tareaactiva.

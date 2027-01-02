@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "manifiestoBackup": 36,
+  "coleccionesIncluidas": 53,
+  "historialProtegido": 30,
+  "historialProtegidoSinIncluir": [],
+  "modelosNoIncluidos": [
+    {
+      "modelo": "accionProgresoPersonal.model.js",
+      "coleccion": "fin_acciones_progreso_personal"
+    },
+    {
+      "modelo": "decisionPersonal.model.js",
+      "coleccion": "cerebro_decisiones_personales"
+    },
+    {
+      "modelo": "entitlementSync.model.js",
+      "coleccion": "fin_entitlement_sync"
+    },
+    {
+      "modelo": "eventoProcesadoPersonal.model.js",
+      "coleccion": "fin_eventos_procesados_personal"
+    },
+    {
+      "modelo": "feedbackDecision.model.js",
+      "coleccion": "fin_feedback_decisiones"
+    },
+    {
+      "modelo": "identidadPersonal.model.js",
+      "coleccion": "fin_identidades_personales"
+    },
+    {
+      "modelo": "macroSnapshot.model.js",
+      "coleccion": "fin_macro_snapshots"
+    },
+    {
+      "modelo": "marketSnapshot.model.js",
+      "coleccion": "fin_market_snapshots"
+    },
+    {
+      "modelo": "notificacionPersonal.model.js",
+      "coleccion": "fin_notificaciones_personales"
+    },
+    {
+      "modelo": "perfilInversion.model.js",
+      "coleccion": "fin_perfiles_inversion"
+    },
+    {
+      "modelo": "preferenciaMentor.model.js",
+      "coleccion": "fin_preferencias_mentor"
+    },
+    {
+      "modelo": "recomendacionInversion.model.js",
+      "coleccion": "cerebro_recomendaciones_inversion"
+    },
+    {
+      "modelo": "reporteNeuronaPersonal.model.js",
+      "coleccion": "cerebro_reportes_neuronas_personales"
+    },
+    {
+      "modelo": "resetTokenPersonal.model.js",
+      "coleccion": "fin_reset_tokens_personales"
+    },
+    {
+      "modelo": "suscripcion.model.js",
+      "coleccion": "fin_suscripciones"
+    }
+  ],
+  "certificaCoberturaCompletaAplicacion": false,
+  "datos": "inventario estático de código; no inspecciona bases ni documentos reales"
+}

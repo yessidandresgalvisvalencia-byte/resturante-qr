@@ -1,0 +1,561 @@
+{
+  "revision": "r229",
+  "corteColombia": "2026-12-10",
+  "headInicial": "b00c49363e3ef1f9a7242e53e2241b2a0fe563ef",
+  "arbolInicial": "2f51ae223486899c1bc4f2e1251c9f17f4c66e9b",
+  "base": "feature/finanzas-personales",
+  "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "rama": "integration/fp-hormiga-clasificacion-credito-v81",
+  "sourceSha": "aa863ccb0ca606ab71c4a678611b2f3ce4f9817a",
+  "sourceTree": "bc4e4893c09b22c8bd1718dfcc003c7d81312794",
+  "issue407": {
+    "state": "open",
+    "updated": "2026-10-21T00:54:19Z",
+    "comments": 4,
+    "custodioIndependienteRealVerificado": false
+  },
+  "pruebasLocales": {
+    "dirigidas": {
+      "aprobadas": 30,
+      "omitidas": 1,
+      "fallos": 0
+    },
+    "modulo": {
+      "aprobadas": 2419,
+      "omitidas": 9,
+      "fallos": 0,
+      "duracionMs": 28219.483605
+    },
+    "ciPersonal": {
+      "aprobadas": 349,
+      "omitidas": 4,
+      "fallos": 0,
+      "duracionMs": 1731.711899
+    }
+  },
+  "runs": [
+    {
+      "id": 48539343065,
+      "name": "Finanzas Personales V81 - Precision e Integridad",
+      "sha": "aa863ccb0ca606ab71c4a678611b2f3ce4f9817a",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48539343065"
+    },
+    {
+      "id": 48539343071,
+      "name": "GRUK Finanzas Personales - Seguridad y Pruebas",
+      "sha": "aa863ccb0ca606ab71c4a678611b2f3ce4f9817a",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48539343071"
+    }
+  ],
+  "fuenteSoloPersonal": true,
+  "dependenciasCompartidasModificadas": "Solo package-lock.json de esta rama personal, sin modificar manifiesto ni ramas de otros productos",
+  "gatesModificados": false,
+  "datosRealesModificados": false,
+  "renderDesplegado": false,
+  "aceptacionGlobal": false,
+  "publicaciones": [
+    {
+      "sha": "aa863ccb0ca606ab71c4a678611b2f3ce4f9817a",
+      "tree": "bc4e4893c09b22c8bd1718dfcc003c7d81312794"
+    },
+    {
+      "sha": "d730bd4cf12c2d9d8a2f201cfeb2c73e0d86c65b",
+      "tree": "405c949f55e9c799db8f76c035d45122120f8a9e"
+    },
+    {
+      "sha": "e99f0bf1243212e933331820ac0d4c55ecf45974",
+      "tree": "3b004f034955d2f190b626183ce14b9c8152015b"
+    },
+    {
+      "sha": "3b10c5acdad94e6ec953372f3fec6412fd2aee7f",
+      "tree": "b384c1c73129f1abd7a51eaf856031e78e8c1a26"
+    }
+  ],
+  "jobsFuenteInicial": [
+    {
+      "id": 149127047943,
+      "name": "probar-parche-proxy-v81",
+      "status": "completed",
+      "conclusion": "success",
+      "fallos": []
+    },
+    {
+      "id": 149127048217,
+      "name": "test-v81",
+      "status": "completed",
+      "conclusion": "failure",
+      "fallos": [
+        "Exigir cero vulnerabilidades de produccion"
+      ]
+    },
+    {
+      "id": 149127048333,
+      "name": "evaluar-remediacion-restante-v81",
+      "status": "completed",
+      "conclusion": "success",
+      "fallos": []
+    },
+    {
+      "id": 149127048533,
+      "name": "mongo-integration-v81",
+      "status": "completed",
+      "conclusion": "success",
+      "fallos": []
+    },
+    {
+      "id": 149127048566,
+      "name": "probar-parches-http-v81",
+      "status": "completed",
+      "conclusion": "success",
+      "fallos": []
+    },
+    {
+      "id": 149127048580,
+      "name": "mongo-privileges-v81",
+      "status": "completed",
+      "conclusion": "failure",
+      "fallos": [
+        "Probar navegador contra rutas reales y MongoDB autorizado"
+      ]
+    },
+    {
+      "id": 149127048583,
+      "name": "redis-integration-v81",
+      "status": "completed",
+      "conclusion": "success",
+      "fallos": []
+    },
+    {
+      "id": 149127048735,
+      "name": "browser-recuperacion-personal-v81",
+      "status": "completed",
+      "conclusion": "success",
+      "fallos": []
+    },
+    {
+      "id": 149127047448,
+      "name": "auditoria-dependencias",
+      "status": "completed",
+      "conclusion": "failure",
+      "fallos": [
+        "Identificar paquetes vulnerables y bloquear severidad alta"
+      ]
+    },
+    {
+      "id": 149127047836,
+      "name": "concurrencia-mongo",
+      "status": "completed",
+      "conclusion": "success",
+      "fallos": []
+    },
+    {
+      "id": 149127047940,
+      "name": "pruebas-financieras",
+      "status": "completed",
+      "conclusion": "success",
+      "fallos": []
+    },
+    {
+      "id": 149127047995,
+      "name": "auditoria-desarrollo",
+      "status": "completed",
+      "conclusion": "success",
+      "fallos": []
+    }
+  ],
+  "mongoAutorizado": {
+    "job": 149127048580,
+    "paso6": {
+      "aprobadas": 111,
+      "fallos": 0,
+      "omitidas": 0
+    },
+    "respaldoSintetico": {
+      "colecciones": 68,
+      "documentos": 6,
+      "bytes": 47054,
+      "capturaMs": 145,
+      "restauracionMs": 1299,
+      "edadRespaldoMs": 1377,
+      "custodiaIndependiente": false,
+      "rpoProduccion": false
+    },
+    "paso8Browser": {
+      "aprobadas": 28,
+      "fallos": 5,
+      "omitidas": 0,
+      "subtestsFallidos": 4,
+      "nombres": [
+        "AUDITORIA_META_MINIMIZA_PEER_Y_MUESTRA_CONTEXTO_PROPIO",
+        "ADOPCION_META_ANTIGUA_CONSERVA_ESTADO_Y_RESPUESTA",
+        "CICLO_META_CONSERVA_ORIGINAL_Y_RECUPERA_RESPUESTA",
+        "META_DECLARADA_RECUPERA_RESPUESTA_SIN_MOVER_CAJA"
+      ]
+    }
+  },
+  "bloque3": {
+    "descripcion": "Siete comparaciones exigen revisión compartida exacta y ninguna mutación financiera",
+    "dirigidas": 6,
+    "fallos": 0,
+    "remotoPendiente": false,
+    "verificacion": {
+      "sha": "d730bd4cf12c2d9d8a2f201cfeb2c73e0d86c65b",
+      "mongoAutorizado": {
+        "aprobadas": 111,
+        "omitidas": 0,
+        "fallos": 0
+      },
+      "browserBackend": {
+        "aprobadas": 33,
+        "omitidas": 0,
+        "fallos": 0,
+        "browser": "151.0.7922.34"
+      },
+      "modulo": {
+        "aprobadas": 2422,
+        "omitidas": 9,
+        "fallos": 0
+      },
+      "nucleo": {
+        "aprobadas": 85,
+        "fallos": 0
+      },
+      "contratos": {
+        "aprobadas": 61,
+        "fallos": 0
+      }
+    }
+  },
+  "remediacion": {
+    "artifact": 16401294776,
+    "run": 48540406899,
+    "shaFuente": "d730bd4cf12c2d9d8a2f201cfeb2c73e0d86c65b",
+    "packageJsonIdenticoBytes": true,
+    "lockSha256": "967f9e2909b4efaf5380fbd180eacb6d8659897cb3aaf73f1ab8ccdbef748dd6",
+    "paquetesModificados": 12,
+    "auditProduccionLocal": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "local": {
+      "modulo": {
+        "aprobadas": 2422,
+        "omitidas": 9,
+        "fallos": 0,
+        "duracionMs": 27167.556975
+      },
+      "ciPersonal": {
+        "aprobadas": 349,
+        "omitidas": 4,
+        "fallos": 0,
+        "duracionMs": 1795.452824
+      }
+    },
+    "remotoPendiente": false,
+    "produccionSHA": "e99f0bf1243212e933331820ac0d4c55ecf45974",
+    "produccionJobs": [
+      {
+        "id": 149134340577,
+        "name": "mongo-integration-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 149134341144,
+        "name": "test-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 149134341167,
+        "name": "redis-integration-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 149134341184,
+        "name": "browser-recuperacion-personal-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 149134341229,
+        "name": "probar-parches-http-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 149134341237,
+        "name": "evaluar-remediacion-restante-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 149134341283,
+        "name": "probar-parche-proxy-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 149134341535,
+        "name": "mongo-privileges-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 149134338863,
+        "name": "auditoria-desarrollo",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 149134339358,
+        "name": "auditoria-dependencias",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 149134339421,
+        "name": "concurrencia-mongo",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 149134339559,
+        "name": "pruebas-financieras",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "produccionCI12de12": true,
+    "desarrollo": {
+      "sha": "3b10c5acdad94e6ec953372f3fec6412fd2aee7f",
+      "tree": "b384c1c73129f1abd7a51eaf856031e78e8c1a26",
+      "lockSha256": "de477b3bbfb2c41e80bf9c455c968396187c01139fbea9fe9adcb5655f5386e5",
+      "packageJsonIdenticoBytes": true,
+      "adicionalesSoloDev": 3,
+      "smokeGlob": "OK",
+      "auditCompletoLocal": {
+        "info": 0,
+        "low": 0,
+        "moderate": 2,
+        "high": 0,
+        "critical": 0,
+        "total": 2
+      },
+      "auditProdLocal": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "ciPersonalLocal": {
+        "aprobadas": 349,
+        "omitidas": 4,
+        "fallos": 0,
+        "duracionMs": 1842.986735
+      },
+      "pendientes": [
+        "minimatch/nodemon:2moderadas; npm recomienda downgrade fuera del rango actual mediante force. No aplicado."
+      ],
+      "remotoPendiente": false
+    }
+  },
+  "sourceFinal": "3b10c5acdad94e6ec953372f3fec6412fd2aee7f",
+  "arbolFuenteFinal": "b384c1c73129f1abd7a51eaf856031e78e8c1a26",
+  "runsFinales": [
+    {
+      "id": 48542240086,
+      "name": "GRUK Finanzas Personales - Seguridad y Pruebas",
+      "sha": "3b10c5acdad94e6ec953372f3fec6412fd2aee7f",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48542240086"
+    },
+    {
+      "id": 48542239831,
+      "name": "Finanzas Personales V81 - Precision e Integridad",
+      "sha": "3b10c5acdad94e6ec953372f3fec6412fd2aee7f",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 2,
+      "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48542239831"
+    }
+  ],
+  "jobsFinales": [
+    {
+      "id": 149142876441,
+      "name": "mongo-privileges-v81",
+      "status": "completed",
+      "conclusion": "success",
+      "fallos": []
+    },
+    {
+      "id": 149142878306,
+      "name": "mongo-integration-v81",
+      "status": "completed",
+      "conclusion": "success",
+      "fallos": []
+    },
+    {
+      "id": 149142879143,
+      "name": "probar-parches-http-v81",
+      "status": "completed",
+      "conclusion": "success",
+      "fallos": []
+    },
+    {
+      "id": 149142880028,
+      "name": "browser-recuperacion-personal-v81",
+      "status": "completed",
+      "conclusion": "success",
+      "fallos": []
+    },
+    {
+      "id": 149142880449,
+      "name": "evaluar-remediacion-restante-v81",
+      "status": "completed",
+      "conclusion": "success",
+      "fallos": []
+    },
+    {
+      "id": 149142942600,
+      "name": "probar-parche-proxy-v81",
+      "status": "completed",
+      "conclusion": "success",
+      "fallos": []
+    },
+    {
+      "id": 149142969466,
+      "name": "redis-integration-v81",
+      "status": "completed",
+      "conclusion": "success",
+      "fallos": []
+    },
+    {
+      "id": 149142977494,
+      "name": "test-v81",
+      "status": "completed",
+      "conclusion": "success",
+      "fallos": []
+    },
+    {
+      "id": 149137064176,
+      "name": "auditoria-desarrollo",
+      "status": "completed",
+      "conclusion": "success",
+      "fallos": []
+    },
+    {
+      "id": 149137064708,
+      "name": "pruebas-financieras",
+      "status": "completed",
+      "conclusion": "success",
+      "fallos": []
+    },
+    {
+      "id": 149137064743,
+      "name": "concurrencia-mongo",
+      "status": "completed",
+      "conclusion": "success",
+      "fallos": []
+    },
+    {
+      "id": 149137064780,
+      "name": "auditoria-dependencias",
+      "status": "completed",
+      "conclusion": "success",
+      "fallos": []
+    }
+  ],
+  "resultadosRemotosFinales": {
+    "node": "20.20.2",
+    "jobsAprobados": 12,
+    "jobsFallidos": 0,
+    "modulo": {
+      "aprobadas": 2422,
+      "omitidas": 9,
+      "fallos": 0
+    },
+    "nucleo": {
+      "aprobadas": 85,
+      "omitidas": 0,
+      "fallos": 0
+    },
+    "contratos": {
+      "aprobadas": 61,
+      "omitidas": 0,
+      "fallos": 0
+    },
+    "mongoAutorizado": {
+      "aprobadas": 111,
+      "omitidas": 0,
+      "fallos": 0,
+      "duracionMs": 100360.841984
+    },
+    "browserBackend": {
+      "aprobadas": 33,
+      "omitidas": 0,
+      "fallos": 0,
+      "duracionMs": 118320.288623
+    }
+  },
+  "reintento": {
+    "run": 48542239831,
+    "sha": "3b10c5acdad94e6ec953372f3fec6412fd2aee7f",
+    "jobCancelado": 149137045306,
+    "attemptInicial": 1,
+    "resultadoInicial": "cancelled",
+    "causaObservada": "Padre navegador excede120000ms y job se cancela al límite8min; sin aserción financiera fallida registrada",
+    "solicitudReintento": "Un job, mismo SHA, sin cambiar gates",
+    "attemptFinal": 2,
+    "resultadoFinal": "success",
+    "jobMongoFinal": 149142876441,
+    "variabilidadPendiente": true,
+    "noCertificaPresupuestoEstable": true
+  },
+  "respaldoUltimoEnsayo": {
+    "job": 149142876441,
+    "colecciones": 68,
+    "documentos": 6,
+    "bytes": 47054,
+    "capturaMs": 147,
+    "restauracionMs": 1211,
+    "edadRespaldoMs": 1289,
+    "custodiaIndependiente": false,
+    "rpoProduccion": false,
+    "habilitaProduccion": false
+  },
+  "gate407": {
+    "comando": "node scripts/gruk-personal-ledger-mutability-audit.js --enforce",
+    "salida": 1,
+    "hallazgosPatrones": 0,
+    "certificaInmutabilidad": false,
+    "faltantes": [
+      "Permisos MongoDB de producción",
+      "Anclajes independientes reales",
+      "Cobertura completa de escrituras"
+    ]
+  },
+  "despliegueRender": false,
+  "mergeFeature": false,
+  "mergeMain": false,
+  "pendientesSiguiente": [
+    "Investigar variabilidad/cierre de navegador bajo timeout; no subir límites ni omitir escenarios para simular aprobación",
+    "Resolver2 moderadas dev minimatch/nodemon con cambio revisado, sin force automático",
+    "Ampliar semilla sintética de respaldo a todos los flujos; mantener origen voluminoso y cuarentena",
+    "Custodia/retención/llaves independientes, RPO/RTO y ensayo de recuperación con evidencia real",
+    "Roles/índices de producción, históricos/migración, dispositivos/carga/compatibilidad y #407"
+  ]
+}

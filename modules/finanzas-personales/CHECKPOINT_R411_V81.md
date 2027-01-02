@@ -1,0 +1,18 @@
+# Checkpoint R411 — gestor transaccional interno
+28-dic-2026 Colombia. Padre remoto f44ed8b19170aff2b399d83987fa73b503a092a8; PR389 abierto, integración integration/fp-hormiga-clasificacion-credito-v81, base feature/finanzas-personales en1bc33d8518ef7f3d319f98126cbc87540a47fba4. Leídos #389,#407,R410 y coordinador remotos; sin AGENTS.md físico encontrado. No depender del índice/HEAD local heredado.
+
+CI padre consultada: cinco workflows success: V81 push52443720592/PR52443729269, Seguridad52443720538/52443729330, Gate52443729275. Esto no acredita causa raíz resuelta del timeout anterior e7b2249 (29pass/4cancel,120s). No reintentos ni cambios de gates/budgets/autenticación.
+
+## Componente y aceptación
+Nuevo gestorTransaccionSesionPersonal.service con iniciarSesion obligatorio e interno, sin conexión global ni ruta. Exige callback y sesión válida; ejecuta withTransaction snapshot/primary/majority, maxCommitTimeMS5000; devuelve valor sólo después de resolución de withTransaction y cierre de sesión. finally llama endSession ante error de acción/commit. El driver conserva su propia decisión de retry según etiquetas; no se añaden retries generales ni se elimina información de errores. Límite: tres ejecuciones de acción; cuarta invocación del driver falla503 sin etiqueta transiente y no ejecuta acción.
+Este límite NO constituye presupuesto total de tiempo: reintentos de COMMIT y adquisición siguen sujetos al driver/configuración. No declarar deadline global ni certeza de rollback ante resultado de commit desconocido. Si endSession falla tras commit, se propaga error y la operación puede estar aplicada; recuperar recibo con la misma solicitud, no repetir efectos ciegamente. Callbacks sólo efectos Mongo bajo sesión; no commit/abort manual ni HTTP/email externos.
+El ensayo Mongo autorizado existente monta ahora este gestor en vez de su wrapper local; conserva orden uso/cierre, rollback, replay, aislamiento, rol y respaldo, sin quitar asserts/casos o cambiar budgets. Aún no se conecta captura/turnos/recibos ni rutas al gestor.
+
+Pruebas locales:34/34pass,0fail/cancelled/skipped,165.535014ms; suite gestor/coordinador/repositorio/bloqueo. Siete casos del gestor cubren opciones/sesión exacta, orden acción/commit/cierre, error acción o commit, límite de reejecución, último resultado confirmado, entrada/transacción/sesión inválidas, adquisición y cierre fallidos. Pruebas con driver simulado; ensayo Mongo real debe confirmarse por CI del SHA publicado. No hay mongod/docker local. Sin afirmar bloque end-to-end completo antes de esa evidencia.
+
+## Continuidad
+1. Revisar CI del SHA que contiene este archivo (identificado en pie R411 del PR). Si falla, conservar error y corregir causa demostrada; no retry ciego ni ampliar límites.
+2. Diagnosticar variabilidad del navegador contra evidencia existente, sin repetir instrumentación sin hipótesis. CI padre verde no prueba remediación.
+3. Presupuesto transaccional completo y reconciliación de resultado incierto probados; ensayo multiproceso; inventario/roles de contexto; integración real de captura/turnos/recibos y recuperación de sesiones. No exponer el gestor como flujo terminado.
+4. #407 sigue abierto sin cambio desde2026-10-21: custodio independiente real, backup durable independiente/retención/acceso, restauración aislada RPO/RTO, permisos/índices productivos, seguridad/aislamiento/migración/dispositivos. Gasto inteligente ya revisado en R408-R410; no duplicar.
+Publicar cuatro archivos personales por árbol/padre remoto y expected_sha/force:false. No merge feature, main, Empresarial, Blushéa, Render, datos reales, borrados/restauraciones destructivas, servicios ni costos nuevos. Plan y evidencia permanecen versionados; no contar commits/documentos como bloques.

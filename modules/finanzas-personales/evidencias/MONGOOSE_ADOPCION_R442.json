@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "shaFuente": "cf6e7b05b2ac0d506d0e346c6078417b9548854b",
+  "alcance": "Propuesta selectiva en rama integración Personal; lock compartido",
+  "fuenteSHA256": "7970305d479b19b95c97d0ef71bcb7cf0fd46369169e3650d62ce930b4f657e5",
+  "candidatoSHA256": "07a48e21d456077da4995f6951c5fb970443d58bf455eb3de7733fa9677c091d",
+  "paquetesCambiados": [
+    "mongoose"
+  ],
+  "camposCambiados": [
+    "version",
+    "resolved",
+    "integrity"
+  ],
+  "audit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "auditFixNode20": {
+    "salida": 0,
+    "lockSinCambios": true
+  },
+  "comunes": {
+    "baseline": {
+      "tests": 823,
+      "pass": 752,
+      "fail": 64,
+      "skipped": 7
+    },
+    "candidato": {
+      "tests": 823,
+      "pass": 752,
+      "fail": 64,
+      "skipped": 7
+    },
+    "mismosNombresFallidosNormalizados": true,
+    "certificaSuiteComunCompleta": false
+  },
+  "verificadorLockBase": {
+    "baseline797": "success",
+    "candidato07Reconstruido797": "success"
+  },
+  "autorizaProduccion": false
+}

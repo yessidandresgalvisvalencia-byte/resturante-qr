@@ -1,0 +1,20 @@
+# Checkpoint R414 — GET privado de recibo de cierre
+29-dic-2026 Colombia. Padre a4ef0c3b4412ad570ace559865e97d409413fd58; PR389 abierto integración integration/fp-hormiga-clasificacion-credito-v81, base feature/finanzas-personales en1bc33d8518ef7f3d319f98126cbc87540a47fba4. Leídos #389,#407,R413,rutas,auth y handlers remotos antes de editar. Instrucciones del proyecto recibidas; no usar HEAD/índice local heredado.
+
+CI padre: cinco workflows success: push52466303508/52466303330 y PR52466309654/52466309623/52466309656. Log de mongo-privileges push releído y marcador FP_RECIBO_CIERRE_SESION_SOLO_LECTURA_R413 confirmado. No remedia por sí mismo causa del timeout histórico. #407 sigue abierto actualizado2026-10-21 sin evidencia externa nueva.
+
+## Implementado
+GET /conversaciones/sesiones/:sesionId/cierres/recibos/:clave en router personal, detrás de auth y entitlement existentes. Política private,no-store antes de ambos para cubrir también rechazo. Handler sólo usa req.personalAuth verificado; no acepta dueño por body/query/headers. Valida sesión UUIDv4 y clave original, rechaza query adicional y cuerpo con datos.
+Consulta predeterminada exige conexión Mongo activa y monta gestor snapshot/majority+repositorio transaccional sobre colección existente; no abre conexión nueva ni provisiona índices/colecciones. No guard/INSERT/UPDATE/DELETE, no POST nuevo. Errores desconocidos/driver/corrupción se presentan503 sin texto interno;404 significa NO_VERIFICADO, conserva clave, nunca NO_APLICADA ni autorización para reenviar. Respuesta privada incluye únicamente resumen ya validado del servicio.
+No se despliega ruta parcial: queda en GitHub, no Render. Sesiones todavía no tienen aquí flujo HTTP de emisión/cierre ni interfaz integrada; recibos disponibles sólo cuando existe evidencia legítima original. No inventar ni crear históricos para hacerla funcionar.
+
+## Pruebas y límites
+22/22pass,0fail/cancelled/skipped,307.355877ms: reciboCierreSesionPersonal.handler,cierreSesionConversacionalPersonal y repositorioSesionTransaccionalPersonal.
+Cinco casos nuevos: GET real local delega identidad fija y POST404; sin auth no consulta aunque envíe dueño por header; query/ID/clave inválidos400 sin IO;404/503/500/error desconocido sin secretos ni caché; montaje real exige auth+entitlement antes de GET y no-cache antes de auth.
+HTTP fixture usa identidad sintética confiable e inyección de consulta; NO prueba JWT real+Mongo en esta ruta. Servicio nativo R413 padre sí verificó lectura sin alterar BSON/contexto; no confundir esa prueba con end-to-end de nuevo endpoint. No hay Mongo local. CI del SHA exacto nuevo todavía debe verificarse.
+
+## Continuidad y aceptación pendiente
+Primero revisar CI del SHA de este checkpoint (pieR414 del PR). Conservar fallo y causa demostrada; no retry ciego, modificar casos/autenticación/budgets/gates para buscar verde.
+Siguiente bloque: ensayo ruta real con JWT, entitlement, Mongo con credencial app, consulta propia/ajena, ausencia/corrupción, headers no-cache en401/403 y evidencia cero escrituras. Añadir prueba de cuerpo GET no vacío sin depender de fetch que prohíbe GET con body. Después recuperación UI durable con clave original y sin POST automático; completar emisión/cierre HTTP e integración de captura/turnos/recibos. Pendientes presupuesto total transaccional, multiproceso y diagnóstico fundamentado del timeout.
+Gasto inteligente revisado antes, no duplicar. #407/custodio independiente real, backup durable/retención/acceso, restauración aislada RPO/RTO, roles/índices productivos y seguridad/aislamiento/migración/dispositivos siguen bloqueando liberación. No certificaciones externas ni garantías absolutas.
+Sólo handler,rutas,test y checkpoint personales; publicar árbol/padre remoto y expected_sha/force:false. No merge feature,main,Empresarial,Blushéa,Render,datos reales,borrados/restauraciones destructivas,costos/servicios nuevos. No contar commits como bloques completos ni afirmar ruta end-to-end aprobada antes de evidencia.

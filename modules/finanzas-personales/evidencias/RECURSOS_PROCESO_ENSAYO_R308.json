@@ -1,0 +1,4962 @@
+{
+  "version": 1,
+  "lote": "r308",
+  "fechaColombia": "2026-12-19",
+  "scope": "Observabilidad del ensayo de Finanzas Personales; sin cambio financiero",
+  "fuente": {
+    "sha": "1898f2c90a50b856968dee30cb0183862252b97a",
+    "tree": "1ade511e14b93944f8f600510baff8d6ad5d76c5",
+    "parent": "9f4580fbdf3a66844e20aa03c7caabee136a6ebf",
+    "branch": "integration/fp-hormiga-clasificacion-credito-v81",
+    "base": "feature/finanzas-personales",
+    "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e"
+  },
+  "plan": "RECURSOS_PROCESO_ENSAYO_V81.md",
+  "pr": 389,
+  "issue407": {
+    "estado": "open",
+    "comentarios": 4,
+    "actualizado": "2026-10-21T00:54:19Z"
+  },
+  "localVersionadaEnFuente": {
+    "nuevos": 20,
+    "baseline": {
+      "pass": 21,
+      "durationMs": 658.037953
+    },
+    "dirigidos": {
+      "pass": 41,
+      "durationMs": 977.779391
+    },
+    "modulo": {
+      "tests": 4041,
+      "pass": 4032,
+      "skip": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "durationMs": 230740.314808
+    },
+    "ciPersonal": {
+      "pass": 349,
+      "skip": 4,
+      "fail": 0,
+      "durationMs": 6666.791428
+    }
+  },
+  "CI": {
+    "runs": [
+      {
+        "id": 50468102858,
+        "name": "Finanzas Personales V81 - Precision e Integridad",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1
+      },
+      {
+        "id": 50468102845,
+        "name": "GRUK Finanzas Personales - Seguridad y Pruebas",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1
+      }
+    ],
+    "jobs": [
+      {
+        "id": 155722738204,
+        "name": "probar-parches-http-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 155722738306,
+        "name": "probar-parche-proxy-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 155722738337,
+        "name": "mongo-privileges-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 155722738341,
+        "name": "test-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 155722738398,
+        "name": "mongo-integration-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 155722738455,
+        "name": "evaluar-remediacion-restante-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 155722738466,
+        "name": "browser-recuperacion-personal-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 155722738542,
+        "name": "redis-integration-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 155722738018,
+        "name": "auditoria-desarrollo",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 155722738244,
+        "name": "pruebas-financieras",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 155722738257,
+        "name": "auditoria-dependencias",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 155722738286,
+        "name": "concurrencia-mongo",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "modulo": {
+      "tests": 4041,
+      "pass": 4032,
+      "skip": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "durationMs": 176955.505417
+    },
+    "nucleo": {
+      "pass": 85,
+      "durationMs": 321.374795
+    },
+    "contratos": {
+      "pass": 61,
+      "durationMs": 370.209059
+    },
+    "ciPersonal": {
+      "pass": 349,
+      "skip": 4,
+      "fail": 0,
+      "durationMs": 2215.152912
+    },
+    "mongo": {
+      "pass": 117,
+      "fail": 0,
+      "cancelled": 0,
+      "durationMs": 136757.165514
+    },
+    "backend": {
+      "pass": 33,
+      "fail": 0,
+      "cancelled": 0,
+      "durationMs": 94844.279576
+    },
+    "chromium": {
+      "pass": 18,
+      "fail": 0,
+      "durationMs": 142333.100225
+    },
+    "auditoria": {
+      "produccion": 0,
+      "moderadasDesarrollo": 2
+    }
+  },
+  "protegido": {
+    "backendBlob": "bb3c9bdcd09fb02f2467a2582301ae3d7b838fb4",
+    "normalizadorBlob": "2976b7e2a80bcfabec94bcd585d6f4e6227a199a",
+    "normalizadoBytes": 274154,
+    "normalizadoSHA256": "dcd4fd3345adfa8217f6184972b42cfbe84a97d80397fdda972ff8dee5ed7c7d",
+    "casos": 32,
+    "concurrencia": 2,
+    "timeoutMs": 120000,
+    "gatesCuotasCasosSinCambios": true
+  },
+  "perfil": {
+    "jobId": 155722738337,
+    "eventos": 70,
+    "todosDisponibles": true,
+    "shaCoincidente": true,
+    "corteFinal": {
+      "version": 1,
+      "tipo": "CORTE",
+      "causa": "FIN",
+      "shaFuente": "1898f2c90a50b856968dee30cb0183862252b97a",
+      "secuencia": 70,
+      "ms": 94407.93562599999,
+      "limiteEnsayoMs": 120000,
+      "concurrenciaEsperada": 2,
+      "abortado": false,
+      "emisionFallida": false,
+      "registrados": 32,
+      "maxCasosActivos": 2,
+      "estados": {
+        "EN_COLA": 0,
+        "EN_CURSO": 0,
+        "TERMINADO": 32,
+        "ERROR": 0,
+        "CANCELADO": 0
+      },
+      "casos": [
+        {
+          "nombre": "CONTEXTO_RETIRO_DEUDA",
+          "estado": "TERMINADO",
+          "registradoMs": 5930.208796,
+          "iniciadoMs": 5930.620504,
+          "finalizadoMs": 16533.109499,
+          "colaMs": 0.4117080000005444,
+          "ejecucionMs": 10602.488994999998
+        },
+        {
+          "nombre": "RESTAURACION",
+          "estado": "TERMINADO",
+          "registradoMs": 16534.246116,
+          "iniciadoMs": 16534.387748999998,
+          "finalizadoMs": 24860.046163,
+          "colaMs": 0.14163299999927403,
+          "ejecucionMs": 8325.658414000001
+        },
+        {
+          "nombre": "CIERRE",
+          "estado": "TERMINADO",
+          "registradoMs": 24860.855377999997,
+          "iniciadoMs": 24861.011633,
+          "finalizadoMs": 30922.548218,
+          "colaMs": 0.15625500000169268,
+          "ejecucionMs": 6061.536585000002
+        },
+        {
+          "nombre": "COPIA_IMPUTACION_APLICADA",
+          "estado": "TERMINADO",
+          "registradoMs": 30923.263422,
+          "iniciadoMs": 30923.38874,
+          "finalizadoMs": 35462.053039,
+          "colaMs": 0.125317999998515,
+          "ejecucionMs": 4538.664299
+        },
+        {
+          "nombre": "COPIA_IMPUTACION_NO_APLICADA",
+          "estado": "TERMINADO",
+          "registradoMs": 35462.687782,
+          "iniciadoMs": 35462.828473,
+          "finalizadoMs": 40098.385581999995,
+          "colaMs": 0.1406910000005155,
+          "ejecucionMs": 4635.557108999994
+        },
+        {
+          "nombre": "CALENDARIO_HTTP_INCIERTO_Y_RECHAZO_ANTIGUO",
+          "estado": "TERMINADO",
+          "registradoMs": 40098.862397,
+          "iniciadoMs": 40098.97079,
+          "finalizadoMs": 45941.212045,
+          "colaMs": 0.10839300000225194,
+          "ejecucionMs": 5842.241255000001
+        },
+        {
+          "nombre": "CUENTA_POR_COBRAR_DECLARADA_VISIBLE_SIN_CAJA",
+          "estado": "TERMINADO",
+          "registradoMs": 45941.867438,
+          "iniciadoMs": 45942.020467999995,
+          "finalizadoMs": 56947.547181,
+          "colaMs": 0.15302999999403255,
+          "ejecucionMs": 11005.526713000007
+        },
+        {
+          "nombre": "APROBACION_CONTEXTO_PROPIO_RESPUESTA_PERDIDA_SIN_REPETIR_CAJA",
+          "estado": "TERMINADO",
+          "registradoMs": 56948.053871,
+          "iniciadoMs": 56948.261233,
+          "finalizadoMs": 57809.269142,
+          "colaMs": 0.20736200000101235,
+          "ejecucionMs": 861.0079089999999
+        },
+        {
+          "nombre": "CAPTURA_CONTEXTO_PRIVADO_RESPUESTA_PERDIDA_SIN_APROBACION",
+          "estado": "TERMINADO",
+          "registradoMs": 57809.905898,
+          "iniciadoMs": 57810.04708,
+          "finalizadoMs": 58498.654136,
+          "colaMs": 0.14118199999938952,
+          "ejecucionMs": 688.6070560000007
+        },
+        {
+          "nombre": "COPIA_CAPTURA_SIN_REINTERPRETAR_NI_APROBAR",
+          "estado": "TERMINADO",
+          "registradoMs": 58499.136379999996,
+          "iniciadoMs": 58499.25626,
+          "finalizadoMs": 61841.59518,
+          "colaMs": 0.1198800000056508,
+          "ejecucionMs": 3342.3389199999947
+        },
+        {
+          "nombre": "CALENDARIO_CONTEXTO_MINIMIZADO_LEGADO_Y_RESPUESTA_PERDIDA",
+          "estado": "TERMINADO",
+          "registradoMs": 61843.173968999996,
+          "iniciadoMs": 61843.49398,
+          "finalizadoMs": 62742.671405,
+          "colaMs": 0.32001100000343286,
+          "ejecucionMs": 899.1774250000017
+        },
+        {
+          "nombre": "RECEPCION_CALENDARIO_CONTEXTO_ORIGINAL_RESPUESTA_PERDIDA",
+          "estado": "TERMINADO",
+          "registradoMs": 62743.222391999996,
+          "iniciadoMs": 62743.401700999995,
+          "finalizadoMs": 63880.170185999996,
+          "colaMs": 0.17930899999919347,
+          "ejecucionMs": 1136.7684850000005
+        },
+        {
+          "nombre": "REGISTRO_ORIGINAL_CONTEXTO_PRIVADO_RESPUESTA_PERDIDA",
+          "estado": "TERMINADO",
+          "registradoMs": 63880.689124,
+          "iniciadoMs": 63880.916966,
+          "finalizadoMs": 65455.802591,
+          "colaMs": 0.22784200000023702,
+          "ejecucionMs": 1574.8856250000026
+        },
+        {
+          "nombre": "AUDITORIA_MOVIMIENTO_LECTURA_PAGINADA_Y_CAMBIO_CADENA",
+          "estado": "TERMINADO",
+          "registradoMs": 65456.283583,
+          "iniciadoMs": 65456.519828000004,
+          "finalizadoMs": 67344.998057,
+          "colaMs": 0.2362450000073295,
+          "ejecucionMs": 1888.4782290000003
+        },
+        {
+          "nombre": "CONTEXTO_COMPENSACION_CAJA_CORREGIR_ANULAR_RESTAURAR",
+          "estado": "TERMINADO",
+          "registradoMs": 67345.522043,
+          "iniciadoMs": 67345.71974,
+          "finalizadoMs": 69255.70400499999,
+          "colaMs": 0.19769699999596924,
+          "ejecucionMs": 1909.9842649999919
+        },
+        {
+          "nombre": "CONTEXTO_CONCILIACION_RECIBO_NO_REPONE_SALDO_TRAS_GASTO",
+          "estado": "TERMINADO",
+          "registradoMs": 69256.217726,
+          "iniciadoMs": 69256.683325,
+          "finalizadoMs": 70376.234411,
+          "colaMs": 0.4655990000028396,
+          "ejecucionMs": 1119.5510859999922
+        },
+        {
+          "nombre": "CONTEXTO_CUENTAS_RECIBO_TRAS_RESPUESTA_PERDIDA_SIN_DUPLICAR_CAJA",
+          "estado": "TERMINADO",
+          "registradoMs": 70376.780871,
+          "iniciadoMs": 70376.902213,
+          "finalizadoMs": 71549.614864,
+          "colaMs": 0.121341999998549,
+          "ejecucionMs": 1172.712651000009
+        },
+        {
+          "nombre": "ARCHIVO_DIARIO_MANUAL_CAPACIDAD",
+          "estado": "TERMINADO",
+          "registradoMs": 71550.150298,
+          "iniciadoMs": 71550.286722,
+          "finalizadoMs": 82961.634496,
+          "colaMs": 0.13642400001117494,
+          "ejecucionMs": 11411.347773999994
+        },
+        {
+          "nombre": "REVISION_FUENTES_META_AMBIGUAS_SIN_REPARAR",
+          "estado": "TERMINADO",
+          "registradoMs": 71551.145121,
+          "iniciadoMs": 71551.225331,
+          "finalizadoMs": 72405.14781,
+          "colaMs": 0.08021000000007916,
+          "ejecucionMs": 853.9224790000007
+        },
+        {
+          "nombre": "AUDITORIA_META_MINIMIZA_PEER_Y_MUESTRA_CONTEXTO_PROPIO",
+          "estado": "TERMINADO",
+          "registradoMs": 72405.621951,
+          "iniciadoMs": 72405.732718,
+          "finalizadoMs": 73640.57302,
+          "colaMs": 0.11076700000558048,
+          "ejecucionMs": 1234.8403019999969
+        },
+        {
+          "nombre": "ADOPCION_META_ANTIGUA_CONSERVA_ESTADO_Y_RESPUESTA",
+          "estado": "TERMINADO",
+          "registradoMs": 73641.018198,
+          "iniciadoMs": 73641.116305,
+          "finalizadoMs": 75317.305766,
+          "colaMs": 0.09810699999798089,
+          "ejecucionMs": 1676.1894610000018
+        },
+        {
+          "nombre": "CICLO_META_CONSERVA_ORIGINAL_Y_RECUPERA_RESPUESTA",
+          "estado": "TERMINADO",
+          "registradoMs": 75317.796973,
+          "iniciadoMs": 75317.92794,
+          "finalizadoMs": 77653.425545,
+          "colaMs": 0.13096699999005068,
+          "ejecucionMs": 2335.4976050000114
+        },
+        {
+          "nombre": "META_DECLARADA_RECUPERA_RESPUESTA_SIN_MOVER_CAJA",
+          "estado": "TERMINADO",
+          "registradoMs": 77654.104805,
+          "iniciadoMs": 77654.246628,
+          "finalizadoMs": 79261.319066,
+          "colaMs": 0.1418229999981122,
+          "ejecucionMs": 1607.0724380000029
+        },
+        {
+          "nombre": "BORRADOR_DESCARTADO_RESTAURADO_SIN_APROBAR",
+          "estado": "TERMINADO",
+          "registradoMs": 79261.873208,
+          "iniciadoMs": 79262.022733,
+          "finalizadoMs": 80956.372421,
+          "colaMs": 0.14952500000072177,
+          "ejecucionMs": 1694.3496879999875
+        },
+        {
+          "nombre": "CONTROL_PERSISTENCIA_IGNORADA_Y_CONFIRMACION_MANUAL",
+          "estado": "TERMINADO",
+          "registradoMs": 80956.883057,
+          "iniciadoMs": 80957.012502,
+          "finalizadoMs": 84075.93651099999,
+          "colaMs": 0.1294449999986682,
+          "ejecucionMs": 3118.924008999995
+        },
+        {
+          "nombre": "MOVIMIENTO_MANUAL_EN_VUELO_CAMBIO_SESION",
+          "estado": "TERMINADO",
+          "registradoMs": 84076.470563,
+          "iniciadoMs": 84076.58843999999,
+          "finalizadoMs": 85879.388546,
+          "colaMs": 0.11787699999695178,
+          "ejecucionMs": 1802.8001060000097
+        },
+        {
+          "nombre": "SOCKET_REVOCACION_Y_VENCIMIENTO",
+          "estado": "TERMINADO",
+          "registradoMs": 85879.867115,
+          "iniciadoMs": 85879.967385,
+          "finalizadoMs": 89513.444121,
+          "colaMs": 0.10026999999536201,
+          "ejecucionMs": 3633.476735999997
+        },
+        {
+          "nombre": "LEGADO_MANUAL_ACTIVA",
+          "estado": "TERMINADO",
+          "registradoMs": 85880.805133,
+          "iniciadoMs": 85880.897061,
+          "finalizadoMs": 88086.22045,
+          "colaMs": 0.09192799999436829,
+          "ejecucionMs": 2205.3233889999974
+        },
+        {
+          "nombre": "LEGADO_MANUAL_ANULADA",
+          "estado": "TERMINADO",
+          "registradoMs": 85881.380907,
+          "iniciadoMs": 88086.786049,
+          "finalizadoMs": 90426.561483,
+          "colaMs": 2205.4051420000033,
+          "ejecucionMs": 2339.7754339999956
+        },
+        {
+          "nombre": "LEGADO_MANUAL_CORREGIDA",
+          "estado": "TERMINADO",
+          "registradoMs": 85881.444773,
+          "iniciadoMs": 89514.086024,
+          "finalizadoMs": 92821.116835,
+          "colaMs": 3632.641251000008,
+          "ejecucionMs": 3307.0308109999896
+        },
+        {
+          "nombre": "CONSTANCIA_HISTORICA_ANULADA",
+          "estado": "TERMINADO",
+          "registradoMs": 85881.670462,
+          "iniciadoMs": 90427.136256,
+          "finalizadoMs": 92964.671002,
+          "colaMs": 4545.465794000003,
+          "ejecucionMs": 2537.534746000005
+        },
+        {
+          "nombre": "CONSTANCIA_HISTORICA_CORREGIDA",
+          "estado": "TERMINADO",
+          "registradoMs": 85881.706296,
+          "iniciadoMs": 92821.962024,
+          "finalizadoMs": 94365.59955,
+          "colaMs": 6940.255727999989,
+          "ejecucionMs": 1543.637526000006
+        }
+      ],
+      "fases": [
+        {
+          "nombre": "PREPARACION",
+          "inicioMs": 0.07659499999999753,
+          "finMs": 5929.728876,
+          "duracionMs": 5929.652281000001
+        },
+        {
+          "nombre": "LIMPIEZA",
+          "inicioMs": 94366.549446,
+          "finMs": 94407.486792,
+          "duracionMs": 40.93734599999152
+        }
+      ],
+      "http": {
+        "duracionObservadaMs": 94414.446341,
+        "iniciadas": 6546,
+        "terminadas": 6546,
+        "pendientesAlCorte": 0,
+        "maxPendientes": 12,
+        "grupos": [
+          {
+            "grupo": "GET OTRA_API",
+            "solicitudes": 1093,
+            "sumaMs": 28757.624373000202,
+            "maxMs": 353.7397259999998,
+            "p50Ms": 18.292513000000326,
+            "p95Ms": 70.40780099999392,
+            "estados": {
+              "2xx": 1061,
+              "CERRADA": 14,
+              "4xx": 18
+            }
+          },
+          {
+            "grupo": "GET RESUMEN",
+            "solicitudes": 183,
+            "sumaMs": 23528.757452999947,
+            "maxMs": 342.48460100000375,
+            "p50Ms": 113.74588700000095,
+            "p95Ms": 229.1222529999941,
+            "estados": {
+              "2xx": 161,
+              "CERRADA": 20,
+              "4xx": 2
+            }
+          },
+          {
+            "grupo": "GET HOME",
+            "solicitudes": 183,
+            "sumaMs": 21809.86133000003,
+            "maxMs": 327.1702409999998,
+            "p50Ms": 107.7011349999957,
+            "p95Ms": 204.72134599999117,
+            "estados": {
+              "2xx": 166,
+              "CERRADA": 16,
+              "4xx": 1
+            }
+          },
+          {
+            "grupo": "GET ESTATICO",
+            "solicitudes": 3961,
+            "sumaMs": 17830.408637000033,
+            "maxMs": 43.94807000000219,
+            "p50Ms": 3.2729719999915687,
+            "p95Ms": 12.194101000000956,
+            "estados": {
+              "5xx": 1,
+              "2xx": 3960
+            }
+          },
+          {
+            "grupo": "GET PATRIMONIO",
+            "solicitudes": 183,
+            "sumaMs": 17557.235103000028,
+            "maxMs": 248.3659469999984,
+            "p50Ms": 85.35856999999851,
+            "p95Ms": 156.97920200000226,
+            "estados": {
+              "2xx": 170,
+              "CERRADA": 12,
+              "4xx": 1
+            }
+          },
+          {
+            "grupo": "POST LOGIN",
+            "solicitudes": 79,
+            "sumaMs": 14470.570654999956,
+            "maxMs": 305.36726700000145,
+            "p50Ms": 180.5664950000064,
+            "p95Ms": 210.2846499999996,
+            "estados": {
+              "2xx": 78,
+              "4xx": 1
+            }
+          },
+          {
+            "grupo": "POST REGISTRO",
+            "solicitudes": 48,
+            "sumaMs": 8908.686629,
+            "maxMs": 203.64533200000005,
+            "p50Ms": 184.24422700000014,
+            "p95Ms": 195.35804899999994,
+            "estados": {
+              "2xx": 48
+            }
+          },
+          {
+            "grupo": "GET DIARIO",
+            "solicitudes": 183,
+            "sumaMs": 5816.5535440000285,
+            "maxMs": 216.6728210000001,
+            "p50Ms": 26.248285000008764,
+            "p95Ms": 61.99549499999557,
+            "estados": {
+              "2xx": 181,
+              "4xx": 1,
+              "CERRADA": 1
+            }
+          },
+          {
+            "grupo": "GET PRESTAMOS",
+            "solicitudes": 297,
+            "sumaMs": 4521.059078999966,
+            "maxMs": 115.27526600000056,
+            "p50Ms": 12.650963000007323,
+            "p95Ms": 28.663204999997106,
+            "estados": {
+              "4xx": 17,
+              "2xx": 279,
+              "CERRADA": 1
+            }
+          },
+          {
+            "grupo": "GET INTEGRIDAD",
+            "solicitudes": 181,
+            "sumaMs": 2537.4128379999465,
+            "maxMs": 40.270440000000235,
+            "p50Ms": 12.81766300000163,
+            "p95Ms": 23.11573600000702,
+            "estados": {
+              "2xx": 180,
+              "4xx": 1
+            }
+          },
+          {
+            "grupo": "POST TRANSACCIONES",
+            "solicitudes": 52,
+            "sumaMs": 1231.6507299999685,
+            "maxMs": 64.78834900000948,
+            "p50Ms": 22.45483200000308,
+            "p95Ms": 49.48754599998938,
+            "estados": {
+              "2xx": 50,
+              "4xx": 2
+            }
+          },
+          {
+            "grupo": "POST OTRA_API",
+            "solicitudes": 42,
+            "sumaMs": 985.0860650000359,
+            "maxMs": 79.90811499999836,
+            "p50Ms": 16.447805000003427,
+            "p95Ms": 51.867224999994505,
+            "estados": {
+              "2xx": 36,
+              "4xx": 4,
+              "5xx": 2
+            }
+          },
+          {
+            "grupo": "POST PRESTAMOS",
+            "solicitudes": 29,
+            "sumaMs": 510.4539979999936,
+            "maxMs": 47.99513399999705,
+            "p50Ms": 15.516896000000997,
+            "p95Ms": 37.085102999999435,
+            "estados": {
+              "5xx": 8,
+              "2xx": 20,
+              "4xx": 1
+            }
+          },
+          {
+            "grupo": "PATCH TRANSACCIONES",
+            "solicitudes": 9,
+            "sumaMs": 411.252862999987,
+            "maxMs": 114.884825000001,
+            "p50Ms": 29.963633000006666,
+            "p95Ms": 114.884825000001,
+            "estados": {
+              "2xx": 8,
+              "4xx": 1
+            }
+          },
+          {
+            "grupo": "GET TRANSACCIONES",
+            "solicitudes": 15,
+            "sumaMs": 205.8389409999836,
+            "maxMs": 31.045494999998482,
+            "p50Ms": 13.85363000000143,
+            "p95Ms": 31.045494999998482,
+            "estados": {
+              "2xx": 11,
+              "4xx": 4
+            }
+          },
+          {
+            "grupo": "DELETE TRANSACCIONES",
+            "solicitudes": 4,
+            "sumaMs": 197.16219599999022,
+            "maxMs": 80.96914599998854,
+            "p50Ms": 26.538971000001766,
+            "p95Ms": 80.96914599998854,
+            "estados": {
+              "2xx": 4
+            }
+          },
+          {
+            "grupo": "PATCH PRESTAMOS",
+            "solicitudes": 3,
+            "sumaMs": 30.020895999994536,
+            "maxMs": 16.048800999997184,
+            "p50Ms": 7.1416709999975865,
+            "p95Ms": 16.048800999997184,
+            "estados": {
+              "4xx": 1,
+              "2xx": 1,
+              "5xx": 1
+            }
+          },
+          {
+            "grupo": "DELETE PRESTAMOS",
+            "solicitudes": 1,
+            "sumaMs": 26.67093400000067,
+            "maxMs": 26.67093400000067,
+            "p50Ms": 26.67093400000067,
+            "p95Ms": 26.67093400000067,
+            "estados": {
+              "2xx": 1
+            }
+          }
+        ]
+      },
+      "recursosProceso": {
+        "version": 1,
+        "disponible": true,
+        "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+        "desdeInicioMs": 94408.210819,
+        "cpu": {
+          "usuarioUs": 71331840,
+          "sistemaUs": 2958617,
+          "totalUs": 74290457,
+          "nucleosEquivalentes": 0.78690673571211
+        },
+        "bucle": {
+          "activoMs": 47420.21017400013,
+          "ociosoMs": 46975.453829,
+          "fraccionActiva": 0.5023558091873055
+        },
+        "memoriaActualBytes": {
+          "rss": 385818624,
+          "heapTotal": 265113600,
+          "heapUsed": 152086592,
+          "external": 24932204,
+          "arrayBuffers": 21168510
+        },
+        "retrasoBucleMs": {
+          "muestras": 4572,
+          "resolucionMs": 20,
+          "minimo": 18.956288,
+          "maximo": 116.457471,
+          "media": 20.644535209098866,
+          "p50": 20.168703,
+          "p95": 23.412735,
+          "p99": 27.213823
+        },
+        "atribuyeCaso": false,
+        "incluyeObservador": true,
+        "certificaPruebas": false,
+        "autorizaProduccion": false
+      },
+      "certificaPruebas": false,
+      "autorizaProduccion": false,
+      "alcance": "Ensayo sintético. Cola y duración de callbacks no son CPU ni atribución causal; TAP determina aprobación."
+    },
+    "eventosMedidos": [
+      {
+        "secuencia": 1,
+        "tipo": "FASE_INICIO",
+        "ms": 0.09631400000000667,
+        "caso": null,
+        "estado": null,
+        "fase": "PREPARACION",
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 0.6180969999999775,
+          "cpu": {
+            "usuarioUs": 511,
+            "sistemaUs": 71,
+            "totalUs": 582,
+            "nucleosEquivalentes": 0.9415997812641401
+          },
+          "bucle": {
+            "activoMs": 0,
+            "ociosoMs": 0,
+            "fraccionActiva": 0
+          },
+          "memoriaActualBytes": {
+            "rss": 138928128,
+            "heapTotal": 83996672,
+            "heapUsed": 60957088,
+            "external": 21821604,
+            "arrayBuffers": 18313174
+          },
+          "retrasoBucleMs": {
+            "muestras": 0,
+            "resolucionMs": 20,
+            "minimo": null,
+            "maximo": null,
+            "media": null,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 2,
+        "tipo": "FASE_FIN",
+        "ms": 5929.7409450000005,
+        "caso": null,
+        "estado": null,
+        "fase": "PREPARACION",
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 5930.143058000001,
+          "cpu": {
+            "usuarioUs": 9435847,
+            "sistemaUs": 60974,
+            "totalUs": 9496821,
+            "nucleosEquivalentes": 1.6014488870025503
+          },
+          "bucle": {
+            "activoMs": 705.149671999985,
+            "ociosoMs": 5212.502234,
+            "fraccionActiva": 0.11916038374697649
+          },
+          "memoriaActualBytes": {
+            "rss": 199819264,
+            "heapTotal": 115396608,
+            "heapUsed": 92818192,
+            "external": 22338441,
+            "arrayBuffers": 18609347
+          },
+          "retrasoBucleMs": {
+            "muestras": 287,
+            "resolucionMs": 20,
+            "minimo": 19.185664,
+            "maximo": 116.457471,
+            "media": 20.564232027874564,
+            "p50": 20.070399,
+            "p95": 20.561919,
+            "p99": 21.676031
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 3,
+        "tipo": "CASO_INICIO",
+        "ms": 5930.640704,
+        "caso": "CONTEXTO_RETIRO_DEUDA",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 5931.042077,
+          "cpu": {
+            "usuarioUs": 9436741,
+            "sistemaUs": 60975,
+            "totalUs": 9497716,
+            "nucleosEquivalentes": 1.6013570426065955
+          },
+          "bucle": {
+            "activoMs": 705.9984850001201,
+            "ociosoMs": 5212.502234,
+            "fraccionActiva": 0.11928671103032197
+          },
+          "memoriaActualBytes": {
+            "rss": 199819264,
+            "heapTotal": 115396608,
+            "heapUsed": 92859360,
+            "external": 22338441,
+            "arrayBuffers": 18609347
+          },
+          "retrasoBucleMs": {
+            "muestras": 287,
+            "resolucionMs": 20,
+            "minimo": 19.185664,
+            "maximo": 116.457471,
+            "media": 20.564232027874564,
+            "p50": 20.070399,
+            "p95": 20.561919,
+            "p99": 21.676031
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 4,
+        "tipo": "CASO_FIN",
+        "ms": 16533.156629999998,
+        "caso": "CONTEXTO_RETIRO_DEUDA",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 16533.562970000003,
+          "cpu": {
+            "usuarioUs": 17930325,
+            "sistemaUs": 470319,
+            "totalUs": 18400644,
+            "nucleosEquivalentes": 1.1129267196301122
+          },
+          "bucle": {
+            "activoMs": 6462.4992050000565,
+            "ociosoMs": 10058.530279,
+            "fraccionActiva": 0.39116806923313846
+          },
+          "memoriaActualBytes": {
+            "rss": 325128192,
+            "heapTotal": 222892032,
+            "heapUsed": 188367208,
+            "external": 27073101,
+            "arrayBuffers": 23318239
+          },
+          "retrasoBucleMs": {
+            "muestras": 803,
+            "resolucionMs": 20,
+            "minimo": 19.070976,
+            "maximo": 116.457471,
+            "media": 20.554115666251555,
+            "p50": 20.070399,
+            "p95": 22.413311,
+            "p99": 25.739263
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 5,
+        "tipo": "CASO_INICIO",
+        "ms": 16534.405985999998,
+        "caso": "RESTAURACION",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 16534.806648,
+          "cpu": {
+            "usuarioUs": 17931565,
+            "sistemaUs": 470321,
+            "totalUs": 18401886,
+            "nucleosEquivalentes": 1.11291812427851
+          },
+          "bucle": {
+            "activoMs": 6463.735021000086,
+            "ociosoMs": 10058.530279,
+            "fraccionActiva": 0.39121360803957383
+          },
+          "memoriaActualBytes": {
+            "rss": 325128192,
+            "heapTotal": 222892032,
+            "heapUsed": 188421024,
+            "external": 27073101,
+            "arrayBuffers": 23318239
+          },
+          "retrasoBucleMs": {
+            "muestras": 803,
+            "resolucionMs": 20,
+            "minimo": 19.070976,
+            "maximo": 116.457471,
+            "media": 20.554115666251555,
+            "p50": 20.070399,
+            "p95": 22.413311,
+            "p99": 25.739263
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 6,
+        "tipo": "CASO_FIN",
+        "ms": 24860.06454,
+        "caso": "RESTAURACION",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 24860.468967,
+          "cpu": {
+            "usuarioUs": 23627995,
+            "sistemaUs": 731598,
+            "totalUs": 24359593,
+            "nucleosEquivalentes": 0.9798525133349307
+          },
+          "bucle": {
+            "activoMs": 10465.145821999984,
+            "ociosoMs": 14382.798403,
+            "fraccionActiva": 0.4211674707266448
+          },
+          "memoriaActualBytes": {
+            "rss": 417546240,
+            "heapTotal": 308064256,
+            "heapUsed": 273753024,
+            "external": 31168614,
+            "arrayBuffers": 27413263
+          },
+          "retrasoBucleMs": {
+            "muestras": 1209,
+            "resolucionMs": 20,
+            "minimo": 19.070976,
+            "maximo": 116.457471,
+            "media": 20.542005783291977,
+            "p50": 20.086783,
+            "p95": 22.544383,
+            "p99": 25.853951
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 7,
+        "tipo": "CASO_INICIO",
+        "ms": 24861.026144,
+        "caso": "CIERRE",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 24861.426956,
+          "cpu": {
+            "usuarioUs": 23628948,
+            "sistemaUs": 731600,
+            "totalUs": 24360548,
+            "nucleosEquivalentes": 0.9798531694545747
+          },
+          "bucle": {
+            "activoMs": 10466.165141999947,
+            "ociosoMs": 14382.798403,
+            "fraccionActiva": 0.4211912147984106
+          },
+          "memoriaActualBytes": {
+            "rss": 417546240,
+            "heapTotal": 308064256,
+            "heapUsed": 273795728,
+            "external": 31168614,
+            "arrayBuffers": 27413263
+          },
+          "retrasoBucleMs": {
+            "muestras": 1209,
+            "resolucionMs": 20,
+            "minimo": 19.070976,
+            "maximo": 116.457471,
+            "media": 20.542005783291977,
+            "p50": 20.086783,
+            "p95": 22.544383,
+            "p99": 25.853951
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 8,
+        "tipo": "CASO_FIN",
+        "ms": 30922.585675,
+        "caso": "CIERRE",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 30922.994198,
+          "cpu": {
+            "usuarioUs": 27529385,
+            "sistemaUs": 912670,
+            "totalUs": 28442055,
+            "nucleosEquivalentes": 0.9197704083209233
+          },
+          "bucle": {
+            "activoMs": 13080.71150000006,
+            "ociosoMs": 17829.767379,
+            "fraccionActiva": 0.4231804868247067
+          },
+          "memoriaActualBytes": {
+            "rss": 377950208,
+            "heapTotal": 261099520,
+            "heapUsed": 102401608,
+            "external": 23213615,
+            "arrayBuffers": 19458800
+          },
+          "retrasoBucleMs": {
+            "muestras": 1502,
+            "resolucionMs": 20,
+            "minimo": 19.070976,
+            "maximo": 116.457471,
+            "media": 20.56673593608522,
+            "p50": 20.103167,
+            "p95": 22.872063,
+            "p99": 26.525695
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 9,
+        "tipo": "CASO_INICIO",
+        "ms": 30923.461499999998,
+        "caso": "COPIA_IMPUTACION_APLICADA",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 30923.863253,
+          "cpu": {
+            "usuarioUs": 27530245,
+            "sistemaUs": 912673,
+            "totalUs": 28442918,
+            "nucleosEquivalentes": 0.9197724672139949
+          },
+          "bucle": {
+            "activoMs": 13081.558571999976,
+            "ociosoMs": 17829.767379,
+            "fraccionActiva": 0.4231962935765552
+          },
+          "memoriaActualBytes": {
+            "rss": 377950208,
+            "heapTotal": 261099520,
+            "heapUsed": 102462928,
+            "external": 23213615,
+            "arrayBuffers": 19458800
+          },
+          "retrasoBucleMs": {
+            "muestras": 1502,
+            "resolucionMs": 20,
+            "minimo": 19.070976,
+            "maximo": 116.457471,
+            "media": 20.56673593608522,
+            "p50": 20.103167,
+            "p95": 22.872063,
+            "p99": 26.525695
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 10,
+        "tipo": "CASO_FIN",
+        "ms": 35462.078287,
+        "caso": "COPIA_IMPUTACION_APLICADA",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 35462.481172,
+          "cpu": {
+            "usuarioUs": 30073702,
+            "sistemaUs": 1027735,
+            "totalUs": 31101437,
+            "nucleosEquivalentes": 0.8770237155474803
+          },
+          "bucle": {
+            "activoMs": 14889.43471100014,
+            "ociosoMs": 20560.519044,
+            "fraccionActiva": 0.4200128105639635
+          },
+          "memoriaActualBytes": {
+            "rss": 405737472,
+            "heapTotal": 288968704,
+            "heapUsed": 155249496,
+            "external": 25197090,
+            "arrayBuffers": 21441788
+          },
+          "retrasoBucleMs": {
+            "muestras": 1724,
+            "resolucionMs": 20,
+            "minimo": 19.070976,
+            "maximo": 116.457471,
+            "media": 20.562133828306266,
+            "p50": 20.103167,
+            "p95": 22.872063,
+            "p99": 26.623999
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 11,
+        "tipo": "CASO_INICIO",
+        "ms": 35462.839199,
+        "caso": "COPIA_IMPUTACION_NO_APLICADA",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 35463.238739,
+          "cpu": {
+            "usuarioUs": 30074452,
+            "sistemaUs": 1027738,
+            "totalUs": 31102190,
+            "nucleosEquivalentes": 0.8770262137901121
+          },
+          "bucle": {
+            "activoMs": 14890.175913999978,
+            "ociosoMs": 20560.519044,
+            "fraccionActiva": 0.42002493693398774
+          },
+          "memoriaActualBytes": {
+            "rss": 405737472,
+            "heapTotal": 288968704,
+            "heapUsed": 155292040,
+            "external": 25197090,
+            "arrayBuffers": 21441788
+          },
+          "retrasoBucleMs": {
+            "muestras": 1724,
+            "resolucionMs": 20,
+            "minimo": 19.070976,
+            "maximo": 116.457471,
+            "media": 20.562133828306266,
+            "p50": 20.103167,
+            "p95": 22.872063,
+            "p99": 26.623999
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 12,
+        "tipo": "CASO_FIN",
+        "ms": 40098.400184,
+        "caso": "COPIA_IMPUTACION_NO_APLICADA",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 40098.803128,
+          "cpu": {
+            "usuarioUs": 32664788,
+            "sistemaUs": 1130898,
+            "totalUs": 33795686,
+            "nucleosEquivalentes": 0.8428103425461423
+          },
+          "bucle": {
+            "activoMs": 16758.32430799996,
+            "ociosoMs": 23327.948069,
+            "fraccionActiva": 0.41805643963082173
+          },
+          "memoriaActualBytes": {
+            "rss": 433680384,
+            "heapTotal": 315478016,
+            "heapUsed": 209001760,
+            "external": 27197125,
+            "arrayBuffers": 23441314
+          },
+          "retrasoBucleMs": {
+            "muestras": 1951,
+            "resolucionMs": 20,
+            "minimo": 19.070976,
+            "maximo": 116.457471,
+            "media": 20.540094261404406,
+            "p50": 20.119551,
+            "p95": 22.642687,
+            "p99": 26.427391
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 13,
+        "tipo": "CASO_INICIO",
+        "ms": 40098.979222999995,
+        "caso": "CALENDARIO_HTTP_INCIERTO_Y_RECHAZO_ANTIGUO",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 40099.379112999995,
+          "cpu": {
+            "usuarioUs": 32665341,
+            "sistemaUs": 1130918,
+            "totalUs": 33796259,
+            "nucleosEquivalentes": 0.8428125259685988
+          },
+          "bucle": {
+            "activoMs": 16758.8894560001,
+            "ociosoMs": 23327.948069,
+            "fraccionActiva": 0.4180646439257884
+          },
+          "memoriaActualBytes": {
+            "rss": 433680384,
+            "heapTotal": 315478016,
+            "heapUsed": 209044144,
+            "external": 27197125,
+            "arrayBuffers": 23441314
+          },
+          "retrasoBucleMs": {
+            "muestras": 1951,
+            "resolucionMs": 20,
+            "minimo": 19.070976,
+            "maximo": 116.457471,
+            "media": 20.540094261404406,
+            "p50": 20.119551,
+            "p95": 22.642687,
+            "p99": 26.427391
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 14,
+        "tipo": "CASO_FIN",
+        "ms": 45941.223632,
+        "caso": "CALENDARIO_HTTP_INCIERTO_Y_RECHAZO_ANTIGUO",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 45941.629061,
+          "cpu": {
+            "usuarioUs": 35505917,
+            "sistemaUs": 1249672,
+            "totalUs": 36755589,
+            "nucleosEquivalentes": 0.8000497533772032
+          },
+          "bucle": {
+            "activoMs": 18777.74277699995,
+            "ociosoMs": 27151.361271,
+            "fraccionActiva": 0.4088419133405162
+          },
+          "memoriaActualBytes": {
+            "rss": 449945600,
+            "heapTotal": 331735040,
+            "heapUsed": 254837432,
+            "external": 29113286,
+            "arrayBuffers": 25356949
+          },
+          "retrasoBucleMs": {
+            "muestras": 2237,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.529672010728653,
+            "p50": 20.119551,
+            "p95": 22.577151,
+            "p99": 26.525695
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 15,
+        "tipo": "CASO_INICIO",
+        "ms": 45942.031144,
+        "caso": "CUENTA_POR_COBRAR_DECLARADA_VISIBLE_SIN_CAJA",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 45942.431033999994,
+          "cpu": {
+            "usuarioUs": 35506709,
+            "sistemaUs": 1249675,
+            "totalUs": 36756384,
+            "nucleosEquivalentes": 0.8000530919401762
+          },
+          "bucle": {
+            "activoMs": 18778.530018000165,
+            "ociosoMs": 27151.361271,
+            "fraccionActiva": 0.40885204582440343
+          },
+          "memoriaActualBytes": {
+            "rss": 449945600,
+            "heapTotal": 331735040,
+            "heapUsed": 254879504,
+            "external": 29113286,
+            "arrayBuffers": 25356949
+          },
+          "retrasoBucleMs": {
+            "muestras": 2237,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.529672010728653,
+            "p50": 20.119551,
+            "p95": 22.577151,
+            "p99": 26.525695
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 16,
+        "tipo": "CASO_FIN",
+        "ms": 56947.582322999995,
+        "caso": "CUENTA_POR_COBRAR_DECLARADA_VISIBLE_SIN_CAJA",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 56947.988162999995,
+          "cpu": {
+            "usuarioUs": 41213837,
+            "sistemaUs": 1538136,
+            "totalUs": 42751973,
+            "nucleosEquivalentes": 0.7507196369717698
+          },
+          "bucle": {
+            "activoMs": 23565.892515999993,
+            "ociosoMs": 33369.562932,
+            "fraccionActiva": 0.4139054009592156
+          },
+          "memoriaActualBytes": {
+            "rss": 405020672,
+            "heapTotal": 287051776,
+            "heapUsed": 159295512,
+            "external": 25458622,
+            "arrayBuffers": 21703769
+          },
+          "retrasoBucleMs": {
+            "muestras": 2775,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.515097184864864,
+            "p50": 20.119551,
+            "p95": 22.446079,
+            "p99": 26.427391
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 17,
+        "tipo": "CASO_INICIO",
+        "ms": 56948.284087,
+        "caso": "APROBACION_CONTEXTO_PROPIO_RESPUESTA_PERDIDA_SIN_REPETIR_CAJA",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 56948.684026999996,
+          "cpu": {
+            "usuarioUs": 41214529,
+            "sistemaUs": 1538136,
+            "totalUs": 42752665,
+            "nucleosEquivalentes": 0.7507226151131164
+          },
+          "bucle": {
+            "activoMs": 23566.576052000077,
+            "ociosoMs": 33369.562932,
+            "fraccionActiva": 0.4139124372065806
+          },
+          "memoriaActualBytes": {
+            "rss": 405020672,
+            "heapTotal": 287051776,
+            "heapUsed": 159346248,
+            "external": 25458622,
+            "arrayBuffers": 21703769
+          },
+          "retrasoBucleMs": {
+            "muestras": 2775,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.515097184864864,
+            "p50": 20.119551,
+            "p95": 22.446079,
+            "p99": 26.427391
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 18,
+        "tipo": "CASO_FIN",
+        "ms": 57809.28091,
+        "caso": "APROBACION_CONTEXTO_PROPIO_RESPUESTA_PERDIDA_SIN_REPETIR_CAJA",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 57809.683533999996,
+          "cpu": {
+            "usuarioUs": 41798183,
+            "sistemaUs": 1561195,
+            "totalUs": 43359378,
+            "nucleosEquivalentes": 0.750036591611832
+          },
+          "bucle": {
+            "activoMs": 23978.283234000046,
+            "ociosoMs": 33818.867335,
+            "fraccionActiva": 0.4148696431906971
+          },
+          "memoriaActualBytes": {
+            "rss": 411631616,
+            "heapTotal": 293777408,
+            "heapUsed": 170911360,
+            "external": 25912204,
+            "arrayBuffers": 22156790
+          },
+          "retrasoBucleMs": {
+            "muestras": 2816,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.516922181818185,
+            "p50": 20.119551,
+            "p95": 22.462463,
+            "p99": 26.525695
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 19,
+        "tipo": "CASO_INICIO",
+        "ms": 57810.056294,
+        "caso": "CAPTURA_CONTEXTO_PRIVADO_RESPUESTA_PERDIDA_SIN_APROBACION",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 57810.455814,
+          "cpu": {
+            "usuarioUs": 41798952,
+            "sistemaUs": 1561195,
+            "totalUs": 43360147,
+            "nucleosEquivalentes": 0.750039874093147
+          },
+          "bucle": {
+            "activoMs": 23979.045438000074,
+            "ociosoMs": 33818.867335,
+            "fraccionActiva": 0.4148773595367916
+          },
+          "memoriaActualBytes": {
+            "rss": 411631616,
+            "heapTotal": 293777408,
+            "heapUsed": 170961032,
+            "external": 25912204,
+            "arrayBuffers": 22156790
+          },
+          "retrasoBucleMs": {
+            "muestras": 2816,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.516922181818185,
+            "p50": 20.119551,
+            "p95": 22.462463,
+            "p99": 26.525695
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 20,
+        "tipo": "CASO_FIN",
+        "ms": 58498.666966,
+        "caso": "CAPTURA_CONTEXTO_PRIVADO_RESPUESTA_PERDIDA_SIN_APROBACION",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 58499.070231,
+          "cpu": {
+            "usuarioUs": 42249625,
+            "sistemaUs": 1587114,
+            "totalUs": 43836739,
+            "nucleosEquivalentes": 0.7493578757217565
+          },
+          "bucle": {
+            "activoMs": 24276.078919000145,
+            "ociosoMs": 34210.458037,
+            "fraccionActiva": 0.4150712314744027
+          },
+          "memoriaActualBytes": {
+            "rss": 416522240,
+            "heapTotal": 298397696,
+            "heapUsed": 186193528,
+            "external": 26322121,
+            "arrayBuffers": 22566133
+          },
+          "retrasoBucleMs": {
+            "muestras": 2851,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.513167399508944,
+            "p50": 20.119551,
+            "p95": 22.462463,
+            "p99": 26.427391
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 21,
+        "tipo": "CASO_INICIO",
+        "ms": 58499.266195,
+        "caso": "COPIA_CAPTURA_SIN_REINTERPRETAR_NI_APROBAR",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 58499.665234,
+          "cpu": {
+            "usuarioUs": 42250194,
+            "sistemaUs": 1587136,
+            "totalUs": 43837330,
+            "nucleosEquivalentes": 0.7493603565875065
+          },
+          "bucle": {
+            "activoMs": 24276.66147300011,
+            "ociosoMs": 34210.458037,
+            "fraccionActiva": 0.4150770575878556
+          },
+          "memoriaActualBytes": {
+            "rss": 416522240,
+            "heapTotal": 298397696,
+            "heapUsed": 186242304,
+            "external": 26322121,
+            "arrayBuffers": 22566133
+          },
+          "retrasoBucleMs": {
+            "muestras": 2851,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.513167399508944,
+            "p50": 20.119551,
+            "p95": 22.462463,
+            "p99": 26.427391
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 22,
+        "tipo": "CASO_FIN",
+        "ms": 61841.64195,
+        "caso": "COPIA_CAPTURA_SIN_REINTERPRETAR_NI_APROBAR",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 61842.045125,
+          "cpu": {
+            "usuarioUs": 43966715,
+            "sistemaUs": 1649764,
+            "totalUs": 45616479,
+            "nucleosEquivalentes": 0.7376288883686881
+          },
+          "bucle": {
+            "activoMs": 25318.87790500001,
+            "ociosoMs": 36510.635978,
+            "fraccionActiva": 0.4094950180735841
+          },
+          "memoriaActualBytes": {
+            "rss": 433147904,
+            "heapTotal": 315281408,
+            "heapUsed": 214026224,
+            "external": 27206779,
+            "arrayBuffers": 23450236
+          },
+          "retrasoBucleMs": {
+            "muestras": 3015,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.50113074096186,
+            "p50": 20.119551,
+            "p95": 22.429695,
+            "p99": 26.394623
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 23,
+        "tipo": "CASO_INICIO",
+        "ms": 61843.509663,
+        "caso": "CALENDARIO_CONTEXTO_MINIMIZADO_LEGADO_Y_RESPUESTA_PERDIDA",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 61843.911025999994,
+          "cpu": {
+            "usuarioUs": 43967987,
+            "sistemaUs": 1649774,
+            "totalUs": 45617761,
+            "nucleosEquivalentes": 0.7376273628752504
+          },
+          "bucle": {
+            "activoMs": 25320.742333000067,
+            "ociosoMs": 36510.635978,
+            "fraccionActiva": 0.40951282382290677
+          },
+          "memoriaActualBytes": {
+            "rss": 433147904,
+            "heapTotal": 315281408,
+            "heapUsed": 214069416,
+            "external": 27206779,
+            "arrayBuffers": 23450236
+          },
+          "retrasoBucleMs": {
+            "muestras": 3015,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.50113074096186,
+            "p50": 20.119551,
+            "p95": 22.429695,
+            "p99": 26.394623
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 24,
+        "tipo": "CASO_FIN",
+        "ms": 62742.685034999995,
+        "caso": "CALENDARIO_CONTEXTO_MINIMIZADO_LEGADO_Y_RESPUESTA_PERDIDA",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 62743.088059999995,
+          "cpu": {
+            "usuarioUs": 44559917,
+            "sistemaUs": 1678012,
+            "totalUs": 46237929,
+            "nucleosEquivalentes": 0.7369406006249416
+          },
+          "bucle": {
+            "activoMs": 25754.01162099997,
+            "ociosoMs": 36976.544576,
+            "fraccionActiva": 0.4105497094609155
+          },
+          "memoriaActualBytes": {
+            "rss": 436985856,
+            "heapTotal": 318967808,
+            "heapUsed": 224963128,
+            "external": 27718284,
+            "arrayBuffers": 23961186
+          },
+          "retrasoBucleMs": {
+            "muestras": 3060,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.499173563398692,
+            "p50": 20.119551,
+            "p95": 22.429695,
+            "p99": 26.394623
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 25,
+        "tipo": "CASO_INICIO",
+        "ms": 62743.42118,
+        "caso": "RECEPCION_CALENDARIO_CONTEXTO_ORIGINAL_RESPUESTA_PERDIDA",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 62743.82081,
+          "cpu": {
+            "usuarioUs": 44560644,
+            "sistemaUs": 1678014,
+            "totalUs": 46238658,
+            "nucleosEquivalentes": 0.7369436129817355
+          },
+          "bucle": {
+            "activoMs": 25754.736159000036,
+            "ociosoMs": 36976.544576,
+            "fraccionActiva": 0.41055651753385203
+          },
+          "memoriaActualBytes": {
+            "rss": 436985856,
+            "heapTotal": 318967808,
+            "heapUsed": 225006840,
+            "external": 27718284,
+            "arrayBuffers": 23961186
+          },
+          "retrasoBucleMs": {
+            "muestras": 3060,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.499173563398692,
+            "p50": 20.119551,
+            "p95": 22.429695,
+            "p99": 26.394623
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 26,
+        "tipo": "CASO_FIN",
+        "ms": 63880.183144999995,
+        "caso": "RECEPCION_CALENDARIO_CONTEXTO_ORIGINAL_RESPUESTA_PERDIDA",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 63880.585809,
+          "cpu": {
+            "usuarioUs": 45234542,
+            "sistemaUs": 1704152,
+            "totalUs": 46938694,
+            "nucleosEquivalentes": 0.7347880957188547
+          },
+          "bucle": {
+            "activoMs": 26281.092024000107,
+            "ociosoMs": 37586.964436,
+            "fraccionActiva": 0.4114903988108622
+          },
+          "memoriaActualBytes": {
+            "rss": 440598528,
+            "heapTotal": 322654208,
+            "heapUsed": 235614224,
+            "external": 28290197,
+            "arrayBuffers": 24532530
+          },
+          "retrasoBucleMs": {
+            "muestras": 3115,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.4994793399679,
+            "p50": 20.119551,
+            "p95": 22.429695,
+            "p99": 26.427391
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 27,
+        "tipo": "CASO_INICIO",
+        "ms": 63880.92592,
+        "caso": "REGISTRO_ORIGINAL_CONTEXTO_PRIVADO_RESPUESTA_PERDIDA",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 63881.325399999994,
+          "cpu": {
+            "usuarioUs": 45235274,
+            "sistemaUs": 1704154,
+            "totalUs": 46939428,
+            "nucleosEquivalentes": 0.7347910787085831
+          },
+          "bucle": {
+            "activoMs": 26281.81761300003,
+            "ociosoMs": 37586.964436,
+            "fraccionActiva": 0.4114970846451504
+          },
+          "memoriaActualBytes": {
+            "rss": 440598528,
+            "heapTotal": 322654208,
+            "heapUsed": 235666496,
+            "external": 28290197,
+            "arrayBuffers": 24532530
+          },
+          "retrasoBucleMs": {
+            "muestras": 3115,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.4994793399679,
+            "p50": 20.119551,
+            "p95": 22.429695,
+            "p99": 26.427391
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 28,
+        "tipo": "CASO_FIN",
+        "ms": 65455.80837,
+        "caso": "REGISTRO_ORIGINAL_CONTEXTO_PRIVADO_RESPUESTA_PERDIDA",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 65456.211045000004,
+          "cpu": {
+            "usuarioUs": 45927514,
+            "sistemaUs": 1738281,
+            "totalUs": 47665795,
+            "nucleosEquivalentes": 0.7282088932283385
+          },
+          "bucle": {
+            "activoMs": 26866.291504999972,
+            "ociosoMs": 38577.392964,
+            "fraccionActiva": 0.4105253505053841
+          },
+          "memoriaActualBytes": {
+            "rss": 444526592,
+            "heapTotal": 326340608,
+            "heapUsed": 253062480,
+            "external": 29106658,
+            "arrayBuffers": 25348427
+          },
+          "retrasoBucleMs": {
+            "muestras": 3192,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.498031639097743,
+            "p50": 20.119551,
+            "p95": 22.429695,
+            "p99": 26.427391
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 29,
+        "tipo": "CASO_INICIO",
+        "ms": 65456.52520599999,
+        "caso": "AUDITORIA_MOVIMIENTO_LECTURA_PAGINADA_Y_CAMBIO_CADENA",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 65456.924495,
+          "cpu": {
+            "usuarioUs": 45928221,
+            "sistemaUs": 1738283,
+            "totalUs": 47666504,
+            "nucleosEquivalentes": 0.7282117876412153
+          },
+          "bucle": {
+            "activoMs": 26866.986719000037,
+            "ociosoMs": 38577.392964,
+            "fraccionActiva": 0.41053161247976594
+          },
+          "memoriaActualBytes": {
+            "rss": 444526592,
+            "heapTotal": 326340608,
+            "heapUsed": 253105296,
+            "external": 29106658,
+            "arrayBuffers": 25348427
+          },
+          "retrasoBucleMs": {
+            "muestras": 3192,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.498031639097743,
+            "p50": 20.119551,
+            "p95": 22.429695,
+            "p99": 26.427391
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 30,
+        "tipo": "CASO_FIN",
+        "ms": 67345.004967,
+        "caso": "AUDITORIA_MOVIMIENTO_LECTURA_PAGINADA_Y_CAMBIO_CADENA",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 67345.408603,
+          "cpu": {
+            "usuarioUs": 47292829,
+            "sistemaUs": 1800817,
+            "totalUs": 49093646,
+            "nucleosEquivalentes": 0.7289828218194677
+          },
+          "bucle": {
+            "activoMs": 28057.411078000106,
+            "ociosoMs": 39275.468706,
+            "fraccionActiva": 0.41669703075238457
+          },
+          "memoriaActualBytes": {
+            "rss": 452087808,
+            "heapTotal": 333975552,
+            "heapUsed": 271619104,
+            "external": 29820322,
+            "arrayBuffers": 26061530
+          },
+          "retrasoBucleMs": {
+            "muestras": 3283,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.50637260067012,
+            "p50": 20.119551,
+            "p95": 22.462463,
+            "p99": 26.427391
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 31,
+        "tipo": "CASO_INICIO",
+        "ms": 67345.72756099999,
+        "caso": "CONTEXTO_COMPENSACION_CAJA_CORREGIR_ANULAR_RESTAURAR",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 67346.127091,
+          "cpu": {
+            "usuarioUs": 47293541,
+            "sistemaUs": 1800819,
+            "totalUs": 49094360,
+            "nucleosEquivalentes": 0.7289856465489442
+          },
+          "bucle": {
+            "activoMs": 28058.115445000018,
+            "ociosoMs": 39275.468706,
+            "fraccionActiva": 0.4167031326013752
+          },
+          "memoriaActualBytes": {
+            "rss": 452087808,
+            "heapTotal": 333975552,
+            "heapUsed": 271662408,
+            "external": 29820322,
+            "arrayBuffers": 26061530
+          },
+          "retrasoBucleMs": {
+            "muestras": 3283,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.50637260067012,
+            "p50": 20.119551,
+            "p95": 22.462463,
+            "p99": 26.427391
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 32,
+        "tipo": "CASO_FIN",
+        "ms": 69255.709693,
+        "caso": "CONTEXTO_COMPENSACION_CAJA_CORREGIR_ANULAR_RESTAURAR",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 69256.112488,
+          "cpu": {
+            "usuarioUs": 48366723,
+            "sistemaUs": 1840627,
+            "totalUs": 50207350,
+            "nucleosEquivalentes": 0.7249518951659237
+          },
+          "bucle": {
+            "activoMs": 28977.956973000022,
+            "ociosoMs": 40265.628188,
+            "fraccionActiva": 0.4184930186041441
+          },
+          "memoriaActualBytes": {
+            "rss": 463241216,
+            "heapTotal": 345026560,
+            "heapUsed": 298593136,
+            "external": 30771461,
+            "arrayBuffers": 27012108
+          },
+          "retrasoBucleMs": {
+            "muestras": 3376,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.507856682464453,
+            "p50": 20.119551,
+            "p95": 22.495231,
+            "p99": 26.558463
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 33,
+        "tipo": "CASO_INICIO",
+        "ms": 69256.690375,
+        "caso": "CONTEXTO_CONCILIACION_RECIBO_NO_REPONE_SALDO_TRAS_GASTO",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 69257.090155,
+          "cpu": {
+            "usuarioUs": 48367360,
+            "sistemaUs": 1840629,
+            "totalUs": 50207989,
+            "nucleosEquivalentes": 0.7249508878821304
+          },
+          "bucle": {
+            "activoMs": 28978.920369,
+            "ociosoMs": 40265.628188,
+            "fraccionActiva": 0.4185011090821891
+          },
+          "memoriaActualBytes": {
+            "rss": 463241216,
+            "heapTotal": 345026560,
+            "heapUsed": 298636048,
+            "external": 30771461,
+            "arrayBuffers": 27012108
+          },
+          "retrasoBucleMs": {
+            "muestras": 3376,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.507856682464453,
+            "p50": 20.119551,
+            "p95": 22.495231,
+            "p99": 26.558463
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 34,
+        "tipo": "CASO_FIN",
+        "ms": 70376.239248,
+        "caso": "CONTEXTO_CONCILIACION_RECIBO_NO_REPONE_SALDO_TRAS_GASTO",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 70376.642163,
+          "cpu": {
+            "usuarioUs": 49173746,
+            "sistemaUs": 1872512,
+            "totalUs": 51046258,
+            "nucleosEquivalentes": 0.7253295472917176
+          },
+          "bucle": {
+            "activoMs": 29613.8509020001,
+            "ociosoMs": 40750.357495,
+            "fraccionActiva": 0.42086526057276946
+          },
+          "memoriaActualBytes": {
+            "rss": 472453120,
+            "heapTotal": 354234368,
+            "heapUsed": 318970736,
+            "external": 31666480,
+            "arrayBuffers": 27906564
+          },
+          "retrasoBucleMs": {
+            "muestras": 3430,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.51161204431487,
+            "p50": 20.119551,
+            "p95": 22.527999,
+            "p99": 26.689535
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 35,
+        "tipo": "CASO_INICIO",
+        "ms": 70376.907721,
+        "caso": "CONTEXTO_CUENTAS_RECIBO_TRAS_RESPUESTA_PERDIDA_SIN_DUPLICAR_CAJA",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 70377.307391,
+          "cpu": {
+            "usuarioUs": 49174409,
+            "sistemaUs": 1872512,
+            "totalUs": 51046921,
+            "nucleosEquivalentes": 0.7253321119035594
+          },
+          "bucle": {
+            "activoMs": 29614.41286499997,
+            "ociosoMs": 40750.357495,
+            "fraccionActiva": 0.4208698857892497
+          },
+          "memoriaActualBytes": {
+            "rss": 472453120,
+            "heapTotal": 354234368,
+            "heapUsed": 319013488,
+            "external": 31666480,
+            "arrayBuffers": 27906564
+          },
+          "retrasoBucleMs": {
+            "muestras": 3430,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.51161204431487,
+            "p50": 20.119551,
+            "p95": 22.527999,
+            "p99": 26.689535
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 36,
+        "tipo": "CASO_FIN",
+        "ms": 71549.619761,
+        "caso": "CONTEXTO_CUENTAS_RECIBO_TRAS_RESPUESTA_PERDIDA_SIN_DUPLICAR_CAJA",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 71550.022195,
+          "cpu": {
+            "usuarioUs": 49959453,
+            "sistemaUs": 1917849,
+            "totalUs": 51877302,
+            "nucleosEquivalentes": 0.725049418693615
+          },
+          "bucle": {
+            "activoMs": 30206.574864000133,
+            "ociosoMs": 41330.915338,
+            "fraccionActiva": 0.42224817754587063
+          },
+          "memoriaActualBytes": {
+            "rss": 486477824,
+            "heapTotal": 368484352,
+            "heapUsed": 339633064,
+            "external": 32322398,
+            "arrayBuffers": 28561907
+          },
+          "retrasoBucleMs": {
+            "muestras": 3488,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.50916051376147,
+            "p50": 20.119551,
+            "p95": 22.495231,
+            "p99": 26.623999
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 37,
+        "tipo": "CASO_INICIO",
+        "ms": 71550.293613,
+        "caso": "ARCHIVO_DIARIO_MANUAL_CAPACIDAD",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 71550.694364,
+          "cpu": {
+            "usuarioUs": 49960098,
+            "sistemaUs": 1917874,
+            "totalUs": 51877972,
+            "nucleosEquivalentes": 0.7250519713488885
+          },
+          "bucle": {
+            "activoMs": 30207.236407000157,
+            "ociosoMs": 41330.915338,
+            "fraccionActiva": 0.42225352025692164
+          },
+          "memoriaActualBytes": {
+            "rss": 486477824,
+            "heapTotal": 368484352,
+            "heapUsed": 339676184,
+            "external": 32322398,
+            "arrayBuffers": 28561907
+          },
+          "retrasoBucleMs": {
+            "muestras": 3488,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.50916051376147,
+            "p50": 20.119551,
+            "p95": 22.495231,
+            "p99": 26.623999
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 38,
+        "tipo": "CASO_INICIO",
+        "ms": 71551.228846,
+        "caso": "REVISION_FUENTES_META_AMBIGUAS_SIN_REPARAR",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 71551.628717,
+          "cpu": {
+            "usuarioUs": 49961030,
+            "sistemaUs": 1917875,
+            "totalUs": 51878905,
+            "nucleosEquivalentes": 0.7250555428331439
+          },
+          "bucle": {
+            "activoMs": 30208.167835000022,
+            "ociosoMs": 41330.915338,
+            "fraccionActiva": 0.4222610424283584
+          },
+          "memoriaActualBytes": {
+            "rss": 486477824,
+            "heapTotal": 368484352,
+            "heapUsed": 339714688,
+            "external": 32322398,
+            "arrayBuffers": 28561907
+          },
+          "retrasoBucleMs": {
+            "muestras": 3488,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.50916051376147,
+            "p50": 20.119551,
+            "p95": 22.495231,
+            "p99": 26.623999
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 39,
+        "tipo": "CASO_FIN",
+        "ms": 72405.154169,
+        "caso": "REVISION_FUENTES_META_AMBIGUAS_SIN_REPARAR",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 72405.556664,
+          "cpu": {
+            "usuarioUs": 50847031,
+            "sistemaUs": 1959637,
+            "totalUs": 52806668,
+            "nucleosEquivalentes": 0.7293178926177007
+          },
+          "bucle": {
+            "activoMs": 30880.678443000004,
+            "ociosoMs": 41512.343573,
+            "fraccionActiva": 0.4265698209998042
+          },
+          "memoriaActualBytes": {
+            "rss": 504442880,
+            "heapTotal": 386867200,
+            "heapUsed": 348913448,
+            "external": 32610696,
+            "arrayBuffers": 28849643
+          },
+          "retrasoBucleMs": {
+            "muestras": 3529,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.513067452536127,
+            "p50": 20.119551,
+            "p95": 22.495231,
+            "p99": 26.689535
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 40,
+        "tipo": "CASO_INICIO",
+        "ms": 72405.74071,
+        "caso": "AUDITORIA_META_MINIMIZA_PEER_Y_MUESTRA_CONTEXTO_PROPIO",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 72406.141151,
+          "cpu": {
+            "usuarioUs": 50847610,
+            "sistemaUs": 1959639,
+            "totalUs": 52807249,
+            "nucleosEquivalentes": 0.7293200294968444
+          },
+          "bucle": {
+            "activoMs": 30881.265454000146,
+            "ociosoMs": 41512.343573,
+            "fraccionActiva": 0.4265744707171951
+          },
+          "memoriaActualBytes": {
+            "rss": 504442880,
+            "heapTotal": 386867200,
+            "heapUsed": 348953752,
+            "external": 32610696,
+            "arrayBuffers": 28849643
+          },
+          "retrasoBucleMs": {
+            "muestras": 3529,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.513067452536127,
+            "p50": 20.119551,
+            "p95": 22.495231,
+            "p99": 26.689535
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 41,
+        "tipo": "CASO_FIN",
+        "ms": 73640.578007,
+        "caso": "AUDITORIA_META_MINIMIZA_PEER_Y_MUESTRA_CONTEXTO_PROPIO",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 73640.984297,
+          "cpu": {
+            "usuarioUs": 52069003,
+            "sistemaUs": 2038801,
+            "totalUs": 54107804,
+            "nucleosEquivalentes": 0.7347512328430983
+          },
+          "bucle": {
+            "activoMs": 31808.76749600011,
+            "ociosoMs": 41819.680231,
+            "fraccionActiva": 0.4320173584799832
+          },
+          "memoriaActualBytes": {
+            "rss": 398082048,
+            "heapTotal": 280076288,
+            "heapUsed": 106599400,
+            "external": 22799200,
+            "arrayBuffers": 19044337
+          },
+          "retrasoBucleMs": {
+            "muestras": 3588,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.518802408026755,
+            "p50": 20.119551,
+            "p95": 22.527999,
+            "p99": 26.689535
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 42,
+        "tipo": "CASO_INICIO",
+        "ms": 73641.127202,
+        "caso": "ADOPCION_META_ANTIGUA_CONSERVA_ESTADO_Y_RESPUESTA",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 73641.527453,
+          "cpu": {
+            "usuarioUs": 52069523,
+            "sistemaUs": 2038822,
+            "totalUs": 54108345,
+            "nucleosEquivalentes": 0.734753159954937
+          },
+          "bucle": {
+            "activoMs": 31809.303611000134,
+            "ociosoMs": 41819.680231,
+            "fraccionActiva": 0.43202149413415064
+          },
+          "memoriaActualBytes": {
+            "rss": 398082048,
+            "heapTotal": 280076288,
+            "heapUsed": 106649808,
+            "external": 22799200,
+            "arrayBuffers": 19044337
+          },
+          "retrasoBucleMs": {
+            "muestras": 3588,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.518802408026755,
+            "p50": 20.119551,
+            "p95": 22.527999,
+            "p99": 26.689535
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 43,
+        "tipo": "CASO_FIN",
+        "ms": 75317.311074,
+        "caso": "ADOPCION_META_ANTIGUA_CONSERVA_ESTADO_Y_RESPUESTA",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 75317.71491,
+          "cpu": {
+            "usuarioUs": 53671394,
+            "sistemaUs": 2112039,
+            "totalUs": 55783433,
+            "nucleosEquivalentes": 0.7406416016027272
+          },
+          "bucle": {
+            "activoMs": 33088.79709899995,
+            "ociosoMs": 42216.38116,
+            "fraccionActiva": 0.43939603974107067
+          },
+          "memoriaActualBytes": {
+            "rss": 417263616,
+            "heapTotal": 299257856,
+            "heapUsed": 141048056,
+            "external": 24143305,
+            "arrayBuffers": 20387883
+          },
+          "retrasoBucleMs": {
+            "muestras": 3669,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.522976183156175,
+            "p50": 20.119551,
+            "p95": 22.577151,
+            "p99": 26.689535
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 44,
+        "tipo": "CASO_INICIO",
+        "ms": 75317.936483,
+        "caso": "CICLO_META_CONSERVA_ORIGINAL_Y_RECUPERA_RESPUESTA",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 75318.336563,
+          "cpu": {
+            "usuarioUs": 53672949,
+            "sistemaUs": 2112039,
+            "totalUs": 55784988,
+            "nucleosEquivalentes": 0.7406561342912646
+          },
+          "bucle": {
+            "activoMs": 33089.412083000054,
+            "ociosoMs": 42216.38116,
+            "fraccionActiva": 0.4394006179076513
+          },
+          "memoriaActualBytes": {
+            "rss": 417263616,
+            "heapTotal": 299257856,
+            "heapUsed": 141088328,
+            "external": 24143305,
+            "arrayBuffers": 20387883
+          },
+          "retrasoBucleMs": {
+            "muestras": 3669,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.522976183156175,
+            "p50": 20.119551,
+            "p95": 22.577151,
+            "p99": 26.689535
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 45,
+        "tipo": "CASO_FIN",
+        "ms": 77653.431755,
+        "caso": "CICLO_META_CONSERVA_ORIGINAL_Y_RECUPERA_RESPUESTA",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 77653.83498,
+          "cpu": {
+            "usuarioUs": 56085390,
+            "sistemaUs": 2217493,
+            "totalUs": 58302883,
+            "nucleosEquivalentes": 0.7508049411212736
+          },
+          "bucle": {
+            "activoMs": 35074.87731800014,
+            "ociosoMs": 42566.423275,
+            "fraccionActiva": 0.4517554065955763
+          },
+          "memoriaActualBytes": {
+            "rss": 447057920,
+            "heapTotal": 327024640,
+            "heapUsed": 206646456,
+            "external": 27117486,
+            "arrayBuffers": 23361510
+          },
+          "retrasoBucleMs": {
+            "muestras": 3779,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.54048943318338,
+            "p50": 20.135935,
+            "p95": 22.675455,
+            "p99": 26.787839
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 46,
+        "tipo": "CASO_INICIO",
+        "ms": 77654.255321,
+        "caso": "META_DECLARADA_RECUPERA_RESPUESTA_SIN_MOVER_CAJA",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 77654.655402,
+          "cpu": {
+            "usuarioUs": 56086012,
+            "sistemaUs": 2217518,
+            "totalUs": 58303530,
+            "nucleosEquivalentes": 0.7508053406222234
+          },
+          "bucle": {
+            "activoMs": 35075.687533999975,
+            "ociosoMs": 42566.423275,
+            "fraccionActiva": 0.4517611276731819
+          },
+          "memoriaActualBytes": {
+            "rss": 447057920,
+            "heapTotal": 327024640,
+            "heapUsed": 206696632,
+            "external": 27117486,
+            "arrayBuffers": 23361510
+          },
+          "retrasoBucleMs": {
+            "muestras": 3779,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.54048943318338,
+            "p50": 20.135935,
+            "p95": 22.675455,
+            "p99": 26.787839
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 47,
+        "tipo": "CASO_FIN",
+        "ms": 79261.324685,
+        "caso": "META_DECLARADA_RECUPERA_RESPUESTA_SIN_MOVER_CAJA",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 79261.72779,
+          "cpu": {
+            "usuarioUs": 57645907,
+            "sistemaUs": 2283287,
+            "totalUs": 59929194,
+            "nucleosEquivalentes": 0.7560924505554485
+          },
+          "bucle": {
+            "activoMs": 36345.84157699995,
+            "ociosoMs": 42903.368391,
+            "fraccionActiva": 0.4586271786390809
+          },
+          "memoriaActualBytes": {
+            "rss": 456466432,
+            "heapTotal": 336293888,
+            "heapUsed": 244185008,
+            "external": 29869796,
+            "arrayBuffers": 26113267
+          },
+          "retrasoBucleMs": {
+            "muestras": 3855,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.55537065006485,
+            "p50": 20.135935,
+            "p95": 22.872063,
+            "p99": 26.787839
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 48,
+        "tipo": "CASO_INICIO",
+        "ms": 79262.032007,
+        "caso": "BORRADOR_DESCARTADO_RESTAURADO_SIN_APROBAR",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 79262.432688,
+          "cpu": {
+            "usuarioUs": 57646568,
+            "sistemaUs": 2283313,
+            "totalUs": 59929881,
+            "nucleosEquivalentes": 0.7560943938713244
+          },
+          "bucle": {
+            "activoMs": 36347.40405199999,
+            "ociosoMs": 42903.368391,
+            "fraccionActiva": 0.45863785211863206
+          },
+          "memoriaActualBytes": {
+            "rss": 456466432,
+            "heapTotal": 336293888,
+            "heapUsed": 244225240,
+            "external": 29869796,
+            "arrayBuffers": 26113267
+          },
+          "retrasoBucleMs": {
+            "muestras": 3855,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.55537065006485,
+            "p50": 20.135935,
+            "p95": 22.872063,
+            "p99": 26.787839
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 49,
+        "tipo": "CASO_FIN",
+        "ms": 80956.37872,
+        "caso": "BORRADOR_DESCARTADO_RESTAURADO_SIN_APROBAR",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 80956.781695,
+          "cpu": {
+            "usuarioUs": 59367834,
+            "sistemaUs": 2363781,
+            "totalUs": 61731615,
+            "nucleosEquivalentes": 0.7625255563217705
+          },
+          "bucle": {
+            "activoMs": 37666.286759000104,
+            "ociosoMs": 43277.960839,
+            "fraccionActiva": 0.4653361773904577
+          },
+          "memoriaActualBytes": {
+            "rss": 473608192,
+            "heapTotal": 353714176,
+            "heapUsed": 284216640,
+            "external": 30095026,
+            "arrayBuffers": 26337951
+          },
+          "retrasoBucleMs": {
+            "muestras": 3936,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.56027369105691,
+            "p50": 20.135935,
+            "p95": 22.904831,
+            "p99": 26.787839
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 50,
+        "tipo": "CASO_INICIO",
+        "ms": 80957.020834,
+        "caso": "CONTROL_PERSISTENCIA_IGNORADA_Y_CONFIRMACION_MANUAL",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 80957.421225,
+          "cpu": {
+            "usuarioUs": 59368444,
+            "sistemaUs": 2363806,
+            "totalUs": 61732250,
+            "nucleosEquivalentes": 0.7625273763158951
+          },
+          "bucle": {
+            "activoMs": 37666.91688600003,
+            "ociosoMs": 43277.960839,
+            "fraccionActiva": 0.4653403395576013
+          },
+          "memoriaActualBytes": {
+            "rss": 473608192,
+            "heapTotal": 353714176,
+            "heapUsed": 284256880,
+            "external": 30095026,
+            "arrayBuffers": 26337951
+          },
+          "retrasoBucleMs": {
+            "muestras": 3936,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.56027369105691,
+            "p50": 20.135935,
+            "p95": 22.904831,
+            "p99": 26.787839
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 51,
+        "tipo": "CASO_FIN",
+        "ms": 82961.641767,
+        "caso": "ARCHIVO_DIARIO_MANUAL_CAPACIDAD",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 82962.044702,
+          "cpu": {
+            "usuarioUs": 61264241,
+            "sistemaUs": 2460837,
+            "totalUs": 63725078,
+            "nucleosEquivalentes": 0.7681232813017175
+          },
+          "bucle": {
+            "activoMs": 39362.95894400012,
+            "ociosoMs": 43586.552753,
+            "fraccionActiva": 0.4745411773825268
+          },
+          "memoriaActualBytes": {
+            "rss": 491446272,
+            "heapTotal": 371462144,
+            "heapUsed": 327762864,
+            "external": 32296795,
+            "arrayBuffers": 28539171
+          },
+          "retrasoBucleMs": {
+            "muestras": 4030,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.58185115632754,
+            "p50": 20.152319,
+            "p95": 23.035903,
+            "p99": 26.984447
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 52,
+        "tipo": "CASO_FIN",
+        "ms": 84075.942029,
+        "caso": "CONTROL_PERSISTENCIA_IGNORADA_Y_CONFIRMACION_MANUAL",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 84076.344774,
+          "cpu": {
+            "usuarioUs": 62239867,
+            "sistemaUs": 2515768,
+            "totalUs": 64755635,
+            "nucleosEquivalentes": 0.7702004074280975
+          },
+          "bucle": {
+            "activoMs": 40350.87025500004,
+            "ociosoMs": 43712.940813,
+            "fraccionActiva": 0.4800028661841161
+          },
+          "memoriaActualBytes": {
+            "rss": 499474432,
+            "heapTotal": 379269120,
+            "heapUsed": 347314768,
+            "external": 33655166,
+            "arrayBuffers": 29896968
+          },
+          "retrasoBucleMs": {
+            "muestras": 4082,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.58952435080843,
+            "p50": 20.152319,
+            "p95": 23.068671,
+            "p99": 27.066367
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 53,
+        "tipo": "CASO_INICIO",
+        "ms": 84076.597323,
+        "caso": "MOVIMIENTO_MANUAL_EN_VUELO_CAMBIO_SESION",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 84076.997214,
+          "cpu": {
+            "usuarioUs": 62240513,
+            "sistemaUs": 2515770,
+            "totalUs": 64756283,
+            "nucleosEquivalentes": 0.7702021378710368
+          },
+          "bucle": {
+            "activoMs": 40351.51306000011,
+            "ociosoMs": 43712.940813,
+            "fraccionActiva": 0.48000684238026364
+          },
+          "memoriaActualBytes": {
+            "rss": 499474432,
+            "heapTotal": 379269120,
+            "heapUsed": 347357568,
+            "external": 33655166,
+            "arrayBuffers": 29896968
+          },
+          "retrasoBucleMs": {
+            "muestras": 4082,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.58952435080843,
+            "p50": 20.152319,
+            "p95": 23.068671,
+            "p99": 27.066367
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 54,
+        "tipo": "CASO_FIN",
+        "ms": 85879.39438499999,
+        "caso": "MOVIMIENTO_MANUAL_EN_VUELO_CAMBIO_SESION",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 85879.801046,
+          "cpu": {
+            "usuarioUs": 63726085,
+            "sistemaUs": 2578698,
+            "totalUs": 66304783,
+            "nucleosEquivalentes": 0.7720649348556947
+          },
+          "bucle": {
+            "activoMs": 41233.829106000005,
+            "ociosoMs": 44633.437773,
+            "fraccionActiva": 0.480204280451883
+          },
+          "memoriaActualBytes": {
+            "rss": 411045888,
+            "heapTotal": 290398208,
+            "heapUsed": 118477712,
+            "external": 23051672,
+            "arrayBuffers": 19296823
+          },
+          "retrasoBucleMs": {
+            "muestras": 4168,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.600643316698655,
+            "p50": 20.152319,
+            "p95": 23.085055,
+            "p99": 27.099135
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 55,
+        "tipo": "CASO_INICIO",
+        "ms": 85879.975848,
+        "caso": "SOCKET_REVOCACION_Y_VENCIMIENTO",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 85880.37578799999,
+          "cpu": {
+            "usuarioUs": 63726634,
+            "sistemaUs": 2578720,
+            "totalUs": 66305354,
+            "nucleosEquivalentes": 0.7720664167059317
+          },
+          "bucle": {
+            "activoMs": 41234.39503500004,
+            "ociosoMs": 44633.437773,
+            "fraccionActiva": 0.48020770626877124
+          },
+          "memoriaActualBytes": {
+            "rss": 411045888,
+            "heapTotal": 290398208,
+            "heapUsed": 118526424,
+            "external": 23051672,
+            "arrayBuffers": 19296823
+          },
+          "retrasoBucleMs": {
+            "muestras": 4168,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.600643316698655,
+            "p50": 20.152319,
+            "p95": 23.085055,
+            "p99": 27.099135
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 56,
+        "tipo": "CASO_INICIO",
+        "ms": 85880.90237899999,
+        "caso": "LEGADO_MANUAL_ACTIVA",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 85881.302319,
+          "cpu": {
+            "usuarioUs": 63727559,
+            "sistemaUs": 2578721,
+            "totalUs": 66306280,
+            "nucleosEquivalentes": 0.7720688695859552
+          },
+          "bucle": {
+            "activoMs": 41235.31969300004,
+            "ociosoMs": 44633.437773,
+            "fraccionActiva": 0.48021330353274616
+          },
+          "memoriaActualBytes": {
+            "rss": 411045888,
+            "heapTotal": 290398208,
+            "heapUsed": 118578984,
+            "external": 23051672,
+            "arrayBuffers": 19296823
+          },
+          "retrasoBucleMs": {
+            "muestras": 4168,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.600643316698655,
+            "p50": 20.152319,
+            "p95": 23.085055,
+            "p99": 27.099135
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 57,
+        "tipo": "CASO_FIN",
+        "ms": 88086.226759,
+        "caso": "LEGADO_MANUAL_ACTIVA",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 88086.629955,
+          "cpu": {
+            "usuarioUs": 65617822,
+            "sistemaUs": 2668369,
+            "totalUs": 68286191,
+            "nucleosEquivalentes": 0.7752162959904896
+          },
+          "bucle": {
+            "activoMs": 42679.514695000085,
+            "ociosoMs": 45394.580442,
+            "fraccionActiva": 0.4845864681165523
+          },
+          "memoriaActualBytes": {
+            "rss": 429277184,
+            "heapTotal": 308678656,
+            "heapUsed": 155801400,
+            "external": 24505000,
+            "arrayBuffers": 20749625
+          },
+          "retrasoBucleMs": {
+            "muestras": 4275,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.601818393450294,
+            "p50": 20.152319,
+            "p95": 23.068671,
+            "p99": 27.066367
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 58,
+        "tipo": "CASO_INICIO",
+        "ms": 88086.798297,
+        "caso": "LEGADO_MANUAL_ANULADA",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 88087.199179,
+          "cpu": {
+            "usuarioUs": 65618380,
+            "sistemaUs": 2668371,
+            "totalUs": 68286751,
+            "nucleosEquivalentes": 0.7752176438398959
+          },
+          "bucle": {
+            "activoMs": 42680.07619800018,
+            "ociosoMs": 45394.580442,
+            "fraccionActiva": 0.48458975403619686
+          },
+          "memoriaActualBytes": {
+            "rss": 429277184,
+            "heapTotal": 308678656,
+            "heapUsed": 155835320,
+            "external": 24505000,
+            "arrayBuffers": 20749625
+          },
+          "retrasoBucleMs": {
+            "muestras": 4275,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.601818393450294,
+            "p50": 20.152319,
+            "p95": 23.068671,
+            "p99": 27.066367
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 59,
+        "tipo": "CASO_FIN",
+        "ms": 89513.44999,
+        "caso": "SOCKET_REVOCACION_Y_VENCIMIENTO",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 89513.852894,
+          "cpu": {
+            "usuarioUs": 66706147,
+            "sistemaUs": 2711966,
+            "totalUs": 69418113,
+            "nucleosEquivalentes": 0.7755013414761975
+          },
+          "bucle": {
+            "activoMs": 43448.829285000094,
+            "ociosoMs": 46052.491025,
+            "fraccionActiva": 0.48545461826159786
+          },
+          "memoriaActualBytes": {
+            "rss": 438001664,
+            "heapTotal": 317308928,
+            "heapUsed": 172812080,
+            "external": 25381787,
+            "arrayBuffers": 21625915
+          },
+          "retrasoBucleMs": {
+            "muestras": 4344,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.602578268876613,
+            "p50": 20.152319,
+            "p95": 23.101439,
+            "p99": 27.066367
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 60,
+        "tipo": "CASO_INICIO",
+        "ms": 89514.095038,
+        "caso": "LEGADO_MANUAL_CORREGIDA",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 89514.494918,
+          "cpu": {
+            "usuarioUs": 66706760,
+            "sistemaUs": 2711992,
+            "totalUs": 69418752,
+            "nucleosEquivalentes": 0.7755029178636514
+          },
+          "bucle": {
+            "activoMs": 43449.45964100013,
+            "ociosoMs": 46052.491025,
+            "fraccionActiva": 0.4854582421688564
+          },
+          "memoriaActualBytes": {
+            "rss": 438001664,
+            "heapTotal": 317308928,
+            "heapUsed": 172851056,
+            "external": 25381787,
+            "arrayBuffers": 21625915
+          },
+          "retrasoBucleMs": {
+            "muestras": 4344,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.602578268876613,
+            "p50": 20.152319,
+            "p95": 23.101439,
+            "p99": 27.066367
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 61,
+        "tipo": "CASO_FIN",
+        "ms": 90426.56817299999,
+        "caso": "LEGADO_MANUAL_ANULADA",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 90426.973231,
+          "cpu": {
+            "usuarioUs": 67599466,
+            "sistemaUs": 2767262,
+            "totalUs": 70366728,
+            "nucleosEquivalentes": 0.7781608239860562
+          },
+          "bucle": {
+            "activoMs": 44215.575626000056,
+            "ociosoMs": 46198.863288,
+            "fraccionActiva": 0.4890322403931169
+          },
+          "memoriaActualBytes": {
+            "rss": 443506688,
+            "heapTotal": 322838528,
+            "heapUsed": 192468256,
+            "external": 26237701,
+            "arrayBuffers": 22481319
+          },
+          "retrasoBucleMs": {
+            "muestras": 4387,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.608280333713246,
+            "p50": 20.152319,
+            "p95": 23.166975,
+            "p99": 27.066367
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 62,
+        "tipo": "CASO_INICIO",
+        "ms": 90427.14577,
+        "caso": "CONSTANCIA_HISTORICA_ANULADA",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 90427.54531,
+          "cpu": {
+            "usuarioUs": 67600012,
+            "sistemaUs": 2767285,
+            "totalUs": 70367297,
+            "nucleosEquivalentes": 0.7781621933755883
+          },
+          "bucle": {
+            "activoMs": 44216.13748000003,
+            "ociosoMs": 46198.863288,
+            "fraccionActiva": 0.4890354156325921
+          },
+          "memoriaActualBytes": {
+            "rss": 443506688,
+            "heapTotal": 322838528,
+            "heapUsed": 192504480,
+            "external": 26237701,
+            "arrayBuffers": 22481319
+          },
+          "retrasoBucleMs": {
+            "muestras": 4387,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.608280333713246,
+            "p50": 20.152319,
+            "p95": 23.166975,
+            "p99": 27.066367
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 63,
+        "tipo": "CASO_FIN",
+        "ms": 92821.122994,
+        "caso": "LEGADO_MANUAL_CORREGIDA",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 92821.53274899999,
+          "cpu": {
+            "usuarioUs": 70088498,
+            "sistemaUs": 2897263,
+            "totalUs": 72985761,
+            "nucleosEquivalentes": 0.7863020447783577
+          },
+          "bucle": {
+            "activoMs": 46339.89289899998,
+            "ociosoMs": 46469.105233,
+            "fraccionActiva": 0.49930388035319456
+          },
+          "memoriaActualBytes": {
+            "rss": 371953664,
+            "heapTotal": 250998784,
+            "heapUsed": 117794480,
+            "external": 23399020,
+            "arrayBuffers": 19644183
+          },
+          "retrasoBucleMs": {
+            "muestras": 4495,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.642259919021132,
+            "p50": 20.168703,
+            "p95": 23.412735,
+            "p99": 27.213823
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 64,
+        "tipo": "CASO_INICIO",
+        "ms": 92821.97293,
+        "caso": "CONSTANCIA_HISTORICA_CORREGIDA",
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 92822.3728,
+          "cpu": {
+            "usuarioUs": 70089332,
+            "sistemaUs": 2897265,
+            "totalUs": 72986597,
+            "nucleosEquivalentes": 0.786303935121986
+          },
+          "bucle": {
+            "activoMs": 46340.7245870001,
+            "ociosoMs": 46469.105233,
+            "fraccionActiva": 0.4993083671942461
+          },
+          "memoriaActualBytes": {
+            "rss": 371953664,
+            "heapTotal": 250998784,
+            "heapUsed": 117834352,
+            "external": 23399020,
+            "arrayBuffers": 19644183
+          },
+          "retrasoBucleMs": {
+            "muestras": 4495,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.642259919021132,
+            "p50": 20.168703,
+            "p95": 23.412735,
+            "p99": 27.213823
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 65,
+        "tipo": "CASO_FIN",
+        "ms": 92964.67659,
+        "caso": "CONSTANCIA_HISTORICA_ANULADA",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 92965.08022599999,
+          "cpu": {
+            "usuarioUs": 70237141,
+            "sistemaUs": 2904081,
+            "totalUs": 73141222,
+            "nucleosEquivalentes": 0.7867601665291118
+          },
+          "bucle": {
+            "activoMs": 46478.67125700017,
+            "ociosoMs": 46473.874662,
+            "fraccionActiva": 0.5000258013105114
+          },
+          "memoriaActualBytes": {
+            "rss": 372871168,
+            "heapTotal": 251924480,
+            "heapUsed": 124183984,
+            "external": 24449444,
+            "arrayBuffers": 20694098
+          },
+          "retrasoBucleMs": {
+            "muestras": 4502,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.643432401599288,
+            "p50": 20.168703,
+            "p95": 23.412735,
+            "p99": 27.213823
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 66,
+        "tipo": "CASO_FIN",
+        "ms": 94365.605729,
+        "caso": "CONSTANCIA_HISTORICA_CORREGIDA",
+        "estado": "TERMINADO",
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 94366.008995,
+          "cpu": {
+            "usuarioUs": 71312883,
+            "sistemaUs": 2954699,
+            "totalUs": 74267582,
+            "nucleosEquivalentes": 0.7870162444184229
+          },
+          "bucle": {
+            "activoMs": 47395.87630099995,
+            "ociosoMs": 46957.596173,
+            "fraccionActiva": 0.5023225437098816
+          },
+          "memoriaActualBytes": {
+            "rss": 385818624,
+            "heapTotal": 264851456,
+            "heapUsed": 149270944,
+            "external": 24914984,
+            "arrayBuffers": 21159595
+          },
+          "retrasoBucleMs": {
+            "muestras": 4570,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.64408737330416,
+            "p50": 20.168703,
+            "p95": 23.412735,
+            "p99": 27.213823
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 67,
+        "tipo": "FASE_INICIO",
+        "ms": 94366.559381,
+        "caso": null,
+        "estado": null,
+        "fase": "LIMPIEZA",
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 94366.962196,
+          "cpu": {
+            "usuarioUs": 71313812,
+            "sistemaUs": 2954722,
+            "totalUs": 74268534,
+            "nucleosEquivalentes": 0.7870183830411368
+          },
+          "bucle": {
+            "activoMs": 47396.822021000145,
+            "ociosoMs": 46957.596173,
+            "fraccionActiva": 0.502327531960915
+          },
+          "memoriaActualBytes": {
+            "rss": 385818624,
+            "heapTotal": 264851456,
+            "heapUsed": 149327224,
+            "external": 24915271,
+            "arrayBuffers": 21159595
+          },
+          "retrasoBucleMs": {
+            "muestras": 4570,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.64408737330416,
+            "p50": 20.168703,
+            "p95": 23.412735,
+            "p99": 27.213823
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 68,
+        "tipo": "CORTE",
+        "ms": 94366.910708,
+        "caso": null,
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 94370.263311,
+          "cpu": {
+            "usuarioUs": 71317590,
+            "sistemaUs": 2954722,
+            "totalUs": 74272312,
+            "nucleosEquivalentes": 0.7870308865752911
+          },
+          "bucle": {
+            "activoMs": 47400.12814400002,
+            "ociosoMs": 46957.596173,
+            "fraccionActiva": 0.5023449694988049
+          },
+          "memoriaActualBytes": {
+            "rss": 385818624,
+            "heapTotal": 265113600,
+            "heapUsed": 151162680,
+            "external": 24915271,
+            "arrayBuffers": 21159595
+          },
+          "retrasoBucleMs": {
+            "muestras": 4570,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.64408737330416,
+            "p50": 20.168703,
+            "p95": 23.412735,
+            "p99": 27.213823
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 69,
+        "tipo": "FASE_FIN",
+        "ms": 94407.496116,
+        "caso": null,
+        "estado": null,
+        "fase": "LIMPIEZA",
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 94407.900353,
+          "cpu": {
+            "usuarioUs": 71331545,
+            "sistemaUs": 2958605,
+            "totalUs": 74290150,
+            "nucleosEquivalentes": 0.7869060716552551
+          },
+          "bucle": {
+            "activoMs": 47419.911085000036,
+            "ociosoMs": 46975.453829,
+            "fraccionActiva": 0.5023542324159929
+          },
+          "memoriaActualBytes": {
+            "rss": 385818624,
+            "heapTotal": 265113600,
+            "heapUsed": 152067040,
+            "external": 24932204,
+            "arrayBuffers": 21168510
+          },
+          "retrasoBucleMs": {
+            "muestras": 4572,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.644535209098866,
+            "p50": 20.168703,
+            "p95": 23.412735,
+            "p99": 27.213823
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      },
+      {
+        "secuencia": 70,
+        "tipo": "CORTE",
+        "ms": 94407.93562599999,
+        "caso": null,
+        "estado": null,
+        "fase": null,
+        "recursosProceso": {
+          "version": 1,
+          "disponible": true,
+          "ambito": "PROCESO_NODE_DEL_ENSAYO_SIN_HIJOS",
+          "desdeInicioMs": 94408.210819,
+          "cpu": {
+            "usuarioUs": 71331840,
+            "sistemaUs": 2958617,
+            "totalUs": 74290457,
+            "nucleosEquivalentes": 0.78690673571211
+          },
+          "bucle": {
+            "activoMs": 47420.21017400013,
+            "ociosoMs": 46975.453829,
+            "fraccionActiva": 0.5023558091873055
+          },
+          "memoriaActualBytes": {
+            "rss": 385818624,
+            "heapTotal": 265113600,
+            "heapUsed": 152086592,
+            "external": 24932204,
+            "arrayBuffers": 21168510
+          },
+          "retrasoBucleMs": {
+            "muestras": 4572,
+            "resolucionMs": 20,
+            "minimo": 18.956288,
+            "maximo": 116.457471,
+            "media": 20.644535209098866,
+            "p50": 20.168703,
+            "p95": 23.412735,
+            "p99": 27.213823
+          },
+          "atribuyeCaso": false,
+          "incluyeObservador": true,
+          "certificaPruebas": false,
+          "autorizaProduccion": false
+        }
+      }
+    ],
+    "ventanasGlobalesNoSuperpuestas": [
+      {
+        "desdeSecuencia": 1,
+        "hastaSecuencia": 2,
+        "desdeMs": 0.6180969999999775,
+        "hastaMs": 5930.143058000001,
+        "duracionMs": 5929.524961000001,
+        "cpuProcesoUs": 9496239,
+        "callbacksActivos": [],
+        "eventoFinal": "FASE_FIN",
+        "casoFinal": null,
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 2,
+        "hastaSecuencia": 3,
+        "desdeMs": 5930.143058000001,
+        "hastaMs": 5931.042077,
+        "duracionMs": 0.8990189999994982,
+        "cpuProcesoUs": 895,
+        "callbacksActivos": [],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "CONTEXTO_RETIRO_DEUDA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 3,
+        "hastaSecuencia": 4,
+        "desdeMs": 5931.042077,
+        "hastaMs": 16533.562970000003,
+        "duracionMs": 10602.520893000003,
+        "cpuProcesoUs": 8902928,
+        "callbacksActivos": [
+          "CONTEXTO_RETIRO_DEUDA"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "CONTEXTO_RETIRO_DEUDA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 4,
+        "hastaSecuencia": 5,
+        "desdeMs": 16533.562970000003,
+        "hastaMs": 16534.806648,
+        "duracionMs": 1.2436779999989085,
+        "cpuProcesoUs": 1242,
+        "callbacksActivos": [],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "RESTAURACION",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 5,
+        "hastaSecuencia": 6,
+        "desdeMs": 16534.806648,
+        "hastaMs": 24860.468967,
+        "duracionMs": 8325.662319,
+        "cpuProcesoUs": 5957707,
+        "callbacksActivos": [
+          "RESTAURACION"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "RESTAURACION",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 6,
+        "hastaSecuencia": 7,
+        "desdeMs": 24860.468967,
+        "hastaMs": 24861.426956,
+        "duracionMs": 0.9579889999986335,
+        "cpuProcesoUs": 955,
+        "callbacksActivos": [],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "CIERRE",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 7,
+        "hastaSecuencia": 8,
+        "desdeMs": 24861.426956,
+        "hastaMs": 30922.994198,
+        "duracionMs": 6061.567242000001,
+        "cpuProcesoUs": 4081507,
+        "callbacksActivos": [
+          "CIERRE"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "CIERRE",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 8,
+        "hastaSecuencia": 9,
+        "desdeMs": 30922.994198,
+        "hastaMs": 30923.863253,
+        "duracionMs": 0.8690549999992072,
+        "cpuProcesoUs": 863,
+        "callbacksActivos": [],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "COPIA_IMPUTACION_APLICADA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 9,
+        "hastaSecuencia": 10,
+        "desdeMs": 30923.863253,
+        "hastaMs": 35462.481172,
+        "duracionMs": 4538.617919,
+        "cpuProcesoUs": 2658519,
+        "callbacksActivos": [
+          "COPIA_IMPUTACION_APLICADA"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "COPIA_IMPUTACION_APLICADA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 10,
+        "hastaSecuencia": 11,
+        "desdeMs": 35462.481172,
+        "hastaMs": 35463.238739,
+        "duracionMs": 0.757567000000563,
+        "cpuProcesoUs": 753,
+        "callbacksActivos": [],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "COPIA_IMPUTACION_NO_APLICADA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 11,
+        "hastaSecuencia": 12,
+        "desdeMs": 35463.238739,
+        "hastaMs": 40098.803128,
+        "duracionMs": 4635.564388999999,
+        "cpuProcesoUs": 2693496,
+        "callbacksActivos": [
+          "COPIA_IMPUTACION_NO_APLICADA"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "COPIA_IMPUTACION_NO_APLICADA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 12,
+        "hastaSecuencia": 13,
+        "desdeMs": 40098.803128,
+        "hastaMs": 40099.379112999995,
+        "duracionMs": 0.5759849999958533,
+        "cpuProcesoUs": 573,
+        "callbacksActivos": [],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "CALENDARIO_HTTP_INCIERTO_Y_RECHAZO_ANTIGUO",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 13,
+        "hastaSecuencia": 14,
+        "desdeMs": 40099.379112999995,
+        "hastaMs": 45941.629061,
+        "duracionMs": 5842.249948000004,
+        "cpuProcesoUs": 2959330,
+        "callbacksActivos": [
+          "CALENDARIO_HTTP_INCIERTO_Y_RECHAZO_ANTIGUO"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "CALENDARIO_HTTP_INCIERTO_Y_RECHAZO_ANTIGUO",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 14,
+        "hastaSecuencia": 15,
+        "desdeMs": 45941.629061,
+        "hastaMs": 45942.431033999994,
+        "duracionMs": 0.8019729999941774,
+        "cpuProcesoUs": 795,
+        "callbacksActivos": [],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "CUENTA_POR_COBRAR_DECLARADA_VISIBLE_SIN_CAJA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 15,
+        "hastaSecuencia": 16,
+        "desdeMs": 45942.431033999994,
+        "hastaMs": 56947.988162999995,
+        "duracionMs": 11005.557129,
+        "cpuProcesoUs": 5995589,
+        "callbacksActivos": [
+          "CUENTA_POR_COBRAR_DECLARADA_VISIBLE_SIN_CAJA"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "CUENTA_POR_COBRAR_DECLARADA_VISIBLE_SIN_CAJA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 16,
+        "hastaSecuencia": 17,
+        "desdeMs": 56947.988162999995,
+        "hastaMs": 56948.684026999996,
+        "duracionMs": 0.6958640000011656,
+        "cpuProcesoUs": 692,
+        "callbacksActivos": [],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "APROBACION_CONTEXTO_PROPIO_RESPUESTA_PERDIDA_SIN_REPETIR_CAJA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 17,
+        "hastaSecuencia": 18,
+        "desdeMs": 56948.684026999996,
+        "hastaMs": 57809.683533999996,
+        "duracionMs": 860.9995070000004,
+        "cpuProcesoUs": 606713,
+        "callbacksActivos": [
+          "APROBACION_CONTEXTO_PROPIO_RESPUESTA_PERDIDA_SIN_REPETIR_CAJA"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "APROBACION_CONTEXTO_PROPIO_RESPUESTA_PERDIDA_SIN_REPETIR_CAJA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 18,
+        "hastaSecuencia": 19,
+        "desdeMs": 57809.683533999996,
+        "hastaMs": 57810.455814,
+        "duracionMs": 0.7722800000046846,
+        "cpuProcesoUs": 769,
+        "callbacksActivos": [],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "CAPTURA_CONTEXTO_PRIVADO_RESPUESTA_PERDIDA_SIN_APROBACION",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 19,
+        "hastaSecuencia": 20,
+        "desdeMs": 57810.455814,
+        "hastaMs": 58499.070231,
+        "duracionMs": 688.614416999997,
+        "cpuProcesoUs": 476592,
+        "callbacksActivos": [
+          "CAPTURA_CONTEXTO_PRIVADO_RESPUESTA_PERDIDA_SIN_APROBACION"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "CAPTURA_CONTEXTO_PRIVADO_RESPUESTA_PERDIDA_SIN_APROBACION",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 20,
+        "hastaSecuencia": 21,
+        "desdeMs": 58499.070231,
+        "hastaMs": 58499.665234,
+        "duracionMs": 0.5950030000021798,
+        "cpuProcesoUs": 591,
+        "callbacksActivos": [],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "COPIA_CAPTURA_SIN_REINTERPRETAR_NI_APROBAR",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 21,
+        "hastaSecuencia": 22,
+        "desdeMs": 58499.665234,
+        "hastaMs": 61842.045125,
+        "duracionMs": 3342.379890999997,
+        "cpuProcesoUs": 1779149,
+        "callbacksActivos": [
+          "COPIA_CAPTURA_SIN_REINTERPRETAR_NI_APROBAR"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "COPIA_CAPTURA_SIN_REINTERPRETAR_NI_APROBAR",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 22,
+        "hastaSecuencia": 23,
+        "desdeMs": 61842.045125,
+        "hastaMs": 61843.911025999994,
+        "duracionMs": 1.8659009999973932,
+        "cpuProcesoUs": 1282,
+        "callbacksActivos": [],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "CALENDARIO_CONTEXTO_MINIMIZADO_LEGADO_Y_RESPUESTA_PERDIDA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 23,
+        "hastaSecuencia": 24,
+        "desdeMs": 61843.911025999994,
+        "hastaMs": 62743.088059999995,
+        "duracionMs": 899.1770340000003,
+        "cpuProcesoUs": 620168,
+        "callbacksActivos": [
+          "CALENDARIO_CONTEXTO_MINIMIZADO_LEGADO_Y_RESPUESTA_PERDIDA"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "CALENDARIO_CONTEXTO_MINIMIZADO_LEGADO_Y_RESPUESTA_PERDIDA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 24,
+        "hastaSecuencia": 25,
+        "desdeMs": 62743.088059999995,
+        "hastaMs": 62743.82081,
+        "duracionMs": 0.7327500000028522,
+        "cpuProcesoUs": 729,
+        "callbacksActivos": [],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "RECEPCION_CALENDARIO_CONTEXTO_ORIGINAL_RESPUESTA_PERDIDA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 25,
+        "hastaSecuencia": 26,
+        "desdeMs": 62743.82081,
+        "hastaMs": 63880.585809,
+        "duracionMs": 1136.764998999999,
+        "cpuProcesoUs": 700036,
+        "callbacksActivos": [
+          "RECEPCION_CALENDARIO_CONTEXTO_ORIGINAL_RESPUESTA_PERDIDA"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "RECEPCION_CALENDARIO_CONTEXTO_ORIGINAL_RESPUESTA_PERDIDA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 26,
+        "hastaSecuencia": 27,
+        "desdeMs": 63880.585809,
+        "hastaMs": 63881.325399999994,
+        "duracionMs": 0.7395909999977448,
+        "cpuProcesoUs": 734,
+        "callbacksActivos": [],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "REGISTRO_ORIGINAL_CONTEXTO_PRIVADO_RESPUESTA_PERDIDA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 27,
+        "hastaSecuencia": 28,
+        "desdeMs": 63881.325399999994,
+        "hastaMs": 65456.211045000004,
+        "duracionMs": 1574.8856450000094,
+        "cpuProcesoUs": 726367,
+        "callbacksActivos": [
+          "REGISTRO_ORIGINAL_CONTEXTO_PRIVADO_RESPUESTA_PERDIDA"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "REGISTRO_ORIGINAL_CONTEXTO_PRIVADO_RESPUESTA_PERDIDA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 28,
+        "hastaSecuencia": 29,
+        "desdeMs": 65456.211045000004,
+        "hastaMs": 65456.924495,
+        "duracionMs": 0.7134499999956461,
+        "cpuProcesoUs": 709,
+        "callbacksActivos": [],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "AUDITORIA_MOVIMIENTO_LECTURA_PAGINADA_Y_CAMBIO_CADENA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 29,
+        "hastaSecuencia": 30,
+        "desdeMs": 65456.924495,
+        "hastaMs": 67345.408603,
+        "duracionMs": 1888.4841080000042,
+        "cpuProcesoUs": 1427142,
+        "callbacksActivos": [
+          "AUDITORIA_MOVIMIENTO_LECTURA_PAGINADA_Y_CAMBIO_CADENA"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "AUDITORIA_MOVIMIENTO_LECTURA_PAGINADA_Y_CAMBIO_CADENA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 30,
+        "hastaSecuencia": 31,
+        "desdeMs": 67345.408603,
+        "hastaMs": 67346.127091,
+        "duracionMs": 0.7184879999986151,
+        "cpuProcesoUs": 714,
+        "callbacksActivos": [],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "CONTEXTO_COMPENSACION_CAJA_CORREGIR_ANULAR_RESTAURAR",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 31,
+        "hastaSecuencia": 32,
+        "desdeMs": 67346.127091,
+        "hastaMs": 69256.112488,
+        "duracionMs": 1909.9853969999967,
+        "cpuProcesoUs": 1112990,
+        "callbacksActivos": [
+          "CONTEXTO_COMPENSACION_CAJA_CORREGIR_ANULAR_RESTAURAR"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "CONTEXTO_COMPENSACION_CAJA_CORREGIR_ANULAR_RESTAURAR",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 32,
+        "hastaSecuencia": 33,
+        "desdeMs": 69256.112488,
+        "hastaMs": 69257.090155,
+        "duracionMs": 0.9776669999992009,
+        "cpuProcesoUs": 639,
+        "callbacksActivos": [],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "CONTEXTO_CONCILIACION_RECIBO_NO_REPONE_SALDO_TRAS_GASTO",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 33,
+        "hastaSecuencia": 34,
+        "desdeMs": 69257.090155,
+        "hastaMs": 70376.642163,
+        "duracionMs": 1119.5520079999988,
+        "cpuProcesoUs": 838269,
+        "callbacksActivos": [
+          "CONTEXTO_CONCILIACION_RECIBO_NO_REPONE_SALDO_TRAS_GASTO"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "CONTEXTO_CONCILIACION_RECIBO_NO_REPONE_SALDO_TRAS_GASTO",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 34,
+        "hastaSecuencia": 35,
+        "desdeMs": 70376.642163,
+        "hastaMs": 70377.307391,
+        "duracionMs": 0.6652279999980237,
+        "cpuProcesoUs": 663,
+        "callbacksActivos": [],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "CONTEXTO_CUENTAS_RECIBO_TRAS_RESPUESTA_PERDIDA_SIN_DUPLICAR_CAJA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 35,
+        "hastaSecuencia": 36,
+        "desdeMs": 70377.307391,
+        "hastaMs": 71550.022195,
+        "duracionMs": 1172.714804000003,
+        "cpuProcesoUs": 830381,
+        "callbacksActivos": [
+          "CONTEXTO_CUENTAS_RECIBO_TRAS_RESPUESTA_PERDIDA_SIN_DUPLICAR_CAJA"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "CONTEXTO_CUENTAS_RECIBO_TRAS_RESPUESTA_PERDIDA_SIN_DUPLICAR_CAJA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 36,
+        "hastaSecuencia": 37,
+        "desdeMs": 71550.022195,
+        "hastaMs": 71550.694364,
+        "duracionMs": 0.6721689999976661,
+        "cpuProcesoUs": 670,
+        "callbacksActivos": [],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "ARCHIVO_DIARIO_MANUAL_CAPACIDAD",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 37,
+        "hastaSecuencia": 38,
+        "desdeMs": 71550.694364,
+        "hastaMs": 71551.628717,
+        "duracionMs": 0.9343530000041937,
+        "cpuProcesoUs": 933,
+        "callbacksActivos": [
+          "ARCHIVO_DIARIO_MANUAL_CAPACIDAD"
+        ],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "REVISION_FUENTES_META_AMBIGUAS_SIN_REPARAR",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 38,
+        "hastaSecuencia": 39,
+        "desdeMs": 71551.628717,
+        "hastaMs": 72405.556664,
+        "duracionMs": 853.9279470000038,
+        "cpuProcesoUs": 927763,
+        "callbacksActivos": [
+          "ARCHIVO_DIARIO_MANUAL_CAPACIDAD",
+          "REVISION_FUENTES_META_AMBIGUAS_SIN_REPARAR"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "REVISION_FUENTES_META_AMBIGUAS_SIN_REPARAR",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 39,
+        "hastaSecuencia": 40,
+        "desdeMs": 72405.556664,
+        "hastaMs": 72406.141151,
+        "duracionMs": 0.584487000000081,
+        "cpuProcesoUs": 581,
+        "callbacksActivos": [
+          "ARCHIVO_DIARIO_MANUAL_CAPACIDAD"
+        ],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "AUDITORIA_META_MINIMIZA_PEER_Y_MUESTRA_CONTEXTO_PROPIO",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 40,
+        "hastaSecuencia": 41,
+        "desdeMs": 72406.141151,
+        "hastaMs": 73640.984297,
+        "duracionMs": 1234.8431459999993,
+        "cpuProcesoUs": 1300555,
+        "callbacksActivos": [
+          "ARCHIVO_DIARIO_MANUAL_CAPACIDAD",
+          "AUDITORIA_META_MINIMIZA_PEER_Y_MUESTRA_CONTEXTO_PROPIO"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "AUDITORIA_META_MINIMIZA_PEER_Y_MUESTRA_CONTEXTO_PROPIO",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 41,
+        "hastaSecuencia": 42,
+        "desdeMs": 73640.984297,
+        "hastaMs": 73641.527453,
+        "duracionMs": 0.5431559999997262,
+        "cpuProcesoUs": 541,
+        "callbacksActivos": [
+          "ARCHIVO_DIARIO_MANUAL_CAPACIDAD"
+        ],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "ADOPCION_META_ANTIGUA_CONSERVA_ESTADO_Y_RESPUESTA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 42,
+        "hastaSecuencia": 43,
+        "desdeMs": 73641.527453,
+        "hastaMs": 75317.71491,
+        "duracionMs": 1676.1874569999927,
+        "cpuProcesoUs": 1675088,
+        "callbacksActivos": [
+          "ARCHIVO_DIARIO_MANUAL_CAPACIDAD",
+          "ADOPCION_META_ANTIGUA_CONSERVA_ESTADO_Y_RESPUESTA"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "ADOPCION_META_ANTIGUA_CONSERVA_ESTADO_Y_RESPUESTA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 43,
+        "hastaSecuencia": 44,
+        "desdeMs": 75317.71491,
+        "hastaMs": 75318.336563,
+        "duracionMs": 0.6216530000092462,
+        "cpuProcesoUs": 1555,
+        "callbacksActivos": [
+          "ARCHIVO_DIARIO_MANUAL_CAPACIDAD"
+        ],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "CICLO_META_CONSERVA_ORIGINAL_Y_RECUPERA_RESPUESTA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 44,
+        "hastaSecuencia": 45,
+        "desdeMs": 75318.336563,
+        "hastaMs": 77653.83498,
+        "duracionMs": 2335.4984169999952,
+        "cpuProcesoUs": 2517895,
+        "callbacksActivos": [
+          "ARCHIVO_DIARIO_MANUAL_CAPACIDAD",
+          "CICLO_META_CONSERVA_ORIGINAL_Y_RECUPERA_RESPUESTA"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "CICLO_META_CONSERVA_ORIGINAL_Y_RECUPERA_RESPUESTA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 45,
+        "hastaSecuencia": 46,
+        "desdeMs": 77653.83498,
+        "hastaMs": 77654.655402,
+        "duracionMs": 0.8204220000043279,
+        "cpuProcesoUs": 647,
+        "callbacksActivos": [
+          "ARCHIVO_DIARIO_MANUAL_CAPACIDAD"
+        ],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "META_DECLARADA_RECUPERA_RESPUESTA_SIN_MOVER_CAJA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 46,
+        "hastaSecuencia": 47,
+        "desdeMs": 77654.655402,
+        "hastaMs": 79261.72779,
+        "duracionMs": 1607.0723880000005,
+        "cpuProcesoUs": 1625664,
+        "callbacksActivos": [
+          "ARCHIVO_DIARIO_MANUAL_CAPACIDAD",
+          "META_DECLARADA_RECUPERA_RESPUESTA_SIN_MOVER_CAJA"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "META_DECLARADA_RECUPERA_RESPUESTA_SIN_MOVER_CAJA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 47,
+        "hastaSecuencia": 48,
+        "desdeMs": 79261.72779,
+        "hastaMs": 79262.432688,
+        "duracionMs": 0.7048979999963194,
+        "cpuProcesoUs": 687,
+        "callbacksActivos": [
+          "ARCHIVO_DIARIO_MANUAL_CAPACIDAD"
+        ],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "BORRADOR_DESCARTADO_RESTAURADO_SIN_APROBAR",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 48,
+        "hastaSecuencia": 49,
+        "desdeMs": 79262.432688,
+        "hastaMs": 80956.781695,
+        "duracionMs": 1694.349006999997,
+        "cpuProcesoUs": 1801734,
+        "callbacksActivos": [
+          "ARCHIVO_DIARIO_MANUAL_CAPACIDAD",
+          "BORRADOR_DESCARTADO_RESTAURADO_SIN_APROBAR"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "BORRADOR_DESCARTADO_RESTAURADO_SIN_APROBAR",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 49,
+        "hastaSecuencia": 50,
+        "desdeMs": 80956.781695,
+        "hastaMs": 80957.421225,
+        "duracionMs": 0.6395300000003772,
+        "cpuProcesoUs": 635,
+        "callbacksActivos": [
+          "ARCHIVO_DIARIO_MANUAL_CAPACIDAD"
+        ],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "CONTROL_PERSISTENCIA_IGNORADA_Y_CONFIRMACION_MANUAL",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 50,
+        "hastaSecuencia": 51,
+        "desdeMs": 80957.421225,
+        "hastaMs": 82962.044702,
+        "duracionMs": 2004.623477000001,
+        "cpuProcesoUs": 1992828,
+        "callbacksActivos": [
+          "ARCHIVO_DIARIO_MANUAL_CAPACIDAD",
+          "CONTROL_PERSISTENCIA_IGNORADA_Y_CONFIRMACION_MANUAL"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "ARCHIVO_DIARIO_MANUAL_CAPACIDAD",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 51,
+        "hastaSecuencia": 52,
+        "desdeMs": 82962.044702,
+        "hastaMs": 84076.344774,
+        "duracionMs": 1114.3000719999982,
+        "cpuProcesoUs": 1030557,
+        "callbacksActivos": [
+          "CONTROL_PERSISTENCIA_IGNORADA_Y_CONFIRMACION_MANUAL"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "CONTROL_PERSISTENCIA_IGNORADA_Y_CONFIRMACION_MANUAL",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 52,
+        "hastaSecuencia": 53,
+        "desdeMs": 84076.344774,
+        "hastaMs": 84076.997214,
+        "duracionMs": 0.6524400000052992,
+        "cpuProcesoUs": 648,
+        "callbacksActivos": [],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "MOVIMIENTO_MANUAL_EN_VUELO_CAMBIO_SESION",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 53,
+        "hastaSecuencia": 54,
+        "desdeMs": 84076.997214,
+        "hastaMs": 85879.801046,
+        "duracionMs": 1802.8038319999905,
+        "cpuProcesoUs": 1548500,
+        "callbacksActivos": [
+          "MOVIMIENTO_MANUAL_EN_VUELO_CAMBIO_SESION"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "MOVIMIENTO_MANUAL_EN_VUELO_CAMBIO_SESION",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 54,
+        "hastaSecuencia": 55,
+        "desdeMs": 85879.801046,
+        "hastaMs": 85880.37578799999,
+        "duracionMs": 0.5747419999970589,
+        "cpuProcesoUs": 571,
+        "callbacksActivos": [],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "SOCKET_REVOCACION_Y_VENCIMIENTO",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 55,
+        "hastaSecuencia": 56,
+        "desdeMs": 85880.37578799999,
+        "hastaMs": 85881.302319,
+        "duracionMs": 0.9265310000046156,
+        "cpuProcesoUs": 926,
+        "callbacksActivos": [
+          "SOCKET_REVOCACION_Y_VENCIMIENTO"
+        ],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "LEGADO_MANUAL_ACTIVA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 56,
+        "hastaSecuencia": 57,
+        "desdeMs": 85881.302319,
+        "hastaMs": 88086.629955,
+        "duracionMs": 2205.327636000002,
+        "cpuProcesoUs": 1979911,
+        "callbacksActivos": [
+          "SOCKET_REVOCACION_Y_VENCIMIENTO",
+          "LEGADO_MANUAL_ACTIVA"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "LEGADO_MANUAL_ACTIVA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 57,
+        "hastaSecuencia": 58,
+        "desdeMs": 88086.629955,
+        "hastaMs": 88087.199179,
+        "duracionMs": 0.5692240000062156,
+        "cpuProcesoUs": 560,
+        "callbacksActivos": [
+          "SOCKET_REVOCACION_Y_VENCIMIENTO"
+        ],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "LEGADO_MANUAL_ANULADA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 58,
+        "hastaSecuencia": 59,
+        "desdeMs": 88087.199179,
+        "hastaMs": 89513.852894,
+        "duracionMs": 1426.653714999993,
+        "cpuProcesoUs": 1131362,
+        "callbacksActivos": [
+          "SOCKET_REVOCACION_Y_VENCIMIENTO",
+          "LEGADO_MANUAL_ANULADA"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "SOCKET_REVOCACION_Y_VENCIMIENTO",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 59,
+        "hastaSecuencia": 60,
+        "desdeMs": 89513.852894,
+        "hastaMs": 89514.494918,
+        "duracionMs": 0.6420240000006743,
+        "cpuProcesoUs": 639,
+        "callbacksActivos": [
+          "LEGADO_MANUAL_ANULADA"
+        ],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "LEGADO_MANUAL_CORREGIDA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 60,
+        "hastaSecuencia": 61,
+        "desdeMs": 89514.494918,
+        "hastaMs": 90426.973231,
+        "duracionMs": 912.4783129999996,
+        "cpuProcesoUs": 947976,
+        "callbacksActivos": [
+          "LEGADO_MANUAL_ANULADA",
+          "LEGADO_MANUAL_CORREGIDA"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "LEGADO_MANUAL_ANULADA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 61,
+        "hastaSecuencia": 62,
+        "desdeMs": 90426.973231,
+        "hastaMs": 90427.54531,
+        "duracionMs": 0.5720790000050329,
+        "cpuProcesoUs": 569,
+        "callbacksActivos": [
+          "LEGADO_MANUAL_CORREGIDA"
+        ],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "CONSTANCIA_HISTORICA_ANULADA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 62,
+        "hastaSecuencia": 63,
+        "desdeMs": 90427.54531,
+        "hastaMs": 92821.53274899999,
+        "duracionMs": 2393.9874389999895,
+        "cpuProcesoUs": 2618464,
+        "callbacksActivos": [
+          "LEGADO_MANUAL_CORREGIDA",
+          "CONSTANCIA_HISTORICA_ANULADA"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "LEGADO_MANUAL_CORREGIDA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 63,
+        "hastaSecuencia": 64,
+        "desdeMs": 92821.53274899999,
+        "hastaMs": 92822.3728,
+        "duracionMs": 0.8400510000064969,
+        "cpuProcesoUs": 836,
+        "callbacksActivos": [
+          "CONSTANCIA_HISTORICA_ANULADA"
+        ],
+        "eventoFinal": "CASO_INICIO",
+        "casoFinal": "CONSTANCIA_HISTORICA_CORREGIDA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 64,
+        "hastaSecuencia": 65,
+        "desdeMs": 92822.3728,
+        "hastaMs": 92965.08022599999,
+        "duracionMs": 142.70742599999357,
+        "cpuProcesoUs": 154625,
+        "callbacksActivos": [
+          "CONSTANCIA_HISTORICA_ANULADA",
+          "CONSTANCIA_HISTORICA_CORREGIDA"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "CONSTANCIA_HISTORICA_ANULADA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 65,
+        "hastaSecuencia": 66,
+        "desdeMs": 92965.08022599999,
+        "hastaMs": 94366.008995,
+        "duracionMs": 1400.9287690000056,
+        "cpuProcesoUs": 1126360,
+        "callbacksActivos": [
+          "CONSTANCIA_HISTORICA_CORREGIDA"
+        ],
+        "eventoFinal": "CASO_FIN",
+        "casoFinal": "CONSTANCIA_HISTORICA_CORREGIDA",
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 66,
+        "hastaSecuencia": 67,
+        "desdeMs": 94366.008995,
+        "hastaMs": 94366.962196,
+        "duracionMs": 0.9532009999966249,
+        "cpuProcesoUs": 952,
+        "callbacksActivos": [],
+        "eventoFinal": "FASE_INICIO",
+        "casoFinal": null,
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 67,
+        "hastaSecuencia": 68,
+        "desdeMs": 94366.962196,
+        "hastaMs": 94370.263311,
+        "duracionMs": 3.301115000009304,
+        "cpuProcesoUs": 3778,
+        "callbacksActivos": [],
+        "eventoFinal": "CORTE",
+        "casoFinal": null,
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 68,
+        "hastaSecuencia": 69,
+        "desdeMs": 94370.263311,
+        "hastaMs": 94407.900353,
+        "duracionMs": 37.63704200000211,
+        "cpuProcesoUs": 17838,
+        "callbacksActivos": [],
+        "eventoFinal": "FASE_FIN",
+        "casoFinal": null,
+        "atribucionExclusiva": false
+      },
+      {
+        "desdeSecuencia": 69,
+        "hastaSecuencia": 70,
+        "desdeMs": 94407.900353,
+        "hastaMs": 94408.210819,
+        "duracionMs": 0.3104659999953583,
+        "cpuProcesoUs": 307,
+        "callbacksActivos": [],
+        "eventoFinal": "CORTE",
+        "casoFinal": null,
+        "atribucionExclusiva": false
+      }
+    ]
+  },
+  "lecturaLimitada": "CPU74.290457s en94.408210819s observados justifica estudiar stacks del proceso Node/preparación; no demuestra causa exclusiva, mejora causal ni timeout resuelto. No incluye procesos hijos, no atribuye CPU a callbacks concurrentes y no mide pico/fuga de memoria.",
+  "bloqueos": [
+    "#407: custodio/anclas independientes reales",
+    "Backups completos independientes-retención-acceso-claves-restauración aislada-RPO/RTO",
+    "Roles/índices/validadores/migración/compatibilidad/dispositivos y aceptación de producción",
+    "Intermitencia del límite global backend; hipótesis/cambio causal pendientes",
+    "Claves/retención de originales y copias, sin migración automática;2moderadas desarrollo"
+  ],
+  "enforceExit": 1,
+  "despliegue": {
+    "merge": false,
+    "Render": false,
+    "produccionVerificada": false,
+    "datosRealesModificados": false
+  },
+  "siguiente": "Desglosar funciones CPU de PREPARACION y la ventana CONTEXTO_RETIRO_DEUDA, con comparación controlada sin elevar límites ni reducir autenticación/cobertura; claves/retención y evidencia externa real de #407."
+}

@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "lote": "r305",
+  "fechaColombia": "2026-12-19",
+  "scope": "Finanzas Personales solamente",
+  "entrada": {
+    "sha": "13da850f61d2b744eb3aee87c321f3f8db3611c7",
+    "tree": "64d20ed0f1533eaf6c2691183ed040bedc2ed498",
+    "base": "feature/finanzas-personales",
+    "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e"
+  },
+  "fuente": {
+    "sha": "8f47a12a35569edc6635fb7c66a759f4e672ec76",
+    "tree": "85bd5a7292d43aea4a2814c2be95fd1223d43b40",
+    "parent": "13da850f61d2b744eb3aee87c321f3f8db3611c7",
+    "publicacion": "expected_sha y force:false; árbol remoto igual al índice local"
+  },
+  "plan": "ARCHIVO_REFERENCIAS_CIFRADO_V81.md",
+  "nuevas": {
+    "api": 14,
+    "ui": 3,
+    "total": 17
+  },
+  "local": {
+    "dirigidos": {
+      "tests": 54,
+      "pass": 54,
+      "durationMs": 2853.546977
+    },
+    "compatibilidad": {
+      "tests": 91,
+      "pass": 91,
+      "durationMs": 11711.208587
+    },
+    "modulo": {
+      "tests": 3983,
+      "pass": 3974,
+      "skipped": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "durationMs": 139666.427087
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "skipped": 4,
+      "fail": 0,
+      "durationMs": 2029.453493
+    },
+    "enforceExit": 1
+  },
+  "CI": {
+    "runs": [
+      {
+        "id": 50451709023,
+        "name": "GRUK Finanzas Personales - Seguridad y Pruebas",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1
+      },
+      {
+        "id": 50451709050,
+        "name": "Finanzas Personales V81 - Precision e Integridad",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1
+      }
+    ],
+    "jobs": [
+      {
+        "id": 155671131482,
+        "name": "browser-recuperacion-personal-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 155671131616,
+        "name": "test-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 155671131630,
+        "name": "probar-parche-proxy-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 155671131680,
+        "name": "probar-parches-http-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 155671131693,
+        "name": "mongo-integration-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 155671131696,
+        "name": "evaluar-remediacion-restante-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 155671131703,
+        "name": "redis-integration-v81",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 155671131738,
+        "name": "mongo-privileges-v81",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "modulo": {
+      "tests": 3983,
+      "pass": 3974,
+      "skipped": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "durationMs": 217875.31176
+    },
+    "nucleo": {
+      "pass": 85,
+      "durationMs": 432.90297
+    },
+    "contratos": {
+      "pass": 61,
+      "durationMs": 503.32826
+    },
+    "mongo": {
+      "pass": 117,
+      "fail": 0,
+      "cancelled": 0,
+      "durationMs": 171503.382868
+    },
+    "backend": {
+      "pass": 33,
+      "fail": 0,
+      "cancelled": 0,
+      "durationMs": 113511.777068
+    },
+    "chromium": {
+      "pass": 18,
+      "fail": 0,
+      "durationMs": 123715.649813
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "skipped": 4,
+      "fail": 0,
+      "durationMs": 2196.191423
+    },
+    "securityJobs": [
+      {
+        "id": 155671131345,
+        "name": "pruebas-financieras",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 155671131526,
+        "name": "concurrencia-mongo",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 155671131546,
+        "name": "auditoria-desarrollo",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 155671131570,
+        "name": "auditoria-dependencias",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "integracionHTTPMongo": [
+    {
+      "JWTReal": true,
+      "AESReal": true,
+      "ciphertextLiteral": true,
+      "replaySinWrites": true,
+      "recargaSoloMemoria": true,
+      "otroDuenoRechazado": true,
+      "BSONIntacto": true,
+      "GETAgregados": 0,
+      "POST": 0,
+      "datos": "sinteticos"
+    }
+  ],
+  "interfaz": [
+    {
+      "ancho": 390,
+      "cancelacion": true,
+      "fraseErrada": true,
+      "ciphertextLiteral": true,
+      "replaySinWrites": true,
+      "recarga": true,
+      "descargaLiteral": true,
+      "originalesIntactos": true,
+      "overflow": false,
+      "POST": 0,
+      "GETAgregados": 0,
+      "dispositivoFisico": false
+    },
+    {
+      "ancho": 768,
+      "cancelacion": true,
+      "fraseErrada": true,
+      "ciphertextLiteral": true,
+      "replaySinWrites": true,
+      "recarga": true,
+      "descargaLiteral": true,
+      "originalesIntactos": true,
+      "overflow": false,
+      "POST": 0,
+      "GETAgregados": 0,
+      "dispositivoFisico": false
+    },
+    {
+      "ancho": 1440,
+      "cancelacion": true,
+      "fraseErrada": true,
+      "ciphertextLiteral": true,
+      "replaySinWrites": true,
+      "recarga": true,
+      "descargaLiteral": true,
+      "originalesIntactos": true,
+      "overflow": false,
+      "POST": 0,
+      "GETAgregados": 0,
+      "dispositivoFisico": false
+    }
+  ],
+  "artefacto": {
+    "id": 17295056562,
+    "bytes": 11454273,
+    "files": 94,
+    "sha256": "cb0227e8c93a460d845f27c38eb1bb9fd8ca8155a6a224190fce8485dee4fef9",
+    "expires": "2026-12-26T06:01:25Z",
+    "retencionDias": 7,
+    "custodiaIndependiente": false,
+    "zipCRCVerificado": true,
+    "capturas": [
+      {
+        "path": "modules/finanzas-personales/evidencias/capturas/r305-archivo-referencias-cifrado-v81-390.png",
+        "bytes": 174298,
+        "sha256": "00f6e8824ae343f68f871802c2f0a873a9d6482ecfed63ee5412654b630656a5",
+        "dimensions": [
+          266,
+          2320
+        ],
+        "revisadaVisualmente": true
+      },
+      {
+        "path": "modules/finanzas-personales/evidencias/capturas/r305-archivo-referencias-cifrado-v81-768.png",
+        "bytes": 193554,
+        "sha256": "b2bcf7e768fd271958da82ee2cc4c2d4e27fde19d87f54e43ec15635c5782d87",
+        "dimensions": [
+          628,
+          1541
+        ],
+        "revisadaVisualmente": true
+      },
+      {
+        "path": "modules/finanzas-personales/evidencias/capturas/r305-archivo-referencias-cifrado-v81-1440.png",
+        "bytes": 185662,
+        "sha256": "245af5cf5d2f874b1cbf3bcb549a24bbb355c948f50649b78e07d544b9f9994a",
+        "dimensions": [
+          1040,
+          1427
+        ],
+        "revisadaVisualmente": true
+      }
+    ]
+  },
+  "limites": {
+    "unArchivoPorDueno": true,
+    "maxArchivoBytes": 2097152,
+    "noPersisteFrase": true,
+    "noPersistePaqueteDescifradoEnNamespaceNuevo": true,
+    "copiasPreviasSiguenDondeEstaban": true,
+    "ownerTamanoPresenciaVisibles": true,
+    "memoriaDescifradaEnApertura": true,
+    "sinCASContraEscritorNoCooperativo": true,
+    "noGarantizaRecuperacion": true,
+    "noBackupCompleto": true,
+    "noCustodiaIndependiente": true,
+    "cuotaNativa100Pendiente": true,
+    "perfiladoPresupuestoPendiente": true,
+    "sinCambiarTiemposGatesCuotasConcurrencia": true
+  },
+  "bloqueos": [
+    "#407 abierto: custodio/anclas independientes reales",
+    "backups completos independientes, retención/acceso/claves, restauración aislada y RPO/RTO reales",
+    "roles/índices/validadores y migración/compatibilidad/dispositivos productivos",
+    "cifrado de originales/copies anteriores y ciclo versiones/retención explícito",
+    "2 alertas moderadas de desarrollo; 0 producción conocido en CI"
+  ],
+  "despliegue": {
+    "merge": false,
+    "Render": false,
+    "produccionVerificada": false,
+    "datosRealesModificados": false
+  },
+  "automatizacion": {
+    "id": "6ae806ef845481919763d3034baf8721",
+    "enabledObservado": true,
+    "cambiada": false
+  },
+  "siguiente": "Ciclo de versiones cifradas y retención con consentimiento, sin borrar/migrar originales automáticamente; perfilado causal del presupuesto y evidencia externa #407."
+}

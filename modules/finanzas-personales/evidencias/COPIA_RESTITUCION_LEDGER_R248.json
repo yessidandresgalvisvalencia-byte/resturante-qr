@@ -1,0 +1,320 @@
+{
+  "revision": "r248",
+  "fechaColombia": "2026-12-11",
+  "alcance": "Un bloque completo: copia cifrada recuperable del diario local de restituciones V81, UI explícita, instalación recuperable y GET propio; sin escrituras financieras al importar",
+  "entrada": {
+    "head": "63c346869050dc3be23a9dc126b4a06634612d19",
+    "arbol": "56e2bfb91ab66e697a2bb57879cf6193dc8e1a55",
+    "base": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "pr": 389,
+    "incidenciaLiberacion": 407,
+    "ci": 48734741664
+  },
+  "fuente": {
+    "sha": "728bceabb27cdbadeb6da42ede3875e23fea3fd8",
+    "arbol": "dae7d029c051d13770bcfbd15ec7d31b32100c04"
+  },
+  "ci": [
+    {
+      "id": 48736621332,
+      "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48736621332",
+      "sha": "728bceabb27cdbadeb6da42ede3875e23fea3fd8",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 149818535421,
+          "nombre": "auditoria-dependencias",
+          "conclusion": "success"
+        },
+        {
+          "id": 149818535678,
+          "nombre": "concurrencia-mongo",
+          "conclusion": "success"
+        },
+        {
+          "id": 149818535723,
+          "nombre": "pruebas-financieras",
+          "conclusion": "success"
+        },
+        {
+          "id": 149818535760,
+          "nombre": "auditoria-desarrollo",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 48736621432,
+      "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48736621432",
+      "sha": "728bceabb27cdbadeb6da42ede3875e23fea3fd8",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 149818535719,
+          "nombre": "probar-parche-proxy-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149818535990,
+          "nombre": "mongo-privileges-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149818536045,
+          "nombre": "probar-parches-http-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149818536062,
+          "nombre": "browser-recuperacion-personal-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149818536083,
+          "nombre": "mongo-integration-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149818536104,
+          "nombre": "redis-integration-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149818536140,
+          "nombre": "evaluar-remediacion-restante-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149818536211,
+          "nombre": "test-v81",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "pruebas": {
+    "nuevas": 13,
+    "dirigidas": {
+      "aprobadas": 25,
+      "fallos": 0,
+      "duracionMs": 1473.942399
+    },
+    "localModulo": {
+      "aprobadas": 2526,
+      "omitidas": 9,
+      "fallos": 0,
+      "duracionMs": 26243.012571
+    },
+    "ciPersonal": {
+      "aprobadas": 349,
+      "omitidas": 4,
+      "fallos": 0,
+      "duracionMs": 3313.876503
+    },
+    "ciModulo": {
+      "aprobadas": 2526,
+      "omitidas": 9,
+      "fallos": 0,
+      "duracionMs": 67445.679815
+    },
+    "nucleo": 85,
+    "contratosSeguridad": 61,
+    "mongo": {
+      "aprobadas": 111,
+      "omitidas": 0,
+      "fallos": 0,
+      "canceladas": 0,
+      "duracionMs": 100010.416289
+    },
+    "navegadorBackend": {
+      "aprobadas": 33,
+      "omitidas": 0,
+      "fallos": 0,
+      "canceladas": 0,
+      "duracionMs": 110217.281045,
+      "limiteMs": 120000
+    },
+    "navegadorAislado": {
+      "aprobadas": 9,
+      "omitidas": 0,
+      "fallos": 0,
+      "duracionMs": 10303.177087,
+      "casos": [
+        {
+          "ancho": 390,
+          "descargaReal": true,
+          "cifrado": "AES-256-GCM",
+          "otraVista": true,
+          "instalacionSinGETniPOST": true,
+          "GETExplicito": 1,
+          "reimportacionConserva": true,
+          "origenIntacto": true,
+          "dispositivoFisico": false
+        },
+        {
+          "ancho": 768,
+          "descargaReal": true,
+          "cifrado": "AES-256-GCM",
+          "otraVista": true,
+          "instalacionSinGETniPOST": true,
+          "GETExplicito": 1,
+          "reimportacionConserva": true,
+          "origenIntacto": true,
+          "dispositivoFisico": false
+        },
+        {
+          "ancho": 1440,
+          "descargaReal": true,
+          "cifrado": "AES-256-GCM",
+          "otraVista": true,
+          "instalacionSinGETniPOST": true,
+          "GETExplicito": 1,
+          "reimportacionConserva": true,
+          "origenIntacto": true,
+          "dispositivoFisico": false
+        }
+      ],
+      "dispositivosFisicos": false
+    },
+    "httpMongo": "FP_COPIA_RESTITUCION_HTTP_MONGO_V81: AES-256-GCM, instalación sin GET ni POST, recibo importado pendiente hasta GET explícito contextual, reimportación y origen conservados",
+    "navegadorLocal": "Chromium ausente; no se cuenta como ejecución funcional local"
+  },
+  "contrato": {
+    "producto": "FP_RESTITUCION_DIARIO_V1",
+    "cifrado": "AES-256-GCM existente; PBKDF2-SHA256 600000; sal16/IV12; AAD versionada; frase16-256 no almacenada",
+    "limitePlanoBytes": 8388608,
+    "limiteArchivoBytes": 12582912,
+    "capacidadEntradas": 100,
+    "procedenciaMaxEnlaces": 8,
+    "origenLiteral": true,
+    "instalacion": [
+      "INCIERTA",
+      "paquete original por huella, sin sobrescritura",
+      "diario inicial pendiente",
+      "INSTALADA tras lecturas verificadas"
+    ],
+    "interrupcionesProbadasTrasEscritura": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "destino": "Vacío o misma instalación; no mezcla otro diario",
+    "importadas": "Todas PENDIENTE hasta GET propio explícito; recibos previos quedan en original",
+    "reimportacion": "No revierte confirmaciones verificadas ni intenciones posteriores",
+    "sinAPIAlInstalar": true,
+    "sinPOSTAlRecuperar": true,
+    "limpiezaAutomatica": false,
+    "cifraAlmacenamientoActivo": false,
+    "modificaCaja": false
+  },
+  "muestra": {
+    "colecciones": 68,
+    "documentos": 189,
+    "restitucionesV81Recuperadas": 2,
+    "ciclosV81Restituidos": 2,
+    "eventosRestitucionV81": 9,
+    "saldoRestituidoV81Centavos": "95",
+    "restitucionV81ModificaCaja": false,
+    "eventosLedgerV81Recuperados": 6,
+    "cabezasLedgerV81Recuperadas": 2,
+    "saldoLedgerV81Centavos": "30",
+    "saldoOtroLedgerV81Centavos": "99",
+    "ledgerV81IntegraCaja": false,
+    "vinculosHistoricosRecuperados": 4,
+    "cuentasVinculosHistoricos": 3,
+    "fuentesHistoricasSinReescribir": 4,
+    "conciliacionesAritmeticasHistoricas": 3,
+    "vinculosModificanSaldo": false,
+    "saldoBancarioHistoricoVerificado": false,
+    "factorLegacyACentavos": "100",
+    "conciliacionesCuenta": 2,
+    "recibosAperturaConciliados": 1,
+    "gastosJuntoAncla": 2,
+    "cajaConciliadaMinor": 1100,
+    "anclaConciliadaMinor": 1150,
+    "disponibleHoyConciliadoMinor": 990,
+    "reciboAntiguoReaplicaSaldo": false,
+    "pagosPrestamoConCaja": 1,
+    "pagosPrestamoHistoricos": 1,
+    "pagosLegadosImputados": 1,
+    "compensacionesPrestamo": 4,
+    "cajaPagosPrestamoMinor": 900,
+    "disponibleHoyPrestamosMinor": 510,
+    "cuotasConCaja": 1,
+    "cuotasHistoricas": 1,
+    "recurrencias": 1,
+    "compensacionesAdicionales": 6,
+    "saldoCuentasAdicionalMinor": "20566",
+    "bienesDeclarados": 1,
+    "inversionesDeclaradas": 1,
+    "eventosPatrimonio": 4,
+    "valorBienesMinor": 7000,
+    "valorInversionesMinor": 5500,
+    "capitalInvertidoMinor": 5000,
+    "resultadoDeclaradoMinor": 500,
+    "cajaPatrimonioMinor": 0,
+    "historicosFuentes": 4,
+    "historicosImportados": 2,
+    "historicosRechazados": 2,
+    "netoHistoricoImportadoMinor": 150,
+    "acreditaCajaHistorica": false,
+    "fuentesPatrimonioHistorico": 8,
+    "copiasPatrimonioHistorico": 4,
+    "fuentesPatrimonialesSinConvertir": 4,
+    "bienesHistoricosMinor": 101,
+    "inversionHistoricaMinor": 250,
+    "capitalHistoricoMinor": 200,
+    "deudaHistoricaMinor": 99,
+    "perfilLiquidezDeclaradaMinor": 50,
+    "cajaAcreditadaPatrimonioHistorico": false,
+    "propietarios": 18,
+    "compensaciones": 15,
+    "saldoCuentasMinor": "41566",
+    "estadoGastoMinor": 800,
+    "anulado": false,
+    "autorizaOperar": false
+  },
+  "respaldo": {
+    "colecciones": 68,
+    "documentos": 189,
+    "capturaMs": 134,
+    "restauracionMs": 1300,
+    "edadRespaldoMs": 1424,
+    "bytes": 245150,
+    "custodiaIndependiente": false,
+    "rpoProduccion": false
+  },
+  "identidades": {
+    "cantidad": 48,
+    "preparadas": 48,
+    "consumidas": 48,
+    "concurrencia": 2,
+    "maxEnVuelo": 2,
+    "enVuelo": 0,
+    "duracionPreparacionMs": 6138.597242,
+    "altasHttpReales": true,
+    "bcryptRounds": 12,
+    "datos": "sinteticos",
+    "autorizaProduccion": false
+  },
+  "seguridad": {
+    "vulnerabilidadesProduccion": 0,
+    "moderadasDesarrollo": 2,
+    "gateEnforceExit": 1
+  },
+  "limites": [
+    "Descarga no prueba guardado duradero ni custodia independiente; frase perdida no es recuperable",
+    "Diario activo y procedencia localStorage no cifrados; no prueba resistencia a XSS/equipo comprometido/borrado manual",
+    "Capacidad100/profundidad8/tamaños acotados; archivo por páginas y cierre no aplicado auditables pendientes; no limpiar datos para eludir límites",
+    "Chromium automatizado, escenarios de red aislados y HTTP/Mongo sintéticos; sin aceptación visual manual ni dispositivos físicos",
+    "Backend navegador110217ms de120000; éxito no prueba estabilidad, carga ni escala; timeout previo r247 sigue documentado",
+    "Cobertura contextual restante V81, custodia/anclas/backups independientes/retención/accesos/llaves/RPO-RTO, roles/índices reales, migración/compatibilidad/carga/auditoría externa pendientes",
+    "#407 abierto y --enforce exit1 preservado; ninguna certificación ni garantía de recuperación imposible de perder"
+  ],
+  "siguiente": "Confirmar CI propia del checkpoint; cierre no aplicado auditable y archivo explícito del diario preservando originales, cobertura contextual V81 restante y aceptación visual/dispositivos; luego cuentas/recibos/migración/carga/matriz",
+  "merge": false,
+  "renderDesplegado": false,
+  "autorizaProduccion": false,
+  "tareaActiva": true
+}

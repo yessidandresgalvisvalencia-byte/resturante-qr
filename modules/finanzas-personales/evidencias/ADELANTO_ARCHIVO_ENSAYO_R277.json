@@ -1,0 +1,1962 @@
+{
+  "revision": "r277",
+  "fechaColombia": "2026-12-12",
+  "alcance": "Un bloque de orden/concurrencia acotada del ensayo CI personal; sin cambios financieros de aplicación.",
+  "entrada": {
+    "sha": "de9ddecad04a0f4b6d6e505d8f09a18355b78dc9",
+    "arbol": "7c453ab40df052cc6e19be4fb5ca82b0ac26ba3b",
+    "ci": 49043703309
+  },
+  "fuente": {
+    "sha": "3294b4f88cc1415bbfd48c79005129dba62a3c46",
+    "arbol": "8aca2c23184cef3619e4dde3de5d78a8d520fd97",
+    "publicacion": "expected_sha/force=false; árbol local/remoto idéntico"
+  },
+  "rama": "integration/fp-hormiga-clasificacion-credito-v81",
+  "base": "feature/finanzas-personales",
+  "baseSha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+  "PR389": "OPEN, sin merge",
+  "issue407": "OPEN, cuerpo y cuatro comentarios revisados, sin nueva evidencia de custodia independiente",
+  "implementacion": {
+    "archivo": "ARCHIVO_DIARIO_MANUAL_CAPACIDAD",
+    "cambio": "Registro después de modificaciones explícitas de entorno y antes de casos privados de metas; promesa esperada al final, fallo conserva salida no exitosa.",
+    "limitePadreMs": 120000,
+    "concurrencia": 2,
+    "altasHTTP": 48,
+    "bcrypt": 12,
+    "registrosArchivo": 100,
+    "callbacks": 32,
+    "normalizado": {
+      "bytes": 273505,
+      "gitBlob": "3529f1af4f1d6bdaf28e34413c27d55da188d0b4",
+      "sha256": "7e38b22547a20edb294ee8da574edd4edf1fd6542d6f36253855090a0132481e"
+    }
+  },
+  "local": {
+    "dirigidas": {
+      "tests": "20",
+      "pass": "20",
+      "fail": "0",
+      "cancelled": "0",
+      "skipped": "0",
+      "duration_ms": "579.035497"
+    },
+    "modulo": {
+      "tests": "3147",
+      "pass": "3138",
+      "fail": "0",
+      "cancelled": "0",
+      "skipped": "9",
+      "duration_ms": "33000.779693"
+    },
+    "ciPersonal": {
+      "tests": "353",
+      "pass": "349",
+      "fail": "0",
+      "cancelled": "0",
+      "skipped": "4",
+      "duration_ms": "3644.797882"
+    },
+    "archivos": [
+      {
+        "path": "test/finanzas-personales/browser/backend-recuperacion.browser.cjs",
+        "bytes": 273986,
+        "sha256": "d46b93c464a0081ce4e08c50b7a96a519f2db75cf46b1382197273da57c134cc"
+      },
+      {
+        "path": "test/finanzas-personales/helpers/normalizarDiagnosticoBrowserPersonal.js",
+        "bytes": 2244,
+        "sha256": "5d93461424bbf72bd574eab2dabbee9cee8b18fef6a9b1f3005ac3544ad22a54"
+      },
+      {
+        "path": "test/finanzas-personales/helpers/diagnosticoEnsayoBrowserPersonal.js",
+        "bytes": 7104,
+        "sha256": "4492a3b812060b36fee3e713daf36b382db4dce50ce87526690a760a58862fe6"
+      },
+      {
+        "path": "test/finanzas-personales/diagnosticoEnsayoBrowserPersonal.test.js",
+        "bytes": 7490,
+        "sha256": "b59fccb7f7e65f108cbdd9ffe9c9b7f22d3b1203ddeb38173bec4dd398cb143b"
+      },
+      {
+        "path": "test/finanzas-personales/archivoAdelantadoBrowserPersonal.test.js",
+        "bytes": 3151,
+        "sha256": "fdc95e8f5aab8795d5c3860996f8c3cfa20603ba46ea7445d3f00b03db189a11"
+      },
+      {
+        "path": "test/finanzas-personales/helpers/archivoAdelantadoFixture.cjs",
+        "bytes": 1490,
+        "sha256": "b004f8c3e11c827e23630aa2499003e9f5368152c9fa0fff94e78a2f9ea51139"
+      }
+    ],
+    "baselineMedicion": {
+      "fuente": {
+        "sha": "72e9dcc5e7840fa2bd766c740a524f2643e48962",
+        "arbol": "967769989974efff42aba106024687f88f46b422",
+        "publicacion": "expected_sha/force=false; árbol local/remoto cotejado"
+      },
+      "CI": [
+        {
+          "id": 49042849117,
+          "sha": "72e9dcc5e7840fa2bd766c740a524f2643e48962",
+          "conclusion": "success",
+          "intento": 1
+        },
+        {
+          "id": 49042849069,
+          "sha": "72e9dcc5e7840fa2bd766c740a524f2643e48962",
+          "conclusion": "success",
+          "intento": 1
+        }
+      ],
+      "FIN": {
+        "version": 1,
+        "tipo": "CORTE",
+        "causa": "FIN",
+        "shaFuente": "72e9dcc5e7840fa2bd766c740a524f2643e48962",
+        "secuencia": 70,
+        "ms": 116516.18841399999,
+        "limiteEnsayoMs": 120000,
+        "concurrenciaEsperada": 2,
+        "abortado": false,
+        "emisionFallida": false,
+        "registrados": 32,
+        "estados": {
+          "EN_COLA": 0,
+          "EN_CURSO": 0,
+          "TERMINADO": 32,
+          "ERROR": 0,
+          "CANCELADO": 0
+        },
+        "casos": [
+          {
+            "nombre": "CONTEXTO_RETIRO_DEUDA",
+            "estado": "TERMINADO",
+            "registradoMs": 8365.901576,
+            "iniciadoMs": 8366.500517999999,
+            "finalizadoMs": 21263.047123,
+            "colaMs": 0.5989419999987149,
+            "ejecucionMs": 12896.546605000001
+          },
+          {
+            "nombre": "RESTAURACION",
+            "estado": "TERMINADO",
+            "registradoMs": 21264.299497,
+            "iniciadoMs": 21264.505399,
+            "finalizadoMs": 31074.081189,
+            "colaMs": 0.20590200000151526,
+            "ejecucionMs": 9809.575789999999
+          },
+          {
+            "nombre": "CIERRE",
+            "estado": "TERMINADO",
+            "registradoMs": 31075.164269,
+            "iniciadoMs": 31075.335927,
+            "finalizadoMs": 38610.870103,
+            "colaMs": 0.17165799999929732,
+            "ejecucionMs": 7535.534176000001
+          },
+          {
+            "nombre": "COPIA_IMPUTACION_APLICADA",
+            "estado": "TERMINADO",
+            "registradoMs": 38611.620896,
+            "iniciadoMs": 38611.880778000006,
+            "finalizadoMs": 44037.395003000005,
+            "colaMs": 0.2598820000057458,
+            "ejecucionMs": 5425.514224999999
+          },
+          {
+            "nombre": "COPIA_IMPUTACION_NO_APLICADA",
+            "estado": "TERMINADO",
+            "registradoMs": 44037.72268100001,
+            "iniciadoMs": 44037.936017,
+            "finalizadoMs": 49335.310574,
+            "colaMs": 0.21333599999343278,
+            "ejecucionMs": 5297.374557000003
+          },
+          {
+            "nombre": "CALENDARIO_HTTP_INCIERTO_Y_RECHAZO_ANTIGUO",
+            "estado": "TERMINADO",
+            "registradoMs": 49335.717930000006,
+            "iniciadoMs": 49335.917180000004,
+            "finalizadoMs": 55258.523581,
+            "colaMs": 0.19924999999784632,
+            "ejecucionMs": 5922.606400999997
+          },
+          {
+            "nombre": "CUENTA_POR_COBRAR_DECLARADA_VISIBLE_SIN_CAJA",
+            "estado": "TERMINADO",
+            "registradoMs": 55258.852271,
+            "iniciadoMs": 55259.01934100001,
+            "finalizadoMs": 68376.86846099999,
+            "colaMs": 0.1670700000031502,
+            "ejecucionMs": 13117.849119999984
+          },
+          {
+            "nombre": "APROBACION_CONTEXTO_PROPIO_RESPUESTA_PERDIDA_SIN_REPETIR_CAJA",
+            "estado": "TERMINADO",
+            "registradoMs": 68377.28322,
+            "iniciadoMs": 68377.540979,
+            "finalizadoMs": 69397.80466899999,
+            "colaMs": 0.25775900000007823,
+            "ejecucionMs": 1020.2636899999925
+          },
+          {
+            "nombre": "CAPTURA_CONTEXTO_PRIVADO_RESPUESTA_PERDIDA_SIN_APROBACION",
+            "estado": "TERMINADO",
+            "registradoMs": 69398.076072,
+            "iniciadoMs": 69398.268299,
+            "finalizadoMs": 70265.11583299999,
+            "colaMs": 0.1922270000068238,
+            "ejecucionMs": 866.8475339999859
+          },
+          {
+            "nombre": "COPIA_CAPTURA_SIN_REINTERPRETAR_NI_APROBAR",
+            "estado": "TERMINADO",
+            "registradoMs": 70265.475421,
+            "iniciadoMs": 70265.620319,
+            "finalizadoMs": 74502.09960799999,
+            "colaMs": 0.14489799999864772,
+            "ejecucionMs": 4236.479288999995
+          },
+          {
+            "nombre": "CALENDARIO_CONTEXTO_MINIMIZADO_LEGADO_Y_RESPUESTA_PERDIDA",
+            "estado": "TERMINADO",
+            "registradoMs": 74502.937022,
+            "iniciadoMs": 74503.144047,
+            "finalizadoMs": 75566.680867,
+            "colaMs": 0.20702499999606516,
+            "ejecucionMs": 1063.5368200000084
+          },
+          {
+            "nombre": "RECEPCION_CALENDARIO_CONTEXTO_ORIGINAL_RESPUESTA_PERDIDA",
+            "estado": "TERMINADO",
+            "registradoMs": 75567.034544,
+            "iniciadoMs": 75567.299575,
+            "finalizadoMs": 76931.826067,
+            "colaMs": 0.2650310000026366,
+            "ejecucionMs": 1364.5264920000045
+          },
+          {
+            "nombre": "REGISTRO_ORIGINAL_CONTEXTO_PRIVADO_RESPUESTA_PERDIDA",
+            "estado": "TERMINADO",
+            "registradoMs": 76932.11721699999,
+            "iniciadoMs": 76932.407987,
+            "finalizadoMs": 78770.55845099999,
+            "colaMs": 0.29077000000688713,
+            "ejecucionMs": 1838.1504639999912
+          },
+          {
+            "nombre": "AUDITORIA_MOVIMIENTO_LECTURA_PAGINADA_Y_CAMBIO_CADENA",
+            "estado": "TERMINADO",
+            "registradoMs": 78770.886851,
+            "iniciadoMs": 78771.187699,
+            "finalizadoMs": 81541.713972,
+            "colaMs": 0.3008479999989504,
+            "ejecucionMs": 2770.526272999996
+          },
+          {
+            "nombre": "CONTEXTO_COMPENSACION_CAJA_CORREGIR_ANULAR_RESTAURAR",
+            "estado": "TERMINADO",
+            "registradoMs": 81542.34363,
+            "iniciadoMs": 81542.536218,
+            "finalizadoMs": 83628.129867,
+            "colaMs": 0.192587999990792,
+            "ejecucionMs": 2085.593649000002
+          },
+          {
+            "nombre": "CONTEXTO_CONCILIACION_RECIBO_NO_REPONE_SALDO_TRAS_GASTO",
+            "estado": "TERMINADO",
+            "registradoMs": 83628.396652,
+            "iniciadoMs": 83628.534388,
+            "finalizadoMs": 85016.815219,
+            "colaMs": 0.13773600000422448,
+            "ejecucionMs": 1388.2808309999964
+          },
+          {
+            "nombre": "CONTEXTO_CUENTAS_RECIBO_TRAS_RESPUESTA_PERDIDA_SIN_DUPLICAR_CAJA",
+            "estado": "TERMINADO",
+            "registradoMs": 85017.10814299999,
+            "iniciadoMs": 85017.257019,
+            "finalizadoMs": 86579.227533,
+            "colaMs": 0.14887600000656676,
+            "ejecucionMs": 1561.9705140000005
+          },
+          {
+            "nombre": "REVISION_FUENTES_META_AMBIGUAS_SIN_REPARAR",
+            "estado": "TERMINADO",
+            "registradoMs": 86579.91425799999,
+            "iniciadoMs": 86580.106605,
+            "finalizadoMs": 87404.37892599999,
+            "colaMs": 0.19234700000379235,
+            "ejecucionMs": 824.2723209999967
+          },
+          {
+            "nombre": "AUDITORIA_META_MINIMIZA_PEER_Y_MUESTRA_CONTEXTO_PROPIO",
+            "estado": "TERMINADO",
+            "registradoMs": 87404.815466,
+            "iniciadoMs": 87404.95879199999,
+            "finalizadoMs": 88497.321296,
+            "colaMs": 0.14332599999033846,
+            "ejecucionMs": 1092.3625040000043
+          },
+          {
+            "nombre": "ADOPCION_META_ANTIGUA_CONSERVA_ESTADO_Y_RESPUESTA",
+            "estado": "TERMINADO",
+            "registradoMs": 88497.580878,
+            "iniciadoMs": 88497.706892,
+            "finalizadoMs": 90080.359831,
+            "colaMs": 0.1260140000085812,
+            "ejecucionMs": 1582.6529389999923
+          },
+          {
+            "nombre": "CICLO_META_CONSERVA_ORIGINAL_Y_RECUPERA_RESPUESTA",
+            "estado": "TERMINADO",
+            "registradoMs": 90080.63449099999,
+            "iniciadoMs": 90080.790981,
+            "finalizadoMs": 91675.547257,
+            "colaMs": 0.156490000008489,
+            "ejecucionMs": 1594.756276
+          },
+          {
+            "nombre": "META_DECLARADA_RECUPERA_RESPUESTA_SIN_MOVER_CAJA",
+            "estado": "TERMINADO",
+            "registradoMs": 91675.859566,
+            "iniciadoMs": 91676.013412,
+            "finalizadoMs": 92881.554895,
+            "colaMs": 0.1538460000010673,
+            "ejecucionMs": 1205.5414829999936
+          },
+          {
+            "nombre": "BORRADOR_DESCARTADO_RESTAURADO_SIN_APROBAR",
+            "estado": "TERMINADO",
+            "registradoMs": 92882.160469,
+            "iniciadoMs": 92882.286543,
+            "finalizadoMs": 94372.412355,
+            "colaMs": 0.12607399999978952,
+            "ejecucionMs": 1490.1258119999984
+          },
+          {
+            "nombre": "CONTROL_PERSISTENCIA_IGNORADA_Y_CONFIRMACION_MANUAL",
+            "estado": "TERMINADO",
+            "registradoMs": 94372.699488,
+            "iniciadoMs": 94372.849497,
+            "finalizadoMs": 97325.70266299999,
+            "colaMs": 0.150009000004502,
+            "ejecucionMs": 2952.8531659999862
+          },
+          {
+            "nombre": "MOVIMIENTO_MANUAL_EN_VUELO_CAMBIO_SESION",
+            "estado": "TERMINADO",
+            "registradoMs": 97325.98580899999,
+            "iniciadoMs": 97326.111091,
+            "finalizadoMs": 99533.599538,
+            "colaMs": 0.1252820000081556,
+            "ejecucionMs": 2207.488446999996
+          },
+          {
+            "nombre": "ARCHIVO_DIARIO_MANUAL_CAPACIDAD",
+            "estado": "TERMINADO",
+            "registradoMs": 99533.887873,
+            "iniciadoMs": 99534.002386,
+            "finalizadoMs": 112943.486399,
+            "colaMs": 0.11451299999316689,
+            "ejecucionMs": 13409.484013000008
+          },
+          {
+            "nombre": "SOCKET_REVOCACION_Y_VENCIMIENTO",
+            "estado": "TERMINADO",
+            "registradoMs": 99534.95293,
+            "iniciadoMs": 99535.063444,
+            "finalizadoMs": 102634.868019,
+            "colaMs": 0.11051399999996647,
+            "ejecucionMs": 3099.804575000002
+          },
+          {
+            "nombre": "LEGADO_MANUAL_ACTIVA",
+            "estado": "TERMINADO",
+            "registradoMs": 99535.633643,
+            "iniciadoMs": 102635.214922,
+            "finalizadoMs": 106265.57979599999,
+            "colaMs": 3099.5812790000055,
+            "ejecucionMs": 3630.3648739999917
+          },
+          {
+            "nombre": "LEGADO_MANUAL_ANULADA",
+            "estado": "TERMINADO",
+            "registradoMs": 99535.693854,
+            "iniciadoMs": 106265.937269,
+            "finalizadoMs": 109994.797589,
+            "colaMs": 6730.2434150000045,
+            "ejecucionMs": 3728.8603199999925
+          },
+          {
+            "nombre": "LEGADO_MANUAL_CORREGIDA",
+            "estado": "TERMINADO",
+            "registradoMs": 99535.73477,
+            "iniciadoMs": 109995.143491,
+            "finalizadoMs": 113746.954952,
+            "colaMs": 10459.408721,
+            "ejecucionMs": 3751.811461000005
+          },
+          {
+            "nombre": "CONSTANCIA_HISTORICA_ANULADA",
+            "estado": "TERMINADO",
+            "registradoMs": 99535.99332,
+            "iniciadoMs": 112944.264583,
+            "finalizadoMs": 116373.245297,
+            "colaMs": 13408.271263000002,
+            "ejecucionMs": 3428.980714000005
+          },
+          {
+            "nombre": "CONSTANCIA_HISTORICA_CORREGIDA",
+            "estado": "TERMINADO",
+            "registradoMs": 99536.039807,
+            "iniciadoMs": 113747.328876,
+            "finalizadoMs": 116470.509488,
+            "colaMs": 14211.289069000006,
+            "ejecucionMs": 2723.1806119999965
+          }
+        ],
+        "fases": [
+          {
+            "nombre": "PREPARACION",
+            "inicioMs": 0.12600399999996625,
+            "finMs": 8365.640572,
+            "duracionMs": 8365.514568
+          },
+          {
+            "nombre": "LIMPIEZA",
+            "inicioMs": 116471.258718,
+            "finMs": 116516.043956,
+            "duracionMs": 44.78523799999675
+          }
+        ],
+        "http": {
+          "duracionObservadaMs": 116523.92935,
+          "iniciadas": 6190,
+          "terminadas": 6190,
+          "pendientesAlCorte": 0,
+          "maxPendientes": 12,
+          "grupos": [
+            {
+              "grupo": "GET OTRA_API",
+              "solicitudes": 1081,
+              "sumaMs": 33213.24030999997,
+              "maxMs": 289.6387759999925,
+              "p50Ms": 23.646152000001166,
+              "p95Ms": 69.64540800000032,
+              "estados": {
+                "2xx": 1050,
+                "CERRADA": 13,
+                "4xx": 18
+              }
+            },
+            {
+              "grupo": "GET RESUMEN",
+              "solicitudes": 181,
+              "sumaMs": 30669.720108000045,
+              "maxMs": 433.5003919999872,
+              "p50Ms": 151.16030299999693,
+              "p95Ms": 296.4951910000091,
+              "estados": {
+                "2xx": 156,
+                "CERRADA": 23,
+                "4xx": 2
+              }
+            },
+            {
+              "grupo": "GET HOME",
+              "solicitudes": 181,
+              "sumaMs": 28049.80777299989,
+              "maxMs": 386.8366620000015,
+              "p50Ms": 140.3089120000077,
+              "p95Ms": 261.5470340000029,
+              "estados": {
+                "2xx": 160,
+                "CERRADA": 20,
+                "4xx": 1
+              }
+            },
+            {
+              "grupo": "GET PATRIMONIO",
+              "solicitudes": 181,
+              "sumaMs": 22524.141131999957,
+              "maxMs": 279.70535299999756,
+              "p50Ms": 114.28024899998854,
+              "p95Ms": 224.43934899999294,
+              "estados": {
+                "2xx": 165,
+                "CERRADA": 15,
+                "4xx": 1
+              }
+            },
+            {
+              "grupo": "GET ESTATICO",
+              "solicitudes": 3631,
+              "sumaMs": 21083.08285699993,
+              "maxMs": 37.71471799998835,
+              "p50Ms": 4.358728999999585,
+              "p95Ms": 15.57207800001197,
+              "estados": {
+                "5xx": 1,
+                "2xx": 3630
+              }
+            },
+            {
+              "grupo": "POST LOGIN",
+              "solicitudes": 79,
+              "sumaMs": 19525.878685999927,
+              "maxMs": 448.47273299999506,
+              "p50Ms": 244.42600800000218,
+              "p95Ms": 271.85660500000813,
+              "estados": {
+                "2xx": 78,
+                "4xx": 1
+              }
+            },
+            {
+              "grupo": "POST REGISTRO",
+              "solicitudes": 48,
+              "sumaMs": 12052.775947999999,
+              "maxMs": 296.8090349999993,
+              "p50Ms": 247.4334600000002,
+              "p95Ms": 274.797016,
+              "estados": {
+                "2xx": 48
+              }
+            },
+            {
+              "grupo": "GET DIARIO",
+              "solicitudes": 181,
+              "sumaMs": 6654.692618999972,
+              "maxMs": 141.42631600001187,
+              "p50Ms": 32.37547000001359,
+              "p95Ms": 62.636765000002924,
+              "estados": {
+                "2xx": 179,
+                "4xx": 1,
+                "CERRADA": 1
+              }
+            },
+            {
+              "grupo": "GET PRESTAMOS",
+              "solicitudes": 292,
+              "sumaMs": 5354.403223000039,
+              "maxMs": 89.84369000000152,
+              "p50Ms": 16.529554000000644,
+              "p95Ms": 32.06401100000221,
+              "estados": {
+                "4xx": 17,
+                "2xx": 275
+              }
+            },
+            {
+              "grupo": "GET INTEGRIDAD",
+              "solicitudes": 180,
+              "sumaMs": 3430.6304380000292,
+              "maxMs": 64.41520700000001,
+              "p50Ms": 17.146860000000743,
+              "p95Ms": 33.03874600000563,
+              "estados": {
+                "2xx": 177,
+                "CERRADA": 2,
+                "4xx": 1
+              }
+            },
+            {
+              "grupo": "POST TRANSACCIONES",
+              "solicitudes": 52,
+              "sumaMs": 1890.453488999985,
+              "maxMs": 162.37256699999853,
+              "p50Ms": 30.29839000001084,
+              "p95Ms": 77.84281600000395,
+              "estados": {
+                "2xx": 50,
+                "4xx": 2
+              }
+            },
+            {
+              "grupo": "POST OTRA_API",
+              "solicitudes": 42,
+              "sumaMs": 1007.630256000044,
+              "maxMs": 44.463878000002296,
+              "p50Ms": 23.7356590000054,
+              "p95Ms": 41.36988199999905,
+              "estados": {
+                "2xx": 36,
+                "4xx": 4,
+                "5xx": 2
+              }
+            },
+            {
+              "grupo": "POST PRESTAMOS",
+              "solicitudes": 29,
+              "sumaMs": 573.5427540000237,
+              "maxMs": 49.87135800000033,
+              "p50Ms": 15.341881000000285,
+              "p95Ms": 43.71838000000207,
+              "estados": {
+                "5xx": 8,
+                "2xx": 20,
+                "4xx": 1
+              }
+            },
+            {
+              "grupo": "PATCH TRANSACCIONES",
+              "solicitudes": 9,
+              "sumaMs": 456.3118220000033,
+              "maxMs": 97.65966499999922,
+              "p50Ms": 47.14914999999746,
+              "p95Ms": 97.65966499999922,
+              "estados": {
+                "2xx": 8,
+                "4xx": 1
+              }
+            },
+            {
+              "grupo": "DELETE TRANSACCIONES",
+              "solicitudes": 4,
+              "sumaMs": 328.80900799999654,
+              "maxMs": 134.27859700001136,
+              "p50Ms": 42.539194999990286,
+              "p95Ms": 134.27859700001136,
+              "estados": {
+                "2xx": 4
+              }
+            },
+            {
+              "grupo": "GET TRANSACCIONES",
+              "solicitudes": 15,
+              "sumaMs": 260.4817919999732,
+              "maxMs": 54.57133299999987,
+              "p50Ms": 13.834452999999485,
+              "p95Ms": 54.57133299999987,
+              "estados": {
+                "2xx": 11,
+                "4xx": 4
+              }
+            },
+            {
+              "grupo": "PATCH PRESTAMOS",
+              "solicitudes": 3,
+              "sumaMs": 36.65330799999356,
+              "maxMs": 19.10029499999655,
+              "p50Ms": 9.584866999997757,
+              "p95Ms": 19.10029499999655,
+              "estados": {
+                "4xx": 1,
+                "2xx": 1,
+                "5xx": 1
+              }
+            },
+            {
+              "grupo": "DELETE PRESTAMOS",
+              "solicitudes": 1,
+              "sumaMs": 28.644787000001088,
+              "maxMs": 28.644787000001088,
+              "p50Ms": 28.644787000001088,
+              "p95Ms": 28.644787000001088,
+              "estados": {
+                "2xx": 1
+              }
+            }
+          ]
+        },
+        "certificaPruebas": false,
+        "autorizaProduccion": false,
+        "alcance": "Ensayo sintético. Cola y duración de callbacks no son CPU ni atribución causal; TAP determina aprobación."
+      }
+    }
+  },
+  "CI": [
+    {
+      "id": 49047426132,
+      "sha": "3294b4f88cc1415bbfd48c79005129dba62a3c46",
+      "conclusion": "success",
+      "intento": 1,
+      "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/49047426132",
+      "jobs": [
+        {
+          "id": 150868092729,
+          "nombre": "mongo-integration-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 150868092868,
+          "nombre": "probar-parche-proxy-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 150868092869,
+          "nombre": "test-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 150868092882,
+          "nombre": "probar-parches-http-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 150868092894,
+          "nombre": "evaluar-remediacion-restante-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 150868092916,
+          "nombre": "browser-recuperacion-personal-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 150868092921,
+          "nombre": "redis-integration-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 150868092953,
+          "nombre": "mongo-privileges-v81",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 49047426130,
+      "sha": "3294b4f88cc1415bbfd48c79005129dba62a3c46",
+      "conclusion": "success",
+      "intento": 1,
+      "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/49047426130",
+      "jobs": [
+        {
+          "id": 150868092816,
+          "nombre": "concurrencia-mongo",
+          "conclusion": "success"
+        },
+        {
+          "id": 150868093007,
+          "nombre": "auditoria-dependencias",
+          "conclusion": "success"
+        },
+        {
+          "id": 150868093124,
+          "nombre": "auditoria-desarrollo",
+          "conclusion": "success"
+        },
+        {
+          "id": 150868093143,
+          "nombre": "pruebas-financieras",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "resultadosCI": {
+    "modulo": {
+      "total": 3147,
+      "pass": 3138,
+      "skipped": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "durationMs": 90235.215337
+    },
+    "nucleo": 85,
+    "contratos": 61,
+    "mongo": {
+      "pass": 117,
+      "fail": 0,
+      "durationMs": 91919.386281
+    },
+    "backend": {
+      "pass": 33,
+      "fail": 0,
+      "cancelled": 0,
+      "durationMs": 100927.590577
+    },
+    "browser": {
+      "pass": 18,
+      "fail": 0,
+      "durationMs": 45730.671777,
+      "alcance": "Chromium sintético CI; no aprobación manual de dispositivos/Safari"
+    },
+    "npm": {
+      "produccionConocidas": 0,
+      "desarrolloModeradas": 2
+    },
+    "enforce": {
+      "exit": 1,
+      "interpretacion": "Bloqueos reales de publicación permanecen"
+    }
+  },
+  "diagnostico": {
+    "eventos": 70,
+    "inicios": 32,
+    "fines": 32,
+    "cortes": [
+      {
+        "version": 1,
+        "tipo": "CORTE",
+        "causa": "ANTES_CIERRE",
+        "shaFuente": "3294b4f88cc1415bbfd48c79005129dba62a3c46",
+        "secuencia": 68,
+        "ms": 100374.059358,
+        "limiteEnsayoMs": 120000,
+        "concurrenciaEsperada": 2,
+        "abortado": false,
+        "emisionFallida": false,
+        "registrados": 32,
+        "maxCasosActivos": 2,
+        "estados": {
+          "EN_COLA": 0,
+          "EN_CURSO": 0,
+          "TERMINADO": 32,
+          "ERROR": 0,
+          "CANCELADO": 0
+        },
+        "casos": [
+          {
+            "nombre": "CONTEXTO_RETIRO_DEUDA",
+            "estado": "TERMINADO",
+            "registradoMs": 6397.081308,
+            "iniciadoMs": 6397.632277,
+            "finalizadoMs": 18442.855461,
+            "colaMs": 0.5509689999998955,
+            "ejecucionMs": 12045.223183999999
+          },
+          {
+            "nombre": "RESTAURACION",
+            "estado": "TERMINADO",
+            "registradoMs": 18443.918579999998,
+            "iniciadoMs": 18444.144219,
+            "finalizadoMs": 27133.824216,
+            "colaMs": 0.22563900000386639,
+            "ejecucionMs": 8689.679997
+          },
+          {
+            "nombre": "CIERRE",
+            "estado": "TERMINADO",
+            "registradoMs": 27134.788775,
+            "iniciadoMs": 27134.967453999998,
+            "finalizadoMs": 33472.83023,
+            "colaMs": 0.17867899999691872,
+            "ejecucionMs": 6337.862776000002
+          },
+          {
+            "nombre": "COPIA_IMPUTACION_APLICADA",
+            "estado": "TERMINADO",
+            "registradoMs": 33473.204523,
+            "iniciadoMs": 33473.374068000005,
+            "finalizadoMs": 38446.588256,
+            "colaMs": 0.16954500000429107,
+            "ejecucionMs": 4973.214187999998
+          },
+          {
+            "nombre": "COPIA_IMPUTACION_NO_APLICADA",
+            "estado": "TERMINADO",
+            "registradoMs": 38447.006715,
+            "iniciadoMs": 38447.188429,
+            "finalizadoMs": 43864.733765000004,
+            "colaMs": 0.18171399999846471,
+            "ejecucionMs": 5417.545336000003
+          },
+          {
+            "nombre": "CALENDARIO_HTTP_INCIERTO_Y_RECHAZO_ANTIGUO",
+            "estado": "TERMINADO",
+            "registradoMs": 43865.073846,
+            "iniciadoMs": 43865.227337000004,
+            "finalizadoMs": 49075.810757,
+            "colaMs": 0.15349100000457838,
+            "ejecucionMs": 5210.583419999995
+          },
+          {
+            "nombre": "CUENTA_POR_COBRAR_DECLARADA_VISIBLE_SIN_CAJA",
+            "estado": "TERMINADO",
+            "registradoMs": 49076.169567000004,
+            "iniciadoMs": 49076.323979,
+            "finalizadoMs": 60737.528340000004,
+            "colaMs": 0.15441199999622768,
+            "ejecucionMs": 11661.204361000004
+          },
+          {
+            "nombre": "APROBACION_CONTEXTO_PROPIO_RESPUESTA_PERDIDA_SIN_REPETIR_CAJA",
+            "estado": "TERMINADO",
+            "registradoMs": 60737.863113,
+            "iniciadoMs": 60738.031677,
+            "finalizadoMs": 61587.765810000004,
+            "colaMs": 0.16856399999960558,
+            "ejecucionMs": 849.7341330000054
+          },
+          {
+            "nombre": "CAPTURA_CONTEXTO_PRIVADO_RESPUESTA_PERDIDA_SIN_APROBACION",
+            "estado": "TERMINADO",
+            "registradoMs": 61588.215707,
+            "iniciadoMs": 61588.442528,
+            "finalizadoMs": 62343.318419,
+            "colaMs": 0.22682099999656202,
+            "ejecucionMs": 754.8758910000033
+          },
+          {
+            "nombre": "COPIA_CAPTURA_SIN_REINTERPRETAR_NI_APROBAR",
+            "estado": "TERMINADO",
+            "registradoMs": 62343.737590000004,
+            "iniciadoMs": 62343.88414,
+            "finalizadoMs": 65964.407887,
+            "colaMs": 0.14654999999766005,
+            "ejecucionMs": 3620.523746999992
+          },
+          {
+            "nombre": "CALENDARIO_CONTEXTO_MINIMIZADO_LEGADO_Y_RESPUESTA_PERDIDA",
+            "estado": "TERMINADO",
+            "registradoMs": 65964.756381,
+            "iniciadoMs": 65964.91849499999,
+            "finalizadoMs": 66886.799026,
+            "colaMs": 0.1621139999915613,
+            "ejecucionMs": 921.8805310000025
+          },
+          {
+            "nombre": "RECEPCION_CALENDARIO_CONTEXTO_ORIGINAL_RESPUESTA_PERDIDA",
+            "estado": "TERMINADO",
+            "registradoMs": 66887.152938,
+            "iniciadoMs": 66887.328182,
+            "finalizadoMs": 68116.39752099999,
+            "colaMs": 0.17524399999820162,
+            "ejecucionMs": 1229.0693389999942
+          },
+          {
+            "nombre": "REGISTRO_ORIGINAL_CONTEXTO_PRIVADO_RESPUESTA_PERDIDA",
+            "estado": "TERMINADO",
+            "registradoMs": 68116.70908999999,
+            "iniciadoMs": 68116.85652199999,
+            "finalizadoMs": 69764.30037099999,
+            "colaMs": 0.14743199999793433,
+            "ejecucionMs": 1647.443849000003
+          },
+          {
+            "nombre": "AUDITORIA_MOVIMIENTO_LECTURA_PAGINADA_Y_CAMBIO_CADENA",
+            "estado": "TERMINADO",
+            "registradoMs": 69764.61928999999,
+            "iniciadoMs": 69764.938581,
+            "finalizadoMs": 71835.40563,
+            "colaMs": 0.31929100000706967,
+            "ejecucionMs": 2070.467048999999
+          },
+          {
+            "nombre": "CONTEXTO_COMPENSACION_CAJA_CORREGIR_ANULAR_RESTAURAR",
+            "estado": "TERMINADO",
+            "registradoMs": 71835.717509,
+            "iniciadoMs": 71835.908837,
+            "finalizadoMs": 73760.71399399999,
+            "colaMs": 0.19132800000079442,
+            "ejecucionMs": 1924.8051569999952
+          },
+          {
+            "nombre": "CONTEXTO_CONCILIACION_RECIBO_NO_REPONE_SALDO_TRAS_GASTO",
+            "estado": "TERMINADO",
+            "registradoMs": 73761.07380499999,
+            "iniciadoMs": 73761.27711099999,
+            "finalizadoMs": 75028.57069499999,
+            "colaMs": 0.20330599999579135,
+            "ejecucionMs": 1267.293583999999
+          },
+          {
+            "nombre": "CONTEXTO_CUENTAS_RECIBO_TRAS_RESPUESTA_PERDIDA_SIN_DUPLICAR_CAJA",
+            "estado": "TERMINADO",
+            "registradoMs": 75028.921332,
+            "iniciadoMs": 75029.066931,
+            "finalizadoMs": 76379.452863,
+            "colaMs": 0.14559899999585468,
+            "ejecucionMs": 1350.3859320000047
+          },
+          {
+            "nombre": "ARCHIVO_DIARIO_MANUAL_CAPACIDAD",
+            "estado": "TERMINADO",
+            "registradoMs": 76379.95429699999,
+            "iniciadoMs": 76380.141058,
+            "finalizadoMs": 89382.412915,
+            "colaMs": 0.1867610000044806,
+            "ejecucionMs": 13002.271857
+          },
+          {
+            "nombre": "REVISION_FUENTES_META_AMBIGUAS_SIN_REPARAR",
+            "estado": "TERMINADO",
+            "registradoMs": 76381.02711099999,
+            "iniciadoMs": 76381.15005499999,
+            "finalizadoMs": 77285.64027799999,
+            "colaMs": 0.12294400000246242,
+            "ejecucionMs": 904.4902230000007
+          },
+          {
+            "nombre": "AUDITORIA_META_MINIMIZA_PEER_Y_MUESTRA_CONTEXTO_PROPIO",
+            "estado": "TERMINADO",
+            "registradoMs": 77285.910525,
+            "iniciadoMs": 77286.03610299999,
+            "finalizadoMs": 78443.00504799999,
+            "colaMs": 0.12557799999194685,
+            "ejecucionMs": 1156.9689450000005
+          },
+          {
+            "nombre": "ADOPCION_META_ANTIGUA_CONSERVA_ESTADO_Y_RESPUESTA",
+            "estado": "TERMINADO",
+            "registradoMs": 78443.28566,
+            "iniciadoMs": 78443.41663699999,
+            "finalizadoMs": 80216.15835499999,
+            "colaMs": 0.13097699999343604,
+            "ejecucionMs": 1772.7417180000048
+          },
+          {
+            "nombre": "CICLO_META_CONSERVA_ORIGINAL_Y_RECUPERA_RESPUESTA",
+            "estado": "TERMINADO",
+            "registradoMs": 80216.48035,
+            "iniciadoMs": 80216.626519,
+            "finalizadoMs": 82779.00299899999,
+            "colaMs": 0.14616899999964517,
+            "ejecucionMs": 2562.3764799999917
+          },
+          {
+            "nombre": "META_DECLARADA_RECUPERA_RESPUESTA_SIN_MOVER_CAJA",
+            "estado": "TERMINADO",
+            "registradoMs": 82779.358423,
+            "iniciadoMs": 82779.51415799999,
+            "finalizadoMs": 84096.717849,
+            "colaMs": 0.1557349999930011,
+            "ejecucionMs": 1317.2036910000024
+          },
+          {
+            "nombre": "BORRADOR_DESCARTADO_RESTAURADO_SIN_APROBAR",
+            "estado": "TERMINADO",
+            "registradoMs": 84097.345313,
+            "iniciadoMs": 84097.48402199999,
+            "finalizadoMs": 86184.74695,
+            "colaMs": 0.13870899999164976,
+            "ejecucionMs": 2087.262928000011
+          },
+          {
+            "nombre": "CONTROL_PERSISTENCIA_IGNORADA_Y_CONFIRMACION_MANUAL",
+            "estado": "TERMINADO",
+            "registradoMs": 86185.03954,
+            "iniciadoMs": 86185.210477,
+            "finalizadoMs": 89816.931529,
+            "colaMs": 0.1709370000025956,
+            "ejecucionMs": 3631.7210519999935
+          },
+          {
+            "nombre": "MOVIMIENTO_MANUAL_EN_VUELO_CAMBIO_SESION",
+            "estado": "TERMINADO",
+            "registradoMs": 89817.201605,
+            "iniciadoMs": 89817.33768,
+            "finalizadoMs": 91781.023447,
+            "colaMs": 0.13607500000216532,
+            "ejecucionMs": 1963.6857670000027
+          },
+          {
+            "nombre": "SOCKET_REVOCACION_Y_VENCIMIENTO",
+            "estado": "TERMINADO",
+            "registradoMs": 91781.361435,
+            "iniciadoMs": 91781.520765,
+            "finalizadoMs": 95214.55488299999,
+            "colaMs": 0.15932999999495223,
+            "ejecucionMs": 3433.034117999996
+          },
+          {
+            "nombre": "LEGADO_MANUAL_ACTIVA",
+            "estado": "TERMINADO",
+            "registradoMs": 91782.252415,
+            "iniciadoMs": 91782.36011699999,
+            "finalizadoMs": 94188.36604499999,
+            "colaMs": 0.10770199999387842,
+            "ejecucionMs": 2406.0059279999987
+          },
+          {
+            "nombre": "LEGADO_MANUAL_ANULADA",
+            "estado": "TERMINADO",
+            "registradoMs": 91782.726438,
+            "iniciadoMs": 94188.643092,
+            "finalizadoMs": 97162.704304,
+            "colaMs": 2405.9166540000006,
+            "ejecucionMs": 2974.0612120000005
+          },
+          {
+            "nombre": "LEGADO_MANUAL_CORREGIDA",
+            "estado": "TERMINADO",
+            "registradoMs": 91782.82609799999,
+            "iniciadoMs": 95214.89851,
+            "finalizadoMs": 98520.082782,
+            "colaMs": 3432.0724120000086,
+            "ejecucionMs": 3305.1842719999986
+          },
+          {
+            "nombre": "CONSTANCIA_HISTORICA_ANULADA",
+            "estado": "TERMINADO",
+            "registradoMs": 91783.07729599999,
+            "iniciadoMs": 97163.118427,
+            "finalizadoMs": 99341.403593,
+            "colaMs": 5380.041131000005,
+            "ejecucionMs": 2178.2851660000015
+          },
+          {
+            "nombre": "CONSTANCIA_HISTORICA_CORREGIDA",
+            "estado": "TERMINADO",
+            "registradoMs": 91783.11128699999,
+            "iniciadoMs": 98520.49856699999,
+            "finalizadoMs": 100373.200296,
+            "colaMs": 6737.387279999995,
+            "ejecucionMs": 1852.7017290000076
+          }
+        ],
+        "fases": [
+          {
+            "nombre": "PREPARACION",
+            "inicioMs": 0.09850799999998117,
+            "finMs": 6396.893436,
+            "duracionMs": 6396.794928
+          },
+          {
+            "nombre": "LIMPIEZA",
+            "inicioMs": 100373.89271799999,
+            "finMs": null,
+            "duracionMs": 0.16664000001037493
+          }
+        ],
+        "http": {
+          "duracionObservadaMs": 100381.209855,
+          "iniciadas": 6213,
+          "terminadas": 6213,
+          "pendientesAlCorte": 0,
+          "maxPendientes": 13,
+          "grupos": [
+            {
+              "grupo": "GET OTRA_API",
+              "solicitudes": 1095,
+              "sumaMs": 31435.483884999798,
+              "maxMs": 391.73098299998674,
+              "p50Ms": 20.23741699999664,
+              "p95Ms": 72.52489600000263,
+              "estados": {
+                "2xx": 1057,
+                "CERRADA": 20,
+                "4xx": 18
+              }
+            },
+            {
+              "grupo": "GET RESUMEN",
+              "solicitudes": 182,
+              "sumaMs": 26816.417725999898,
+              "maxMs": 405.15087399999993,
+              "p50Ms": 131.20099300000584,
+              "p95Ms": 268.9439379999967,
+              "estados": {
+                "2xx": 163,
+                "CERRADA": 17,
+                "4xx": 2
+              }
+            },
+            {
+              "grupo": "GET HOME",
+              "solicitudes": 182,
+              "sumaMs": 24725.026728999983,
+              "maxMs": 406.3520699999999,
+              "p50Ms": 119.37544800000614,
+              "p95Ms": 234.4349899999943,
+              "estados": {
+                "2xx": 164,
+                "CERRADA": 17,
+                "4xx": 1
+              }
+            },
+            {
+              "grupo": "GET PATRIMONIO",
+              "solicitudes": 182,
+              "sumaMs": 19498.06723600003,
+              "maxMs": 330.70488600000044,
+              "p50Ms": 95.5996009999999,
+              "p95Ms": 177.8915560000023,
+              "estados": {
+                "2xx": 169,
+                "CERRADA": 12,
+                "4xx": 1
+              }
+            },
+            {
+              "grupo": "GET ESTATICO",
+              "solicitudes": 3631,
+              "sumaMs": 18121.435632999906,
+              "maxMs": 47.25494199999957,
+              "p50Ms": 3.654340000000957,
+              "p95Ms": 13.317230999993626,
+              "estados": {
+                "5xx": 1,
+                "2xx": 3630
+              }
+            },
+            {
+              "grupo": "POST LOGIN",
+              "solicitudes": 79,
+              "sumaMs": 16016.077975000044,
+              "maxMs": 310.25887299999886,
+              "p50Ms": 201.53165499999886,
+              "p95Ms": 220.88471900000877,
+              "estados": {
+                "2xx": 78,
+                "4xx": 1
+              }
+            },
+            {
+              "grupo": "POST REGISTRO",
+              "solicitudes": 48,
+              "sumaMs": 9582.501930000002,
+              "maxMs": 222.61996400000044,
+              "p50Ms": 198.31676599999992,
+              "p95Ms": 222.0339129999993,
+              "estados": {
+                "2xx": 48
+              }
+            },
+            {
+              "grupo": "GET DIARIO",
+              "solicitudes": 182,
+              "sumaMs": 6093.783882999993,
+              "maxMs": 167.35706500000015,
+              "p50Ms": 29.617580000005546,
+              "p95Ms": 57.3229510000001,
+              "estados": {
+                "2xx": 181,
+                "4xx": 1
+              }
+            },
+            {
+              "grupo": "GET PRESTAMOS",
+              "solicitudes": 296,
+              "sumaMs": 4793.189900000002,
+              "maxMs": 56.57816699999967,
+              "p50Ms": 14.165150000000722,
+              "p95Ms": 30.618956999998773,
+              "estados": {
+                "4xx": 17,
+                "2xx": 277,
+                "CERRADA": 2
+              }
+            },
+            {
+              "grupo": "GET INTEGRIDAD",
+              "solicitudes": 181,
+              "sumaMs": 2812.895631000046,
+              "maxMs": 49.268340000000535,
+              "p50Ms": 13.855171000002883,
+              "p95Ms": 25.30561100000341,
+              "estados": {
+                "2xx": 179,
+                "CERRADA": 1,
+                "4xx": 1
+              }
+            },
+            {
+              "grupo": "POST TRANSACCIONES",
+              "solicitudes": 52,
+              "sumaMs": 1373.9753780000065,
+              "maxMs": 93.04114500001015,
+              "p50Ms": 24.42875500000082,
+              "p95Ms": 43.315025000003516,
+              "estados": {
+                "2xx": 50,
+                "4xx": 2
+              }
+            },
+            {
+              "grupo": "POST OTRA_API",
+              "solicitudes": 42,
+              "sumaMs": 1194.6319329999933,
+              "maxMs": 138.33057299999928,
+              "p50Ms": 26.07893299999705,
+              "p95Ms": 62.1766820000048,
+              "estados": {
+                "2xx": 36,
+                "4xx": 4,
+                "5xx": 2
+              }
+            },
+            {
+              "grupo": "POST PRESTAMOS",
+              "solicitudes": 29,
+              "sumaMs": 601.1630930000028,
+              "maxMs": 66.16025200000149,
+              "p50Ms": 17.68065099999876,
+              "p95Ms": 53.22806099999798,
+              "estados": {
+                "5xx": 8,
+                "2xx": 20,
+                "4xx": 1
+              }
+            },
+            {
+              "grupo": "PATCH TRANSACCIONES",
+              "solicitudes": 9,
+              "sumaMs": 400.7331959999865,
+              "maxMs": 140.7198720000015,
+              "p50Ms": 28.923282000003383,
+              "p95Ms": 140.7198720000015,
+              "estados": {
+                "2xx": 8,
+                "4xx": 1
+              }
+            },
+            {
+              "grupo": "GET TRANSACCIONES",
+              "solicitudes": 15,
+              "sumaMs": 217.18921200000113,
+              "maxMs": 31.369483999995282,
+              "p50Ms": 14.719967000000906,
+              "p95Ms": 31.369483999995282,
+              "estados": {
+                "2xx": 11,
+                "4xx": 4
+              }
+            },
+            {
+              "grupo": "DELETE TRANSACCIONES",
+              "solicitudes": 4,
+              "sumaMs": 202.2991909999837,
+              "maxMs": 72.47397700000147,
+              "p50Ms": 43.401101999988896,
+              "p95Ms": 72.47397700000147,
+              "estados": {
+                "2xx": 4
+              }
+            },
+            {
+              "grupo": "DELETE PRESTAMOS",
+              "solicitudes": 1,
+              "sumaMs": 130.16109599999982,
+              "maxMs": 130.16109599999982,
+              "p50Ms": 130.16109599999982,
+              "p95Ms": 130.16109599999982,
+              "estados": {
+                "2xx": 1
+              }
+            },
+            {
+              "grupo": "PATCH PRESTAMOS",
+              "solicitudes": 3,
+              "sumaMs": 32.00532999999996,
+              "maxMs": 17.167982999999367,
+              "p50Ms": 8.02123500000016,
+              "p95Ms": 17.167982999999367,
+              "estados": {
+                "4xx": 1,
+                "2xx": 1,
+                "5xx": 1
+              }
+            }
+          ]
+        },
+        "certificaPruebas": false,
+        "autorizaProduccion": false,
+        "alcance": "Ensayo sintético. Cola y duración de callbacks no son CPU ni atribución causal; TAP determina aprobación."
+      },
+      {
+        "version": 1,
+        "tipo": "CORTE",
+        "causa": "FIN",
+        "shaFuente": "3294b4f88cc1415bbfd48c79005129dba62a3c46",
+        "secuencia": 70,
+        "ms": 100423.592968,
+        "limiteEnsayoMs": 120000,
+        "concurrenciaEsperada": 2,
+        "abortado": false,
+        "emisionFallida": false,
+        "registrados": 32,
+        "maxCasosActivos": 2,
+        "estados": {
+          "EN_COLA": 0,
+          "EN_CURSO": 0,
+          "TERMINADO": 32,
+          "ERROR": 0,
+          "CANCELADO": 0
+        },
+        "casos": [
+          {
+            "nombre": "CONTEXTO_RETIRO_DEUDA",
+            "estado": "TERMINADO",
+            "registradoMs": 6397.081308,
+            "iniciadoMs": 6397.632277,
+            "finalizadoMs": 18442.855461,
+            "colaMs": 0.5509689999998955,
+            "ejecucionMs": 12045.223183999999
+          },
+          {
+            "nombre": "RESTAURACION",
+            "estado": "TERMINADO",
+            "registradoMs": 18443.918579999998,
+            "iniciadoMs": 18444.144219,
+            "finalizadoMs": 27133.824216,
+            "colaMs": 0.22563900000386639,
+            "ejecucionMs": 8689.679997
+          },
+          {
+            "nombre": "CIERRE",
+            "estado": "TERMINADO",
+            "registradoMs": 27134.788775,
+            "iniciadoMs": 27134.967453999998,
+            "finalizadoMs": 33472.83023,
+            "colaMs": 0.17867899999691872,
+            "ejecucionMs": 6337.862776000002
+          },
+          {
+            "nombre": "COPIA_IMPUTACION_APLICADA",
+            "estado": "TERMINADO",
+            "registradoMs": 33473.204523,
+            "iniciadoMs": 33473.374068000005,
+            "finalizadoMs": 38446.588256,
+            "colaMs": 0.16954500000429107,
+            "ejecucionMs": 4973.214187999998
+          },
+          {
+            "nombre": "COPIA_IMPUTACION_NO_APLICADA",
+            "estado": "TERMINADO",
+            "registradoMs": 38447.006715,
+            "iniciadoMs": 38447.188429,
+            "finalizadoMs": 43864.733765000004,
+            "colaMs": 0.18171399999846471,
+            "ejecucionMs": 5417.545336000003
+          },
+          {
+            "nombre": "CALENDARIO_HTTP_INCIERTO_Y_RECHAZO_ANTIGUO",
+            "estado": "TERMINADO",
+            "registradoMs": 43865.073846,
+            "iniciadoMs": 43865.227337000004,
+            "finalizadoMs": 49075.810757,
+            "colaMs": 0.15349100000457838,
+            "ejecucionMs": 5210.583419999995
+          },
+          {
+            "nombre": "CUENTA_POR_COBRAR_DECLARADA_VISIBLE_SIN_CAJA",
+            "estado": "TERMINADO",
+            "registradoMs": 49076.169567000004,
+            "iniciadoMs": 49076.323979,
+            "finalizadoMs": 60737.528340000004,
+            "colaMs": 0.15441199999622768,
+            "ejecucionMs": 11661.204361000004
+          },
+          {
+            "nombre": "APROBACION_CONTEXTO_PROPIO_RESPUESTA_PERDIDA_SIN_REPETIR_CAJA",
+            "estado": "TERMINADO",
+            "registradoMs": 60737.863113,
+            "iniciadoMs": 60738.031677,
+            "finalizadoMs": 61587.765810000004,
+            "colaMs": 0.16856399999960558,
+            "ejecucionMs": 849.7341330000054
+          },
+          {
+            "nombre": "CAPTURA_CONTEXTO_PRIVADO_RESPUESTA_PERDIDA_SIN_APROBACION",
+            "estado": "TERMINADO",
+            "registradoMs": 61588.215707,
+            "iniciadoMs": 61588.442528,
+            "finalizadoMs": 62343.318419,
+            "colaMs": 0.22682099999656202,
+            "ejecucionMs": 754.8758910000033
+          },
+          {
+            "nombre": "COPIA_CAPTURA_SIN_REINTERPRETAR_NI_APROBAR",
+            "estado": "TERMINADO",
+            "registradoMs": 62343.737590000004,
+            "iniciadoMs": 62343.88414,
+            "finalizadoMs": 65964.407887,
+            "colaMs": 0.14654999999766005,
+            "ejecucionMs": 3620.523746999992
+          },
+          {
+            "nombre": "CALENDARIO_CONTEXTO_MINIMIZADO_LEGADO_Y_RESPUESTA_PERDIDA",
+            "estado": "TERMINADO",
+            "registradoMs": 65964.756381,
+            "iniciadoMs": 65964.91849499999,
+            "finalizadoMs": 66886.799026,
+            "colaMs": 0.1621139999915613,
+            "ejecucionMs": 921.8805310000025
+          },
+          {
+            "nombre": "RECEPCION_CALENDARIO_CONTEXTO_ORIGINAL_RESPUESTA_PERDIDA",
+            "estado": "TERMINADO",
+            "registradoMs": 66887.152938,
+            "iniciadoMs": 66887.328182,
+            "finalizadoMs": 68116.39752099999,
+            "colaMs": 0.17524399999820162,
+            "ejecucionMs": 1229.0693389999942
+          },
+          {
+            "nombre": "REGISTRO_ORIGINAL_CONTEXTO_PRIVADO_RESPUESTA_PERDIDA",
+            "estado": "TERMINADO",
+            "registradoMs": 68116.70908999999,
+            "iniciadoMs": 68116.85652199999,
+            "finalizadoMs": 69764.30037099999,
+            "colaMs": 0.14743199999793433,
+            "ejecucionMs": 1647.443849000003
+          },
+          {
+            "nombre": "AUDITORIA_MOVIMIENTO_LECTURA_PAGINADA_Y_CAMBIO_CADENA",
+            "estado": "TERMINADO",
+            "registradoMs": 69764.61928999999,
+            "iniciadoMs": 69764.938581,
+            "finalizadoMs": 71835.40563,
+            "colaMs": 0.31929100000706967,
+            "ejecucionMs": 2070.467048999999
+          },
+          {
+            "nombre": "CONTEXTO_COMPENSACION_CAJA_CORREGIR_ANULAR_RESTAURAR",
+            "estado": "TERMINADO",
+            "registradoMs": 71835.717509,
+            "iniciadoMs": 71835.908837,
+            "finalizadoMs": 73760.71399399999,
+            "colaMs": 0.19132800000079442,
+            "ejecucionMs": 1924.8051569999952
+          },
+          {
+            "nombre": "CONTEXTO_CONCILIACION_RECIBO_NO_REPONE_SALDO_TRAS_GASTO",
+            "estado": "TERMINADO",
+            "registradoMs": 73761.07380499999,
+            "iniciadoMs": 73761.27711099999,
+            "finalizadoMs": 75028.57069499999,
+            "colaMs": 0.20330599999579135,
+            "ejecucionMs": 1267.293583999999
+          },
+          {
+            "nombre": "CONTEXTO_CUENTAS_RECIBO_TRAS_RESPUESTA_PERDIDA_SIN_DUPLICAR_CAJA",
+            "estado": "TERMINADO",
+            "registradoMs": 75028.921332,
+            "iniciadoMs": 75029.066931,
+            "finalizadoMs": 76379.452863,
+            "colaMs": 0.14559899999585468,
+            "ejecucionMs": 1350.3859320000047
+          },
+          {
+            "nombre": "ARCHIVO_DIARIO_MANUAL_CAPACIDAD",
+            "estado": "TERMINADO",
+            "registradoMs": 76379.95429699999,
+            "iniciadoMs": 76380.141058,
+            "finalizadoMs": 89382.412915,
+            "colaMs": 0.1867610000044806,
+            "ejecucionMs": 13002.271857
+          },
+          {
+            "nombre": "REVISION_FUENTES_META_AMBIGUAS_SIN_REPARAR",
+            "estado": "TERMINADO",
+            "registradoMs": 76381.02711099999,
+            "iniciadoMs": 76381.15005499999,
+            "finalizadoMs": 77285.64027799999,
+            "colaMs": 0.12294400000246242,
+            "ejecucionMs": 904.4902230000007
+          },
+          {
+            "nombre": "AUDITORIA_META_MINIMIZA_PEER_Y_MUESTRA_CONTEXTO_PROPIO",
+            "estado": "TERMINADO",
+            "registradoMs": 77285.910525,
+            "iniciadoMs": 77286.03610299999,
+            "finalizadoMs": 78443.00504799999,
+            "colaMs": 0.12557799999194685,
+            "ejecucionMs": 1156.9689450000005
+          },
+          {
+            "nombre": "ADOPCION_META_ANTIGUA_CONSERVA_ESTADO_Y_RESPUESTA",
+            "estado": "TERMINADO",
+            "registradoMs": 78443.28566,
+            "iniciadoMs": 78443.41663699999,
+            "finalizadoMs": 80216.15835499999,
+            "colaMs": 0.13097699999343604,
+            "ejecucionMs": 1772.7417180000048
+          },
+          {
+            "nombre": "CICLO_META_CONSERVA_ORIGINAL_Y_RECUPERA_RESPUESTA",
+            "estado": "TERMINADO",
+            "registradoMs": 80216.48035,
+            "iniciadoMs": 80216.626519,
+            "finalizadoMs": 82779.00299899999,
+            "colaMs": 0.14616899999964517,
+            "ejecucionMs": 2562.3764799999917
+          },
+          {
+            "nombre": "META_DECLARADA_RECUPERA_RESPUESTA_SIN_MOVER_CAJA",
+            "estado": "TERMINADO",
+            "registradoMs": 82779.358423,
+            "iniciadoMs": 82779.51415799999,
+            "finalizadoMs": 84096.717849,
+            "colaMs": 0.1557349999930011,
+            "ejecucionMs": 1317.2036910000024
+          },
+          {
+            "nombre": "BORRADOR_DESCARTADO_RESTAURADO_SIN_APROBAR",
+            "estado": "TERMINADO",
+            "registradoMs": 84097.345313,
+            "iniciadoMs": 84097.48402199999,
+            "finalizadoMs": 86184.74695,
+            "colaMs": 0.13870899999164976,
+            "ejecucionMs": 2087.262928000011
+          },
+          {
+            "nombre": "CONTROL_PERSISTENCIA_IGNORADA_Y_CONFIRMACION_MANUAL",
+            "estado": "TERMINADO",
+            "registradoMs": 86185.03954,
+            "iniciadoMs": 86185.210477,
+            "finalizadoMs": 89816.931529,
+            "colaMs": 0.1709370000025956,
+            "ejecucionMs": 3631.7210519999935
+          },
+          {
+            "nombre": "MOVIMIENTO_MANUAL_EN_VUELO_CAMBIO_SESION",
+            "estado": "TERMINADO",
+            "registradoMs": 89817.201605,
+            "iniciadoMs": 89817.33768,
+            "finalizadoMs": 91781.023447,
+            "colaMs": 0.13607500000216532,
+            "ejecucionMs": 1963.6857670000027
+          },
+          {
+            "nombre": "SOCKET_REVOCACION_Y_VENCIMIENTO",
+            "estado": "TERMINADO",
+            "registradoMs": 91781.361435,
+            "iniciadoMs": 91781.520765,
+            "finalizadoMs": 95214.55488299999,
+            "colaMs": 0.15932999999495223,
+            "ejecucionMs": 3433.034117999996
+          },
+          {
+            "nombre": "LEGADO_MANUAL_ACTIVA",
+            "estado": "TERMINADO",
+            "registradoMs": 91782.252415,
+            "iniciadoMs": 91782.36011699999,
+            "finalizadoMs": 94188.36604499999,
+            "colaMs": 0.10770199999387842,
+            "ejecucionMs": 2406.0059279999987
+          },
+          {
+            "nombre": "LEGADO_MANUAL_ANULADA",
+            "estado": "TERMINADO",
+            "registradoMs": 91782.726438,
+            "iniciadoMs": 94188.643092,
+            "finalizadoMs": 97162.704304,
+            "colaMs": 2405.9166540000006,
+            "ejecucionMs": 2974.0612120000005
+          },
+          {
+            "nombre": "LEGADO_MANUAL_CORREGIDA",
+            "estado": "TERMINADO",
+            "registradoMs": 91782.82609799999,
+            "iniciadoMs": 95214.89851,
+            "finalizadoMs": 98520.082782,
+            "colaMs": 3432.0724120000086,
+            "ejecucionMs": 3305.1842719999986
+          },
+          {
+            "nombre": "CONSTANCIA_HISTORICA_ANULADA",
+            "estado": "TERMINADO",
+            "registradoMs": 91783.07729599999,
+            "iniciadoMs": 97163.118427,
+            "finalizadoMs": 99341.403593,
+            "colaMs": 5380.041131000005,
+            "ejecucionMs": 2178.2851660000015
+          },
+          {
+            "nombre": "CONSTANCIA_HISTORICA_CORREGIDA",
+            "estado": "TERMINADO",
+            "registradoMs": 91783.11128699999,
+            "iniciadoMs": 98520.49856699999,
+            "finalizadoMs": 100373.200296,
+            "colaMs": 6737.387279999995,
+            "ejecucionMs": 1852.7017290000076
+          }
+        ],
+        "fases": [
+          {
+            "nombre": "PREPARACION",
+            "inicioMs": 0.09850799999998117,
+            "finMs": 6396.893436,
+            "duracionMs": 6396.794928
+          },
+          {
+            "nombre": "LIMPIEZA",
+            "inicioMs": 100373.89271799999,
+            "finMs": 100423.43209599999,
+            "duracionMs": 49.53937800000131
+          }
+        ],
+        "http": {
+          "duracionObservadaMs": 100429.798093,
+          "iniciadas": 6213,
+          "terminadas": 6213,
+          "pendientesAlCorte": 0,
+          "maxPendientes": 13,
+          "grupos": [
+            {
+              "grupo": "GET OTRA_API",
+              "solicitudes": 1095,
+              "sumaMs": 31435.483884999798,
+              "maxMs": 391.73098299998674,
+              "p50Ms": 20.23741699999664,
+              "p95Ms": 72.52489600000263,
+              "estados": {
+                "2xx": 1057,
+                "CERRADA": 20,
+                "4xx": 18
+              }
+            },
+            {
+              "grupo": "GET RESUMEN",
+              "solicitudes": 182,
+              "sumaMs": 26816.417725999898,
+              "maxMs": 405.15087399999993,
+              "p50Ms": 131.20099300000584,
+              "p95Ms": 268.9439379999967,
+              "estados": {
+                "2xx": 163,
+                "CERRADA": 17,
+                "4xx": 2
+              }
+            },
+            {
+              "grupo": "GET HOME",
+              "solicitudes": 182,
+              "sumaMs": 24725.026728999983,
+              "maxMs": 406.3520699999999,
+              "p50Ms": 119.37544800000614,
+              "p95Ms": 234.4349899999943,
+              "estados": {
+                "2xx": 164,
+                "CERRADA": 17,
+                "4xx": 1
+              }
+            },
+            {
+              "grupo": "GET PATRIMONIO",
+              "solicitudes": 182,
+              "sumaMs": 19498.06723600003,
+              "maxMs": 330.70488600000044,
+              "p50Ms": 95.5996009999999,
+              "p95Ms": 177.8915560000023,
+              "estados": {
+                "2xx": 169,
+                "CERRADA": 12,
+                "4xx": 1
+              }
+            },
+            {
+              "grupo": "GET ESTATICO",
+              "solicitudes": 3631,
+              "sumaMs": 18121.435632999906,
+              "maxMs": 47.25494199999957,
+              "p50Ms": 3.654340000000957,
+              "p95Ms": 13.317230999993626,
+              "estados": {
+                "5xx": 1,
+                "2xx": 3630
+              }
+            },
+            {
+              "grupo": "POST LOGIN",
+              "solicitudes": 79,
+              "sumaMs": 16016.077975000044,
+              "maxMs": 310.25887299999886,
+              "p50Ms": 201.53165499999886,
+              "p95Ms": 220.88471900000877,
+              "estados": {
+                "2xx": 78,
+                "4xx": 1
+              }
+            },
+            {
+              "grupo": "POST REGISTRO",
+              "solicitudes": 48,
+              "sumaMs": 9582.501930000002,
+              "maxMs": 222.61996400000044,
+              "p50Ms": 198.31676599999992,
+              "p95Ms": 222.0339129999993,
+              "estados": {
+                "2xx": 48
+              }
+            },
+            {
+              "grupo": "GET DIARIO",
+              "solicitudes": 182,
+              "sumaMs": 6093.783882999993,
+              "maxMs": 167.35706500000015,
+              "p50Ms": 29.617580000005546,
+              "p95Ms": 57.3229510000001,
+              "estados": {
+                "2xx": 181,
+                "4xx": 1
+              }
+            },
+            {
+              "grupo": "GET PRESTAMOS",
+              "solicitudes": 296,
+              "sumaMs": 4793.189900000002,
+              "maxMs": 56.57816699999967,
+              "p50Ms": 14.165150000000722,
+              "p95Ms": 30.618956999998773,
+              "estados": {
+                "4xx": 17,
+                "2xx": 277,
+                "CERRADA": 2
+              }
+            },
+            {
+              "grupo": "GET INTEGRIDAD",
+              "solicitudes": 181,
+              "sumaMs": 2812.895631000046,
+              "maxMs": 49.268340000000535,
+              "p50Ms": 13.855171000002883,
+              "p95Ms": 25.30561100000341,
+              "estados": {
+                "2xx": 179,
+                "CERRADA": 1,
+                "4xx": 1
+              }
+            },
+            {
+              "grupo": "POST TRANSACCIONES",
+              "solicitudes": 52,
+              "sumaMs": 1373.9753780000065,
+              "maxMs": 93.04114500001015,
+              "p50Ms": 24.42875500000082,
+              "p95Ms": 43.315025000003516,
+              "estados": {
+                "2xx": 50,
+                "4xx": 2
+              }
+            },
+            {
+              "grupo": "POST OTRA_API",
+              "solicitudes": 42,
+              "sumaMs": 1194.6319329999933,
+              "maxMs": 138.33057299999928,
+              "p50Ms": 26.07893299999705,
+              "p95Ms": 62.1766820000048,
+              "estados": {
+                "2xx": 36,
+                "4xx": 4,
+                "5xx": 2
+              }
+            },
+            {
+              "grupo": "POST PRESTAMOS",
+              "solicitudes": 29,
+              "sumaMs": 601.1630930000028,
+              "maxMs": 66.16025200000149,
+              "p50Ms": 17.68065099999876,
+              "p95Ms": 53.22806099999798,
+              "estados": {
+                "5xx": 8,
+                "2xx": 20,
+                "4xx": 1
+              }
+            },
+            {
+              "grupo": "PATCH TRANSACCIONES",
+              "solicitudes": 9,
+              "sumaMs": 400.7331959999865,
+              "maxMs": 140.7198720000015,
+              "p50Ms": 28.923282000003383,
+              "p95Ms": 140.7198720000015,
+              "estados": {
+                "2xx": 8,
+                "4xx": 1
+              }
+            },
+            {
+              "grupo": "GET TRANSACCIONES",
+              "solicitudes": 15,
+              "sumaMs": 217.18921200000113,
+              "maxMs": 31.369483999995282,
+              "p50Ms": 14.719967000000906,
+              "p95Ms": 31.369483999995282,
+              "estados": {
+                "2xx": 11,
+                "4xx": 4
+              }
+            },
+            {
+              "grupo": "DELETE TRANSACCIONES",
+              "solicitudes": 4,
+              "sumaMs": 202.2991909999837,
+              "maxMs": 72.47397700000147,
+              "p50Ms": 43.401101999988896,
+              "p95Ms": 72.47397700000147,
+              "estados": {
+                "2xx": 4
+              }
+            },
+            {
+              "grupo": "DELETE PRESTAMOS",
+              "solicitudes": 1,
+              "sumaMs": 130.16109599999982,
+              "maxMs": 130.16109599999982,
+              "p50Ms": 130.16109599999982,
+              "p95Ms": 130.16109599999982,
+              "estados": {
+                "2xx": 1
+              }
+            },
+            {
+              "grupo": "PATCH PRESTAMOS",
+              "solicitudes": 3,
+              "sumaMs": 32.00532999999996,
+              "maxMs": 17.167982999999367,
+              "p50Ms": 8.02123500000016,
+              "p95Ms": 17.167982999999367,
+              "estados": {
+                "4xx": 1,
+                "2xx": 1,
+                "5xx": 1
+              }
+            }
+          ]
+        },
+        "certificaPruebas": false,
+        "autorizaProduccion": false,
+        "alcance": "Ensayo sintético. Cola y duración de callbacks no son CPU ni atribución causal; TAP determina aprobación."
+      }
+    ],
+    "solapamientosArchivo": [
+      {
+        "nombre": "REVISION_FUENTES_META_AMBIGUAS_SIN_REPARAR",
+        "ms": 904.4902230000007
+      },
+      {
+        "nombre": "AUDITORIA_META_MINIMIZA_PEER_Y_MUESTRA_CONTEXTO_PROPIO",
+        "ms": 1156.9689450000005
+      },
+      {
+        "nombre": "ADOPCION_META_ANTIGUA_CONSERVA_ESTADO_Y_RESPUESTA",
+        "ms": 1772.7417180000048
+      },
+      {
+        "nombre": "CICLO_META_CONSERVA_ORIGINAL_Y_RECUPERA_RESPUESTA",
+        "ms": 2562.3764799999917
+      },
+      {
+        "nombre": "META_DECLARADA_RECUPERA_RESPUESTA_SIN_MOVER_CAJA",
+        "ms": 1317.2036910000024
+      },
+      {
+        "nombre": "BORRADOR_DESCARTADO_RESTAURADO_SIN_APROBAR",
+        "ms": 2087.262928000011
+      },
+      {
+        "nombre": "CONTROL_PERSISTENCIA_IGNORADA_Y_CONFIRMACION_MANUAL",
+        "ms": 3197.202437999993
+      }
+    ],
+    "margenObservadoMs": 19576.407032000003,
+    "interpretacion": "FIN observado 100423.592968ms frente a 116516.188414ms de r276; hosts no controlados, sin atribución causal ni garantía de estabilidad. HTTP max13 no equivale a callbacks max2."
+  },
+  "artefactos": [
+    {
+      "id": 16647663147,
+      "nombre": "fp-recuperacion-browser-3294b4f88cc1415bbfd48c79005129dba62a3c46",
+      "bytes": 4115427,
+      "expired": false
+    }
+  ],
+  "limites": [
+    "Datos sintéticos en CI autorizado; no Mongo/Chromium local nuevo, no producción ni datos reales.",
+    "No cambia aserciones ni timeout/concurrencia/cuotas y no desactiva gates.",
+    "No acredita respaldo independiente, custodio, roles/índices productivos, RPO/RTO, auditoría externa o capacidad de un millón.",
+    "Dos vulnerabilidades moderadas de desarrollo siguen pendientes; cero conocidas de producción no certifica ausencia de fallos.",
+    "No merge a feature/main, Render, costos ni nuevas contrataciones."
+  ],
+  "siguiente": "Adopción explícita del cierre recuperado mediante GET propio fresco, destino inequívoco, fallo parcial e idempotencia; conservar originales sin reenviar efectos financieros. Seguir observando variabilidad temporal. Resolver #407 con evidencia operativa externa real antes de integrar/desplegar."
+}

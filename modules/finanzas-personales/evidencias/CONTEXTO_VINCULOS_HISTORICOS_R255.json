@@ -1,0 +1,311 @@
+{
+  "version": 1,
+  "ejecucion": "r255",
+  "fechaColombia": "2026-12-11",
+  "repositorio": "yessidandresgalvisvalencia-byte/resturante-qr",
+  "rama": "integration/fp-hormiga-clasificacion-credito-v81",
+  "PR": 389,
+  "base": {
+    "rama": "feature/finanzas-personales",
+    "sha": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "sinFusion": true
+  },
+  "issue407": {
+    "estado": "open",
+    "comentariosRevisados": 4,
+    "evidenciaIndependienteNueva": false
+  },
+  "entrada": {
+    "sha": "b52053f329d6cdc14247f5b6799308cd2e1c2d3f",
+    "tree": "5f9238ad7eedb2428f0f173e28da285ffb3a994c",
+    "CI": 48828924615,
+    "conclusion": "success"
+  },
+  "fuente": {
+    "sha": "2255be1bea4206fb97651dc07a0e3cdd1f2fa894",
+    "tree": "85d520fdd93c7654eafa038f912f5a38fedeaea0",
+    "CI": [
+      48841603003,
+      48841603032
+    ],
+    "conclusion": "success",
+    "intentos": 1,
+    "jobs": [
+      {
+        "id": 150182770778,
+        "nombre": "probar-parche-proxy-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150182771199,
+        "nombre": "mongo-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150182771248,
+        "nombre": "browser-recuperacion-personal-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150182771322,
+        "nombre": "test-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150182771404,
+        "nombre": "evaluar-remediacion-restante-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150182771466,
+        "nombre": "mongo-privileges-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150182771520,
+        "nombre": "redis-integration-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150182771603,
+        "nombre": "probar-parches-http-v81",
+        "conclusion": "success"
+      },
+      {
+        "id": 150182770177,
+        "nombre": "auditoria-dependencias",
+        "conclusion": "success"
+      },
+      {
+        "id": 150182770516,
+        "nombre": "pruebas-financieras",
+        "conclusion": "success"
+      },
+      {
+        "id": 150182770529,
+        "nombre": "auditoria-desarrollo",
+        "conclusion": "success"
+      },
+      {
+        "id": 150182770606,
+        "nombre": "concurrencia-mongo",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "archivosDeFuente": [
+    "modules/finanzas-personales/CONTEXTO_VINCULOS_HISTORICOS_V81.md",
+    "modules/finanzas-personales/models/vinculoHistoricoV81.model.js",
+    "modules/finanzas-personales/routes.js",
+    "modules/finanzas-personales/security/contextoAuditoriaPersonal.service.js",
+    "modules/finanzas-personales/security/contextoAuditoriaVinculoHistoricoV81.service.js",
+    "modules/finanzas-personales/services/conciliacionHistoricoCuentaV81.service.js",
+    "modules/finanzas-personales/services/confirmarVinculoHistoricoV81.handler.js",
+    "modules/finanzas-personales/services/confirmarVinculoHistoricoV81.service.js",
+    "modules/finanzas-personales/services/diagnosticoVinculosHistoricosV81.service.js",
+    "modules/finanzas-personales/services/integridadVinculoHistoricoV81.service.js",
+    "modules/finanzas-personales/services/reciboVinculoHistoricoV81.handler.js",
+    "modules/finanzas-personales/services/reciboVinculoHistoricoV81.service.js",
+    "test/finanzas-personales/contextoVinculoHistoricoV81.test.js",
+    "test/finanzas-personales/helpers/contextoVinculosHistoricosAutorizado.js",
+    "test/finanzas-personales/helpers/muestraRespaldoVinculos.js",
+    "test/gruk/limite-consulta-conciliacion-v81.test.js"
+  ],
+  "bloques": 1,
+  "alcance": "Contexto mínimo, integridad y recibo histórico propio por API de vínculos V81; lectores validan prueba completa. Sin efectos de caja ni migración.",
+  "contrato": {
+    "dominio": "FP_VINCULO_HISTORICO_V81_CTX_MIN_V1",
+    "versionAuditoria": 1,
+    "privadoSinIPNiUACrudos": true,
+    "HMACPorPropietarioDiaYDominio": true,
+    "claveSeparada": true,
+    "contextoLigadoAlHash": true,
+    "hashEsReferenciaNoAnclaGlobal": true,
+    "clienteNoReconstruyeSinHMACPrivado": true,
+    "INSERTTransaccional": true,
+    "capturaMemoizada": true,
+    "replaySinRecapturaNiClaveContextual": true,
+    "legacySinReescritura": true,
+    "pruebaParcialBloqueada": true,
+    "indicesUnicosCompletosVerificados": true,
+    "GETSinClaveContextualNiIdempotencia": true,
+    "GETSnapshot": true,
+    "GETLimite": 2,
+    "GETMaxTimeMS": 5000,
+    "GETCuentaRetirada": true,
+    "GET404NoConfirmaRechazo": true,
+    "DTOEstricto": true,
+    "noStoreAntesDeAuth": true,
+    "manipulacionBloquea": [
+      "GET",
+      "replay",
+      "diagnostico",
+      "conciliacion"
+    ],
+    "nuevasColecciones": 0,
+    "nuevosIndices": 0,
+    "modificaSaldo": false,
+    "UIRecuperacionEspecificaPendiente": true
+  },
+  "vectorIndependiente": {
+    "origen": "Python JSON/SHA256 y fixture sintético unitario",
+    "compromisoContextual": "6b10dff7d70f16af878db66842c6731d8052c271b9cd404e57227485c76b8c16",
+    "hashVinculo": "5d4618b955f4df7aacb07d112bdfdfe292516dfd0ed56c004132e0c456d3544c"
+  },
+  "local": {
+    "nuevas": 15,
+    "dirigidas": {
+      "tests": 48,
+      "pass": 48,
+      "fail": 0,
+      "cancelled": 0,
+      "duration_ms": 445.957615
+    },
+    "modulo": {
+      "tests": 2642,
+      "pass": 2633,
+      "skipped": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "duration_ms": 31591.112722
+    },
+    "ciPersonal": {
+      "tests": 353,
+      "pass": 349,
+      "skipped": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "duration_ms": 3588.020069
+    },
+    "syntax": true,
+    "diffCheck": true,
+    "noMongoLocal": true,
+    "gateMutabilidadEnforceExit": 1
+  },
+  "CI": {
+    "modulo": {
+      "tests": 2642,
+      "pass": 2633,
+      "skipped": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "duration_ms": 60392.324559,
+      "job": 150182771322
+    },
+    "nucleo": {
+      "pass": 85,
+      "fail": 0
+    },
+    "contratos": {
+      "pass": 61,
+      "fail": 0
+    },
+    "chromium": {
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "duration_ms": 20066.481426,
+      "anchos": [
+        390,
+        768,
+        1440
+      ],
+      "red": "interceptada",
+      "dispositivosFisicos": false,
+      "pruebasDeRegresion": true,
+      "interfazEspecificaNueva": false,
+      "job": 150182771248
+    },
+    "dependencias": {
+      "produccionVulnerabilidadesConocidas": 0,
+      "desarrolloModeradas": 2,
+      "jobs": [
+        150182770177,
+        150182770529
+      ]
+    },
+    "mongoAutorizado": {
+      "tests": 112,
+      "pass": 112,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "duration_ms": 119583.105237,
+      "job": 150182771466,
+      "contextoVinculos": {
+        "JWT": true,
+        "carreraUnVinculo": true,
+        "privacidad": true,
+        "GETSinClavesContextoNiIdempotencia": true,
+        "replaySinClaveContextual": true,
+        "rotacionConserva": true,
+        "legacySinReescritura": true,
+        "rollback": true,
+        "manipulacionBloqueaGETReplayDiagnosticoConciliacion": true,
+        "cuentaRetiradaNoOcultaReciboHistorico": true,
+        "BSONFuentesCuentasYVinculosIntacto": true,
+        "vinculos": 4,
+        "protegidos": 3,
+        "legados": 1,
+        "modificaSaldo": false,
+        "datos": "sinteticos"
+      }
+    },
+    "backend": {
+      "tests": 33,
+      "pass": 33,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "duration_ms": 111854.108763,
+      "limite_ms": 120000,
+      "job": 150182771466,
+      "certificaEstabilidadOCausa": false
+    },
+    "respaldo": {
+      "colecciones": 68,
+      "documentos": 194,
+      "capturaMs": 117,
+      "restauracionMs": 3777,
+      "edadRespaldoMs": 3898,
+      "bytes": 267030,
+      "custodiaIndependiente": false,
+      "rpoProduccion": false,
+      "vinculosContextualesRecuperados": 3,
+      "vinculosLegadosSinContextoRecuperados": 1,
+      "vinculosHistoricosRecuperados": 4,
+      "cuentasVinculosHistoricos": 3,
+      "fuentesHistoricasSinReescribir": 4,
+      "conciliacionesAritmeticasHistoricas": 3,
+      "propietarios": 18,
+      "saldoCuentasMinor": "41566",
+      "modificaSaldo": false,
+      "job": 150182771466,
+      "entorno": "MongoDB autorizado efímero CI y datos sintéticos; sin restauración productiva"
+    }
+  },
+  "limites": [
+    "Hash no cifra datos ni es cadena o ancla independiente; adversario con control total DB puede recalcular o retirar los tres campos y aparentar legado.",
+    "No certifica cifrado en reposo, identidad física del dispositivo ni cliente tras proxy.",
+    "API de recibo completa; recuperación por interfaz/diario/copia específica pendiente.",
+    "No ejecutar lectores antiguos que omiten contexto sin matriz de compatibilidad; no quitar campos ni recalcular historia para retroceder.",
+    "Manipulación/retiro/restauración de BSON solo sobre fixture sintético autorizado de CI, nunca producción.",
+    "Custodio/anclas/backup independiente completo/retención/accesos/llaves/RPO-RTO reales pendientes.",
+    "Roles/índices productivos, migración/compatibilidad operativa, carga, rendimiento causal, aceptación manual/dispositivos y auditoría independiente pendientes.",
+    "Dos moderadas dev y gate de mutabilidad exit1 pendientes; gates/cuotas/timeouts intactos."
+  ],
+  "operacion": {
+    "publicadoGitHub": true,
+    "actualizacionConLease": true,
+    "merge": false,
+    "RenderDesplegado": false,
+    "RenderVerificado": false,
+    "mainEmpresarialBlusheaModificados": false,
+    "datosRealesAlterados": false,
+    "nuevosServiciosOCambiosDePlan": false,
+    "tareaActiva": true
+  },
+  "siguiente": "Verificar HEAD/base/#389/#407/CI/checkpoint; recuperación por pantalla del recibo histórico propio con sesión/diario/copia/GET sin reenvío; matriz de artefactos/binarios/diarios; inventario contextual restante y aceptación manual/dispositivos/rendimiento causal."
+}

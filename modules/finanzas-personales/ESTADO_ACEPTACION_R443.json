@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "fechaColombia": "2026-12-30",
+  "shaFuente": "c4c91e22e90842003dbfd21f7f8a7b95822a4f6a",
+  "pr": 389,
+  "issueBloqueador": 407,
+  "ciFuente": {
+    "pushV81": 52762628711,
+    "prV81": 52762636381,
+    "seguridad": 52762636417,
+    "gate": 52762636475,
+    "estado": "success",
+    "jobsV81PorEvento": 8,
+    "suite": {
+      "pass": 5129,
+      "fail": 0,
+      "skipped": 9
+    },
+    "auditProduccionConocidas": 0
+  },
+  "auditoriaEstatica": {
+    "formatos": [
+      "js",
+      "cjs",
+      "mjs"
+    ],
+    "importsModelos": "require, default ESM, default as ESM",
+    "hallazgosEnFuenteActual": 0,
+    "enforceExit": 1,
+    "certificaLedgerInmutable": false
+  },
+  "pruebasCambio": {
+    "node": "20.20.2",
+    "pass": 13,
+    "fail": 0,
+    "skipped": 0,
+    "nuevas": 7,
+    "regresiones": 6,
+    "duracionMs": 306.306254,
+    "primerIntento": {
+      "pass": 12,
+      "fail": 1,
+      "motivo": "Entrada raíz .cjs no enumerada; filtro corregido sin cambiar aserción"
+    }
+  },
+  "criteriosPendientes": [
+    {
+      "id": "ROLES_PRODUCTIVOS",
+      "estado": "SIN_EVIDENCIA_REAL",
+      "requisito": "Roles efectivos aplicación/admin separados, rechazo UPDATE/DELETE de historia e índices/validadores revisados en servicio personal autorizado"
+    },
+    {
+      "id": "CUSTODIO_INDEPENDIENTE",
+      "estado": "SIN_EVIDENCIA_REAL",
+      "requisito": "Identidad/canal/autoridad del custodio independiente y recibos verificables externos; mocks o CI misma cuenta no sirven"
+    },
+    {
+      "id": "BACKUP_OPERATIVO",
+      "estado": "SIN_EVIDENCIA_REAL",
+      "requisito": "Copia independiente completa, retención, accesos/claves separados y restauración aislada autorizada con RPO/RTO medidos, sin sobrescribir producción"
+    },
+    {
+      "id": "INTERFAZ_DISPOSITIVOS",
+      "estado": "ACEPTACION_OPERATIVA_PENDIENTE",
+      "requisito": "Pruebas sintéticas CI no equivalen a aceptación completa de flujos/dispositivos reales"
+    },
+    {
+      "id": "COMPATIBILIDAD_COMPARTIDA",
+      "estado": "NO_COMPLETA",
+      "requisito": "Batería común adicional baseline/candidato 752pass/64fail/7skip; no certificación total de otra aplicación"
+    },
+    {
+      "id": "DEPENDENCIAS_DESARROLLO",
+      "estado": "PENDIENTE",
+      "requisito": "Dos avisos moderados de desarrollo no resueltos por audit de producción0"
+    },
+    {
+      "id": "OPERACION_RENDER",
+      "estado": "NO_VALIDADA",
+      "requisito": "Sólo después de criterios completos: rama/SHA/config/HTTP/conexión/índices/permisos/persistencia y smoke sin alterar datos reales"
+    }
+  ],
+  "autorizaMergeFeature": false,
+  "autorizaDespliegue": false,
+  "certificacionExterna": false
+}

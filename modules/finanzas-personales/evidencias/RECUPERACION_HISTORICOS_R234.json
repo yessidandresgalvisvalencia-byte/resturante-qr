@@ -1,0 +1,194 @@
+{
+  "revision": "r234",
+  "fechaColombia": "2026-12-10",
+  "bloques": [
+    "Rechazo de históricos futuros y recuperación de migración preservando originales"
+  ],
+  "entrada": {
+    "sha": "7dfd7e329d3607b593b1161d05e035c0e66bd699",
+    "tree": "d4e0a1f1b4eab46e63b93d689f189b60e6ab56be",
+    "base": "652126a03f19fbec3c529cad1e84bff11cd3699e",
+    "pr": 389,
+    "issueBloqueador": 407
+  },
+  "fuente": {
+    "sha": "d4530c63cf25f0795a2bbd55244e744935edac33",
+    "tree": "e59cf3c60c5a44658f975f270041d02bfee6cbc8"
+  },
+  "local": {
+    "dirigidas": {
+      "pass": 11,
+      "fail": 0,
+      "skip": 0
+    },
+    "modulo": {
+      "pass": 2431,
+      "fail": 0,
+      "skip": 9,
+      "duracionMs": 26740.768549
+    },
+    "ciPersonal": {
+      "pass": 349,
+      "fail": 0,
+      "skip": 4,
+      "duracionMs": 1770.560051
+    },
+    "gateEnforce": {
+      "exit": 1,
+      "motivo": "Faltan evidencias de permisos MongoDB, anclajes independientes y cobertura completa de escrituras"
+    }
+  },
+  "aceptacionGlobal": false,
+  "merge": false,
+  "renderDesplegado": false,
+  "datosRealesAlterados": false,
+  "custodioIndependienteAcreditado": false,
+  "rpoProductivoAcreditado": false,
+  "bloqueos": [
+    "#407/custodio y anclajes independientes reales",
+    "Respaldo durable externo, retención/acceso/llaves y RPO/RTO medidos",
+    "Roles/índices productivos",
+    "Migración completa de históricos",
+    "Dispositivos/carga/compatibilidad operativa",
+    "Dos moderadas dev"
+  ],
+  "siguiente": "Ampliar recuperación y validación de migración patrimonial histórica; resolver moderadas dev y completar evidencia externa #407. Mantener gates/tarea activa, sin merge ni Render hasta aceptación global.",
+  "muestra": {
+    "colecciones": 68,
+    "documentos": 99,
+    "cuotasConCaja": 1,
+    "cuotasHistoricas": 1,
+    "recurrencias": 1,
+    "compensacionesAdicionales": 6,
+    "saldoCuentasAdicionalMinor": "20566",
+    "bienesDeclarados": 1,
+    "inversionesDeclaradas": 1,
+    "eventosPatrimonio": 4,
+    "valorBienesMinor": 7000,
+    "valorInversionesMinor": 5500,
+    "capitalInvertidoMinor": 5000,
+    "resultadoDeclaradoMinor": 500,
+    "cajaPatrimonioMinor": 0,
+    "historicosFuentes": 4,
+    "historicosImportados": 2,
+    "historicosRechazados": 2,
+    "netoHistoricoImportadoMinor": 150,
+    "acreditaCajaHistorica": false,
+    "propietarios": 8,
+    "compensaciones": 9,
+    "saldoCuentasMinor": "36866",
+    "estadoGastoMinor": 800,
+    "anulado": false,
+    "autorizaOperar": false
+  },
+  "metricas": {
+    "colecciones": 68,
+    "documentos": 99,
+    "capturaMs": 90,
+    "restauracionMs": 1019,
+    "edadRespaldoMs": 1093,
+    "bytes": 156550,
+    "custodiaIndependiente": false,
+    "rpoProduccion": false
+  },
+  "ci": [
+    {
+      "id": 48620023913,
+      "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48620023913",
+      "sha": "d4530c63cf25f0795a2bbd55244e744935edac33",
+      "conclusion": "success",
+      "intento": 1,
+      "jobs": [
+        {
+          "id": 149415431086,
+          "nombre": "auditoria-desarrollo",
+          "conclusion": "success"
+        },
+        {
+          "id": 149415431617,
+          "nombre": "auditoria-dependencias",
+          "conclusion": "success"
+        },
+        {
+          "id": 149415431773,
+          "nombre": "pruebas-financieras",
+          "conclusion": "success"
+        },
+        {
+          "id": 149415431913,
+          "nombre": "concurrencia-mongo",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 48620023833,
+      "url": "https://github.com/yessidandresgalvisvalencia-byte/resturante-qr/actions/runs/48620023833",
+      "sha": "d4530c63cf25f0795a2bbd55244e744935edac33",
+      "conclusion": "success",
+      "intento": 1,
+      "jobs": [
+        {
+          "id": 149415430680,
+          "nombre": "redis-integration-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149415431261,
+          "nombre": "probar-parche-proxy-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149415431354,
+          "nombre": "mongo-privileges-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149415431384,
+          "nombre": "browser-recuperacion-personal-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149415431418,
+          "nombre": "test-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149415431439,
+          "nombre": "probar-parches-http-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149415431537,
+          "nombre": "mongo-integration-v81",
+          "conclusion": "success"
+        },
+        {
+          "id": 149415431568,
+          "nombre": "evaluar-remediacion-restante-v81",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "mongoAutorizado": {
+    "pass": 111,
+    "fail": 0,
+    "skip": 0,
+    "duracionMs": 72843.523021
+  },
+  "navegadorBackend": {
+    "pass": 33,
+    "fail": 0,
+    "skip": 0,
+    "duracionMs": 94460.579025
+  },
+  "navegadorAislado": {
+    "pass": 5,
+    "fail": 0,
+    "skip": 0,
+    "duracionMs": 5703.206926
+  },
+  "bloqueCompletoEnAlcanceSintetico": true,
+  "limiteHistoricosRechazados": "Se rechaza atómicamente el lote del segundo propietario: una fuente válida y otra futura. Ambas se conservan sin importar ninguna."
+}

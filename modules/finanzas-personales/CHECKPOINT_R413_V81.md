@@ -1,0 +1,17 @@
+# Checkpoint R413 — recibo de cierre sin reenvío
+29-dic-2026 Colombia. Padre remoto10f2ba21726a57218219ced14eaeb2c3b4d59afa; PR389 abierto en integration/fp-hormiga-clasificacion-credito-v81 hacia feature/finanzas-personales base1bc33d8518ef7f3d319f98126cbc87540a47fba4. Leídos #389,#407,R412 y servicio/tests remotos. Aplican instrucciones recibidas; sin AGENTS.md físico en copia parcial según revisión precedente. Publicar por árbol remoto y expected_sha/force:false, no usar HEAD/índice local heredado.
+
+## Entrada
+Cinco workflows padre success: push52458435923/52458435906, PR52458442306/52458442276/52458442259. No atribuirles remedio de causa raíz del timeout histórico. Issue407 sigue abierto actualizado2026-10-21, sin evidencia externa nueva.
+
+## Componente implementado
+Servicio interno consultarCierre(auth,sesionId,solicitudOriginal): valida auth interna verificada, UUID de sesión y clave cierre_ estrictos antes de IO; verifica índices completos de sesión/solicitud. Lee apertura propia y valida original; busca recibo por dueño+solicitud, exige destino/tipo/identidad/fecha verificables. Devuelve sólo resumen de cierre existente. No llama crear/cerrar, no incrementa guard ni modifica contexto/saldos/eventos. Clave ajena a sesión o dueño da404; recibo corrupto503. Ausencia404 significa únicamente recibo no verificable, NO prueba NO_APLICADA ni autoriza reenvío.
+Adaptador transaccional expone consulta usando sesionMongo en cada find. Ensayo Mongo existente la ejecuta bajo gestor snapshot/majority y compara BSON de sesiones/contexto antes/después, sin guard; marcador FP_RECIBO_CIERRE_SESION_SOLO_LECTURA_R413. No añadir colección ni cambiar respaldo69colecciones; no recrear originales.
+No hay ruta HTTP/GET ni cliente nuevos: no afirmar flujo de reconciliación autenticada externo terminado. Auth.verificado sólo puede proceder del middleware interno confiable, nunca cuerpo de solicitud. Cadena/historial no reescritos.
+
+## Aceptación
+38/38pass,0fail/cancelled/skipped,185.44987ms.
+Suite local cierreSesionConversacionalPersonal,sesionConversacionalPersonal,repositorioSesionTransaccionalPersonal,coordinacionSesionPersonal. Cinco casos nuevos: recibo exacto sin escritura; ausencia/otra clave/otro dueño; otra sesión/corrupción; autenticación/clave/almacenamiento inválidos; respuesta perdida tras INSERT recuperada con consulta sin reenviar. Nuevas pruebas de fallos simuladas, no caída real de red/commit acreditada. Ensayo Mongo nuevo debe confirmarse en CI del SHA exacto identificado en pieR413; no hay Mongo local.
+Plan: verificar CI y marcador nativo; integrar consulta mediante ruta autenticada con validación exacta y aislamiento, recuperación GET sin POST automático, estado incierto explícito, UI y conservación durable de clave. Luego presupuesto total transaccional, multiproceso y captura/turnos/recibos. Revisar variabilidad de navegador con hipótesis/evidencia; no repetir instrumentación sin propósito ni alterar budgets/gates/autenticación/casos para buscar verde.
+Gasto inteligente ya revisado R408-R412, no duplicar. #407: custodio real, backup durable independiente/retención/acceso, restauración aislada RPO/RTO, permisos/índices productivos, seguridad/aislamiento/migración/dispositivos aún pendientes. No inventar certificaciones.
+Sólo cinco archivos personales del lote. Sin merge feature, main, Empresarial, Blushéa, Render, datos reales, borrados/restauraciones destructivas, costos o servicios nuevos. No contar pequeños commits como bloques ni declarar flujo end-to-end listo.

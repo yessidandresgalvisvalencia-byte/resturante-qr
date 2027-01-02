@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "alcance": "LECTOR_DIARIO_RESTITUCION_Y_COPIA",
+  "repositorio": "yessidandresgalvisvalencia-byte/resturante-qr",
+  "rutaFuente": "public/finanzas-personales-restitucion-v81.js",
+  "artefactos": [
+    {"id":"r251","commit":"7fe24a8bd29e1f51834858463044227ca643df9b","archivo":"restitucion-r251.js.txt","gitBlob":"d8b2ba2a22abd2df1ec06a580006b9da842551cd","sha256":"e894be42d7ef6387a7943db2ac58aac7b08f39400c14b1c1f1a16397bedb23cb"},
+    {"id":"r252","commit":"7caad0bec88a80a9ca555a047505b79e7bdb679c","archivo":"restitucion-r252.js.txt","gitBlob":"e69d1f4a7d781ebd4507c5770b1348e1969f07e1","sha256":"dffaad940e9fa9d9f3a442ad6234d1a852462a5621c3ab3ee7b1352e63e13212"},
+    {"id":"entrada_r256","commit":"5b6629df942619b81a3734f13cad9664d95e6653","archivo":"ACTUAL","gitBlob":"e69d1f4a7d781ebd4507c5770b1348e1969f07e1","sha256":"dffaad940e9fa9d9f3a442ad6234d1a852462a5621c3ab3ee7b1352e63e13212"}
+  ],
+  "portable": {"commit":"5b6629df942619b81a3734f13cad9664d95e6653","rutaFuente":"public/finanzas-personales-diario-portable.js","gitBlob":"9a35e986d63e3aa2126b4910d93ec0ea230c91cb","sha256":"2ca4463c3e5d5d92b899750250b860f37173edaf002583afa4c53f9caa6d5624"}
+}
