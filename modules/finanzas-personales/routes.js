@@ -159,16 +159,16 @@ router.post("/prestamos/reparar-moto",(req,res)=>res.status(410).json({
 router.get("/historial/buscar",async(req,res)=>{
  try{
   const Joi=require("joi");
-  const schema=Joi.object({q:Joi.string().trim().max(100).allow("").default(""),tipo:Joi.string().valid("TODOS","INGRESO","GASTO","COBRO_PRESTAMO","PRESTAMO","TRABAJO").default("TODOS"),estado:Joi.string().valid("TODOS","ACTIVO","PAGADO","VENCIDO","ANULADA").default("TODOS"),monto:Joi.number().integer().min(0).max(Number.MAX_SAFE_INTEGER),desde:Joi.date().iso(),hasta:Joi.date().iso(),pagina:Joi.number().integer().min(1).max(1000).default(1)});
+  const schema=Joi.object({q:Joi.string().trim().max(100).allow("").default(""),tipo:Joi.string().valid("TODOS","INGRESO","GASTO","COBRO_PRESTAMO","PRESTAMO","TRABAJO").default("TODOS"),estado:Joi.string().valid("TODOS","ACTIVO","PAGADO","VENCIDO","ANULADA").default("TODOS"),monto:Joi.number().integer().min(0).max(Number.MAX_SAFE_INTEGER),desde:Joi.date().iso().raw(),hasta:Joi.date().iso().raw(),pagina:Joi.number().integer().min(1).max(1000).default(1)});
   const {value:f,error}=schema.validate(req.query,{stripUnknown:true});
   if(error)return res.status(400).json({ok:false,error:"Filtros inválidos"});
-  if(f.desde&&f.hasta&&f.desde>f.hasta)return res.status(400).json({ok:false,error:"Rango de fechas inválido"});
+  let periodo;try{periodo=require("./services/periodoHistorialPersonal.service").periodoHistorial(f);}catch{return res.status(400).json({ok:false,error:"Rango de fechas inválido"});}
   const historial=require("./services/historialCompensadoPersonal.service"),Prestamo=require("./models/prestamoPersonal.model"),usuarioId=req.personalAuth.userId;
   const patron=f.q?new RegExp(f.q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i"):null;
   const textoPrestamo=patron?{$or:[{concepto:patron},{contraparte:patron}]}:{};
   const loanFilter={usuarioId,...textoPrestamo};
   if(f.monto!==undefined)loanFilter.principalMinor=f.monto;
-  if(f.desde||f.hasta){const desde=f.desde?new Date(f.desde):null,hasta=f.hasta?new Date(f.hasta):null;if(hasta)hasta.setUTCHours(23,59,59,999);loanFilter.fechaInicio={...(desde?{$gte:desde}:{}),...(hasta?{$lte:hasta}:{})};}
+  if(f.desde||f.hasta)loanFilter.fechaInicio={...(f.desde?{$gte:new Date(periodo.desde)}:{}),...(f.hasta?{$lt:new Date(periodo.hasta)}:{})};
   if(f.tipo==="PRESTAMO")loanFilter.origenCuentaPorCobrar="PRESTAMO";
   if(f.tipo==="TRABAJO")loanFilter.origenCuentaPorCobrar="TRABAJO";
   if(["ACTIVO","PAGADO","VENCIDO"].includes(f.estado))loanFilter.estado=f.estado;

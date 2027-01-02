@@ -38,11 +38,8 @@ async function buscar(usuarioId,f,{prefijo=false}={}){
  if(!Number.isSafeInteger(f.pagina)||f.pagina<1||f.pagina>1000)throw new TypeError("Página inválida");
  // La consulta conserva sus criterios aunque el llamador reutilice el objeto.
  f={...f,q:String(f.q||"")};
- const fin=f.hasta?new Date(f.hasta):new Date("9999-12-31T23:59:59.998Z");
- if(f.hasta)fin.setUTCHours(23,59,59,999);
- const rows=await consultarPeriodo({usuarioId,
-  desde:f.desde?new Date(f.desde).toISOString():"0001-01-01T00:00:00.000Z",
-  hasta:new Date(+fin+1).toISOString(),incluirAnuladas:true});
+ const periodo=require("./periodoHistorialPersonal.service").periodoHistorial(f);
+ const rows=await consultarPeriodo({usuarioId,...periodo,incluirAnuladas:true});
  return filtrar(rows,f,{prefijo});
 }
 module.exports={buscar,filtrar};
