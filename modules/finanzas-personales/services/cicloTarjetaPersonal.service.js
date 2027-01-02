@@ -38,10 +38,14 @@ async function estado(usuarioId,originalSolicitudId,tipoOperacion){
  return enSesion(async session=>{const c=await cargar(u,original,t,session),deuda=await fuente(D,c.r.deudaId,u,session),cuenta=c.tarjeta.cuentaId?await fuente(C,c.tarjeta.cuentaId,u,session):null,tipo=c.estado.anulado?"RESTAURACION":"ANULACION",base={soloLectura:true,aplicacionPublicaHabilitada:false,usuarioId:u,originalSolicitudId:original,tipoOperacion:t,anulada:c.estado.anulado,ultimaSolicitudId:c.historial.at(-1)?.idempotencyKey??null,anulacionHash:c.estado.anulado?c.historial.at(-1).hashActual:null,siguienteTipo:tipo,versionContexto:version(u,original,t,c.r,c.tarjeta,deuda,cuenta,c.cursor)};try{return{...base,estadoPlan:"CALCULADO",...plan(c.r,c.tarjeta,tipo,deuda,cuenta)};}catch(e){if(e.statusCode!==409)throw e;return{...base,estadoPlan:"NO_APLICABLE",requiereRevision:true,motivoPlan:e.message};}});
 }
 // Evidencia de UN pago en el snapshot. No liquida extractos ni autoriza compras.
-async function consultarVigenciaPago(usuarioId,deudaId,originalSolicitudId){
+async function consultarVigenciaPago(usuarioId,deudaId,originalSolicitudId,{session:externa}={}){
+ // Sólo del servidor. El llamador configura aislamiento, propaga errores y decide commit/abort.
+ const exigirActiva=()=>{if(externa!==undefined&&(!externa||typeof externa.inTransaction!=="function"||externa.inTransaction()!==true))throw falla("Transacción externa activa requerida",400);};
+ exigirActiva();
  const copia=copiarSolicitudCaja(usuarioId,{deudaId,originalSolicitudId}),u=String(copia.usuarioId),{deudaId:d,originalSolicitudId:original}=copia.input;
  identidad(u,original,"PAGO");if(typeof d!=="string"||!/^[a-f0-9]{24}$/.test(d))throw falla("Referencia de tarjeta requerida",400);await indices();
- return enSesion(async session=>{
+ exigirActiva();
+ const leer=async session=>{
   const c=await cargar(u,original,"PAGO",session);if(String(c.r.deudaId)!==d)throw falla("Recibo original propio no disponible",404);
   // La cadena por sí sola no prueba los efectos: contrastar cada ejecución/outbox.
   for(const e of c.historial)await recibo(e,c,u,original,"PAGO",session);
@@ -50,7 +54,8 @@ async function consultarVigenciaPago(usuarioId,deudaId,originalSolicitudId){
    estadoEnInstantanea:c.estado.anulado?"ANULADA":"ACTIVA",montoOriginalMinor:c.r.solicitud.montoMinor,montoVigenteMinor:c.estado.anulado?0:c.r.solicitud.montoMinor,
    ultimaCompensacionHash:c.historial.at(-1)?.hashActual??null,secuenciaCompensaciones:c.cursor.secuencia,revisionFuente:c.cursor.revisionCompatibilidad,
    versionContexto:sha({version:"FP_VIGENCIA_PAGO_TARJETA_V1",usuarioId:u,deudaId:d,reciboHash:c.r.hashActual,cursor:c.cursor})};
- });
+ };
+ return externa?leer(externa):enSesion(leer);
 }
 async function consultar(usuarioId,originalSolicitudId,tipoOperacion,solicitudId){
  const copia=copiarSolicitudCaja(usuarioId,{originalSolicitudId,tipoOperacion,solicitudId}),u=String(copia.usuarioId),{originalSolicitudId:original,tipoOperacion:t,solicitudId:k}=copia.input;identidad(u,original,t);clave(k);await indices();return enSesion(async session=>{const c=await cargar(u,original,t,session),e=c.cadena.find(e=>e.idempotencyKey===k);if(!e){const cierre=c.cierres.find(x=>x.solicitudId===k);if(!cierre)throw falla("Sin recibo verificable del ciclo; conserva la clave",404);if(cierre.originalSolicitudId!==original||cierre.tipoOperacion!==t)throw falla("Clave de cierre usada para otro original");return Cierre.resumen(cierre);}return recibo(e,c,u,original,t,session);});

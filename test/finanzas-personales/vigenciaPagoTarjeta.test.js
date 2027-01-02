@@ -7,6 +7,17 @@ const sol=()=>({confirmacion:true,deudaId:id,montoMinor:100,concepto:"Pago para 
 async function crear(){return Base.crear(u,original,"PAGO",sol());}
 async function cambiar(tipo,solicitudId){const e=await S.estado(u,original,"PAGO");return S.aplicar({usuarioId:u,originalSolicitudId:original,tipoOperacion:"PAGO",tipo,solicitudId,solicitud:{confirmacion:true,motivo:"Ensayo explícito de vigencia",versionContexto:e.versionContexto,...(tipo==="RESTAURACION"?{anulacionHash:e.anulacionHash}:{})}});}
 async function lecturaInocua(f){const before=f.foto(),calls=f.calls.length,r=await S.consultarVigenciaPago(u,id,original);assert.deepEqual(f.foto(),before);assert.ok(!f.calls.slice(calls).some(c=>["control","cuenta","deuda","tx","recibos","outbox","DEUDA_CICLO","CAS_EVENTO","EVENTO_CICLO"].includes(c)));return r;}
+test("sesión del llamador conserva propiedad, no abre otra y propaga fallos para abortar",async()=>entornoCiclo(async f=>{
+ await crear();const expected=await lecturaInocua(f),before=f.foto(),session=await mongoose.startSession(),opens=f.opens(),ends=f.ends();
+ try{await session.withTransaction(async()=>{const r=await S.consultarVigenciaPago(u,id,original,{session});assert.deepEqual(r,expected);assert.equal(session.inTransaction(),true);assert.equal(f.opens(),opens);assert.equal(f.ends(),ends);},{readConcern:{level:"snapshot"},readPreference:"primary"});
+ await assert.rejects(session.withTransaction(async()=>{await S.consultarVigenciaPago(u,cid,original,{session});throw Error("NO DEBE LLEGAR");},{readConcern:{level:"snapshot"},readPreference:"primary"}),e=>e.statusCode===404);
+ assert.deepEqual(f.foto(),before);assert.equal(f.opens(),opens);assert.equal(f.ends(),ends);
+ }finally{await session.endSession();}
+}));
+test("sesión ausente de transacción o cerrada mientras espera índices se rechaza sin abrir otra",async()=>entornoCiclo(async f=>{
+ for(const session of [null,{},false,{inTransaction:()=>false},{inTransaction:()=>1}])await assert.rejects(S.consultarVigenciaPago(u,id,original,{session}),e=>e.statusCode===400);
+ assert.equal(f.opens(),0);let activa=true;f.flags.alIndices=()=>{activa=false;};await assert.rejects(S.consultarVigenciaPago(u,id,original,{session:{inTransaction:()=>activa}}),e=>e.statusCode===400);assert.equal(f.opens(),0);
+}));
 test("pago original, anulado y restaurado se consultan sin repetir caja ni modificar originales",async()=>entornoCiclo(async f=>{
  const r=await crear(),activa=await lecturaInocua(f);assert.equal(activa.estadoEnInstantanea,"ACTIVA");assert.equal(activa.montoOriginalMinor,100);assert.equal(activa.montoVigenteMinor,100);assert.equal(activa.reciboOriginalHash,r.recibo.hash);assert.equal(activa.transaccionId,r.recibo.transaccionId);assert.equal(activa.ultimaCompensacionHash,null);
  for(const k of ["afectaCaja","autorizaCompra","certificaCiclo","certificaVerificacionBancaria"])assert.equal(activa[k],false);assert.equal(activa.soloLectura,true);assert.equal(activa.moneda,"COP");assert.doesNotMatch(JSON.stringify(activa),/auditoriaContexto|remoteAddress/);
