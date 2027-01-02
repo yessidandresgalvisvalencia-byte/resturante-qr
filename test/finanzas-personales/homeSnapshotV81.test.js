@@ -1,7 +1,7 @@
 "use strict";
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm"),{createRequire}=require("node:module");
 const path=require.resolve("../../modules/finanzas-personales/services/homePersonal.service"),req=createRequire(path),code=fs.readFileSync(path,"utf8"),u="507f1f77bcf86cd799439011",now=new Date("2026-11-03T12:00:00Z");
-function cargar({fallo,ready=1,repetir=false}={}){
+function cargar({fallo,ready=1,repetir=false,tarjetas=[]}={}){
  const eventos=[],periodos=[];let activo=false,leyendo=false,cierres=0;
  const session={inTransaction:()=>activo,async withTransaction(fn,op){assert.equal(op.readConcern.level,"snapshot");assert.equal(op.readPreference,"primary");activo=true;await fn();if(repetir)await fn();if(fallo==="commit")throw Error("commit fallido");activo=false;},async endSession(){cierres++;activo=false;if(fallo==="cierre")throw Error("cierre fallido");}};
  async function leer(nombre,resultado){assert.equal(activo,true);assert.equal(leyendo,false,"sin operaciones paralelas en sesión");leyendo=true;try{eventos.push(nombre);await Promise.resolve();if(fallo===nombre)throw Error("lectura fallida");return resultado;}finally{leyendo=false;}}
@@ -11,7 +11,7 @@ function cargar({fallo,ready=1,repetir=false}={}){
   "./calendarioIngresoPersonal.service":{combinarLegados:req("./calendarioIngresoPersonal.service").combinarLegados,leerEnSesion:async()=>({calendarios:[],eventos:[]})},
   "./imputacionPagoPersonal.service":{leerEnSesion:async()=>new Map()},
   "./consultaCompensadaPersonal.service":{consultarPeriodo:async(d,op)=>{assert.equal(op.session,session);periodos.push(d);return leer("ledger",[]);}},
-  "../models/TransaccionPersonal":modelo("recurrencias",f=>f.tipo==="GASTO"?[recurrente]:[]),"../models/prestamoPersonal.model":modelo("prestamos",[]),"../models/DeudaPersonal":modelo("tarjetas",[]),"../models/calendarioFinanciero.model":modelo("calendario",[{diaMes:10,montoMinor:500,concepto:"Previsto"}]),
+  "../models/TransaccionPersonal":modelo("recurrencias",f=>f.tipo==="GASTO"?[recurrente]:[]),"../models/prestamoPersonal.model":modelo("prestamos",[]),"../models/DeudaPersonal":modelo("tarjetas",tarjetas),"../models/calendarioFinanciero.model":modelo("calendario",[{diaMes:10,montoMinor:500,concepto:"Previsto"}]),
   "./patrimonioPersonal.service":{snapshot:()=>assert.fail("no abrir snapshot independiente"),snapshotEnSesion:async(id,s)=>{assert.equal(id,u);assert.equal(s,session);return leer("patrimonio",{liquidezMinor:1000,saldoVerificado:true,fuenteLiquidez:"ANCLA_RECONCILIADA",cuentas:[],activos:[],activosTotalesMinor:1000,cuentasPorCobrarMinor:0,pasivosMinor:0,patrimonioFinancieroNetoMinor:1000});}}};
  const module={exports:{}};vm.runInNewContext(code,{module,require:p=>deps[p]||req(p),Date,Intl,Number,Math,Map,Set,Object,Array,BigInt,TypeError,RangeError,Error});return{h:module.exports,eventos,periodos,cierres:()=>cierres};
 }
@@ -19,3 +19,5 @@ test("Home usa una sesión snapshot secuencial también para pagos del ciclo rec
 test("lectura, confirmación o cierre fallidos no devuelven panel parcial",async()=>{for(const fallo of ["abrir","ledger","prestamos","tarjetas","patrimonio","recurrencias","calendario","commit","cierre"]){const f=cargar({fallo});await assert.rejects(f.h.obtener(u,now));assert.equal(f.cierres(),fallo==="abrir"?0:1);}});
 test("reintento de snapshot recompone respuesta sin sumar dos veces y cierra una sesión",async()=>{const a=cargar(),b=cargar({repetir:true});assert.equal(JSON.stringify(await a.h.obtener(u,now)),JSON.stringify(await b.h.obtener(u,now)));assert.equal(b.periodos.length,6);assert.equal(b.cierres(),1);});
 test("datos de entrada y conexión inválidos no abren una sesión",async()=>{for(const [id,corte] of [["otro",now],[u,new Date("inválida")],[u,"2026-11-03"]]){const f=cargar();await assert.rejects(f.h.obtener(id,corte),e=>e.statusCode===400);assert.equal(f.eventos.length,0);}const f=cargar({ready:0});await assert.rejects(f.h.obtener(u,now),e=>e.statusCode===503);assert.equal(f.eventos.length,0);});
+
+test("tarjeta que vence hoy bloquea cupo y muestra revisión sin duplicar pago",async()=>{const tarjeta={_id:"507f1f77bcf86cd799439099",tipo:"TARJETA_CREDITO",activa:true,saldoMinor:1000,diaPago:3,nombre:"Prueba",pagoMinimoMinor:100};const antes=JSON.stringify(tarjeta),f=cargar({tarjetas:[tarjeta]}),r=await f.h.obtener(u,now);assert.equal(r.asesor.tarjetasHoySinConfirmar.length,1);assert.equal(r.asesor.aptoParaDisponibleHoy,false);assert.equal(r.asesor.disponibleHoyMinor,null);assert.equal(r.verdadFinanciera.disponibleHoy.montoMinor,0);assert.ok(r.decisiones.some(d=>d.accion==="VERIFICAR_CICLO_TARJETA"));assert.equal(JSON.stringify(tarjeta),antes);});
